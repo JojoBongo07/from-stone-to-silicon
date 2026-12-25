@@ -178,3 +178,95 @@ export function handform(): P2[][] {
 
 /** Kurve als Punktliste */
 export const linie = (p: V3[], n = 40, zu = false): V3[] => weg(p, zu).getPoints(n).map((v) => [v.x, v.y, v.z]);
+
+/**
+ * Oberfläche mit eingedrückter oder erhabener Zeichnung. Der Maler beginnt auf mittlerem Grau;
+ * Schwarz liegt um `tiefe` darunter, Weiß darüber. `ort` bekommt u, v (v = 1 oben) und den Versatz.
+ */
+export function relief(b: number, h: number, px: number, tiefe: number, f: Maler, ort: (u: number, v: number, d: number) => V3, w: { nu?: number; weich?: number; dunkel?: number } = {}): Geo {
+  const k = document.createElement('canvas'), B = (k.width = px), H = (k.height = Math.max(2, Math.round((px * h) / b))), c = k.getContext('2d', { willReadFrequently: true })!;
+  c.fillStyle = '#808080';
+  c.fillRect(0, 0, B, H);
+  f(c, B, H);
+  const roh = c.getImageData(0, 0, B, H).data, r = Math.max(1, Math.round(w.weich ?? px / 340));
+  let a = new Float32Array(B * H), q = new Float32Array(B * H);
+  for (let i = 0; i < a.length; i++) a[i] = roh[i * 4]! / 127.5 - 1;
+  // Zweimal in beide Richtungen mitteln, damit die Kanten weich in den Ton gehen
+  for (let lauf = 0; lauf < 4; lauf++) {
+    const quer = lauf % 2 === 0, n = quer ? B : H, m = quer ? H : B, s = quer ? 1 : B, t = quer ? B : 1;
+    for (let j = 0; j < m; j++) {
+      let sum = 0;
+      for (let i = -r; i <= r; i++) sum += a[j * t + Math.min(n - 1, Math.max(0, i)) * s]!;
+      for (let i = 0; i < n; i++) {
+        q[j * t + i * s] = sum / (2 * r + 1);
+        sum += a[j * t + Math.min(n - 1, i + r + 1) * s]! - a[j * t + Math.max(0, i - r) * s]!;
+      }
+    }
+    [a, q] = [q, a];
+  }
+  const nu = w.nu ?? 220, nv = Math.round((nu * h) / b), an = (u: number, v: number): number => a[Math.min(H - 1, Math.round((1 - v) * (H - 1))) * B + Math.min(B - 1, Math.round(u * (B - 1)))]!;
+  // Rillen werden im Stoff „ton“ dunkler, wie mit Staub gefüllt
+  return tuch(b, h, (u, v) => ort(u, v, an(u, v) * tiefe), nu, nv, (u, v) => Math.max(0, -an(u, v)) * (w.dunkel ?? 0.8));
+}
+/** Kissenförmige Tontafel, liegt auf dem Boden, Kopf nach −z */
+export function tafel(b: number, t: number, h: number, px: number, tiefe: number, f: Maler, w: { nu?: number; weich?: number; dunkel?: number; eck?: number } = {}): Geo {
+  const e = w.eck ?? 7, rand = (q: number): number => Math.max(0, 1 - Math.abs(2 * q - 1) ** e) ** 0.42;
+  return relief(b, t, px, tiefe, f, (u, v, d) => {
+    const k = rand(u) * rand(v);
+    return [(u - 0.5) * b * (0.95 + 0.05 * rand(v)), h * k + d * Math.min(1, k * 1.6), (0.5 - v) * t * (0.95 + 0.05 * rand(u))];
+  }, w);
+}
+/** Relief auf runder Scheibe (Münze, Siegel, Formhälfte), liegt auf dem Boden */
+export function scheibenrelief(r: number, h: number, px: number, tiefe: number, f: Maler, w: { nu?: number; weich?: number; dunkel?: number; unrund?: number } = {}): Geo {
+  return relief(2, 2, px, tiefe, f, (u, v, d) => {
+    // Quadrat gleichmäßig auf die Kreisscheibe abbilden
+    const x = 2 * u - 1, y = 2 * v - 1, X = x * Math.sqrt(1 - (y * y) / 2), Y = y * Math.sqrt(1 - (x * x) / 2), q = Math.min(1, Math.hypot(X, Y)), W = Math.atan2(Y, X), R = r * (1 + (w.unrund ?? 0) * (Math.sin(W * 3 + 1) + 0.6 * Math.sin(W * 5 + 2)));
+    const k = Math.max(0, 1 - q ** 14) ** 0.5;
+    return [X * R, h * k + d * k, -Y * R];
+  }, w);
+}
+/** Keil des Schreibgriffels, Kopf bei x, y; `w` = Richtung in Grad */
+export function keil(c: CanvasRenderingContext2D, x: number, y: number, l: number, w: number, breit = 0.46): void {
+  c.save();
+  c.translate(x, y);
+  c.rotate((w * Math.PI) / 180);
+  const g = c.createLinearGradient(-l * 0.1, 0, l, 0), k = l * breit * 0.5;
+  g.addColorStop(0, '#000');
+  g.addColorStop(0.35, '#161616');
+  g.addColorStop(1, '#5a5a5a');
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(-l * 0.06, -k);
+  c.lineTo(l * 0.3, -k * 0.24);
+  c.lineTo(l, -k * 0.1);
+  c.lineTo(l, k * 0.1);
+  c.lineTo(l * 0.3, k * 0.24);
+  c.lineTo(-l * 0.06, k);
+  c.closePath();
+  c.fill();
+  c.restore();
+}
+/** Zahl unter 60 in Keilschrift; liefert die Breite */
+export function keilzahl(c: CanvasRenderingContext2D, x: number, y: number, s: number, n: number): number {
+  const zehner = Math.floor(n / 10), einer = n % 10;
+  let u = x;
+  for (let i = 0; i < zehner; i++) {
+    // Winkelhaken; ab vier in zwei Reihen
+    const zeile = zehner > 3 ? Math.floor(i / 3) : 0, sp = zehner > 3 ? i % 3 : i, k = zehner > 3 ? 0.62 : 1, X = x + sp * s * 0.42 * k + zeile * s * 0.14, Y = y + (zehner > 3 ? (zeile - 0.5) * s * 0.52 : 0);
+    c.fillStyle = '#0a0a0a';
+    c.beginPath();
+    c.moveTo(X, Y);
+    c.lineTo(X + s * 0.42 * k, Y - s * 0.36 * k);
+    c.lineTo(X + s * 0.24 * k, Y);
+    c.lineTo(X + s * 0.42 * k, Y + s * 0.36 * k);
+    c.closePath();
+    c.fill();
+    u = Math.max(u, X + s * 0.46 * k);
+  }
+  if (einer) {
+    const reihen = Math.ceil(einer / 3), h = (s * 1.05) / reihen;
+    for (let i = 0; i < einer; i++) keil(c, u + s * 0.12 + (i % 3) * s * 0.27, y - s * 0.44 + Math.floor(i / 3) * h, h * 0.92, 90, 0.5 * Math.min(1.7, reihen * 0.9));
+    u += s * 0.12 + Math.min(3, einer) * s * 0.27;
+  }
+  return u - x;
+}
