@@ -10,10 +10,10 @@ import { stoff } from '../three/stoff.ts';
 import { tier } from '../three/tiere.ts';
 import { deck, rumpf, segel } from '../reise/szenen/teile.ts';
 import { aehre } from './saat.ts';
+import { holz } from './stoffe.ts';
 import { Faeden, altern, buch, relief, schirm, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
-const holz = (f = '#8c6a45', f2 = '#553c25') => stoff('holz', { farbe: f, farbe2: f2 });
 const blei = () => stoff('metall', { farbe: '#a5a9ac', farbe2: '#6f7376', rau: 0.42, metall: 0.7, p: [0.1, 0, 0, 0] });
 const knochen = () => stoff('knochen', { farbe: '#e4d8bb', farbe2: '#b7a37c', relief: 0.3 });
 const G = Math.PI / 180;

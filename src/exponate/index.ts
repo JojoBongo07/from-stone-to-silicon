@@ -29,7 +29,7 @@ export interface Exponat {
 export type Exponatbau = (() => Exponat) & { vorher?: () => Promise<unknown> };
 export type Exponatdatei = { default: Record<string, Exponatbau> };
 
-const dateien = import.meta.glob<Exponatdatei>('./[a-z]*.ts');
+const dateien = import.meta.glob<Exponatdatei>(['./[a-z]*.ts', '!./index.ts', '!./teile.ts', '!./stoffe.ts']);
 const offen = new Map<EpochId, Promise<Exponatdatei>>();
 
 function datei(e: EpochId): Promise<Exponatdatei> {

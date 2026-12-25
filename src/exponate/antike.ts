@@ -6,10 +6,10 @@ import { Bau, dreh, extr, gefaess, kasten, kreis, kugel, kurve, quader, ring, ro
 import { flamme } from '../three/natur.ts';
 import { neuerStoff, stoff } from '../three/stoff.ts';
 import { arkade, wasserrad } from '../reise/szenen/teile.ts';
+import { holz } from './stoffe.ts';
 import { Faeden, altern, bildflaeche, buch, linie, relief, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
-const holz = (f = '#8c6a45', f2 = '#553c25') => stoff('holz', { farbe: f, farbe2: f2 });
 const bronze = () => stoff('metall', { farbe: '#c0934f', farbe2: '#4f7a66', p: [0.22, 0, 0, 0], rau: 0.36, metall: 0.85 });
 const eisen = () => stoff('guss', { farbe: '#4b4f53', rau: 0.5 });
 const kalk = (f = '#d3c5a2', f2 = '#b7a67e') => stoff('stein', { farbe: f, farbe2: f2, relief: 0.4 });

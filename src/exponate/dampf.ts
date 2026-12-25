@@ -10,19 +10,10 @@ import { Bau, GRAD, dreh, extr, gefaess, huelse, kasten, kreis, kugel, kurve, qu
 import { rauch, stab } from '../three/landschaft.ts';
 import { flamme, glut } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
+import { guss, holz, klar, kupfer, lack, messing, nord, offen, stahl, sued } from './stoffe.ts';
 import { Faeden, altern, aufschrift, bildflaeche, bogen, buch, liegend, schirm, schrift, teil, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
-const holz = (f = '#8c6a45', f2 = '#553c25') => stoff('holz', { farbe: f, farbe2: f2 });
-const messing = () => stoff('metall', { farbe: '#d2a75a', farbe2: '#94703a', p: [0.1, 0, 0, 0], rau: 0.32, metall: 0.72 });
-const kupfer = () => stoff('metall', { farbe: '#c97b4a', farbe2: '#8a4a2a', p: [0.12, 0, 0, 0], rau: 0.36, metall: 0.72 });
-const stahl = () => stoff('metall', { farbe: '#aeb2b4', farbe2: '#7c8083', p: [0.1, 0, 0, 0], rau: 0.32, metall: 0.72 });
-const guss = (f = '#4b4f53') => stoff('guss', { farbe: f, rau: 0.5 });
-const lack = (f: string) => stoff('glatt', { farbe: f, rau: 0.42, metall: 0.15 });
-const klar = (f = '#d6e6e2', d = 0.24) => stoff('glas', { farbe: f, deckkraft: d, doppelseitig: true });
-const nord = () => lack('#a83a2a'), sued = () => lack('#3f7a5c');
-/** Offen zum Betrachter hin: Winkelbereich für dreh() mit einer Lücke um die z-Achse */
-const offen = (weit: number): { von: number; bis: number } => ({ von: Math.PI / 2 + (weit / 2) * GRAD, bis: Math.PI * 2.5 - (weit / 2) * GRAD });
 let land: GeoPermissibleObjects | null = null;
 
 /** Fahrt der „Deptford“ mit Harrisons Uhr, 1761/62: Portsmouth, Madeira, Jamaika (vereinfachte Route) */
@@ -721,7 +712,7 @@ const exponate: Record<string, Exponatbau> = {
   },
 
   portlandzement: () => {
-    const g = new THREE.Group(), beton = stoff('beton', { farbe: '#a9a8a2', farbe2: '#86857f' }), L = 2.9, H = 0.32, T = 0.42, b = new Bau(), fels = stoff('stein', { farbe: '#8d8a80', farbe2: '#6a675e', relief: 0.5 }), ZM = -0.75, ZO = 0.62;
+    const g = new THREE.Group(), beton = stoff('beton', { farbe: '#a9a8a2', farbe2: '#989790', p: [0, 0, 0, 0] }), L = 2.9, H = 0.32, T = 0.42, b = new Bau(), fels = stoff('beton', { farbe: '#7d7a72', farbe2: '#6f6c65', p: [0, 0, 0, 0] }), ZM = -0.75, ZO = 0.62;
     for (const z of [ZM, ZO]) for (const x of [-1.25, 1.25]) b.nimm(extr([[-0.16, 0], [0.16, 0], [0.05, 0.62], [-0.05, 0.62]], 0.56, { fase: 0.015 }), fels, [x, 0, z]);
     g.add(b.fertig());
     // Vorn ohne Stahl: zwei Hälften mit rauem Bruch. Hinten mit Stahl: biegt sich, hält

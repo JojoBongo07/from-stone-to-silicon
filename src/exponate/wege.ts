@@ -7,10 +7,10 @@ import { gras, rauch } from '../three/landschaft.ts';
 import { flamme } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { deck, rumpf, segel, wasserrad } from '../reise/szenen/teile.ts';
+import { holz } from './stoffe.ts';
 import { Faeden, HAN, altern, bildflaeche, bogen, buch, han, haufen, linie, relief, schirm, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
-const holz = (f = '#8c6a45', f2 = '#553c25') => stoff('holz', { farbe: f, farbe2: f2 });
 const messing = () => stoff('metall', { farbe: '#d2a75a', farbe2: '#94703a', p: [0.12, 0, 0, 0], rau: 0.34, metall: 0.72 });
 const eisen = () => stoff('guss', { farbe: '#4b4f53', rau: 0.5 });
 const kalk = (f = '#d3c5a2', f2 = '#b7a67e') => stoff('stein', { farbe: f, farbe2: f2, relief: 0.4 });

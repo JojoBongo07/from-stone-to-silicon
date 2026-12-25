@@ -5,10 +5,10 @@ import { Bau, dreh, extr, gefaess, huelse, kasten, kugel, kurve, lege, quader, r
 import { flamme, glut } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { deck, rumpf, segel, segelpunkt, speichenrad } from '../reise/szenen/teile.ts';
+import { holz } from './stoffe.ts';
 import { Faeden, altern, bildflaeche, bogen, haufen, keil, keilzahl, lehne, linie, relief, scheibenrelief, tafel, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
-const holz = (f = '#8c6a45', f2 = '#553c25') => stoff('holz', { farbe: f, farbe2: f2 });
 const ton = (f = '#b98f64', f2 = '#94694a', relief = 0.6) => stoff('ton', { farbe: f, farbe2: f2, relief });
 const kohle = () => stoff('stein', { farbe: '#221f1d', farbe2: '#121110', farbe3: '#3a3633', relief: 1.3, rau: 0.9 });
 const erde = (f = '#8a7048', f2 = '#665235') => stoff('erde', { farbe: f, farbe2: f2 });

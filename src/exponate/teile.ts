@@ -77,13 +77,17 @@ export function bildstoff(b: number, h: number, px: number, f: Maler, w: { grund
   }
   return m;
 }
-/** Gebogene Fläche mit Bild; `f` liefert den Ort zu u, v (v = 0 unten) */
-export function bildflaeche(b: number, h: number, px: number, f: Maler, ort: (u: number, v: number) => V3, w: Parameters<typeof bildstoff>[4] & { nu?: number; nv?: number } = {}): THREE.Mesh {
-  const nu = w.nu ?? 40, nv = w.nv ?? 40, g = tuch(1, 1, ort, nu, nv), uv = new Float32Array((nu + 1) * (nv + 1) * 2);
+/** Gebogene Fläche mit Bildkoordinaten; `ort` liefert den Ort zu u, v (v = 0 unten) */
+export function bildnetz(ort: (u: number, v: number) => V3, nu = 40, nv = 40): Geo {
+  const g = tuch(1, 1, ort, nu, nv), uv = new Float32Array((nu + 1) * (nv + 1) * 2);
   // `tuch` beginnt oben (v = 1)
   for (let j = 0, i = 0; j <= nv; j++) for (let k = 0; k <= nu; k++, i++) uv.set([k / nu, 1 - j / nv], i * 2);
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-  const m = new THREE.Mesh(g, bildstoff(b, h, px, f, w));
+  return g;
+}
+/** Gebogene Fläche mit Bild */
+export function bildflaeche(b: number, h: number, px: number, f: Maler, ort: (u: number, v: number) => V3, w: Parameters<typeof bildstoff>[4] & { nu?: number; nv?: number } = {}): THREE.Mesh {
+  const m = new THREE.Mesh(bildnetz(ort, w.nu, w.nv), bildstoff(b, h, px, f, w));
   m.castShadow = m.receiveShadow = true;
   return m;
 }
