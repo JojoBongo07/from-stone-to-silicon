@@ -19,6 +19,8 @@ export interface Werkbank extends Programm {
   strahl(x: number, y: number): THREE.Raycaster;
   /** Weltpunkt → Bildpunkt */
   bildpunkt(p: THREE.Vector3): { x: number; y: number };
+  /** Beschriftung an einem Ort der Szene setzen oder mit `null` entfernen */
+  schild(id: string, text: string | null, p?: V3 | THREE.Vector3, stark?: boolean): void;
   /** wird je Bild gerufen; `true` hält die Animation am Laufen */
   bewege: ((dt: number, t: number) => boolean | void) | null;
 }
@@ -116,6 +118,18 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
   }
   const ray = new THREE.Raycaster();
   const v = new THREE.Vector3();
+  const schilder = new Map<string, { el: HTMLSpanElement; p: THREE.Vector3 }>();
+  const legeSchilder = (): void => {
+    if (!schilder.size) return;
+    kamera.updateMatrixWorld();
+    for (const { el, p } of schilder.values()) {
+      v.copy(p).project(kamera);
+      const x = ((v.x + 1) / 2) * b, y = ((1 - v.y) / 2) * h;
+      const w = el.offsetWidth, hh = el.offsetHeight;
+      el.style.transform = `translate(${Math.round(Math.min(b - w - 6, Math.max(6, x - w / 2)))}px, ${Math.round(Math.min(h - hh - 6, Math.max(6, y - hh / 2)))}px)`;
+      el.style.visibility = v.z > 1 ? 'hidden' : 'visible';
+    }
+  };
   const bank: Werkbank = {
     szene,
     kamera,
@@ -132,18 +146,41 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
       v.copy(p).project(kamera);
       return { x: ((v.x + 1) / 2) * b, y: ((1 - v.y) / 2) * h };
     },
+    schild(id, text, p, stark) {
+      let q = schilder.get(id);
+      if (text === null) {
+        q?.el.remove();
+        schilder.delete(id);
+        return;
+      }
+      if (!q) {
+        const el = document.createElement('span');
+        el.className = 'tischmarke';
+        el.setAttribute('aria-hidden', 'true');
+        u.canvas.parentElement?.append(el);
+        schilder.set(id, (q = { el, p: new THREE.Vector3() }));
+      }
+      if (q.el.textContent !== text) q.el.textContent = text;
+      q.el.toggleAttribute('data-stark', !!stark);
+      if (p) q.p.copy(p instanceof THREE.Vector3 ? p : v.set(...p));
+    },
     groesse(nb, nh) {
       b = nb;
       h = nh;
       kamera.aspect = nb / nh;
       kamera.updateProjectionMatrix();
       if (!beruehrt) stelle();
+      legeSchilder();
     },
     takt(dt, t) {
       const r = orbit?.update() ?? false;
-      return !!bank.bewege?.(dt, t) || r;
+      const weiter = !!bank.bewege?.(dt, t);
+      legeSchilder();
+      return weiter || r;
     },
     entsorge() {
+      for (const { el } of schilder.values()) el.remove();
+      schilder.clear();
       orbit?.dispose();
       raeumeAb(szene);
     },

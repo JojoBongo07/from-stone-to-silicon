@@ -166,3 +166,35 @@ html[data-bewegung='reduziert'] *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 1ms !important;
 }
+
+/* Nur für Vorleseprogramme */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Beschriftung an einem Punkt der 3D-Szene (siehe werkbank.schild) */
+.tischmarke {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 11rem;
+  padding: 0.125rem 0.4375rem 0.1875rem;
+  background: rgb(27 32 37 / 0.82);
+  color: var(--kreide-farbe);
+  font-size: var(--g-1);
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.tischmarke[data-stark] {
+  background: var(--kreide-farbe);
+  color: #1a1f24;
+  font-weight: 600;
+}

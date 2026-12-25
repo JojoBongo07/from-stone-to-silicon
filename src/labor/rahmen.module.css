@@ -92,6 +92,11 @@
   text-align: center;
 }
 
+.griffe > button[role='switch'] {
+  flex: 0 0 auto;
+  width: auto;
+}
+
 @media (max-width: 47.99rem) {
   .griffe {
     gap: var(--a2) var(--a3);
