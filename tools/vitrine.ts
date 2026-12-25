@@ -1,5 +1,6 @@
 /** Entwicklungswerkzeug: rendert Exponate als Bilder für Kontaktbögen und Vorschaubilder. */
 import { alleTech, ladeKern } from '../src/content/data.ts';
+import { useFeldbuch } from '../src/core/feldbuch.ts';
 import { ladeExponat } from '../src/exponate/index.ts';
 import { Buehne } from '../src/three/buehne.ts';
 import { vitrine } from '../src/three/vitrine.ts';
@@ -13,6 +14,8 @@ interface Fenster {
 }
 const canvas = document.createElement('canvas');
 document.body.append(canvas);
+// Bilder immer in voller Güte, auch ohne Grafikkarte
+useFeldbuch.setState((s) => ({ einstellungen: { ...s.einstellungen, qualitaet: 'hoch' } }));
 const buehne = Buehne.erstelle(canvas)!;
 
 async function bild(id: string, w: number, h: number, typ = 'image/png', s?: number): Promise<string | null> {

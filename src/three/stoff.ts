@@ -286,6 +286,8 @@ export function neuerStoff(art: StoffArt, wahl: StoffWahl = {}): THREE.MeshStand
           #else
             float hx=dFdx(h), hy=dFdy(h);
           #endif
+          // Muster feiner als die Bildpunkte: Relief zurücknehmen statt flimmern
+          float eng=1./(1.+60.*(hx*hx+hy*hy)); hx*=eng; hy*=eng;
           vec3 a=cross(sy,n), b=cross(n,sx); float d=dot(sx,a);
           vec3 g=sign(d)*(hx*a+hy*b)*uRelief;
           return normalize(abs(d)*n-g);
