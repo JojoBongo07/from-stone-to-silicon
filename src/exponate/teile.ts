@@ -25,6 +25,8 @@ export class Faeden {
     this.netz = new THREE.InstancedMesh(new THREE.CylinderGeometry(r, r, 1, 6, 1), mat, n);
     this.netz.castShadow = this.netz.receiveShadow = true;
     this.netz.frustumCulled = false;
+    // Noch nicht gesetzte Fäden bleiben unsichtbar
+    for (let i = 0; i < n; i++) this.netz.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0));
   }
   setze(i: number, a: V3, b: V3): void {
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), l = d.length();
