@@ -11,6 +11,7 @@ const kerne = import.meta.glob<Json<CoreData>>('../generated/*/core.json');
 const artikelDateien = import.meta.glob<Json<Record<string, Article>>>('../generated/*/artikel-*.json');
 const punkteDateien = import.meta.glob<Json<MapPoint[]>>('../generated/*/punkte.json');
 const quellenDateien = import.meta.glob<Json<Source[]>>('../generated/*/quellen.json');
+const sucheDateien = import.meta.glob<Json<Record<string, string>>>('../generated/*/suche.json');
 const extraDateien = import.meta.glob<Json<ExtraData>>('../generated/*/extra.json');
 
 let sprache = 'de';
@@ -79,6 +80,8 @@ export async function ladeArtikel(id: string): Promise<Article> {
 export const ladePunkte = (): Promise<MapPoint[]> => einmal('punkte', () => aus(punkteDateien, 'punkte.json'));
 export const ladeQuellen = (): Promise<Source[]> => einmal('quellen', () => aus(quellenDateien, 'quellen.json'));
 export const ladeExtra = (): Promise<ExtraData> => einmal('extra', () => aus(extraDateien, 'extra.json'));
+
+export const ladeSuchwoerter = (): Promise<Record<string, string>> => einmal('suche', () => aus(sucheDateien, 'suche.json'));
 
 export type Zustand<T> = { daten?: T; fehler?: Error; laedt: boolean };
 

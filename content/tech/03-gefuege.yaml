@@ -372,7 +372,7 @@
       lon: 132.9
       umstritten: true
       text: Reibsteine mit Spuren von Samen, Pflanzen und Pigment, über den gesamten Zeitraum der Nutzung.
-    - jahr: -30000
+    - jahr: -28000
       art: verbreitung
       ort: Bilancino, Italien
       region: europa
@@ -1037,7 +1037,7 @@
   kategorie: energie
   art: erfindung
   gewicht: 1
-  jahr: -20000
+  jahr: -19000
   genauigkeit: circa
   name: Fettlampe
   auch: [Öllampe, Lampe, Licht, Lascaux, Docht]
@@ -1059,7 +1059,7 @@
     Eine Lampe leuchtet schwächer als eine Kerze. Bei diesem Licht wirken gemalte Tiere, als
     bewegten sie sich.
   stationen:
-    - jahr: -20000
+    - jahr: -19000
       art: erfindung
       ort: Lascaux, Frankreich
       region: europa
@@ -1080,7 +1080,7 @@
   kategorie: werkzeug
   art: erfindung
   gewicht: 1
-  jahr: -20000
+  jahr: -19000
   genauigkeit: circa
   name: Speerschleuder
   auch: [Atlatl, Woomera, Wurfbrett, Combe-Saunière]
@@ -1104,7 +1104,7 @@
   debatte: >-
     Schleudern aus Holz sind vermutlich viel älter als die erhaltenen Geweihhaken.
   stationen:
-    - jahr: -20000
+    - jahr: -19000
       art: erfindung
       ort: Combe-Saunière, Frankreich
       region: europa

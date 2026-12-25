@@ -1,0 +1,113 @@
+.dialog {
+  width: min(44rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  margin: clamp(0.75rem, 9vh, 7rem) auto auto;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+.dialog::backdrop {
+  background: rgb(10 13 16 / 0.72);
+}
+.suche {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem - clamp(0.75rem, 9vh, 7rem));
+}
+.zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  padding: var(--a3) var(--a3) var(--a3) var(--a5);
+  border-bottom: 1px solid var(--linie);
+}
+.zeile input {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+  border: 0;
+  background: transparent;
+  font-size: var(--g2);
+  font-weight: 420;
+  outline: none;
+  appearance: none;
+}
+.zeile input::placeholder {
+  color: var(--fg-2);
+  opacity: 1;
+}
+.zeile input::-webkit-search-cancel-button {
+  display: none;
+}
+.beispiele {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2);
+  padding: var(--a4) var(--a5) var(--a5);
+}
+.beispiele span {
+  margin-right: var(--a2);
+  color: var(--fg-2);
+}
+.leer {
+  padding: var(--a5);
+  max-width: 52ch;
+}
+.liste {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.liste:empty {
+  display: none;
+}
+.liste a {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  align-items: center;
+  gap: var(--a4);
+  min-height: 3rem;
+  padding: var(--a2) var(--a5);
+  text-decoration: none;
+}
+.liste a[aria-selected='true'] {
+  background: var(--feld-2);
+}
+.name {
+  font-weight: 560;
+  font-size: var(--g1);
+}
+.neben {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  color: var(--fg-2);
+  font-size: var(--g-1);
+}
+.hinweis {
+  padding: var(--a3) var(--a5);
+  border-top: 1px solid var(--linie);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+@media (max-width: 47.99rem) {
+  .dialog {
+    width: 100vw;
+    max-width: none;
+    margin: 0;
+    height: 100dvh;
+    max-height: none;
+  }
+  .suche {
+    max-height: 100dvh;
+  }
+  .liste a {
+    padding-inline: var(--a4);
+  }
+  .zeile {
+    padding-left: var(--a4);
+  }
+  .hinweis {
+    display: none;
+  }
+}

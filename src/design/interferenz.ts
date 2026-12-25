@@ -129,11 +129,11 @@ export function kontrast(a: string, b: string): number {
 }
 
 /** Nachschlagetabelle 0…2000 nm als RGBA-Bytes (linear) für Shader-Texturen */
-export function interferenzLUT(n = 512): Uint8Array {
-  const data = new Uint8Array(n * 4);
+export function interferenzLUT(n = 512): Float32Array {
+  const data = new Float32Array(n * 4);
   for (let i = 0; i < n; i++) {
     const [r, g, b] = interferenzLinear((i / (n - 1)) * 2000);
-    data.set([r * 255, g * 255, b * 255, 255].map(Math.round), i * 4);
+    data.set([r, g, b, 1], i * 4);
   }
   return data;
 }

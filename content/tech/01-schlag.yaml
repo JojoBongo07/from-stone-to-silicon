@@ -117,3 +117,110 @@
       text: Beide brechen Stein gezielt. Ob eine Tradition die andere fortsetzt, ist unbekannt, denn dazwischen liegen Hunderttausende Jahre ohne Funde.
   quellen: [braun-2025, braun-2019, plummer-2023, semaw-1997, zhu-2018]
   labor: steinschlagen
+
+- id: steintransport
+  epoche: schlag
+  kategorie: material
+  art: erfindung
+  gewicht: 1
+  jahr: -2600000
+  genauigkeit: circa
+  name: Rohstoffe auf Vorrat
+  auch: [Steintransport, Planung, Nyayanga, Rohmaterial, Quarzit]
+  kurz: Bis zu 13 Kilometer weit trugen frühe Homininen gute Steine. Das setzt voraus, an morgen zu denken.
+  materialien: [Quarzit, Quarz, Rhyolith]
+  problem: >-
+    Der Stein vor Ort ist bröselig, der gute liegt Stunden entfernt. Wer ihn erst sucht, wenn das Flusspferd
+    tot am Ufer liegt, kommt zu spät.
+  funktion: >-
+    Feinkörniges, hartes Gestein bricht berechenbar und hält die Kante länger. Den Unterschied hört man beim
+    Anschlagen. Wer Steine mitnimmt, trennt zum ersten Mal den Ort des Rohstoffs vom Ort des Gebrauchs.
+  herstellung: >-
+    Gerölle im Flussbett prüfen, gute Stücke mitnehmen und erst am Ziel in Kerne und Abschläge zerlegen.
+  wirkung: >-
+    Wegwissen und Gedächtnis werden Teil der Technik. Hunderttausende Jahre später reist Obsidian in Ostafrika bis
+    zu 50 Kilometer. Aus demselben Gedanken entstehen Feuersteinhandel, Bernsteinstraßen und Containerschiffe.
+  besonders: >-
+    Herkunft lässt sich messen. Forschende verglichen die Chemie von 401 Werkzeugen mit Gesteinen der Umgebung und
+    fanden so die Bezugsquellen.
+  debatte: >-
+    Wer die Steine trug, ist offen. Am Fundort lagen Zähne von Paranthropus, einer ausgestorbenen Seitenlinie. Auch
+    frühe Vertreter der Gattung Homo kommen in Frage.
+  stationen:
+    - jahr: -2600000
+      art: erfindung
+      ort: Nyayanga, Kenia
+      region: ostafrika
+      lat: -0.4
+      lon: 34.45
+      text: Gerölle aus bis zu 13 Kilometern Entfernung, am Ort verarbeitet.
+    - jahr: -300000
+      art: weiterentwicklung
+      ort: Olorgesailie, Kenia
+      region: ostafrika
+      lat: -1.58
+      lon: 36.45
+      text: Obsidian aus 25 bis 50 Kilometern Entfernung, vielleicht durch Tausch.
+  links:
+    - von: oldowan
+      typ: technisch
+      text: Erst wer Steine gezielt zerschlägt, merkt, dass nicht jeder taugt.
+  quellen: [finestone-2025, brooks-2018]
+
+- id: zerlegen
+  epoche: schlag
+  kategorie: nahrung
+  art: entdeckung
+  gewicht: 2
+  jahr: -2600000
+  genauigkeit: circa
+  name: Zerlegen mit Steinkanten
+  auch: [Schlachten, Knochenmark, Schnittspuren, Fleisch, Aas, Jagd]
+  kurz: Durch die Haut eines Flusspferds kommt kein menschlicher Zahn. Ein Steinsplitter schon.
+  materialien: [Abschläge, Hammerstein, Tierkörper]
+  problem: >-
+    Ein toter Büffel ist ein Berg aus Energie. Aber die Haut ist dick, und Raubtiere sind schneller da. Mit bloßen
+    Händen und kleinen Zähnen ist in der kurzen Zeit nichts zu holen.
+  funktion: >-
+    Eine frische Steinkante bündelt die Kraft auf eine Linie, dünner als ein Haar. Sie trennt Haut und Sehnen. Mit dem
+    Hammerstein lassen sich danach die langen Röhrenknochen öffnen. Darin liegt Mark, das Raubkatzen nicht erreichen.
+  herstellung: >-
+    Haut entlang der Beine aufschneiden, Fleisch am Gelenk lösen, Knochen auf einem Amboss zerschlagen. Stumpfe
+    Splitter blieben liegen, neue waren in Sekunden geschlagen.
+  wirkung: >-
+    Fleisch und Mark liefern viel Energie auf wenig Raum. Viele Fachleute bringen das mit dem späteren Wachstum des
+    Gehirns in Verbindung. Wer teilt, was einer allein nicht essen kann, braucht außerdem Regeln.
+  besonders: >-
+    In Nyayanga in Kenia zerlegten Homininen mindestens zwei Flusspferde. Mit denselben Steinen klopften und rieben sie
+    Pflanzen.
+  debatte: >-
+    Kratzer an 3,4 Millionen Jahre alten Knochen aus Dikika in Äthiopien könnten die ältesten Schnittspuren sein.
+    Andere Forschende halten sie für Trittspuren von Tieren.
+  stationen:
+    - jahr: -3390000
+      art: entdeckung
+      ort: Dikika, Äthiopien
+      region: ostafrika
+      lat: 11.1
+      lon: 40.58
+      umstritten: true
+      text: Mögliche Schnitt- und Schlagspuren an zwei Knochen.
+    - jahr: -2600000
+      art: entdeckung
+      ort: Nyayanga, Kenia
+      region: ostafrika
+      lat: -0.4
+      lon: 34.45
+      text: Zerlegte Flusspferde neben Oldowan-Werkzeugen.
+    - jahr: -2500000
+      art: entdeckung
+      ort: Bouri, Äthiopien
+      region: ostafrika
+      lat: 10.3
+      lon: 40.55
+      text: Knochen mit Schnittspuren und aufgeschlagene Röhrenknochen.
+  links:
+    - von: oldowan
+      typ: technisch
+      text: Scharfe Abschläge machen Fleisch und Mark erreichbar.
+  quellen: [plummer-2023, de-heinzelin-1999, mcpherron-2010]

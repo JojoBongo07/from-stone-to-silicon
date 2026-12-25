@@ -1,0 +1,181 @@
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: var(--ebene-kopf);
+  display: flex;
+  align-items: stretch;
+  height: var(--kopf-h);
+  padding-inline: clamp(var(--a4), 2.2vw, var(--a6)) clamp(var(--a2), 1.4vw, var(--a5));
+  border-bottom: 1px solid var(--linie);
+}
+.marke {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  margin-right: auto;
+  font-weight: 640;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.markeBild {
+  fill: currentColor;
+  height: 1.375rem;
+  width: auto;
+}
+.nav ul {
+  display: flex;
+  height: 100%;
+}
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: clamp(0.625rem, 1.2vw, 1.125rem);
+  text-decoration: none;
+  font-weight: 460;
+  color: var(--fg-2);
+}
+.nav a:hover,
+.nav a[aria-current] {
+  color: var(--fg);
+}
+.nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto clamp(0.625rem, 1.2vw, 1.125rem) -1px;
+  height: 3px;
+  background: var(--fg);
+  clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 100%, 0 100%);
+}
+.werkzeuge {
+  display: flex;
+  align-items: center;
+  margin-left: clamp(var(--a2), 2vw, var(--a6));
+}
+.symbolLink {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.symbolLink:hover {
+  background: var(--feld);
+}
+
+.menue {
+  position: relative;
+}
+.menueListe {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.375rem);
+  width: 15rem;
+  padding: var(--a2);
+  border: 1px solid var(--linie);
+  background: var(--bruchkante);
+}
+.menueListe a,
+.menueListe button {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--a3);
+  text-decoration: none;
+  text-align: left;
+}
+.menueListe a:hover,
+.menueListe button:hover {
+  background: var(--feld-2);
+}
+.menueListe a[aria-current] {
+  font-weight: 640;
+}
+
+/* Untere Leiste auf schmalen Geräten */
+.fuss {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--ebene-kopf);
+  height: var(--fuss-h);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  border-top: 1px solid var(--linie);
+}
+.fuss ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 3.75rem;
+}
+.fuss a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1875rem;
+  height: 100%;
+  font-size: 0.75rem;
+  text-decoration: none;
+  color: var(--fg-2);
+}
+.fuss a[aria-current] {
+  color: var(--fg);
+  font-weight: 560;
+}
+.fuss a[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset: -1px 22% auto;
+  height: 3px;
+  background: var(--fg);
+}
+
+.inhalt {
+  min-height: calc(100dvh - var(--kopf-h));
+  padding-bottom: var(--fuss-h);
+}
+.inhalt:focus-visible {
+  outline: none;
+}
+
+.fehler {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - var(--kopf-h) - var(--fuss-h));
+  padding: var(--a5);
+}
+.fehlerSchild {
+  display: grid;
+  gap: var(--a4);
+  max-width: 36rem;
+  padding: var(--a6);
+}
+.fehlerSchild h1 {
+  font-size: var(--g4);
+}
+.fehlerSchild pre {
+  white-space: pre-wrap;
+  font-size: var(--g-1);
+}
+.reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a3);
+}
+
+.einstellungen {
+  display: grid;
+  gap: var(--a5);
+}
+.einstellungen h3 {
+  font-size: var(--g1);
+  margin-bottom: var(--a2);
+}
+.einstellungen p {
+  margin-top: var(--a1);
+  color: var(--fg-2);
+  max-width: 55ch;
+}

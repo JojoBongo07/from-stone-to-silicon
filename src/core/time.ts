@@ -10,28 +10,41 @@ export function zahl(n: number, stellen = 0): string {
   return (n < 0 ? '−' : '') + grouped + (dez ? ',' + dez : '');
 }
 
-function runden(n: number): number {
-  const mag = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
-  const fine = n % mag === 0 ? n : Math.round(n / (mag / 10)) * (mag / 10);
-  return Math.round(fine);
+/**
+ * Jahreszahlen sind durchgehend astronomisch-bürgerlich: negativ = v. Chr. Ab hier abwärts ist
+ * „vor … Jahren“ die übliche und ehrlichere Angabe.
+ */
+export const VOR_GRENZE = -15_000;
+
+/** Alter in Jahren. Jenseits von 35 000 Jahren sind 2000 Jahre Versatz kleiner als jede Messunsicherheit. */
+export function alter(jahr: number): number {
+  if (jahr <= -35_000) return -jahr;
+  const a = HEUTE - jahr;
+  return a > 10_000 ? Math.round(a / 500) * 500 : a;
 }
+
+/** Zeitdauer im Dativ: „3,3 Mio. Jahren“, „71 000 Jahren“ */
+export function alterText(jahre: number): string {
+  if (jahre >= 1_000_000) {
+    const mio = jahre / 1_000_000;
+    const zehntel = Math.abs(mio * 10 - Math.round(mio * 10)) < 1e-6;
+    return `${zahl(mio, zehntel ? 1 : 2)} Mio. Jahren`;
+  }
+  return `${zahl(jahre)} Jahren`;
+}
+
+const vChr = (jahr: number): string => `${zahl(-jahr)} v. Chr.`;
 
 /** Einzelnes Jahr als Text: „vor 3,3 Mio. Jahren“, „3500 v. Chr.“, „1712“ */
 export function jahrText(jahr: number): string {
-  if (jahr <= -10_000) return `vor ${alterText(-jahr)}`;
-  if (jahr < 0) return `${-jahr} v. Chr.`;
+  if (jahr <= VOR_GRENZE) return `vor ${alterText(alter(jahr))}`;
+  if (jahr < 0) return vChr(jahr);
   if (jahr < 1000) return `${jahr} n. Chr.`;
   return String(jahr);
 }
 
-/** Zeitdauer: „3,3 Mio. Jahren“ bzw. „71 000 Jahren“ (Dativ) */
-export function alterText(jahre: number): string {
-  if (jahre >= 1_000_000) {
-    const mio = jahre / 1_000_000;
-    return `${zahl(mio, Number.isInteger(Math.round(mio * 100) / 10) || mio % 0.1 < 1e-9 ? 1 : 2)} Mio. Jahren`;
-  }
-  return `${zahl(runden(jahre))} Jahren`;
-}
+/** Wie jahrText, aber ohne das Wort „Jahren“; für Achsen */
+export const jahrAchse = (jahr: number): string => jahrText(jahr).replace(/ Jahren$/, '');
 
 type Datiert = Pick<TechCore, 'jahr' | 'bis' | 'genauigkeit'>;
 
@@ -39,25 +52,22 @@ type Datiert = Pick<TechCore, 'jahr' | 'bis' | 'genauigkeit'>;
 export function datierung(t: Datiert): string {
   const { jahr, bis, genauigkeit } = t;
   if (genauigkeit === 'spanne' && bis !== undefined) {
-    if (jahr <= -10_000 && bis <= -10_000) {
-      if (jahr <= -1_000_000 && bis <= -1_000_000)
-        return `vor ${zahl(-jahr / 1e6, 1)}–${zahl(-bis / 1e6, 1)} Mio. Jahren`;
-      return `vor ${zahl(-jahr)}–${zahl(-bis)} Jahren`;
-    }
-    if (jahr < 0 && bis < 0) return `${-jahr}–${-bis} v. Chr.`;
-    if (jahr < 0) return `${-jahr} v. Chr. – ${bis} n. Chr.`;
+    if (jahr <= -1_000_000 && bis <= -1_000_000) return `vor ${zahl(-jahr / 1e6, 1)}–${zahl(-bis / 1e6, 1)} Mio. Jahren`;
+    if (jahr <= VOR_GRENZE && bis <= VOR_GRENZE) return `vor ${zahl(alter(jahr))}–${zahl(alter(bis))} Jahren`;
+    if (jahr < 0 && bis < 0) return `${zahl(-jahr)}–${zahl(-bis)} v. Chr.`;
+    if (jahr < 0) return `${vChr(jahr)} – ${bis} n. Chr.`;
     return `${jahr}–${bis}`;
   }
   if (genauigkeit === 'genau') return jahrText(jahr);
-  if (jahr <= -10_000) return `vor etwa ${alterText(-jahr)}`;
+  if (jahr <= VOR_GRENZE) return `vor etwa ${alterText(alter(jahr))}`;
   return `um ${jahrText(jahr)}`;
 }
 
-/** Kurzform für Baumknoten und Listen: „3,3 Mio.“, „71 Tsd.“, „−3500“, „1712“ */
+/** Kurzform für Baumknoten und Listen: „3,3 Mio. J.“, „71 Tsd. J.“, „3500 v. Chr.“, „1712“ */
 export function datumKurz(jahr: number): string {
   if (jahr <= -1_000_000) return `${zahl(-jahr / 1e6, 1)} Mio. J.`;
-  if (jahr <= -10_000) return `${zahl(Math.round(-jahr / 1000))} Tsd. J.`;
-  if (jahr < 0) return `${-jahr} v. Chr.`;
+  if (jahr <= VOR_GRENZE) return `${zahl(Math.round(alter(jahr) / 1000))} Tsd. J.`;
+  if (jahr < 0) return vChr(jahr);
   if (jahr < 1000) return `${jahr} n. Chr.`;
   return String(jahr);
 }

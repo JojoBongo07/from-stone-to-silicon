@@ -1,0 +1,244 @@
+/* Der Objektträger: links das Etikett aus Kreide, rechts das Präparat */
+.traeger {
+  display: grid;
+  grid-template-columns: minmax(23rem, 31%) 1fr;
+  height: calc(100dvh - var(--kopf-h));
+  min-height: 34rem;
+  max-height: 72rem;
+}
+.etikett {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--a5);
+  padding: var(--a6) clamp(var(--a5), 2.6vw, var(--a7)) var(--a6) clamp(var(--a4), 2.2vw, var(--a6));
+}
+.etikett {
+  container-type: inline-size;
+}
+.etikett h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.etikett h1 {
+  font-size: min(15.6cqi, 5.75rem);
+  font-weight: 740;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.einleitung {
+  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+}
+.wege {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a2);
+}
+.wege > * {
+  flex: 1 1 auto;
+  padding-inline: var(--a3);
+}
+.wege > :first-child {
+  flex-basis: 100%;
+  min-height: 3.25rem;
+  font-size: var(--g1);
+}
+.bildtext {
+  margin-top: auto;
+  padding-top: var(--a4);
+  border-top: 1px solid var(--linie);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+
+.schliff {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--kernschatten);
+}
+.bild {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.schichten li {
+  position: absolute;
+  inset-block: 0;
+}
+.schichten a {
+  display: block;
+  height: 100%;
+}
+.schichten a:focus-visible {
+  outline-offset: -3px;
+}
+
+.fahne {
+  position: absolute;
+  top: clamp(1.5rem, 9%, 5rem);
+  width: 16rem;
+  transform: translateX(-50%);
+  padding: var(--a4) var(--a5) var(--a4) var(--a4);
+  clip-path: polygon(0 0, calc(100% - 1.125rem) 0, 100% 1.125rem, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.fahne i {
+  display: block;
+  width: 2.25rem;
+  height: 0.375rem;
+  margin-bottom: var(--a3);
+  background: var(--zeit);
+}
+.fahne strong {
+  display: block;
+  font-size: var(--g2);
+  font-weight: 700;
+  line-height: 1.12;
+  font-variation-settings: 'SHRP' var(--schaerfe);
+}
+.fahne span {
+  display: block;
+  margin: var(--a1) 0 var(--a3);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.fahne p {
+  font-family: var(--schrift-lese);
+  line-height: 1.45;
+}
+
+.achse {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2rem;
+  background: linear-gradient(to top, rgb(12 15 18 / 0.86), rgb(12 15 18 / 0.62));
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.achse span {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  padding: 0.4375rem 0 0 0.4375rem;
+  border-left: 1px solid rgb(228 232 229 / 0.55);
+  white-space: nowrap;
+}
+
+/* Hochkant: Das Etikett steht oben, der Bohrkern reicht in die Tiefe */
+.hochkant {
+  display: block;
+  height: auto;
+  max-height: none;
+}
+.hochkant .etikett {
+  padding: var(--a6) clamp(var(--a4), 5vw, var(--a7)) var(--a5);
+}
+.hochkant .bildtext {
+  margin-top: 0;
+}
+.hochkant .schliff {
+  height: max(56rem, 120dvh);
+}
+.hochkant .schichten li {
+  inset: auto 0;
+}
+.schichtname {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.3125rem 0.875rem 0.3125rem var(--a4);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+  clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 0.5rem, 100% 100%, 0 100%);
+}
+.schichtname b {
+  margin-right: 0.375rem;
+  font-weight: 620;
+  color: var(--fg);
+}
+
+/* Fragen */
+.fragen {
+  padding: clamp(3rem, 7vw, 6.5rem) clamp(var(--a4), 2.2vw, var(--a6)) var(--a7);
+}
+.fragen h2 {
+  font-size: var(--g4);
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+.fragen ul {
+  border-top: 1px solid var(--linie);
+}
+.fragen li a {
+  display: grid;
+  grid-template-columns: 1fr minmax(11rem, 16rem);
+  align-items: center;
+  gap: var(--a5);
+  min-height: 5rem;
+  padding: var(--a4) var(--a5) var(--a4) var(--a5);
+  border-bottom: 1px solid var(--linie);
+  text-decoration: none;
+  position: relative;
+}
+.fragen li a::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.375rem;
+  background: var(--zeit);
+  transform-origin: bottom;
+  transition: width var(--tempo) var(--bremse);
+}
+.fragen li a:hover {
+  background: var(--feld);
+}
+.fragen li a:hover::before {
+  width: 0.75rem;
+}
+.frage {
+  font-size: clamp(1.1875rem, 0.9rem + 1.1vw, 1.875rem);
+  font-weight: 420;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.ort {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  color: var(--fg-2);
+}
+.bestand {
+  margin-top: var(--a6);
+  color: var(--fg-2);
+}
+
+.fusszeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a4) var(--a7);
+  justify-content: space-between;
+  padding: var(--a5) clamp(var(--a4), 2.2vw, var(--a6)) var(--a6);
+  border-top: 1px solid var(--linie);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.fusszeile nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a3) var(--a5);
+}
+.fusszeile a {
+  padding-block: var(--a1);
+}
+@media (max-width: 47.99rem) {
+  .fragen li a {
+    grid-template-columns: 1fr;
+    gap: var(--a2);
+    padding-left: var(--a5);
+  }
+}

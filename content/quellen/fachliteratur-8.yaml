@@ -1,0 +1,49 @@
+- id: finestone-2025
+  typ: artikel
+  autoren: "Finestone, E. M.; Plummer, T. W.; Ditchfield, P. W. u. a."
+  jahr: 2025
+  titel: "Selective use of distant stone resources by the earliest Oldowan toolmakers"
+  in: "Science Advances 11(33), eadu5838"
+  doi: 10.1126/sciadv.adu5838
+- id: mcpherron-2010
+  typ: artikel
+  autoren: "McPherron, S. P.; Alemseged, Z.; Marean, C. W. u. a."
+  jahr: 2010
+  titel: "Evidence for stone-tool-assisted consumption of animal tissues before 3.39 million years ago at Dikika, Ethiopia"
+  in: "Nature 466(7308), 857-860"
+  doi: 10.1038/nature09248
+- id: de-heinzelin-1999
+  typ: artikel
+  autoren: "Heinzelin, J. D.; Clark, J. D.; White, T. u. a."
+  jahr: 1999
+  titel: "Environment and Behavior of 2.5-Million-Year-Old Bouri Hominids"
+  in: "Science 284(5414), 625-629"
+  doi: 10.1126/science.284.5414.625
+- id: marciniak-2022
+  typ: artikel
+  autoren: "Marciniak, S.; Bergey, C. M.; Silva, A. M. u. a."
+  jahr: 2022
+  titel: "An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers"
+  in: "Proceedings of the National Academy of Sciences 119(15), e2106743119"
+  doi: 10.1073/pnas.2106743119
+- id: buringh-2009
+  typ: artikel
+  autoren: "Buringh, E.; Van Zanden, J. L."
+  jahr: 2009
+  titel: "Charting the “Rise of the West”: Manuscripts and Printed Books in Europe, A Long-Term Perspective from the Sixth through Eighteenth Centuries"
+  in: "The Journal of Economic History 69(2), 409-445"
+  doi: 10.1017/s0022050709000837
+- id: pascali-2017
+  typ: artikel
+  autoren: "Pascali, L."
+  jahr: 2017
+  titel: "The Wind of Change: Maritime Technology, Trade, and Economic Development"
+  in: "American Economic Review 107(9), 2821-2854"
+  doi: 10.1257/aer.20140832
+- id: stout-2015
+  typ: artikel
+  autoren: "Stout, D.; Hecht, E.; Khreisheh, N. u. a."
+  jahr: 2015
+  titel: "Cognitive Demands of Lower Paleolithic Toolmaking"
+  in: "PLOS ONE 10(4), e0121804"
+  doi: 10.1371/journal.pone.0121804

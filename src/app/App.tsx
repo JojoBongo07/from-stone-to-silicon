@@ -1,0 +1,64 @@
+import { Suspense, useEffect, useRef, type ComponentType } from 'react';
+import { useFeldbuch } from '../core/feldbuch.ts';
+import { beiSpeicherfehler } from '../core/persist.ts';
+import { useRoute, type View } from '../core/router.ts';
+import { T, useT } from '../i18n/index.ts';
+import { Laedt, Meldungen, melde } from '../ui/index.tsx';
+import { Fehlergrenze } from './Fehlergrenze.tsx';
+import { Kopf } from './Kopf.tsx';
+import { NichtGefunden } from './NichtGefunden.tsx';
+import { Start } from '../ansichten/start/Start.tsx';
+import s from './app.module.css';
+
+const ANSICHTEN: Partial<Record<View, ComponentType>> = {
+  start: Start,
+
+
+
+
+};
+
+export function App() {
+  const route = useRoute();
+  const t = useT();
+  const haupt = useRef<HTMLElement>(null);
+  const einstellungen = useFeldbuch((z) => z.einstellungen);
+  const Ansicht = route.view === 'unbekannt' ? undefined : ANSICHTEN[route.view];
+  const adresse = `${route.view}/${route.id ?? ''}`;
+  const erste = useRef(true);
+
+  useEffect(() => {
+    const d = document.documentElement;
+    d.dataset.schrift = einstellungen.schrift;
+    d.dataset.bewegung = einstellungen.bewegung;
+  }, [einstellungen.schrift, einstellungen.bewegung]);
+
+  useEffect(() => beiSpeicherfehler(() => melde(T().fehler.speicher, 'warnung', 9000)), []);
+
+  // Seitenwechsel: Titel, Rollposition und Fokus wie bei einem echten Seitenaufruf
+  useEffect(() => {
+    const name = route.view === 'start' ? t.allgemein.untertitel : t.titel[route.view];
+    document.title = route.view === 'start' ? `${t.allgemein.marke} – ${name}` : `${name} – ${t.allgemein.marke}`;
+    if (erste.current) {
+      erste.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+    haupt.current?.focus({ preventScroll: true });
+  }, [adresse, route.view, t]);
+
+  return (
+    <>
+      <a href="#inhalt" className="sprungmarke" onClick={(e) => (e.preventDefault(), haupt.current?.focus())}>
+        {t.allgemein.zumInhalt}
+      </a>
+      <Kopf />
+      <main ref={haupt} id="inhalt" tabIndex={-1} className={s.inhalt} data-ansicht={route.view}>
+        <Fehlergrenze schluessel={adresse}>
+          <Suspense fallback={<Laedt />}>{Ansicht ? <Ansicht /> : <NichtGefunden />}</Suspense>
+        </Fehlergrenze>
+      </main>
+      <Meldungen />
+    </>
+  );
+}

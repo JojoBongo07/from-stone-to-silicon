@@ -926,13 +926,6 @@
       lat: 29.87
       lon: 31.22
       text: Stufenpyramide des Djoser.
-    - jahr: -2560
-      art: skalierung
-      ort: Gizeh, Ägypten
-      region: nordafrika
-      lat: 29.98
-      lon: 31.13
-      text: Cheops-Pyramide mit einer Basis von 230 Metern.
     - jahr: -2600
       art: erfindung
       ort: Caral, Peru
@@ -940,6 +933,13 @@
       lat: -10.89
       lon: -77.52
       text: Stufenbauten aus Stein und Netzen voller Geröll, ohne Verbindung zu Ägypten.
+    - jahr: -2560
+      art: skalierung
+      ort: Gizeh, Ägypten
+      region: nordafrika
+      lat: 29.98
+      lon: 31.13
+      text: Cheops-Pyramide mit einer Basis von 230 Metern.
   links:
     - von: kupferverhuettung
       typ: technisch

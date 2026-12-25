@@ -1,0 +1,717 @@
+# Die 17 Stationen der Reise. Reihenfolge = Reihenfolge der Schichten im Bohrkern.
+# Epochen überlappen bewusst: Sie sind Schauplätze, keine weltweiten Stufen.
+
+- id: schlag
+  von: -3300000
+  bis: -1800000
+  gamma: 110
+  titel: Erste Schläge
+  name: Frühe Homininen
+  zeitraum: vor 3,3 bis 1,8 Millionen Jahren
+  ort: Lomekwi am Turkana-See, Kenia
+  lat: 3.9
+  lon: 35.75
+  kurz: Jemand schlägt zwei Steine gegeneinander, und eine Kante entsteht, die es vorher nicht gab.
+  erzaehlung:
+    - >-
+      Das Ufer liegt noch im Schatten. Zwischen den Akazien hockt ein Wesen, das niemand von uns Mensch
+      nennen würde. Es hebt einen Basaltbrocken, so schwer wie ein neugeborenes Kind, und schlägt ihn auf
+      einen flachen Stein.
+    - >-
+      Ein Splitter springt ab, scharf wie Glas. Wofür die ersten Splitter dienten, wissen wir nicht. Aber
+      wer sie aufhob, hielt eine Kante in der Hand, die jemand gewollt hatte.
+    - >-
+      Hunderttausende Jahre später sitzen die Schläge genauer. Mit scharfen Abschlägen gelangen Homininen an
+      Fleisch und Mark. Die Formen ändern sich eine Million Jahre lang kaum. Können überlebt nur, solange
+      jemand zuschaut.
+  fundstuecke:
+    - tech: lomekwi
+      text: Grobe Kerne mit Schlagspuren, die schwersten wiegen fünfzehn Kilogramm.
+    - tech: oldowan
+      text: Ein Hammerstein, ein Kern, ein Dutzend scharfe Splitter.
+    - tech: zerlegen
+      text: Knochen mit Schnittspuren. Das Mark darin ist fast reine Energie.
+  zeitgleich: >-
+    In Shangchen in China liegen behauene Steine in 2,1 Millionen Jahre alten Schichten. Irgendjemand hat Afrika
+    früh verlassen. Knochen dieser Wanderer wurden dort bisher nicht gefunden.
+  labor: steinschlagen
+  einwand: >-
+    Die Datierung von Lomekwi ist umstritten. Einige Fachleute bezweifeln, dass die Steine ursprünglich in der
+    datierten Schicht lagen. Auf festem Boden stehen Funde ab etwa 2,6 Millionen Jahren.
+
+- id: feuer
+  von: -1800000
+  bis: -300000
+  gamma: 245
+  titel: Feuer und Faustkeil
+  name: "Altsteinzeit: Feuer"
+  zeitraum: vor 1,8 Millionen bis 300 000 Jahren
+  ort: Gesher Benot Ya’akov am Jordan, Israel
+  lat: 33.01
+  lon: 35.63
+  kurz: Die Nacht bekommt eine Mitte. Am Feuer wird gegessen, gewärmt und vermutlich erzählt.
+  erzaehlung:
+    - >-
+      Die Sonne ist weg, aber der Tag geht weiter. Am Seeufer glimmt Olivenholz, daneben garen Fische.
+      Wer hier sitzt, gehört zu Homo erectus oder einem nahen Verwandten.
+    - >-
+      In einer Hand liegt ein Faustkeil, beidseitig behauen und fast symmetrisch. Wer ihn schlägt, muss die Form
+      im Stein sehen, bevor der erste Abschlag fällt. Über eine Million Jahre lang wird dieses Gerät
+      hergestellt, vom Kap bis nach England.
+    - >-
+      Feuer hüten ist leichter als Feuer machen. In Barnham in England fanden Forschende 400 000 Jahre alte
+      Feuerstellen und dazu Pyrit, der in der Gegend nicht vorkommt. Schlägt man ihn gegen Feuerstein, gibt er
+      Funken.
+  fundstuecke:
+    - tech: faustkeil
+      text: Ein Gerät mit Plan, das in der Hand liegt wie dafür gemacht.
+    - tech: feuernutzung
+      text: Verbrannte Körner und Feuersteinsplitter verraten die Feuerstelle.
+    - tech: kochen
+      text: Gegarte Nahrung liefert mehr Energie bei weniger Kauen.
+    - tech: speer
+      text: Fichtenholz, im Feuer gehärtet oder nur sorgfältig geschabt.
+  zeitgleich: >-
+    An den Kalambo-Fällen in Sambia verbinden Menschen vor 476 000 Jahren zwei Baumstämme mit einer Kerbe. In
+    Ostasien bleiben Faustkeile selten. Vielleicht arbeitete man dort mehr mit Holz und Bambus, von denen
+    nichts blieb.
+  labor: feuer
+  einwand: >-
+    Feuer wurde kaum an einem Ort und auf einmal gezähmt. Spuren sind selten, Asche verweht. Zwischen der ältesten
+    sicheren Nutzung vor einer Million Jahren und regelmäßigen Feuerstellen klafft eine Lücke, die der nächste
+    Fund verschieben kann.
+
+- id: gefuege
+  von: -300000
+  bis: -9700
+  gamma: 335
+  titel: Zusammengesetzte Dinge
+  name: "Altsteinzeit: komplexe Werkzeuge"
+  zeitraum: vor 300 000 bis 12 000 Jahren
+  ort: Dolní Věstonice, Mähren
+  lat: 48.88
+  lon: 16.66
+  kurz: Klinge, Leim, Schaft und Faden werden zu einem Gerät, Striche werden zu Zeichen.
+  erzaehlung:
+    - >-
+      Frost liegt auf der Steppe. Vor einem Zelt aus Häuten zieht jemand einen Faden durch ein Nadelöhr. Ohne
+      genähte Kleidung wäre dieser Ort im Winter tödlich.
+    - >-
+      Der große Schritt dieser Zeit ist unscheinbar: Dinge werden zusammengesetzt. Ein Speer besteht nun aus
+      Klinge, Pech und Schaft, und jeder Teil hat seine eigene Herkunft und Herstellung. Wer so arbeitet, denkt in
+      Rezepten.
+    - >-
+      Daneben tauchen Dinge auf, die keinen Hunger stillen. Geritzter Ocker in Südafrika, Perlen in Marokko,
+      Flöten auf der Schwäbischen Alb, Handabdrücke auf Sulawesi. Sie bedeuten etwas. Was genau, können wir nicht
+      mehr fragen.
+  fundstuecke:
+    - tech: schaeftung
+      text: Drei Teile, ein Gerät. Der Hebel verlängert den Arm.
+    - tech: nadel
+      text: Ein Loch in einem Knochensplitter öffnet den Norden.
+    - tech: floete
+      text: Gänsegeierknochen mit fünf Grifflöchern.
+    - tech: bildkunst
+      text: Mammut, Löwe, Hand. Gedanken an einer Wand.
+    - tech: keramik
+      text: Kleine Tonfiguren aus einem Ofen, Jahrtausende vor dem ersten Topf Europas.
+  zeitgleich: >-
+    Vor mindestens 50 000 Jahren erreichen Menschen Australien über offenes Meer. Auf Okinawa fischt man vor
+    23 000 Jahren mit Angelhaken aus Muschelschale. In Südchina brennt man vor 20 000 Jahren Töpfe, lange vor
+    dem ersten Acker.
+  labor: steinaxt
+  einwand: >-
+    Lange galt diese Zeit als plötzliche Revolution in Europa. Funde aus Afrika zeigen: Ocker, Perlen, Klebstoff und
+    Bogen sind dort Jahrzehntausende älter. Und Neandertaler stellten Birkenpech her, bevor Homo sapiens nach
+    Europa kam.
+
+- id: saat
+  von: -12500
+  bis: -4500
+  gamma: 400
+  titel: Saat und Herd
+  name: Neolithische Revolutionen
+  zeitraum: etwa 12 500 bis 4500 v. Chr.
+  ort: Çatalhöyük, Anatolien
+  lat: 37.67
+  lon: 32.83
+  kurz: In mindestens elf Regionen der Erde beginnen Menschen unabhängig voneinander zu säen.
+  erzaehlung:
+    - >-
+      Morgendunst über dem Feld. Die Körner sitzen fest an der Ähre, bis eine Sichel kommt. Das ist neu, denn
+      wildes Getreide wirft seine Körner ab. Nur was Menschen ernteten und wieder säten, behielt sie.
+    - >-
+      Niemand hat die Landwirtschaft erfunden. Über Jahrtausende sammelten Menschen wildes Korn, säten einen
+      Teil davon aus, lagerten, jagten weiter. Irgendwann gab es kein Zurück mehr, weil es zu viele Münder
+      geworden waren.
+    - >-
+      Mit dem Acker kommen Speicher, Töpfe, Webstuhl und feste Wände. Mit ihm kommen auch Seuchen und lange
+      Arbeitstage. Die Skelette früher Bauern sind oft kleiner und kränker als die der Jäger vor ihnen.
+  fundstuecke:
+    - tech: ackerbau
+      text: Einkorn, Emmer, Gerste. Gräser, die nicht mehr ohne uns auskommen.
+    - tech: lehmziegel
+      text: Häuser Wand an Wand, betreten wurden sie über das Dach.
+    - tech: webstuhl
+      text: Gewichte aus Ton spannen die Fäden, das Tuch wächst von oben nach unten.
+    - tech: speicher
+      text: Vorrat bedeutet Sicherheit und die Frage, wem er gehört.
+    - tech: viehhaltung
+      text: Ziege, Schaf, Schwein, Rind. Fleisch, das neben dem Haus steht.
+  zeitgleich: >-
+    Am Jangtse wächst Reis, am Gelben Fluss Hirse. In Neuguinea entwässern Gräben die Beete für Taro und Bananen.
+    In Mexiko wird ein unscheinbares Wildgras zum Mais, in den Anden werden Kartoffeln entgiftet. Keine dieser
+    Gegenden wusste von der anderen.
+  labor: bewaesserung
+  einwand: >-
+    Das Wort Revolution verspricht schnellen Fortschritt. Der Wandel dauerte Jahrtausende, manche Gruppen gaben das
+    Säen wieder auf, und viele Gesellschaften lebten bis in die Neuzeit gut ohne Acker.
+
+- id: erz
+  von: -5500
+  bis: -1200
+  gamma: 455
+  titel: Erz und Zeichen
+  name: Kupfer- und Bronzezeit, frühe Hochkulturen
+  zeitraum: etwa 5500 bis 1200 v. Chr.
+  ort: Uruk, Südmesopotamien
+  lat: 31.32
+  lon: 45.64
+  kurz: Eine Stadt voller Fremder braucht Metall, Räder und ein Gedächtnis aus Ton.
+  erzaehlung:
+    - >-
+      Uruk, vor fünftausend Jahren. Boote bringen Kupfer, Holz und Stein, denn all das fehlt hier. Vorhanden sind
+      Schlamm, Schilf und Wasser. Daraus besteht die Stadt.
+    - >-
+      Ein Schreiber drückt Keile in feuchten Ton. Er dichtet nicht, er bucht: Gerste, Bier, Schafe, Namen. Erst
+      Jahrhunderte später wird jemand ein Gedicht aufschreiben.
+    - >-
+      In den Werkstätten verschmelzen Kupfer und Zinn zu einem Metall, das härter ist als beide. Das Zinn kommt
+      zum Teil aus Zentralasien. Wer Bronze will, braucht Partner, die er nie zu Gesicht bekommt.
+  fundstuecke:
+    - tech: keilschrift
+      text: Eine Quittung über Gerste, fünftausend Jahre alt.
+    - tech: rad
+      text: Das Schwierige daran war die Achse.
+    - tech: segel
+      text: Der Wind schiebt Lasten, für die es keine Ochsen gäbe.
+    - tech: bronze
+      text: Neun Teile Kupfer, ein Teil Zinn, tausend Kilometer Handel.
+    - tech: pflug
+      text: Zwei Ochsen, eine Furche, zum ersten Mal fremde Muskelkraft.
+  zeitgleich: >-
+    Im Supe-Tal in Peru stehen Pyramiden ohne Töpferei und ohne bekannte Schrift. Am Indus sind Häuser an
+    Abwasserkanäle angeschlossen. Am Jangtse schützen elf Dämme die Stadt Liangzhu vor dem Monsun.
+  labor: ofen
+  vergleich: schriften
+  einwand: >-
+    Kupferzeit und Bronzezeit sind Namen aus der Forschung über Europa und Vorderasien. In weiten Teilen
+    Afrikas folgte auf Stein direkt Eisen. In Amerika entstanden Großstädte ohne eiserne Werkzeuge.
+
+- id: eisen
+  von: -1200
+  bis: -500
+  gamma: 492
+  titel: Eisen und Alphabet
+  name: Eisenzeit
+  zeitraum: etwa 1200 bis 500 v. Chr.
+  ort: Taruga, Nok-Kultur, Nigeria
+  lat: 8.97
+  lon: 7.9
+  kurz: Eisenerz liegt fast überall. Wer den Ofen beherrscht, braucht kein Zinn aus der Ferne.
+  erzaehlung:
+    - >-
+      Seit Stunden arbeiten zwei Menschen an den Blasebälgen. Aus dem Lehmschacht schlägt eine helle Flamme.
+      Flüssig wird das Eisen darin nie. Am Boden wächst ein schwammiger Klumpen aus Metall und Schlacke, die Luppe.
+    - >-
+      Erst der Schmied macht daraus ein Werkzeug. Erhitzen, schlagen, falten, bis die Schlacke heraus ist. Eine
+      Eisenaxt ist nicht unbedingt härter als eine bronzene, aber ihr Erz liegt vor der Tür. So erreicht Metall
+      die Felder.
+    - >-
+      Etwas Ähnliches geschieht mit der Schrift. Statt vieler hundert Zeichen genügen zwei Dutzend. Händler aus
+      Byblos und Tyros tragen sie um das Mittelmeer. Lesen wird vom Beruf zur Fertigkeit.
+  fundstuecke:
+    - tech: eisen-afrika
+      text: Schachtöfen mit Tondüsen, daneben die Terrakotten der Nok-Kultur.
+    - tech: eisen
+      text: Ein Schwamm aus Metall, der erst unter dem Hammer zu Eisen wird.
+    - tech: stahl
+      text: Etwas Kohle im Eisen, dann ab ins Wasser.
+  zeitgleich: >-
+    In Persien leiten Stollen das Wasser unter der Wüste hindurch. In Lydien prägt man die ersten Münzen, in China
+    gießt man Bronzeglocken, in Mexiko meißeln Olmeken Köpfe aus Basalt. In Amazonien wird aus Asche und Abfall
+    fruchtbare schwarze Erde.
+  labor: ofen
+  einwand: >-
+    Wo Eisen zuerst verhüttet wurde, ist offen. Anatolien hat gute Belege für das zweite Jahrtausend v. Chr. Sehr
+    frühe Daten aus Westafrika und Südindien werden diskutiert, weil Holzkohle älter sein kann als der Ofen, in dem
+    sie liegt.
+
+- id: antike
+  von: -500
+  bis: 500
+  gamma: 520
+  titel: Straßen, Räder, Reiche
+  name: Antike
+  zeitraum: 500 v. Chr. bis 500 n. Chr.
+  ort: Barbegal bei Arles, Südfrankreich
+  lat: 43.7
+  lon: 4.72
+  kurz: Wasser stürzt durch sechzehn Mühlen. Ein Bach leistet die Arbeit vieler Hände.
+  erzaehlung:
+    - >-
+      Mittagshitze in Südgallien. Über eine Brücke kommt das Wasser an, teilt sich und fällt über sechzehn Räder
+      den Hang hinab. Darunter mahlen Steine Korn. Kein Mensch und kein Ochse dreht sie.
+    - >-
+      Vieles an dieser Welt ist Organisation. Straßen mit Meilensteinen, genormte Rohre, Beton nach Rezept, Kräne
+      mit Flaschenzügen. Die großen Reiche zwischen Rom und Luoyang bauen so, weil sie Heere, Korn und Steuern
+      bewegen müssen.
+    - >-
+      In Alexandria dreht sich eine Kugel durch Dampf. Vor Antikythera sinkt ein Schiff mit einem Rechenwerk aus
+      Dutzenden Zahnrädern. Beides funktioniert, und beides verändert fast nichts. Eine Idee allein genügt nicht.
+  fundstuecke:
+    - tech: wassermuehle
+      text: Das Zahnrad dreht die Bewegung um die Ecke.
+    - tech: aquaedukt
+      text: Ein paar Zentimeter Gefälle auf hundert Meter, über Berg und Tal.
+    - tech: beton
+      text: Vulkanasche, Kalk, Meerwasser. Manche Häfen halten bis heute.
+    - tech: flaschenzug
+      text: Weniger Kraft, dafür mehr Seil.
+    - tech: strasse
+      text: Unten Bruchstein, oben Pflaster, an den Seiten Gräben.
+  zeitgleich: >-
+    In China fließt Eisen aus Hochöfen, schreibt man auf Papier und zeigt ein bronzenes Gefäß Erdbeben an. In
+    Südindien reift Stahl in kleinen Tiegeln. Die Maya rechnen mit einem Zeichen für Null.
+  labor: flaschenzug
+  einwand: >-
+    Rom und Griechenland haben viel übernommen, aus Ägypten, Vorderasien, von Kelten und Etruskern. Sklaven trugen
+    einen großen Teil der Arbeit. Ob das den Bau von Maschinen bremste, ist umstritten. Wassermühlen waren
+    jedenfalls verbreiteter, als man lange dachte.
+
+- id: wege
+  von: 500
+  bis: 1400
+  gamma: 556
+  titel: Wege des Wissens
+  name: Mittelalter
+  zeitraum: 500 bis 1400
+  ort: Kaifeng, Hauptstadt der Nördlichen Song
+  lat: 34.8
+  lon: 114.35
+  kurz: Papier, Pulver, Kompass, Null. Neues entsteht zwischen den Reichen, an Straßen und in Häfen.
+  erzaehlung:
+    - >-
+      Kaifeng, um 1090. In einem Turm von zwölf Metern Höhe dreht ein Wasserrad eine Himmelskugel. Eine Hemmung hält
+      das Rad an und gibt es wieder frei, Schritt für Schritt. Die Stadt kann den Himmel ticken hören.
+    - >-
+      In Sichuan zahlt man mit Papiergeld, in der Hauptstadt druckt man Bücher von Holzplatten. In Bagdad hat
+      al-Chwarizmi mehr als zwei Jahrhunderte zuvor beschrieben, wie man mit indischen Ziffern rechnet. In Kairo lässt Ibn al-Haitham
+      Licht durch ein Loch fallen und prüft, was die Alten über das Sehen behauptet haben.
+    - >-
+      Karawanen und Dschunken befördern Verfahren ebenso wie Seide. Papier braucht von China bis Spanien rund tausend
+      Jahre. Unterwegs wird es verändert, aus Lumpen statt Bast gemacht, von Wassermühlen gestampft.
+  fundstuecke:
+    - tech: raederuhr
+      text: Eine Hemmung zerlegt die Zeit in gleiche Stücke.
+    - tech: dschunke
+      text: Schotten im Rumpf. Ein Leck versenkt nicht mehr das ganze Schiff.
+    - tech: schiesspulver
+      text: Gesucht war Unsterblichkeit, gefunden wurde ein Knall.
+    - tech: kompass
+      text: Ein Stück Eisen kennt den Norden auch bei Nebel.
+    - tech: papiergeld
+      text: Wert, der auf Vertrauen beruht und auf einem Stempel.
+  zeitgleich: >-
+    Im Hochtal von Mexiko legt man Felder im Wasser an, in den Anden knüpft man Zahlen in Schnüre. In Simbabwe
+    wachsen Mauern ohne Mörtel. Im Pazifik erreichen Doppelrumpfboote Hawaii, Rapa Nui und Neuseeland.
+  labor: linsen
+  einwand: >-
+    Der Name Mittelalter ergibt nur in Europa Sinn, als Pause zwischen zwei gefeierten Zeiten. Für Bagdad, Kaifeng,
+    Kairo oder Angkor war es keine Pause.
+
+- id: druck
+  von: 1400
+  bis: 1600
+  gamma: 604
+  titel: Druck und Ozean
+  name: Renaissance
+  zeitraum: 1400 bis 1600
+  ort: Lissabon, Portugal
+  lat: 38.7
+  lon: -9.15
+  kurz: Bewegliche Lettern und seetüchtige Schiffe verbinden Welten, die nichts voneinander wussten.
+  erzaehlung:
+    - >-
+      Lissabon, um 1500. Am Kai liegt eine Karavelle, in einer Werkstatt zieht ein Drucker den Pressbengel. Er
+      kommt aus Mähren und druckt Reiseberichte. Was Seeleute sehen, lesen bald Leute, die das Meer nie sahen.
+    - >-
+      Ein geübtes Paar an der Presse schafft an einem Tag mehr Seiten als ein Schreiber in Monaten. Jede Abschrift
+      hatte eigene Fehler. Jeder Druck hat dieselben, und so lassen sie sich finden und verbessern.
+    - >-
+      Dieselben Schiffe bringen Mais, Kartoffeln und Tomaten nach Europa. Sie tragen Pocken nach Amerika, wo Millionen
+      sterben. Und sie verschleppen Menschen. Schon 1444 wurden in Lagos an der Südküste mehr als zweihundert
+      Afrikaner an einem Tag verkauft.
+  fundstuecke:
+    - tech: buchdruck
+      text: Setzkasten, Farbballen, Presse. Neu ist, dass alle Teile zusammenpassen.
+    - tech: karavelle
+      text: Das Dreiecksegel führt gegen den Wind und damit nach Hause.
+    - tech: weltkarte
+      text: Eine Karte, auf der ein Kurs eine gerade Linie ist.
+    - tech: kolumbus-austausch
+      text: Eine Kartoffel, eine Tomate, ein Zuckerrohr. Und Unsichtbares.
+  zeitgleich: >-
+    Das Inkareich verbindet 5000 Kilometer Anden mit Straßen, Hängebrücken und Läufern. In Korea druckte man schon vor
+    Gutenbergs Geburt mit Metalllettern. In Timbuktu sammeln Gelehrte Handschriften. Zwischen 1405 und 1433
+    fahren chinesische Flotten bis nach Ostafrika.
+  labor: druckpresse
+  vergleich: handschrift-druck
+  einwand: >-
+    Entdeckt wurde Amerika nicht, es war bewohnt. Und Gutenbergs Leistung schmälert es nicht, dass bewegliche
+    Lettern in China und Korea älter sind. Eine Verbindung ist möglich, belegt ist sie nicht.
+
+- id: mass
+  von: 1600
+  bis: 1712
+  gamma: 655
+  titel: Das Maß der Dinge
+  name: Wissenschaftliche Revolution
+  zeitraum: 1600 bis 1712
+  ort: Sternwarte Greenwich, England
+  lat: 51.48
+  lon: 0.0
+  kurz: Zwei Linsen in einem Rohr genügen, und der Himmel widerspricht den Büchern.
+  erzaehlung:
+    - >-
+      Ein klarer Abend auf dem Hügel über der Themse. An der Wand schlagen zwei Uhren mit fast vier Meter langen
+      Pendeln. Am Fernrohr wird abgelesen, gerechnet, notiert. Die Fragen lauten: wie viel, wie schnell, wie genau?
+    - >-
+      Galilei richtet 1609 ein Fernrohr auf den Jupiter und sieht Monde, die nicht um die Erde kreisen. Leeuwenhoek
+      findet in einem Wassertropfen Lebewesen, die niemand erwartet hat. Beide sehen mehr, weil jemand Glas
+      schleifen konnte.
+    - >-
+      Dann ändert sich, was als Beweis gilt. Man wiederholt Versuche vor Zeugen und druckt die Ergebnisse. Wer
+      widerspricht, muss es selbst nachmessen. Das ist langsam, aber es sammelt sich an.
+  fundstuecke:
+    - tech: fernrohr
+      text: Krater auf dem Mond, Monde um den Jupiter.
+    - tech: pendeluhr
+      text: Zum ersten Mal geht eine Uhr am Tag nur Sekunden falsch.
+    - tech: mikroskop
+      text: Eine Glasperle, kleiner als eine Linse im Eintopf.
+    - tech: vakuum
+      text: Sechzehn Pferde ziehen an nichts.
+    - tech: gravitation
+      text: Derselbe Satz gilt für den Apfel und für den Mond.
+  zeitgleich: >-
+    In Kerala hatte man Pi schon um 1400 mit unendlichen Reihen berechnet. In Indien, China, dem Osmanischen Reich und
+    Westafrika schützt man Menschen mit einer Impfung aus Pockenschorf. In Peking baut man 1673 neue
+    Himmelsinstrumente aus Bronze.
+  labor: linsen
+  einwand: >-
+    Von einer Revolution sprachen erst spätere Historiker. Kopernikus benutzte mathematische Bausteine, die Gelehrte
+    in Maragha und Damaskus entwickelt hatten. Ob er ihre Schriften kannte, ist nicht geklärt.
+
+- id: dampf
+  von: 1712
+  bis: 1850
+  gamma: 705
+  titel: Dampf
+  name: Industrielle Revolution
+  zeitraum: 1712 bis 1850
+  ort: Coalbrookdale am Severn, England
+  lat: 52.64
+  lon: -2.49
+  kurz: Bisher kam Bewegung aus Muskeln, Wind und Wasser. Nun kommt sie aus Wärme.
+  erzaehlung:
+    - >-
+      Abendrot, halb vom Himmel, halb vom Hochofen. Ein Balken von der Länge eines Hauses hebt und senkt sich. Seine
+      Aufgabe ist bescheiden: Er pumpt Wasser aus einer Kohlegrube, damit man mehr Kohle fördern kann, die ihn
+      antreibt.
+    - >-
+      Aus diesem Kreis wird eine Spirale. Kohle schmilzt Eisen, Eisen wird zu Maschinen, Maschinen fördern Kohle. James
+      Watt spart drei Viertel des Brennstoffs. Bald zieht Dampf Züge und treibt Spindeln.
+    - >-
+      Die Baumwolle für diese Spindeln pflücken versklavte Menschen in Amerika. In den Fabriken von Manchester
+      arbeiten Kinder. In Indien verlieren Weber ihr Auskommen. Der Reichtum dieser Zeit hat Adressen, der Preis
+      auch.
+  fundstuecke:
+    - tech: dampfmaschine
+      text: Newcomens Maschine nutzt den Druck der Luft. Der Dampf räumt nur den Platz.
+    - tech: watt
+      text: Ein zweiter Zylinder zum Abkühlen. Der erste bleibt heiß.
+    - tech: lokomotive
+      text: Glattes Eisen auf glattem Eisen, und trotzdem zieht es.
+    - tech: jacquard
+      text: Löcher in Pappe steuern tausend Fäden.
+    - tech: batterie
+      text: Zink, Kupfer, nasse Pappe. Strom, der nicht aufhört.
+  zeitgleich: >-
+    In Japan operiert Hanaoka Seishū 1804 unter Vollnarkose. In Haiti befreien sich Versklavte und gründen einen Staat. In
+    Indien steuert ein Tausende Jahre altes Handwerk die feinsten Baumwollstoffe der Welt bei, bis Zölle und
+    Maschinengarn es verdrängen.
+  labor: dampfmaschine
+  vergleich: segel-dampf
+  einwand: >-
+    Warum gerade England? Billige Kohle und hohe Löhne, sagt eine Schule. Kolonien und Sklavenarbeit, sagt eine andere.
+    Eine Kultur des Tüftelns, sagt eine dritte. Vermutlich war es das Zusammentreffen, und es hätte auch anders
+    kommen können.
+
+- id: strom
+  von: 1850
+  bis: 1908
+  gamma: 775
+  titel: Strom
+  name: Elektrisches Zeitalter
+  zeitraum: 1850 bis 1908
+  ort: Pearl Street, New York
+  lat: 40.71
+  lon: -74.0
+  kurz: Energie wird unsichtbar, kommt aus der Wand und ist überall gleichzeitig.
+  erzaehlung:
+    - >-
+      4. September 1882, drei Uhr nachmittags. In der Pearl Street in Manhattan laufen Dampfmaschinen an, und in
+      einigen Büros der Umgebung leuchten Glühlampen. Eine Zeitung findet das Licht angenehm weich. Den Lärm der
+      Generatoren hört dort niemand.
+    - >-
+      Das eigentlich Neue ist das Netz. Kraft lässt sich an einem Ort erzeugen und an einem anderen verbrauchen. Mit
+      Wechselstrom und Transformatoren werden aus Straßenzügen Länder.
+    - >-
+      Auch Nachrichten lösen sich vom Boten. Ein Kabel durch den Atlantik verkürzt zehn Tage auf Minuten. Das Telefon
+      überträgt Stimmen, dann fällt sogar der Draht weg. Und mit Röntgens Strahlen sieht man durch die Hand hindurch.
+  fundstuecke:
+    - tech: gluehlampe
+      text: Ein Faden im Vakuum, der glüht, aber nicht verbrennt.
+    - tech: stromnetz
+      text: Kupfer unter der Straße, ein Zähler im Keller.
+    - tech: telefon
+      text: Eine Membran zittert, der Strom zittert mit.
+    - tech: automobil
+      text: Drei Räder, weniger als eine Pferdestärke, 16 Kilometer in der Stunde.
+    - tech: roentgen
+      text: Die Hand von Anna Bertha Röntgen, mit Ring.
+  zeitgleich: >-
+    In Kalkutta lässt Jagadish Chandra Bose 1895 mit unsichtbaren Wellen eine Glocke läuten. Der Saft malaiischer
+    Bäume isoliert die Seekabel. Für Reifen und Kabel wird im Kongo Kautschuk mit Gewalt eingetrieben, vermutlich
+    sterben Millionen Menschen.
+  labor: generator
+  vergleich: licht
+  einwand: >-
+    Die Geschichte vom einsamen Genie passt schlecht. An der Glühlampe arbeiteten viele, Joseph Swan führte in England
+    fast gleichzeitig eine vor. Edisons Erfindung war auch das Labor: Dutzende Fachleute mit einem gemeinsamen Ziel.
+
+- id: band
+  von: 1903
+  bis: 1945
+  gamma: 845
+  titel: Am Fließband
+  name: Zeitalter der Massenproduktion
+  zeitraum: 1903 bis 1945
+  ort: Highland Park bei Detroit, USA
+  lat: 42.41
+  lon: -83.1
+  kurz: Ein Auto in 93 Minuten. Die Arbeit kommt zum Menschen und bestimmt sein Tempo.
+  erzaehlung:
+    - >-
+      Eine Halle aus Glas und Beton. Vor jedem Arbeiter bleibt ein Fahrgestell kurz stehen, er zieht zwei Schrauben
+      an, es rollt weiter. Im Sommer 1913 dauerte die Montage noch mehr als zwölf Stunden, im Frühjahr 1914 gut
+      anderthalb.
+    - >-
+      Das Auto kostet bald so viel wie einige Monatslöhne. Doch die Arbeit ist so eintönig, dass Ford den Lohn
+      verdoppeln muss, damit die Leute bleiben. Was billig werden soll, muss gleich werden, bis hin zum
+      Handgriff.
+    - >-
+      Die Chemie macht dasselbe mit Molekülen. Aus Luft wird Dünger, aus Dünger Nahrung für Milliarden, aus derselben
+      Anlage Sprengstoff. Zwei Kriege treiben Radar, Penicillin, Düsenflug und Raketen voran. Am Ende steht über
+      Hiroshima eine Wolke.
+  fundstuecke:
+    - tech: fliessband
+      text: Eine Kette zieht das Fahrgestell, 2 Meter in der Minute.
+    - tech: flugzeug
+      text: Zwölf Sekunden, 37 Meter. Entscheidend war die Steuerung.
+    - tech: haber-bosch
+      text: Stickstoff aus der Luft, bei 200 Atmosphären.
+    - tech: penicillin
+      text: Ein Schimmelpilz auf einer vergessenen Schale.
+    - tech: elektronenroehre
+      text: Strom, der durch Leere fließt und sich steuern lässt.
+  zeitgleich: >-
+    In Japan überträgt Takayanagi Kenjiro 1926 ein Schriftzeichen auf eine Bildröhre. In Kalkutta entdeckt C. V. Raman, wie
+    Licht an Molekülen seine Farbe ändert. In Jingdezhen teilte man die Porzellanherstellung schon im 18. Jahrhundert in
+    Dutzende Handgriffe auf.
+  labor: verbrennungsmotor
+  vergleich: werkstatt-band
+  einwand: >-
+    Ford hat das Fließband nicht aus dem Nichts erfunden. Schlachthöfe in Chicago zerlegten Tiere an laufenden Ketten,
+    Waffenfabriken bauten mit austauschbaren Teilen. Neu war die Größe und die Strenge, mit der alles zusammengefügt
+    wurde.
+
+- id: rechnen
+  von: 1936
+  bis: 1971
+  gamma: 915
+  titel: Rechnende Maschinen
+  name: Computerzeitalter
+  zeitraum: 1936 bis 1971
+  ort: Moore School, Philadelphia, USA
+  lat: 39.95
+  lon: -75.19
+  kurz: Eine Maschine, die keine bestimmte Aufgabe hat, sondern jede annehmen kann.
+  erzaehlung:
+    - >-
+      Der Raum ist warm von 18 000 Röhren. Sechs Frauen stecken Kabel um, tagelang, denn das ist das Programm. Dann
+      rechnet ENIAC eine Geschossbahn schneller aus, als das Geschoss fliegt.
+    - >-
+      Kurz darauf fällt die wichtigste Entscheidung: Das Programm wandert in den Speicher, neben die Zahlen. Eine
+      Anweisung ist nun selbst etwas, womit man rechnen kann. Damit ist Software geboren.
+    - >-
+      In New Jersey drücken derweil zwei Physiker Goldkontakte auf einen Germaniumkristall. Der Transistor schaltet wie
+      eine Röhre, nur ohne Hitze. Man wird ihn verkleinern, auf Silizium drucken, vervielfachen. 1971 passen 2300 auf
+      einen Fingernagel.
+  fundstuecke:
+    - tech: computer
+      text: Dreißig Tonnen, die addieren können. Fünftausendmal pro Sekunde.
+    - tech: transistor
+      text: Ein Kristall, zwei Goldkontakte, eine aufgebogene Büroklammer.
+    - tech: ic
+      text: Mehrere Bauteile aus einem Stück, ohne Löten.
+    - tech: programmiersprache
+      text: Fast Englisch für Menschen, übersetzt von der Maschine selbst.
+    - tech: solarzelle
+      text: Derselbe Kristall, andersherum betrieben. Licht hinein, Strom heraus.
+  zeitgleich: >-
+    In Berlin rechnet Konrad Zuses Z3 schon 1941 programmgesteuert. In Kyjiw läuft 1951 der Rechner MESM, in Sydney spielt
+    CSIRAC Musik. In Mexiko und Indien vervielfachen neue Weizensorten die Ernte.
+  labor: logik
+  einwand: >-
+    Wer den ersten Computer baute, hängt davon ab, was man darunter versteht: elektronisch, frei programmierbar, mit
+    Programm im Speicher? Zuse, Atanasoff, Flowers, Eckert und Mauchly, Kilburn und Williams haben jeweils gute
+    Argumente.
+  vergleich: eniac-smartphone
+
+- id: orbit
+  von: 1957
+  bis: 2026
+  gamma: 985
+  titel: Über den Himmel hinaus
+  name: Raumfahrt
+  zeitraum: 1957 bis heute
+  ort: Baikonur, Kasachstan
+  lat: 45.92
+  lon: 63.34
+  kurz: Eine Kugel fällt um die Erde und piept. Zum ersten Mal verlässt etwas von uns die Atmosphäre und bleibt oben.
+  erzaehlung:
+    - >-
+      Steppe bis zum Horizont, davor ein Turm aus Stahl. Am 4. Oktober 1957 hebt hier eine Rakete ab. An ihrer Spitze
+      sitzt eine Kugel von 58 Zentimetern mit einem Sender. Funkamateure auf der ganzen Welt hören ihr Piepen.
+    - >-
+      1961 fliegt Juri Gagarin einmal um die Erde, 1969 stehen Menschen auf dem Mond. Der
+      Antrieb ist auch ein Wettlauf zweier Staaten mit Atomwaffen. Als er entschieden ist, bleiben die nützlichen Dinge
+      oben.
+    - >-
+      Satelliten zeigen Stürme, bevor sie kommen, tragen Gespräche und verraten jedem Telefon, wo es ist. Und Sonden
+      schicken Bilder. Auf einem davon, aufgenommen jenseits von Neptun, ist die Erde kleiner als ein Bildpunkt.
+  fundstuecke:
+    - tech: satellit
+      text: Vier Antennen, zwei Sender, drei Wochen Strom.
+    - tech: raumflug
+      text: 108 Minuten vom Start bis zur Landung.
+    - tech: mondlandung
+      text: Ein Landegerät mit Wänden, dünn wie Karton.
+    - tech: gps
+      text: Uhren im All, so genau, dass Einstein eingerechnet werden muss.
+    - tech: raumsonde
+      text: Seit 1977 unterwegs und immer noch zu hören.
+  zeitgleich: >-
+    1963 startet in Thumba in Indien die erste Rakete neben einer Dorfkirche, Teile kommen per Fahrrad. 1970 hebt vor
+    Kenia der erste Röntgensatellit ab. Er heißt Uhuru, Freiheit.
+  labor: rakete
+  einwand: >-
+    Die Raketen haben eine dunkle Herkunft. Die V2 bauten Häftlinge des Lagers Mittelbau-Dora, Tausende starben dabei. Ihr
+    Konstrukteur Wernher von Braun entwarf später die Mondrakete.
+
+- id: netz
+  von: 1969
+  bis: 2007
+  gamma: 1045
+  titel: Im Netz
+  name: Digitale Revolution
+  zeitraum: 1969 bis 2007
+  ort: CERN bei Genf, Schweiz
+  lat: 46.23
+  lon: 6.05
+  kurz: Die erste Nachricht lautet LO. Dann stürzt der Rechner ab. So beginnt das Internet.
+  erzaehlung:
+    - >-
+      29. Oktober 1969. In Los Angeles tippt ein Student LOGIN, um sich an einem Rechner in Menlo Park anzumelden. Nach dem O
+      bricht die Verbindung zusammen. Eine Stunde später klappt es.
+    - >-
+      Der Trick des Netzes ist, dass es keine Mitte hat. Jede Nachricht zerfällt in Pakete, jedes findet seinen eigenen
+      Weg, am Ziel werden sie sortiert. Zwanzig Jahre später schreibt Tim Berners-Lee am CERN einen Vorschlag, wie man
+      Dokumente darin verknüpft. Sein Chef notiert darauf: vage, aber aufregend.
+    - >-
+      Gleichzeitig zieht der Computer vom Rechenzentrum auf den Schreibtisch und in die Tasche. Glasfasern tragen Licht
+      durch die Ozeane. Aus Nachschlagen wird Suchen. Nie war mehr Wissen für mehr Menschen so schnell erreichbar, und
+      nie war es so leicht zu überwachen.
+  fundstuecke:
+    - tech: internet
+      text: Viele kleine Päckchen und keine Zentrale.
+    - tech: glasfaser
+      text: Glas, so rein, dass man durch Kilometer hindurchsehen könnte.
+    - tech: www
+      text: Ein Text, der auf andere Texte zeigt.
+    - tech: pc
+      text: Ein Computer für einen einzigen Menschen.
+    - tech: mobiltelefon
+      text: Das erste wog über ein Kilogramm und sprach eine halbe Stunde.
+  zeitgleich: >-
+    In Chile verbindet das Projekt Cybersyn 1972 Fabriken über Fernschreiber mit einem Leitstand. In Frankreich bestellen
+    Millionen Menschen mit dem Minitel, bevor es das Web gibt. In Kenia wird 2007 das Handy zur Bank.
+  labor: pakete
+  einwand: >-
+    Das Netz ist nicht für alle da. Auch heute ist mehr als ein Viertel der Menschheit offline. Und frei von Mitte ist nur
+    die Technik: Suche, Handel und Gespräche laufen über wenige Konzerne.
+
+- id: silizium
+  von: 2007
+  bis: 2026
+  gamma: 1125
+  titel: Rechnender Sand
+  name: Gegenwart und künstliche Intelligenz
+  zeitraum: 2007 bis heute
+  ort: Hsinchu, Taiwan
+  lat: 24.78
+  lon: 121.0
+  kurz: Dasselbe Element wie im ersten Splitter. Nur weiß jetzt jedes Atom, wo es hingehört.
+  erzaehlung:
+    - >-
+      Morgendämmerung über Hsinchu. In einer Halle, sauberer als jeder Operationssaal, trifft Licht auf eine Scheibe aus
+      Silizium. Es zeichnet Linien, von denen Tausende auf die Breite eines Haares passen. Drei Monate und viele hundert
+      Schritte später ist daraus ein Prozessor geworden.
+    - >-
+      In einem Smartphone treffen sich fast alle Wege dieser Reise. Glas aus Mesopotamien, Metall aus dem Ofen, Zahlen aus
+      Indien, Wellen von Hertz, Uhren im All. Je nach Zählung stecken 30 bis 70 chemische Elemente darin, geschürft auf mehreren
+      Kontinenten.
+    - >-
+      Und der Sand beginnt zu antworten. Netze aus Zahlen, trainiert an Milliarden Sätzen, schreiben Texte, falten Eiweiße
+      und irren sich mit großer Sicherheit. Was daraus wird, steht in keinem Archiv. Diese Schicht wächst noch.
+  fundstuecke:
+    - tech: smartphone
+      text: Ein Sender, eine Kamera, eine Karte, ein Rechner. Und eine Taschenlampe.
+    - tech: euv
+      text: Zinntropfen, fünfzigtausendmal in der Sekunde vom Laser getroffen.
+    - tech: sprachmodell
+      text: Eine Maschine, die das nächste Wort errät.
+    - tech: crispr
+      text: Eine Schere aus Bakterien, die liest, bevor sie schneidet.
+    - tech: pv-skalierung
+      text: Dieselbe Zelle wie 1954, vielhundertfach billiger.
+  zeitgleich: >-
+    In Kenia überweisen Millionen Menschen Geld per SMS, ohne je ein Bankkonto besessen zu haben. Im Kongo graben Menschen
+    Kobalt für Akkus, manche mit den Händen. In Ghana zerlegen andere unsere alten Geräte.
+  labor: smartphone
+  vergleich: faustkeil-smartphone
+  einwand: >-
+    Ob das Neueste auch das Wichtigste ist, lässt sich aus der Nähe schlecht beurteilen. Diese Station ist die unsicherste
+    der ganzen Reise. Vielleicht gilt in tausend Jahren etwas als Wendepunkt, das hier fehlt.

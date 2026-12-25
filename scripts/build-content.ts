@@ -58,10 +58,22 @@ function localized(content: Content, lang: string): Content {
   };
 }
 
+/** „67 800“ → schmales geschütztes Leerzeichen, „5 km“ → geschütztes Leerzeichen. */
+export function mikrotypografie(s: string): string {
+  return s
+    .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f')
+    .replace(/(\d) (?=(?:km|cm|mm|kg|g|t|m|W|V|nm|Grad|Meter|Kilometer|Zentimeter|Millimeter|Kilogramm|Gramm|Tonnen|Prozent|Mio\.|v\. Chr\.|n\. Chr\.)(?![a-zäöüß]))/g, '$1\u00a0')
+    .replace(/\b(v|n)\. Chr\./g, '$1.\u00a0Chr.');
+}
+
 function emit(content: Content, lang: string): void {
   const dir = join(OUT, lang);
   mkdirSync(dir, { recursive: true });
-  const write = (name: string, data: unknown): void => writeFileSync(join(dir, name), JSON.stringify(data));
+  const write = (name: string, data: unknown): void =>
+    writeFileSync(
+      join(dir, name),
+      JSON.stringify(data, (k, v: unknown) => (typeof v === 'string' && !/^(doi|url|isbn|id)$/.test(k) ? mikrotypografie(v) : v)),
+    );
 
   const tech: TechCore[] = content.tech
     .map((t) => ({
@@ -128,13 +140,19 @@ function emit(content: Content, lang: string): void {
     'punkte.json',
     punkte.sort((a, b) => a.jahr - b.jahr),
   );
+  // Zusatzwörter für die Suche: Orte, Stoffe, Beteiligte. Wird erst beim Öffnen der Suche geladen.
+  const suche: Record<string, string> = {};
+  for (const t of content.tech)
+    suche[t.id] = [...t.stationen.map((s) => s.ort), ...t.materialien, ...t.personen.map((p) => p.name), t.problem].join(' ');
+  write('suche.json', suche);
+
   const extra: ExtraData = { vergleiche: content.vergleiche, pfade: content.pfade };
   write('extra.json', extra);
   write('quellen.json', content.quellen);
 }
 
 try {
-  const content = loadContent();
+  const content = loadContent(process.argv.includes('--entwurf'));
   rmSync(OUT, { recursive: true, force: true });
   emit(content, 'de');
   const langDir = join(CONTENT, 'sprachen');

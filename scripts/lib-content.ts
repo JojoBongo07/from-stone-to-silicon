@@ -68,8 +68,30 @@ function parseList<T>(file: string, schema: z.ZodType<T>, problems: string[]): T
   return out;
 }
 
+/**
+ * Entfernt Verweise auf (noch) nicht vorhandene Einträge. Nur für den Entwurfsmodus
+ * (`npm run content -- --entwurf`), damit während der Redaktion gearbeitet werden kann.
+ */
+export function dropDangling(c: Content): string[] {
+  const ids = new Set(c.tech.map((t) => t.id));
+  const dropped: string[] = [];
+  const keep = (where: string, id: string): boolean => {
+    if (ids.has(id)) return true;
+    dropped.push(`${where} → ${id}`);
+    return false;
+  };
+  for (const t of c.tech) t.links = t.links.filter((l) => keep(t.id, l.von));
+  c.vergleiche = c.vergleiche.filter((v) => keep(`Vergleich ${v.id}`, v.a.tech) && keep(`Vergleich ${v.id}`, v.b.tech));
+  for (const e of c.epochen) {
+    e.fundstuecke = e.fundstuecke.filter((f) => keep(`Epoche ${e.id}`, f.tech));
+    if (e.vergleich && !c.vergleiche.some((v) => v.id === e.vergleich)) delete e.vergleich;
+  }
+  for (const w of c.pfade) w.schritte = w.schritte.filter((s) => keep(`Pfad ${w.id}`, s.tech));
+  return dropped;
+}
+
 /** Liest und validiert alle Inhalte. Wirft ContentError mit sämtlichen Fundstellen. */
-export function loadContent(): Content {
+export function loadContent(entwurf = false): Content {
   const problems: string[] = [];
   const epochen = parseList(join(CONTENT, 'epochen.yaml'), epochSchema, problems);
   const vocabRes = vocabSchema.safeParse(load(join(CONTENT, 'vokabular.yaml')));
@@ -82,6 +104,10 @@ export function loadContent(): Content {
   if (problems.length) throw new ContentError(problems);
 
   const content: Content = { epochen, vokabular: vocabRes.data!, tech, quellen, vergleiche, pfade };
+  if (entwurf) {
+    const dropped = dropDangling(content);
+    if (dropped.length) console.warn(`Entwurf: ${dropped.length} Verweise auf fehlende Einträge übersprungen`);
+  }
   const refs = checkReferences(content);
   if (refs.length) throw new ContentError(refs);
   return content;

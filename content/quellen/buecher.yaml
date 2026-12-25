@@ -209,3 +209,10 @@
   titel: "Edison's Electric Light: Biography of an Invention"
   in: "Rutgers University Press"
   isbn: "9780813511184"
+- id: mccartney-1999
+  typ: buch
+  autoren: "McCartney, S."
+  jahr: 1999
+  titel: "ENIAC: The Triumphs and Tragedies of the World's First Computer"
+  in: "Walker & Company / Berkley"
+  isbn: "9780425176443"

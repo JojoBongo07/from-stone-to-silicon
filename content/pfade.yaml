@@ -1,0 +1,166 @@
+- id: weg-zum-smartphone
+  titel: Der Weg zum Smartphone
+  frage: Was musste alles erfunden werden, bevor ein Telefon den Weg weisen kann?
+  einleitung: >-
+    Kein Einzelner hat das Smartphone erfunden. Es ist ein Treffpunkt. Dieser Pfad folgt fünfzehn der vielen Fäden, die dort
+    zusammenlaufen.
+  schritte:
+    - { tech: lomekwi, text: "Alles beginnt mit Silizium in Stein und der Absicht, ihm eine Form zu geben." }
+    - { tech: feuernutzung, text: "Ohne beherrschte Hitze gibt es weder Metall noch Glas noch Kristalle." }
+    - { tech: kupferverhuettung, text: "Kupfer leitet heute den Strom in jeder Leiterbahn." }
+    - { tech: glas, text: "Aus Perlen wurden Linsen, aus Linsen Kameras, aus Scheiben Bildschirme." }
+    - { tech: algebra, text: "Rechnen nach festen Schritten bekommt den Namen eines Gelehrten aus Choresm." }
+    - { tech: binaer, text: "Zwei Zeichen genügen für jede Zahl. Zweihundert Jahre lang ist das nur ein schöner Gedanke." }
+    - { tech: batterie, text: "Strom, der in ein Gehäuse passt." }
+    - { tech: maxwell, text: "Vier Gleichungen sagen Wellen voraus, die noch niemand gesehen hat." }
+    - { tech: funk, text: "Die Wellen tragen Nachrichten." }
+    - { tech: quantenmechanik, text: "Nun versteht man, warum manche Kristalle nur ein wenig leiten." }
+    - { tech: transistor, text: "Und baut daraus einen Schalter ohne bewegliche Teile." }
+    - { tech: fotolithografie, text: "Schalter werden gedruckt wie Bücher, Milliarden auf einmal." }
+    - { tech: lithium-ionen, text: "Der Akku wird leicht genug für die Hosentasche." }
+    - { tech: gps, text: "Uhren im All verraten den Standort." }
+    - { tech: smartphone, text: "Alles zusammen passt nun in eine Hand, so groß wie ein Faustkeil." }
+  schluss: >-
+    Von den fünfzehn Schritten war keiner auf das Smartphone gerichtet. Wer die Batterie baute, wollte einen Streit über
+    Froschschenkel gewinnen.
+
+- id: faden-zum-algorithmus
+  titel: Vom Faden zum Algorithmus
+  frage: Was hat ein Webstuhl mit Software zu tun?
+  einleitung: >-
+    Weben heißt: Faden heben oder nicht heben, tausendfach und in der richtigen Reihenfolge. Das ist näher am Programmieren, als
+    es aussieht.
+  schritte:
+    - { tech: schnur, text: "Verdrehte Fasern halten einander fest." }
+    - { tech: webstuhl, text: "Oben oder unten, das ist die ganze Entscheidung. Aus ihr entstehen alle Muster." }
+    - { tech: spinnrad, text: "Ein Rad aus Asien beschleunigt den Faden." }
+    - { tech: jacquard, text: "Loch oder kein Loch. Das Muster wird vom Menschen getrennt und auf Karten gespeichert." }
+    - { tech: analytical-engine, text: "Babbage übernimmt die Karten. Ada Lovelace schreibt, die Maschine webe algebraische Muster." }
+    - { tech: lochkarte, text: "Hollerith zählt mit Karten die Bevölkerung der USA." }
+    - { tech: turingmaschine, text: "Turing zeigt, was solche Schritt-für-Schritt-Verfahren überhaupt können." }
+    - { tech: computer, text: "Die Karten füttern nun elektronische Rechner." }
+    - { tech: programmiersprache, text: "Aus Löchern werden Wörter." }
+  schluss: >-
+    Weben war in vielen Gesellschaften Frauenarbeit. Auch die ersten Programmiererinnen am ENIAC waren Frauen. Beides wurde
+    lange übersehen.
+
+- id: feuer-zu-stahl
+  titel: Immer heißer
+  frage: Wie wurde aus einem Lagerfeuer ein Stahlwerk?
+  einleitung: >-
+    Ein Holzfeuer erreicht selten mehr als 900 Grad. Jede weitere Stufe auf der Temperaturleiter öffnete einen neuen
+    Werkstoff.
+  schritte:
+    - { tech: feuernutzung, text: "Wärme, Licht und bis zu 900 Grad." }
+    - { tech: keramik, text: "Ab etwa 600 Grad wird Ton für immer hart." }
+    - { tech: toepferofen, text: "Ein geschlossener Raum hält die Hitze und lenkt die Luft." }
+    - { tech: kupferverhuettung, text: "Bei 1085 Grad fließt Kupfer." }
+    - { tech: bronze, text: "Eine Mischung schmilzt früher und wird trotzdem härter." }
+    - { tech: eisen, text: "Eisen bleibt fest, wird aber unter dem Hammer brauchbar." }
+    - { tech: gusseisen, text: "In China läuft es flüssig aus dem Ofen, dank Kohlenstoff." }
+    - { tech: kokshochofen, text: "Kohle ersetzt den Wald." }
+    - { tech: bessemer, text: "Luft durch die Schmelze, zwanzig Minuten, und aus Roheisen ist Stahl geworden." }
+    - { tech: hochhaus, text: "Mit billigem Stahl wachsen Städte in die Höhe." }
+  schluss: >-
+    Die Leiter endet nicht beim Stahl. Silizium für Chips wird bei 1414 Grad geschmolzen, im Grunde in einem sehr sauberen
+    Töpferofen.
+
+- id: rad-zur-turbine
+  titel: Alles dreht sich
+  frage: Warum steckt in fast jeder Maschine ein Kreis?
+  einleitung: >-
+    Tiere haben keine Räder. Menschen setzten eines auf eine Achse und hörten nicht mehr damit auf.
+  schritte:
+    - { tech: spindel, text: "Ein kleines Schwungrad am Faden." }
+    - { tech: toepferscheibe, text: "Ein großes Schwungrad unter dem Ton." }
+    - { tech: rad, text: "Um die Vierteldrehung gekippt, und es rollt." }
+    - { tech: wassermuehle, text: "Nun dreht der Fluss das Rad und das Zahnrad den Stein." }
+    - { tech: windmuehle, text: "In Persien und später in Europa dreht der Wind." }
+    - { tech: watt, text: "Mit Pleuel und Schwungrad wird aus dem Auf und Ab des Dampfes eine Drehung." }
+    - { tech: generator, text: "Dreht man eine Spule am Magneten vorbei, fließt Strom." }
+    - { tech: dampfturbine, text: "Der Dampf bläst direkt auf Schaufeln, wie das Wasser auf die Mühle." }
+    - { tech: strahltriebwerk, text: "Eine Turbine, die fliegen lernt." }
+    - { tech: windrad, text: "Und die alte Windmühle kehrt zurück, mit Flügeln wie ein Flugzeug." }
+  schluss: >-
+    Fast der gesamte Strom der Welt kommt aus Dingen, die sich drehen. Die große Ausnahme liegt auf dem Dach: Eine
+    Solarzelle hat kein einziges bewegliches Teil.
+
+- id: knoten-zum-netz
+  titel: Vom Kerbholz zum Netz
+  frage: Wie lernte die Menschheit, sich außerhalb des Kopfes zu erinnern?
+  einleitung: >-
+    Gesprochene Worte sind nach Sekunden verschwunden. Jede Station dieses Pfades macht Wissen haltbarer, billiger oder
+    schneller.
+  schritte:
+    - { tech: kerbstock, text: "Eine Kerbe für ein Ding. Mehr braucht ein Gedächtnis nicht, um anzufangen." }
+    - { tech: siegel, text: "Ein Abdruck sagt: Das gehört mir." }
+    - { tech: keilschrift, text: "Zeichen halten fest, was gesprochen wird." }
+    - { tech: alphabet, text: "Dreißig Zeichen genügen, und viele können es lernen." }
+    - { tech: papier, text: "Der Beschreibstoff wird billig." }
+    - { tech: buchdruck, text: "Das Abschreiben entfällt." }
+    - { tech: telegraf, text: "Die Nachricht wird schneller als jeder Bote." }
+    - { tech: telefon, text: "Die Stimme reist mit." }
+    - { tech: internet, text: "Netze werden verbunden." }
+    - { tech: www, text: "Texte verweisen aufeinander, wie dieser." }
+  schluss: >-
+    Tontafeln aus Uruk sind nach fünftausend Jahren lesbar. Eine Festplatte hält vielleicht zehn. Schneller und billiger
+    heißt nicht dauerhafter.
+
+- id: himmel-lesen
+  titel: Den Himmel lesen
+  frage: Was hat uns der Nachthimmel beigebracht?
+  einleitung: >-
+    Lange bevor jemand dorthin flog, war der Himmel Uhr, Kompass und Rechenheft.
+  schritte:
+    - { tech: kalender, text: "Der Himmel ist berechenbar." }
+    - { tech: sexagesimal, text: "Babylonier sagen Finsternisse voraus." }
+    - { tech: antikythera, text: "Zahnräder ahmen die Planeten nach." }
+    - { tech: astrolab, text: "Der ganze Himmel, flach in der Hand." }
+    - { tech: heliozentrisch, text: "Die Erde verliert ihren Platz in der Mitte." }
+    - { tech: fernrohr, text: "Man sieht, dass es stimmt." }
+    - { tech: gravitation, text: "Und warum." }
+    - { tech: relativitaet, text: "Und wo Newton nicht ganz genau war." }
+    - { tech: satellit, text: "Nun gibt es Sterne, die wir selbst gemacht haben." }
+    - { tech: weltraumteleskop, text: "Sie blicken bis kurz nach dem Anfang zurück." }
+  schluss: >-
+    Der kürzeste Weg von der Sternbeobachtung in den Alltag führt über das GPS. Ohne Einsteins Korrekturen läge es nach einem
+    Tag um Kilometer daneben.
+
+- id: heilen
+  titel: Heilen lernen
+  frage: Seit wann hilft Medizin mehr, als sie schadet?
+  einleitung: >-
+    Lange war Heilen Erfahrung, Mut und Glück. Entscheidend wurde, dass man anfing zu zählen, wer überlebt.
+  schritte:
+    - { tech: chirurgie, text: "Fälle werden geordnet und aufgeschrieben." }
+    - { tech: krankenhaus, text: "Kranke liegen beieinander, Ärzte lernen am Bett." }
+    - { tech: anatomie, text: "Jemand schaut selbst nach, statt alten Büchern zu glauben." }
+    - { tech: variolation, text: "Eine kleine Krankheit schützt vor der großen." }
+    - { tech: pockenimpfung, text: "Und eine harmlose Verwandte schützt noch besser." }
+    - { tech: narkose, text: "Operieren ohne Schmerz." }
+    - { tech: keimtheorie, text: "Der Feind bekommt einen Namen." }
+    - { tech: penicillin, text: "Und einen Gegner." }
+    - { tech: dna, text: "Der Bauplan wird lesbar." }
+    - { tech: mrna, text: "Und lässt sich als Botschaft verschicken." }
+  schluss: >-
+    1980 erklärte die Weltgesundheitsorganisation die Pocken für ausgerottet. Es ist die einzige menschliche Krankheit, der das
+    je geschah.
+
+- id: satt-werden
+  titel: Satt werden
+  frage: Wie ernährt man erst Millionen, dann Milliarden?
+  einleitung: >-
+    Um 10 000 v. Chr. lebten wenige Millionen Menschen, heute sind es über acht Milliarden. Dazwischen liegt eine lange Reihe von
+    Erfindungen, von denen jede neue Probleme mitbrachte.
+  schritte:
+    - { tech: kochen, text: "Gegarte Nahrung gibt mehr Energie." }
+    - { tech: ackerbau, text: "Gräser werden sesshaft und wir mit ihnen." }
+    - { tech: bewaesserung, text: "Wasser kommt zum Feld, manchmal auch das Salz." }
+    - { tech: pflug, text: "Ochsen öffnen schwere Böden." }
+    - { tech: chinampa, text: "Bis zu mehreren Ernten im Jahr, mitten im See." }
+    - { tech: kolumbus-austausch, text: "Kartoffel und Mais reisen um die Welt." }
+    - { tech: konserve, text: "Nahrung überdauert den Winter und den Krieg." }
+    - { tech: haber-bosch, text: "Brot aus Luft." }
+    - { tech: gruene-revolution, text: "Kurze Halme, volle Ähren." }
+  schluss: >-
+    Rund die Hälfte der Menschheit lebt heute von Stickstoff aus Fabriken. Derselbe Stickstoff überdüngt Flüsse und Meere.

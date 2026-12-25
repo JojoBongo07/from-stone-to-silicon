@@ -148,3 +148,26 @@
   autoren: "Cuneiform Digital Library Initiative (Max-Planck-Institut für Wissenschaftsgeschichte u. a.)"
   titel: "Digitale Sammlung der Keilschrifttafeln"
   url: https://cdli.mpiwg-berlin.mpg.de/
+- id: itu-2025
+  typ: institution
+  autoren: "International Telecommunication Union"
+  jahr: 2025
+  titel: "Measuring digital development: Facts and Figures 2025"
+  url: https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/
+- id: nordhaus-1996
+  typ: buch
+  autoren: "Nordhaus, W. D."
+  jahr: 1996
+  titel: "Do Real-Output and Real-Wage Measures Capture Reality? The History of Lighting Suggests Not"
+  in: "The Economics of New Goods, University of Chicago Press / NBER, Kapitel 1"
+  url: https://www.nber.org/chapters/c6064
+- id: owid-licht
+  typ: institution
+  autoren: "Our World in Data (nach Nordhaus 1998)"
+  titel: "Hours of work required to produce 1,000 lumen-hours"
+  url: https://ourworldindata.org/grapher/hours-of-work-per-1000-lumen-hours
+- id: owid-solar
+  typ: institution
+  autoren: "Our World in Data"
+  titel: "Solar photovoltaic panel prices"
+  url: https://ourworldindata.org/grapher/solar-pv-prices

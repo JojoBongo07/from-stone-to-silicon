@@ -1,0 +1,111 @@
+- id: faustkeil-smartphone
+  titel: Zwei Dinge, die gut in der Hand liegen
+  frage: Was hat sich zwischen Faustkeil und Smartphone wirklich verändert?
+  a: { name: Faustkeil, tech: faustkeil }
+  b: { name: Smartphone, tech: smartphone }
+  zeilen:
+    - { merkmal: Länge, a: etwa 15 cm, b: etwa 15 cm, wertA: 15, wertB: 15 }
+    - { merkmal: Gewicht, a: rund 500 g, b: rund 190 g, wertA: 500, wertB: 190 }
+    - { merkmal: Rohstoffe, a: ein Stein, b: 30 bis 70 chemische Elemente, wertA: 1, wertB: 60 }
+    - { merkmal: Menschen an der Herstellung, a: einer, b: viele Tausend in Dutzenden Ländern, wertA: 1, wertB: 10000, skala: log }
+    - { merkmal: Zeit der Herstellung, a: eine halbe Stunde, b: allein der Prozessor rund drei Monate, wertA: 0.5, wertB: 2200, skala: log }
+    - { merkmal: Bauform in Gebrauch, a: über eine Million Jahre, b: seit 2007, wertA: 1400000, wertB: 19, skala: log }
+    - { merkmal: Wer kann es allein herstellen?, a: fast jeder Erwachsene der Gruppe, b: niemand auf der Welt }
+  fazit: >-
+    Das Smartphone kann unvergleichlich mehr. Doch der Faustkeil hatte eine Eigenschaft, die wir verloren haben: Wer ihn
+    benutzte, verstand ihn ganz.
+  quellen: [beyene-2013, stout-2015]
+
+- id: schriften
+  titel: Tausend Zeichen oder dreißig
+  frage: Warum setzte sich ausgerechnet die einfachste Schrift so weit durch?
+  a: { name: Keilschrift, tech: keilschrift }
+  b: { name: Alphabet, tech: alphabet }
+  zeilen:
+    - { merkmal: Zeichen, a: mehrere Hundert, b: 22 bis 30, wertA: 600, wertB: 26 }
+    - { merkmal: Lernzeit, a: Jahre in der Schreiberschule, b: Wochen bis Monate }
+    - { merkmal: Ein Zeichen steht für, a: ein Wort oder eine Silbe, b: einen Laut }
+    - { merkmal: Im Gebrauch, a: gut 3300 Jahre, b: bald 3900 Jahre und weiter, wertA: 3370, wertB: 3870 }
+    - { merkmal: Erfunden von, a: Verwaltern einer Großstadt, b: vermutlich Bergarbeitern im Ausland }
+  fazit: >-
+    Die Keilschrift war der Verwaltung angepasst, das Alphabet jedem, der sprechen kann. Dennoch schrieben Babylons
+    Astronomen noch Jahrhunderte lang in Keilen weiter. Das Bessere verdrängt das Bewährte langsam.
+  quellen: [englund-2012, goldwasser-2012, hoeflmayer-2021]
+
+- id: handschrift-druck
+  titel: Feder und Presse
+  frage: Was ändert sich, wenn Kopieren fast nichts mehr kostet?
+  a: { name: Handschrift, tech: kodex }
+  b: { name: Buchdruck, tech: buchdruck }
+  zeilen:
+    - { merkmal: Bücher in Westeuropa, a: im 15. Jahrhundert rund 5 Millionen Handschriften, b: im 16. Jahrhundert über 200 Millionen Drucke, wertA: 5, wertB: 217 }
+    - { merkmal: Seiten am Tag, a: wenige, b: über tausend, wertA: 5, wertB: 1500, skala: log }
+    - { merkmal: Fehler, a: in jeder Abschrift andere, b: in jedem Exemplar dieselben }
+    - { merkmal: Werkzeug, a: "Feder, Tinte, Pergament", b: "Lettern, Presse, Papier" }
+    - { merkmal: Änderungen, a: jederzeit möglich, b: erst in der nächsten Auflage }
+  fazit: >-
+    Der Druck machte Bücher billig und gleich. Weil alle dieselbe Seite vor sich hatten, konnte man sich über Seite 12
+    streiten, quer durch einen Kontinent.
+  quellen: [buringh-2009, eisenstein-1979]
+
+- id: segel-dampf
+  titel: Wind und Kohle
+  frage: Warum brauchte der Dampf Jahrzehnte, um das Segel zu verdrängen?
+  a: { name: Segelschiff, tech: segel }
+  b: { name: Dampfschiff, tech: dampfschiff }
+  zeilen:
+    - { merkmal: Atlantik nach Westen um 1838, a: etwa fünf Wochen, b: fünfzehn Tage, wertA: 35, wertB: 15 }
+    - { merkmal: Brennstoff, a: keiner, b: Hunderte Tonnen Kohle }
+    - { merkmal: Fahrplan, a: wenn der Wind es erlaubt, b: "fast auf den Tag genau" }
+    - { merkmal: Laderaum, a: fast der ganze Rumpf, b: geteilt mit Maschine und Kohle }
+  fazit: >-
+    Auf kurzen Strecken gewann der Dampf früh. Auf langen fraß die Kohle den Laderaum. Erst sparsamere Maschinen und der
+    Sueskanal entschieden die Sache. Neue Technik siegt Strecke für Strecke.
+  quellen: [pascali-2017]
+
+- id: licht
+  titel: Zehn Minuten Licht
+  frage: Wie lange muss man arbeiten, um lesen zu können, wenn es dunkel ist?
+  a: { name: Öllampe, tech: lampe }
+  b: { name: Kohlefadenlampe von 1883, tech: gluehlampe }
+  zeilen:
+    - { merkmal: Lichtausbeute, a: "0,06 Lumen je Watt", b: "2,6 Lumen je Watt", wertA: 0.06, wertB: 2.6, skala: log }
+    - { merkmal: Energie kommt aus, a: der Flamme selbst, b: einem Kraftwerk Straßen entfernt }
+    - { merkmal: Abgase, a: im Zimmer, b: am Schornstein des Kraftwerks }
+    - { merkmal: Löschen, a: ausblasen, b: umschalten }
+  fazit: >-
+    Eine heutige Leuchtdiode liefert über 150 Lumen je Watt. In Babylon kaufte ein Tageslohn nach einer berühmten Schätzung etwa
+    zehn Minuten vernünftiges Licht, heute genügen Bruchteile einer Sekunde Arbeit für eine Stunde.
+  quellen: [nordhaus-1996, owid-licht]
+
+- id: werkstatt-band
+  titel: Vom Bock zum Band
+  frage: Was gewinnt und was verliert, wer Arbeit in Handgriffe zerlegt?
+  a: { name: Montage am Platz, tech: automobil }
+  b: { name: Montage am Band, tech: fliessband }
+  zeilen:
+    - { merkmal: Montagezeit je Fahrgestell, a: zwölfeinhalb Stunden, b: 93 Minuten, wertA: 750, wertB: 93 }
+    - { merkmal: Preis des Modell T, a: 850 Dollar im Jahr 1908, b: 360 Dollar im Jahr 1916, wertA: 850, wertB: 360 }
+    - { merkmal: Handgriffe je Person, a: viele verschiedene, b: "einer oder zwei, den ganzen Tag" }
+    - { merkmal: Anlernzeit, a: Wochen bis Jahre, b: Stunden }
+    - { merkmal: Wer bestimmt das Tempo?, a: der Mechaniker, b: das Band }
+  fazit: >-
+    Das Band machte aus einem Luxus ein Alltagsgerät. Gleichzeitig kündigten so viele, dass Ford 1913 im Laufe eines Jahres
+    mehr als 50 000 Menschen einstellen musste, um 14 000 Stellen besetzt zu halten.
+  quellen: [hounshell-1984]
+
+- id: eniac-smartphone
+  titel: Ein Saal und eine Hosentasche
+  frage: Wie viel ENIAC steckt in einem Telefon?
+  a: { name: "ENIAC, 1945", tech: computer }
+  b: { name: "Smartphone, um 2024", tech: smartphone }
+  zeilen:
+    - { merkmal: Gewicht, a: rund 27 Tonnen, b: rund 190 Gramm, wertA: 27000, wertB: 0.19, skala: log }
+    - { merkmal: Additionen je Sekunde, a: "5000", b: viele Milliarden, wertA: 5000, wertB: 100000000000, skala: log }
+    - { merkmal: Schaltelemente, a: 18 000 Röhren, b: rund 20 Milliarden Transistoren, wertA: 18000, wertB: 20000000000, skala: log }
+    - { merkmal: Leistungsaufnahme, a: rund 150 Kilowatt, b: wenige Watt, wertA: 150000, wertB: 4, skala: log }
+    - { merkmal: Neues Programm, a: Kabel umstecken, b: antippen }
+  fazit: >-
+    Beide tun im Kern dasselbe: Sie schalten Strom an und aus. Verändert hat sich die Größe des Schalters, und mit ihr alles
+    andere.
+  quellen: [ceruzzi-1998, mccartney-1999]
