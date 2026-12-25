@@ -74,7 +74,8 @@ export interface Himmel {
   staerke?: number;
 }
 
-export function himmelStoff(h: Himmel): THREE.ShaderMaterial {
+/** `versatz` senkt den Horizont, wenn die Kamera nach unten blickt */
+export function himmelStoff(h: Himmel, versatz = 0): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
@@ -85,16 +86,17 @@ export function himmelStoff(h: Himmel): THREE.ShaderMaterial {
       sonne: { value: new THREE.Color(h.sonne ?? '#000000') },
       richtung: { value: new THREE.Vector3(...(h.richtung ?? [0, 1, 0])).normalize() },
       staerke: { value: h.staerke ?? 0 },
+      versatz: { value: versatz },
     },
     vertexShader: `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
     fragmentShader: `
-      varying vec3 vDir; uniform vec3 zenit, horizont, boden, sonne, richtung; uniform float staerke;
+      varying vec3 vDir; uniform vec3 zenit, horizont, boden, sonne, richtung; uniform float staerke, versatz;
       void main(){
         vec3 d = normalize(vDir);
-        float y = d.y;
+        float y = d.y + versatz;
         vec3 c = mix(horizont, zenit, pow(clamp(y,0.,1.), .55));
-        c = mix(c, boden, smoothstep(.02, -.18, y));
-        float s = max(dot(d, richtung), 0.);
+        c = mix(c, boden, smoothstep(.03, -.3, y));
+        float s = max(dot(normalize(vec3(d.x, y, d.z)), richtung), 0.);
         c += sonne * (pow(s, 6.) * .28 + pow(s, 48.) * .7 + pow(s, 900.) * 9.) * staerke;
         gl_FragColor = vec4(c, 1.);
         #include <tonemapping_fragment>

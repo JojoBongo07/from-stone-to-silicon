@@ -12,6 +12,7 @@ import s from './app.module.css';
 
 const ANSICHTEN: Partial<Record<View, ComponentType>> = {
   start: Start,
+  reise: lazy(() => import('../ansichten/reise/Reise.tsx')),
   baum: lazy(() => import('../ansichten/baum/Baum.tsx')),
   archiv: lazy(() => import('../ansichten/archiv/Archiv.tsx')),
 

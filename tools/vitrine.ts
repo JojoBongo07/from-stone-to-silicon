@@ -8,6 +8,8 @@ interface Fenster {
   bereit: Promise<string[]>;
   bild(id: string, w: number, h: number, typ?: string, s?: number): Promise<string | null>;
   bogen(ids: string[], w: number, h: number): Promise<string[]>;
+  /** Vorschaubild: doppelt groß gerendert und verkleinert */
+  klein(id: string, w: number, h: number): Promise<string | null>;
 }
 const canvas = document.createElement('canvas');
 document.body.append(canvas);
@@ -28,6 +30,16 @@ async function bild(id: string, w: number, h: number, typ = 'image/png', s?: num
 const f: Fenster = {
   bereit: ladeKern('de').then(() => alleTech().map((t) => t.id)),
   bild,
+  async klein(id, w, h) {
+    if (!(await bild(id, w * 2, h * 2))) return null;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const x = c.getContext('2d')!;
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(canvas, 0, 0, w, h);
+    return c.toDataURL('image/webp', 0.84);
+  },
   async bogen(ids, w, h) {
     const fehlt: string[] = [];
     const ziel = document.getElementById('b')!;

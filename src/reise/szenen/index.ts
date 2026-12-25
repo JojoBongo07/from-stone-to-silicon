@@ -1,0 +1,14 @@
+import type { EpochId } from '../../content/vocab.ts';
+import type { Szenenbau } from '../welt.ts';
+
+/** Schauplätze werden erst geladen, wenn die Reise sie erreicht. */
+const SZENEN: Partial<Record<EpochId, () => Promise<{ default: Szenenbau }>>> = {
+  schlag: () => import('./schlag.ts'),
+  feuer: () => import('./feuer.ts'),
+  saat: () => import('./saat.ts'),
+};
+export const ladeSzene = (id: EpochId): Promise<Szenenbau> => (SZENEN[id] ?? SZENEN.schlag!)().then((m) => m.default);
+/** Nachbarn im Leerlauf vorladen */
+export function ladeVor(id: EpochId | undefined): void {
+  if (id) void SZENEN[id]?.().catch(() => undefined);
+}

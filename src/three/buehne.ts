@@ -64,6 +64,18 @@ export class Buehne {
   private verloren = false;
   private angehalten = false;
 
+  /**
+   * Erstellt die Bühne einen Takt später und gibt eine Aufräumfunktion zurück. So bleibt ein
+   * Canvas brauchbar, dessen Komponente kurz ab- und wieder eingehängt wird (StrictMode).
+   */
+  static bald(canvas: HTMLCanvasElement, dann: (b: Buehne | null) => void): () => void {
+    let b: Buehne | null = null;
+    const h = setTimeout(() => dann((b = Buehne.erstelle(canvas))), 0);
+    return () => {
+      clearTimeout(h);
+      b?.entsorge();
+    };
+  }
   static erstelle(canvas: HTMLCanvasElement): Buehne | null {
     try {
       return new Buehne(canvas);

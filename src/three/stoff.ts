@@ -164,8 +164,8 @@ const MUSTER = {
     { farbe: '#e6ebee', farbe2: '#b9c8d6', farbe3: '#6c6553', rau: 0.8, relief: 0.05 },
   ),
   wasser: M(
-    `return n3(vec3(p.x*3.2+uZeit*.35,uZeit*.4,p.z*3.2))*.6+n3(vec3(p.x*8.-uZeit*.5,uZeit*.7+4.,p.z*8.+uZeit*.3))*.3;`,
-    `c=mix(c,uC2,smoothstep(.35,.7,h)); r=.06;`,
+    `return n3(vec3(p.x*3.2+uZeit*.35,uZeit*.4,p.z*4.6))*.45+n3(vec3(p.x*7.-uZeit*.5,uZeit*.7+4.,p.z*11.+uZeit*.3))*.3+n3(vec3(p.x*17.+uZeit*.6,uZeit*.9,p.z*23.))*.12;`,
+    `c=mix(c,uC2,smoothstep(.2,.85,h)*.55); r=.08;`,
     { farbe: '#21414b', farbe2: '#386a72', rau: 0.06, metall: 0.05, relief: 0.05 },
   ),
   glut: M(
