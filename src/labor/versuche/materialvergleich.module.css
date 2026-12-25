@@ -1,0 +1,92 @@
+.tafel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--g-1);
+  font-variant-numeric: tabular-nums;
+}
+.tafel th,
+.tafel td {
+  padding: 0 var(--a2) 0 0;
+  border-bottom: 1px solid var(--linie);
+  text-align: right;
+  white-space: nowrap;
+}
+.tafel thead th {
+  padding-bottom: var(--a1);
+  font-weight: 460;
+  color: var(--fg-2);
+}
+.tafel tbody th,
+.tafel thead th:first-child {
+  text-align: left;
+  font-weight: 460;
+}
+.tafel tr[data-an] th {
+  font-weight: 660;
+}
+.tafel td:nth-child(2),
+.tafel td:nth-child(3),
+.tafel th:nth-child(2),
+.tafel th:nth-child(3) {
+  width: 3.1rem;
+  padding: 0;
+  text-align: center;
+}
+.tafel button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 2.1rem;
+}
+.tafel button::before {
+  content: '';
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--fg-2);
+  background: var(--feld);
+}
+.tafel button:hover:not(:disabled)::before {
+  border-color: var(--fg);
+}
+.tafel button[aria-checked='true']::before {
+  background: var(--fg);
+  border-color: var(--fg);
+  box-shadow: inset 0 0 0 2.5px var(--feld);
+}
+.fuss {
+  margin: var(--a2) 0 0;
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.auftrag {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.auftrag li {
+  display: grid;
+  grid-template-columns: 1fr minmax(9rem, 11rem);
+  align-items: center;
+  gap: var(--a1) var(--a3);
+  padding: var(--a2) 0;
+  border-bottom: 1px solid var(--linie);
+}
+.auftrag select {
+  min-height: 2.5rem;
+  padding: 0 var(--a2);
+  border: 1px solid var(--fg-2);
+  background: var(--feld);
+  color: var(--fg);
+  font: inherit;
+}
+.auftrag p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--g0);
+  color: var(--fg-2);
+}
+.auftrag p[data-gut] {
+  color: var(--fg);
+  font-weight: 560;
+}

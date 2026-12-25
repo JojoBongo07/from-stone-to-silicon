@@ -116,3 +116,10 @@
   titel: "Ötzi: Equipment"
   in: "iceman.it"
   url: https://www.iceman.it/en/equipment/
+- id: domanski-1994
+  typ: artikel
+  autoren: "Domanski, M.; Webb, J. A.; Boland, J."
+  jahr: 1994
+  titel: "Mechanical Properties of Stone Artefact Materials and the Effect of Heat Treatment"
+  in: "Archaeometry 36(2), 177-208"
+  doi: 10.1111/j.1475-4754.1994.tb00963.x

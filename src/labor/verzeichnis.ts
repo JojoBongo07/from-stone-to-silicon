@@ -161,6 +161,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['stiel', 'schneide', 'vergleich'],
     laden: () => import('./versuche/steinaxt.tsx'),
   },
+  {
+    id: 'materialvergleich',
+    titel: 'Material\u00ADvergleich',
+    frage: 'Hart, fest oder zäh: Welcher Stoff taugt wofür?',
+    gruppe: 'hand',
+    epoche: 'erz',
+    tech: ['bronze', 'stahl', 'steintransport', 'glas', 'aluminium', 'nylon'],
+    aufgaben: ['ritzen', 'biegen', 'schmelzen', 'auftrag'],
+    laden: () => import('./versuche/materialvergleich.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

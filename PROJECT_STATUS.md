@@ -19,20 +19,21 @@ Pull Request ohne Auftrag.
 - **Fundament**: Vite, React, TypeScript, Three.js, Zustand; Inhaltspipeline YAML → geprüft → JSON
   (`npm run content`), Router, Speicher, Suche, Kopfzeile, Einstellungen, Fehlergrenze
 - **Startseite** mit Fragen als Einstieg
-- **Inhalte**: 278 Einträge, 789 Verbindungen, 737 Stationen, 659 Quellen, 17 Epochen, Vergleiche, Pfade
+- **Inhalte**: 278 Einträge, 789 Verbindungen, 737 Stationen, 670 Quellen, 17 Epochen, Vergleiche, Pfade
 - **Technologiebaum**: Anordnung je Epoche, Zoom, Filter, Suche, Pfade, Verbindung zwischen zwei Einträgen
 - **Archiv**: Liste, Filter, Schubladen, Artikelseiten
 - **Reise**: Bohrkern, Zeitleiste, Tafel mit Weltkarte und Vergleich; Szenen `schlag`, `feuer`, `saat`
-- **Werkstatt**: Rahmen, 2D-Fläche, Kurven, Werkbank. Fertig: steinschlagen, flaschenzug, dampfmaschine,
-  generator, elektromotor, verbrennungsmotor, druckpresse
+- **Werkstatt**: Rahmen, 2D-Fläche, Kurven, Werkbank und 16 Experimente: steinschlagen, steinaxt,
+  materialvergleich, flaschenzug, bewaesserung, dampfmaschine, generator, elektromotor, verbrennungsmotor,
+  druckpresse, stromkreis, logik, prozessor, smartphone, rohstoffe, lithografie. Damit sind alle im Auftrag
+  verlangten Experimente da
 - 11 Exponate mit Vorschaubildern
 
 ## Offen
 
-- Werkstatt: stromkreis (Rechenmodell da), logik, prozessor, smartphone, rohstoffe, lithografie,
-  bewaesserung, steinaxt, materialvergleich (alle im Auftrag verlangt); danach eigene: feuer, seil, weben,
-  bogen, ofen, linsen, uhr, fluegel, umlaufbahn, pakete, gps, neuron, sprachmodell, impfung, schrift,
-  telegraf. Am Ende müssen alle `labor:`-Verweise in den Inhalten existieren oder entfernt werden:
+- Werkstatt, eigene Ergänzungen: feuer, seil, weben, bogen, ofen, linsen, uhr, fluegel, umlaufbahn, pakete,
+  gps, neuron, sprachmodell, impfung, schrift, telegraf. Am Ende müssen alle `labor:`-Verweise in den
+  Inhalten existieren oder entfernt werden:
   `LABOR_VOLLSTAENDIG=1 npx vitest run tests/unit/labor-verzeichnis.test.ts`
 - Simulationsspiel „Das Tal“
 - 14 weitere Szenen der Reise, in `feuer` fehlt noch der Speer als Fundstück
@@ -43,11 +44,10 @@ Pull Request ohne Auftrag.
 
 ## Nächste konkrete Schritte
 
-1. Die verlangten Experimente fertigstellen (Muster siehe unten)
-2. „Das Tal“ bauen: reine Rechenmaschine mit Tests und Testspielern, danach Oberfläche
-3. Ansichten Karte, Feldbuch, Quellen, Über
-4. Szenen und Exponate ausbauen
-5. Prüfzyklen, E2E, Dokumentation, Einzeldatei-Fassung (`npm run build:single`)
+1. „Das Tal“ bauen: reine Rechenmaschine mit Tests und Testspielern, danach Oberfläche
+2. Ansichten Karte, Feldbuch, Quellen, Über
+3. Szenen der Reise, danach eigene Experimente und Exponate
+4. Prüfzyklen, E2E, Dokumentation, Einzeldatei-Fassung (`npm run build:single`)
 
 ### Muster für ein Experiment
 
@@ -69,5 +69,9 @@ Pull Request ohne Auftrag.
 
 - `npm run content`: fehlerfrei
 - `npx tsc --noEmit`: fehlerfrei
-- `npx vitest run`: alle Tests bestanden (Zeit, Baum, Labormodelle, Verzeichnis der Werkstatt)
-- Sichtprüfung per Browser-Automatisierung: Start, Baum, Archiv, Artikel, Reise (Desktop), sieben Experimente
+- `npx vitest run`: 105 Tests in 11 Dateien bestanden
+- Sichtprüfung per Browser-Automatisierung: Start, Baum, Archiv, Artikel, Reise (Desktop), 16 Experimente.
+  Mit echten Klicks durchgespielt sind alle Aufgaben von bewaesserung und materialvergleich sowie schneide und
+  vergleich im Steinbeil. Noch nicht über die Oberfläche gelöst: generator, elektromotor, dampfmaschine,
+  druckpresse (satz, auflage), stromkreis (reihe), logik, prozessor (zaehler, malnehmen), smartphone (akku),
+  rohstoffe (weg), steinaxt (stiel). Die Rechenmodelle dahinter sind getestet
