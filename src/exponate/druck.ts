@@ -133,7 +133,7 @@ const exponate: Record<string, Exponatbau> = {
       for (const [p, q] of [[s, [x - l * 0.55, fuss + 0.05, 0.4]], [v, [x + 0.7, fuss + 0.12, 0]], [[x + 0.02, fuss + h, 0], [x - 0.1, fuss, 0.5]], [[x + 0.02, fuss + h, 0], [x - 0.1, fuss, -0.5]]] as [V3, V3][]) b.nimm(rohr([p, q], 0.008, { seg: 5, stuecke: 1 }), 'seil');
     }
     b.nimm(segel([[-0.12, 3.02, 0], [-0.6, 2.98, 0.12], [-0.6, 3.1, 0.1], [-0.12, 3.14, 0]], [0, 0.03, 0.06], 8, 4), stoff('gewebe', { farbe: '#a23a26', farbe2: '#7c2a1b', doppelseitig: true }));
-    figur(b, [-1.35, 0.92, 0.12], 80, { groesse: 0.42, gewandfarbe: '#7c3a2a', hut: 'krempe', hutfarbe: '#3a2c22' });
+    figur(b, [-1.35, 0.92, 0.12], 80, { gewand: 'hose', groesse: 0.42, gewandfarbe: '#7c3a2a', hut: 'krempe', hutfarbe: '#3a2c22' });
     figur(b, [0.2, 0.6, 0.15], 20, { groesse: 0.4, gewand: 'hose', gewandfarbe: '#8a9a8f', hosenfarbe: '#6a5a45', haltung: 'heben' });
     schiff.add(b.fertig());
     const meer = new THREE.Mesh(tuch(5.2, 2.6, (u, v) => { const x = (u - 0.5) * 5.4, z = (0.5 - v) * 2.8; return [x, 0.3 + 0.035 * Math.sin(x * 4.2 + z * 2) + 0.025 * Math.sin(z * 7 - x * 1.5), z]; }, 90, 50), stoff('wasser', { farbe: '#33616b', farbe2: '#183840' }));

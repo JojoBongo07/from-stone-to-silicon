@@ -318,3 +318,33 @@ export function han(c: CanvasRenderingContext2D, zeichen: string, x: number, y: 
     c.stroke();
   }
 }
+
+/** Bewegliches Stück als eigene Gruppe */
+export function teil(g: THREE.Object3D, f: (b: Bau) => void, pos: V3 = [0, 0, 0]): THREE.Group {
+  const b = new Bau();
+  f(b);
+  const o = b.fertig();
+  o.position.set(...pos);
+  g.add(o);
+  return o;
+}
+export const schrift = (c: CanvasRenderingContext2D, px: number, dick = 500): void => { c.font = `${dick} ${px}px 'Geologica Variable', sans-serif`; };
+/** Bild flach auf den Boden legen */
+export const liegend = <T extends THREE.Object3D>(o: T, pos: V3, winkel = 0): T => { o.rotation.set(-Math.PI / 2, 0, (winkel * Math.PI) / 180); o.position.set(...pos); return o; };
+/** Eine leise Zeile, die zum Regler gehört und sich mit ihm ändert */
+export function aufschrift(g: THREE.Object3D, b: number, h: number, pos: V3, w: { steht?: boolean; links?: boolean; farbe?: string } = {}): (t: string) => void {
+  const s = schirm(b, h, Math.min(1400, Math.round((b / h) * 110)), { durchsichtig: true });
+  if (w.steht) s.mesh.position.set(...pos);
+  else liegend(s.mesh, pos);
+  s.mesh.userData.unberuecksichtigt = true;
+  g.add(s.mesh);
+  return (t) => s.male((c, B, H) => {
+    c.fillStyle = w.farbe ?? '#e4e8e5';
+    schrift(c, H * 0.66);
+    const br = c.measureText(t).width;
+    if (br > B * 0.98) schrift(c, (H * 0.66 * B * 0.98) / br);
+    c.textAlign = w.links ? 'left' : 'center';
+    c.textBaseline = 'middle';
+    c.fillText(t, w.links ? 0 : B / 2, H * 0.54);
+  });
+}

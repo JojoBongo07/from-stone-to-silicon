@@ -5,7 +5,7 @@ import { zufall, zwischen } from '../core/zufall.ts';
 import { Bau, dreh, extr, gefaess, kasten, kreis, kugel, kurve, quader, ring, rohr, rundeck, strang, tuch, unruhe, zahnrad, zyl, type P2, type V3 } from '../three/kit.ts';
 import { flamme } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
-import { altern, bogen, buch, schirm, zeilen, type Maler } from './teile.ts';
+import { altern, bogen, buch, liegend, schirm, schrift, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 const holz = (f = '#8c6a45', f2 = '#553c25') => stoff('holz', { farbe: f, farbe2: f2 });
@@ -13,8 +13,6 @@ const messing = () => stoff('metall', { farbe: '#d2a75a', farbe2: '#94703a', p: 
 const klar = (f = '#d6e6e2', d = 0.24) => stoff('glas', { farbe: f, deckkraft: d, doppelseitig: true });
 const quecksilber = () => stoff('metall', { farbe: '#c4c9cc', rau: 0.12, metall: 0.85 });
 const G = Math.PI / 180;
-const schrift = (c: CanvasRenderingContext2D, px: number, dick = 500): void => { c.font = `${dick} ${px}px 'Geologica Variable', sans-serif`; };
-const liegend = (o: THREE.Mesh, pos: V3, dreh_ = 0): THREE.Mesh => { o.rotation.set(-Math.PI / 2, 0, dreh_ * G); o.position.set(...pos); return o; };
 
 const exponate: Record<string, Exponatbau> = {
   fernrohr: () => {
