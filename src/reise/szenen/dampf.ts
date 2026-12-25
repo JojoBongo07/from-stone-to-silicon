@@ -442,6 +442,7 @@ const bau: Szenenbau = (u) => {
   g.add(gras(gel.streuung(n, 7, (x, q, yy) => hof(x, q) < 0.1 && gleis(x, q) > 1.7 && yy > 0.1), 0.42, '#5f6b34', '#b39a58', { wind: 0.13 }));
   g.add(streu(feldstein(0.13, 5), stoff('stein', { farbe: '#6d655c', farbe2: '#4d4640' }), gel.streuung(60, 5, (x, q, yy) => yy > 0.1 && gleis(x, q) > 1.3), { mass: [0.4, 1.6] }));
 
+  const lokort: V3 = GL.welt([-4.8, 2.7, 0.3]);
   return {
     gruppe: g,
     mass: 10 / r,
@@ -450,7 +451,7 @@ const bau: Szenenbau = (u) => {
     umgebung: 0.95,
     belichtung: 1.04,
     kamera: { azimut: 0.08, hoehe: 0.36, abstand: 24, ziel: [0, 3.6, -0.6] },
-    punkte: { dampfmaschine: N.welt([AX, AY + 0.5, 0.4]), watt: A.welt([BX + 0.8, 3.0, 0.6]), lokomotive: GL.welt([-6.6, 2.6, 0.3]), jacquard: J.welt([0, 3.4, 0.6]), batterie: V.welt([-0.35, 1.9, 0]) },
+    punkte: { dampfmaschine: N.welt([AX, AY + 0.5, 0.4]), watt: A.welt([BX + 0.8, 3.0, 0.6]), lokomotive: lokort, jacquard: J.welt([0, 3.4, 0.6]), batterie: V.welt([-0.35, 1.9, 0]) },
     takt: (_dt, t) => {
       // Newcomen: rund zwölf Hübe in der Minute; der Kraftschlag geht schneller als der Rückweg
       const k = (t % 5) / 5, hub = k < 0.38 ? Math.cos((k / 0.38) * Math.PI) : -Math.cos(((k - 0.38) / 0.62) * Math.PI), w = 0.19 * hub;
@@ -484,6 +485,7 @@ const bau: Szenenbau = (u) => {
       // Der Zug fährt hin und her
       const fahrt = -4.4 + 4.2 * Math.sin(t * 0.16), rw = -fahrt / RR;
       lok.position.x = fahrt - 0.4;
+      GL.welt([fahrt - 0.4, 2.7, 0.3]).forEach((v, i) => (lokort[i] = v));
       for (const o of raeder) o.rotation.z = rw;
       for (const o of wagen) o.rotation.z = -fahrt / 0.31;
       schwung.rotation.z = rw * 1.3;

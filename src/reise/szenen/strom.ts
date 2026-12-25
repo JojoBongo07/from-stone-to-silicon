@@ -12,10 +12,10 @@ const bau: Szenenbau = (u) => {
   const g = new THREE.Group();
   const r = 20;
   // Der Graben mit den Leitungen liegt in der Fahrbahn
-  const GX0 = -9.4, GX1 = -1.6, GZ0 = 7.7, GZ1 = 9.1, T0 = -0.9;
+  const GX0 = -9.4, GX1 = -1.6, GZ0 = 7.7, GZ1 = 9.9, T0 = -0.9;
   const gel = new Gelaende(r, () => T0);
   g.add(gel.flaeche(stoff('erde', { farbe: '#6d5a47', farbe2: '#57483a', farbe3: '#7d6a53', skala: 0.9 }), () => 0, 40));
-  g.add(gel.rand(randStoff('#6a5747', '#4a3f38', '#33424f'), 1.8));
+  g.add(gel.rand(randStoff('#6a5747', '#4a3f38', '#33424f'), 2.7));
 
   const b = new Bau(), W = new Platz(b, [0, 0, 0]);
   const pflaster = stoff('mauer', { farbe: '#6b6c70', farbe2: '#55565b', farbe3: '#7f8085', p: [0.34, 0.2, 0.025, 0] });
@@ -44,12 +44,13 @@ const bau: Szenenbau = (u) => {
   const GM = (GX0 + GX1) / 2, GL = GX1 - GX0;
   for (const q of [GZ0 + 0.04, GZ1 - 0.04]) W.nimm(quader(GL, 0.95, 0.07, 'x'), planke, [GM, -0.44, q]);
   for (let x = GX0 + 0.6; x < GX1; x += 1.9) for (const q of [GZ0 + 0.12, GZ1 - 0.12]) W.nimm(quader(0.12, 1.1, 0.1, 'y'), 'holz', [x, -0.4, q]);
-  for (const q of [8.15, 8.62]) {
-    W.nimm(lege(huelse(0.115, 0.14, 4.1), [0, 0, 0], [0, 0, 90]), 'eisen', [GX0 + 2.0, -0.62, q]).nimm(lege(huelse(0.115, 0.14, 1.4), [0, 0, 0], [0, 0, 90]), 'eisen', [GX1 - 0.6, -0.62, q]);
-    for (const s of [-1, 1]) W.nimm(stab([GX0 - 0.2, -0.62 + s * 0.045, q], [GX1 + 0.3, -0.62 + s * 0.045, q], 0.034, 10), 'kupferNeu');
-    for (const x of [-5.1, -4.2, -3.3]) W.nimm(lege(zyl(0.11, 0.11, 0.05, 16), [0, 0, 0], [0, 0, 90]), 'holzHell', [x, -0.62, q]);
+  for (const q of [8.1, 8.6]) {
+    W.nimm(lege(huelse(0.115, 0.14, 4.1), [0, 0, 0], [0, 0, 90]), 'eisen', [GX0 + 2.0, -0.36, q]).nimm(lege(huelse(0.115, 0.14, 1.4), [0, 0, 0], [0, 0, 90]), 'eisen', [GX1 - 0.6, -0.36, q]);
+    for (const s of [-1, 1]) W.nimm(stab([GX0 - 0.2, -0.36 + s * 0.045, q], [GX1 + 0.3, -0.36 + s * 0.045, q], 0.034, 10), 'kupferNeu');
+    for (const x of [GX0 + 0.9, GX0 + 3.6, GX1 - 1.0]) W.nimm(quader(0.16, 0.4, 0.4, 'y'), 'holz', [x, -0.7, q]);
+    for (const x of [-5.1, -4.2, -3.3]) W.nimm(lege(zyl(0.11, 0.11, 0.05, 16), [0, 0, 0], [0, 0, 90]), 'holzHell', [x, -0.36, q]);
   }
-  W.nimm(dreh([[0.42, 0], [0.42, 0.34], [0.36, 0.4], [0, 0.4]], 24), 'guss', [-8.4, -0.84, 8.4]);
+  W.nimm(dreh([[0.42, 0], [0.42, 0.34], [0.36, 0.4], [0, 0.4]], 24), 'guss', [-8.0, -0.72, 8.35]);
   // Dieselben Rohre, wo die Straße am Rand der Scheibe abgeschnitten ist
   for (const s of [-1, 1]) for (const [q, y0, R, st] of [[8.15, -0.62, 0.15, 'eisen'], [8.62, -0.62, 0.15, 'eisen'], [10.4, -0.75, 0.26, 'ton'], [6.4, -0.6, 0.12, 'guss']] as const) {
     const x = s * Math.sqrt((r + 0.1) ** 2 - q * q);
@@ -57,12 +58,12 @@ const bau: Szenenbau = (u) => {
     if (st === 'eisen') W.nimm(lege(zyl(R * 0.3, R * 0.3, 0.72, 12), [0, 0, 0], [0, 0, 90]), 'kupferNeu', [x - s * 0.18, y0 + 0.045, q]).nimm(lege(zyl(R * 0.3, R * 0.3, 0.72, 12), [0, 0, 0], [0, 0, 90]), 'kupferNeu', [x - s * 0.18, y0 - 0.045, q]);
   }
   // Arbeiter im Graben, Erdhaufen, Kabeltrommel, Laterne
-  mensch([-6.8, -0.86, 8.4], 90, { haltung: 'buecken', gewandfarbe: '#5a6470', hut: null });
-  mensch([-3.0, -0.86, 8.4], -90, { haltung: 'arbeiten', gewandfarbe: '#6a5a44' });
-  mensch([-5.0, 0.0, 9.9], 200, { haltung: 'tragen', gewandfarbe: '#4a5058' });
-  W.nimm(lege(huelse(0.115, 0.14, 2.6), [0, 0, 0], [0, 0, 90]), 'eisen', [-4.9, 0.98, 9.6]);
-  for (let i = 0; i < 5; i++) W.nimm(lege(huelse(0.115, 0.14, 4.2), [0, 0, 0], [0, 0, 90]), 'eisen', [-7.4 + (i % 2) * 0.1, 0.16 + Math.floor(i / 3) * 0.25, 10.4 + (i % 3) * 0.3 + Math.floor(i / 3) * 0.14]);
-  W.nimm(dreh([[0, 0.6], [0.7, 0.42], [1.25, 0.16], [1.5, 0]].reverse() as [number, number][], 22), stoff('erde', { farbe: '#6d5a47', farbe2: '#57483a' }), [-10.9, 0, 8.4]);
+  mensch([-6.5, -0.86, 9.3], 176, { haltung: 'buecken', gewandfarbe: '#5a6470', hut: null });
+  mensch([-2.6, -0.86, 9.3], 200, { haltung: 'arbeiten', gewandfarbe: '#6a5a44' });
+  mensch([-4.4, 0.0, 6.9], 10, { haltung: 'tragen', gewandfarbe: '#4a5058' });
+  W.nimm(lege(huelse(0.115, 0.14, 2.6), [0, 0, 0], [0, 0, 90]), 'eisen', [-4.4, 0.98, 7.25]);
+  for (let i = 0; i < 5; i++) W.nimm(lege(huelse(0.115, 0.14, 4.2), [0, 0, 0], [0, 0, 90]), 'eisen', [-7.0 + (i % 2) * 0.1, 0.16 + Math.floor(i / 3) * 0.25, 10.9 + (i % 3) * 0.3 + Math.floor(i / 3) * 0.14]);
+  W.nimm(dreh([[0, 0.6], [0.7, 0.42], [1.25, 0.16], [1.5, 0]].reverse() as [number, number][], 22), stoff('erde', { farbe: '#6d5a47', farbe2: '#57483a' }), [-11.2, 0, 8.7]);
 
   /* ---------------------------------------------------------------- Kraftwerk, vorn aufgeschnitten */
   const K = new Platz(b, [-9.4, 0.14, -2.4]), KB = 12.4, KT = 8.2, E1 = 3.3, E2 = 7.6, E3 = 10.7;
@@ -288,7 +289,7 @@ const bau: Szenenbau = (u) => {
   g.add(wagen);
 
   /* ---------------------------------------------------------------- Telegrafenmasten, Laternen, Menschen */
-  const maste = ([-15.4, -5.2, 5.6, 15.2] as const).map((x): Platz => new Platz(b, [x, 0.14, 13.4]));
+  const maste = ([-14.8, 0.2, 15.0] as const).map((x): Platz => new Platz(b, [x, 0.14, 13.0]));
   for (const P of maste) {
     P.nimm(stab([0, 0, 0], [0, 8.6, 0], 0.13, 12), 'holzDunkel');
     for (let i = 0; i < 5; i++) {
@@ -299,30 +300,30 @@ const bau: Szenenbau = (u) => {
   const draehte: ReturnType<typeof stab>[] = [];
   const linie = (a: V3, c: V3, tief: number): void => {
     const n = u.stufe === 'niedrig' ? 5 : 9, p = (t: number): V3 => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t - tief * 4 * t * (1 - t), a[2] + (c[2] - a[2]) * t];
-    for (let i = 0; i < n; i++) draehte.push(stab(p(i / n), p((i + 1) / n), 0.011, 3));
+    for (let i = 0; i < n; i++) draehte.push(stab(p(i / n), p((i + 1) / n), 0.0075, 3));
   };
-  for (let m = 0; m < 3; m++) for (let i = 0; i < 5; i++) for (let k = 0; k < 6; k += u.stufe === 'niedrig' ? 3 : 1) linie(maste[m]!.welt([0, 8.36 - i * 0.5, -1 + k * 0.4]), maste[m + 1]!.welt([0, 8.36 - i * 0.5, -1 + k * 0.4]), 0.42 + 0.05 * ((i * 3 + k) % 4));
-  for (let k = 0; k < 6; k++) linie(maste[2]!.welt([0, 8.36 - (k % 3) * 0.5, -1]), H.welt([RX - 2 + k * 0.5, HH + 0.4, HT / 2 + 0.2]), 0.5);
+  for (let m = 0; m < 2; m++) for (let i = 0; i < 5; i++) for (let k = 0; k < 6; k += u.stufe === 'niedrig' ? 3 : 1) linie(maste[m]!.welt([0, 8.36 - i * 0.5, -1 + k * 0.4]), maste[m + 1]!.welt([0, 8.36 - i * 0.5, -1 + k * 0.4]), 0.6 + 0.06 * ((i * 3 + k) % 4));
+  for (let k = 0; k < 6; k++) linie(maste[1]!.welt([0, 8.36 - (k % 3) * 0.5, -1]), H.welt([RX - 2 + k * 0.5, HH + 0.4, HT / 2 + 0.2]), 0.5);
   b.nimm(verbinde(draehte), stoff('glatt', { farbe: '#15171c', rau: 0.7 }));
   const laterne = (x: number, q: number): void => {
     const P = new Platz(b, [x, 0.14, q]);
     P.nimm(dreh([[0.16, 0], [0.1, 0.3], [0.05, 0.5], [0.045, 2.7], [0.1, 2.8], [0, 2.8]], 12), eisen).nimm(dreh([[0.1, 0], [0.19, 0.5], [0.19, 0.52], [0, 0.52]], 6), stoff('glatt', { farbe: '#3a2f22', glut: '#ffb35c', glutstaerke: 2.6 }), [0, 2.8, 0]).nimm(dreh([[0.24, 0], [0.06, 0.2], [0, 0.32]], 6), eisen, [0, 3.32, 0]);
   };
-  for (const [x, q] of [[-11.8, 13.0], [0.4, 13.0], [10.2, 13.0], [16.2, 4.0]] as const) laterne(x, q);
-  const pf = new Platz(b, [8.2, 0, 10.6], 184);
+  for (const [x, q] of [[-10.4, 13.0], [2.4, 13.0], [10.6, 13.0], [16.2, 4.0]] as const) laterne(x, q);
+  const pf = new Platz(b, [-13.2, 0, 5.9], -4);
   karren(pf, { r: 0.6, b: 1.9, t: 1.1, rad: 'speiche', st: 'holzDunkel' });
-  tier(b, 'pferd', pf.welt([2.7, 0, 0]), 184, { mass: 0.95, farbe: '#4a3426', schritt: 0.7 });
+  tier(b, 'pferd', pf.welt([2.7, 0, 0]), -4, { mass: 0.95, farbe: '#4a3426', schritt: 0.7 });
   for (let i = 0; i < 4; i++) fass(pf, [-0.55 + (i % 2) * 0.62, 0.95, -0.26 + Math.floor(i / 2) * 0.52], 0.56);
-  mensch(pf.welt([1.2, 0, 1.0]), 250, { haltung: 'gehen' });
+  mensch(pf.welt([1.2, 0, 1.0]), 70, { haltung: 'gehen' });
   for (const [x, q, d, l] of [[-8.6, 3.3, 20, 1], [-7.7, 3.4, -30, 0], [6.6, 14.6, 200, 1], [7.4, 14.9, 160, 0], [-1.2, 15.2, 90, 0], [12.8, 3.2, -40, 1], [-14.2, 14.9, 120, 0], [-2.0, 11.4, 30, 0]] as const) mensch([x, q > 12.4 || q < 4.4 ? 0.14 : 0, q], d, { haltung: d === 90 || d === 120 ? 'gehen' : 'stehen', gewand: l ? 'lang' : 'hose' });
   // Zeitungsjunge mit Stapel
   mensch([-3.4, 0.14, 14.6], 160, { haltung: 'heben', groesse: 1.32, gewandfarbe: '#57504a' });
-  for (let i = 0; i < 2; i++) b.nimm(kasten(0.4, 0.3, 0.3, 0.01), 'papier', [-2.8 + i * 0.5, 0.3, 14.9], [0, i * 20, 0]);
+  for (let i = 0; i < 2; i++) b.nimm(kasten(0.36, 0.2, 0.28, 0.01), stoff('papier', { farbe: '#9c9484', farbe2: '#857d6e' }), [-2.8 + i * 0.5, 0.24, 14.9], [0, i * 20, 0]);
   b.nimm(kiste(0.8, 0.5, 0.5), 'holzHell', [-9.6, 0.25, 11.6], [0, 12, 0]);
   g.add(b.fertig());
 
-  const lampen: THREE.PointLight[] = [];
-  for (const [p, f, k] of [[K.welt([0, E1 + 3.4, 3.4]), '#ffc070', 60], [K.welt([3.0, E2 + 2.0, 1.6]), '#ffbd68', 30], [H.welt([RX, y2 + 2.2, 1.6]), '#ffc070', 34], [H.welt([RX, y1 + 2.4, 1.6]), '#ffc070', 26], [[0.4, 3.0, 13.0], '#ffab58', 16]] as const) {
+  const auto: V3 = [5.2, 1.9, 7.4], lampen: THREE.PointLight[] = [];
+  for (const [p, f, k] of [[K.welt([0, E1 + 3.4, 3.4]), '#ffc070', 60], [K.welt([3.0, E2 + 2.0, 1.6]), '#ffbd68', 30], [H.welt([RX, y2 + 2.2, 1.6]), '#ffc070', 34], [H.welt([RX, y1 + 2.4, 1.6]), '#ffc070', 26], [[2.4, 3.0, 13.0], '#ffab58', 16]] as const) {
     const l = new THREE.PointLight(f, k, 0, 2);
     l.position.set(...(p as V3));
     l.userData.voll = k;
@@ -342,7 +343,7 @@ const bau: Szenenbau = (u) => {
     belichtung: 1.12,
     sterne: sterne(300, 380),
     kamera: { azimut: 0.06, hoehe: 0.33, abstand: 23.5, ziel: [0.6, 5.0, 0.4] },
-    punkte: { gluehlampe: K.welt([3.1, E2 + 2.1, -0.7]), stromnetz: [-4.2, -0.4, 8.4], telefon: H.welt([TE[0], TE[1] + 0.5, TE[2] + 0.3]), automobil: [5.2, 1.7, 7.4], roentgen: H.welt([RX - 1.75, y3 + 1.9, -HT / 2 + 0.4]) },
+    punkte: { gluehlampe: K.welt([3.1, E2 + 2.1, -0.7]), stromnetz: [-4.6, -0.2, 8.35], telefon: H.welt([TE[0], TE[1] + 0.5, TE[2] + 0.3]), automobil: auto, roentgen: H.welt([RX - 1.75, y3 + 1.9, -HT / 2 + 0.4]) },
     takt: (_dt, t) => {
       // Alle vierzig Sekunden gehen die Lampen aus und wieder an, wie am ersten Abend
       const k = t % 40, an = stufe(1.6, 6, k) * stufe(40, 38.8, k);
@@ -363,6 +364,8 @@ const bau: Szenenbau = (u) => {
       const f = 3.6 + 7.4 * Math.sin(t * 0.11), d = Math.cos(t * 0.11) >= 0 ? 1 : -1;
       wagen.position.set(f + 2, 0, d > 0 ? 7.6 : 5.8);
       wagen.rotation.y += (((d > 0 ? 0 : Math.PI) - wagen.rotation.y) * 0.06);
+      auto[0] = f + 2.2;
+      auto[2] = wagen.position.z;
       rv.rotation.z = (-f * d) / 0.365;
       for (const o of rh) o.rotation.z = (-f * d) / 0.56;
       flieg.rotation.y = t * 9;
