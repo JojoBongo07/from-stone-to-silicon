@@ -1,3 +1,4 @@
+import { klemme } from '../core/zahlen.ts';
 import * as THREE from 'three';
 import { ruhe } from '../app/umwelt.ts';
 import { useFeldbuch } from '../core/feldbuch.ts';
@@ -232,8 +233,9 @@ export function raeumeAb(o: THREE.Object3D): void {
 /** Weiche Annäherung, unabhängig von der Bildrate */
 export const daempfe = (von: number, nach: number, tempo: number, dt: number): number =>
   nach + (von - nach) * Math.exp(-tempo * dt);
-export const klemme = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
+
 export const sanft = (x: number): number => {
   const t = klemme(x);
   return t * t * (3 - 2 * t);
 };
+export { klemme };

@@ -181,6 +181,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['wege', 'ausfall', 'gespraech', 'groesse'],
     laden: () => import('./versuche/pakete.tsx'),
   },
+  {
+    id: 'ofen',
+    titel: 'Vom Stein zum Metall',
+    frage: 'Warum lernte man Kupfer Jahrtausende früher zu gewinnen als Eisen?',
+    gruppe: 'erde',
+    epoche: 'erz',
+    tech: ['kupferverhuettung', 'eisen', 'eisen-afrika', 'gusseisen', 'kokshochofen'],
+    aufgaben: ['kupfer', 'wind', 'luppe', 'guss'],
+    laden: () => import('./versuche/ofen.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

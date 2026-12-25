@@ -1,0 +1,17 @@
+.karte {
+  width: 100%;
+  font-family: var(--schrift-anzeige);
+}
+.metall {
+  fill: var(--fg);
+  opacity: 0.09;
+}
+.gut {
+  fill: var(--fg);
+  opacity: 0.13;
+}
+.fremd {
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-dasharray: 3 4;
+}
