@@ -191,7 +191,8 @@ export interface Steinfarbe {
   wellen: number;
 }
 export const STEINE = {
-  feuerstein: { kern: '#3a3c3f', kern2: '#6d6a64', rinde: '#d9d2bf', rinde2: '#b8ab8c', rau: 0.3, wellen: 1 },
+  feuerstein: { kern: '#3a3c3f', kern2: '#6d6a64', rinde: '#dcd8cc', rinde2: '#b9b09c', rau: 0.3, wellen: 1 },
+  grau: { kern: '#6b6c6c', kern2: '#a09a8d', rinde: '#dfdbcf', rinde2: '#beb5a1', rau: 0.3, wellen: 1.15 },
   patina: { kern: '#94794f', kern2: '#c4aa77', rinde: '#ddd2b6', rinde2: '#b9a67d', rau: 0.42, wellen: 0.9 },
   honig: { kern: '#8a5a2c', kern2: '#c79a58', rinde: '#e0d6bd', rinde2: '#c3ae82', rau: 0.28, wellen: 1 },
   basalt: { kern: '#4d5053', kern2: '#6a6b69', rinde: '#776a5b', rinde2: '#5b5147', rau: 0.72, wellen: 0.35 },
@@ -271,9 +272,9 @@ function steinStoff(k: Koerper, farbe: Steinfarbe, opt: { bis?: number; innen?: 
             n=normalize(cross(du*kugel(s,du)-P, dv*kugel(s,dv)-P)); if(dot(n,d)<0.) n=-n;
             #endif
             float k1=n3(P*34.), k2=n3(P*11.);
-            n=normalize(n+(vec3(n3(P*26.+1.),n3(P*26.+9.),n3(P*26.+17.))-.5)*(blank?.12:.42));
+            n=normalize(n+(vec3(n3(P*26.+1.),n3(P*26.+9.),n3(P*26.+17.))-.5)*(blank?.12:.24));
             if(blank){ c=mix(c,uKern2,smoothstep(.38,.74,kn)*.85); }
-            else { c=mix(uR1,uR2,smoothstep(.35,.7,k2*.7+kn*.4)); c*=.82+.3*k1; r=.95; }
+            else { c=mix(uR1,uR2,smoothstep(.35,.7,k2*.7+kn*.4)); c*=.9+.16*k1; r=.95; }
             c=mix(c,diffuseColor.rgb*.8+.1,grat*.4);
           } else {
             n=normalize(s.xyz-P);
@@ -615,7 +616,7 @@ export function zweiseitig(
     const r = k.rand(phi) * 0.996;
     const e = V(Math.cos(phi) * r, Math.sin(phi) * r, 0);
     const innen = e.clone().lerp(V(0, e.y * 0.8, 0), hinein);
-    schlagAuf(k, e, innen.x, innen.y, seite, s, zwischen(z, -0.12, 0.4));
+    schlagAuf(k, e, innen.x, innen.y, seite, s, zwischen(z, 0.02, 0.45));
   };
   const runde = (n: number, hin: P, s: P, versatz: number): void => {
     for (let i = 0; i < n; i++)
@@ -632,16 +633,22 @@ export function zweiseitig(
 }
 
 /**
- * Abschlag am flachen Körper: vom Randpunkt `e` (Mittelebene) bis zur Oberfläche über (x, y) auf
- * der gewählten Seite. `s` ist die Hohlheit im Verhältnis zur Länge.
+ * Narbe am flachen Körper vom Startpunkt (mit z) bis zur Stelle (x, y) auf `seite`. Die Mulde
+ * wird höchstens so tief, dass sie am Start nicht durch die Gegenseite bricht.
  */
+export function narbeVon(k: Flachkoerper, start: THREE.Vector3, x: number, y: number, seite: 1 | -1, s: number): Flaeche {
+  const h = k.hoehe(x, y, seite).z;
+  const c = V(x, y, seite * h);
+  const L = Math.hypot(start.x - x, start.y - y);
+  const steigung = Math.max(0.02, (h - seite * start.z) / Math.max(L, 1e-3));
+  const tief = Math.min(s, steigung * 0.2) * start.distanceTo(c);
+  const { m, R } = hohlkugel(start, c, tief, V(0, 0, seite));
+  return { c: m, R, punkt: start, narbe: true, seite };
+}
+/** Schlägt am Rand `e` eine Narbe; sie beginnt knapp über der Mittelebene, damit der Umriss ganz bleibt */
 export function schlagAuf(k: Flachkoerper, e: THREE.Vector3, x: number, y: number, seite: 1 | -1, s: number, kante = 0.1): Flaeche {
-  const c = V(x, y, seite * k.hoehe(x, y, seite).z);
-  // Knapp über der Mittelebene ansetzen, sonst frisst jede Hohlform eine Kerbe in den Umriss
   const L = Math.hypot(e.x - x, e.y - y);
-  const start = V(e.x, e.y, seite * L * s * kante);
-  const { m, R } = hohlkugel(start, c, s * start.distanceTo(c), V(0, 0, seite));
-  const f: Flaeche = { c: m, R, punkt: start, narbe: true, seite };
+  const f = narbeVon(k, V(e.x, e.y, seite * L * s * kante), x, y, seite, s);
   k.flaechen.push(f);
   return f;
 }

@@ -1,0 +1,28 @@
+- id: dibble-2009
+  typ: artikel
+  autoren: "Dibble, H. L.; Rezek, Z."
+  jahr: 2009
+  titel: "Introducing a new experimental design for controlled studies of flake formation: results for exterior platform angle, platform depth, angle of blow, velocity, and force"
+  in: "Journal of Archaeological Science 36(9), 1945-1954"
+  doi: 10.1016/j.jas.2009.05.004
+- id: lin-2013
+  typ: artikel
+  autoren: "Lin, S. C.; Rezek, Z.; Braun, D.; Dibble, H. L."
+  jahr: 2013
+  titel: "On the Utility and Economization of Unretouched Flakes: The Effects of Exterior Platform Angle and Platform Depth"
+  in: "American Antiquity 78(4), 724-745"
+  doi: 10.7183/0002-7316.78.4.724
+- id: nonaka-2010
+  typ: artikel
+  autoren: "Nonaka, T.; Bril, B.; Rein, R."
+  jahr: 2010
+  titel: "How do stone knappers predict and control the outcome of flaking? Implications for understanding early stone tool technology"
+  in: "Journal of Human Evolution 59(2), 155-167"
+  doi: 10.1016/j.jhevol.2010.04.006
+- id: toth-1985
+  typ: artikel
+  autoren: "Toth, N."
+  jahr: 1985
+  titel: "The oldowan reassessed: A close look at early stone artifacts"
+  in: "Journal of Archaeological Science 12(2), 101-120"
+  doi: 10.1016/0305-4403(85)90056-1

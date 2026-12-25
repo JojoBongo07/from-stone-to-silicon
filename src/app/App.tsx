@@ -15,9 +15,7 @@ const ANSICHTEN: Partial<Record<View, ComponentType>> = {
   reise: lazy(() => import('../ansichten/reise/Reise.tsx')),
   baum: lazy(() => import('../ansichten/baum/Baum.tsx')),
   archiv: lazy(() => import('../ansichten/archiv/Archiv.tsx')),
-
-
-
+  werkstatt: lazy(() => import('../ansichten/werkstatt/Werkstatt.tsx')),
 
 };
 

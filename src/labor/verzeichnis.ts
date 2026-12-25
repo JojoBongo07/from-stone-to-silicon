@@ -1,20 +1,26 @@
-import type { ComponentType } from 'react';
+import type { LaborEintrag, Versuchsgruppe } from './typen.ts';
 
-/**
- * Verzeichnis aller Experimente. Modelle (reine Rechnung) und Ansichten werden erst beim
- * Öffnen geladen. `aufgaben` sind die Kennungen, die das Feldbuch als gelöst speichert.
- */
-export interface LaborEintrag {
-  id: string;
-  titel: string;
-  frage: string;
-  /** Epoche, die Farbe und Einordnung bestimmt */
-  epoche: import('../content/vocab.ts').EpochId;
-  tech: string[];
-  aufgaben: string[];
-  laden: () => Promise<{ default: ComponentType }>;
-}
+export type { LaborEintrag } from './typen.ts';
 
-export const LABORE: LaborEintrag[] = [];
+export const GRUPPEN: Record<Versuchsgruppe, string> = {
+  hand: 'Stein, Holz, Faser',
+  erde: 'Feuer, Erz, Wasser',
+  kraft: 'Kraft und Getriebe',
+  strom: 'Strom',
+  zeichen: 'Zeichen und Rechnen',
+};
+
+export const LABORE: LaborEintrag[] = [
+  {
+    id: 'steinschlagen',
+    titel: 'Stein schlagen',
+    frage: 'Warum springt ein Abschlag ab, und warum manchmal nicht?',
+    gruppe: 'hand',
+    epoche: 'schlag',
+    tech: ['lomekwi', 'oldowan', 'faustkeil'],
+    aufgaben: ['abschlag', 'wenden', 'schneide', 'faustkeil'],
+    laden: () => import('./versuche/steinschlagen.tsx'),
+  },
+];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);
