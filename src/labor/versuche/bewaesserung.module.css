@@ -1,0 +1,51 @@
+.rolle {
+  overflow-x: auto;
+}
+.plan {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--g-1);
+  font-variant-numeric: tabular-nums;
+}
+.plan th {
+  padding: var(--a1);
+  font-weight: 560;
+  color: var(--fg-2);
+}
+.plan thead th[data-jetzt] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.plan td {
+  padding: 1px;
+}
+.plan button {
+  display: block;
+  width: 100%;
+  min-width: 1.75rem;
+  height: 2.25rem;
+  background: var(--feld);
+  box-shadow: inset 0 0 0 1px var(--linie);
+}
+.plan button:hover:not(:disabled) {
+  background: var(--feld-2);
+}
+.plan button[aria-checked='true'] {
+  background: var(--fg);
+}
+.plan button[aria-checked='true']:hover:not(:disabled) {
+  opacity: 0.85;
+}
+.plan button:disabled {
+  cursor: default;
+}
+td.ernte {
+  padding-left: var(--a2);
+  white-space: nowrap;
+  text-align: right;
+  font-size: var(--g0);
+}
+.knoepfe {
+  display: flex;
+  gap: var(--a2);
+}

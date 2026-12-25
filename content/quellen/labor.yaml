@@ -69,3 +69,24 @@
   titel: "Lithium availability and future production outlooks"
   in: "Applied Energy 110, 252-266"
   doi: 10.1016/j.apenergy.2013.04.005
+- id: maas-1977
+  typ: artikel
+  autoren: "Maas, E. V.; Hoffman, G. J."
+  jahr: 1977
+  titel: "Crop Salt Tolerance: Current Assessment"
+  in: "Journal of the Irrigation and Drainage Division 103(2), 115-134"
+  doi: 10.1061/jrcea4.0001137
+- id: artzy-1988
+  typ: artikel
+  autoren: "Artzy, M.; Hillel, D."
+  jahr: 1988
+  titel: "A defense of the theory of progressive soil salinization in ancient southern Mesopotamia"
+  in: "Geoarchaeology 3(3), 235-238"
+  doi: 10.1002/gea.3340030306
+- id: powell-1985
+  typ: artikel
+  autoren: "Powell, M. A."
+  jahr: 1985
+  titel: "Salt, Seed, and Yields in Sumerian Agriculture. A Critique of the Theory of Progressive Salinization"
+  in: "Zeitschrift für Assyriologie 75(1), 7-38"
+  doi: 10.1515/zava.1985.75.1.7

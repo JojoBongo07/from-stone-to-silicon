@@ -141,6 +141,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['gate', 'schalter', 'fein'],
     laden: () => import('./versuche/lithografie.tsx'),
   },
+  {
+    id: 'bewaesserung',
+    titel: 'Bewässerung',
+    frage: 'Wie teilen sich sechs Felder einen Kanal, ohne ihren Boden zu ruinieren?',
+    gruppe: 'erde',
+    epoche: 'saat',
+    tech: ['bewaesserung', 'staudamm', 'schaduf', 'qanat', 'ackerbau'],
+    aufgaben: ['plan', 'gefaelle', 'salz'],
+    laden: () => import('./versuche/bewaesserung.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);
