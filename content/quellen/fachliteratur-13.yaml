@@ -1,0 +1,148 @@
+# Ergänzungen, Metadaten aus Crossref, von Hand bereinigt.
+- id: cocquyt-2021
+  typ: artikel
+  autoren: "Cocquyt, T.; Zhou, Z.; Plomp, J.; van Eijck, L."
+  jahr: 2021
+  titel: "Neutron tomography of Van Leeuwenhoek’s microscopes"
+  in: "Science Advances 7(20), eabf2402"
+  doi: 10.1126/sciadv.abf2402
+- id: lawson-1991
+  typ: artikel
+  autoren: "Lawson, J."
+  jahr: 1991
+  titel: "Brunelleschi and the Invention of One-Point Linear Perspective"
+  in: "Art History 14(3), 455-457"
+  doi: 10.1111/j.1467-8365.1991.tb00452.x
+- id: hanlon-2020
+  typ: artikel
+  autoren: "Hanlon, R. T."
+  jahr: 2020
+  titel: "Trevithick, Woolf, and high-pressure steam"
+  in: "Block by Block: The Historical and Theoretical Foundations of Thermodynamics, 316-328"
+  doi: 10.1093/oso/9780198851547.003.0029
+- id: hamilton-2018
+  typ: artikel
+  autoren: "Hamilton, W. M."
+  jahr: 2018
+  titel: "The First Atlantic Liner: Brunel's Great Western steamship"
+  in: "The Mariner's Mirror 104(3), 361-361"
+  doi: 10.1080/00253359.2018.1493298
+- id: millard-2005
+  typ: artikel
+  autoren: "Millard, A."
+  jahr: 2005
+  titel: "A phonograph in every home"
+  in: "America on Record, 37-64"
+  doi: 10.1017/cbo9780511800566.006
+- id: cropper-2022
+  typ: artikel
+  autoren: "Cropper, C.; Whidden, S."
+  jahr: 2022
+  titel: "The Utilitarian Velocipede (Kapitel 1)"
+  in: "Velocipedomania, 27-46"
+  doi: 10.36019/9781684484379-002
+- id: kawamoto-2002
+  typ: artikel
+  autoren: "Kawamoto, H."
+  jahr: 2002
+  titel: "The history of liquid-crystal displays"
+  in: "Proceedings of the IEEE 90(4), 460-500"
+  doi: 10.1109/jproc.2002.1002521
+- id: masuoka-1984
+  typ: artikel
+  autoren: "Masuoka, F.; Asano, M.; Iwahashi, H. u. a."
+  jahr: 1984
+  titel: "A new flash E²PROM cell using triple polysilicon technology"
+  in: "1984 International Electron Devices Meeting, 464-467"
+  doi: 10.1109/iedm.1984.190752
+- id: brin-1998
+  typ: artikel
+  autoren: "Brin, S.; Page, L."
+  jahr: 1998
+  titel: "The anatomy of a large-scale hypertextual Web search engine"
+  in: "Computer Networks and ISDN Systems 30(1-7), 107-117"
+  doi: 10.1016/s0169-7552(98)00110-x
+- id: petersen-1982
+  typ: artikel
+  autoren: "Petersen, K. E."
+  jahr: 1982
+  titel: "Silicon as a mechanical material"
+  in: "Proceedings of the IEEE 70(5), 420-457"
+  doi: 10.1109/proc.1982.12331
+- id: suri-2016
+  typ: artikel
+  autoren: "Suri, T.; Jack, W."
+  jahr: 2016
+  titel: "The long-run poverty and gender impacts of mobile money"
+  in: "Science 354(6317), 1288-1292"
+  doi: 10.1126/science.aah5309
+- id: nickolls-2010
+  typ: artikel
+  autoren: "Nickolls, J.; Dally, W. J."
+  jahr: 2010
+  titel: "The GPU Computing Era"
+  in: "IEEE Micro 30(2), 56-69"
+  doi: 10.1109/mm.2010.41
+- id: preskill-2018
+  typ: artikel
+  autoren: "Preskill, J."
+  jahr: 2018
+  titel: "Quantum Computing in the NISQ era and beyond"
+  in: "Quantum 2, 79"
+  doi: 10.22331/q-2018-08-06-79
+- id: gardner-2006
+  typ: artikel
+  autoren: "Gardner, J. P.; Mather, J. C.; Clampin, M. u. a."
+  jahr: 2006
+  titel: "The James Webb Space Telescope"
+  in: "Space Science Reviews 123(4), 485-606"
+  doi: 10.1007/s11214-006-8315-7
+- id: kohlhase-1977
+  typ: artikel
+  autoren: "Kohlhase, C. E.; Penzo, P. A."
+  jahr: 1977
+  titel: "Voyager mission description"
+  in: "Space Science Reviews 21(2)"
+  doi: 10.1007/bf00200846
+- id: evenson-2003
+  typ: artikel
+  autoren: "Evenson, R. E.; Gollin, D."
+  jahr: 2003
+  titel: "Assessing the Impact of the Green Revolution, 1960 to 2000"
+  in: "Science 300(5620), 758-762"
+  doi: 10.1126/science.1078710
+- id: johnson-1965
+  typ: artikel
+  autoren: "Johnson, E. A."
+  jahr: 1965
+  titel: "Touch display—a novel input/output device for computers"
+  in: "Electronics Letters 1(8), 219-220"
+  doi: 10.1049/el:19650200
+- id: stevens-1981
+  typ: artikel
+  autoren: "Stevens, L. D."
+  jahr: 1981
+  titel: "The Evolution of Magnetic Storage"
+  in: "IBM Journal of Research and Development 25(5), 663-676"
+  doi: 10.1147/rd.255.0663
+- id: von-neumann-1945
+  typ: artikel
+  autoren: "von Neumann, J."
+  jahr: 1993
+  titel: "First Draft of a Report on the EDVAC (1945, Nachdruck)"
+  in: "IEEE Annals of the History of Computing 15(4), 27-75"
+  doi: 10.1109/85.238389
+- id: backus-1978
+  typ: artikel
+  autoren: "Backus, J."
+  jahr: 1978
+  titel: "The history of FORTRAN I, II, and III"
+  in: "ACM SIGPLAN Notices 13(8), 165-180"
+  doi: 10.1145/960118.808380
+- id: hopper-1952
+  typ: artikel
+  autoren: "Hopper, G. M."
+  jahr: 1952
+  titel: "The education of a computer"
+  in: "Proceedings of the 1952 ACM national meeting (Pittsburgh) on - ACM '52, 243-249"
+  doi: 10.1145/609784.609818

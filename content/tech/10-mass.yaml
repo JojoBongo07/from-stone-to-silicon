@@ -1,0 +1,483 @@
+- id: fernrohr
+  epoche: mass
+  kategorie: wissen
+  art: erfindung
+  gewicht: 3
+  jahr: 1608
+  genauigkeit: genau
+  name: Fernrohr
+  auch: [Teleskop, Lipperhey, Galilei, Linsenfernrohr, Spiegelteleskop]
+  kurz: Zwei Linsen hintereinander holen Fernes heran. Ein Brillenmacher meldete es zum Patent an, ein Professor richtete es auf den Himmel.
+  personen:
+    - { name: Hans Lipperhey, leben: "um 1570–1619", rolle: "beantragte 1608 das erste Patent" }
+    - { name: Galileo Galilei, leben: "1564–1642", rolle: "verbesserte das Gerät und entdeckte die Jupitermonde" }
+  materialien: [Glaslinsen, Papprohr, Leder]
+  problem: >-
+    Seeleute, Heerführer und Himmelsbeobachter wollten dasselbe: Weiter sehen, als das Auge erlaubt.
+  funktion: >-
+    Die vordere Linse sammelt Licht und wirft ein kleines Bild. Die hintere wirkt wie eine Lupe, mit der man dieses Bild
+    betrachtet. Die Vergrößerung ist das Verhältnis der beiden Brennweiten. Wichtiger noch: Eine große Öffnung sammelt mehr Licht
+    als die Pupille.
+  herstellung: >-
+    Lipperhey nahm fertige Brillengläser. Galilei schliff bessere und erreichte etwa zwanzigfache Vergrößerung. Unter Dutzenden
+    Linsen waren nur wenige gut genug.
+  wirkung: >-
+    Berge auf dem Mond, Phasen der Venus, vier Monde um den Jupiter: Der Himmel sah anders aus, als die Bücher sagten. Ein
+    Instrument wurde zum Zeugen, und man musste lernen, ihm zu glauben.
+  besonders: >-
+    Das Patent wurde abgelehnt, weil binnen Wochen zwei weitere Holländer dasselbe vorführten. Die Zeit war offenbar reif.
+  debatte: >-
+    Wer zuerst zwei Linsen kombinierte, lässt sich nicht klären. Zacharias Janssen wird oft genannt, die Zeugnisse dafür sind
+    aber spät und widersprüchlich.
+  stationen:
+    - { jahr: 1608, art: erfindung, ort: "Middelburg, Niederlande", region: europa, lat: 51.5, lon: 3.61, text: "Lipperhey führt sein Gerät in Den Haag vor." }
+    - { jahr: 1609, art: weiterentwicklung, ort: "Padua, Italien", region: europa, lat: 45.41, lon: 11.88, text: "Galilei beobachtet Mond, Jupiter und Milchstraße." }
+    - { jahr: 1668, art: weiterentwicklung, ort: "Cambridge, England", region: europa, lat: 52.21, lon: 0.12, text: "Isaac Newton baut ein Fernrohr mit Hohlspiegel." }
+  links:
+    - { von: brille, typ: technisch, text: "Die Linsen kamen vom Brillenmacher." }
+    - { von: optik, typ: historisch, text: "Kepler erklärte 1611 mit der Lichtlehre, warum es funktioniert." }
+    - { von: heliozentrisch, typ: historisch, text: "Es lieferte die Beobachtungen zum Streit." }
+  quellen: [van-helden-1977, drake-1978, boschiero-2013]
+  labor: linsen
+
+- id: logarithmen
+  epoche: mass
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 1
+  jahr: 1614
+  genauigkeit: genau
+  name: Logarithmen und Rechenschieber
+  auch: [Napier, Rechenstab, Logarithmentafel, Jost Bürgi]
+  kurz: Malnehmen wird zu Zusammenzählen. Drei Jahrhunderte lang rechneten Ingenieure mit zwei verschiebbaren Skalen.
+  personen:
+    - { name: John Napier, leben: "1550–1617", rolle: "veröffentlichte die ersten Tafeln" }
+    - { name: Jost Bürgi, leben: "1552–1632", rolle: "kam unabhängig auf die Idee" }
+  materialien: [Papier, Buchsbaumholz, Elfenbein]
+  problem: >-
+    Astronomen und Seefahrer multiplizierten tagelang siebenstellige Zahlen. Jeder Schritt war eine Gelegenheit für Fehler.
+  funktion: >-
+    Zählt man bei Zehnerpotenzen die Hochzahlen zusammen, hat man multipliziert: 100 mal 1000 ist 10 hoch 2 plus 3. Napier
+    fand solche Hochzahlen für alle Werte dazwischen. Zeichnet man sie als Strecken, genügt es, zwei Skalen aneinanderzulegen.
+  herstellung: >-
+    Napier rechnete zwanzig Jahre an seinen Tafeln. Henry Briggs stellte sie auf die Grundzahl zehn um. Um 1622 schob William
+    Oughtred zwei Skalen gegeneinander, der Rechenschieber war da.
+  wirkung: >-
+    Der Astronom Laplace meinte, die Logarithmen hätten den Astronomen das Leben verdoppelt. Brücken, Motoren und Mondraketen
+    entwarf man mit dem Rechenschieber. Um 1975 verschwand er binnen weniger Jahre, verdrängt vom Taschenrechner.
+  besonders: >-
+    Der Rechenschieber liefert nur drei Stellen und nie das Komma. Wer ihn benutzte, musste das Ergebnis vorher schätzen können.
+  stationen:
+    - { jahr: 1614, art: erfindung, ort: "Edinburgh, Schottland", region: europa, lat: 55.93, lon: -3.21, text: "Napier veröffentlicht seine wunderbare Tafel." }
+    - { jahr: 1620, art: erfindung, ort: "Prag, Böhmen", region: europa, lat: 50.09, lon: 14.4, text: "Bürgi druckt eigene Tafeln, die er wohl schon länger benutzte." }
+    - { jahr: 1622, art: weiterentwicklung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "Oughtred baut den Rechenschieber." }
+  links:
+    - { von: zahl-null, typ: technisch, text: "Dezimalzahlen und Stellenwert sind Voraussetzung." }
+    - { von: algebra, typ: historisch, text: "Rechnen mit Hochzahlen war gerade erst üblich geworden." }
+    - { von: buchdruck, typ: technisch, text: "Tafeln nützen nur, wenn alle dieselben haben." }
+  quellen: [havil-2014, campbell-kelly-2003]
+  labor: rechenschieber
+
+- id: rechenmaschine
+  epoche: mass
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1642
+  genauigkeit: genau
+  name: Rechenmaschine
+  auch: [Pascaline, Leibniz, Staffelwalze, Schickard, Zehnerübertrag]
+  kurz: Zahnräder übernehmen den Übertrag. Zum ersten Mal führt eine Maschine einen Denkschritt aus.
+  personen:
+    - { name: Wilhelm Schickard, leben: "1592–1635", rolle: "entwarf 1623 eine Rechenuhr" }
+    - { name: Blaise Pascal, leben: "1623–1662", rolle: "baute mit 19 Jahren eine Addiermaschine" }
+    - { name: Gottfried Wilhelm Leibniz, leben: "1646–1716", rolle: "baute eine Maschine für alle vier Grundrechenarten" }
+  materialien: [Messing, Stahl, Holz]
+  problem: >-
+    Pascals Vater war Steuerbeamter und addierte Nächte hindurch Zahlenkolonnen. Leibniz fand es unwürdig, dass kluge Leute
+    ihre Zeit wie Sklaven mit Rechnen verbringen.
+  funktion: >-
+    Jede Ziffer ist die Stellung eines Rads. Springt es von 9 auf 0, muss es das nächste um einen Schritt mitnehmen. Bei
+    999999 plus 1 geschieht das sechsmal hintereinander, und jedes Rad kostet Kraft. Pascal löste das mit Gewichten, die sich
+    vorher anheben und dann fallen.
+  herstellung: >-
+    Feinmechaniker mussten Zähne feilen, die genauer waren als in jeder Uhr. Pascal ließ rund fünfzig Versuche bauen. Leibniz
+    erfand eine Walze mit neun verschieden langen Zähnen, die Vielfache auf einmal überträgt.
+  wirkung: >-
+    Zu teuer und zu empfindlich, blieben die Maschinen zunächst Kuriositäten. Leibniz’ Staffelwalze arbeitete aber noch in
+    Büromaschinen des 20. Jahrhunderts. Und der Gedanke war in der Welt: Rechnen kann man bauen.
+  besonders: >-
+    Von Schickards Rechenuhr weiß man nur aus Briefen an Kepler. Das halbfertige Exemplar für ihn verbrannte 1624.
+  stationen:
+    - { jahr: 1623, art: erfindung, ort: "Tübingen, Deutschland", region: europa, lat: 48.52, lon: 9.06, text: "Schickard skizziert eine Maschine mit Zehnerübertrag." }
+    - { jahr: 1642, art: erfindung, ort: "Rouen, Frankreich", region: europa, lat: 49.44, lon: 1.1, text: "Pascal beginnt mit der Pascaline." }
+    - { jahr: 1673, art: weiterentwicklung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "Leibniz führt seine Maschine der Royal Society vor." }
+  links:
+    - { von: raederuhr, typ: technisch, text: "Zahnräder und feine Mechanik kamen vom Uhrmacher." }
+    - { von: zahl-null, typ: technisch, text: "Zehn Stellungen pro Rad, eine davon ist null." }
+    - { von: antikythera, typ: parallel, text: "Auch dort rechneten Zahnräder, aber nur für den Himmel." }
+    - { von: logarithmen, typ: parallel, text: "Zwei Antworten auf dieselbe Rechenlast." }
+  quellen: [campbell-kelly-2003, moxham-2022, sep-computergeschichte]
+  labor: rechenmaschine
+
+- id: vakuum
+  epoche: mass
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 3
+  jahr: 1643
+  genauigkeit: genau
+  name: Luftdruck und Vakuum
+  auch: [Barometer, Torricelli, Magdeburger Halbkugeln, Luftpumpe, Guericke]
+  kurz: Wir leben am Grund eines Meeres aus Luft. Nimmt man sie weg, zeigt sich, mit welcher Kraft sie drückt.
+  personen:
+    - { name: Evangelista Torricelli, leben: "1608–1647", rolle: "baute das erste Barometer" }
+    - { name: Otto von Guericke, leben: "1602–1686", rolle: "erfand die Luftpumpe und führte die Halbkugeln vor" }
+    - { name: Robert Boyle, leben: "1627–1691", rolle: "maß mit der Pumpe von Robert Hooke das Verhalten der Luft" }
+  materialien: [Quecksilber, Glasrohr, Kupfer, Leder]
+  problem: >-
+    Saugpumpen im Bergwerk heben Wasser nur etwa zehn Meter. Warum hört es dort auf? Und kann es überhaupt leeren Raum geben?
+  funktion: >-
+    Die Luft über uns wiegt etwa zehn Tonnen pro Quadratmeter. Eine Pumpe saugt also nicht, sie macht Platz, und der Luftdruck
+    schiebt das Wasser hinauf. Bei zehn Metern sind beide im Gleichgewicht. Quecksilber ist gut dreizehnmal schwerer, da genügen
+    76 Zentimeter.
+  herstellung: >-
+    Torricelli füllte ein Glasrohr mit Quecksilber und stellte es umgekehrt in eine Schale. Oben blieb ein leerer Raum. Guericke
+    baute die Feuerspritze zur Luftpumpe um und dichtete mit Leder und Fett.
+  wirkung: >-
+    Druck wurde messbar und nutzbar. Papin und Newcomen ließen die Luft einen Kolben hinabdrücken: So begann die Dampfmaschine.
+    Ohne Vakuum gäbe es auch keine Glühlampe, keine Elektronenröhre und keinen Chip.
+  besonders: >-
+    Sechzehn Pferde konnten 1657 in Magdeburg zwei leergepumpte Halbkugeln kaum trennen. Acht hätten genügt, denn die andere
+    Seite hätte man auch an einen Baum binden können.
+  stationen:
+    - { jahr: 1643, art: entdeckung, ort: "Florenz, Italien", region: europa, lat: 43.77, lon: 11.26, text: "Torricellis Versuch mit dem Quecksilberrohr." }
+    - { jahr: 1648, art: entdeckung, ort: "Puy de Dôme, Frankreich", region: europa, lat: 45.77, lon: 2.96, text: "Pascals Schwager trägt ein Barometer auf den Berg, die Säule sinkt." }
+    - { jahr: 1657, art: weiterentwicklung, ort: "Magdeburg, Deutschland", region: europa, lat: 52.13, lon: 11.63, text: "Guerickes Halbkugeln." }
+    - { jahr: 1659, art: weiterentwicklung, ort: "Oxford, England", region: europa, lat: 51.75, lon: -1.26, text: "Boyle und Hooke bauen eine bessere Pumpe." }
+  links:
+    - { von: glasblasen, typ: technisch, text: "Lange, dichte Glasrohre." }
+    - { von: kurbelwelle, typ: technisch, text: "Kolbenpumpen waren aus dem Bergbau bekannt." }
+    - { von: bergbau, typ: historisch, text: "Die Frage kam aus der Grube." }
+  quellen: [shapin-2011, middleton-1964]
+  labor: vakuum
+
+- id: thermometer
+  epoche: mass
+  kategorie: wissen
+  art: erfindung
+  gewicht: 1
+  jahr: 1654
+  genauigkeit: circa
+  name: Thermometer
+  auch: [Fahrenheit, Celsius, Temperatur, Thermoskop]
+  kurz: Warm und kalt werden zu Zahlen. Schwer war daran vor allem, dass zwei Geräte dasselbe anzeigen.
+  personen:
+    - { name: Daniel Gabriel Fahrenheit, leben: "1686–1736", rolle: "baute die ersten zuverlässig übereinstimmenden Thermometer" }
+    - { name: Anders Celsius, leben: "1701–1744", rolle: "schlug die hundertteilige Skala vor" }
+  materialien: [Glas, Alkohol, Quecksilber]
+  problem: >-
+    Wie heiß ist der Ofen, wie hoch das Fieber? Jeder empfand anders, und niemand konnte es dem Nächsten mitteilen.
+  funktion: >-
+    Flüssigkeit dehnt sich bei Wärme stärker aus als Glas. In einem haarfeinen Rohr wird daraus eine sichtbare Strecke. Für eine
+    Skala braucht man zwei Zustände, die überall gleich sind, etwa schmelzendes Eis und siedendes Wasser.
+  herstellung: >-
+    In Florenz verschloss man um 1654 Glasröhren mit Alkohol, damit der Luftdruck nicht stört. Fahrenheit nahm ab 1714
+    gereinigtes Quecksilber und sehr gleichmäßige Röhrchen.
+  wirkung: >-
+    Wetter, Fieber, Gärung und Schmelzöfen wurden vergleichbar. Aus der Frage, was Temperatur eigentlich ist, entstand im
+    19. Jahrhundert die Wärmelehre.
+  besonders: >-
+    Celsius setzte den Siedepunkt auf 0 und den Gefrierpunkt auf 100. Erst nach seinem Tod drehte man die Skala um.
+  debatte: >-
+    Woher weiß man, dass Wasser immer bei derselben Temperatur siedet, wenn man noch kein Thermometer hat? Physiker brauchten rund
+    ein Jahrhundert, um aus diesem Kreis herauszukommen.
+  stationen:
+    - { jahr: 1654, art: erfindung, ort: "Florenz, Italien", region: europa, lat: 43.77, lon: 11.26, text: "Verschlossene Weingeist-Thermometer am Hof der Medici." }
+    - { jahr: 1714, art: weiterentwicklung, ort: "Amsterdam, Niederlande", region: europa, lat: 52.37, lon: 4.9, text: "Fahrenheits Quecksilberthermometer." }
+    - { jahr: 1742, art: weiterentwicklung, ort: "Uppsala, Schweden", region: europa, lat: 59.86, lon: 17.64, text: "Celsius teilt in hundert Grade." }
+  links:
+    - { von: glasblasen, typ: technisch, text: "Feine, gleichmäßige Röhrchen." }
+    - { von: vakuum, typ: historisch, text: "Offene Geräte reagierten auch auf den Luftdruck, das verstand man erst jetzt." }
+    - { von: destillation, typ: technisch, text: "Reiner Alkohol als Messflüssigkeit." }
+  quellen: [chang-2004, middleton-1964]
+
+- id: pendeluhr
+  epoche: mass
+  kategorie: wissen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1656
+  genauigkeit: genau
+  name: Pendeluhr
+  auch: [Huygens, Ankerhemmung, Unruh, Tompion]
+  kurz: Ein Pendel gibt den Takt vor, das Uhrwerk zählt. Der Fehler sinkt von einer Viertelstunde auf Sekunden am Tag.
+  personen:
+    - { name: Christiaan Huygens, leben: "1629–1695", rolle: "erfand die Pendeluhr" }
+    - { name: Galileo Galilei, leben: "1564–1642", rolle: "erkannte die gleichmäßige Schwingung und entwarf eine Uhr" }
+  materialien: [Messing, Stahl, Blei, Seide]
+  problem: >-
+    Der Waagbalken alter Uhren hat keinen eigenen Takt. Jeder Tropfen Öl, jedes Staubkorn ändert den Gang.
+  funktion: >-
+    Ein Pendel schwingt fast immer gleich schnell, ob weit oder wenig. Die Dauer hängt nur von seiner Länge und der
+    Schwerkraft ab. Bei knapp einem Meter dauert jede Halbschwingung eine Sekunde. Das Räderwerk gibt ihm bei jedem Schlag nur
+    so viel Schwung zurück, wie Luft und Reibung ihm nehmen.
+  herstellung: >-
+    Huygens ließ seine Uhr vom Den Haager Uhrmacher Salomon Coster bauen. Um 1670 kam die Ankerhemmung dazu, mit der ein langes,
+    schweres Pendel in kleinem Bogen schwingen kann.
+  wirkung: >-
+    Astronomen konnten Sternpositionen über die Zeit messen. Uhren bekamen einen Minutenzeiger. Auf Schiffen versagte das
+    Pendel, was die Suche nach der Seeuhr anstieß.
+  besonders: >-
+    In Cayenne nahe dem Äquator ging eine Pariser Pendeluhr 1672 täglich zweieinhalb Minuten nach. So merkte man, dass die Erde
+    dort breiter ist und die Schwerkraft schwächer.
+  stationen:
+    - { jahr: 1656, art: erfindung, ort: "Den Haag, Niederlande", region: europa, lat: 52.08, lon: 4.31, text: "Huygens’ erste Pendeluhr." }
+    - { jahr: 1676, art: weiterentwicklung, ort: "Greenwich, England", region: europa, lat: 51.478, lon: 0.0, text: "Zwei Uhren von Thomas Tompion mit fast vier Meter langen Pendeln." }
+  links:
+    - { von: raederuhr, typ: technisch, text: "Das Räderwerk bleibt, der Taktgeber wird ersetzt." }
+    - { von: fernrohr, typ: historisch, text: "Astronomen verlangten nach genauerer Zeit." }
+  quellen: [landes-1983, miles-1989, dohrn-1996]
+  labor: uhr
+
+- id: mikroskop
+  epoche: mass
+  kategorie: wissen
+  art: weiterentwicklung
+  gewicht: 3
+  jahr: 1665
+  genauigkeit: genau
+  name: Mikroskop
+  auch: [Hooke, Leeuwenhoek, Micrographia, Zelle, Bakterien]
+  kurz: Linsen zeigen, was kein Mensch je gesehen hatte. In einem Wassertropfen und im eigenen Zahnbelag wimmelt es.
+  personen:
+    - { name: Robert Hooke, leben: "1635–1703", rolle: "veröffentlichte Micrographia und prägte das Wort Zelle" }
+    - { name: Antoni van Leeuwenhoek, leben: "1632–1723", rolle: "Tuchhändler, sah als Erster Bakterien" }
+  materialien: [Glas, Messing, Silber]
+  problem: >-
+    Tuchhändler prüften Fäden mit der Lupe. Wie klein kann man sehen, und was ist dort?
+  funktion: >-
+    Je kleiner und stärker gekrümmt eine Linse, desto stärker vergrößert sie. Leeuwenhoeks Glasperlen waren kaum größer als ein
+    Stecknadelkopf und schafften über 250-fach. Geräte mit zwei Linsen waren bequemer, zeigten aber lange Farbränder und
+    Unschärfen.
+  herstellung: >-
+    Leeuwenhoek fasste die Perle zwischen zwei Metallplättchen, davor saß eine Nadelspitze für das Objekt. Er baute rund 500
+    Stück, verriet aber nicht, wie er die besten Linsen machte.
+  wirkung: >-
+    Zellen, Spermien, Blutkörperchen, Kleinstlebewesen: Das Leben hatte ein Untergeschoss. Bis man verstand, dass manche der
+    Tierchen krank machen, vergingen zweihundert Jahre.
+  besonders: >-
+    2021 zeigten Neutronenmessungen an einem erhaltenen Exemplar, dass Leeuwenhoek seine Linse vermutlich nach einem Rezept
+    schmolz, das Hooke veröffentlicht hatte.
+  debatte: >-
+    Wer um 1600 das erste zusammengesetzte Mikroskop baute, ist unbekannt. Die Geschichte von Vater und Sohn Janssen beruht auf
+    späten Aussagen.
+  stationen:
+    - { jahr: 1665, art: weiterentwicklung, ort: "London, England", region: europa, lat: 51.51, lon: -0.09, text: "Hookes Bildband Micrographia wird ein Verkaufserfolg." }
+    - { jahr: 1676, art: entdeckung, ort: "Delft, Niederlande", region: europa, lat: 52.01, lon: 4.36, text: "Leeuwenhoek meldet winzige Tierchen in Wasser." }
+  links:
+    - { von: brille, typ: technisch, text: "Linsenschleifen war ein eingeführtes Handwerk." }
+    - { von: fernrohr, typ: technisch, text: "Dieselben zwei Linsen, umgekehrt benutzt." }
+    - { von: glas, typ: technisch, text: "Klares Glas in winzigen Tropfen." }
+  quellen: [leeuwenhoek-1677, lane-2015, cocquyt-2021]
+  labor: linsen
+
+- id: zeitschrift
+  epoche: mass
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 1665
+  genauigkeit: genau
+  name: Wissenschaftliche Zeitschrift
+  auch: [Philosophical Transactions, Royal Society, Begutachtung, Journal]
+  kurz: Neue Erkenntnisse mit Datum und Namen, monatlich gedruckt. Wer zuerst veröffentlicht, ist der Entdecker.
+  personen:
+    - { name: Henry Oldenburg, leben: "um 1619–1677", rolle: "Sekretär der Royal Society und erster Herausgeber" }
+  materialien: [Papier, Druckerpresse, Briefe]
+  problem: >-
+    Entdecker hielten Ergebnisse geheim oder verschlüsselten sie, aus Angst vor Dieben. Andere wiederholten dieselbe Arbeit, ohne
+    es zu wissen.
+  funktion: >-
+    Oldenburg tauschte Anerkennung gegen Offenheit. Wer sein Ergebnis einsandte, bekam den Eingangstag bestätigt. Alle anderen
+    bekamen die Beschreibung und konnten prüfen, widersprechen, weiterbauen.
+  herstellung: >-
+    Eine Ausgabe entstand aus Briefen, die Oldenburg sammelte, übersetzte und kürzte. Er druckte auf eigene Rechnung und
+    verdiente wenig daran.
+  wirkung: >-
+    Wissen wurde zu etwas, das sich fortlaufend ansammelt. Heute erscheinen jedes Jahr Millionen Fachartikel. Begutachtung vor
+    dem Druck, wie wir sie kennen, setzte sich erst im 20. Jahrhundert allgemein durch.
+  besonders: >-
+    Leeuwenhoek konnte kein Latein und besuchte nie eine Universität. Über Briefe an Oldenburg wurde er trotzdem berühmt.
+  stationen:
+    - { jahr: 1665, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.34, text: "Im Januar erscheint das Journal des Sçavans." }
+    - { jahr: 1665, art: erfindung, ort: "London, England", region: europa, lat: 51.51, lon: -0.09, text: "Im März folgen die Philosophical Transactions, die bis heute bestehen." }
+  links:
+    - { von: buchdruck, typ: technisch, text: "Regelmäßig, schnell und in gleicher Fassung." }
+    - { von: universitaet, typ: historisch, text: "Gelehrte brauchten ein Forum außerhalb der Hörsäle." }
+  quellen: [moxham-2022, fyfe-2018, shapin-2011]
+
+- id: infinitesimal
+  epoche: mass
+  kategorie: rechnen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1684
+  genauigkeit: genau
+  name: Infinitesimalrechnung
+  auch: [Differentialrechnung, Integral, Analysis, Kerala-Schule, Madhava]
+  kurz: Rechnen mit Veränderung. Wie schnell gerade jetzt, wie viel insgesamt? Zwei Fragen, die einander umkehren.
+  personen:
+    - { name: Gottfried Wilhelm Leibniz, leben: "1646–1716", rolle: "veröffentlichte zuerst und schuf die heutige Schreibweise" }
+    - { name: Isaac Newton, leben: "1643–1727", rolle: "entwickelte seine Fassung früher, veröffentlichte später" }
+    - { name: Madhava von Sangamagrama, leben: "um 1340–1425", rolle: "fand unendliche Reihen für Sinus und Kreiszahl" }
+  materialien: [Papier, Feder]
+  problem: >-
+    Ein fallender Stein ist in jedem Augenblick anders schnell. Mit den alten Rechenarten ließ sich nur der Durchschnitt
+    bestimmen.
+  funktion: >-
+    Man betrachtet immer kürzere Zeitstücke und fragt, welchem Wert sich das Ergebnis nähert. So erhält man die
+    Geschwindigkeit im Augenblick. Umgekehrt ergibt die Summe unendlich vieler winziger Stücke eine Strecke oder Fläche.
+  herstellung: >-
+    Leibniz erfand das langgezogene S für Summe und das d für einen winzigen Unterschied. Mit diesen Zeichen rechnet es sich
+    beinahe von selbst, darum haben sie sich durchgesetzt.
+  wirkung: >-
+    Planetenbahnen, Brücken, Strömungen, Epidemien und Börsen werden mit solchen Gleichungen beschrieben. Auch künstliche
+    neuronale Netze lernen, indem sie Ableitungen ausrechnen.
+  besonders: >-
+    Newton und Leibniz stritten jahrelang, wer es zuerst hatte. Die Kommission der Royal Society gab Newton recht. Verfasser des
+    Berichts war Newton.
+  debatte: >-
+    Mathematiker in Kerala kannten schon um 1400 unendliche Reihen, die Europa erst drei Jahrhunderte später fand. Für eine
+    Übermittlung gibt es bisher keinen Beleg.
+  stationen:
+    - { jahr: 1400, art: entdeckung, ort: "Kerala, Indien", region: suedasien, lat: 10.35, lon: 76.2, text: "Madhava berechnet Pi auf elf Stellen." }
+    - { jahr: 1666, art: entdeckung, ort: "Woolsthorpe, England", region: europa, lat: 52.81, lon: -0.63, text: "Newton entwickelt seine Fluxionen und behält sie für sich." }
+    - { jahr: 1684, art: entdeckung, ort: "Leipzig und Hannover", region: europa, lat: 52.37, lon: 9.73, text: "Leibniz druckt die erste Abhandlung." }
+  links:
+    - { von: algebra, typ: technisch, text: "Kurven als Gleichungen, Gleichungen als Verfahren." }
+    - { von: zeitschrift, typ: historisch, text: "Leibniz veröffentlichte in den Acta Eruditorum." }
+  quellen: [westfall-1980, plofker-2008]
+
+- id: gravitation
+  epoche: mass
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 3
+  jahr: 1687
+  genauigkeit: genau
+  name: Gravitation und Mechanik
+  auch: [Newton, Principia, Schwerkraft, Bewegungsgesetze, Kepler]
+  kurz: Dieselbe Kraft lässt den Apfel fallen und hält den Mond auf seiner Bahn. Newton machte daraus ein Gesetz mit Zahlen.
+  personen:
+    - { name: Isaac Newton, leben: "1643–1727", rolle: "Verfasser der Principia" }
+    - { name: Johannes Kepler, leben: "1571–1630", rolle: "fand die Gesetze der Planetenbahnen" }
+    - { name: Émilie du Châtelet, leben: "1706–1749", rolle: "übersetzte und erläuterte die Principia auf Französisch" }
+  materialien: [Beobachtungsdaten, Geometrie]
+  problem: >-
+    Kepler hatte gezeigt, wie Planeten laufen. Niemand wusste, warum. Himmel und Erde galten als zwei Welten mit eigenen Regeln.
+  funktion: >-
+    Alle Körper ziehen einander an, umso stärker, je mehr Masse sie haben, und auf doppelte Entfernung nur ein Viertel so
+    stark. Der Mond fällt ständig auf die Erde zu, fliegt aber zugleich so schnell seitwärts, dass er sie immer verfehlt. Genau so
+    bleibt ein Satellit oben.
+  herstellung: >-
+    Newton verglich die Fallbeschleunigung an der Erdoberfläche mit der des Mondes. Der ist sechzigmal so weit vom Erdmittelpunkt
+    entfernt und fällt 3600-mal langsamer. Edmond Halley drängte zur Veröffentlichung und bezahlte den Druck.
+  wirkung: >-
+    Gezeiten, Kometen, Kanonenkugeln und Brücken ließen sich berechnen. Die Welt schien wie ein Uhrwerk zu laufen. Erst Einstein
+    zeigte, wo Newtons Gesetz an Grenzen stößt.
+  besonders: >-
+    Newton beschrieb eine Kanone auf einem sehr hohen Berg. Schösse sie schnell genug, käme die Kugel von hinten wieder an. Das
+    ist die Idee des Satelliten, 270 Jahre vor Sputnik.
+  stationen:
+    - { jahr: 1609, art: entdeckung, ort: "Prag, Böhmen", region: europa, lat: 50.09, lon: 14.4, text: "Kepler: Planeten laufen auf Ellipsen." }
+    - { jahr: 1687, art: entdeckung, ort: "Cambridge, England", region: europa, lat: 52.21, lon: 0.12, text: "Die Principia erscheinen." }
+  links:
+    - { von: heliozentrisch, typ: historisch, text: "Erst wenn die Sonne in der Mitte steht, passt die Rechnung." }
+    - { von: fernrohr, typ: historisch, text: "Jupitermonde waren ein zweiter Prüfstein." }
+    - { von: infinitesimal, typ: technisch, text: "Bewegung im Augenblick braucht neue Mathematik." }
+    - { von: pendeluhr, typ: technisch, text: "Pendel maßen die Schwerkraft genauer als jeder Fallversuch." }
+  quellen: [westfall-1980, shapin-2011]
+  labor: umlaufbahn
+
+- id: binaer
+  epoche: mass
+  kategorie: rechnen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1703
+  genauigkeit: genau
+  name: Binärsystem
+  auch: [Dualsystem, Bit, Leibniz, Null und Eins, Pingala]
+  kurz: Alle Zahlen aus nur zwei Ziffern. Damals eine Spielerei mit philosophischem Beigeschmack, heute die Sprache jedes Chips.
+  personen:
+    - { name: Gottfried Wilhelm Leibniz, leben: "1646–1716", rolle: "beschrieb das Rechnen mit 0 und 1 vollständig" }
+    - { name: Thomas Harriot, leben: "um 1560–1621", rolle: "notierte binäre Zahlen rund hundert Jahre früher" }
+  materialien: [Papier, Feder]
+  problem: >-
+    Zehn Ziffern, ein großes Einmaleins: Rechnen muss man auswendig lernen. Geht es einfacher?
+  funktion: >-
+    Jede Stelle ist doppelt so viel wert wie die vorige: 1, 2, 4, 8. Die Zahl 13 besteht aus 8, 4 und 1 und schreibt sich 1101.
+    Das ganze Einmaleins lautet: Null mal irgendwas ist null, eins mal eins ist eins. Die Zahlen werden länger, die Regeln
+    winzig.
+  herstellung: >-
+    Leibniz skizzierte 1679 sogar eine Maschine, in der Kugeln durch Löcher fallen: Kugel heißt eins, keine Kugel heißt null.
+    Gebaut wurde sie nicht.
+  wirkung: >-
+    Lange nutzte es niemand. Dann brauchte man Rechenmaschinen aus Schaltern, und Schalter kennen genau zwei Stellungen. Seither
+    ist alles, was ein Computer speichert, eine Folge von Nullen und Einsen.
+  besonders: >-
+    Ein Jesuit in Peking schickte Leibniz die 64 Zeichen des Buchs I Ging. In ihren durchgezogenen und gebrochenen Linien
+    erkannte er begeistert seine eigenen Zahlen wieder.
+  debatte: >-
+    Der indische Gelehrte Pingala ordnete lange und kurze Silben in Versen auf eine Weise, die binärem Zählen entspricht. Auf
+    Mangareva in Polynesien zählte man teilweise in Zweierschritten. Gerechnet wie Leibniz hat dort nach heutigem Wissen niemand.
+  stationen:
+    - { jahr: -200, art: entdeckung, ort: "Indien", region: suedasien, lat: 25.6, lon: 85.1, umstritten: true, text: "Pingala zählt Versmuster aus langen und kurzen Silben auf." }
+    - { jahr: 1703, art: entdeckung, ort: "Hannover, Deutschland", region: europa, lat: 52.37, lon: 9.73, text: "Leibniz veröffentlicht seine Erklärung in Paris." }
+  links:
+    - { von: zahl-null, typ: technisch, text: "Ein Stellenwertsystem mit der kleinsten möglichen Zahl von Ziffern." }
+    - { von: rechenmaschine, typ: historisch, text: "Leibniz dachte beides zusammen." }
+  quellen: [strickland-2022, plofker-2008]
+  labor: logik
+
+- id: variolation
+  epoche: mass
+  kategorie: medizin
+  art: erfindung
+  gewicht: 2
+  jahr: 1550
+  genauigkeit: circa
+  name: Pocken-Einimpfung
+  auch: [Variolation, Inokulation, Onesimus, Lady Montagu]
+  kurz: Eine winzige Dosis echter Pocken schützt vor der schweren Krankheit. China, Indien und Afrika wussten das lange vor Europa.
+  personen:
+    - { name: Onesimus, leben: "um 1700", rolle: "versklavter Westafrikaner in Boston, beschrieb das Verfahren seiner Heimat" }
+    - { name: Lady Mary Wortley Montagu, leben: "1689–1762", rolle: "ließ ihre Kinder impfen und warb in London dafür" }
+  materialien: [Pockenschorf, Nadel]
+  problem: >-
+    Pocken töteten rund drei von zehn Erkrankten und entstellten viele Überlebende. Wer sie einmal hatte, bekam sie nie wieder.
+  funktion: >-
+    Gelangt eine kleine Menge des Erregers über die Haut in den Körper, verläuft die Krankheit meist milder als nach dem Einatmen.
+    Das Immunsystem lernt trotzdem, das Virus zu erkennen. Von hundert Behandelten starben ein bis zwei.
+  herstellung: >-
+    In China blies man getrockneten Schorf durch ein Röhrchen in die Nase. In Indien, dem Osmanischen Reich und Westafrika ritzte
+    man Material aus einer Pustel in die Haut.
+  wirkung: >-
+    1721 wurde in Boston erstmals gezählt: Von den Eingeimpften starben gut zwei Prozent, von den natürlich Erkrankten rund
+    vierzehn. Es war ein früher Vergleich mit Zahlen. George Washington ließ 1777 seine Armee behandeln.
+  besonders: >-
+    Der Prediger Cotton Mather erfuhr davon durch Onesimus, der in seinem Haus versklavt war. Gegner warfen eine Brandbombe durch
+    Mathers Fenster.
+  debatte: >-
+    Chinesische Überlieferungen nennen das 11. Jahrhundert, sichere Beschreibungen stammen aus dem 16. Jahrhundert. Eingeimpfte
+    konnten andere anstecken, deshalb war das Verfahren zu Recht umstritten.
+  stationen:
+    - { jahr: 1550, art: erfindung, ort: "China", region: ostasien, lat: 30.0, lon: 117.5, text: "Medizinische Texte beschreiben das Einblasen von Schorf." }
+    - { jahr: 1700, art: verbreitung, ort: "Westafrika", region: westafrika, lat: 7.5, lon: -1.5, text: "Im Gebiet des heutigen Ghana verbreitet, wie Verschleppte in Amerika berichten." }
+    - { jahr: 1721, art: verbreitung, ort: "Boston, USA", region: nordamerika, lat: 42.36, lon: -71.06, text: "Zabdiel Boylston behandelt 247 Menschen und führt Buch." }
+    - { jahr: 1721, art: verbreitung, ort: "London, England", region: europa, lat: 51.51, lon: -0.13, text: "Lady Montagu bringt das Verfahren aus Konstantinopel mit." }
+  links:
+    - { von: krankenhaus, typ: historisch, text: "Beobachtung vieler Kranker machte Muster sichtbar." }
+    - { von: kolumbus-austausch, typ: historisch, text: "Mit den Pocken und dem Sklavenhandel kam das Wissen nach Amerika." }
+  quellen: [eriksen-2020, eriksen-2013, riedel-2005]

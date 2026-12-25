@@ -1,0 +1,332 @@
+- id: perspektive
+  epoche: druck
+  kategorie: kultur
+  art: entdeckung
+  gewicht: 1
+  jahr: 1420
+  genauigkeit: circa
+  name: Zentralperspektive
+  auch: [Fluchtpunkt, Brunelleschi, Alberti, Linearperspektive]
+  kurz: Parallele Linien laufen in einem Punkt zusammen. Mit dieser Regel lässt sich ein Raum auf eine Fläche zeichnen, messbar und nachprüfbar.
+  personen:
+    - { name: Filippo Brunelleschi, leben: "1377–1446", rolle: "führte die Konstruktion mit einer gemalten Tafel vor" }
+    - { name: Leon Battista Alberti, leben: "1404–1472", rolle: "beschrieb das Verfahren in einem Lehrbuch" }
+  materialien: [Holztafel, Spiegel, Schnur]
+  problem: >-
+    Gemalte Räume wirkten verschachtelt, Maschinen und Gebäude ließen sich aus Zeichnungen kaum nachbauen.
+  funktion: >-
+    Man denkt sich das Bild als Fenster. Von jedem Punkt des Gegenstands läuft ein Lichtstrahl zum Auge und durchstößt
+    die Scheibe an genau einer Stelle. Linien, die in die Tiefe führen, treffen sich auf Augenhöhe im Fluchtpunkt.
+  herstellung: >-
+    Brunelleschi malte das Baptisterium von Florenz und bohrte ein Loch in die Tafel. Von hinten sah man hindurch in
+    einen Spiegel. Nahm man den Spiegel weg, stand dort das echte Gebäude, deckungsgleich.
+  wirkung: >-
+    Die Zeichnung wurde zum Werkzeug der Ingenieure. Anatomie, Festungsbau und Maschinenkunde bekamen Bilder, denen man
+    trauen konnte. Jede Computergrafik rechnet heute nach derselben Regel.
+  besonders: >-
+    Die Himmelsfläche seiner Tafel belegte Brunelleschi mit poliertem Silber. Darin zogen die wirklichen Wolken vorbei.
+  debatte: >-
+    Antike Maler kannten Annäherungen, chinesische Rollbilder arbeiten bewusst mit wanderndem Blick. Die Zentralperspektive
+    ist eine genaue, aber nicht die einzig richtige Art, Raum darzustellen.
+  stationen:
+    - { jahr: 1420, art: entdeckung, ort: "Florenz, Italien", region: europa, lat: 43.773, lon: 11.255, text: "Brunelleschis Versuch am Baptisterium." }
+    - { jahr: 1435, art: weiterentwicklung, ort: "Florenz, Italien", region: europa, lat: 43.77, lon: 11.26, text: "Alberti schreibt die Regel für Maler auf." }
+  links:
+    - { von: optik, typ: historisch, text: "Die Lehre vom geraden Sehstrahl geht auf Ibn al-Haitham zurück." }
+    - { von: bildkunst, typ: historisch, text: "Eine neue Regel für eine sehr alte Kunst." }
+  quellen: [edgerton-1975, kemp-1990, lawson-1991]
+
+- id: karavelle
+  epoche: druck
+  kategorie: verkehr
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1440
+  genauigkeit: circa
+  name: Karavelle
+  auch: [Caravela, Lateinersegel, Karacke, Heinrich der Seefahrer]
+  kurz: Klein, wendig und mit Dreieckssegeln. Sie kam gegen den Wind von Westafrikas Küste zurück nach Portugal.
+  materialien: [Eiche, Kiefer, Leinen, Eisennägel, Pech]
+  problem: >-
+    Nach Süden trieben Wind und Strömung jedes Schiff von allein. Zurück blies derselbe Wind von vorn. Lange galt Kap
+    Bojador deshalb als Grenze.
+  funktion: >-
+    Ein Lateinersegel wirkt wie ein Flügel. Strömt Luft schräg darüber, entsteht seitlich ein Sog. Der schmale Rumpf
+    verhindert das Abdriften, übrig bleibt Schub nach vorn. Im Zickzack kommt das Schiff gegen den Wind voran.
+  herstellung: >-
+    Zuerst entstand das Gerippe, dann nagelte man die Planken Kante an Kante darauf. Diese Kraweelbauweise spart Holz und
+    lässt sich in jeder Größe wiederholen. Für lange Strecken mit Rückenwind tauschte man Dreieckssegel gegen Rahsegel.
+  wirkung: >-
+    Portugiesische Schiffe erreichten Guinea, das Kap der Guten Hoffnung und Indien. Damit begann ein weltweiter Handel
+    und zugleich der transatlantische Sklavenhandel.
+  besonders: >-
+    Zurück fuhr man bald in weitem Bogen aufs offene Meer hinaus. Dort drehen die Winde. Diese Volta do mar war so wichtig
+    wie das Schiff selbst.
+  stationen:
+    - { jahr: 1440, art: weiterentwicklung, ort: "Lagos, Portugal", region: europa, lat: 37.1, lon: -8.67, text: "Fischerboote werden zu Entdeckungsschiffen mit zwei bis drei Masten." }
+    - { jahr: 1488, art: verbreitung, ort: "Kap der Guten Hoffnung", region: suedafrika, lat: -34.36, lon: 18.47, text: "Bartolomeu Dias umsegelt die Südspitze Afrikas." }
+    - { jahr: 1492, art: verbreitung, ort: "Bahamas", region: mesoamerika, lat: 24.05, lon: -74.5, text: "Zwei Karavellen und eine Karacke unter Kolumbus." }
+  links:
+    - { von: segel, typ: technisch, text: "Das Dreieckssegel war im Mittelmeer und im Indischen Ozean erprobt." }
+    - { von: kompass, typ: historisch, text: "Außer Sicht der Küste zählte nur noch der Kurs." }
+    - { von: astrolab, typ: historisch, text: "Ein vereinfachtes Astrolab maß an Bord die Sonnenhöhe." }
+    - { von: auslegerkanu, typ: parallel, text: "Im Pazifik kreuzte man seit Jahrtausenden gegen den Wind." }
+    - { von: dschunke, typ: parallel, text: "Chinas Antwort auf dieselbe Aufgabe sah ganz anders aus." }
+  quellen: [smith-1993, pacey-1990]
+  labor: segeln
+
+- id: inka-strasse
+  epoche: druck
+  kategorie: bauen
+  art: skalierung
+  gewicht: 1
+  jahr: 1450
+  genauigkeit: circa
+  name: Qhapaq Ñan
+  auch: [Inkastraße, Hängebrücke, Chasqui, Andenstraße]
+  kurz: 30000 Kilometer Straße durch Wüste und Hochgebirge, ohne Rad und ohne Reittier. Gebaut für Füße und Lamas.
+  materialien: [Stein, Lehm, Ichu-Gras]
+  problem: >-
+    Das Inkareich zog sich über 4000 Kilometer entlang der Anden, mit Höhenunterschieden von mehreren tausend Metern.
+    Schluchten zerschneiden das Land.
+  funktion: >-
+    Weil niemand fährt, darf die Straße Treppen haben und den kürzesten Weg nehmen. Alle paar Kilometer wartet ein Läufer
+    und übernimmt die Nachricht. So kam sie bis zu 240 Kilometer am Tag voran. Lagerhäuser versorgten Reisende und Heere.
+  herstellung: >-
+    Jede Gemeinde schuldete Arbeitszeit und baute ihren Abschnitt. Hängebrücken flocht man aus Gras zu armdicken Tauen und
+    erneuerte sie regelmäßig.
+  wirkung: >-
+    Verwaltung, Vorräte und Truppen erreichten jeden Winkel. Auch die spanischen Eroberer rückten ab 1532 auf diesen Straßen
+    vor.
+  besonders: >-
+    Die Brücke Q’eswachaka in Peru wird bis heute jedes Jahr neu geflochten, von vier Gemeinden in wenigen Tagen.
+  stationen:
+    - { jahr: 800, art: erfindung, ort: "Wari-Gebiet, Peru", region: suedamerika, lat: -13.06, lon: -74.2, text: "Ältere Kulturen legten Teilstücke an, die später eingebunden wurden." }
+    - { jahr: 1450, art: skalierung, ort: "Cusco, Peru", region: suedamerika, lat: -13.52, lon: -71.98, text: "Unter Pachacútec wird daraus ein Netz." }
+  links:
+    - { von: strasse, typ: parallel, text: "Gleiche Aufgabe, andere Lösung: Hier fährt kein Wagen." }
+    - { von: quipu, typ: historisch, text: "Läufer trugen Khipus als Nachricht." }
+    - { von: schnur, typ: technisch, text: "Brücken aus geflochtenem Gras." }
+    - { von: rad, typ: parallel, text: "Ein Straßennetz, das ohne Räder auskommt." }
+  quellen: [hyslop-1984, unesco-qhapaq-nan]
+
+- id: buchdruck
+  epoche: druck
+  kategorie: kommunikation
+  art: weiterentwicklung
+  gewicht: 3
+  jahr: 1450
+  genauigkeit: circa
+  name: Buchdruck
+  auch: [Druckerpresse, Gutenberg, Letternguss, Satz, Gutenberg-Bibel]
+  kurz: Gegossene Lettern, zähe Farbe, kräftige Presse. Keines der Teile war ganz neu, das Zusammenspiel schon.
+  personen:
+    - { name: Johannes Gutenberg, leben: "um 1400–1468", rolle: "entwickelte Letternguss und Drucksystem in Mainz" }
+  materialien: [Blei, Zinn, Antimon, Papier, Ölfarbe, Holz]
+  problem: >-
+    Ein Schreiber braucht für eine Bibel Jahre. Universitäten, Kanzleien und Kirche verlangten mehr Bücher, als Schreiber
+    liefern konnten.
+  funktion: >-
+    Das lateinische Alphabet kommt mit wenigen Zeichen aus. Jedes steht auf einem Metallkörper gleicher Höhe. Zeilen werden
+    gesetzt, eingefärbt, gedruckt, wieder zerlegt. Die Schraube der Presse verwandelt einen Zug am Bengel in gleichmäßigen
+    Druck auf die ganze Seite.
+  herstellung: >-
+    Ein Stahlstempel prägt den Buchstaben in Kupfer. Diese Matrize kommt unten in ein Handgießgerät mit verstellbarer Breite.
+    Flüssiges Metall hinein, kurz schütteln, fertig ist die Letter. Die Farbe aus Leinöl und Ruß haftet auf Metall, was Tusche
+    nicht tut.
+  wirkung: >-
+    Um 1500 druckte man in rund 250 europäischen Städten. Preise fielen, Auflagen stiegen, Fehler ließen sich in der nächsten
+    Auflage verbessern. Reformation, Wissenschaft und Nachrichtenwesen sind ohne den Druck schwer vorstellbar. Auch Hetze und
+    Hexenbücher verbreiteten sich so.
+  besonders: >-
+    Gutenberg verlor seine Werkstatt 1455 im Streit mit seinem Geldgeber Johannes Fust. In keinem erhaltenen Druck nennt er
+    sich als Urheber.
+  debatte: >-
+    Bewegliche Metalllettern gab es in Korea früher. Ob Gutenberg davon hörte, ist nicht belegt. Diskutiert wird auch, ob
+    seine ersten Typen schon aus dauerhaften Metallmatrizen kamen oder aus vergänglichen Formen.
+  stationen:
+    - { jahr: 1450, art: weiterentwicklung, ort: "Mainz, Deutschland", region: europa, lat: 50.0, lon: 8.27, text: "Gutenberg druckt Ablassbriefe, eine Grammatik und um 1454 die Bibel." }
+    - { jahr: 1469, art: verbreitung, ort: "Venedig, Italien", region: europa, lat: 45.44, lon: 12.33, text: "Die Stadt wird zur Hauptstadt des Buchhandels." }
+    - { jahr: 1539, art: verbreitung, ort: "Mexiko-Stadt", region: mesoamerika, lat: 19.43, lon: -99.13, text: "Erste Druckerei Amerikas." }
+    - { jahr: 1556, art: verbreitung, ort: "Goa, Indien", region: suedasien, lat: 15.5, lon: 73.91, text: "Jesuiten bringen die erste Presse nach Indien." }
+  links:
+    - { von: papier, typ: technisch, text: "Pergament wäre für Auflagen zu teuer gewesen." }
+    - { von: bewegliche-lettern, typ: plausibel, text: "Dieselbe Idee, Jahrhunderte früher in Ostasien. Eine Verbindung ist nicht nachgewiesen." }
+    - { von: blockdruck, typ: historisch, text: "Holzschnitte für Bilder und Spielkarten waren in Europa bekannt." }
+    - { von: alphabet, typ: technisch, text: "Wenige Zeichen machen den Letternguss erst lohnend." }
+    - { von: kodex, typ: historisch, text: "Das gedruckte Buch übernimmt die Gestalt des geschriebenen." }
+    - { von: muenze, typ: plausibel, text: "Stempelschneiden kannten Goldschmiede und Münzer." }
+  quellen: [eisenstein-1979, febvre-1976, buringh-2009]
+  labor: druckpresse
+
+- id: kolumbus-austausch
+  epoche: druck
+  kategorie: nahrung
+  art: verbreitung
+  gewicht: 3
+  jahr: 1492
+  genauigkeit: genau
+  name: Kolumbianischer Austausch
+  auch: [Columbian Exchange, Kartoffel, Tomate, Zuckerrohr, Pocken]
+  kurz: Pflanzen, Tiere, Menschen und Krankheiten überqueren den Atlantik. Speisepläne ändern sich auf allen Kontinenten, in Amerika sterben Millionen.
+  materialien: [Saatgut, Nutztiere, Setzlinge]
+  problem: >-
+    Zehntausend Jahre lang hatten Ackerbauern in Amerika und Eurasien getrennt voneinander gezüchtet. Jede Seite hatte
+    Pflanzen, die der anderen fehlten, und Krankheiten, gegen die die andere nicht geschützt war.
+  funktion: >-
+    Mais, Kartoffel und Maniok liefern je Hektar oft mehr Energie als Weizen und wachsen, wo Getreide versagt. Umgekehrt
+    fanden Rinder, Schweine und Pferde in Amerika Weiden ohne Konkurrenz. Erreger wie das Pockenvirus trafen auf Menschen ohne
+    jede Abwehr.
+  herstellung: >-
+    Vieles reiste absichtlich als Saatgut, vieles unbemerkt: Ratten, Unkraut, Viren. Zuckerrohr und Kaffee pflanzte man auf
+    Plantagen, auf denen verschleppte Afrikaner arbeiten mussten.
+  wirkung: >-
+    Süßkartoffel und Mais ernährten Chinas wachsende Bevölkerung, Maniok wurde Grundnahrung in Afrika, die Kartoffel in
+    Nordeuropa. In Amerika brach die Bevölkerung im ersten Jahrhundert wohl um weit mehr als die Hälfte ein. Über zwölf
+    Millionen Menschen wurden bis ins 19. Jahrhundert aus Afrika verschleppt.
+  besonders: >-
+    Italien ohne Tomate, Indien ohne Chili, Irland ohne Kartoffel: So sah die Welt vor 1492 aus. Und die Reiter der
+    Great Plains bekamen ihre Pferde erst von den Spaniern.
+  debatte: >-
+    Wie viele Menschen vor 1492 in Amerika lebten, schätzen Fachleute sehr verschieden, von unter zwanzig bis über hundert
+    Millionen. Entsprechend unsicher ist die Zahl der Toten.
+  stationen:
+    - { jahr: 1492, art: verbreitung, ort: "Hispaniola", region: mesoamerika, lat: 19.0, lon: -70.7, text: "Beginn des dauerhaften Kontakts." }
+    - { jahr: 1520, art: verbreitung, ort: "Tenochtitlan, Mexiko", region: mesoamerika, lat: 19.43, lon: -99.13, text: "Pocken töten einen großen Teil der Bewohner während der Belagerung." }
+    - { jahr: 1550, art: verbreitung, ort: "Kongo und Angola", region: westafrika, lat: -5.8, lon: 13.4, text: "Mais und Maniok kommen aus Brasilien nach Afrika." }
+    - { jahr: 1590, art: verbreitung, ort: "Fujian, China", region: ostasien, lat: 25.9, lon: 119.3, text: "Süßkartoffeln erreichen China über Manila." }
+  links:
+    - { von: karavelle, typ: historisch, text: "Die Schiffe machten den Kontakt dauerhaft." }
+    - { von: mais, typ: historisch, text: "Aus Mexiko in alle Erdteile." }
+    - { von: kartoffel, typ: historisch, text: "Aus den Anden nach Europa." }
+    - { von: viehhaltung, typ: historisch, text: "Rind, Schaf und Schwein in der Gegenrichtung." }
+    - { von: ackerbau, typ: historisch, text: "Unabhängig entstandene Landwirtschaften treffen aufeinander." }
+  quellen: [nunn-2010, crosby-1972]
+
+- id: heliozentrisch
+  epoche: druck
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1543
+  genauigkeit: genau
+  name: Heliozentrisches Weltbild
+  auch: [Kopernikus, Aristarch, Planetenbahnen, Tusi-Paar]
+  kurz: Die Erde kreist um die Sonne. Kopernikus rechnete es durch und ließ es in dem Jahr drucken, in dem er starb.
+  personen:
+    - { name: Nikolaus Kopernikus, leben: "1473–1543", rolle: "Verfasser von De revolutionibus" }
+    - { name: Aristarch von Samos, leben: "um 310–230 v. Chr.", rolle: "vertrat als Erster die Bewegung der Erde um die Sonne" }
+  materialien: [Beobachtungstabellen, Papier]
+  problem: >-
+    Planeten laufen manchmal rückwärts. Im alten Modell brauchte es dafür Kreise auf Kreisen, und trotzdem stimmten die
+    Tabellen nicht ganz.
+  funktion: >-
+    Bewegt sich die Erde selbst, erklärt sich das Rückwärtslaufen von allein: Wir überholen den Mars auf der Innenbahn. Die
+    Reihenfolge der Planeten folgt nun aus ihren Umlaufzeiten.
+  herstellung: >-
+    Kopernikus arbeitete über dreißig Jahre daran, vor allem mit älteren Beobachtungen. Er blieb bei Kreisbahnen und brauchte
+    deshalb weiter kleine Hilfskreise. Erst Kepler ersetzte sie 1609 durch Ellipsen.
+  wirkung: >-
+    Zunächst war es ein Rechenbuch für wenige. Mit Galileis Fernrohr wurde daraus ein Streit über Wahrheit und Autorität. Am
+    Ende stand eine Physik, die für Himmel und Erde dieselbe ist.
+  besonders: >-
+    Der Astronom Owen Gingerich suchte weltweit nach erhaltenen Exemplaren der ersten Auflagen und fand rund 600. Viele sind
+    voller Randnotizen. Das Buch, das angeblich keiner las, wurde gründlich gelesen.
+  debatte: >-
+    Zwei mathematische Bausteine bei Kopernikus gleichen Lösungen aus Maragha und Damaskus aus dem 13. und 14. Jahrhundert. Ob
+    er sie kannte oder selbst darauf kam, ist nicht geklärt.
+  stationen:
+    - { jahr: -270, art: entdeckung, ort: "Samos und Alexandria", region: europa, lat: 37.75, lon: 26.98, text: "Aristarchs Modell überzeugt damals kaum jemanden." }
+    - { jahr: 1259, art: weiterentwicklung, ort: "Maragha, Iran", region: westasien, lat: 37.4, lon: 46.2, text: "Nasir ad-Din at-Tusi und seine Schule verbessern die Planetenmodelle." }
+    - { jahr: 1543, art: entdeckung, ort: "Frauenburg, Polen", region: europa, lat: 54.36, lon: 19.68, text: "De revolutionibus erscheint in Nürnberg im Druck." }
+  links:
+    - { von: astrolab, typ: historisch, text: "Generationen von Beobachtungen und Tabellen." }
+    - { von: buchdruck, typ: historisch, text: "Ohne Druck hätte das Buch kaum Leser in ganz Europa gefunden." }
+    - { von: algebra, typ: plausibel, text: "Die Mathematik der islamischen Astronomie." }
+    - { von: sexagesimal, typ: technisch, text: "Winkel und Zeiten rechnet man bis heute babylonisch." }
+  quellen: [swerdlow-1984, gingerich-2004, gingerich-2016]
+
+- id: anatomie
+  epoche: druck
+  kategorie: medizin
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1543
+  genauigkeit: genau
+  name: Neue Anatomie
+  auch: [Vesalius, Fabrica, Sektion, Galen, Ibn an-Nafis]
+  kurz: Vesalius schnitt selbst, statt aus alten Büchern vorzulesen. Sein gedruckter Atlas zeigte, wie ein Mensch wirklich gebaut ist.
+  personen:
+    - { name: Andreas Vesalius, leben: "1514–1564", rolle: "Professor in Padua, Verfasser der Fabrica" }
+    - { name: Ibn an-Nafis, leben: "1213–1288", rolle: "beschrieb den Blutweg durch die Lunge" }
+  materialien: [Messer, Holzschnitt, Papier]
+  problem: >-
+    Seit Galen galt eine Anatomie, die zu großen Teilen auf Tieren beruhte. Im Hörsaal las der Professor vor, während ein
+    Gehilfe schnitt. Wich der Körper vom Buch ab, hatte der Körper Unrecht.
+  funktion: >-
+    Beobachten, vergleichen, zeichnen. Vesalius legte Schicht für Schicht frei und verglich viele Leichen. Mehr als zweihundert
+    Aussagen Galens korrigierte er, etwa dass der menschliche Unterkiefer aus einem Stück besteht.
+  herstellung: >-
+    Künstler aus dem Umkreis Tizians fertigten die Vorlagen, Meister schnitten sie in Birnbaumholz. Die Stöcke reisten von
+    Venedig nach Basel. Buchstaben im Bild verweisen auf den Text.
+  wirkung: >-
+    Ärzte in ganz Europa sahen dieselben Bilder. Chirurgie bekam eine Landkarte. 1628 zeigte William Harvey in dieser
+    Tradition, dass das Blut im Kreis fließt.
+  besonders: >-
+    Die Leichen waren oft Hingerichtete. Als Student holte Vesalius nachts ein Skelett von einem Galgen vor Löwen.
+  debatte: >-
+    Der Weg des Blutes durch die Lunge stand schon im 13. Jahrhundert bei Ibn an-Nafis in Kairo. Seine Schrift wurde in Europa
+    erst im 20. Jahrhundert wiederentdeckt; ob Kenntnis früher durchsickerte, ist offen.
+  stationen:
+    - { jahr: 1242, art: entdeckung, ort: "Kairo, Ägypten", region: nordafrika, lat: 30.05, lon: 31.24, text: "Ibn an-Nafis beschreibt den kleinen Blutkreislauf." }
+    - { jahr: 1543, art: weiterentwicklung, ort: "Padua und Basel", region: europa, lat: 45.41, lon: 11.88, text: "De humani corporis fabrica erscheint mit über 200 Holzschnitten." }
+    - { jahr: 1774, art: verbreitung, ort: "Edo, Japan", region: ostasien, lat: 35.68, lon: 139.75, text: "Kaitai Shinsho, eine übersetzte Anatomie, verändert Japans Medizin." }
+  links:
+    - { von: chirurgie, typ: historisch, text: "Heilkundige brauchen eine Karte des Körpers." }
+    - { von: buchdruck, typ: technisch, text: "Dieselben Bilder in jeder Universitätsstadt." }
+    - { von: universitaet, typ: historisch, text: "Lehre, Sektion und Streitgespräch in Padua." }
+    - { von: perspektive, typ: technisch, text: "Räumliches Zeichnen macht Organe verständlich." }
+  quellen: [omalley-1964, vesalius-2022, pormann-2007]
+
+- id: weltkarte
+  epoche: druck
+  kategorie: wissen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1569
+  genauigkeit: genau
+  name: Weltkarte für Seefahrer
+  auch: [Mercator, Mercator-Projektion, al-Idrisi, Atlas, Portolan]
+  kurz: Ein fester Kompasskurs wird zur geraden Linie. Dafür wächst Grönland auf die Größe Afrikas.
+  personen:
+    - { name: Gerhard Mercator, leben: "1512–1594", rolle: "entwarf die winkeltreue Karte" }
+    - { name: al-Idrisi, leben: "um 1100–1165", rolle: "zeichnete für König Roger II. eine Karte der bekannten Welt" }
+  materialien: [Kupferplatte, Papier, Tinte]
+  problem: >-
+    Die Erde ist eine Kugel, das Blatt ist flach. Wer auf gewöhnlichen Karten einem geraden Strich folgte, kam auf See woanders
+    an.
+  funktion: >-
+    Zum Pol hin rücken die Längenkreise auf der Kugel zusammen, auf der Karte bleiben sie parallel. Mercator zog die Breiten im
+    selben Maß auseinander. So bleiben Winkel erhalten. Flächen werden dafür zum Pol hin immer größer dargestellt.
+  herstellung: >-
+    Mercator stach die Karte in 18 Kupferplatten, zusammen gut zwei Meter breit. Eine Formel nannte er nicht, die Berechnung
+    lieferte Edward Wright 1599 mit Tabellen.
+  wirkung: >-
+    Erst im 18. Jahrhundert, als sich die Länge bestimmen ließ, wurde sie zum Standard der Seefahrt. Netzkarten im Internet
+    nutzen eine Variante, weil man in ihr zoomen kann, ohne dass Straßenecken schief werden.
+  besonders: >-
+    Afrika ist in Wirklichkeit vierzehnmal so groß wie Grönland.
+  debatte: >-
+    Als Wandkarte in Schulen ist Mercators Entwurf umstritten, weil er Europa und Nordamerika übertreibt. Jede flache Karte
+    verzerrt etwas; entscheidend ist, wozu man sie braucht.
+  stationen:
+    - { jahr: 150, art: weiterentwicklung, ort: "Alexandria, Ägypten", region: nordafrika, lat: 31.2, lon: 29.9, text: "Ptolemaios beschreibt Längen, Breiten und Kartennetze." }
+    - { jahr: 1154, art: weiterentwicklung, ort: "Palermo, Sizilien", region: europa, lat: 38.12, lon: 13.36, text: "Al-Idrisi vollendet seine Weltkarte, Süden liegt oben." }
+    - { jahr: 1402, art: weiterentwicklung, ort: "Hanyang, Korea", region: ostasien, lat: 37.57, lon: 126.98, text: "Die Kangnido-Karte zeigt Afrika und Arabien." }
+    - { jahr: 1569, art: weiterentwicklung, ort: "Duisburg, Deutschland", region: europa, lat: 51.43, lon: 6.76, text: "Mercators winkeltreue Karte erscheint." }
+  links:
+    - { von: kompass, typ: historisch, text: "Die Karte wurde für den Kompasskurs gemacht." }
+    - { von: karavelle, typ: historisch, text: "Neue Küsten wollten eingetragen werden." }
+    - { von: buchdruck, typ: technisch, text: "Kupferstich und Druck brachten Karten in Umlauf." }
+    - { von: astrolab, typ: historisch, text: "Kugelprojektionen kannten Instrumentenbauer seit der Antike." }
+  quellen: [monmonier-2004, brotton-2012, proskurowski-2020]

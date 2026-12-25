@@ -1,0 +1,449 @@
+# Monografien zur Industrie- und Digitalgeschichte, geprüft über OpenLibrary.
+- id: smil-2005
+  typ: buch
+  autoren: "Smil, V."
+  jahr: 2005
+  titel: "Creating the Twentieth Century: Technical Innovations of 1867–1914 and Their Lasting Impact"
+  in: "Oxford University Press"
+  isbn: "9780198037743"
+- id: smil-2006
+  typ: buch
+  autoren: "Smil, V."
+  jahr: 2006
+  titel: "Transforming the Twentieth Century: Technical Innovations and Their Consequences"
+  in: "Oxford University Press"
+  isbn: "9780195168754"
+- id: smil-2010
+  typ: buch
+  autoren: "Smil, V."
+  jahr: 2010
+  titel: "Prime Movers of Globalization: The History and Impact of Diesel Engines and Gas Turbines"
+  in: "MIT Press"
+  isbn: "9780262014434"
+- id: smil-2017
+  typ: buch
+  autoren: "Smil, V."
+  jahr: 2017
+  titel: "Energy and Civilization: A History"
+  in: "MIT Press"
+  isbn: "9780262338301"
+- id: cummins-1976
+  typ: buch
+  autoren: "Cummins, C. L."
+  jahr: 1976
+  titel: "Internal Fire: The Internal Combustion Engine, 1673–1900"
+  in: "Carnot Press"
+  isbn: "9780898837650"
+- id: yergin-1991
+  typ: buch
+  autoren: "Yergin, D."
+  jahr: 1991
+  titel: "The Prize: The Epic Quest for Oil, Money, and Power"
+  in: "Simon & Schuster"
+  isbn: "9780671502485"
+- id: carlson-2013
+  typ: buch
+  autoren: "Carlson, W. B."
+  jahr: 2013
+  titel: "Tesla: Inventor of the Electrical Age"
+  in: "Princeton University Press"
+  isbn: "9780691165615"
+- id: nye-2013
+  typ: buch
+  autoren: "Nye, D. E."
+  jahr: 2013
+  titel: "America’s Assembly Line"
+  in: "MIT Press"
+  isbn: "9780262527590"
+- id: crouch-1989
+  typ: buch
+  autoren: "Crouch, T. D."
+  jahr: 1989
+  titel: "The Bishop’s Boys: A Life of Wilbur and Orville Wright"
+  in: "W. W. Norton"
+  isbn: "9780393026603"
+- id: anderson-1997
+  typ: buch
+  autoren: "Anderson, J. D."
+  jahr: 1997
+  titel: "A History of Aerodynamics and Its Impact on Flying Machines"
+  in: "Cambridge University Press"
+  isbn: "9780521454353"
+- id: buderi-1996
+  typ: buch
+  autoren: "Buderi, R."
+  jahr: 1996
+  titel: "The Invention That Changed the World"
+  in: "Simon & Schuster"
+  isbn: "9780349110684"
+- id: constant-1980
+  typ: buch
+  autoren: "Constant, E. W."
+  jahr: 1980
+  titel: "The Origins of the Turbojet Revolution"
+  in: "Johns Hopkins University Press"
+  isbn: "9780801822223"
+- id: bud-2007
+  typ: buch
+  autoren: "Bud, R."
+  jahr: 2007
+  titel: "Penicillin: Triumph and Tragedy"
+  in: "Oxford University Press"
+  isbn: "9780199254064"
+- id: hermes-1996
+  typ: buch
+  autoren: "Hermes, M. E."
+  jahr: 1996
+  titel: "Enough for One Lifetime: Wallace Carothers, Inventor of Nylon"
+  in: "American Chemical Society"
+  isbn: "9780841233317"
+- id: kragh-1999
+  typ: buch
+  autoren: "Kragh, H."
+  jahr: 1999
+  titel: "Quantum Generations: A History of Physics in the Twentieth Century"
+  in: "Princeton University Press"
+  isbn: "9780691012063"
+- id: meikle-1995
+  typ: buch
+  autoren: "Meikle, J. L."
+  jahr: 1995
+  titel: "American Plastic: A Cultural History"
+  in: "Rutgers University Press"
+  isbn: "9780813522340"
+- id: copeland-2004
+  typ: buch
+  autoren: "Copeland, B. J. (Hrsg.)"
+  jahr: 2004
+  titel: "The Essential Turing"
+  in: "Oxford University Press"
+  isbn: "9780198250791"
+- id: musser-1990
+  typ: buch
+  autoren: "Musser, C."
+  jahr: 1990
+  titel: "The Emergence of Cinema: The American Screen to 1907"
+  in: "Scribner / University of California Press"
+  isbn: "9780684184135"
+- id: gordin-2004
+  typ: buch
+  autoren: "Gordin, M. D."
+  jahr: 2004
+  titel: "A Well-Ordered Thing: Dmitrii Mendeleev and the Shadow of the Periodic Table"
+  in: "Basic Books"
+  isbn: "9780465027750"
+- id: kevles-1997
+  typ: buch
+  autoren: "Kevles, B. H."
+  jahr: 1997
+  titel: "Naked to the Bone: Medical Imaging in the Twentieth Century"
+  in: "Rutgers University Press"
+  isbn: "9780201328332"
+- id: hong-2001
+  typ: buch
+  autoren: "Hong, S."
+  jahr: 2001
+  titel: "Wireless: From Marconi’s Black-Box to the Audion"
+  in: "MIT Press"
+  isbn: "9780262082983"
+- id: misa-1995
+  typ: buch
+  autoren: "Misa, T. J."
+  jahr: 1995
+  titel: "A Nation of Steel: The Making of Modern America, 1865–1925"
+  in: "Johns Hopkins University Press"
+  isbn: "9780801849671"
+- id: flink-1988
+  typ: buch
+  autoren: "Flink, J. J."
+  jahr: 1988
+  titel: "The Automobile Age"
+  in: "MIT Press"
+  isbn: "9780262061117"
+- id: haigh-2016
+  typ: buch
+  autoren: "Haigh, T.; Priestley, M.; Rope, C."
+  jahr: 2016
+  titel: "ENIAC in Action: Making and Remaking the Modern Computer"
+  in: "MIT Press"
+  isbn: "9780262535175"
+- id: haigh-2021
+  typ: buch
+  autoren: "Haigh, T.; Ceruzzi, P. E."
+  jahr: 2021
+  titel: "A New History of Modern Computing"
+  in: "MIT Press"
+  isbn: "9780262542906"
+- id: lecuyer-2006
+  typ: buch
+  autoren: "Lécuyer, C."
+  jahr: 2006
+  titel: "Making Silicon Valley: Innovation and the Growth of High Tech, 1930–1970"
+  in: "MIT Press"
+  isbn: "9780262122818"
+- id: bassett-2002
+  typ: buch
+  autoren: "Bassett, R. K."
+  jahr: 2002
+  titel: "To the Digital Age: Research Labs, Start-up Companies, and the Rise of MOS Technology"
+  in: "Johns Hopkins University Press"
+  isbn: "9780801868092"
+- id: judson-1979
+  typ: buch
+  autoren: "Judson, H. F."
+  jahr: 1979
+  titel: "The Eighth Day of Creation: Makers of the Revolution in Biology"
+  in: "Simon & Schuster"
+  isbn: "9780671254100"
+- id: beyer-2009
+  typ: buch
+  autoren: "Beyer, K. W."
+  jahr: 2009
+  titel: "Grace Hopper and the Invention of the Information Age"
+  in: "MIT Press"
+  isbn: "9780262517263"
+- id: siddiqi-2010
+  typ: buch
+  autoren: "Siddiqi, A. A."
+  jahr: 2010
+  titel: "The Red Rockets’ Glare: Spaceflight and the Soviet Imagination, 1857–1957"
+  in: "Cambridge University Press"
+  isbn: "9780521897600"
+- id: chaikin-1994
+  typ: buch
+  autoren: "Chaikin, A."
+  jahr: 1994
+  titel: "A Man on the Moon: The Voyages of the Apollo Astronauts"
+  in: "Viking"
+  isbn: "9780241366523"
+- id: mindell-2008
+  typ: buch
+  autoren: "Mindell, D. A."
+  jahr: 2008
+  titel: "Digital Apollo: Human and Machine in Spaceflight"
+  in: "MIT Press"
+  isbn: "9780262252973"
+- id: hiltzik-1999
+  typ: buch
+  autoren: "Hiltzik, M. A."
+  jahr: 1999
+  titel: "Dealers of Lightning: Xerox PARC and the Dawn of the Computer Age"
+  in: "HarperCollins"
+  isbn: "9780061913532"
+- id: berners-lee-1999
+  typ: buch
+  autoren: "Berners-Lee, T."
+  jahr: 1999
+  titel: "Weaving the Web"
+  in: "HarperSanFrancisco"
+  isbn: "9780062515872"
+- id: levy-2001
+  typ: buch
+  autoren: "Levy, S."
+  jahr: 2001
+  titel: "Crypto: How the Code Rebels Beat the Government"
+  in: "Viking"
+  isbn: "9780141884851"
+- id: perlin-2013
+  typ: buch
+  autoren: "Perlin, J."
+  jahr: 2013
+  titel: "Let It Shine: The 6,000-Year Story of Solar Energy"
+  in: "New World Library"
+  isbn: "9781608681327"
+- id: hecht-1999
+  typ: buch
+  autoren: "Hecht, J."
+  jahr: 1999
+  titel: "City of Light: The Story of Fiber Optics"
+  in: "Oxford University Press"
+  isbn: "9780195108187"
+- id: hecht-2005
+  typ: buch
+  autoren: "Hecht, J."
+  jahr: 2005
+  titel: "Beam: The Race to Make the Laser"
+  in: "Oxford University Press"
+  isbn: "9780195142105"
+- id: agar-2003
+  typ: buch
+  autoren: "Agar, J."
+  jahr: 2003
+  titel: "Constant Touch: A Global History of the Mobile Phone"
+  in: "Icon Books"
+  isbn: "9781840465419"
+- id: merchant-2017
+  typ: buch
+  autoren: "Merchant, B."
+  jahr: 2017
+  titel: "The One Device: The Secret History of the iPhone"
+  in: "Little, Brown"
+  isbn: "9780316546164"
+- id: miller-2022
+  typ: buch
+  autoren: "Miller, C."
+  jahr: 2022
+  titel: "Chip War: The Fight for the World’s Most Critical Technology"
+  in: "Scribner"
+  isbn: "9781982172015"
+- id: fletcher-2011
+  typ: buch
+  autoren: "Fletcher, S."
+  jahr: 2011
+  titel: "Bottled Lightning: Superbatteries, Electric Cars, and the New Lithium Economy"
+  in: "Hill and Wang"
+  isbn: "9780809030538"
+- id: lipson-2013
+  typ: buch
+  autoren: "Lipson, H.; Kurman, M."
+  jahr: 2013
+  titel: "Fabricated: The New World of 3D Printing"
+  in: "Wiley"
+  isbn: "9781118635513"
+- id: lemstra-2010
+  typ: buch
+  autoren: "Lemstra, W.; Hayes, V.; Groenewegen, J. (Hrsg.)"
+  jahr: 2010
+  titel: "The Innovation Journey of Wi-Fi"
+  in: "Cambridge University Press"
+  isbn: "9781107645561"
+- id: bakshi-2018
+  typ: buch
+  autoren: "Bakshi, V. (Hrsg.)"
+  jahr: 2018
+  titel: "EUV Lithography (2. Auflage)"
+  in: "SPIE Press"
+  isbn: "9781510616783"
+- id: maegaard-2013
+  typ: buch
+  autoren: "Maegaard, P.; Krenz, A.; Palz, W. (Hrsg.)"
+  jahr: 2013
+  titel: "Wind Power for the World: The Rise of Modern Wind Energy"
+  in: "Pan Stanford"
+  isbn: "9789814364942"
+- id: nemet-2019
+  typ: buch
+  autoren: "Nemet, G. F."
+  jahr: 2019
+  titel: "How Solar Energy Became Cheap"
+  in: "Routledge"
+  isbn: "9780367136604"
+- id: berger-2021
+  typ: buch
+  autoren: "Berger, E."
+  jahr: 2021
+  titel: "Liftoff: Elon Musk and the Desperate Early Days That Launched SpaceX"
+  in: "William Morrow"
+  isbn: "9780008445638"
+- id: zimmerman-2008
+  typ: buch
+  autoren: "Zimmerman, R."
+  jahr: 2008
+  titel: "The Universe in a Mirror: The Saga of the Hubble Space Telescope"
+  in: "Princeton University Press"
+  isbn: "9780691132976"
+- id: heide-2009
+  typ: buch
+  autoren: "Heide, L."
+  jahr: 2009
+  titel: "Punched-Card Systems and the Early Information Explosion, 1880–1945"
+  in: "Johns Hopkins University Press"
+  isbn: "9780801898723"
+- id: josephson-1999
+  typ: buch
+  autoren: "Josephson, P. R."
+  jahr: 1999
+  titel: "Red Atom: Russia’s Nuclear Power Program from Stalin to Today"
+  in: "W. H. Freeman"
+  isbn: "9780716731429"
+- id: fuessel-2005
+  typ: buch
+  autoren: "Füssel, S."
+  jahr: 2005
+  titel: "Gutenberg and the Impact of Printing"
+  in: "Ashgate"
+  isbn: "9780754635376"
+- id: cardwell-1971
+  typ: buch
+  autoren: "Cardwell, D. S. L."
+  jahr: 1971
+  titel: "From Watt to Clausius: The Rise of Thermodynamics in the Early Industrial Age"
+  in: "Heinemann / Cornell University Press"
+  isbn: "9780435541507"
+- id: geison-1995
+  typ: buch
+  autoren: "Geison, G. L."
+  jahr: 1995
+  titel: "The Private Science of Louis Pasteur"
+  in: "Princeton University Press"
+  isbn: "9780691034423"
+- id: hounshell-1988
+  typ: buch
+  autoren: "Hounshell, D. A.; Smith, J. K."
+  jahr: 1988
+  titel: "Science and Corporate Strategy: Du Pont R&D, 1902–1980"
+  in: "Cambridge University Press"
+  isbn: "9780521327671"
+- id: harland-2005
+  typ: buch
+  autoren: "Harland, D. M."
+  jahr: 2005
+  titel: "The Story of Space Station Mir"
+  in: "Springer Praxis"
+  isbn: "9780387230115"
+- id: easton-2013
+  typ: buch
+  autoren: "Easton, R. D.; Frazier, E. F."
+  jahr: 2013
+  titel: "GPS Declassified: From Smart Bombs to Smartphones"
+  in: "Potomac Books"
+  isbn: "9781612344089"
+- id: doudna-2017
+  typ: buch
+  autoren: "Doudna, J. A.; Sternberg, S. H."
+  jahr: 2017
+  titel: "A Crack in Creation: Gene Editing and the Unthinkable Power to Control Evolution"
+  in: "Houghton Mifflin Harcourt"
+  isbn: "9781328915368"
+- id: ceruzzi-2018
+  typ: buch
+  autoren: "Ceruzzi, P. E."
+  jahr: 2018
+  titel: "GPS"
+  in: "MIT Press"
+  isbn: "9780262350082"
+- id: headrick-1981
+  typ: buch
+  autoren: "Headrick, D. R."
+  jahr: 1981
+  titel: "The Tools of Empire: Technology and European Imperialism in the Nineteenth Century"
+  in: "Oxford University Press"
+  isbn: "9780195028317"
+- id: beckert-2014
+  typ: buch
+  autoren: "Beckert, S."
+  jahr: 2014
+  titel: "Empire of Cotton: A Global History"
+  in: "Allen Lane / Knopf"
+  isbn: "9780241011713"
+- id: parthasarathi-2011
+  typ: buch
+  autoren: "Parthasarathi, P."
+  jahr: 2011
+  titel: "Why Europe Grew Rich and Asia Did Not: Global Economic Divergence, 1600–1850"
+  in: "Cambridge University Press"
+  isbn: "9781139119535"
+- id: usher-1929
+  typ: buch
+  autoren: "Usher, A. P."
+  jahr: 1929
+  titel: "A History of Mechanical Inventions"
+  in: "McGraw-Hill; Nachdruck Dover"
+  isbn: "9780486255934"
+- id: wootton-2015
+  typ: buch
+  autoren: "Wootton, D."
+  jahr: 2015
+  titel: "The Invention of Science: A New History of the Scientific Revolution"
+  in: "Allen Lane"
+  isbn: "9781846142109"

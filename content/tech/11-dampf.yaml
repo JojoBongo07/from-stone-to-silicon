@@ -1,0 +1,1010 @@
+- id: kokshochofen
+  epoche: dampf
+  kategorie: material
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1709
+  genauigkeit: genau
+  name: Kokshochofen
+  auch: [Koks, Abraham Darby, Coalbrookdale, Eisenbrücke, Puddeln]
+  kurz: Eisen ohne Wald. Koks aus Steinkohle ersetzt Holzkohle, und die Eisenmenge hängt nicht länger am nachwachsenden Baum.
+  personen:
+    - { name: Abraham Darby I., leben: "1678–1717", rolle: "verhüttete in Coalbrookdale Erz mit Koks" }
+    - { name: Henry Cort, leben: "um 1740–1800", rolle: "entwickelte das Puddelverfahren" }
+  materialien: [Eisenerz, Koks, Kalkstein, Ziegel]
+  problem: >-
+    Für eine Tonne Eisen verbrannte ein Hochofen die Holzkohle von mehreren Hektar Wald. Rohe Steinkohle taugte nicht: Ihr
+    Schwefel macht Eisen brüchig.
+  funktion: >-
+    Erhitzt man Steinkohle ohne Luft, entweichen Gase, Teer und viel Schwefel. Zurück bleibt Koks, fast reiner Kohlenstoff
+    und so fest, dass er das Gewicht hoher Erzsäulen trägt. Darum konnten Öfen wachsen. Kalkstein bindet den Rest des Schwefels
+    in der Schlacke.
+  herstellung: >-
+    Darby verkokte Kohle in abgedeckten Haufen, wie es Mälzer schon taten, um Malz zu trocknen. Gebläse trieb zuerst Wasser, ab
+    den 1770er Jahren Dampf an.
+  wirkung: >-
+    Gusseisen wurde zum Baustoff. 1779 überspannte in Coalbrookdale die erste große Eisenbrücke den Severn. Schienen,
+    Maschinen und Gasleitungen folgten. Mit der Kohle begann aber auch der steile Anstieg des Kohlendioxids in der Luft.
+  besonders: >-
+    Darby wollte Kochtöpfe gießen. Weil Kokseisen dünnflüssiger war, wurden seine Töpfe dünner und billiger als alle anderen.
+  debatte: >-
+    Rund fünfzig Jahre lang machte es kaum jemand nach. Koksroheisen war anfangs teurer und ließ sich schlecht zu Schmiedeeisen
+    verarbeiten. In China nutzte man Steinkohle im Eisenwesen schon unter den Song.
+  stationen:
+    - { jahr: 1080, art: erfindung, ort: "Nordchina", region: ostasien, lat: 36.1, lon: 114.4, text: "Eisenhütten der Song setzen Steinkohle ein, als Holz knapp wird." }
+    - { jahr: 1709, art: erfindung, ort: "Coalbrookdale, England", region: europa, lat: 52.64, lon: -2.49, text: "Darby verhüttet erfolgreich mit Koks." }
+    - { jahr: 1779, art: skalierung, ort: "Ironbridge, England", region: europa, lat: 52.627, lon: -2.485, text: "Brücke aus 378 Tonnen Gusseisen." }
+    - { jahr: 1784, art: weiterentwicklung, ort: "Fontley, England", region: europa, lat: 50.88, lon: -1.2, text: "Corts Puddelofen macht aus Roheisen Schmiedeeisen, ohne dass Kohle es berührt." }
+  links:
+    - { von: gusseisen, typ: technisch, text: "Der Hochofen selbst war altbekannt." }
+    - { von: bergbau, typ: technisch, text: "Steinkohle kommt aus der Tiefe." }
+    - { von: birkenpech, typ: technisch, text: "Verschwelen ohne Luft, ein uraltes Prinzip." }
+  quellen: [hyde-1973, allen-2009, unesco-ironbridge]
+  labor: ofen
+
+- id: dampfmaschine
+  epoche: dampf
+  kategorie: energie
+  art: erfindung
+  gewicht: 3
+  jahr: 1712
+  genauigkeit: genau
+  name: Dampfmaschine
+  auch: [Newcomen, atmosphärische Maschine, Balancier, Savery, Papin]
+  kurz: Dampf hebt nur leer an, die Luft drückt den Kolben nieder. Newcomens Maschine machte aus Wärme zum ersten Mal brauchbare Arbeit.
+  personen:
+    - { name: Thomas Newcomen, leben: "1664–1729", rolle: "Eisenhändler, baute die erste brauchbare Maschine" }
+    - { name: Denis Papin, leben: "1647–um 1713", rolle: "zeigte das Prinzip von Zylinder und Kolben" }
+    - { name: Thomas Savery, leben: "um 1650–1715", rolle: "patentierte eine Pumpe ohne Kolben" }
+  materialien: [Messing, Eisen, Kupfer, Holz, Kohle]
+  problem: >-
+    Je tiefer die Gruben, desto mehr Wasser. Pferde drehten rund um die Uhr Pumpwerke, und irgendwann fraßen sie mehr, als die
+    Grube einbrachte.
+  funktion: >-
+    Wasserdampf nimmt rund 1600-mal so viel Platz ein wie Wasser. Dampf füllt den Zylinder unter dem Kolben. Dann spritzt kaltes
+    Wasser hinein, der Dampf fällt zusammen, es entsteht fast ein Vakuum. Nun drückt der normale Luftdruck den Kolben hinunter,
+    und der Balken hebt auf der anderen Seite das Pumpgestänge.
+  herstellung: >-
+    Der Zylinder wurde aus Messing gegossen und von Hand ausgerieben. Eine Lederscheibe und eine Schicht Wasser dichteten den
+    Kolben ab. Ein Gestänge am Balken öffnete und schloss die Hähne von selbst.
+  wirkung: >-
+    Gruben konnten tiefer werden und mehr Kohle liefern, die wiederum Maschinen antrieb. Bis 1800 liefen in Großbritannien über
+    zweitausend Dampfmaschinen, viele davon noch nach Newcomens Bauart.
+  besonders: >-
+    Die Maschine verwandelte weniger als ein Prozent der Kohleenergie in Arbeit. An der Zeche störte das nicht, dort lag
+    unverkäufliche Kohle auf der Halde.
+  stationen:
+    - { jahr: 1690, art: erfindung, ort: "Marburg, Deutschland", region: europa, lat: 50.81, lon: 8.77, text: "Papin bewegt einen Kolben durch Verdichten von Dampf." }
+    - { jahr: 1712, art: erfindung, ort: "Dudley, England", region: europa, lat: 52.51, lon: -2.08, text: "Newcomens Maschine hebt rund 45 Liter Wasser pro Hub." }
+    - { jahr: 1722, art: verbreitung, ort: "Königsberg (Nová Baňa), Slowakei", region: europa, lat: 48.42, lon: 18.64, text: "Erste Dampfmaschine auf dem Kontinent, in einem Goldbergwerk." }
+  links:
+    - { von: vakuum, typ: historisch, text: "Die Kraft des Luftdrucks war gerade erst entdeckt." }
+    - { von: aeolipile, typ: parallel, text: "Dampf in Bewegung, siebzehn Jahrhunderte früher und ohne Folgen." }
+    - { von: kurbelwelle, typ: technisch, text: "Kolben und Zylinder kannte man von Pumpen." }
+    - { von: bergbau, typ: historisch, text: "Das Problem und der Brennstoff lagen am selben Ort." }
+    - { von: feuerwaffe, typ: plausibel, text: "Huygens und Papin experimentierten zuerst mit Schießpulver im Zylinder." }
+  quellen: [rolt-1977, hills-1989, allen-2009]
+  labor: dampfmaschine
+
+- id: chronometer
+  epoche: dampf
+  kategorie: wissen
+  art: erfindung
+  gewicht: 2
+  jahr: 1735
+  bis: 1761
+  genauigkeit: spanne
+  name: Schiffschronometer
+  auch: [Längenproblem, Harrison, H4, geografische Länge]
+  kurz: Wer weiß, wie spät es zu Hause ist, weiß, wie weit östlich oder westlich er ist. Ein Tischler baute die Uhr, die das auf See schafft.
+  personen:
+    - { name: John Harrison, leben: "1693–1776", rolle: "baute in vier Jahrzehnten die Uhren H1 bis H4" }
+  materialien: [Messing, Stahl, Diamant, Rubin]
+  problem: >-
+    Die geografische Breite liest man an der Sonne ab, die Länge nicht. 1707 liefen vier britische Kriegsschiffe bei den
+    Scilly-Inseln auf Felsen, weil sie ihre Lage falsch einschätzten. Rund 1500 Mann ertranken.
+  funktion: >-
+    Die Erde dreht sich in vier Minuten um ein Grad. Steht an Bord die Sonne am höchsten, ist es dort zwölf Uhr. Zeigt die
+    mitgeführte Uhr dann 16 Uhr Greenwich-Zeit, liegt das Schiff 60 Grad westlich. Vier Sekunden Fehler machen am Äquator schon
+    fast zwei Kilometer aus.
+  herstellung: >-
+    Harrison glich Temperaturschwankungen mit einem Streifen aus zwei Metallen aus. Er baute Lager, die kein Öl brauchen, und
+    statt eines Pendels eine schnelle, große Unruh, der Schiffsbewegungen wenig anhaben.
+  wirkung: >-
+    Karten wurden genau, Routen kürzer, Schiffbrüche seltener. Genaue Uhren an getrennten Orten zu vergleichen, um eine Position
+    zu bestimmen: Darauf beruht auch GPS.
+  besonders: >-
+    H4 ist keine große Maschine, sie sieht aus wie eine Taschenuhr mit 13 Zentimetern Durchmesser. Auf der Fahrt nach Jamaika
+    ging sie nach 81 Tagen nur fünf Sekunden falsch.
+  debatte: >-
+    Die Behörde bevorzugte lange die Methode der Monddistanzen, die Tobias Mayer und Nevil Maskelyne ausarbeiteten. Beide
+    Verfahren wurden jahrzehntelang nebeneinander benutzt.
+  stationen:
+    - { jahr: 1735, art: erfindung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "H1, 34 Kilogramm schwer, besteht die erste Probefahrt." }
+    - { jahr: 1761, art: weiterentwicklung, ort: "Port Royal, Jamaika", region: mesoamerika, lat: 17.94, lon: -76.84, text: "H4 trifft die Länge auf wenige Kilometer." }
+  links:
+    - { von: pendeluhr, typ: technisch, text: "Der Weg zur genauen Uhr begann mit dem Pendel, das auf See versagt." }
+    - { von: weltkarte, typ: historisch, text: "Endlich ließen sich Orte richtig eintragen." }
+    - { von: stahl, typ: technisch, text: "Federn aus gleichmäßigem Stahl." }
+  quellen: [betts-2006, sobel-1995, landes-1983]
+  labor: uhr
+
+- id: spinnmaschine
+  epoche: dampf
+  kategorie: textil
+  art: erfindung
+  gewicht: 2
+  jahr: 1764
+  bis: 1779
+  genauigkeit: spanne
+  name: Spinnmaschinen
+  auch: [Spinning Jenny, Waterframe, Mule, Arkwright, Baumwollfabrik]
+  kurz: Erst acht Fäden, dann achtzig, dann tausend auf einmal. Die Fabrik beginnt mit Garn.
+  personen:
+    - { name: James Hargreaves, leben: "um 1720–1778", rolle: "baute die Spinning Jenny" }
+    - { name: Richard Arkwright, leben: "1732–1792", rolle: "richtete Fabriken mit wassergetriebenen Spinnmaschinen ein" }
+    - { name: Samuel Crompton, leben: "1753–1827", rolle: "vereinte beide Prinzipien in der Mule" }
+  materialien: [Holz, Eisen, Baumwolle]
+  problem: >-
+    Ein Weber verbrauchte das Garn von vier oder mehr Spinnerinnen. Seit das fliegende Schiffchen 1733 das Weben beschleunigte,
+    fehlte es überall. Feines, billiges Baumwolltuch kam aus Indien.
+  funktion: >-
+    Spinnen heißt verziehen und verdrehen. Die Jenny lässt eine Klemme viele Fäden gleichzeitig ausziehen, während Spindeln
+    sie drehen. Arkwrights Maschine zieht mit Walzenpaaren, von denen jedes schneller läuft als das vorige. Die Mule kann beides
+    und spinnt feiner als jede Hand.
+  herstellung: >-
+    Die Jenny passte in eine Wohnstube. Arkwrights Maschine brauchte ein Wasserrad, ein Gebäude und Schichtbetrieb. Ab den
+    1780er Jahren kam Dampf dazu.
+  wirkung: >-
+    Garn kostete nach einem halben Jahrhundert nur noch einen Bruchteil. Manchester wuchs zur Industriestadt. In den Spinnereien
+    arbeiteten viele Kinder. Der Hunger nach Rohbaumwolle dehnte die Sklaverei im Süden der USA massiv aus, und in Indien verloren
+    zahllose Spinnerinnen ihr Einkommen.
+  besonders: >-
+    Eine Spinnerin mit Handrad brauchte für ein Pfund mittelfeines Garn Tage. An der Mule waren es um 1800 wenige Stunden.
+  debatte: >-
+    Warum England? Robert Allen rechnet vor, dass sich eine Jenny dort lohnte, wo Löhne hoch waren, in Indien oder Frankreich
+    aber nicht. Andere betonen Zölle gegen indische Stoffe, Kolonien und Sklavenarbeit.
+  stationen:
+    - { jahr: 1313, art: erfindung, ort: "Nordchina", region: ostasien, lat: 35.5, lon: 114.5, text: "Wassergetriebene Spinnräder mit 32 Spindeln für Ramie, ohne Streckwerk." }
+    - { jahr: 1764, art: erfindung, ort: "Oswaldtwistle, England", region: europa, lat: 53.74, lon: -2.4, text: "Spinning Jenny mit acht Spindeln." }
+    - { jahr: 1771, art: skalierung, ort: "Cromford, England", region: europa, lat: 53.11, lon: -1.56, text: "Arkwrights Fabrik läuft Tag und Nacht." }
+    - { jahr: 1779, art: weiterentwicklung, ort: "Bolton, England", region: europa, lat: 53.58, lon: -2.43, text: "Cromptons Mule." }
+  links:
+    - { von: spinnrad, typ: technisch, text: "Die Jenny ist ein umgekipptes, vervielfachtes Spinnrad." }
+    - { von: wassermuehle, typ: technisch, text: "Arkwrights Maschine hängt am Wasserrad." }
+    - { von: baumwolle, typ: historisch, text: "Kattun aus Indien setzte den Maßstab." }
+    - { von: kolumbus-austausch, typ: historisch, text: "Baumwolle von Plantagen versklavter Menschen in Amerika." }
+  quellen: [allen-2009b, allen-2009, parthasarathi-2011]
+  labor: weben
+
+- id: watt
+  epoche: dampf
+  kategorie: energie
+  art: weiterentwicklung
+  gewicht: 3
+  jahr: 1769
+  genauigkeit: genau
+  name: Watts Dampfmaschine
+  auch: [James Watt, Kondensator, Boulton, Fliehkraftregler, Pferdestärke]
+  kurz: Ein getrennter Behälter zum Abkühlen spart drei Viertel der Kohle. Dampf kann nun Fabriken antreiben, auch fern der Zeche.
+  personen:
+    - { name: James Watt, leben: "1736–1819", rolle: "Instrumentenmacher, erfand den getrennten Kondensator" }
+    - { name: Matthew Boulton, leben: "1728–1809", rolle: "Fabrikant und Geschäftspartner" }
+    - { name: John Wilkinson, leben: "1728–1808", rolle: "bohrte die ersten wirklich runden Zylinder" }
+  materialien: [Gusseisen, Schmiedeeisen, Kupfer]
+  problem: >-
+    Watt sollte ein Modell von Newcomens Maschine reparieren und wunderte sich, wie viel Dampf es schluckte. Bei jedem Hub wurde
+    der Zylinder erst gekühlt und dann wieder aufgeheizt. Das meiste Feuer wärmte nur Metall.
+  funktion: >-
+    Watt lässt den Dampf in einen zweiten, stets kalten Behälter strömen und dort zusammenfallen. Der Arbeitszylinder bleibt immer
+    heiß. Später drückt Dampf abwechselnd von beiden Seiten, ein Getriebe macht daraus Drehung, und zwei Kugeln regeln die
+    Drehzahl.
+  herstellung: >-
+    Die Idee kam 1765, die brauchbare Maschine erst 1776. Dazwischen fehlte jemand, der einen Zylinder von über einem Meter
+    Durchmesser rund genug bohren konnte. Wilkinson konnte es, seine Maschine war für Kanonen gebaut.
+  wirkung: >-
+    Mühlen, Webereien, Brauereien und Münzen liefen mit Dampf. Fabriken zogen in die Städte. Boulton und Watt verkauften die
+    Einsparung: Kunden zahlten ein Drittel der gesparten Kohle.
+  besonders: >-
+    Um Brauern die Leistung zu erklären, verglich Watt sie mit Pferden. Die Pferdestärke war geboren. Die Einheit, die heute
+    seinen Namen trägt, hat sie abgelöst.
+  debatte: >-
+    Watts Patent galt bis 1800. Manche meinen, es habe die Entwicklung der Hochdruckmaschine gebremst, andere halten den Schutz
+    für die Voraussetzung der jahrelangen Finanzierung.
+  stationen:
+    - { jahr: 1765, art: erfindung, ort: "Glasgow, Schottland", region: europa, lat: 55.86, lon: -4.25, text: "Auf einem Sonntagsspaziergang kommt Watt der Gedanke." }
+    - { jahr: 1776, art: skalierung, ort: "Soho bei Birmingham, England", region: europa, lat: 52.5, lon: -1.93, text: "Boulton und Watt liefern die ersten Maschinen aus." }
+    - { jahr: 1785, art: verbreitung, ort: "Papplewick, England", region: europa, lat: 53.06, lon: -1.19, text: "Dampf treibt erstmals eine Baumwollspinnerei." }
+  links:
+    - { von: dampfmaschine, typ: technisch, text: "Eine Reparatur wurde zur Neuerfindung." }
+    - { von: thermometer, typ: historisch, text: "Joseph Black maß in Glasgow, wie viel Wärme im Dampf steckt." }
+    - { von: feuerwaffe, typ: technisch, text: "Die Bohrmaschine für Kanonen bohrte auch Zylinder." }
+    - { von: windmuehle, typ: technisch, text: "Fliehkraftregler gab es in Mühlen schon vorher." }
+    - { von: kurbelwelle, typ: technisch, text: "Aus Auf und Ab wird Drehung." }
+  quellen: [hills-1989, dickinson-2022, jones-2020]
+  labor: dampfmaschine
+
+- id: ballon
+  epoche: dampf
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 1
+  jahr: 1783
+  genauigkeit: genau
+  name: Ballon
+  auch: [Montgolfiere, Heißluftballon, Wasserstoff, Luftfahrt]
+  kurz: Heiße Luft ist leichter als kalte. Ein Papiermacher aus der Provinz ließ den ersten Menschen fliegen.
+  personen:
+    - { name: Joseph Michel Montgolfier, leben: "1740–1810", rolle: "Papierfabrikant und Erfinder" }
+    - { name: Jacques Étienne Montgolfier, leben: "1745–1799", rolle: "baute und zeigte die Ballone in Paris" }
+    - { name: Jacques Charles, leben: "1746–1823", rolle: "startete den ersten Wasserstoffballon" }
+  materialien: [Leinen, Papier, Stroh, Wasserstoff]
+  problem: >-
+    Seit jeher wollten Menschen fliegen, und fast alle dachten an Flügel.
+  funktion: >-
+    Erwärmte Luft dehnt sich aus. Im selben Raum steckt dann weniger Masse. Der Ballon verdrängt mehr kalte Luft, als er mit
+    Hülle, Korb und heißer Luft wiegt, und steigt auf wie Kork im Wasser. Wasserstoff trägt etwa viermal besser.
+  herstellung: >-
+    Die Hülle aus Leinen war mit Papier gefüttert und mit fast zweitausend Knöpfen geschlossen. Unter der Öffnung brannten Stroh
+    und Wolle. Charles gewann sein Gas aus Eisenspänen und Schwefelsäure.
+  wirkung: >-
+    Zum ersten Mal sah man die Erde von oben. Forscher maßen Temperatur und Druck der Atmosphäre. Bis heute steigen täglich
+    Hunderte Wetterballone auf.
+  besonders: >-
+    Die ersten Passagiere waren ein Schaf, eine Ente und ein Hahn. Als Charles’ unbemannter Ballon auf einem Feld landete,
+    zerstachen ihn erschrockene Bauern mit Mistgabeln.
+  stationen:
+    - { jahr: 1783, art: erfindung, ort: "Annonay, Frankreich", region: europa, lat: 45.24, lon: 4.67, text: "Erster öffentlicher Aufstieg am 4. Juni." }
+    - { jahr: 1783, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.27, text: "Am 21. November fliegen Pilâtre de Rozier und d’Arlandes 25 Minuten." }
+  links:
+    - { von: papier, typ: technisch, text: "Die Hülle kam aus der Papiermühle der Familie." }
+    - { von: vakuum, typ: historisch, text: "Wer weiß, dass Luft etwas wiegt, kann auf ihr schwimmen." }
+  quellen: [gillispie-1983, crouch-1989]
+
+- id: pockenimpfung
+  epoche: dampf
+  kategorie: medizin
+  art: erfindung
+  gewicht: 3
+  jahr: 1796
+  genauigkeit: genau
+  name: Pockenimpfung
+  auch: [Vakzination, Jenner, Kuhpocken, Impfung, Ausrottung der Pocken]
+  kurz: Harmlose Kuhpocken schützen vor tödlichen Pocken. Knapp zweihundert Jahre später war die Seuche ausgerottet.
+  personen:
+    - { name: Edward Jenner, leben: "1749–1823", rolle: "Landarzt, prüfte und veröffentlichte das Verfahren" }
+    - { name: Benjamin Jesty, leben: "1736–1816", rolle: "Bauer, impfte seine Familie schon 1774" }
+    - { name: Francisco Javier de Balmis, leben: "1753–1819", rolle: "brachte den Impfstoff um die Welt" }
+  materialien: [Kuhpockenlymphe, Lanzette]
+  problem: >-
+    Das Einimpfen echter Pocken schützte, konnte aber töten und Seuchen auslösen. Gesucht war Schutz ohne diese Gefahr.
+  funktion: >-
+    Das Kuhpockenvirus ähnelt dem Pockenvirus so stark, dass Antikörper gegen das eine auch das andere erkennen. Der Körper übt
+    an einem leichten Gegner und ist auf den schweren vorbereitet.
+  herstellung: >-
+    Jenner nahm Flüssigkeit aus einer Blase an der Hand der Melkerin Sarah Nelmes und ritzte sie dem achtjährigen James Phipps in
+    den Arm. Wochen später infizierte er ihn mit echten Pocken. Der Junge blieb gesund. Heute wäre ein solcher Versuch verboten.
+  wirkung: >-
+    Innerhalb von zehn Jahren impfte man auf allen bewohnten Kontinenten. Allein im 20. Jahrhundert starben noch etwa 300 Millionen
+    Menschen an Pocken. 1980 erklärte die Weltgesundheitsorganisation sie für ausgerottet.
+  besonders: >-
+    Impfstoff verdarb auf See. Balmis nahm deshalb 1803 Waisenkinder mit, die nacheinander geimpft wurden, eine lebende Kette über
+    den Atlantik und weiter bis Manila. Betreut wurden sie von Isabel Zendal.
+  stationen:
+    - { jahr: 1796, art: erfindung, ort: "Berkeley, England", region: europa, lat: 51.69, lon: -2.46, text: "Jenner impft James Phipps." }
+    - { jahr: 1803, art: verbreitung, ort: "Caracas, Mexiko und Manila", region: mesoamerika, lat: 19.17, lon: -96.13, text: "Die Balmis-Expedition trägt die Impfung um den Globus." }
+    - { jahr: 1977, art: skalierung, ort: "Merka, Somalia", region: ostafrika, lat: 1.71, lon: 44.77, text: "Ali Maow Maalin ist der letzte natürliche Pockenfall und überlebt." }
+  links:
+    - { von: variolation, typ: historisch, text: "Das Prinzip war aus Asien und Afrika bekannt, Jenner wurde als Kind selbst so behandelt." }
+    - { von: viehhaltung, typ: historisch, text: "Melkerinnen erkrankten selten an Pocken." }
+    - { von: zeitschrift, typ: historisch, text: "Gedruckte Fallberichte überzeugten Ärzte in aller Welt." }
+  quellen: [riedel-2005, eriksen-2020, who-smallpox]
+  labor: impfung
+
+- id: drehbank
+  epoche: dampf
+  kategorie: werkzeug
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1797
+  genauigkeit: genau
+  name: Präzisionsdrehbank
+  auch: [Maudslay, Werkzeugmaschine, Gewinde, Support]
+  kurz: Eine Maschine, die Maschinen baut. Das Werkzeug sitzt fest im Schlitten statt in der Hand, und jede Schraube gleicht der anderen.
+  personen:
+    - { name: Henry Maudslay, leben: "1771–1831", rolle: "baute genaue Drehbänke und lehrte eine ganze Generation" }
+  materialien: [Gusseisen, Stahl]
+  problem: >-
+    Jede Schraube passte nur in ihre eigene Mutter. Maschinenteile feilte man so lange, bis sie zufällig stimmten.
+  funktion: >-
+    Das Werkstück dreht sich, der Stahl fährt auf einer geraden Führung daran entlang. Koppelt man beide Bewegungen über Zahnräder,
+    entsteht ein Gewinde mit genauer Steigung. Die Genauigkeit liegt in der Maschine und nicht mehr allein in der Hand.
+  herstellung: >-
+    Maudslay baute den Rahmen ganz aus Eisen, damit er nicht nachgibt. Ebene Flächen schabte man, indem man drei Platten
+    abwechselnd aneinander prüfte: Nur wenn alle drei eben sind, passen sie alle zusammen.
+  wirkung: >-
+    Werkzeugmaschinen können bessere Werkzeugmaschinen bauen. Dampfmaschinen wurden dicht, Webstühle schnell, Gewehre austauschbar.
+    Joseph Whitworth, der bei Maudslay gelernt hatte, normte 1841 das Gewinde.
+  besonders: >-
+    Maudslays Messschraube trug den Spitznamen Lord Chancellor, weil sie jeden Streit entschied. Sie maß auf wenige Tausendstel
+    Millimeter genau.
+  debatte: >-
+    Drehbänke mit Schlitten bauten vor ihm auch Jacques de Vaucanson und andere. Maudslays Verdienst ist weniger die einzelne Idee
+    als die Genauigkeit im Alltag der Werkstatt.
+  stationen:
+    - { jahr: 1751, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.87, lon: 2.36, text: "Vaucansons eiserne Drehbank mit Führungsschlitten." }
+    - { jahr: 1797, art: weiterentwicklung, ort: "London, England", region: europa, lat: 51.52, lon: -0.14, text: "Maudslays Gewindedrehbank." }
+    - { jahr: 1803, art: skalierung, ort: "Portsmouth, England", region: europa, lat: 50.8, lon: -1.11, text: "Mit 45 Maschinen fertigen zehn Leute die Flaschenzugblöcke der Marine." }
+  links:
+    - { von: bohrer, typ: technisch, text: "Drehen und Schneiden, seit der Steinzeit verwandt." }
+    - { von: stahl, typ: technisch, text: "Nur harter Stahl schneidet Eisen." }
+    - { von: watt, typ: historisch, text: "Dampfmaschinen verlangten genaue Teile und lieferten den Antrieb." }
+    - { von: flaschenzug, typ: historisch, text: "Die Marine brauchte 100000 Blöcke im Jahr, das war der Großauftrag." }
+  quellen: [hounshell-1984, usher-1929]
+
+- id: batterie
+  epoche: dampf
+  kategorie: energie
+  art: erfindung
+  gewicht: 3
+  jahr: 1800
+  genauigkeit: genau
+  name: Batterie
+  auch: [Voltasäule, Galvani, galvanisches Element, Elektrolyse]
+  kurz: Zink, Kupfer, nasse Pappe, hundertfach gestapelt. Zum ersten Mal fließt Strom, so lange man will.
+  personen:
+    - { name: Alessandro Volta, leben: "1745–1827", rolle: "erfand die Säule" }
+    - { name: Luigi Galvani, leben: "1737–1798", rolle: "sah Froschschenkel zucken und löste den Streit aus" }
+  materialien: [Zink, Kupfer, Pappe, Salzwasser]
+  problem: >-
+    Elektrizität kannte man als Funken: Reibung lud ein Gefäß auf, ein Knall, vorbei. Für Versuche brauchte man etwas, das
+    dauerhaft fließt.
+  funktion: >-
+    Zink gibt leichter Elektronen ab als Kupfer. Im feuchten Salz löst es sich langsam auf, seine Elektronen wandern außen durch
+    den Draht zum Kupfer. Jedes Paar liefert knapp ein Volt. Stapelt man sie, addieren sich die Spannungen.
+  herstellung: >-
+    Scheiben aus Zink und Kupfer oder Silber, dazwischen Pappe in Salzlake, aufgeschichtet zwischen Glasstäben. Nach einigen
+    Stunden trocknet die Pappe aus, und die Säule muss neu aufgebaut werden.
+  wirkung: >-
+    Binnen Wochen zerlegte man mit ihr Wasser, binnen Jahren entdeckte Humphry Davy damit Natrium und Kalium. Telegraf und
+    Elektromagnet waren ohne sie undenkbar. Zwei Jahrhunderte später steckt ihr Prinzip in jedem Telefon und Elektroauto.
+  besonders: >-
+    Galvani glaubte an eine tierische Elektrizität im Frosch. Volta wollte ihn widerlegen und ließ den Frosch einfach weg. Beide
+    hatten etwas Richtiges gesehen, denn Nerven arbeiten tatsächlich elektrisch.
+  debatte: >-
+    Ein Tongefäß aus der Nähe von Bagdad wird oft als antike Batterie gezeigt. Es fehlt jeder Hinweis auf Drähte oder eine Nutzung.
+    Wahrscheinlich war es ein Behälter für Schriftrollen.
+  stationen:
+    - { jahr: 1800, art: erfindung, ort: "Como und Pavia, Italien", region: europa, lat: 45.19, lon: 9.16, text: "Volta beschreibt die Säule in einem Brief an die Royal Society." }
+    - { jahr: 1859, art: weiterentwicklung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.35, text: "Gaston Planté baut den wiederaufladbaren Bleiakku." }
+    - { jahr: 1887, art: weiterentwicklung, ort: "Mainz, Deutschland", region: europa, lat: 50.0, lon: 8.27, text: "Carl Gassners Trockenbatterie läuft nicht mehr aus." }
+  links:
+    - { von: kupfer, typ: technisch, text: "Ein Metall, das Elektronen gern aufnimmt." }
+    - { von: papier, typ: technisch, text: "Getränkte Pappe hält die Lake." }
+    - { von: zeitschrift, typ: historisch, text: "Ein Brief nach London, und ganz Europa baut nach." }
+  quellen: [volta-1800, dibner-1961, fletcher-2011]
+  labor: stromkreis
+
+- id: austauschteile
+  epoche: dampf
+  kategorie: werkzeug
+  art: skalierung
+  gewicht: 1
+  jahr: 1801
+  genauigkeit: circa
+  name: Austauschbare Teile
+  auch: [Normteile, amerikanisches System, Eli Whitney, Honoré Blanc]
+  kurz: Zehn zerlegte Musketen, ein Haufen Teile, und jede lässt sich wieder zusammensetzen. Reparieren heißt nun auswechseln.
+  personen:
+    - { name: Honoré Blanc, leben: "1736–1801", rolle: "fertigte in Frankreich austauschbare Gewehrschlösser" }
+    - { name: John Hall, leben: "1781–1841", rolle: "erreichte echte Austauschbarkeit in Harpers Ferry" }
+  materialien: [Stahl, Lehren, Fräsmaschinen]
+  problem: >-
+    Ging an einem Gewehr ein Teil kaputt, musste ein Büchsenmacher ein neues von Hand einpassen. Im Feld war das unmöglich.
+  funktion: >-
+    Entscheidend ist die Toleranz: Jedes Teil darf um ein festgelegtes Maß abweichen, und alle Kombinationen müssen trotzdem
+    funktionieren. Geprüft wird mit Lehren aus gehärtetem Stahl. Passt es hinein und nicht zu locker, ist es gut.
+  herstellung: >-
+    Für jeden Handgriff eine eigene Maschine, dazu Vorrichtungen, die das Werkstück immer gleich halten. In Harpers Ferry nutzte
+    Hall Dutzende Lehren für ein einziges Gewehr.
+  wirkung: >-
+    Uhren, Nähmaschinen, Fahrräder und Autos wurden so gebaut. Ohne austauschbare Teile hätte ein Fließband keinen Sinn, denn
+    niemand hätte Zeit zum Nachfeilen.
+  besonders: >-
+    Eli Whitney beeindruckte 1801 Politiker in Washington mit einem Haufen Gewehrteile. Seine Vorführung war geschönt; erhaltene
+    Stücke zeigen, dass sie nachgefeilt wurden.
+  stationen:
+    - { jahr: 1785, art: erfindung, ort: "Vincennes, Frankreich", region: europa, lat: 48.85, lon: 2.44, text: "Blanc setzt vor Gästen Schlösser aus zufällig gegriffenen Teilen zusammen." }
+    - { jahr: 1826, art: skalierung, ort: "Harpers Ferry, USA", region: nordamerika, lat: 39.32, lon: -77.73, text: "Eine Prüfkommission bestätigt Halls austauschbare Gewehre." }
+  links:
+    - { von: drehbank, typ: technisch, text: "Gleiche Teile kommen aus genauen Maschinen." }
+    - { von: armbrust, typ: parallel, text: "Auch Chinas Bronzeabzüge entstanden in großen, fast gleichen Serien." }
+    - { von: feuerwaffe, typ: historisch, text: "Militär zahlte die Entwicklung." }
+  quellen: [woodbury-1960, hounshell-1984]
+
+- id: jacquard
+  epoche: dampf
+  kategorie: textil
+  art: erfindung
+  gewicht: 3
+  jahr: 1804
+  genauigkeit: genau
+  name: Jacquard-Webstuhl
+  auch: [Lochkarte, Musterweberei, Lyon, Programmierung]
+  kurz: Ein Loch heißt Faden hoch, kein Loch heißt Faden unten. Das Muster steckt in der Karte und nicht mehr im Kopf des Webers.
+  personen:
+    - { name: Joseph-Marie Jacquard, leben: "1752–1834", rolle: "vereinte ältere Ideen zu einer brauchbaren Maschine" }
+    - { name: Basile Bouchon, leben: "18. Jahrhundert", rolle: "steuerte 1725 einen Webstuhl mit Lochpapier" }
+  materialien: [Holz, Eisen, Pappe, Seide]
+  problem: >-
+    Für gemusterte Seide saß ein Kind im Webstuhl und zog nach Zuruf Hunderte Schnüre. Zwei, drei Zentimeter Stoff am Tag waren
+    ein gutes Ergebnis.
+  funktion: >-
+    Für jeden Schussfaden gibt es eine Karte. Nadeln tasten sie ab. Wo ein Loch ist, schlüpft die Nadel durch, und ihr Haken hebt den
+    Kettfaden an. Die Karten sind zu einer endlosen Kette genäht. Wer das Muster ändern will, wechselt die Kette, nicht die
+    Maschine.
+  herstellung: >-
+    Ein Musterzeichner überträgt den Entwurf auf Karopapier, jedes Kästchen ein Faden. Danach werden die Karten gestanzt. Ein
+    aufwendiges Bild braucht Tausende.
+  wirkung: >-
+    Ein Weber schaffte nun allein und schneller, was zuvor zwei oder mehr taten. Die Trennung von Maschine und Programm war
+    vollzogen. Charles Babbage wollte seinen Rechner so steuern, Herman Hollerith zählte mit Karten die Bevölkerung.
+  besonders: >-
+    Babbage besaß ein gewebtes Porträt Jacquards. Es entstand aus 24000 Karten und ist so fein, dass Gäste es für einen
+    Kupferstich hielten.
+  debatte: >-
+    Seidenweber in Lyon sollen Jacquards Maschine verbrannt haben. Die Geschichte ist oft erzählt, sicher ist sie nicht. Verbreitet
+    war das Gerät erst nach Verbesserungen durch Jean Antoine Breton ab 1817.
+  stationen:
+    - { jahr: 1725, art: erfindung, ort: "Lyon, Frankreich", region: europa, lat: 45.76, lon: 4.84, text: "Bouchons Webstuhl liest gelochtes Papier." }
+    - { jahr: 1804, art: weiterentwicklung, ort: "Lyon, Frankreich", region: europa, lat: 45.77, lon: 4.83, text: "Jacquards Aufsatz mit Kartenkette." }
+    - { jahr: 1812, art: skalierung, ort: "Frankreich", region: europa, lat: 45.75, lon: 4.85, text: "Mehrere Tausend Webstühle sind umgerüstet." }
+  links:
+    - { von: webstuhl, typ: technisch, text: "Weben war immer schon ein Entweder-oder: Faden hoch oder Faden tief." }
+    - { von: seide, typ: historisch, text: "Lyons Luxusgewerbe zahlte die Entwicklung." }
+    - { von: raederuhr, typ: plausibel, text: "Glockenspiele und Automaten arbeiteten schon mit Stiftwalzen." }
+    - { von: papier, typ: technisch, text: "Feste Karten aus Pappe." }
+  quellen: [essinger-2004, jacquard-emho, sep-computergeschichte]
+  labor: weben
+
+- id: lokomotive
+  epoche: dampf
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 3
+  jahr: 1804
+  genauigkeit: genau
+  name: Eisenbahn
+  auch: [Lokomotive, Trevithick, Stephenson, Rocket, Schiene]
+  kurz: Eiserne Räder auf eisernen Schienen und Dampf unter hohem Druck. Entfernungen schrumpfen, Städte bekommen dieselbe Uhrzeit.
+  personen:
+    - { name: Richard Trevithick, leben: "1771–1833", rolle: "baute die erste Lokomotive" }
+    - { name: George Stephenson, leben: "1781–1848", rolle: "baute die ersten öffentlichen Dampfbahnen" }
+    - { name: Robert Stephenson, leben: "1803–1859", rolle: "entwarf die Rocket" }
+  materialien: [Schmiedeeisen, Kupfer, Holz, Kohle]
+  problem: >-
+    Eine Tonne Kohle über Land zu fahren kostete auf wenigen Meilen so viel wie die Kohle selbst. Kanäle halfen nur, wo Wasser war.
+  funktion: >-
+    Stahl auf Stahl rollt mit sehr wenig Widerstand. Ein Pferd zieht auf Schienen zehnmal so viel wie auf der Straße. Dampf mit
+    mehreren Bar braucht keinen Kondensator, deshalb wird die Maschine klein genug für einen Wagen. Viele dünne Rohre im Kessel
+    geben dem Feuer eine große Heizfläche.
+  herstellung: >-
+    Kesselbleche wurden vernietet, Zylinder gebohrt. Das Schwierigste war die Schiene: Gusseisen brach. Ab 1820 walzte man lange
+    Schienen aus zähem Schmiedeeisen.
+  wirkung: >-
+    Frische Milch, Zeitungen, Arbeiter und Soldaten kamen über Nacht ans Ziel. Fahrpläne erzwangen eine einheitliche Zeit. In den
+    Kolonien dienten Bahnen vor allem dem Abtransport von Rohstoffen, gebaut oft unter Zwang.
+  besonders: >-
+    Trevithicks Lokomotive gewann 1804 eine Wette: zehn Tonnen Eisen und siebzig Menschen über neun Meilen. Die Schienen
+    zerbrachen unter ihr.
+  stationen:
+    - { jahr: 1804, art: erfindung, ort: "Penydarren, Wales", region: europa, lat: 51.75, lon: -3.37, text: "Trevithicks Lokomotive zieht einen Zug mit Eisen." }
+    - { jahr: 1825, art: skalierung, ort: "Darlington, England", region: europa, lat: 54.52, lon: -1.55, text: "Erste öffentliche Dampfbahn, zunächst vor allem für Kohle." }
+    - { jahr: 1829, art: weiterentwicklung, ort: "Rainhill, England", region: europa, lat: 53.41, lon: -2.77, text: "Die Rocket gewinnt den Wettbewerb mit fast 50 Kilometern pro Stunde." }
+    - { jahr: 1853, art: verbreitung, ort: "Mumbai, Indien", region: suedasien, lat: 18.94, lon: 72.84, text: "Erste Personenbahn Asiens, im Dienst der Kolonialmacht." }
+  links:
+    - { von: watt, typ: technisch, text: "Dampfkraft, nun mit Hochdruck und ohne Kondensator." }
+    - { von: rad, typ: technisch, text: "Holzschienen für Karren gab es in Bergwerken seit dem 16. Jahrhundert." }
+    - { von: kokshochofen, typ: technisch, text: "Eisen in Mengen, für Kessel und Gleise." }
+    - { von: strasse, typ: historisch, text: "Ein Weg, der nur für ein Fahrzeug gebaut ist." }
+  quellen: [hanlon-2020, hills-1989, allen-2009]
+  labor: dampfmaschine
+
+- id: dampfschiff
+  epoche: dampf
+  kategorie: verkehr
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1807
+  genauigkeit: genau
+  name: Dampfschiff
+  auch: [Fulton, Great Western, Schraubendampfer, Schaufelrad]
+  kurz: Fahrpläne statt Flauten. Auf Flüssen siegte der Dampf sofort, auf den Ozeanen brauchte er ein halbes Jahrhundert.
+  personen:
+    - { name: Robert Fulton, leben: "1765–1815", rolle: "betrieb den ersten rentablen Dampferdienst" }
+    - { name: Isambard Kingdom Brunel, leben: "1806–1859", rolle: "baute Great Western und Great Britain" }
+  materialien: [Holz, Eisen, Kohle]
+  problem: >-
+    Flussaufwärts musste man Schiffe treideln oder staken. Auf dem Atlantik bestimmte der Wind, ob die Überfahrt drei oder zehn
+    Wochen dauerte.
+  funktion: >-
+    Schaufelräder drücken Wasser nach hinten, das Schiff fährt nach vorn. Die Schraube tut dasselbe ruhiger und bleibt auch bei
+    Seegang im Wasser. Brunel erkannte: Der Laderaum wächst mit dem Volumen, der Widerstand nur mit der Fläche. Große Schiffe
+    kommen darum mit ihrer Kohle weiter.
+  herstellung: >-
+    Zuerst setzte man Maschinen in hölzerne Rümpfe. Eisenrümpfe wurden leichter, länger und steifer. Ab den 1860er Jahren nutzten
+    Verbundmaschinen den Dampf zwei- oder dreimal nacheinander.
+  wirkung: >-
+    Post, Getreide und Millionen Auswanderer überquerten die Meere nach Plan. Kanonenboote fuhren auch Flüsse hinauf, was die
+    Eroberung Asiens und Afrikas erleichterte. Der Welthandel wuchs, seine Gewinne verteilten sich sehr ungleich.
+  besonders: >-
+    1838 fuhr die Great Western in 15 Tagen von Bristol nach New York. Skeptiker hatten vorgerechnet, kein Schiff könne genug
+    Kohle für den Atlantik laden. An Bord waren am Ziel noch 200 Tonnen übrig.
+  stationen:
+    - { jahr: 1783, art: erfindung, ort: "Lyon, Frankreich", region: europa, lat: 45.76, lon: 4.83, text: "Jouffroy d’Abbans fährt eine Viertelstunde gegen den Strom der Saône." }
+    - { jahr: 1807, art: skalierung, ort: "Hudson, USA", region: nordamerika, lat: 40.75, lon: -74.01, text: "Fultons Linie von New York nach Albany in 32 Stunden." }
+    - { jahr: 1838, art: weiterentwicklung, ort: "Bristol, England", region: europa, lat: 51.45, lon: -2.61, text: "Great Western, gebaut für den Atlantik." }
+    - { jahr: 1869, art: verbreitung, ort: "Sueskanal, Ägypten", region: nordafrika, lat: 30.45, lon: 32.35, text: "Der Kanal ist für Segler kaum nutzbar und hilft den Dampfern." }
+  links:
+    - { von: watt, typ: technisch, text: "Fulton ließ die Maschine bei Boulton und Watt bauen." }
+    - { von: segel, typ: historisch, text: "Viele Dampfer trugen jahrzehntelang noch Masten." }
+    - { von: archimedische-schraube, typ: plausibel, text: "Frühe Schiffsschrauben sahen aus wie ein Stück Wasserschraube." }
+  quellen: [hamilton-2018, pascali-2017, headrick-1981]
+
+- id: konserve
+  epoche: dampf
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: 1810
+  genauigkeit: genau
+  name: Konserve
+  auch: [Appert, Einmachen, Dose, Weißblech, Sterilisieren]
+  kurz: Verschließen und erhitzen. Ein Koch fand heraus, wie Essen jahrelang hält, Jahrzehnte bevor jemand den Grund kannte.
+  personen:
+    - { name: Nicolas Appert, leben: "1749–1841", rolle: "Zuckerbäcker und Erfinder des Einmachens" }
+    - { name: Peter Durand, leben: "um 1766–1822", rolle: "patentierte 1810 in London Gefäße aus Blech" }
+  materialien: [Glas, Kork, Weißblech, Zinn]
+  problem: >-
+    Trocknen, Salzen, Räuchern: Haltbares Essen verlor Geschmack und Vitamine. Seeleute litten an Skorbut, Heere hungerten im
+    Winter.
+  funktion: >-
+    Hitze tötet Bakterien und Schimmel. Der Verschluss hält neue fern. Fehlt eines von beiden, verdirbt der Inhalt. Appert glaubte
+    noch, die Luft allein sei schuld.
+  herstellung: >-
+    Er füllte Erbsen, Fleisch oder Suppe in dickwandige Flaschen, verkorkte und verdrahtete sie und stellte sie stundenlang in
+    kochendes Wasser. Blechdosen lötete ein Klempner von Hand zu, etwa sechs in der Stunde.
+  wirkung: >-
+    Ernten ließen sich verschicken und bevorraten. Konserven ernährten Expeditionen, Armeen und wachsende Städte. Aus Küchen
+    wurden Fabriken.
+  besonders: >-
+    Der Dosenöffner kam erst rund fünfzig Jahre später. Auf frühen Dosen stand der Rat, Hammer und Meißel zu benutzen.
+  stationen:
+    - { jahr: 1810, art: erfindung, ort: "Massy bei Paris, Frankreich", region: europa, lat: 48.73, lon: 2.27, text: "Appert veröffentlicht sein Verfahren und erhält 12000 Francs vom Staat." }
+    - { jahr: 1813, art: skalierung, ort: "London, England", region: europa, lat: 51.49, lon: -0.07, text: "Donkin und Hall liefern Dosen an die Marine." }
+  links:
+    - { von: kochen, typ: technisch, text: "Erhitzen macht Essen sicherer." }
+    - { von: glasblasen, typ: technisch, text: "Dickwandige Flaschen, dicht verkorkt." }
+    - { von: fermentation, typ: historisch, text: "Ältere Wege, Nahrung haltbar zu machen." }
+    - { von: speicher, typ: historisch, text: "Vorrat, der transportiert werden kann." }
+  quellen: [augustin-2021, smil-2017]
+
+- id: fahrrad
+  epoche: dampf
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 2
+  jahr: 1817
+  genauigkeit: genau
+  name: Fahrrad
+  auch: [Laufmaschine, Draisine, Velociped, Sicherheitsrad]
+  kurz: Zwei Räder hintereinander, und es fällt nicht um. Nichts verwandelt Muskelkraft sparsamer in Weg.
+  personen:
+    - { name: Karl Drais, leben: "1785–1851", rolle: "baute die Laufmaschine" }
+    - { name: John Kemp Starley, leben: "1855–1901", rolle: "brachte das Niederrad mit Kettenantrieb auf den Markt" }
+  materialien: [Holz, Stahlrohr, Kautschuk]
+  problem: >-
+    Ein Pferd kostet Futter, auch wenn es steht. Wer zu Fuß geht, trägt bei jedem Schritt sein ganzes Gewicht.
+  funktion: >-
+    Kippt das Rad nach links, lenkt man leicht nach links und fährt wieder unter den Schwerpunkt. Das geschieht unbewusst und
+    ständig. Die Kette übersetzt eine Kurbeldrehung in mehrere Radumdrehungen. Luftreifen schlucken Stöße, die sonst Kraft
+    kosten.
+  herstellung: >-
+    Drais’ Maschine war aus Holz, man stieß sich mit den Füßen ab. Später kamen Tretkurbel, Speichen aus Draht, Kugellager,
+    Stahlrohr, Kette und 1888 der Luftreifen dazu.
+  wirkung: >-
+    Das Niederrad machte Millionen beweglich, die sich kein Pferd leisten konnten. Frauen fuhren allein und ohne Begleitung.
+    Radfahrer forderten bessere Straßen. Aus Fahrradwerkstätten kamen die ersten Autos und das Flugzeug der Brüder Wright.
+  besonders: >-
+    Auf dem Rad braucht ein Mensch pro Kilometer etwa ein Fünftel der Energie, die er zu Fuß verbraucht. Kein Tier und kaum eine
+    Maschine ist sparsamer.
+  debatte: >-
+    Drais’ Erfindung wird oft mit den Missernten nach dem Ausbruch des Tambora 1815 erklärt, als Pferde geschlachtet wurden. Das ist
+    naheliegend, aber er selbst nannte diesen Grund nicht.
+  stationen:
+    - { jahr: 1817, art: erfindung, ort: "Mannheim, Deutschland", region: europa, lat: 49.49, lon: 8.47, text: "Drais fährt 13 Kilometer in knapp einer Stunde." }
+    - { jahr: 1864, art: weiterentwicklung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.35, text: "Tretkurbeln am Vorderrad, das Velociped wird Mode." }
+    - { jahr: 1885, art: skalierung, ort: "Coventry, England", region: europa, lat: 52.41, lon: -1.51, text: "Starleys Rover, Urform des heutigen Rads." }
+  links:
+    - { von: rad, typ: technisch, text: "Fünftausend Jahre nach dem Wagen." }
+    - { von: kautschuk, typ: technisch, text: "Luftreifen brauchen elastischen Gummi." }
+    - { von: kurbelwelle, typ: technisch, text: "Pedale sind eine Kurbel für Füße." }
+  quellen: [herlihy-2004, cropper-2022]
+
+- id: elektromagnet
+  epoche: dampf
+  kategorie: energie
+  art: entdeckung
+  gewicht: 2
+  jahr: 1820
+  genauigkeit: genau
+  name: Elektromagnetismus
+  auch: [Ørsted, Ampère, Sturgeon, Joseph Henry, Spule, Relais]
+  kurz: Strom lenkt eine Kompassnadel ab. Zwei Kräfte, die niemand zusammengebracht hatte, sind eine.
+  personen:
+    - { name: Hans Christian Ørsted, leben: "1777–1851", rolle: "entdeckte die Wirkung bei einer Vorlesung" }
+    - { name: André-Marie Ampère, leben: "1775–1836", rolle: "fand das Gesetz dahinter" }
+    - { name: William Sturgeon, leben: "1783–1850", rolle: "baute den ersten Elektromagneten" }
+    - { name: Joseph Henry, leben: "1797–1878", rolle: "machte ihn stark und erfand das Relais" }
+  materialien: [Kupferdraht, Eisen, Seide]
+  problem: >-
+    Blitze können Kompassnadeln umpolen. Hängen Elektrizität und Magnetismus zusammen? Versuche mit ruhender Ladung zeigten nichts.
+  funktion: >-
+    Um jeden stromführenden Draht liegt ein Magnetfeld in Ringen. Wickelt man den Draht zur Spule, addieren sich die Ringe. Ein
+    Eisenkern verstärkt das Feld noch einmal hundert- bis tausendfach. Schaltet man den Strom ab, ist der Magnet weg.
+  herstellung: >-
+    Sturgeon wickelte blanken Draht um ein lackiertes Hufeisen. Henry isolierte stattdessen den Draht mit Seidenstreifen und konnte
+    ihn in vielen Lagen wickeln. Sein stärkster Magnet hob fast eine Tonne.
+  wirkung: >-
+    Ein Magnet, den man schalten kann, ist die Grundlage für Klingel, Telegraf, Relais, Motor und Lautsprecher. Festplatten und
+    Kernspintomografen beruhen auf derselben Entdeckung.
+  besonders: >-
+    Ørsted veröffentlichte auf vier Seiten Latein. Wenige Wochen später wiederholte Ampère den Versuch in Paris und hatte binnen
+    einer Woche die Regel für die Richtung.
+  debatte: >-
+    Der Jurist Gian Domenico Romagnosi berichtete schon 1802 in einer Zeitung von einem ähnlichen Versuch. Ob er wirklich
+    dasselbe sah, ist nach seiner Beschreibung zweifelhaft.
+  stationen:
+    - { jahr: 1820, art: entdeckung, ort: "Kopenhagen, Dänemark", region: europa, lat: 55.68, lon: 12.57, text: "Eine Kompassnadel schlägt neben dem Draht aus." }
+    - { jahr: 1825, art: erfindung, ort: "Woolwich, England", region: europa, lat: 51.49, lon: 0.06, text: "Sturgeons Hufeisen hält das Zwanzigfache seines Gewichts." }
+    - { jahr: 1835, art: weiterentwicklung, ort: "Princeton, USA", region: nordamerika, lat: 40.35, lon: -74.66, text: "Henrys Relais schaltet einen starken Strom mit einem schwachen." }
+  links:
+    - { von: batterie, typ: technisch, text: "Erst mit Voltas Säule floss Strom lange genug." }
+    - { von: kompass, typ: technisch, text: "Die Nadel wurde vom Wegweiser zum Messgerät." }
+  quellen: [dibner-1961, faraday-1832]
+  labor: stromkreis
+
+- id: portlandzement
+  epoche: dampf
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: 1824
+  genauigkeit: genau
+  name: Zement und Stahlbeton
+  auch: [Portlandzement, Aspdin, Stahlbeton, Klinker, Monier]
+  kurz: Kalk und Ton, bis zum Sintern gebrannt. Mit Stahl im Innern wurde daraus der meistgebrauchte Baustoff der Gegenwart.
+  personen:
+    - { name: Joseph Aspdin, leben: "1778–1855", rolle: "Maurer, patentierte den Portlandzement" }
+    - { name: Joseph Monier, leben: "1823–1906", rolle: "Gärtner, stärkte Kübel mit Drahtgeflecht" }
+  materialien: [Kalkstein, Ton, Gips, Stahl, Sand]
+  problem: >-
+    Römischer Beton war vergessen, gute Vulkanasche selten. Hafenbauer und Kanalingenieure suchten einen Mörtel, der überall
+    gleich gut unter Wasser hart wird.
+  funktion: >-
+    Bei etwa 1450 Grad verbinden sich Kalk und Ton zu neuen Mineralen, dem Klinker. Mit Wasser wachsen daraus feine Kristallnadeln,
+    die ineinandergreifen. Beton ist stark gegen Druck und schwach gegen Zug. Stahlstäbe nehmen den Zug auf, und zufällig dehnen
+    sich beide bei Wärme fast gleich.
+  herstellung: >-
+    Rohstoffe mahlen, brennen, mit etwas Gips fein mahlen. Auf der Baustelle kommen Sand, Kies und Wasser dazu. Dann fließt die
+    Masse in jede Schalung.
+  wirkung: >-
+    Staudämme, Brücken, Hochhäuser und Wohnblöcke entstehen damit überall auf der Welt. Nach Wasser gibt es kaum einen Stoff, den
+    Menschen in größerer Menge verwenden. Die Herstellung verursacht rund sieben bis acht Prozent des menschengemachten
+    Kohlendioxids.
+  besonders: >-
+    Aspdin wählte den Namen, weil der fertige Stein dem geschätzten Kalkstein von der Insel Portland ähnelte. Es war Werbung.
+  debatte: >-
+    Aspdins Mischung war wohl nicht heiß genug gebrannt, um moderner Portlandzement zu sein. Den erreichten erst sein Sohn William
+    und Isaac Johnson um 1845.
+  stationen:
+    - { jahr: 1756, art: entdeckung, ort: "Eddystone, England", region: europa, lat: 50.18, lon: -4.27, text: "John Smeaton sucht für seinen Leuchtturm Kalk, der unter Wasser härtet." }
+    - { jahr: 1824, art: erfindung, ort: "Leeds, England", region: europa, lat: 53.8, lon: -1.55, text: "Aspdins Patent." }
+    - { jahr: 1867, art: weiterentwicklung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.35, text: "Moniers Patent auf Kübel mit Eisengeflecht." }
+  links:
+    - { von: beton, typ: historisch, text: "Die Bauten Roms bewiesen, dass es geht." }
+    - { von: kalkputz, typ: technisch, text: "Gebrannter Kalk, nun mit Ton und viel mehr Hitze." }
+  quellen: [blezard-1984, lancaster-2005]
+
+- id: thermodynamik
+  epoche: dampf
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1824
+  genauigkeit: genau
+  name: Thermodynamik
+  auch: [Carnot, Wirkungsgrad, Entropie, Energieerhaltung, Clausius]
+  kurz: Wie viel Arbeit steckt höchstens in der Wärme? Die Antwort setzt jeder Maschine eine Grenze, für immer.
+  personen:
+    - { name: Sadi Carnot, leben: "1796–1832", rolle: "fand die Grenze jeder Wärmekraftmaschine" }
+    - { name: James Prescott Joule, leben: "1818–1889", rolle: "maß, dass Arbeit und Wärme ineinander umwandelbar sind" }
+    - { name: Rudolf Clausius, leben: "1822–1888", rolle: "formulierte die Hauptsätze und prägte den Begriff Entropie" }
+  materialien: [Dampfmaschine, Thermometer, Papier]
+  problem: >-
+    Britische Dampfmaschinen wurden immer besser, durch Probieren. Carnot fragte: Gibt es ein Ende der Verbesserung?
+  funktion: >-
+    Wärme leistet nur Arbeit, wenn sie von heiß nach kalt fließt, wie Wasser, das bergab fällt. Je größer der
+    Temperaturunterschied, desto mehr lässt sich abzweigen. Der Rest geht unvermeidlich als Abwärme weg. Bei 550 Grad heißem Dampf
+    und 25 Grad kühler Umgebung sind höchstens 64 Prozent möglich.
+  herstellung: >-
+    Carnot dachte sich eine ideale Maschine ohne Reibung und Verluste. Sein Buch verkaufte sich kaum. Erst William Thomson und
+    Clausius machten es um 1850 bekannt.
+  wirkung: >-
+    Ingenieure wussten nun, woran sie drehen müssen: heißer hinein, kälter hinaus. Kühlschrank, Motor und Kraftwerk werden so
+    berechnet. Der zweite Hauptsatz erklärt auch, warum sich Milch im Kaffee nie von selbst entmischt.
+  besonders: >-
+    Carnot starb mit 36 an der Cholera. Aus Angst vor Ansteckung wurden viele seiner Papiere mit ihm begraben.
+  stationen:
+    - { jahr: 1824, art: entdeckung, ort: "Paris, Frankreich", region: europa, lat: 48.85, lon: 2.35, text: "Carnots Betrachtungen über die bewegende Kraft des Feuers." }
+    - { jahr: 1843, art: entdeckung, ort: "Manchester, England", region: europa, lat: 53.48, lon: -2.24, text: "Joule misst, wie viel Arbeit einer Wärmemenge entspricht." }
+    - { jahr: 1850, art: weiterentwicklung, ort: "Berlin, Deutschland", region: europa, lat: 52.52, lon: 13.4, text: "Clausius fasst alles in zwei Hauptsätze." }
+  links:
+    - { von: watt, typ: historisch, text: "Zuerst kam die Maschine, dann die Theorie." }
+    - { von: thermometer, typ: technisch, text: "Ohne vergleichbare Temperaturen keine Wärmelehre." }
+    - { von: infinitesimal, typ: technisch, text: "Rechnen mit stetigen Veränderungen." }
+  quellen: [carnot-1890, cardwell-1971]
+
+- id: fotografie
+  epoche: dampf
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 1826
+  genauigkeit: circa
+  name: Fotografie
+  auch: [Niépce, Daguerreotypie, Talbot, Negativ, Kamera]
+  kurz: Licht zeichnet selbst. Zum ersten Mal hält ein Bild fest, was war, ohne dass eine Hand es gezeichnet hat.
+  personen:
+    - { name: Joseph Nicéphore Niépce, leben: "1765–1833", rolle: "schuf das älteste erhaltene Kamerabild" }
+    - { name: Louis Daguerre, leben: "1787–1851", rolle: "machte daraus ein brauchbares Verfahren" }
+    - { name: William Henry Fox Talbot, leben: "1800–1877", rolle: "erfand das Negativ" }
+    - { name: Anna Atkins, leben: "1799–1871", rolle: "veröffentlichte 1843 das erste mit Fotografien illustrierte Buch" }
+  materialien: [Silbersalz, Glaslinse, Kupferplatte, Papier]
+  problem: >-
+    Die Camera obscura wirft seit Jahrhunderten ein perfektes Bild an die Wand. Es verschwand, sobald man das Loch zuhielt.
+  funktion: >-
+    Silbersalze zerfallen unter Licht zu winzigen Silberkörnern und werden dunkel. Schon wenige getroffene Körner genügen, ein
+    chemischer Entwickler verstärkt sie millionenfach. Danach muss das unbelichtete Salz weggewaschen werden, sonst schwärzt sich
+    alles.
+  herstellung: >-
+    Niépce belichtete eine Asphaltschicht viele Stunden lang. Daguerre brauchte Minuten, erhielt aber jedes Bild nur einmal.
+    Talbots Papiernegativ ließ beliebig viele Abzüge zu.
+  wirkung: >-
+    Porträts gab es nun auch für einfache Leute. Kriege, Sterne, Bakterien und Tatorte wurden zu Bildern. Dasselbe Prinzip, Muster
+    mit Licht auf eine empfindliche Schicht zu übertragen, stellt heute Computerchips her.
+  besonders: >-
+    Auf Niépces Bild scheint die Sonne von beiden Seiten. Die Belichtung dauerte so lange, dass sie über den Hof gewandert war.
+  stationen:
+    - { jahr: 1826, art: erfindung, ort: "Saint-Loup-de-Varennes, Frankreich", region: europa, lat: 46.72, lon: 4.86, text: "Blick aus Niépces Arbeitszimmer." }
+    - { jahr: 1839, art: verbreitung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.34, text: "Frankreich gibt die Daguerreotypie für alle frei." }
+    - { jahr: 1841, art: weiterentwicklung, ort: "Lacock, England", region: europa, lat: 51.41, lon: -2.12, text: "Talbots Verfahren mit Negativ und Abzug." }
+  links:
+    - { von: optik, typ: historisch, text: "Die Lochkamera beschrieb schon Ibn al-Haitham." }
+    - { von: fernrohr, typ: technisch, text: "Gute Linsen kamen aus dem Instrumentenbau." }
+    - { von: papier, typ: technisch, text: "Talbots Negativ besteht aus Schreibpapier." }
+  quellen: [gernsheim-1969, kemp-1990]
+
+- id: generator
+  epoche: dampf
+  kategorie: energie
+  art: entdeckung
+  gewicht: 3
+  jahr: 1831
+  genauigkeit: genau
+  name: Generator
+  auch: [Dynamo, Induktion, Faraday, Siemens, Wechselstrom]
+  kurz: Bewegt man einen Magneten an einer Spule vorbei, fließt Strom. Fast aller Strom der Welt entsteht so.
+  personen:
+    - { name: Michael Faraday, leben: "1791–1867", rolle: "entdeckte die Induktion" }
+    - { name: Hippolyte Pixii, leben: "1808–1835", rolle: "baute den ersten Handgenerator" }
+    - { name: Werner von Siemens, leben: "1816–1892", rolle: "beschrieb 1866 das dynamoelektrische Prinzip" }
+  materialien: [Kupferdraht, Eisen, Magnete]
+  problem: >-
+    Batterien fressen Zink und sind teuer. Wenn Strom Magnetismus erzeugt, müsste es auch umgekehrt gehen. Zehn Jahre lang fand
+    Faraday den Weg nicht.
+  funktion: >-
+    Ein ruhender Magnet bewirkt nichts. Erst wenn sich das Magnetfeld in der Spule ändert, werden Elektronen angeschoben. Je
+    schneller die Änderung und je mehr Windungen, desto höher die Spannung. Entnimmt man Strom, bremst das Feld den Magneten:
+    Man muss kräftiger drehen.
+  herstellung: >-
+    Pixii drehte einen Hufeisenmagneten unter zwei Spulen. Siemens ersetzte Dauermagnete durch Elektromagnete, die der Generator
+    selbst speist. Ein Rest Magnetismus im Eisen genügt, damit er anläuft.
+  wirkung: >-
+    Wasser, Dampf, Wind und Kernkraft drehen seither Generatoren. Strom lässt sich weit leiten und in Licht, Wärme, Bewegung oder
+    Signale verwandeln. Kaum eine Entdeckung hat den Alltag stärker verändert.
+  besonders: >-
+    Faraday war Sohn eines Schmieds und gelernter Buchbinder. Er las die Bücher, die er band. Mathematik beherrschte er kaum,
+    darum dachte er in Linien und Feldern.
+  debatte: >-
+    Joseph Henry in Albany sah denselben Effekt etwa zur gleichen Zeit, veröffentlichte aber später. Das Dynamoprinzip fanden neben
+    Siemens auch Anyos Jedlik, Charles Wheatstone und Samuel Varley.
+  stationen:
+    - { jahr: 1831, art: entdeckung, ort: "London, England", region: europa, lat: 51.51, lon: -0.14, text: "Faradays Versuche an der Royal Institution." }
+    - { jahr: 1832, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.85, lon: 2.34, text: "Pixiis Maschine mit Handkurbel." }
+    - { jahr: 1866, art: skalierung, ort: "Berlin, Deutschland", region: europa, lat: 52.5, lon: 13.39, text: "Siemens baut Generatoren ohne Dauermagnete." }
+  links:
+    - { von: elektromagnet, typ: historisch, text: "Ørsteds Entdeckung, umgekehrt gedacht." }
+    - { von: kurbelwelle, typ: technisch, text: "Am Anfang drehte eine Hand." }
+  quellen: [faraday-1832, hughes-1983, carlson-2013]
+  labor: generator
+
+- id: elektromotor
+  epoche: dampf
+  kategorie: energie
+  art: erfindung
+  gewicht: 3
+  jahr: 1834
+  genauigkeit: genau
+  name: Elektromotor
+  auch: [Jacobi, Davenport, Kommutator, Gleichstrommotor]
+  kurz: Strom hinein, Drehung heraus. Der Motor passt in den Bohrer wie in die Bahn und macht am Einsatzort weder Rauch noch Ruß.
+  personen:
+    - { name: Moritz Hermann Jacobi, leben: "1801–1874", rolle: "baute den ersten Motor mit nennenswerter Leistung" }
+    - { name: Thomas Davenport, leben: "1802–1851", rolle: "Schmied in Vermont, erhielt 1837 das erste Patent" }
+  materialien: [Kupferdraht, Eisen, Bürsten]
+  problem: >-
+    Eine Dampfmaschine lohnt sich nur groß. Kleine Werkstätten hingen an Riemen und Wellen oder an der eigenen Muskelkraft.
+  funktion: >-
+    Ein Draht mit Strom wird in einem Magnetfeld zur Seite gedrückt. In einer Schleife wirkt die Kraft auf beide Seiten
+    entgegengesetzt, sie dreht sich. Nach einer halben Drehung würde sie zurückkippen. Deshalb polt der Kommutator den Strom genau
+    dann um.
+  herstellung: >-
+    Davenport zerschnitt der Überlieferung nach das seidene Hochzeitskleid seiner Frau Emily, um Draht zu isolieren. Moderne Motoren
+    haben Blechpakete statt massiver Kerne, damit keine Wirbelströme heizen.
+  wirkung: >-
+    Zunächst waren Batterien zu teuer. Mit Generatoren und Netzen zog der Motor in Fabriken, Straßenbahnen, Aufzüge und Haushalte
+    ein. Heute verbrauchen Elektromotoren fast die Hälfte des weltweiten Stroms.
+  besonders: >-
+    1873 vertauschten Helfer auf der Wiener Weltausstellung angeblich zwei Kabel. Ein Generator begann sich zu drehen, angetrieben
+    vom anderen. Motor und Generator sind dieselbe Maschine.
+  stationen:
+    - { jahr: 1821, art: entdeckung, ort: "London, England", region: europa, lat: 51.51, lon: -0.14, text: "Faraday lässt einen Draht um einen Magneten kreisen." }
+    - { jahr: 1834, art: erfindung, ort: "Potsdam, Deutschland", region: europa, lat: 52.4, lon: 13.06, text: "Jacobis Motor hebt Gewichte." }
+    - { jahr: 1838, art: weiterentwicklung, ort: "Sankt Petersburg, Russland", region: europa, lat: 59.94, lon: 30.31, text: "Ein Boot mit zwölf Personen fährt elektrisch auf der Newa." }
+  links:
+    - { von: elektromagnet, typ: technisch, text: "Schaltbare Magnete ziehen und stoßen im richtigen Moment." }
+    - { von: batterie, typ: technisch, text: "Einzige Stromquelle der ersten Jahrzehnte." }
+    - { von: generator, typ: technisch, text: "Dieselbe Maschine, andersherum betrieben." }
+  quellen: [laithwaite-1987, hughes-1983, faraday-1832]
+  labor: elektromotor
+
+- id: analytical-engine
+  epoche: dampf
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 3
+  jahr: 1837
+  genauigkeit: circa
+  name: Analytische Maschine
+  auch: [Babbage, Ada Lovelace, Differenzmaschine, Programm, Schleife]
+  kurz: Speicher, Rechenwerk, Lochkarten, bedingter Sprung. Der erste programmierbare Rechner war fertig gedacht und wurde nie gebaut.
+  personen:
+    - { name: Charles Babbage, leben: "1791–1871", rolle: "entwarf die Maschine" }
+    - { name: Ada Lovelace, leben: "1815–1852", rolle: "beschrieb ihre Möglichkeiten und ein Rechenprogramm" }
+  materialien: [Messing, Stahl, Lochkarten]
+  problem: >-
+    Gedruckte Rechentafeln steckten voller Fehler, denn Menschen rechneten, schrieben ab und setzten sie. Babbage wünschte sich, das
+    alles geschehe mit Dampf.
+  funktion: >-
+    Zahlen stehen auf Säulen von Zahnrädern, dem Store. Ein Rechenwerk, die Mill, holt sie, verrechnet sie und schreibt zurück.
+    Lochkarten geben die Reihenfolge vor. Je nach Ergebnis kann die Maschine Karten überspringen oder wiederholen. Genau das macht
+    sie universell.
+  herstellung: >-
+    Tausende genau gleiche Teile wären nötig gewesen, größer als eine Lokomotive das Ganze. Babbage zerstritt sich mit seinem
+    Mechaniker, änderte ständig die Pläne, und die Regierung hatte schon für die einfachere Differenzmaschine 17000 Pfund bezahlt.
+  wirkung: >-
+    Unmittelbar fast keine. Die Pioniere der 1940er Jahre erfanden vieles neu. Ada Lovelace aber sah weiter: Eine solche Maschine
+    könne alles verarbeiten, was sich in Zeichen und Regeln fassen lässt, sogar Musik.
+  besonders: >-
+    Das Londoner Science Museum baute 1991 Babbages Differenzmaschine Nr. 2 nach seinen Zeichnungen, mit den Toleranzen seiner Zeit.
+    Sie rechnet fehlerfrei. Es hätte also gehen können.
+  debatte: >-
+    Wie viel von den berühmten Anmerkungen stammt von Lovelace, wie viel von Babbage? Beide arbeiteten eng zusammen. Unbestritten ist
+    ihr Gedanke, dass Rechnen mehr als Zahlen betrifft.
+  stationen:
+    - { jahr: 1822, art: erfindung, ort: "London, England", region: europa, lat: 51.52, lon: -0.15, text: "Modell der Differenzmaschine." }
+    - { jahr: 1837, art: erfindung, ort: "London, England", region: europa, lat: 51.52, lon: -0.15, text: "Erste vollständige Beschreibung der Analytischen Maschine." }
+    - { jahr: 1843, art: weiterentwicklung, ort: "London, England", region: europa, lat: 51.51, lon: -0.13, text: "Lovelace veröffentlicht ihre Anmerkungen mit einem Programm für Bernoulli-Zahlen." }
+  links:
+    - { von: jacquard, typ: historisch, text: "Die Lochkarten übernahm Babbage ausdrücklich vom Webstuhl." }
+    - { von: rechenmaschine, typ: technisch, text: "Zahnrad und Übertrag, nun von selbst aneinandergereiht." }
+    - { von: drehbank, typ: technisch, text: "Sein Mechaniker Joseph Clement hatte bei Maudslay gearbeitet." }
+    - { von: algebra, typ: historisch, text: "Verfahren in Schritten, die eine Maschine ausführen kann." }
+  quellen: [bromley-1998, lovelace-2009, swade-2000, fuegi-2003]
+  labor: prozessor
+
+- id: telegraf
+  epoche: dampf
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: 1837
+  genauigkeit: genau
+  name: Telegraf
+  auch: [Morse, Morsecode, Cooke, Wheatstone, optischer Telegraf]
+  kurz: Eine Nachricht reist schneller als jeder Bote. Punkte und Striche auf einem Draht trennen zum ersten Mal Botschaft und Transport.
+  personen:
+    - { name: Samuel Morse, leben: "1791–1872", rolle: "entwickelte Schreibtelegraf und Code" }
+    - { name: Alfred Vail, leben: "1807–1859", rolle: "Partner, arbeitete Gerät und Code mit aus" }
+    - { name: Charles Wheatstone, leben: "1802–1875", rolle: "baute mit William Cooke den ersten kommerziellen Telegrafen" }
+  materialien: [Kupferdraht, Batterie, Elektromagnet, Holzmasten]
+  problem: >-
+    Eine Nachricht war so schnell wie das schnellste Pferd. Frankreichs Signaltürme waren schneller, versagten aber bei Nacht und
+    Nebel.
+  funktion: >-
+    Ein Taster schließt den Stromkreis, am anderen Ende zieht ein Elektromagnet einen Hebel an. Der Code übersetzt Buchstaben in
+    kurze und lange Zeichen. Häufige bekommen die kürzesten: E ist ein Punkt. Ein Relais frischt das müde Signal unterwegs auf.
+  herstellung: >-
+    Die Leitung hing an Masten mit Isolatoren aus Glas. Batterien an den Stationen lieferten den Strom, die Erde diente als
+    Rückleitung.
+  wirkung: >-
+    Börsen, Zeitungen, Züge und Kriege liefen nach einem neuen Takt. Preise in entfernten Städten glichen sich an. Kolonialmächte
+    regierten nun per Draht.
+  besonders: >-
+    Um herauszufinden, welche Buchstaben am häufigsten sind, zählte man die Lettern in den Setzkästen einer Druckerei.
+  stationen:
+    - { jahr: 1794, art: erfindung, ort: "Paris bis Lille, Frankreich", region: europa, lat: 50.63, lon: 3.06, text: "Claude Chappes Türme mit schwenkbaren Armen." }
+    - { jahr: 1833, art: erfindung, ort: "Göttingen, Deutschland", region: europa, lat: 51.53, lon: 9.94, text: "Gauß und Weber verbinden Sternwarte und Labor mit Draht." }
+    - { jahr: 1837, art: skalierung, ort: "London, England", region: europa, lat: 51.53, lon: -0.13, text: "Cooke und Wheatstone telegrafieren an der Bahnstrecke." }
+    - { jahr: 1844, art: weiterentwicklung, ort: "Washington bis Baltimore, USA", region: nordamerika, lat: 38.89, lon: -77.01, text: "Morses erste öffentliche Nachricht." }
+  links:
+    - { von: elektromagnet, typ: technisch, text: "Ein Magnet, der auf Befehl anzieht, bewegt den Schreibhebel." }
+    - { von: batterie, typ: technisch, text: "Strom für jede Station." }
+    - { von: alphabet, typ: technisch, text: "Wenige Buchstaben lassen sich leicht codieren." }
+    - { von: lokomotive, typ: historisch, text: "Züge brauchten Nachrichten, die schneller sind als sie." }
+  quellen: [bowers-2001, standage-1998]
+  labor: telegraf
+
+- id: narkose
+  epoche: dampf
+  kategorie: medizin
+  art: erfindung
+  gewicht: 2
+  jahr: 1846
+  genauigkeit: genau
+  name: Narkose
+  auch: [Anästhesie, Äther, Chloroform, Hanaoka Seishū, Lachgas]
+  kurz: Operieren ohne Schmerz. Der Chirurg gewinnt das Kostbarste, was er haben kann, nämlich Zeit.
+  personen:
+    - { name: Hanaoka Seishū, leben: "1760–1835", rolle: "operierte 1804 in Japan unter Vollnarkose" }
+    - { name: William T. G. Morton, leben: "1819–1868", rolle: "Zahnarzt, führte in Boston Äther vor" }
+    - { name: Crawford Long, leben: "1815–1878", rolle: "nutzte Äther schon 1842, veröffentlichte erst 1849" }
+  materialien: [Äther, Glaskugel, Heilpflanzen]
+  problem: >-
+    Vier Helfer hielten den Kranken fest. Gute Chirurgen amputierten ein Bein in zwei Minuten, länger war es nicht auszuhalten.
+    Eingriffe in Bauch oder Brust waren undenkbar.
+  funktion: >-
+    Ätherdampf gelangt über die Lunge ins Blut und ins Gehirn. Dort dämpft er die Signalübertragung zwischen Nervenzellen.
+    Bewusstsein und Schmerz verschwinden, Atmung und Herzschlag laufen bei richtiger Dosis weiter. Atmet man ihn aus, wacht man auf.
+  herstellung: >-
+    Morton tränkte einen Schwamm in einer Glaskugel mit Äther und ließ durch ein Mundstück einatmen. Hanaoka gab einen Trank aus
+    Stechapfel, Eisenhut und weiteren Pflanzen, an dessen Dosierung er rund zwanzig Jahre arbeitete.
+  wirkung: >-
+    Innerhalb weniger Monate narkotisierte man auf mehreren Kontinenten. Chirurgie wurde sorgfältig statt schnell. Dass Patienten
+    danach weiter an Wundinfektionen starben, löste erst die Keimtheorie.
+  besonders: >-
+    Nach der ersten Vorführung in Boston soll der Chirurg John Warren gesagt haben: Meine Herren, das ist kein Humbug.
+  debatte: >-
+    Mehrere Männer stritten jahrelang erbittert um den Ruhm. Hanaokas Leistung war außerhalb Japans unbekannt, weil das Land
+    weitgehend abgeschlossen lebte und er sein Rezept geheim hielt. Mutter und Ehefrau sollen an den Versuchen teilgenommen haben,
+    die Frau erblindete der Überlieferung nach.
+  stationen:
+    - { jahr: 1804, art: erfindung, ort: "Hirayama, Kii, Japan", region: ostasien, lat: 34.27, lon: 135.4, text: "Hanaoka entfernt unter Vollnarkose einen Brusttumor." }
+    - { jahr: 1846, art: verbreitung, ort: "Boston, USA", region: nordamerika, lat: 42.36, lon: -71.07, text: "Öffentliche Operation unter Äther am 16. Oktober." }
+    - { jahr: 1847, art: verbreitung, ort: "Edinburgh, Schottland", region: europa, lat: 55.95, lon: -3.19, text: "James Young Simpson führt Chloroform bei Geburten ein." }
+  links:
+    - { von: anatomie, typ: historisch, text: "Man wusste, wo zu schneiden wäre, aber nicht, wie es auszuhalten sei." }
+    - { von: destillation, typ: technisch, text: "Äther entsteht aus Alkohol und Schwefelsäure." }
+    - { von: chirurgie, typ: historisch, text: "Betäubende Tränke kannten viele Kulturen, verlässlich waren sie nicht." }
+  quellen: [bigelow-1846, motsuki-1970, dote-2016]

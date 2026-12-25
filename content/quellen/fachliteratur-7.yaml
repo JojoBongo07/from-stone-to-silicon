@@ -119,7 +119,7 @@
   doi: 10.1515/9781400855209
 - id: volta-1800
   typ: artikel
-  autoren: "The Royal Society"
+  autoren: "Volta, A."
   jahr: 1800
   titel: "XVII. On the electricity excited by the mere contact of conducting substances of different kinds. In a letter from Mr. Alexander Volta, F. R. S. Professor of Natural Philosophy in the University of Pavia, to the Rt. Hon. Sir Joseph Banks, Bart. K.B. P. R. S"
   in: "Philosophical Transactions of the Royal Society of London 90, 403-431"
@@ -133,9 +133,9 @@
   doi: 10.2307/3101392
 - id: dibner-1961
   typ: artikel
-  autoren: "Dibner, B.; Oersted, J. C."
+  autoren: "Dibner, B."
   jahr: 1961
-  titel: "Part II: Oersted and the discovery of electromagnetism"
+  titel: "Oersted and the discovery of electromagnetism"
   in: "Electrical Engineering 80(6), 426-432"
   doi: 10.1109/ee.1961.6433290
 - id: blezard-1984
@@ -156,7 +156,7 @@
   typ: artikel
   autoren: "Faraday, M."
   jahr: 1832
-  titel: "V. Experimental researches in electricity"
+  titel: "Experimental Researches in Electricity"
   in: "Philosophical Transactions of the Royal Society of London, 125-162"
   doi: 10.1098/rstl.1832.0006
 - id: bromley-1982
@@ -182,7 +182,7 @@
   doi: 10.1109/mahc.2003.1253887
 - id: bowers-2001
   typ: artikel
-  autoren: "Institution of Engineering and Technology"
+  autoren: "Bowers, B."
   jahr: 2001
   titel: "The practical electric telegraph"
   in: "Sir Charles Wheatstone, 139-156"

@@ -201,3 +201,8 @@
   autoren: "UNESCO Memory of the World"
   titel: "Baegun hwasang chorok buljo jikji simche yojeol (vol. II)"
   url: https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests
+- id: who-smallpox
+  typ: institution
+  autoren: "World Health Organization"
+  titel: "Smallpox"
+  url: https://www.who.int/health-topics/smallpox

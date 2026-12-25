@@ -1,0 +1,476 @@
+# Neuzeit und Moderne, Metadaten aus Crossref, von Hand bereinigt.
+- id: riedel-2005
+  typ: artikel
+  autoren: "Riedel, S."
+  jahr: 2005
+  titel: "Edward Jenner and the History of Smallpox and Vaccination"
+  in: "Baylor University Medical Center Proceedings 18(1), 21-25"
+  doi: 10.1080/08998280.2005.11928028
+- id: eriksen-2020
+  typ: artikel
+  autoren: "Eriksen, A."
+  jahr: 2020
+  titel: "Smallpox inoculation: translation, transference and transformation"
+  in: "Palgrave Communications 6(1), 52"
+  doi: 10.1057/s41599-020-0431-6
+- id: eriksen-2013
+  typ: artikel
+  autoren: "Eriksen, A."
+  jahr: 2013
+  titel: "Cure or Protection? The meaning of smallpox inoculation, ca 1750–1775"
+  in: "Medical History 57(4), 516-536"
+  doi: 10.1017/mdh.2013.37
+- id: boschiero-2013
+  typ: artikel
+  autoren: "Boschiero, L."
+  jahr: 2013
+  titel: "‘Inventing’ the telescope"
+  in: "Metascience 23(1), 179-181"
+  doi: 10.1007/s11016-013-9813-3
+- id: fyfe-2018
+  typ: artikel
+  autoren: "Fyfe, A."
+  jahr: 2018
+  titel: "Publishing the Philosophical Transactions: the social, cultural and economic history of a learned journal, 1665-2015 - AHRC"
+  in: "Impact 2018(4), 33-35"
+  doi: 10.21820/23987073.2018.4.33
+- id: gingerich-2016
+  typ: artikel
+  autoren: "Gingerich, O."
+  jahr: 2016
+  titel: "De revolutionibus (Kapitel 7)"
+  in: "Copernicus: A Very Short Introduction, 51-57"
+  doi: 10.1093/actrade/9780199330966.003.0008
+- id: vesalius-2022
+  typ: artikel
+  autoren: "Anesthesiology Reflections (Redaktion)"
+  jahr: 2022
+  titel: "Vesalius’ Fabrica: Sublime Anatomy, Crude Physiology"
+  in: "Anesthesiology 137(2), 186-186"
+  doi: 10.1097/aln.0000000000004295
+- id: proskurowski-2020
+  typ: artikel
+  autoren: "Proskurowski, W."
+  jahr: 2020
+  titel: "Flattening the Earth: Mathematical and historical aspects of Mercator projection"
+  in: "Antiquitates Mathematicae 13(1)"
+  doi: 10.14708/am.v13i1.6530
+- id: jacquard-emho
+  typ: artikel
+  autoren: "Encyclopedia of Early Modern History Online"
+  titel: "Loom, Jacquard"
+  in: "Encyclopedia of Early Modern History Online"
+  doi: 10.1163/2352-0272_emho_dum_031653
+- id: bromley-1998
+  typ: artikel
+  autoren: "Bromley, A. G."
+  jahr: 1998
+  titel: "Charles Babbage's Analytical Engine, 1838"
+  in: "IEEE Annals of the History of Computing 20(4), 29-45"
+  doi: 10.1109/85.728228
+- id: walker-2024
+  typ: artikel
+  autoren: "Walker, M. E.; Walker, R. D."
+  jahr: 2024
+  titel: "The Bessemer Process in South Wales"
+  in: "Sir Henry Bessemer, 55-67"
+  doi: 10.1201/9781003580027-5
+- id: maxwell-1865
+  typ: artikel
+  autoren: "Maxwell, J. C."
+  jahr: 1865
+  titel: "A Dynamical theory of the electromagnetic field"
+  in: "Philosophical Transactions of the Royal Society of London, 459-512"
+  doi: 10.1098/rstl.1865.0008
+- id: aitken-1985
+  typ: artikel
+  autoren: "Aitken, H. G. J."
+  jahr: 1985
+  titel: "Hertz (Kapitel 3)"
+  in: "Syntony and Spark, 48-79"
+  doi: 10.1515/9781400857883.48
+- id: headrick-1991
+  typ: artikel
+  autoren: "Headrick, D. R."
+  jahr: 1991
+  titel: "The Expansion of the World Cable Network, 1866–1895"
+  in: "The Invisible Weapon, 28-49"
+  doi: 10.1093/oso/9780195062731.003.0003
+- id: scerri-2019
+  typ: artikel
+  autoren: "Scerri, E."
+  jahr: 2019
+  titel: "Mendeleev"
+  in: "The Periodic Table"
+  doi: 10.1093/oso/9780190914363.003.0009
+- id: brown-2020
+  typ: artikel
+  autoren: "Brown, B. L."
+  jahr: 2020
+  titel: "The Bell Versus Gray Telephone Dispute: Resolving a 144-Year-Old Controversy [Scanning Our Past]"
+  in: "Proceedings of the IEEE 108(11), 2083-2096"
+  doi: 10.1109/jproc.2020.3017876
+- id: rees-2016
+  typ: buch
+  autoren: "Rees, J."
+  jahr: 2016
+  titel: "Refrigeration Nation"
+  in: "Johns Hopkins University Press"
+  doi: 10.1353/book.26771
+- id: parsons-1934
+  typ: artikel
+  autoren: "Nature (Redaktion)"
+  jahr: 1934
+  titel: "History of the Parsons Steam Turbine"
+  in: "Nature 133(3351), 97-97"
+  doi: 10.1038/133097a0
+- id: condit-1988
+  typ: artikel
+  autoren: "Condit, C. W."
+  jahr: 1988
+  titel: "The Two Centuries of Technical Evolution Underlying the Skyscraper"
+  in: "Second Century of the Skyscraper, 11-24"
+  doi: 10.1007/978-1-4684-6581-5_3
+- id: ratvik-2022
+  typ: artikel
+  autoren: "Ratvik, A. P.; Mollaabbasi, R.; Alamdari, H."
+  jahr: 2022
+  titel: "Aluminium production process: from Hall–Héroult to modern smelters"
+  in: "ChemTexts 8(2), 10"
+  doi: 10.1007/s40828-022-00162-5
+- id: hollerith-1890
+  typ: artikel
+  autoren: "Journal of the Franklin Institute (Redaktion)"
+  jahr: 1890
+  titel: "The Hollerith electric tabulating system"
+  in: "Journal of the Franklin Institute 129(4), 300-306"
+  doi: 10.1016/s0016-0032(90)90161-b
+- id: roentgen-1896
+  typ: artikel
+  autoren: "Röntgen, W. C."
+  jahr: 1896
+  titel: "On a New Kind of Rays"
+  in: "Science 3(59), 227-231"
+  doi: 10.1126/science.3.59.227
+- id: groo-2013
+  typ: artikel
+  autoren: "Groo, K."
+  jahr: 2013
+  titel: "The Maison and Its Minor: Lumière(s), Film History, and the Early Archive"
+  in: "Cinema Journal 52(4), 25-48"
+  doi: 10.1353/cj.2013.0035
+- id: thomson-1897
+  typ: artikel
+  autoren: "Thomson, J. J."
+  jahr: 1897
+  titel: "Cathode Rays"
+  in: "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 44(269), 293-316"
+  doi: 10.1080/14786449708621070
+- id: baekeland-1909
+  typ: artikel
+  autoren: "Baekeland, L. H."
+  jahr: 1909
+  titel: "The Synthesis, Constitution, and Uses of Bakelite"
+  in: "Journal of Industrial & Engineering Chemistry 1(3), 149-161"
+  doi: 10.1021/ie50003a004
+- id: grattan-guinness-2000
+  typ: artikel
+  autoren: "Grattan-Guinness, I."
+  jahr: 2000
+  titel: "On Boole’s Algebraic Logic after The Mathematical Analysis of Logic"
+  in: "A Boole Anthology, 213-216"
+  doi: 10.1007/978-94-015-9385-4_11
+- id: jex-1985
+  typ: artikel
+  autoren: "Jex, H.; Culick, F."
+  jahr: 1985
+  titel: "Flight control dynamics of the 1903 Wright Flyer"
+  in: "12th Atmospheric Flight Mechanics Conference"
+  doi: 10.2514/6.1985-1804
+- id: adams-2011
+  typ: artikel
+  autoren: "Adams, M."
+  jahr: 2011
+  titel: "The Meaning of the Audion"
+  in: "Lee de Forest, 85-123"
+  doi: 10.1007/978-1-4614-0418-7_3
+- id: einstein-1905
+  typ: artikel
+  autoren: "Einstein, A."
+  jahr: 1905
+  titel: "On the Electrodynamics of Moving Bodies (1905)"
+  in: "The Essential Einstein: Scientific Writings, 43-72"
+  doi: 10.1515/9780691272184-005
+- id: tomaszewski-2002
+  typ: artikel
+  autoren: "Tomaszewski, P. E."
+  jahr: 2002
+  titel: "Jan Czochralski—father of the Czochralski method"
+  in: "Journal of Crystal Growth 236(1-3), 1-4"
+  doi: 10.1016/s0022-0248(01)02195-9
+- id: abramson-1981
+  typ: artikel
+  autoren: "Abramson, A."
+  jahr: 1981
+  titel: "Pioneers of Television — Vladimir Kosma Zworykin"
+  in: "SMPTE Journal 90(7), 579-590"
+  doi: 10.5594/j01424
+- id: goddard-1919
+  typ: buch
+  autoren: "Goddard, R. H."
+  jahr: 1919
+  titel: "A method of reaching extreme altitudes"
+  in: "[nd]"
+  doi: 10.5479/sil.918318.39088014683783
+- id: fleming-1929
+  typ: artikel
+  autoren: "Fleming, A."
+  jahr: 1980
+  titel: "On the Antibacterial Action of Cultures of a Penicillium, with Special Reference to Their Use in the Isolation of B. influenzae"
+  in: "Clinical Infectious Diseases 2(1), 129-139"
+  doi: 10.1093/clinids/2.1.129
+- id: shannon-1938
+  typ: artikel
+  autoren: "Shannon, C. E."
+  jahr: 1938
+  titel: "A symbolic analysis of relay and switching circuits"
+  in: "Electrical Engineering 57(12), 713-723"
+  doi: 10.1109/ee.1938.6431064
+- id: dawson-2000
+  typ: artikel
+  autoren: "Dawson, P."
+  jahr: 2000
+  titel: "Educational influences on Whittle and von Ohain on the development of the first jet engines"
+  in: "36th AIAA/ASME/SAE/ASEE Joint Propulsion Conference and Exhibit"
+  doi: 10.2514/6.2000-3153
+- id: shannon-1948
+  typ: artikel
+  autoren: "Shannon, C. E."
+  jahr: 1948
+  titel: "A Mathematical Theory of Communication"
+  in: "Bell System Technical Journal 27(3), 379-423"
+  doi: 10.1002/j.1538-7305.1948.tb01338.x
+- id: bardeen-1948
+  typ: artikel
+  autoren: "Bardeen, J.; Brattain, W. H."
+  jahr: 1948
+  titel: "The Transistor, A Semi-Conductor Triode"
+  in: "Physical Review 74(2), 230-231"
+  doi: 10.1103/physrev.74.230
+- id: turing-1937
+  typ: artikel
+  autoren: "Turing, A. M."
+  jahr: 1937
+  titel: "On Computable Numbers, with an Application to the Entscheidungsproblem"
+  in: "Proceedings of the London Mathematical Society s2-42(1), 230-265"
+  doi: 10.1112/plms/s2-42.1.230
+- id: kao-1966
+  typ: artikel
+  autoren: "Kao, K. C.; Hockham, G. A."
+  jahr: 1966
+  titel: "Dielectric-fibre surface waveguides for optical frequencies"
+  in: "Proceedings of the Institution of Electrical Engineers 113(7), 1151-1158"
+  doi: 10.1049/piee.1966.0189
+- id: maiman-1960
+  typ: artikel
+  autoren: "Maiman, T. H."
+  jahr: 1960
+  titel: "Stimulated Optical Radiation in Ruby"
+  in: "Nature 187(4736), 493-494"
+  doi: 10.1038/187493a0
+- id: chapin-1954
+  typ: artikel
+  autoren: "Chapin, D. M.; Fuller, C. S.; Pearson, G. L."
+  jahr: 1954
+  titel: "A New Silicon p-n Junction Photocell for Converting Solar Radiation into Electrical Power"
+  in: "Journal of Applied Physics 25(5), 676-677"
+  doi: 10.1063/1.1721711
+- id: rosenblatt-1958
+  typ: artikel
+  autoren: "Rosenblatt, F."
+  jahr: 1958
+  titel: "The perceptron: A probabilistic model for information storage and organization in the brain"
+  in: "Psychological Review 65(6), 386-408"
+  doi: 10.1037/h0042519
+- id: rumelhart-1986
+  typ: artikel
+  autoren: "Rumelhart, D. E.; Hinton, G. E.; Williams, R. J."
+  jahr: 1986
+  titel: "Learning representations by back-propagating errors"
+  in: "Nature 323(6088), 533-536"
+  doi: 10.1038/323533a0
+- id: krizhevsky-2017
+  typ: artikel
+  autoren: "Krizhevsky, A.; Sutskever, I.; Hinton, G. E."
+  jahr: 2017
+  titel: "ImageNet classification with deep convolutional neural networks"
+  in: "Communications of the ACM 60(6), 84-90"
+  doi: 10.1145/3065386
+- id: lecun-2015
+  typ: artikel
+  autoren: "LeCun, Y.; Bengio, Y.; Hinton, G."
+  jahr: 2015
+  titel: "Deep learning"
+  in: "Nature 521(7553), 436-444"
+  doi: 10.1038/nature14539
+- id: jinek-2012
+  typ: artikel
+  autoren: "Jinek, M.; Chylinski, K.; Fonfara, I. u. a."
+  jahr: 2012
+  titel: "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity"
+  in: "Science 337(6096), 816-821"
+  doi: 10.1126/science.1225829
+- id: kariko-2005
+  typ: artikel
+  autoren: "Karikó, K.; Buckstein, M.; Ni, H.; Weissman, D."
+  jahr: 2005
+  titel: "Suppression of RNA Recognition by Toll-like Receptors: The Impact of Nucleoside Modification and the Evolutionary Origin of RNA"
+  in: "Immunity 23(2), 165-175"
+  doi: 10.1016/j.immuni.2005.06.008
+- id: polack-2020
+  typ: artikel
+  autoren: "Polack, F. P.; Thomas, S. J.; Kitchin, N. u. a."
+  jahr: 2020
+  titel: "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine"
+  in: "New England Journal of Medicine 383(27), 2603-2615"
+  doi: 10.1056/nejmoa2034577
+- id: mizushima-1980
+  typ: artikel
+  autoren: "Mizushima, K.; Jones, P. C.; Wiseman, P. J.; Goodenough, J. B."
+  jahr: 1980
+  titel: "LixCoO2 (0<x<1): A new cathode material for batteries of high energy density"
+  in: "Materials Research Bulletin 15(6), 783-789"
+  doi: 10.1016/0025-5408(80)90012-4
+- id: nakamura-1994
+  typ: artikel
+  autoren: "Nakamura, S.; Mukai, T.; Senoh, M."
+  jahr: 1994
+  titel: "Candela-class high-brightness InGaN/AlGaN double-heterostructure blue-light-emitting diodes"
+  in: "Applied Physics Letters 64(13), 1687-1689"
+  doi: 10.1063/1.111832
+- id: cerf-1974
+  typ: artikel
+  autoren: "Cerf, V.; Kahn, R."
+  jahr: 1974
+  titel: "A Protocol for Packet Network Intercommunication"
+  in: "IEEE Transactions on Communications 22(5), 637-648"
+  doi: 10.1109/tcom.1974.1092259
+- id: diffie-1976
+  typ: artikel
+  autoren: "Diffie, W.; Hellman, M."
+  jahr: 1976
+  titel: "New directions in cryptography"
+  in: "IEEE Transactions on Information Theory 22(6), 644-654"
+  doi: 10.1109/tit.1976.1055638
+- id: moore-1998
+  typ: artikel
+  autoren: "Moore, G. E."
+  jahr: 1998
+  titel: "Cramming More Components Onto Integrated Circuits"
+  in: "Proceedings of the IEEE 86(1), 82-85"
+  doi: 10.1109/jproc.1998.658762
+- id: watson-1953
+  typ: artikel
+  autoren: "Watson, J. D.; Crick, F. H. C."
+  jahr: 1953
+  titel: "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid"
+  in: "Nature 171(4356), 737-738"
+  doi: 10.1038/171737a0
+- id: hahn-1939
+  typ: artikel
+  autoren: "Hahn, O.; Strassmann, F."
+  jahr: 1939
+  titel: "Über den Nachweis und das Verhalten der bei der Bestrahlung des Urans mittels Neutronen entstehenden Erdalkalimetalle"
+  in: "Die Naturwissenschaften 27(1), 11-15"
+  doi: 10.1007/bf01488241
+- id: meitner-1939
+  typ: artikel
+  autoren: "Meitner, L.; Frisch, O. R."
+  jahr: 1939
+  titel: "Disintegration of Uranium by Neutrons: a New Type of Nuclear Reaction"
+  in: "Nature 143(3615), 239-240"
+  doi: 10.1038/143239a0
+- id: erisman-2008
+  typ: artikel
+  autoren: "Erisman, J. W.; Sutton, M. A.; Galloway, J. u. a."
+  jahr: 2008
+  titel: "How a century of ammonia synthesis changed the world"
+  in: "Nature Geoscience 1(10), 636-639"
+  doi: 10.1038/ngeo325
+- id: geyer-2017
+  typ: artikel
+  autoren: "Geyer, R.; Jambeck, J. R.; Law, K. L."
+  jahr: 2017
+  titel: "Production, use, and fate of all plastics ever made"
+  in: "Science Advances 3(7), e1700782"
+  doi: 10.1126/sciadv.1700782
+- id: ashby-2003
+  typ: artikel
+  autoren: "Ashby, N."
+  jahr: 2003
+  titel: "Relativity in the Global Positioning System"
+  in: "Living Reviews in Relativity 6(1), 1"
+  doi: 10.12942/lrr-2003-1
+- id: boyle-1970
+  typ: artikel
+  autoren: "Boyle, W. S.; Smith, G. E."
+  jahr: 1970
+  titel: "Charge Coupled Semiconductor Devices"
+  in: "Bell System Technical Journal 49(4), 587-593"
+  doi: 10.1002/j.1538-7305.1970.tb01790.x
+- id: arute-2019
+  typ: artikel
+  autoren: "Arute, F.; Arya, K.; Babbush, R. u. a."
+  jahr: 2019
+  titel: "Quantum supremacy using a programmable superconducting processor"
+  in: "Nature 574(7779), 505-510"
+  doi: 10.1038/s41586-019-1666-5
+- id: sanger-1977
+  typ: artikel
+  autoren: "Sanger, F.; Nicklen, S.; Coulson, A. R."
+  jahr: 1977
+  titel: "DNA sequencing with chain-terminating inhibitors"
+  in: "Proceedings of the National Academy of Sciences 74(12), 5463-5467"
+  doi: 10.1073/pnas.74.12.5463
+- id: saiki-1988
+  typ: artikel
+  autoren: "Saiki, R. K.; Gelfand, D. H.; Stoffel, S. u. a."
+  jahr: 1988
+  titel: "Primer-Directed Enzymatic Amplification of DNA with a Thermostable DNA Polymerase"
+  in: "Science 239(4839), 487-491"
+  doi: 10.1126/science.2448875
+- id: cohen-1973
+  typ: artikel
+  autoren: "Cohen, S. N.; Chang, A. C. Y.; Boyer, H. W.; Helling, R. B."
+  jahr: 1973
+  titel: "Construction of Biologically Functional Bacterial Plasmids In Vitro"
+  in: "Proceedings of the National Academy of Sciences 70(11), 3240-3244"
+  doi: 10.1073/pnas.70.11.3240
+- id: jumper-2021
+  typ: artikel
+  autoren: "Jumper, J.; Evans, R.; Pritzel, A. u. a."
+  jahr: 2021
+  titel: "Highly accurate protein structure prediction with AlphaFold"
+  in: "Nature 596(7873), 583-589"
+  doi: 10.1038/s41586-021-03819-2
+- id: littauer-1987
+  typ: buch
+  autoren: "Littauer, M. A.; Crouwel, J. H."
+  jahr: 1987
+  titel: "Wheeled Vehicles and Ridden Animals in the Ancient Near East"
+  in: "BRILL"
+  doi: 10.1163/9789004495593
+- id: jones-2020
+  typ: artikel
+  autoren: "Jones, P. M."
+  jahr: 2020
+  titel: "James Watt and the Steam Engine"
+  in: "James Watt (1736-1819), 11-38"
+  doi: 10.3828/liverpool/9781789620818.003.0002
+- id: bevan-2018
+  typ: artikel
+  autoren: "Bevan, A.; Li, X.; Zhao, Z. u. a."
+  jahr: 2018
+  titel: "Ink marks, bronze crossbows and their implications for the Qin Terracotta Army"
+  in: "Heritage Science 6(1), 75"
+  doi: 10.1186/s40494-018-0239-5
