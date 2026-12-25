@@ -88,6 +88,11 @@ interface SegmenteProps<V extends string> {
 /** Auswahl genau einer Möglichkeit (Radiogruppe mit Pfeiltasten) */
 export function Segmente<V extends string>({ label, wert, optionen, onWahl, className }: SegmenteProps<V>) {
   const ref = useRef<HTMLDivElement>(null);
+  // In seitlich laufenden Leisten bleibt die Wahl im Blick
+  useEffect(() => {
+    const k = ref.current, b = k?.querySelector<HTMLElement>('[aria-checked="true"]');
+    if (k && b && k.scrollWidth > k.clientWidth) k.scrollTo({ left: b.offsetLeft - k.offsetLeft - (k.clientWidth - b.offsetWidth) / 2 });
+  }, [wert]);
   const move = (d: number): void => {
     const i = optionen.findIndex((o) => o.wert === wert);
     const n = (i + d + optionen.length) % optionen.length;
@@ -239,7 +244,7 @@ const useMeldungen = create<{ liste: Meldung[] }>()(() => ({ liste: [] }));
 let naechste = 1;
 export function melde(text: string, icon: IconName = 'info', dauer = 4200): void {
   const id = naechste++;
-  useMeldungen.setState((z) => ({ liste: [...z.liste.slice(-2), { id, text, icon }] }));
+  useMeldungen.setState((z) => ({ liste: [...z.liste.filter((m) => m.text !== text).slice(-2), { id, text, icon }] }));
   setTimeout(() => useMeldungen.setState((z) => ({ liste: z.liste.filter((m) => m.id !== id) })), dauer);
 }
 export function Meldungen() {

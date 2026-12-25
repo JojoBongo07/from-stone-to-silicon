@@ -1,0 +1,75 @@
+.teile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.teile button {
+  min-height: 2.5rem;
+  padding: 0 var(--a3);
+  border: 1px solid var(--linie);
+  background: var(--feld);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+.teile button:hover {
+  background: var(--feld-2);
+}
+.teile button[data-fertig] {
+  color: var(--fg-2);
+  border-style: dashed;
+  background: none;
+}
+.teile button[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  border-style: solid;
+}
+.wurzeln {
+  display: grid;
+  gap: var(--a2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wurzeln li {
+  display: grid;
+  grid-template-columns: 0.75rem 1fr auto;
+  align-items: baseline;
+  gap: var(--a2);
+}
+.wurzeln li::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--punkt);
+}
+.wurzeln small {
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+.streifen {
+  margin: 0;
+  display: grid;
+  gap: var(--a2);
+}
+.streifen svg {
+  width: 100%;
+  overflow: visible;
+}
+.streifen line {
+  stroke: var(--linie);
+}
+.streifen text {
+  font-size: 11px;
+  fill: var(--fg-2);
+}
+.streifen figcaption {
+  font-size: var(--g0);
+  color: var(--fg-2);
+}

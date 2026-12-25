@@ -109,3 +109,23 @@
     padding-inline: var(--a3);
   }
 }
+
+/* Schmale Bildschirme: Auswahlleisten laufen seitlich statt umzubrechen, damit der Tisch flach bleibt */
+@media (max-width: 47.99rem) {
+  .griffe {
+    gap: var(--a2) var(--a4);
+    padding-block: var(--a2);
+  }
+  .griffe > [role='radiogroup'] {
+    flex: 0 1 auto;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .griffe > [role='radiogroup'] button {
+    flex: none;
+    scroll-snap-align: center;
+  }
+}

@@ -189,6 +189,10 @@
 }
 
 @media (max-width: 47.99rem) {
+  /* Tisch und Fußleiste stehen fest; angesprungene Elemente sollen dazwischen landen */
+  :global(html):has(.arbeitsplatz) {
+    scroll-padding: calc(var(--kopf-h) + 36dvh + 8.5rem) 0 5rem;
+  }
   .uebersicht section {
     grid-template-columns: 1fr;
   }

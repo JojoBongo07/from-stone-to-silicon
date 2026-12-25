@@ -1,0 +1,44 @@
+.anlagen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  counter-reset: a;
+}
+.anlagen button {
+  min-height: 2.5rem;
+  padding: 0 var(--a3);
+  background: var(--feld);
+  color: var(--fg);
+  font-size: var(--g-1);
+  font-weight: 560;
+  white-space: nowrap;
+}
+.anlagen button:hover {
+  background: var(--feld-2);
+}
+.anlagen button:active {
+  background: var(--fg);
+  color: var(--bg);
+}
+.anlagen button:nth-child(4),
+.anlagen button:nth-child(9) {
+  margin-right: var(--a3);
+}
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a2);
+}
+@media (max-width: 47.99rem) {
+  .anlagen {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--a4) * -1);
+    padding-inline: var(--a4);
+    max-width: 100vw;
+  }
+  .anlagen button {
+    min-height: 2.75rem;
+  }
+}

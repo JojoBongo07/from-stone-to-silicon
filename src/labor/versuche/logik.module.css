@@ -1,0 +1,62 @@
+.tafel {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.tafel caption {
+  padding-bottom: var(--a2);
+  text-align: left;
+  font-weight: 640;
+}
+.tafel th {
+  padding: var(--a1) var(--a2);
+  border-bottom: 2px solid var(--fg);
+  text-align: left;
+  font-size: var(--g-1);
+  font-weight: 500;
+  color: var(--fg-2);
+}
+.tafel td {
+  padding: var(--a1) var(--a2);
+  border-bottom: 1px solid var(--linie);
+}
+.tafel tr[data-ok] td:last-child {
+  font-weight: 640;
+}
+.tafel tr[data-jetzt] td {
+  background: var(--feld);
+}
+.liste {
+  display: grid;
+  gap: var(--a2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2) var(--a3);
+  min-height: 2.75rem;
+}
+.liste strong {
+  min-width: 6rem;
+}
+.liste label {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.liste select {
+  min-height: 2.5rem;
+  padding: 0 var(--a2);
+  border: 1px solid var(--linie);
+  border-radius: 0;
+  background: var(--feld);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--g0);
+}

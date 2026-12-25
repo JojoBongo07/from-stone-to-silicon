@@ -21,6 +21,8 @@ export interface Werkbank extends Programm {
   bildpunkt(p: THREE.Vector3): { x: number; y: number };
   /** Beschriftung an einem Ort der Szene setzen oder mit `null` entfernen */
   schild(id: string, text: string | null, p?: V3 | THREE.Vector3, stark?: boolean): void;
+  /** Kamera sanft auf einen anderen Ausschnitt richten, wahlweise mit neuer Blickrichtung */
+  fasse(ziel: V3, rahmen: [number, number], blick?: V3): void;
   /** wird je Bild gerufen; `true` hält die Animation am Laufen */
   bewege: ((dt: number, t: number) => boolean | void) | null;
 }
@@ -41,7 +43,8 @@ export interface BankWahl {
 }
 
 export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
-  const { blick = [0.4, 0.45, 1], ziel = [0, 0, 0], rahmen = [1.5, 1.2], boden = 0, drehbar = true, neigung = [0.15, 1.52] } = w;
+  const { blick = [0.4, 0.45, 1], ziel = [0, 0, 0], boden = 0, drehbar = true, neigung = [0.15, 1.52] } = w;
+  const rahmen: [number, number] = [...(w.rahmen ?? [1.5, 1.2])];
   const szene = new THREE.Scene();
   szene.environment = studio(u.renderer);
   szene.environmentIntensity = 0.9;
@@ -89,11 +92,14 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
   const kamera = new THREE.PerspectiveCamera(30, 1, weit * 0.05, weit * 40);
   const Z = new THREE.Vector3(...ziel);
   const richtung = new THREE.Vector3(...blick).normalize();
+  const soll = { z: Z.clone(), r: [...rahmen] as [number, number], b: null as THREE.Vector3 | null, an: false };
   let orbit: OrbitControls | null = null;
   let b = 1, h = 1, beruehrt = false;
   const stelle = (): void => {
     const tv = Math.tan((kamera.fov * Math.PI) / 360);
     const d = Math.max(rahmen[1] / tv, rahmen[0] / (tv * kamera.aspect)) * 1.12;
+    // Nach dem ersten Drehen behält die Kamera die Richtung der Nutzer
+    if (beruehrt && orbit) richtung.copy(kamera.position).sub(orbit.target).normalize();
     kamera.position.copy(Z).addScaledVector(richtung, d);
     kamera.lookAt(Z);
     if (orbit) {
@@ -114,7 +120,10 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
     orbit.maxPolarAngle = neigung[1];
     u.canvas.style.touchAction = 'pan-y';
     orbit.addEventListener('change', u.anstoss);
-    orbit.addEventListener('start', () => (beruehrt = true));
+    orbit.addEventListener('start', () => {
+      beruehrt = true;
+      soll.b = null;
+    });
   }
   const ray = new THREE.Raycaster();
   const v = new THREE.Vector3();
@@ -164,16 +173,36 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
       q.el.toggleAttribute('data-stark', !!stark);
       if (p) q.p.copy(p instanceof THREE.Vector3 ? p : v.set(...p));
     },
+    fasse(ziel, r, blick) {
+      soll.z.set(...ziel);
+      soll.r = r;
+      if (blick) {
+        if (beruehrt && orbit) richtung.copy(kamera.position).sub(orbit.target).normalize();
+        beruehrt = false;
+        soll.b = new THREE.Vector3(...blick).normalize();
+      } else soll.b = null;
+      soll.an = true;
+      u.anstoss();
+    },
     groesse(nb, nh) {
       b = nb;
       h = nh;
       kamera.aspect = nb / nh;
       kamera.updateProjectionMatrix();
-      if (!beruehrt) stelle();
+      stelle();
       legeSchilder();
     },
     takt(dt, t) {
-      const r = orbit?.update() ?? false;
+      if (soll.an) {
+        const f = u.ruhig ? 1 : 1 - Math.exp(-dt * 3.2);
+        Z.lerp(soll.z, f);
+        rahmen[0] += (soll.r[0] - rahmen[0]) * f;
+        rahmen[1] += (soll.r[1] - rahmen[1]) * f;
+        if (soll.b) richtung.lerp(soll.b, f).normalize();
+        if (Z.distanceTo(soll.z) + Math.abs(soll.r[0] - rahmen[0]) + (soll.b ? richtung.distanceTo(soll.b) : 0) < 0.004) soll.an = false;
+        stelle();
+      }
+      const r = (orbit?.update() ?? false) || soll.an;
       const weiter = !!bank.bewege?.(dt, t);
       legeSchilder();
       return weiter || r;

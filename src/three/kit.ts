@@ -268,6 +268,17 @@ export function kreis(r: number, n = 48, x = 0, y = 0): P2[] {
 }
 export const rechteck = (b: number, h: number, x = 0, y = 0): P2[] => [[x - b / 2, y - h / 2], [x + b / 2, y - h / 2], [x + b / 2, y + h / 2], [x - b / 2, y + h / 2]];
 
+/** Rechteck mit runden Ecken */
+export function rundeck(b: number, h: number, r: number, x = 0, y = 0, n = 7): P2[] {
+  const p: P2[] = [];
+  for (const [sx, sy, w] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]] as V3[])
+    for (let i = 0; i <= n; i++) {
+      const a = (w + (i / n) * 90) * GRAD;
+      p.push([x + sx * (b / 2 - r) + r * Math.cos(a), y + sy * (h / 2 - r) + r * Math.sin(a)]);
+    }
+  return p;
+}
+
 /** Zahnradkontur; `spitz` 0…1 von breiten zu dreieckigen Zähnen (Antike) */
 export function zahnrad(z: number, r: number, tiefe: number, spitz = 0.2): P2[] {
   const p: P2[] = [];

@@ -1,0 +1,61 @@
+.zellen {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--linie);
+  border: 1px solid var(--linie);
+}
+.zellen li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) 4.25rem 2.25rem;
+  align-items: center;
+  gap: var(--a2);
+  padding: 0 var(--a2);
+  min-height: 2.75rem;
+  background: var(--feld);
+}
+.zellen li[data-hier] {
+  box-shadow: inset 5px 0 0 var(--fg);
+}
+.nr,
+.roh {
+  font-size: var(--g-1);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+  text-align: right;
+}
+.zellen select,
+.zellen input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0 var(--a2);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 560;
+}
+.zellen select:hover,
+.zellen input:hover {
+  background: var(--feld-2);
+}
+.befehle {
+  display: grid;
+  gap: var(--a1);
+  margin: 0;
+}
+.befehle div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--a3);
+}
+.befehle dt {
+  font-weight: 640;
+}
+.befehle dd {
+  margin: 0;
+  color: var(--fg-2);
+}

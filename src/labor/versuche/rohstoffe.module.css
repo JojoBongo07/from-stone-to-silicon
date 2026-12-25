@@ -1,0 +1,215 @@
+.tisch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--a3);
+  padding: var(--a3) clamp(var(--a3), 2vw, var(--a5));
+}
+.karte {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.karte svg {
+  width: 100%;
+  height: 100%;
+}
+.land {
+  cursor: pointer;
+  outline: none;
+}
+.land circle {
+  fill: var(--punkt);
+  fill-opacity: 0.82;
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  transition: fill-opacity 0.3s;
+}
+.land .griff {
+  fill-opacity: 0;
+  stroke: none;
+}
+.land:focus-visible circle:last-of-type {
+  stroke: var(--fg);
+  stroke-width: 3;
+}
+.weg circle:last-of-type {
+  fill-opacity: 0;
+  stroke: var(--fg);
+  stroke-dasharray: 5 4;
+}
+.land text {
+  font: 640 15px var(--schrift-anzeige);
+  fill: var(--fg);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgb(29 34 39 / 0.75);
+  stroke-width: 4px;
+  pointer-events: none;
+}
+.kacheln {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kacheln button {
+  position: relative;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  height: clamp(2.5rem, 7.5dvh, 4rem);
+  padding: 0 var(--a2);
+  overflow: hidden;
+  text-align: left;
+  background: var(--feld);
+  color: var(--fg);
+}
+.kacheln i {
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--feld-2);
+  transition: height 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.kacheln b,
+.kacheln span {
+  position: relative;
+}
+.kacheln b {
+  font-size: var(--g2);
+  font-weight: 660;
+  line-height: 1.1;
+}
+.kacheln span {
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kacheln button[aria-pressed='true'] {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
+}
+.kacheln button[data-knapp] b {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.kacheln button[data-knapp]:not([aria-pressed='true']) {
+  outline: 1px dashed var(--fg-2);
+  outline-offset: -1px;
+}
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.tabelle caption {
+  padding-bottom: var(--a1);
+  text-align: left;
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.tabelle th {
+  width: 7rem;
+  padding: 0.2rem 0;
+  text-align: left;
+  font-weight: 480;
+}
+.tabelle td:last-child {
+  width: 3.25rem;
+  text-align: right;
+  font-weight: 640;
+}
+.tabelle td span {
+  display: block;
+  height: 0.75rem;
+  background: var(--fg);
+}
+.tabelle tr[data-weg] th,
+.tabelle tr[data-weg] td {
+  text-decoration: line-through;
+  color: var(--fg-2);
+}
+.tabelle tr[data-weg] td span {
+  background: none;
+  outline: 1px dashed var(--fg-2);
+}
+.weg,
+.folge {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+ol.weg {
+  display: grid;
+  gap: var(--a1);
+  counter-reset: s;
+}
+ol.weg li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+}
+ol.weg li::before {
+  content: counter(s);
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+.folge {
+  display: grid;
+  gap: 1px;
+  background: var(--linie);
+  border: 1px solid var(--linie);
+}
+.folge li {
+  display: grid;
+  grid-template-columns: 1fr 2.75rem 2.75rem;
+  align-items: center;
+  min-height: 2.75rem;
+  background: var(--feld);
+}
+.folge li span {
+  padding: var(--a1) var(--a3);
+}
+.folge button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 2.75rem;
+  color: var(--fg);
+}
+.folge button:hover:not(:disabled) {
+  background: var(--feld-2);
+}
+.folge button:disabled {
+  opacity: 0.25;
+}
+.folge svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+@media (max-width: 47.99rem) {
+  .tisch {
+    padding: var(--a2);
+    gap: var(--a2);
+  }
+  .kacheln button {
+    height: 2.375rem;
+    padding: 0 var(--a1);
+    text-align: center;
+  }
+  .kacheln b {
+    font-size: var(--g0);
+  }
+  .kacheln span {
+    display: none;
+  }
+  .land text {
+    font-size: 24px;
+  }
+}

@@ -48,3 +48,24 @@
   titel: "Engineering Materials and Their Properties"
   in: "Materials Selection in Mechanical Design, 4. Auflage, Butterworth-Heinemann"
   doi: 10.1016/b978-1-85617-663-7.00003-5
+- id: banza-2018
+  typ: artikel
+  autoren: "Banza Lubaba Nkulu, C.; Casas, L.; Haufroid, V. u. a."
+  jahr: 2018
+  titel: "Sustainability of artisanal mining of cobalt in DR Congo"
+  in: "Nature Sustainability 1, 495-504"
+  doi: 10.1038/s41893-018-0139-4
+- id: calvo-2016
+  typ: artikel
+  autoren: "Calvo, G.; Mudd, G.; Valero, A.; Valero, A."
+  jahr: 2016
+  titel: "Decreasing Ore Grades in Global Metallic Mining: A Theoretical Issue or a Global Reality?"
+  in: "Resources 5(4), 36"
+  doi: 10.3390/resources5040036
+- id: vikstroem-2013
+  typ: artikel
+  autoren: "Vikström, H.; Davidsson, S.; Höök, M."
+  jahr: 2013
+  titel: "Lithium availability and future production outlooks"
+  in: "Applied Energy 110, 252-266"
+  doi: 10.1016/j.apenergy.2013.04.005
