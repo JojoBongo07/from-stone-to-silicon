@@ -37,6 +37,34 @@ export class Platz {
   }
 }
 
+/** Getriebe eines Platzes: bewegte Teile, deren Lage in den örtlichen Maßen des Platzes bleibt */
+export class Werk {
+  readonly gruppe = new THREE.Group();
+  constructor(p: Platz) {
+    p.b.dazu(this.gruppe, p.pos, [0, p.dreh, 0], p.mass);
+  }
+  teil(f: (b: Bau) => void, pos: V3 = [0, 0, 0]): THREE.Group {
+    const b = new Bau();
+    f(b);
+    const g = b.fertig();
+    g.position.set(...pos);
+    this.gruppe.add(g);
+    return g;
+  }
+}
+/** Legt ein Teil, das von 0 aus entlang +y gebaut ist, von a nach b (gleiches z); mit `lang` streckt es sich */
+export function spanne(o: THREE.Object3D, ax: number, ay: number, bx: number, by: number, lang?: number): void {
+  o.position.x = ax;
+  o.position.y = ay;
+  o.rotation.z = Math.atan2(by - ay, bx - ax) - Math.PI / 2;
+  if (lang) o.scale.y = Math.hypot(bx - ax, by - ay) / lang;
+}
+/** Winkel eines Arms (Länge a) um den Nullpunkt, dessen Ende über eine Stange (Länge l) an (dx, dy) hängt */
+export function gelenk(dx: number, dy: number, a: number, l: number, seite = 1): number {
+  const D = Math.hypot(dx, dy);
+  return Math.atan2(dy, dx) + seite * Math.acos(Math.min(1, Math.max(-1, (a * a + D * D - l * l) / (2 * a * D))));
+}
+
 /* ------------------------------------------------------------------------------------- Dächer */
 /** Satteldach mit First entlang x; Unterkante der Traufe auf Höhe 0 */
 export function satteldach(p: Platz, st: Stoff, w: { b: number; t: number; h: number; ueber?: number; dick?: number; giebel?: Stoff; pos?: V3; quer?: boolean }): void {
@@ -228,13 +256,13 @@ export function deck(m: Rumpfmass, y: number, u0 = 0.05, u1 = 0.92): Geo {
     return [(q - 0.5) * m.lang, y, -(v * 2 - 1) * r.breite(q) * 0.96];
   }, 24, 2);
 }
-/** Streifen der runden Scheibe zwischen zwei parallelen Linien: Kaimauern, Straßen, Gleisbetten */
-export function streifen(r: number, w: { winkel: number; von: number; bis: number; unten: number; oben: number; achse?: 'x' | 'y' | 'z' }): Geo {
-  const a = w.winkel * GRAD, n = [Math.sin(a), Math.cos(a)] as const, l: P2[] = [];
+/** Streifen der runden Scheibe zwischen zwei parallelen Linien: Kaimauern, Straßen, Gleisbetten; `ende` kürzt ihn längs */
+export function streifen(r: number, w: { winkel: number; von: number; bis: number; unten: number; oben: number; achse?: 'x' | 'y' | 'z'; ende?: [number, number] }): Geo {
+  const a = w.winkel * GRAD, n = [Math.sin(a), Math.cos(a)] as const, l: P2[] = [], [e0, e1] = w.ende ?? [-r, r];
   const punkt = (d: number, s: number): P2 => [n[0] * d + n[1] * s, n[1] * d - n[0] * s];
   for (const s of [1, -1]) for (let i = 0; i <= 12; i++) {
     const d = s > 0 ? w.von + ((w.bis - w.von) * i) / 12 : w.bis + ((w.von - w.bis) * i) / 12;
-    l.push(punkt(d, s * Math.sqrt(Math.max(0, r * r - d * d))));
+    l.push(punkt(d, Math.min(e1, Math.max(e0, s * Math.sqrt(Math.max(0, r * r - d * d))))));
   }
   return lege(extr(l, w.oben - w.unten, { achse: w.achse }), [0, (w.oben + w.unten) / 2, 0], [90, 0, 0]);
 }

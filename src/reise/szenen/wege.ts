@@ -186,7 +186,11 @@ const bau: Szenenbau = (u) => {
   for (const [q, was] of [[0.35, 'krug'], [0.457, 'wasser'], [0.562, 'krug'], [0.667, 'sack']] as const) {
     const x = (q - 0.5) * jm.lang;
     if (was === 'wasser') J.nimm(quader(1.22, 0.5, 2.9), stoff('wasser', { farbe: '#4f7f78', farbe2: '#b9d2c6' }), [x, 1.02, 0]);
-    else for (let i = 0; i < 6; i++) was === 'krug' ? J.nimm(krug(0.5), stoff('glatt', { farbe: '#c8d8cc', rau: 0.2 }), [x - 0.36 + (i % 3) * 0.36, 0.84, -0.75 + (i > 2 ? 0.55 : 0)]) : J.nimm(sack(0.24), stoff('gewebe', { farbe: '#c9b283', farbe2: '#a18b60' }), [x - 0.3 + (i % 3) * 0.3, 0.84, -0.8 + (i > 2 ? 0.55 : 0)]);
+    else
+      for (let i = 0; i < 6; i++) {
+        if (was === 'krug') J.nimm(krug(0.5), stoff('glatt', { farbe: '#c8d8cc', rau: 0.2 }), [x - 0.36 + (i % 3) * 0.36, 0.84, -0.75 + (i > 2 ? 0.55 : 0)]);
+        else J.nimm(sack(0.24), stoff('gewebe', { farbe: '#c9b283', farbe2: '#a18b60' }), [x - 0.3 + (i % 3) * 0.3, 0.84, -0.8 + (i > 2 ? 0.55 : 0)]);
+      }
   }
   J.nimm(quader(5.2, 0.06, 3.0), 'holzDunkel', [0.1, 0.8, 0]);
   // Deck, Kajüte, Ruder

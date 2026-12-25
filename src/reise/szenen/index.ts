@@ -13,6 +13,8 @@ const SZENEN: Partial<Record<EpochId, () => Promise<{ default: Szenenbau }>>> = 
   wege: () => import('./wege.ts'),
   druck: () => import('./druck.ts'),
   mass: () => import('./mass.ts'),
+  dampf: () => import('./dampf.ts'),
+  strom: () => import('./strom.ts'),
 };
 export const ladeSzene = (id: EpochId): Promise<Szenenbau> => (SZENEN[id] ?? SZENEN.schlag!)().then((m) => m.default);
 /** Nachbarn im Leerlauf vorladen */
