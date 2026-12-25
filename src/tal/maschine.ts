@@ -91,7 +91,7 @@ export function maengel(z: Zustand, b: Bedingung, stufeK = 0): Mangel[] {
 }
 export const moeglich = (z: Zustand, x: Koennen): boolean => (!x.nur || x.nur.includes(z.welt)) && !x.nicht?.includes(z.welt);
 /** Fertigkeiten, deren Wissensgrundlage da ist, auch wenn noch Stoffe, Hitze oder Menschen fehlen */
-const greifbar = (z: Zustand, x: Koennen): boolean => maengel(z, { k: x.braucht.k ?? [], eines: x.braucht.eines ?? [] }).length === 0;
+export const greifbar = (z: Zustand, x: Koennen): boolean => maengel(z, { k: x.braucht.k ?? [], eines: x.braucht.eines ?? [] }).length === 0;
 export function baubar(z: Zustand, id: BauId): Mangel[] {
   return maengel(z, BAUTEN_NACH_ID.get(id)!.braucht);
 }
@@ -437,7 +437,9 @@ export function entscheide(alt: Zustand, wahl: string): Zustand {
   if (!o?.frei) return alt;
   const z = structuredClone(alt), e = z.ereignis!;
   z.ereignis = null;
-  z.chronik.push({ r: z.runde - 1, art: 'ereignis', id: `${e.id}.${wahl}`, ...(e.ziel ? { von: e.ziel } : {}) });
+  // Bei einem Fund merkt sich die Chronik, wofür er genutzt wurde
+  const ziel = e.id === 'fund' ? (o.w.ideen?.[0]?.[0] ?? e.ziel) : e.ziel;
+  z.chronik.push({ r: z.runde - 1, art: 'ereignis', id: `${e.id}.${wahl}`, ...(ziel ? { von: ziel } : {}) });
   wende(z, o.w);
   if (e.id === 'seuche' && z.schichten.length) z.schichten.at(-1)!.not = 'seuche';
   if (z.menschen < 8) {

@@ -124,3 +124,38 @@
   titel: "An Act for rebuilding the Citty of London"
   in: "British History Online"
   url: https://www.british-history.ac.uk/statutes-realm/vol5/pp603-612
+- id: alsan-2015
+  typ: artikel
+  autoren: "Alsan, M."
+  jahr: 2015
+  titel: "The Effect of the TseTse Fly on African Development"
+  in: "American Economic Review 105(1), 382-410"
+  doi: 10.1257/aer.20130604
+- id: roth-1997
+  typ: buch
+  autoren: "Roth, M. T."
+  jahr: 1997
+  titel: "Law Collections from Mesopotamia and Asia Minor"
+  in: "SBL Press"
+  doi: 10.2307/jj.25577265
+- id: moore-2012
+  typ: artikel
+  autoren: "Moore, C."
+  jahr: 2012
+  titel: "The Myth of Theuth in the Phaedrus"
+  in: "Plato and Myth, 279-303"
+  doi: 10.1163/9789004224360_016
+- id: cline-2014
+  typ: buch
+  autoren: "Cline, E. H."
+  jahr: 2014
+  titel: "1177 B.C.: The Year Civilization Collapsed"
+  in: "Princeton University Press"
+  doi: 10.1515/9781400849987
+- id: sasaki-2018
+  typ: artikel
+  autoren: "Sasaki, K."
+  jahr: 2018
+  titel: "Adoption of the Practice of Horse-Riding in Kofun Period Japan: With Special Reference to the Case of the Central Highlands of Japan"
+  in: "Japanese Journal of Archaeology 6, 23-53"
+  url: https://www.jjarchaeology.jp/contents/pdf/vol006/6-1_023.pdf
