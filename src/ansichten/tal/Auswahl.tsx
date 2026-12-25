@@ -51,6 +51,7 @@ export function Auswahl() {
             ))}
           </div>
           <p>{ui.regel}</p>
+          <Knopf art="still" klein icon="info" onClick={() => setModell(true)}>{ui.ueberModell}</Knopf>
         </header>
         {liste.length > 0 && (
           <section>
@@ -90,7 +91,6 @@ export function Auswahl() {
           {voll && <p>{ui.voll}</p>}
           <Knopf art="haupt" disabled={voll} onClick={() => navigate(href('tal', neuesTal(welt).id))}>{ui.beginnen}</Knopf>
           <Knopf art="still" icon="laden" onClick={() => datei.current?.click()}>{ui.laden}</Knopf>
-          <Knopf art="still" icon="info" onClick={() => setModell(true)}>{ui.ueberModell}</Knopf>
           <input ref={datei} type="file" accept="application/json,.json" hidden onChange={(e) => void lies(e)} aria-label={ui.laden} />
         </footer>
       </div>

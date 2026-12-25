@@ -1,6 +1,6 @@
 import { ahnungen, archivId, bauliste, ideeDauer } from '../../tal/auskunft.ts';
-import { BAUTEN_NACH_ID, KOENNEN_NACH_ID } from '../../tal/koennen.ts';
-import { maengel } from '../../tal/maschine.ts';
+import { BAUTEN_NACH_ID, KOENNEN, KOENNEN_NACH_ID } from '../../tal/koennen.ts';
+import { maengel, moeglich } from '../../tal/maschine.ts';
 import { talTexte } from '../../tal/texte/index.ts';
 import type { StoffId, Zustand } from '../../tal/typen.ts';
 import { WELTEN } from '../../tal/welten.ts';
@@ -36,7 +36,7 @@ export function Ideen({ sp }: { sp: Spiel }) {
           <h2>{ui.ideen}</h2>
           {liste.length > 0 && <p>{ui.verfolgt(z.fokus.length)}</p>}
         </header>
-        {liste.length === 0 && <p className="lese">{ui.keineIdeen}</p>}
+        {liste.length === 0 && <p className="lese">{KOENNEN.every((x) => z.wissen[x.id] || !moeglich(z, x)) ? ui.allesGefunden : ui.keineIdeen}</p>}
         <ul className={s.ideen}>
           {liste.map(({ id, i, x, fehlt, verfolgt }) => {
             const k = t.koennen(z.welt, id), p = Math.min(1, i.stand / x.muehe), g = verfolgt ? ideeDauer(z, id, a.p) : null;

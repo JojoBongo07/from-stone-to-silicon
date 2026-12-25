@@ -306,7 +306,7 @@ export class Tal implements Programm {
       platz: 0.95 + Math.sqrt(haus.length) * 0.31, orte: da.map((o) => ({ id: o.id, stoffe: o.stoffe })),
     });
     m.boden.hochwasser(z.ereignis?.id === 'flut');
-    if (!vorher || vorher.schichten.length !== z.schichten.length) m.boden.schichten(z.schichten, (i) => epochenfarbe(tech(archivId(z.welt, KOENNEN[i]!.id))!.epoche).roh, !sofort);
+    if (!vorher || vorher.schichten.length !== z.schichten.length) m.boden.schichten(z.schichten, (i) => epochenfarbe(tech(archivId(z.welt, KOENNEN[i]!.id))!.epoche).flint, !sofort);
     m.nebel.zeige(new Set(z.orte), sofort);
     // Leben
     const kennt = kann(z, 'viehhaltung'), viele = kennt ? Math.min(m.herde.lagen.length, Math.max(3, z.plan.herden * 5)) : 0, wild = Math.round(z.wild * m.wild.lagen.length);
@@ -609,7 +609,7 @@ export class Tal implements Programm {
       return { ...q, x: ((v.x + 1) / 2) * this.b, y: ((1 - v.y) / 2) * this.h };
     });
     k.sort((a, b) => b.y - a.y);
-    const oben = this.rand.oben, passt = (r: [number, number, number, number]): boolean => r[0] > 2 && r[2] < this.b - 2 && r[1] > oben && belegt.every((o) => r[2] < o[0] || r[0] > o[2] || r[3] < o[1] || r[1] > o[3]);
+    const oben = this.rand.kopf + 2, passt = (r: [number, number, number, number]): boolean => r[0] > 2 && r[2] < this.b - 2 && r[1] > oben && belegt.every((o) => r[2] < o[0] || r[0] > o[2] || r[3] < o[1] || r[1] > o[3]);
     for (const { s, x, y, id } of k) {
       if (s.bis < jetzt) {
         s.el.remove();
@@ -648,14 +648,15 @@ export class Tal implements Programm {
   }
 
   /* --------------------------------------------------------------------- Kamera */
-  private rand = { oben: 0, unten: 0 };
+  private rand = { oben: 0, unten: 0, kopf: 0 };
   /** Pixel je Einheit im Abstand 1, für Punktgrößen */
   private get pixel(): number {
     return this.h * this.u.renderer.getPixelRatio() * 1.866;
   }
   private messe(): void {
     const e = this.halter.parentElement, hoch = (s: string): number => (e?.querySelector(s) as HTMLElement | null)?.offsetHeight ?? 0;
-    this.rand = { oben: hoch('[data-kopf]') * 0.72, unten: hoch('[data-fuss]') };
+    const kopf = hoch('[data-kopf]');
+    this.rand = { oben: kopf * (this.b < 700 ? 0.5 : 0.72), unten: hoch('[data-fuss]'), kopf };
     const { oben, unten } = this.rand, frei = Math.max(60, this.h - oben - unten), t = 2 * Math.tan(Math.PI / 12);
     this.kamera.aspect = this.b / this.h;
     this.kamera.setViewOffset(this.b, this.h, 0, (unten - oben) / 2, this.b, this.h);
@@ -730,11 +731,11 @@ export class Tal implements Programm {
     const abend = f < 0.5 ? sanft(f / 0.3) * (1 - nacht) : sanft((1 - f) / 0.3) * (1 - nacht);
     const winkel = f < 0.45 ? f * 1.5 : f > 0.62 ? (f - 1) * 1.7 : 0;
     this.sonne.color.copy(TAGLICHT).lerp(ABENDLICHT, abend * 0.75).lerp(MONDLICHT, nacht);
-    this.sonne.intensity = 3.3 * (1 - nacht * 0.86);
+    this.sonne.intensity = 3.3 * (1 - nacht * 0.78);
     this.sonne.position.copy(SONNE).applyAxisAngle(new THREE.Vector3(0, 0, 1), winkel).normalize();
     if (this.sonne.position.y < 0.24) this.sonne.position.y = 0.24;
     this.sonne.position.normalize().multiplyScalar(32);
-    this.szene.environmentIntensity = 0.62 * (1 - nacht * 0.74);
+    this.szene.environmentIntensity = 0.62 * (1 - nacht * 0.62);
     // Dunst aus Schloten und Herden
     const q = this.dunst;
     q.ist = daempfe(q.ist, q.soll, 1.4, dt);

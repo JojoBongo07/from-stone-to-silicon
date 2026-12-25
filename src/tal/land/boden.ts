@@ -95,7 +95,7 @@ export class Boden {
     this.kern.anisotropy = 4;
     const g = new THREE.CylinderGeometry(R, R, KERN, 144, 1, true);
     g.translate(0, -SOCKEL - KERN / 2, 0);
-    const saeule = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: this.kern, roughness: 0.5 }));
+    const saeule = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: this.kern, roughness: 0.55, color: '#8c8c8c' }));
     this.gruppe.add(this.flaeche, this.land.rand(randStoff(f.platz, f.tief, f.wasser), SOCKEL), this.spiegel, saeule);
   }
 
@@ -147,7 +147,7 @@ export class Boden {
 
   /** Neue Schicht: Der Kern wächst nach oben, alles Ältere sinkt ein Stück */
   schichten(l: readonly Schicht[], farbeVon: (k: number) => string, bewegt: boolean): void {
-    const c = this.kern.image as HTMLCanvasElement, je = 26;
+    const c = this.kern.image as HTMLCanvasElement, je = 15;
     const d = zeichneSaeule(c.getContext('2d')!, c.width, c.height, l, farbeVon, je);
     this.kern.needsUpdate = true;
     this.hub = bewegt ? d / c.height : 0;

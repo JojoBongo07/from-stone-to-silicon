@@ -6,7 +6,7 @@ import { zahl } from '../../core/time.ts';
 import { archivId, juengste } from '../../tal/auskunft.ts';
 import { talTexte } from '../../tal/texte/index.ts';
 import { vorratsraum } from '../../tal/maschine.ts';
-import { Dialog, KnopfVerweis, Segmente, SymbolKnopf, cx, melde, zeitStil } from '../../ui/index.tsx';
+import { Dialog, Knopf, KnopfVerweis, Segmente, SymbolKnopf, cx, melde, zeitStil } from '../../ui/index.tsx';
 import { Arbeit, Hinweis, Zeitlauf } from './Arbeit.tsx';
 import { Chronik, Saetze } from './Chronik.tsx';
 import { Ereignis, Quellenzeile } from './Ereignis.tsx';
@@ -79,7 +79,15 @@ function Tafel({ sp }: { sp: Partie }) {
     { wert: 'land', name: ui.land },
     { wert: 'chronik', name: ui.chronik },
   ];
-  const neues = sp.neues.length > 0 && z.runde > 1 && <Saetze liste={sp.neues.slice(0, 7)} z={z} />;
+  // Das Folgenreiche zuerst; was nicht mehr passt, steht in der Chronik
+  const rang = { schlecht: 0, gut: 1 } as Record<string, number>;
+  const liste = z.runde > 1 ? sp.neues.map((e) => ({ e, r: rang[t.satz(z.welt, e).ton ?? ''] ?? 2 })).sort((x, y) => x.r - y.r).map((x) => x.e) : [];
+  const neues = liste.length > 0 && (
+    <>
+      <Saetze liste={liste.slice(0, 4)} z={z} />
+      {liste.length > 2 && <Knopf art="still" klein onClick={() => oeffne('chronik')}>{ui.inChronik}</Knopf>}
+    </>
+  );
 
   return (
     <div className={cx('zeit', s.spiel)} style={farbe}>

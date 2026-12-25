@@ -19,7 +19,7 @@ Pull Request ohne Auftrag.
 - **Fundament**: Vite, React, TypeScript, Three.js, Zustand; Inhaltspipeline YAML → geprüft → JSON
   (`npm run content`), Router, Speicher, Suche, Kopfzeile, Einstellungen, Fehlergrenze
 - **Startseite** mit Fragen als Einstieg
-- **Inhalte**: 278 Einträge, 789 Verbindungen, 737 Stationen, 670 Quellen, 17 Epochen, Vergleiche, Pfade
+- **Inhalte**: 278 Einträge, 789 Verbindungen, 737 Stationen, 693 Quellen, 17 Epochen, Vergleiche, Pfade
 - **Technologiebaum**: Anordnung je Epoche, Zoom, Filter, Suche, Pfade, Verbindung zwischen zwei Einträgen
 - **Archiv**: Liste, Filter, Schubladen, Artikelseiten
 - **Reise**: Bohrkern, Zeitleiste, Tafel mit Weltkarte und Vergleich; Szenen `schlag`, `feuer`, `saat`
@@ -27,6 +27,8 @@ Pull Request ohne Auftrag.
   materialvergleich, flaschenzug, bewaesserung, dampfmaschine, generator, elektromotor, verbrennungsmotor,
   druckpresse, stromkreis, logik, prozessor, smartphone, rohstoffe, lithografie. Damit sind alle im Auftrag
   verlangten Experimente da
+- **Das Tal** (Simulationsspiel): Rechenkern `src/tal/` (88 Fertigkeiten, 22 Bauten, 28 Ereignisse, 4 Täler,
+  Berater, Spielstände mit Ausfuhr und Einlesen), Oberfläche `src/ansichten/tal/`, 3D-Tal `src/tal/land/`
 - 11 Exponate mit Vorschaubildern
 
 ## Offen
@@ -35,7 +37,6 @@ Pull Request ohne Auftrag.
   gps, neuron, sprachmodell, impfung, schrift, telegraf. Am Ende müssen alle `labor:`-Verweise in den
   Inhalten existieren oder entfernt werden:
   `LABOR_VOLLSTAENDIG=1 npx vitest run tests/unit/labor-verzeichnis.test.ts`
-- Simulationsspiel „Das Tal“
 - 14 weitere Szenen der Reise, in `feuer` fehlt noch der Speer als Fundstück
 - Ansichten Karte, Feldbuch, Quellen, Über
 - Weitere Exponate und Vorschaubilder (`npm run thumbs`)
@@ -44,10 +45,9 @@ Pull Request ohne Auftrag.
 
 ## Nächste konkrete Schritte
 
-1. „Das Tal“ bauen: reine Rechenmaschine mit Tests und Testspielern, danach Oberfläche
-2. Ansichten Karte, Feldbuch, Quellen, Über
-3. Szenen der Reise, danach eigene Experimente und Exponate
-4. Prüfzyklen, E2E, Dokumentation, Einzeldatei-Fassung (`npm run build:single`)
+1. Ansichten Karte, Feldbuch (mit Liste der Täler über `taeler()`), Quellen, Über; in `src/app/App.tsx` eintragen
+2. Szenen der Reise, danach eigene Experimente und Exponate
+3. Prüfzyklen, E2E, Dokumentation, Einzeldatei-Fassung (`npm run build:single`)
 
 ### Muster für ein Experiment
 
@@ -69,7 +69,11 @@ Pull Request ohne Auftrag.
 
 - `npm run content`: fehlerfrei
 - `npx tsc --noEmit`: fehlerfrei
-- `npx vitest run`: 105 Tests in 11 Dateien bestanden
+- `npx vitest run`: 131 Tests in 13 Dateien bestanden
+- Das Tal über die Oberfläche gespielt: Desktop 24 und Telefon 14 Schritte mit Rat, Ideen, Bauten und
+  Ereignissen, danach Spielstand ausgeführt, eingelesen und gelöscht; kaputte Datei wird abgewiesen. Alle vier
+  Täler in früher und später Zeit angesehen, Tag und Nacht in mittlerer Qualität. Berater durch alle Täler
+  gerechnet (12 Zufallswerte je Tal): Chip im Mittel nach 135 bis 149 Generationen, keine Gemeinschaft erlischt
 - Sichtprüfung per Browser-Automatisierung: Start, Baum, Archiv, Artikel, Reise (Desktop), 16 Experimente.
   Mit echten Klicks durchgespielt sind alle Aufgaben von bewaesserung und materialvergleich sowie schneide und
   vergleich im Steinbeil. Noch nicht über die Oberfläche gelöst: generator, elektromotor, dampfmaschine,
