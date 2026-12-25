@@ -259,7 +259,7 @@
   links:
     - { von: papier, typ: technisch, text: "Die Hülle kam aus der Papiermühle der Familie." }
     - { von: vakuum, typ: historisch, text: "Wer weiß, dass Luft etwas wiegt, kann auf ihr schwimmen." }
-  quellen: [gillispie-1983, crouch-1989]
+  quellen: [gillispie-1983, holmes-2013]
 
 - id: pockenimpfung
   epoche: dampf
@@ -340,7 +340,7 @@
     - { von: stahl, typ: technisch, text: "Nur harter Stahl schneidet Eisen." }
     - { von: watt, typ: historisch, text: "Dampfmaschinen verlangten genaue Teile und lieferten den Antrieb." }
     - { von: flaschenzug, typ: historisch, text: "Die Marine brauchte 100000 Blöcke im Jahr, das war der Großauftrag." }
-  quellen: [hounshell-1984, usher-1929]
+  quellen: [rolt-1965, hounshell-1984]
 
 - id: batterie
   epoche: dampf
@@ -963,7 +963,7 @@
     - { von: batterie, typ: technisch, text: "Strom für jede Station." }
     - { von: alphabet, typ: technisch, text: "Wenige Buchstaben lassen sich leicht codieren." }
     - { von: lokomotive, typ: historisch, text: "Züge brauchten Nachrichten, die schneller sind als sie." }
-  quellen: [bowers-2001, standage-1998]
+  quellen: [bowers-2001, standage-1998, morus-1998]
   labor: telegraf
 
 - id: narkose
@@ -1008,3 +1008,40 @@
     - { von: destillation, typ: technisch, text: "Äther entsteht aus Alkohol und Schwefelsäure." }
     - { von: chirurgie, typ: historisch, text: "Betäubende Tränke kannten viele Kulturen, verlässlich waren sie nicht." }
   quellen: [bigelow-1846, motsuki-1970, dote-2016]
+
+- id: naehmaschine
+  epoche: dampf
+  kategorie: textil
+  art: erfindung
+  gewicht: 1
+  jahr: 1846
+  genauigkeit: genau
+  name: Nähmaschine
+  auch: [Singer, Howe, Steppstich, Konfektion]
+  kurz: Zwei Fäden, eine Nadel mit dem Öhr an der Spitze. Die erste Maschine, die in fast jeden Haushalt kam.
+  personen:
+    - { name: Barthélemy Thimonnier, leben: "1793–1857", rolle: "Schneider, nähte ab 1830 mit Maschinen Uniformen" }
+    - { name: Elias Howe, leben: "1819–1867", rolle: "patentierte den Steppstich mit zwei Fäden" }
+    - { name: Isaac Merritt Singer, leben: "1811–1875", rolle: "machte die Maschine praktisch und verkaufte sie auf Raten" }
+  materialien: [Gusseisen, Stahl, Garn]
+  problem: >-
+    Ein Herrenhemd hat rund zwanzigtausend Stiche. Von Hand dauerte es mehr als einen Tag.
+  funktion: >-
+    Die Nadel trägt den Oberfaden durch den Stoff. Beim Zurückziehen bildet er unten eine Schlinge. Ein Schiffchen oder Greifer
+    führt den Unterfaden hindurch. Beide verschlingen sich mitten im Stoff, und die Naht hält auch, wenn ein Stich reißt.
+  herstellung: >-
+    Singer ließ anfangs jedes Teil einpassen. Als Hunderttausende verlangt wurden, stellte auch er auf austauschbare Teile um.
+  wirkung: >-
+    Kleidung in festen Größen aus dem Laden wurde üblich. Heimarbeiterinnen nähten schneller und verdienten pro Stück weniger. Die
+    Maschine auf Raten war einer der ersten großen Käufe vieler Familien.
+  besonders: >-
+    1841 zerstörten Pariser Schneider Thimonniers Werkstatt mit achtzig Maschinen, aus Angst um ihre Arbeit.
+  stationen:
+    - { jahr: 1830, art: erfindung, ort: "Saint-Étienne, Frankreich", region: europa, lat: 45.44, lon: 4.39, text: "Thimonnier näht mit einem Faden im Kettenstich." }
+    - { jahr: 1846, art: erfindung, ort: "Cambridge, USA", region: nordamerika, lat: 42.37, lon: -71.11, text: "Howes Patent." }
+    - { jahr: 1851, art: skalierung, ort: "Boston und New York, USA", region: nordamerika, lat: 40.72, lon: -74.0, text: "Singers Maschine mit Fußantrieb und Ratenkauf." }
+  links:
+    - { von: nadel, typ: technisch, text: "Die Nadel wandert ihr Öhr an die Spitze." }
+    - { von: webstuhl, typ: technisch, text: "Das Schiffchen kommt vom Webstuhl." }
+    - { von: austauschteile, typ: historisch, text: "Mit ihnen wurde aus Handwerk Massenware." }
+  quellen: [hounshell-1984, bently-2019]

@@ -447,3 +447,45 @@
   titel: "The Invention of Science: A New History of the Scientific Revolution"
   in: "Allen Lane"
   isbn: "9781846142109"
+- id: holmes-2013
+  typ: buch
+  autoren: "Holmes, R."
+  jahr: 2013
+  titel: "Falling Upwards: How We Took to the Air"
+  in: "William Collins"
+  isbn: "9780007386925"
+- id: israel-1998
+  typ: buch
+  autoren: "Israel, P."
+  jahr: 1998
+  titel: "Edison: A Life of Invention"
+  in: "John Wiley"
+  isbn: "9780471529422"
+- id: kirsch-2000
+  typ: buch
+  autoren: "Kirsch, D. A."
+  jahr: 2000
+  titel: "The Electric Vehicle and the Burden of History"
+  in: "Rutgers University Press"
+  isbn: "9780813528083"
+- id: cowan-1983
+  typ: buch
+  autoren: "Cowan, R. S."
+  jahr: 1983
+  titel: "More Work for Mother: The Ironies of Household Technology from the Open Hearth to the Microwave"
+  in: "Basic Books"
+  isbn: "9780465047314"
+- id: rolt-1965
+  typ: buch
+  autoren: "Rolt, L. T. C."
+  jahr: 1965
+  titel: "Tools for the Job: A Short History of Machine Tools"
+  in: "Batsford"
+  isbn: "9780713411119"
+- id: morus-1998
+  typ: buch
+  autoren: "Morus, I. R."
+  jahr: 1998
+  titel: "Frankenstein’s Children: Electricity, Exhibition, and Experiment in Early-Nineteenth-Century London"
+  in: "Princeton University Press"
+  isbn: "9780691634258"

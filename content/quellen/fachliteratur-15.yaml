@@ -1,0 +1,218 @@
+# Moderne II, Metadaten aus Crossref, von Hand bereinigt.
+- id: lister-1867
+  typ: artikel
+  autoren: "Lister, J."
+  jahr: 1867
+  titel: "On the Antiseptic Principle in the Practice of Surgery"
+  in: "The Lancet 90(2299), 353-356"
+  doi: 10.1016/s0140-6736(02)51827-4
+- id: germ-2014
+  typ: artikel
+  autoren: "American Society for Microbiology (Hrsg.)"
+  jahr: 2011
+  titel: "Louis Pasteur and the Germ Theory of Disease"
+  in: "Germ Theory, 143-171"
+  doi: 10.1128/9781555817220.ch9
+- id: bose-2017
+  typ: artikel
+  autoren: "Physics Today (Redaktion)"
+  jahr: 2017
+  titel: "Jagadish Chandra Bose"
+  in: "Physics Today 2017(11), 5877"
+  doi: 10.1063/pt.6.6.20171130a
+- id: hollerith-1982
+  typ: artikel
+  autoren: "Hollerith, H."
+  jahr: 1982
+  titel: "An Electric Tabulating System"
+  in: "The Origins of Digital Computers, 133-143"
+  doi: 10.1007/978-3-642-61812-3_9
+- id: swords-1986
+  typ: buch
+  autoren: "Swords, S. S."
+  jahr: 1986
+  titel: "Technical History of the Beginnings of Radar"
+  in: "Institution of Engineering and Technology"
+  doi: 10.1049/pbht006e
+- id: dennard-1974
+  typ: artikel
+  autoren: "Dennard, R. H.; Gaensslen, F. H.; Yu, H. N. u. a."
+  jahr: 1974
+  titel: "Design of ion-implanted MOSFET's with very small physical dimensions"
+  in: "IEEE Journal of Solid-State Circuits 9(5), 256-268"
+  doi: 10.1109/jssc.1974.1050511
+- id: kilby-1976
+  typ: artikel
+  autoren: "Kilby, J. S."
+  jahr: 1976
+  titel: "Invention of the integrated circuit"
+  in: "IEEE Transactions on Electron Devices 23(7), 648-654"
+  doi: 10.1109/t-ed.1976.18467
+- id: faggin-1996
+  typ: artikel
+  autoren: "Faggin, F.; Hoff, M. E.; Mazor, S.; Shima, M."
+  jahr: 1996
+  titel: "The history of the 4004"
+  in: "IEEE Micro 16(6), 10-20"
+  doi: 10.1109/40.546561
+- id: leiner-2009
+  typ: artikel
+  autoren: "Leiner, B. M.; Cerf, V. G.; Clark, D. D. u. a."
+  jahr: 2009
+  titel: "A brief history of the internet"
+  in: "ACM SIGCOMM Computer Communication Review 39(5), 22-31"
+  doi: 10.1145/1629607.1629613
+- id: berners-lee-1994
+  typ: artikel
+  autoren: "Berners-Lee, T.; Cailliau, R.; Luotonen, A. u. a."
+  jahr: 1994
+  titel: "The World-Wide Web"
+  in: "Communications of the ACM 37(8), 76-82"
+  doi: 10.1145/179606.179671
+- id: sutherland-1963
+  typ: artikel
+  autoren: "Sutherland, I. E."
+  jahr: 1963
+  titel: "Sketchpad"
+  in: "Proceedings of the May 21-23, 1963, spring joint computer conference on - AFIPS '63 (Spring), 329"
+  doi: 10.1145/1461551.1461591
+- id: whittingham-1976
+  typ: artikel
+  autoren: "Whittingham, M. S."
+  jahr: 1976
+  titel: "Electrical Energy Storage and Intercalation Chemistry"
+  in: "Science 192(4244), 1126-1127"
+  doi: 10.1126/science.192.4244.1126
+- id: yoshino-2012
+  typ: artikel
+  autoren: "Yoshino, A."
+  jahr: 2012
+  titel: "The Birth of the Lithium‐Ion Battery"
+  in: "Angewandte Chemie International Edition 51(24), 5798-5800"
+  doi: 10.1002/anie.201105006
+- id: bender-2021
+  typ: artikel
+  autoren: "Bender, E. M.; Gebru, T.; McMillan-Major, A.; Shmitchell, S."
+  jahr: 2021
+  titel: "On the Dangers of Stochastic Parrots"
+  in: "Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency, 610-623"
+  doi: 10.1145/3442188.3445922
+- id: silver-2016
+  typ: artikel
+  autoren: "Silver, D.; Huang, A.; Maddison, C. J. u. a."
+  jahr: 2016
+  titel: "Mastering the game of Go with deep neural networks and tree search"
+  in: "Nature 529(7587), 484-489"
+  doi: 10.1038/nature16961
+- id: banine-2011
+  typ: artikel
+  autoren: "Banine, V. Y.; Koshelev, K. N.; Swinkels, G. H. P. M."
+  jahr: 2011
+  titel: "Physical processes in EUV sources for microlithography"
+  in: "Journal of Physics D: Applied Physics 44(25), 253001"
+  doi: 10.1088/0022-3727/44/25/253001
+- id: creutzig-2017
+  typ: artikel
+  autoren: "Creutzig, F.; Agoston, P.; Goldschmidt, J. C. u. a."
+  jahr: 2017
+  titel: "The underestimated potential of solar energy to mitigate climate change"
+  in: "Nature Energy 2(9), 17140"
+  doi: 10.1038/nenergy.2017.140
+- id: ziegler-2021
+  typ: artikel
+  autoren: "Ziegler, M. S.; Trancik, J. E."
+  jahr: 2021
+  titel: "Re-examining rates of lithium-ion battery technology improvement and cost decline"
+  in: "Energy & Environmental Science 14(4), 1635-1651"
+  doi: 10.1039/d0ee02681f
+- id: graedel-2015
+  typ: artikel
+  autoren: "Graedel, T. E.; Harper, E. M.; Nassar, N. T.; Reck, B. K."
+  jahr: 2013
+  titel: "On the materials basis of modern society"
+  in: "Proceedings of the National Academy of Sciences 112(20), 6295-6300"
+  doi: 10.1073/pnas.1312752110
+- id: williams-2002
+  typ: artikel
+  autoren: "Williams, E. D.; Ayres, R. U.; Heller, M."
+  jahr: 2002
+  titel: "The 1.7 Kilogram Microchip: Energy and Material Use in the Production of Semiconductor Devices"
+  in: "Environmental Science & Technology 36(24), 5504-5510"
+  doi: 10.1021/es025643o
+- id: heisenberg-1925
+  typ: artikel
+  autoren: "Heisenberg, W."
+  jahr: 1925
+  titel: "Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen"
+  in: "Zeitschrift f�r Physik 33(1), 879-893"
+  doi: 10.1007/bf01328377
+- id: fossum-1997
+  typ: artikel
+  autoren: "Fossum, E. R."
+  jahr: 1997
+  titel: "CMOS image sensors: electronic camera-on-a-chip"
+  in: "IEEE Transactions on Electron Devices 44(10), 1689-1698"
+  doi: 10.1109/16.628824
+- id: werbos-1990
+  typ: artikel
+  autoren: "Werbos, P. J."
+  jahr: 1990
+  titel: "Backpropagation through time: what it does and how to do it"
+  in: "Proceedings of the IEEE 78(10), 1550-1560"
+  doi: 10.1109/5.58337
+- id: heymann-1998
+  typ: artikel
+  autoren: "Heymann, M."
+  jahr: 1998
+  titel: "Signs of Hubris: The Shaping of Wind Technology Styles in Germany, Denmark, and the United States, 1940-1990"
+  in: "Technology and Culture 39(4), 641-670"
+  doi: 10.1353/tech.1998.0095
+- id: gasparetto-2018
+  typ: artikel
+  autoren: "Gasparetto, A.; Scalera, L."
+  jahr: 2018
+  titel: "From the Unimate to the Delta Robot: The Early Decades of Industrial Robotics"
+  in: "History of Mechanism and Machine Science, 284-295"
+  doi: 10.1007/978-3-030-03538-9_23
+- id: lauterbur-1973
+  typ: artikel
+  autoren: "Lauterbur, P. C."
+  jahr: 1973
+  titel: "Image Formation by Induced Local Interactions: Examples Employing Nuclear Magnetic Resonance"
+  in: "Nature 242(5394), 190-191"
+  doi: 10.1038/242190a0
+- id: marks-2017
+  typ: artikel
+  autoren: "Marks, L. V."
+  jahr: 2017
+  titel: "The Contraceptive Challenge: The Search for a Pill (Kapitel 2)"
+  in: "Sexual Chemistry, 41-59"
+  doi: 10.12987/9780300180114-007
+- id: rao-2016
+  typ: artikel
+  autoren: "Rao, Y.; Zhang, D.; Li, R."
+  jahr: 2016
+  titel: "Project 523 and Artemisinin"
+  in: "Tu Youyou and the Discovery of Artemisinin, 1-28"
+  doi: 10.1142/9789813109902_0001
+- id: tu-2011
+  typ: artikel
+  autoren: "Tu, Y."
+  jahr: 2011
+  titel: "The discovery of artemisinin (qinghaosu) and gifts from Chinese medicine"
+  in: "Nature Medicine 17(10), 1217-1220"
+  doi: 10.1038/nm.2471
+- id: bently-2019
+  typ: artikel
+  autoren: "Bently, L."
+  jahr: 2019
+  titel: "Singer Sewing Machine"
+  in: "A History of Intellectual Property in 50 Objects, 72-79"
+  doi: 10.1017/9781108325806.009
+- id: nielsen-2012
+  typ: artikel
+  autoren: "Nielsen, K. H.; Heymann, M."
+  jahr: 2012
+  titel: "Winds of change: communication and wind power technology development in Denmark and Germany from 1973 to ca. 1985"
+  in: "Engineering Studies 4(1), 11-31"
+  doi: 10.1080/19378629.2011.649921

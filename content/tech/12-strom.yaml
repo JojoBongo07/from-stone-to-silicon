@@ -1,0 +1,968 @@
+- id: boole
+  epoche: strom
+  kategorie: rechnen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1854
+  genauigkeit: genau
+  name: Boolesche Algebra
+  auch: [Logik, Und Oder Nicht, Wahrheitswerte, George Boole]
+  kurz: Denken als Rechnen mit zwei Werten, wahr und falsch. Achtzig Jahre später fand jemand dafür eine Verwendung.
+  personen:
+    - { name: George Boole, leben: "1815–1864", rolle: "Lehrer und Autodidakt, begründete die algebraische Logik" }
+  materialien: [Papier, Tinte]
+  problem: >-
+    Seit Aristoteles schloss man in Sätzen. Ob ein langes Argument stimmt, musste man mühsam durchdenken.
+  funktion: >-
+    Aussagen bekommen Buchstaben, wahr wird 1, falsch wird 0. UND verhält sich wie Malnehmen, ODER fast wie Zusammenzählen, NICHT
+    vertauscht 0 und 1. Eine verschachtelte Bedingung lässt sich so ausrechnen und vereinfachen, ohne über ihren Inhalt
+    nachzudenken.
+  herstellung: >-
+    Boole übertrug die Regeln der Algebra auf Begriffe und strich, was nicht passte. Übrig blieb die seltsame Gleichung x mal x
+    gleich x. Sie gilt nur für 0 und 1.
+  wirkung: >-
+    Philosophen und Mathematiker griffen die Idee auf, Ingenieure lange nicht. 1937 bemerkte Claude Shannon, dass Schalterkreise
+    genau diesen Regeln folgen. Seither ist jeder Prozessor gebaute Boolesche Algebra.
+  besonders: >-
+    Boole war Sohn eines Schuhmachers und hatte nie studiert. Er starb an einer Lungenentzündung, nachdem er bei Regen drei Meilen
+    zur Vorlesung gelaufen war und in nassen Kleidern unterrichtet hatte.
+  stationen:
+    - { jahr: 1847, art: entdeckung, ort: "Lincoln, England", region: europa, lat: 53.23, lon: -0.54, text: "Eine kleine Schrift macht den Anfang." }
+    - { jahr: 1854, art: weiterentwicklung, ort: "Cork, Irland", region: europa, lat: 51.89, lon: -8.49, text: "Das Hauptwerk über die Gesetze des Denkens." }
+  links:
+    - { von: binaer, typ: plausibel, text: "Auch Leibniz träumte vom Rechnen mit Begriffen. Boole kannte diese Entwürfe wohl kaum." }
+    - { von: algebra, typ: technisch, text: "Rechnen mit Zeichen, deren Wert noch offen ist." }
+  quellen: [grattan-guinness-2000, mactutor-boole]
+  labor: logik
+
+- id: bessemer
+  epoche: strom
+  kategorie: material
+  art: skalierung
+  gewicht: 2
+  jahr: 1856
+  genauigkeit: genau
+  name: Massenstahl
+  auch: [Bessemer-Verfahren, Bessemerbirne, Konverter, Thomas-Verfahren, Siemens-Martin]
+  kurz: Kalte Luft durch flüssiges Eisen geblasen, und es wird heißer. In zwanzig Minuten entsteht so viel Stahl wie sonst in Tagen.
+  personen:
+    - { name: Henry Bessemer, leben: "1813–1898", rolle: "patentierte den Konverter" }
+    - { name: William Kelly, leben: "1811–1888", rolle: "experimentierte in Kentucky mit demselben Gedanken" }
+    - { name: Sidney Gilchrist Thomas, leben: "1850–1885", rolle: "machte phosphorreiches Erz nutzbar" }
+  materialien: [Roheisen, Luft, Mangan, Kalk]
+  problem: >-
+    Eisenbahnschienen aus Schmiedeeisen nutzten sich in Monaten ab. Stahl hielt zehnmal so lange, wurde aber in kleinen Tiegeln
+    zu je zwanzig Kilogramm geschmolzen.
+  funktion: >-
+    Roheisen steckt voller Kohlenstoff. Bläst man Luft hindurch, verbrennt er, und diese Verbrennung heizt das Bad von selbst
+    weiter auf. Brennstoff braucht es keinen. Die Farbe der Flamme zeigt, wann genug Kohlenstoff weg ist.
+  herstellung: >-
+    Ein birnenförmiges Gefäß fasst mehrere Tonnen. Luft strömt von unten ein, Funken schießen aus der Öffnung, dann kippt man den
+    Stahl ab. Etwas Mangan bindet überschüssigen Sauerstoff.
+  wirkung: >-
+    Der Preis fiel binnen weniger Jahrzehnte auf einen Bruchteil. Schienen, Schiffe, Brücken und Hochhäuser wurden aus Stahl
+    gebaut, ebenso Kanonen. Stahlwerke prägten Städte wie Essen, Pittsburgh und später Jamshedpur.
+  besonders: >-
+    Als Bessemer sein Patent verkaufte, misslang den Käufern alles. Er hatte zufällig phosphorarmes Erz benutzt. Er kaufte die
+    Rechte zurück und baute ein eigenes Werk.
+  stationen:
+    - { jahr: 1856, art: erfindung, ort: "London und Sheffield, England", region: europa, lat: 53.38, lon: -1.47, text: "Bessemer stellt sein Verfahren vor." }
+    - { jahr: 1878, art: weiterentwicklung, ort: "Blaenavon, Wales", region: europa, lat: 51.77, lon: -3.09, text: "Thomas und Gilchrist kleiden den Konverter mit Kalk aus." }
+    - { jahr: 1907, art: verbreitung, ort: "Jamshedpur, Indien", region: suedasien, lat: 22.8, lon: 86.2, text: "Jamsetji Tatas Stahlwerk entsteht, gegen den Rat britischer Fachleute." }
+  links:
+    - { von: stahl, typ: technisch, text: "Derselbe Werkstoff, tausendmal schneller." }
+    - { von: kokshochofen, typ: technisch, text: "Liefert flüssiges Roheisen in Mengen." }
+    - { von: gusseisen, typ: parallel, text: "In China entzog man Gusseisen schon vor zweitausend Jahren den Kohlenstoff." }
+    - { von: lokomotive, typ: historisch, text: "Die Eisenbahn war der größte Kunde." }
+  quellen: [misa-1995, walker-2024, tylecote-1976]
+  labor: ofen
+
+- id: erdoel
+  epoche: strom
+  kategorie: energie
+  art: skalierung
+  gewicht: 2
+  jahr: 1859
+  genauigkeit: genau
+  name: Erdöl
+  auch: [Petroleum, Drake, Raffinerie, Kerosin, Benzin]
+  kurz: Zuerst verdrängte es den Waltran aus den Lampen. Dann kam der Motor, und das wertlose Benzin wurde zum begehrtesten Teil.
+  personen:
+    - { name: Edwin Drake, leben: "1819–1880", rolle: "bohrte in Pennsylvania gezielt nach Öl" }
+    - { name: Ignacy Łukasiewicz, leben: "1822–1882", rolle: "Apotheker, destillierte Lampenöl und baute eine frühe Raffinerie" }
+  materialien: [Rohöl, Bohrgestänge, Stahlrohr]
+  problem: >-
+    Lampenöl aus Walen wurde knapp und teuer. Kerzen waren trüb. Städte verlangten nach billigem Licht.
+  funktion: >-
+    Erdöl ist ein Gemisch aus Tausenden Verbindungen, entstanden aus Plankton, das Jahrmillionen unter Druck und Wärme lag.
+    Erhitzt man es, verdampfen kurze Moleküle zuerst. So trennt man Benzin, Petroleum, Diesel und Bitumen. Ein Liter enthält rund zehn Kilowattstunden, so viel wie ein Mensch in hundert
+    Stunden harter Arbeit leistet.
+  herstellung: >-
+    Drake trieb ein Eisenrohr durch den Schwemmsand, damit das Loch nicht einstürzt, und bohrte darin weiter. In 21 Metern Tiefe
+    stieg Öl auf. Die Bohrtechnik stammte aus der Salzgewinnung.
+  wirkung: >-
+    Autos, Flugzeuge, Schiffe, Kunststoffe und Dünger hängen am Öl. Ganze Staaten leben davon, Kriege wurden darum geführt.
+    Seine Verbrennung ist einer der Hauptgründe für die Erwärmung des Klimas.
+  besonders: >-
+    Drake ließ seine Bohrmethode nie patentieren. Er starb verarmt an einer Rente, die ihm Pennsylvania aus Dankbarkeit zahlte.
+  debatte: >-
+    Baku am Kaspischen Meer förderte schon Jahrhunderte vorher aus Schächten und bohrte 1846 maschinell. In Galizien, Rumänien und
+    Kanada gab es ebenfalls Brunnen vor Drake.
+  stationen:
+    - { jahr: 1846, art: erfindung, ort: "Bibi-Heybat bei Baku, Aserbaidschan", region: westasien, lat: 40.31, lon: 49.82, text: "Bohrung mit Schlaggestänge, 21 Meter tief." }
+    - { jahr: 1856, art: skalierung, ort: "Ulaszowice, Polen", region: europa, lat: 49.76, lon: 21.46, text: "Łukasiewicz destilliert Rohöl im größeren Maßstab." }
+    - { jahr: 1859, art: skalierung, ort: "Titusville, USA", region: nordamerika, lat: 41.61, lon: -79.66, text: "Drakes Bohrung löst einen Rausch aus." }
+    - { jahr: 1938, art: verbreitung, ort: "Dhahran, Saudi-Arabien", region: westasien, lat: 26.32, lon: 50.13, text: "Öl in riesigen Mengen verschiebt das Gewicht der Weltpolitik." }
+  links:
+    - { von: tiefbohrung, typ: historisch, text: "Salzbohrer lieferten Werkzeug und Verfahren." }
+    - { von: destillation, typ: technisch, text: "Eine Raffinerie ist eine Destille im Dauerbetrieb." }
+    - { von: lampe, typ: historisch, text: "Petroleum war zuerst nur Licht." }
+  quellen: [yergin-1991, smil-2005]
+
+- id: keimtheorie
+  epoche: strom
+  kategorie: medizin
+  art: entdeckung
+  gewicht: 3
+  jahr: 1861
+  genauigkeit: circa
+  name: Keimtheorie
+  auch: [Pasteur, Koch, Semmelweis, Lister, Desinfektion, Bakterien]
+  kurz: Viele Krankheiten haben winzige lebende Ursachen. Händewaschen, sauberes Wasser und gekochte Instrumente retteten mehr Leben als jedes Medikament zuvor.
+  personen:
+    - { name: Louis Pasteur, leben: "1822–1895", rolle: "zeigte, dass Gärung und Fäulnis von Mikroben kommen" }
+    - { name: Robert Koch, leben: "1843–1910", rolle: "wies einzelnen Krankheiten ihre Erreger nach" }
+    - { name: Ignaz Semmelweis, leben: "1818–1865", rolle: "senkte mit Händewaschen das Kindbettfieber" }
+    - { name: Joseph Lister, leben: "1827–1912", rolle: "führte die keimtötende Operation ein" }
+  materialien: [Glaskolben, Nährboden, Mikroskop]
+  problem: >-
+    Krankheit galt als Folge schlechter Luft. Chirurgen trugen stolz blutige Schürzen. Auf manchen Geburtsstationen starb jede
+    zehnte Mutter.
+  funktion: >-
+    Pasteur kochte Brühe in einem Kolben mit Schwanenhals. Luft kam hinein, Staub blieb in der Biegung hängen, und die Brühe blieb
+    klar. Kippte man sie bis in die Biegung, verdarb sie. Leben kam also mit dem Staub und entstand nicht aus dem Nichts.
+  herstellung: >-
+    Koch züchtete Bakterien auf festen Nährböden, damit sich Arten trennen lassen. Den Tipp mit Agar gab Fanny Angelina Hesse, die
+    ihn aus der Küche kannte. Die flache Schale entwarf Kochs Mitarbeiter Julius Petri.
+  wirkung: >-
+    Lister besprühte Wunden mit Karbol, die Sterblichkeit nach Amputationen fiel von knapp der Hälfte auf fünfzehn Prozent. Städte
+    bauten Kanäle und Filter. Impfstoffe und später Antibiotika hatten nun ein Ziel.
+  besonders: >-
+    Semmelweis senkte in Wien die Sterblichkeit von über zehn auf unter zwei Prozent. Man glaubte ihm nicht. Er starb in einer
+    Anstalt, an einer infizierten Wunde.
+  stationen:
+    - { jahr: 1847, art: entdeckung, ort: "Wien, Österreich", region: europa, lat: 48.22, lon: 16.35, text: "Semmelweis lässt die Hände in Chlorkalk waschen." }
+    - { jahr: 1861, art: entdeckung, ort: "Paris, Frankreich", region: europa, lat: 48.84, lon: 2.34, text: "Pasteurs Versuche mit Schwanenhalskolben." }
+    - { jahr: 1867, art: weiterentwicklung, ort: "Glasgow, Schottland", region: europa, lat: 55.86, lon: -4.24, text: "Lister veröffentlicht seine Ergebnisse mit Karbolsäure." }
+    - { jahr: 1882, art: entdeckung, ort: "Berlin, Deutschland", region: europa, lat: 52.52, lon: 13.38, text: "Koch weist den Erreger der Tuberkulose nach." }
+  links:
+    - { von: mikroskop, typ: technisch, text: "Erst bessere Linsen machten Bakterien unterscheidbar." }
+    - { von: fermentation, typ: historisch, text: "Pasteur begann mit verdorbenem Bier und Wein." }
+    - { von: konserve, typ: historisch, text: "Appert hatte das Richtige getan, nun wusste man, warum." }
+    - { von: narkose, typ: historisch, text: "Lange Operationen waren nun möglich, tödlich blieben die Keime." }
+  quellen: [geison-1995, germ-2014, lister-1867]
+
+- id: maxwell
+  epoche: strom
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 3
+  jahr: 1865
+  genauigkeit: genau
+  name: Elektromagnetische Wellen
+  auch: [Maxwell, Hertz, Licht, Feldtheorie, Radiowellen]
+  kurz: Vier Gleichungen sagen voraus, dass sich Elektrizität als Welle ausbreitet, so schnell wie Licht. Also ist Licht eine solche Welle.
+  personen:
+    - { name: James Clerk Maxwell, leben: "1831–1879", rolle: "stellte die Theorie auf" }
+    - { name: Heinrich Hertz, leben: "1857–1894", rolle: "erzeugte und maß die Wellen" }
+  materialien: [Papier, Funkenstrecke, Kupferdraht]
+  problem: >-
+    Faraday sprach von Feldern im leeren Raum, konnte sie aber nur zeichnen. Physiker verlangten eine Rechnung.
+  funktion: >-
+    Ein veränderliches Magnetfeld erzeugt ein elektrisches Feld, ein veränderliches elektrisches ein magnetisches. Jedes ruft das
+    nächste hervor, und so löst sich eine Welle vom Draht. Die errechnete Geschwindigkeit betrug rund 300000 Kilometer in der
+    Sekunde. Das war die bekannte Geschwindigkeit des Lichts.
+  herstellung: >-
+    Hertz ließ in Karlsruhe zwischen zwei Kugeln Funken springen. Meter entfernt, in einem offenen Drahtring, sprang im selben
+    Moment ein winziger Funke über. Er sah ihn nur im verdunkelten Hörsaal.
+  wirkung: >-
+    Funk, Radar, Fernsehen, WLAN und Mikrowelle sind verschiedene Frequenzen derselben Sache. Auf Maxwell baute Einstein die
+    Relativitätstheorie.
+  besonders: >-
+    Hertz wurde gefragt, wozu seine Wellen gut seien. Er sah keinen Nutzen. Er starb mit 36 Jahren, kurz bevor Marconi
+    zu funken begann.
+  stationen:
+    - { jahr: 1865, art: entdeckung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "Maxwell veröffentlicht die Theorie am King’s College." }
+    - { jahr: 1886, art: entdeckung, ort: "Karlsruhe, Deutschland", region: europa, lat: 49.01, lon: 8.41, text: "Hertz weist die Wellen nach." }
+  links:
+    - { von: generator, typ: historisch, text: "Faradays Versuche lieferten die Tatsachen." }
+    - { von: elektromagnet, typ: historisch, text: "Ampères Gesetz ist eine der vier Gleichungen." }
+    - { von: infinitesimal, typ: technisch, text: "Felder beschreibt man mit Ableitungen." }
+    - { von: optik, typ: historisch, text: "Das Licht bekommt eine neue Erklärung." }
+  quellen: [maxwell-1865, aitken-1985]
+  labor: funk
+
+- id: seekabel
+  epoche: strom
+  kategorie: kommunikation
+  art: skalierung
+  gewicht: 1
+  jahr: 1866
+  genauigkeit: genau
+  name: Seekabel
+  auch: [Transatlantikkabel, Great Eastern, Guttapercha, Field]
+  kurz: Kupfer, umhüllt vom Milchsaft eines malaiischen Baums, quer über den Boden des Atlantiks. Zehn Tage Seeweg schrumpfen auf Minuten.
+  personen:
+    - { name: Cyrus Field, leben: "1819–1892", rolle: "trieb das Vorhaben zwölf Jahre lang voran" }
+    - { name: William Thomson, leben: "1824–1907", rolle: "verstand das Verhalten langer Kabel und baute den Empfänger" }
+  materialien: [Kupfer, Guttapercha, Eisendraht, Hanf]
+  problem: >-
+    1815 kämpften Briten und Amerikaner bei New Orleans, obwohl der Friede seit zwei Wochen geschlossen war. Die Nachricht war noch
+    auf See.
+  funktion: >-
+    Ein langes Kabel im Wasser lädt sich auf wie ein Kondensator und verschmiert die Zeichen. Mehr Spannung hilft nicht, sie
+    zerstört die Isolierung. Thomson nahm schwache Ströme und ein Messgerät mit einem Spiegel, der einen Lichtpunkt über die Wand
+    wandern lässt.
+  herstellung: >-
+    Sieben Kupferdrähte, vier Lagen Guttapercha, Hanf, Eisendraht. 4000 Kilometer davon wogen so viel, dass nur ein Schiff alles
+    laden konnte: die gescheiterte Riesin Great Eastern.
+  wirkung: >-
+    Börsen in London und New York handelten am selben Tag. Um 1900 umspannten Kabel die Erde, die meisten in britischer Hand. Noch
+    heute laufen fast alle Daten zwischen den Kontinenten durch Kabel am Meeresgrund.
+  besonders: >-
+    Das erste Kabel von 1858 übertrug Grüße von Königin Victoria. Für 98 Wörter brauchte es über sechzehn Stunden. Nach drei Wochen
+    war es tot.
+  stationen:
+    - { jahr: 1851, art: erfindung, ort: "Dover bis Calais", region: europa, lat: 51.0, lon: 1.5, text: "Erstes dauerhaftes Seekabel." }
+    - { jahr: 1866, art: skalierung, ort: "Valentia, Irland bis Neufundland", region: nordamerika, lat: 47.87, lon: -53.37, text: "Die Verbindung über den Atlantik bleibt bestehen." }
+    - { jahr: 1870, art: verbreitung, ort: "Mumbai, Indien", region: suedasien, lat: 18.94, lon: 72.82, text: "London ist mit Indien verbunden." }
+  links:
+    - { von: telegraf, typ: technisch, text: "Dieselben Zeichen, viertausend Kilometer weiter." }
+    - { von: dampfschiff, typ: technisch, text: "Nur ein Dampfer hält beim Verlegen Kurs und Tempo." }
+    - { von: kautschuk, typ: plausibel, text: "Guttapercha ist ein naher Verwandter des Kautschuks." }
+  quellen: [headrick-1991, standage-1998]
+  labor: telegraf
+
+- id: periodensystem
+  epoche: strom
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1869
+  genauigkeit: genau
+  name: Periodensystem
+  auch: [Mendelejew, Lothar Meyer, Elemente, Chemie]
+  kurz: Ordnet man die Elemente nach Gewicht, wiederholen sich ihre Eigenschaften. Mendelejew ließ Lücken frei und sagte voraus, was hineingehört.
+  personen:
+    - { name: Dmitri Mendelejew, leben: "1834–1907", rolle: "stellte die Tabelle auf und wagte Vorhersagen" }
+    - { name: Lothar Meyer, leben: "1830–1895", rolle: "fand unabhängig eine ähnliche Ordnung" }
+  materialien: [Messwerte, Papier]
+  problem: >-
+    63 Elemente waren bekannt, jedes mit eigenen Eigenschaften. Studierende mussten sie einfach auswendig lernen.
+  funktion: >-
+    Lithium, Natrium und Kalium reagieren heftig mit Wasser. Zwischen ihnen liegen jeweils gleich viele andere Elemente. Der Grund
+    kam erst später ans Licht: Elektronen füllen Schalen, und wer außen gleich viele hat, verhält sich ähnlich.
+  herstellung: >-
+    Mendelejew schrieb ein Lehrbuch und suchte eine Gliederung. Wo ein Element nicht passte, zweifelte er am gemessenen Gewicht
+    statt an der Tabelle. Meistens behielt er recht.
+  wirkung: >-
+    Chemiker suchten nun gezielt. Heute wählen Materialforscher danach aus, was sie mischen: Dass Silizium, Germanium und Kohlenstoff
+    untereinander stehen, war ein Wegweiser zum Halbleiter.
+  besonders: >-
+    Für das Element unter Aluminium sagte er Gewicht, Dichte und Schmelzverhalten voraus. 1875 fand man Gallium. Die Dichte wich ab,
+    Mendelejew bat um eine zweite Messung, und sie stimmte.
+  stationen:
+    - { jahr: 1869, art: entdeckung, ort: "Sankt Petersburg, Russland", region: europa, lat: 59.94, lon: 30.3, text: "Die erste Tabelle erscheint." }
+    - { jahr: 1886, art: entdeckung, ort: "Freiberg, Deutschland", region: europa, lat: 50.92, lon: 13.34, text: "Clemens Winkler findet Germanium, eine weitere vorhergesagte Lücke." }
+  links:
+    - { von: batterie, typ: historisch, text: "Elektrolyse hatte viele neue Elemente geliefert." }
+    - { von: zeitschrift, typ: historisch, text: "Messwerte aus ganz Europa lagen gedruckt vor." }
+  quellen: [scerri-2019, gordin-2004]
+
+- id: verbrennungsmotor
+  epoche: strom
+  kategorie: energie
+  art: erfindung
+  gewicht: 3
+  jahr: 1876
+  genauigkeit: genau
+  name: Verbrennungsmotor
+  auch: [Ottomotor, Viertakt, Diesel, Zündkerze, Kolben]
+  kurz: Ansaugen, verdichten, zünden, ausstoßen. Das Feuer brennt im Zylinder selbst, Kessel und Dampf entfallen.
+  personen:
+    - { name: Nicolaus Otto, leben: "1832–1891", rolle: "baute den ersten erfolgreichen Viertaktmotor" }
+    - { name: Étienne Lenoir, leben: "1822–1900", rolle: "verkaufte ab 1860 Gasmotoren ohne Verdichtung" }
+    - { name: Rudolf Diesel, leben: "1858–1913", rolle: "entwickelte den Motor mit Selbstzündung" }
+  materialien: [Gusseisen, Stahl, Gas, Benzin]
+  problem: >-
+    Eine Dampfmaschine braucht Kessel, Heizer und eine Stunde Vorlauf. Für kleine Betriebe war das zu viel, für ein Fahrzeug
+    erst recht.
+  funktion: >-
+    Der Kolben saugt ein Gemisch aus Luft und Kraftstoff an und presst es zusammen. Ein Funke zündet, das heiße Gas dehnt sich aus
+    und schiebt den Kolben hinunter. Nur dieser dritte Takt leistet Arbeit, das Schwungrad trägt durch die übrigen drei. Je
+    stärker verdichtet wird, desto mehr Arbeit bleibt übrig.
+  herstellung: >-
+    Ottos erster Viertakter lief mit Stadtgas, leistete drei PS und stand fest im Raum. Gottlieb Daimler und Wilhelm Maybach
+    machten ihn klein, schnell und mit Benzin betreibbar. Diesel verdichtete so stark, dass sich der Kraftstoff von selbst
+    entzündet.
+  wirkung: >-
+    Autos, Lastwagen, Traktoren, Schiffe und Flugzeuge wurden möglich. Pferde verschwanden aus Städten und von Feldern. Abgase,
+    Lärm und Kohlendioxid sind der Preis.
+  besonders: >-
+    Mehr als die Hälfte der Energie im Tank wird zu Abwärme. Selbst gute Benzinmotoren bringen nur rund vierzig Prozent auf die
+    Kurbelwelle.
+  debatte: >-
+    Der Franzose Alphonse Beau de Rochas hatte die vier Takte schon 1862 auf Papier beschrieben. Ein Gericht erklärte Ottos Patent
+    deshalb 1886 für nichtig. Gebaut hatte Beau de Rochas nichts.
+  stationen:
+    - { jahr: 1860, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.38, text: "Lenoirs Gasmotor läuft in Hunderten Werkstätten." }
+    - { jahr: 1876, art: erfindung, ort: "Köln-Deutz, Deutschland", region: europa, lat: 50.94, lon: 6.98, text: "Ottos Viertaktmotor." }
+    - { jahr: 1885, art: weiterentwicklung, ort: "Cannstatt, Deutschland", region: europa, lat: 48.8, lon: 9.22, text: "Daimler und Maybach bauen einen leichten Benzinmotor." }
+    - { jahr: 1897, art: weiterentwicklung, ort: "Augsburg, Deutschland", region: europa, lat: 48.38, lon: 10.89, text: "Diesels Motor erreicht 26 Prozent Wirkungsgrad." }
+  links:
+    - { von: watt, typ: technisch, text: "Kolben, Zylinder, Kurbel und Regler waren ausgereift." }
+    - { von: thermodynamik, typ: historisch, text: "Diesel wollte Carnots idealer Maschine nahekommen." }
+    - { von: feuerwaffe, typ: plausibel, text: "Explosion im Rohr, das war Huygens’ alte Idee." }
+    - { von: erdoel, typ: technisch, text: "Benzin war ein billiger Abfall der Petroleumherstellung." }
+    - { von: kurbelwelle, typ: technisch, text: "Sie macht aus vier Takten eine Drehung." }
+  quellen: [cummins-1976, smil-2005]
+  labor: verbrennungsmotor
+
+- id: telefon
+  epoche: strom
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: 1876
+  genauigkeit: genau
+  name: Telefon
+  auch: [Fernsprecher, Bell, Reis, Meucci, Vermittlung, Mikrofon]
+  kurz: Schall wird zu Strom und wieder zu Schall. Man muss keinen Code mehr kennen, sprechen genügt.
+  personen:
+    - { name: Alexander Graham Bell, leben: "1847–1922", rolle: "Gehörlosenlehrer, erhielt das entscheidende Patent" }
+    - { name: Philipp Reis, leben: "1834–1874", rolle: "übertrug 1861 Töne und einzelne Wörter" }
+    - { name: Antonio Meucci, leben: "1808–1889", rolle: "baute früh Sprechgeräte, konnte das Patent aber nicht bezahlen" }
+    - { name: Elisha Gray, leben: "1835–1901", rolle: "meldete am selben Tag wie Bell eine ähnliche Idee an" }
+  materialien: [Membran, Magnet, Kupferdraht, Kohlekörner]
+  problem: >-
+    Telegramme musste man zum Amt tragen, dort wurden sie getippt und am Ziel ausgetragen. Ein Gespräch war das nicht.
+  funktion: >-
+    Schall lässt eine Membran zittern. Davor sitzt ein Magnet mit Spule, in der ein Strom entsteht, der genauso zittert. Am anderen
+    Ende bewegt dieser Strom über eine Spule wieder eine Membran. Kohlemikrofone verstärkten das Signal bald deutlich.
+  herstellung: >-
+    Zuerst verband jeder Draht genau zwei Häuser. Ab 1878 steckten Vermittlerinnen in Zentralen die Verbindungen von Hand. Den
+    ersten Selbstwähler erfand ein Bestatter, Almon Strowger, der sein Amt der Bestechlichkeit verdächtigte.
+  wirkung: >-
+    Geschäfte, Freundschaften und Notrufe liefen nun über Draht. Hochhäuser wurden erst mit Telefon praktisch. Die Netze legten
+    später den Boden für das Internet, das zuerst über Telefonleitungen lief.
+  besonders: >-
+    Der erste verständliche Satz galt einem Unfall oder einem Wunsch, je nach Bericht: Mr. Watson, kommen Sie her, ich möchte Sie
+    sehen.
+  debatte: >-
+    Bells und Grays Unterlagen gingen am 14. Februar 1876 wenige Stunden nacheinander ein. Seit damals streitet man, wer von wem
+    wusste. Bell gewann alle Prozesse.
+  stationen:
+    - { jahr: 1861, art: erfindung, ort: "Friedrichsdorf, Deutschland", region: europa, lat: 50.25, lon: 8.64, text: "Reis überträgt Musik und den Satz, das Pferd fresse keinen Gurkensalat." }
+    - { jahr: 1876, art: erfindung, ort: "Boston, USA", region: nordamerika, lat: 42.36, lon: -71.06, text: "Bells Telefon überträgt verständliche Sprache." }
+    - { jahr: 1878, art: skalierung, ort: "New Haven, USA", region: nordamerika, lat: 41.31, lon: -72.92, text: "Die erste öffentliche Zentrale hat 21 Anschlüsse." }
+  links:
+    - { von: telegraf, typ: technisch, text: "Bell suchte eigentlich einen Weg, mehrere Telegramme über einen Draht zu senden." }
+    - { von: generator, typ: technisch, text: "Die Sprechkapsel ist ein winziger Generator." }
+  quellen: [brown-2020, smil-2005]
+  labor: telefon
+
+- id: kuehlung
+  epoche: strom
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: 1876
+  genauigkeit: circa
+  name: Kältemaschine
+  auch: [Kühlschrank, Linde, Kompressor, Kühlkette, Klimaanlage]
+  kurz: Eine verdampfende Flüssigkeit nimmt Wärme mit. Seit Kälte aus der Maschine kommt, essen wir Fleisch und Früchte aus aller Welt.
+  personen:
+    - { name: Carl von Linde, leben: "1842–1934", rolle: "baute zuverlässige Ammoniak-Kältemaschinen" }
+    - { name: James Harrison, leben: "1816–1893", rolle: "baute in Australien Eismaschinen für Brauereien" }
+  materialien: [Ammoniak, Stahl, Kupferrohr]
+  problem: >-
+    Im Sommer verdarb Milch in Stunden. Brauereien und reiche Haushalte kauften Natureis aus Seen, das Schiffe bis nach Indien
+    brachten.
+  funktion: >-
+    Ein Kältemittel verdampft in Rohren und entzieht dabei der Umgebung Wärme, wie Schweiß auf der Haut. Ein Kompressor presst den
+    Dampf zusammen, er wird heiß, gibt die Wärme draußen ab und verflüssigt sich. Der Kreislauf schafft Wärme von innen nach
+    außen, gegen ihr natürliches Gefälle. Das kostet Arbeit.
+  herstellung: >-
+    Die Schwierigkeit lag in dichten Kolbenstangen, denn Ammoniak ist giftig. Linde dichtete mit Glyzerin. Für Haushalte kamen
+    um 1930 Fluorchlorkohlenwasserstoffe, die später die Ozonschicht schädigten und verboten wurden.
+  wirkung: >-
+    Neuseeland und Argentinien belieferten Europa mit Fleisch. Lebensmittelvergiftungen gingen zurück, Impfstoffe blieben
+    brauchbar. Klimaanlagen machten heiße Regionen zu Großstädten und verbrauchen heute rund ein Zehntel des Stroms.
+  besonders: >-
+    Lindes erster Kunde war die Spaten-Brauerei in München. Untergäriges Bier ließ sich vorher nur in den kalten Monaten brauen.
+  stationen:
+    - { jahr: 1851, art: erfindung, ort: "Geelong, Australien", region: ozeanien, lat: -38.15, lon: 144.36, text: "Harrisons Eismaschine am Barwon-Fluss." }
+    - { jahr: 1876, art: weiterentwicklung, ort: "München, Deutschland", region: europa, lat: 48.14, lon: 11.55, text: "Lindes Maschine mit Ammoniak." }
+    - { jahr: 1882, art: verbreitung, ort: "Port Chalmers, Neuseeland", region: ozeanien, lat: -45.82, lon: 170.62, text: "Die Dunedin bringt gefrorenes Lammfleisch nach London." }
+  links:
+    - { von: thermodynamik, typ: technisch, text: "Ein Kühlschrank ist eine rückwärts laufende Wärmekraftmaschine." }
+    - { von: fermentation, typ: historisch, text: "Untergäriges Bier braucht Kälte, Brauer zahlten die Entwicklung." }
+  quellen: [rees-2016, smil-2005]
+  labor: dampfmaschine
+
+- id: phonograph
+  epoche: strom
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 1
+  jahr: 1877
+  genauigkeit: genau
+  name: Phonograph
+  auch: [Schallplatte, Grammofon, Edison, Tonaufnahme]
+  kurz: Eine Nadel ritzt den Schall in Zinnfolie und liest ihn wieder ab. Zum ersten Mal überlebt eine Stimme ihren Sprecher.
+  personen:
+    - { name: Thomas Alva Edison, leben: "1847–1931", rolle: "erfand den Phonographen" }
+    - { name: Édouard-Léon Scott de Martinville, leben: "1817–1879", rolle: "zeichnete ab 1857 Schall auf Ruß auf" }
+    - { name: Emil Berliner, leben: "1851–1929", rolle: "erfand die flache Schallplatte" }
+  materialien: [Zinnfolie, Wachs, Messing, Schellack]
+  problem: >-
+    Töne vergehen, sobald sie erklungen sind. Wer Musik hören wollte, brauchte Musiker im Raum.
+  funktion: >-
+    Schall drückt auf eine Membran, die Nadel daran sticht unterschiedlich tief in eine drehende Walze. Fährt später eine Nadel
+    dieselbe Rille entlang, bewegt sie die Membran genauso, und es klingt. Strom braucht es dafür nicht.
+  herstellung: >-
+    Edisons Mechaniker John Kruesi baute das Gerät nach einer Skizze in wenigen Tagen. Berliners flache Platte ließ sich mit einer
+    Matrize pressen, tausendfach und billig.
+  wirkung: >-
+    Musik wurde zur Ware und zur Erinnerung. Sprachen und Lieder, die heute niemand mehr kennt, sind auf Wachswalzen erhalten. Die
+    Idee, Klang als Spur zu speichern, führte über Tonband und CD zur Datei.
+  besonders: >-
+    Edison dachte an Diktate und die letzten Worte Sterbender. An Musik glaubte er zunächst nicht.
+  stationen:
+    - { jahr: 1857, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.85, lon: 2.33, text: "Scotts Phonautograph schreibt Schall, abspielen kann er ihn nicht." }
+    - { jahr: 1877, art: erfindung, ort: "Menlo Park, USA", region: nordamerika, lat: 40.56, lon: -74.34, text: "Edison spricht ein Kinderlied und hört es wieder." }
+    - { jahr: 1887, art: weiterentwicklung, ort: "Washington, USA", region: nordamerika, lat: 38.91, lon: -77.03, text: "Berliners Grammofon mit flacher Platte." }
+  links:
+    - { von: telefon, typ: historisch, text: "Edison verbesserte gerade ein Mikrofon, als ihm die Idee kam." }
+    - { von: floete, typ: historisch, text: "Musik, bis dahin immer an den Augenblick gebunden." }
+  quellen: [israel-1998, millard-2005]
+
+- id: gluehlampe
+  epoche: strom
+  kategorie: energie
+  art: weiterentwicklung
+  gewicht: 3
+  jahr: 1879
+  genauigkeit: genau
+  name: Glühlampe
+  auch: [Glühbirne, Edison, Swan, Latimer, Wolframfaden]
+  kurz: Ein Kohlefaden glüht im luftleeren Glas. Die Lampe war die Hälfte der Erfindung, die andere war das System dahinter.
+  personen:
+    - { name: Thomas Alva Edison, leben: "1847–1931", rolle: "entwickelte Lampe und Stromsystem mit seinem Labor" }
+    - { name: Joseph Swan, leben: "1828–1914", rolle: "zeigte in England zur selben Zeit brauchbare Lampen" }
+    - { name: Lewis Latimer, leben: "1848–1928", rolle: "verbesserte die Herstellung der Kohlefäden" }
+  materialien: [verkohlter Bambus, Glas, Platin, Wolfram]
+  problem: >-
+    Gaslicht flackerte, rußte und verbrauchte die Atemluft. Elektrische Bogenlampen waren so grell, dass sie nur für Plätze taugten.
+  funktion: >-
+    Strom reibt sich im dünnen Faden und erhitzt ihn auf über 2000 Grad. An der Luft würde er sofort verbrennen, im Vakuum nicht.
+    Edison wählte einen Faden mit hohem Widerstand: Dann genügt wenig Strom, und die Kupferleitungen bleiben bezahlbar.
+  herstellung: >-
+    Tausende Pflanzenfasern wurden verkohlt und erprobt, japanischer Bambus hielt über tausend Stunden. Glasbläser formten die
+    Kolben, eine Quecksilberpumpe leerte sie. Ab etwa 1910 ersetzte Wolfram den Kohlefaden.
+  wirkung: >-
+    Der Tag endete nicht mehr mit der Dämmerung. Fabriken arbeiteten nachts, Kinder lasen abends. Das Licht am Himmel über den
+    Städten ließ dafür die Sterne verschwinden.
+  besonders: >-
+    Über neunzig Prozent der Energie wurden zu Wärme. Eigentlich ist die Glühlampe eine kleine Heizung, die nebenbei leuchtet.
+  debatte: >-
+    Vor Edison hatten rund zwanzig andere Glühlampen gebaut. Sein Verdienst liegt in der Kombination aus Lebensdauer, Widerstand,
+    Vakuum und einem Netz, das alles versorgte.
+  stationen:
+    - { jahr: 1878, art: erfindung, ort: "Newcastle, England", region: europa, lat: 54.97, lon: -1.61, text: "Swan führt eine Kohlefadenlampe vor." }
+    - { jahr: 1879, art: weiterentwicklung, ort: "Menlo Park, USA", region: nordamerika, lat: 40.56, lon: -74.34, text: "Eine Lampe brennt mehr als dreizehn Stunden." }
+    - { jahr: 1904, art: weiterentwicklung, ort: "Budapest, Ungarn", region: europa, lat: 47.5, lon: 19.05, text: "Just und Hanaman patentieren den Wolframfaden." }
+  links:
+    - { von: vakuum, typ: technisch, text: "Ohne gute Luftpumpe verglüht jeder Faden." }
+    - { von: glasblasen, typ: technisch, text: "Dünnwandige Kolben aus geblasenem Glas." }
+    - { von: generator, typ: technisch, text: "Batterien wären viel zu teuer gewesen." }
+    - { von: lampe, typ: historisch, text: "Das Ende der offenen Flamme im Zimmer." }
+  quellen: [friedel-1986, nordhaus-1996, israel-1998]
+  labor: stromkreis
+
+- id: stromnetz
+  epoche: strom
+  kategorie: energie
+  art: erfindung
+  gewicht: 3
+  jahr: 1882
+  genauigkeit: genau
+  name: Stromnetz
+  auch: [Kraftwerk, Pearl Street, Zähler, Verbundnetz]
+  kurz: Kraft aus der Wand. Erzeugt wird an einem Ort, verbraucht an tausend anderen, und beides muss in jeder Sekunde übereinstimmen.
+  personen:
+    - { name: Thomas Alva Edison, leben: "1847–1931", rolle: "plante das System aus Kraftwerk, Leitungen und Zählern" }
+  materialien: [Kupfer, Dampfmaschinen, Isolierung]
+  problem: >-
+    Jede Fabrik brauchte ihre eigene Dampfmaschine, jedes Haus eigene Lampen und eigenen Brennstoff.
+  funktion: >-
+    Alle Verbraucher hängen parallel an derselben Spannung. Schaltet jemand ein, fließt mehr Strom, und der Generator wird
+    schwerer zu drehen. Ein Regler gibt sofort mehr Dampf. Speichern kann das Netz fast nichts, Angebot und Nachfrage müssen
+    immer gleich sein.
+  herstellung: >-
+    Edison ließ kilometerlange Kupferleitungen unter die Straßen legen, dazu Sicherungen, Schalter, Fassungen und Zähler, die es
+    alle noch nicht gab. Sechs Dampfgeneratoren, Jumbos genannt, versorgten einen halben Quadratkilometer.
+  wirkung: >-
+    Maschinen ließen sich aufstellen, wo man sie braucht. Kühlschrank, Radio und Computer setzen die Steckdose voraus. Noch immer
+    leben Hunderte Millionen Menschen ohne Anschluss, die meisten in Afrika südlich der Sahara.
+  besonders: >-
+    Die ersten Kunden zahlten monatelang nichts. Edison wollte erst beweisen, dass es zuverlässig geht.
+  debatte: >-
+    Edisons Gleichstrom reichte nur etwa anderthalb Kilometer weit. Der Streit mit den Befürwortern des Wechselstroms wurde hart
+    geführt, auch mit öffentlichen Tötungen von Tieren, die Wechselstrom als gefährlich zeigen sollten.
+  stationen:
+    - { jahr: 1882, art: erfindung, ort: "New York, USA", region: nordamerika, lat: 40.708, lon: -74.004, text: "Pearl Street versorgt am ersten Tag 82 Kunden mit rund 400 Lampen." }
+    - { jahr: 1891, art: skalierung, ort: "Lauffen bis Frankfurt, Deutschland", region: europa, lat: 49.07, lon: 9.15, text: "Strom reist 175 Kilometer mit nur einem Viertel Verlust." }
+    - { jahr: 1905, art: verbreitung, ort: "Bengaluru, Indien", region: suedasien, lat: 12.97, lon: 77.59, text: "Straßenlampen mit Strom aus dem Wasserkraftwerk Shivanasamudra." }
+  links:
+    - { von: gluehlampe, typ: historisch, text: "Licht war das erste, was man verkaufen konnte." }
+    - { von: generator, typ: technisch, text: "Das Herz jedes Kraftwerks." }
+    - { von: watt, typ: technisch, text: "Kolbendampfmaschinen trieben die ersten Generatoren." }
+    - { von: aquaedukt, typ: parallel, text: "Auch Wasser kam aus der Ferne ins Haus, samt Zähler und Gebühren." }
+  quellen: [hughes-1983, friedel-1986]
+  labor: stromnetz
+
+- id: dampfturbine
+  epoche: strom
+  kategorie: energie
+  art: erfindung
+  gewicht: 2
+  jahr: 1884
+  genauigkeit: genau
+  name: Dampfturbine
+  auch: [Parsons, de Laval, Kraftwerksturbine, Turbinia]
+  kurz: Dampf strömt durch Schaufelkränze statt gegen Kolben. Bis heute kommt rund die Hälfte des Stroms aus solchen Maschinen.
+  personen:
+    - { name: Charles Parsons, leben: "1854–1931", rolle: "baute die mehrstufige Turbine" }
+    - { name: Gustaf de Laval, leben: "1845–1913", rolle: "nutzte Dampfstrahlen mit Überschall" }
+  materialien: [Stahl, Dampf]
+  problem: >-
+    Kolben fahren hin und her und rütteln am Fundament. Generatoren wollen schnell und gleichmäßig drehen.
+  funktion: >-
+    Lässt man Dampf auf einmal entspannen, rast er schneller als eine Gewehrkugel, kein Rad könnte folgen. Parsons teilt den Druck
+    auf viele Stufen auf. In jeder strömt er durch feste und dann durch bewegliche Schaufeln und gibt einen kleinen Teil seiner
+    Energie ab.
+  herstellung: >-
+    Hunderte Schaufeln sitzen auf einer Welle, die sich mit Tausenden Umdrehungen dreht. Zwischen Schaufelspitze und Gehäuse
+    bleiben Bruchteile eines Millimeters.
+  wirkung: >-
+    Kraftwerke wuchsen von Kilowatt zu Gigawatt. Kohle, Gas, Kernspaltung und Erdwärme liefern die Hitze, die Turbine macht daraus
+    Drehung. Umgekehrt durchströmt wurde sie zum Verdichter und führte zum Düsentriebwerk.
+  besonders: >-
+    1897 raste Parsons’ kleines Boot Turbinia ungeladen durch die Flottenparade zum Thronjubiläum der Königin. Kein Schiff der Marine
+    konnte es einholen. Danach kaufte sie Turbinen.
+  stationen:
+    - { jahr: 1884, art: erfindung, ort: "Gateshead, England", region: europa, lat: 54.96, lon: -1.6, text: "Parsons’ erste Turbine mit Generator leistet 7,5 Kilowatt." }
+    - { jahr: 1899, art: skalierung, ort: "Elberfeld, Deutschland", region: europa, lat: 51.26, lon: 7.15, text: "Zwei Turbinen mit je einem Megawatt im städtischen Kraftwerk." }
+  links:
+    - { von: aeolipile, typ: parallel, text: "Dampf dreht ein Rad, ganz ohne Kolben." }
+    - { von: wassermuehle, typ: technisch, text: "Schaufeln im Strom, nun mit Dampf." }
+    - { von: bessemer, typ: technisch, text: "Nur Stahl hält diese Drehzahlen aus." }
+    - { von: thermodynamik, typ: technisch, text: "Sie sagt, wie viel aus dem Dampf herauszuholen ist." }
+  quellen: [parsons-1934, smil-2005]
+  labor: dampfmaschine
+
+- id: hochhaus
+  epoche: strom
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: 1885
+  genauigkeit: genau
+  name: Hochhaus
+  auch: [Wolkenkratzer, Stahlskelett, Aufzug, Otis, Chicago]
+  kurz: Ein Skelett aus Stahl trägt, die Wand hängt nur noch davor. Dazu ein Aufzug, der nicht abstürzen kann.
+  personen:
+    - { name: William Le Baron Jenney, leben: "1832–1907", rolle: "entwarf das Home Insurance Building" }
+    - { name: Elisha Otis, leben: "1811–1861", rolle: "erfand die Absturzsicherung für Aufzüge" }
+  materialien: [Stahl, Gusseisen, Glas, Ziegel]
+  problem: >-
+    Bauland in Chicago wurde unbezahlbar. Gemauerte Wände müssen unten immer dicker werden, je höher man baut, bis im Erdgeschoss
+    kein Raum mehr bleibt. Und niemand steigt freiwillig acht Treppen.
+  funktion: >-
+    Stützen und Träger bilden ein Gerüst, das alle Lasten in den Boden leitet. Wände schützen nur noch vor Wetter und können aus
+    Glas sein. Reißt das Seil des Aufzugs, springen Federklauen in gezahnte Schienen und halten die Kabine.
+  herstellung: >-
+    Gewalzte Stahlträger kamen fertig gebohrt auf die Baustelle und wurden vernietet. Stockwerk um Stockwerk wuchs in Tagen, wo
+    Mauern Wochen gebraucht hätten.
+  wirkung: >-
+    Städte wuchsen nach oben. Büros für Tausende entstanden an einem Ort, verbunden mit Telefon und Untergrundbahn. Heute stehen die
+    meisten Wolkenkratzer in Asien.
+  besonders: >-
+    Otis ließ 1854 in New York vor Publikum das Seil seiner Plattform durchtrennen, während er darauf stand. Nichts geschah.
+  debatte: >-
+    Ob das Home Insurance Building wirklich das erste Hochhaus war, ist umstritten, denn Teile der Wände trugen noch mit. Im Jemen
+    stehen in Schibam bis zu acht Stockwerke hohe Häuser aus Lehm, seit dem 16. Jahrhundert.
+  stationen:
+    - { jahr: 1540, art: erfindung, ort: "Schibam, Jemen", region: westasien, lat: 15.93, lon: 48.63, text: "Wohntürme aus Lehmziegeln, Haus an Haus." }
+    - { jahr: 1853, art: erfindung, ort: "New York, USA", region: nordamerika, lat: 40.75, lon: -73.98, text: "Otis verkauft die ersten sicheren Aufzüge." }
+    - { jahr: 1885, art: erfindung, ort: "Chicago, USA", region: nordamerika, lat: 41.88, lon: -87.63, text: "Home Insurance Building, zehn Stockwerke." }
+  links:
+    - { von: bessemer, typ: technisch, text: "Billiger Stahl trägt ein Vielfaches von Mauerwerk." }
+    - { von: flaschenzug, typ: technisch, text: "Aufzug und Kran sind alte Verwandte." }
+    - { von: portlandzement, typ: technisch, text: "Fundamente und Decken aus Beton." }
+  quellen: [condit-1988, misa-1995]
+
+- id: automobil
+  epoche: strom
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 3
+  jahr: 1886
+  genauigkeit: genau
+  name: Automobil
+  auch: [Benz, Daimler, Motorwagen, Auto]
+  kurz: Ein Wagen, der sich selbst bewegt. Zuerst Spielzeug für Reiche, dann die Maschine, nach der man Städte baute.
+  personen:
+    - { name: Carl Benz, leben: "1844–1929", rolle: "baute den Patent-Motorwagen" }
+    - { name: Bertha Benz, leben: "1849–1944", rolle: "fuhr 1888 die erste Fernstrecke und finanzierte das Unternehmen" }
+    - { name: Gottlieb Daimler, leben: "1834–1900", rolle: "baute zur selben Zeit eine Motorkutsche" }
+  materialien: [Stahlrohr, Kautschuk, Leder, Benzin]
+  problem: >-
+    Züge fuhren nur auf Schienen und nach Plan. Pferde mussten fressen, ruhen und hinterließen in jeder Großstadt täglich tonnenweise
+    Mist.
+  funktion: >-
+    Ein leichter Motor dreht über Riemen und Kette die Hinterräder. In Kurven muss das äußere Rad weiter laufen als das innere, ein
+    Differentialgetriebe gleicht das aus. Kupplung und Gänge passen die Drehzahl an.
+  herstellung: >-
+    Benz nahm Drahtspeichenräder und Stahlrohr vom Fahrrad. Zündung, Vergaser und Kühlung entwickelte er selbst.
+  wirkung: >-
+    Zunächst fuhren Dampf-, Elektro- und Benzinwagen um die Wette, 1900 lagen in den USA Elektroautos vor dem Benzin. Das Auto gab
+    Freiheit und veränderte jede Landschaft. Jährlich sterben rund 1,2 Millionen Menschen im Straßenverkehr.
+  besonders: >-
+    Bertha Benz fuhr 1888 mit ihren zwei Söhnen von Mannheim nach Pforzheim, ohne ihrem Mann Bescheid zu sagen. Unterwegs reinigte
+    sie die Benzinleitung mit der Hutnadel und kaufte Treibstoff in einer Apotheke.
+  debatte: >-
+    Dampfwagen gab es seit Cugnot 1769. Der Wiener Siegfried Marcus baute Motorfahrzeuge, deren frühere Datierung sich nicht halten
+    ließ.
+  stationen:
+    - { jahr: 1769, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.35, text: "Cugnots Dampfwagen soll Kanonen ziehen." }
+    - { jahr: 1886, art: erfindung, ort: "Mannheim, Deutschland", region: europa, lat: 49.49, lon: 8.47, text: "Benz’ Patent vom 29. Januar." }
+    - { jahr: 1908, art: skalierung, ort: "Detroit, USA", region: nordamerika, lat: 42.37, lon: -83.07, text: "Fords Modell T, robust und für viele bezahlbar." }
+  links:
+    - { von: verbrennungsmotor, typ: technisch, text: "Leicht genug, um sich selbst zu tragen." }
+    - { von: fahrrad, typ: technisch, text: "Speichenräder, Kette, Kugellager und Stahlrohr." }
+    - { von: rad, typ: technisch, text: "Der alte Wagen, ohne Zugtier." }
+    - { von: lokomotive, typ: historisch, text: "Sie hatte gezeigt, wie sehr Menschen reisen wollen." }
+  quellen: [flink-1988, cummins-1976]
+
+- id: aluminium
+  epoche: strom
+  kategorie: material
+  art: skalierung
+  gewicht: 1
+  jahr: 1886
+  genauigkeit: genau
+  name: Aluminium
+  auch: [Hall-Héroult, Bauxit, Leichtmetall, Elektrolyse]
+  kurz: Das häufigste Metall der Erdkruste war zeitweise teurer als Gold, bis zwei junge Männer es mit Strom aus dem Erz holten.
+  personen:
+    - { name: Charles Martin Hall, leben: "1863–1914", rolle: "fand das Verfahren in Ohio" }
+    - { name: Paul Héroult, leben: "1863–1914", rolle: "fand es im selben Jahr in Frankreich" }
+    - { name: Julia Brainerd Hall, leben: "1859–1926", rolle: "arbeitete im Labor mit und dokumentierte die Versuche" }
+  materialien: [Bauxit, Kryolith, Kohle, Strom]
+  problem: >-
+    Aluminium hält Sauerstoff so fest, dass Kohle ihn nicht lösen kann. Im Hochofen geht nichts.
+  funktion: >-
+    Aluminiumoxid schmilzt erst über 2000 Grad. In flüssigem Kryolith löst es sich schon bei etwa 960. Schickt man Strom hindurch,
+    sammelt sich unten flüssiges Metall, an der Kohle oben entsteht Kohlendioxid.
+  herstellung: >-
+    Aus Bauxit gewinnt man zuerst reines Oxid. Dann folgt eine Reihe von Wannen, in denen Tag und Nacht Strom fließt. Eine Tonne
+    braucht rund 13 bis 15 Megawattstunden, so viel wie vier Haushalte im Jahr.
+  wirkung: >-
+    Der Preis fiel binnen weniger Jahre auf einen Bruchteil. Flugzeuge, Fenster, Dosen und Freileitungen wurden leicht. Hütten entstanden dort, wo Strom
+    billig ist, von den Niagarafällen bis Island. Recyceln spart rund 95 Prozent der Energie.
+  besonders: >-
+    Beide Entdecker wurden im selben Jahr geboren, fanden dasselbe Verfahren im selben Jahr und starben im selben Jahr.
+  stationen:
+    - { jahr: 1825, art: entdeckung, ort: "Kopenhagen, Dänemark", region: europa, lat: 55.68, lon: 12.57, text: "Hans Christian Ørsted gewinnt erstmals winzige Mengen." }
+    - { jahr: 1886, art: erfindung, ort: "Oberlin, USA, und Gentilly, Frankreich", region: nordamerika, lat: 41.29, lon: -82.22, text: "Hall und Héroult, unabhängig voneinander." }
+  links:
+    - { von: batterie, typ: technisch, text: "Elektrolyse kannte man seit Volta." }
+    - { von: generator, typ: technisch, text: "Ohne billigen Strom wäre es beim Labor geblieben." }
+    - { von: periodensystem, typ: historisch, text: "Chemiker wussten nun, wonach sie suchen." }
+  quellen: [ratvik-2022, smil-2005]
+
+- id: drehstrom
+  epoche: strom
+  kategorie: energie
+  art: erfindung
+  gewicht: 2
+  jahr: 1888
+  genauigkeit: genau
+  name: Wechselstrom und Drehfeld
+  auch: [Tesla, Transformator, Ferraris, Dreiphasenstrom, Induktionsmotor]
+  kurz: Drei versetzte Wechselströme erzeugen ein Magnetfeld, das sich dreht. Der Motor dazu braucht keine Bürsten, und der Strom lässt sich weit transportieren.
+  personen:
+    - { name: Nikola Tesla, leben: "1856–1943", rolle: "patentierte Motor und Mehrphasensystem" }
+    - { name: Galileo Ferraris, leben: "1847–1897", rolle: "fand das Drehfeld unabhängig in Turin" }
+    - { name: Michail Dolivo-Dobrowolski, leben: "1862–1919", rolle: "entwickelte bei der AEG den heutigen Drehstrom" }
+  materialien: [Kupfer, Eisenblech, Öl]
+  problem: >-
+    Gleichstrom mit niedriger Spannung verliert auf der Leitung schnell seine Kraft. Hohe Spannung wäre sparsamer, ist aber im Haus
+    lebensgefährlich.
+  funktion: >-
+    Ein Transformator wandelt Spannungen, funktioniert aber nur mit Wechselstrom. Verdoppelt man die Spannung, halbiert sich der
+    Strom, und die Verluste sinken auf ein Viertel. Drei Spulen im Kreis, nacheinander angeregt, lassen das Magnetfeld umlaufen.
+    Ein Käfig aus Kupfer läuft hinterher.
+  herstellung: >-
+    Transformatorkerne schichtet man aus dünnen, isolierten Blechen, damit keine Wirbelströme entstehen. Den ersten brauchbaren
+    bauten 1885 Zipernowsky, Déri und Bláthy in Budapest.
+  wirkung: >-
+    1896 versorgten die Niagarafälle die 35 Kilometer entfernte Stadt Buffalo. Bis heute arbeiten fast alle Netze mit Drehstrom, und
+    der Induktionsmotor ist das Arbeitspferd der Industrie.
+  besonders: >-
+    Tesla sah den Motor nach eigener Erzählung 1882 bei einem Spaziergang im Budapester Stadtpark vor sich und zeichnete ihn mit einem
+    Stock in den Sand.
+  stationen:
+    - { jahr: 1885, art: erfindung, ort: "Budapest, Ungarn", region: europa, lat: 47.5, lon: 19.04, text: "Transformator mit geschlossenem Eisenkern." }
+    - { jahr: 1888, art: erfindung, ort: "New York, USA, und Turin, Italien", region: nordamerika, lat: 40.71, lon: -74.01, text: "Teslas Patente und Ferraris’ Veröffentlichung im selben Frühjahr." }
+    - { jahr: 1891, art: skalierung, ort: "Frankfurt am Main, Deutschland", region: europa, lat: 50.11, lon: 8.68, text: "Drehstrom aus Lauffen treibt einen künstlichen Wasserfall." }
+  links:
+    - { von: elektromotor, typ: technisch, text: "Ein Motor ohne Kommutator." }
+    - { von: generator, typ: technisch, text: "Generatoren liefern von Natur aus Wechselstrom." }
+    - { von: stromnetz, typ: historisch, text: "Er machte aus Stadtnetzen Landesnetze." }
+  quellen: [carlson-2013, hughes-1983, tesla-patent]
+  labor: elektromotor
+
+- id: lochkarte
+  epoche: strom
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1890
+  genauigkeit: genau
+  name: Lochkartenmaschine
+  auch: [Hollerith, Tabelliermaschine, IBM, Volkszählung]
+  kurz: Ein Mensch, eine Karte, für jede Eigenschaft ein Loch. Die Maschine zählt, was Beamte nicht mehr schafften.
+  personen:
+    - { name: Herman Hollerith, leben: "1860–1929", rolle: "erfand Karte, Zähler und Sortierer" }
+  materialien: [Karton, Quecksilber, Elektromagnete]
+  problem: >-
+    Die Auswertung der US-Volkszählung von 1880 zog sich über Jahre hin. Bei der nächsten drohte sie länger zu dauern als der Abstand
+    zwischen zwei Zählungen.
+  funktion: >-
+    Federnde Stifte senken sich auf die Karte. Wo ein Loch ist, tauchen sie in ein Näpfchen mit Quecksilber und schließen einen
+    Stromkreis. Ein Zeiger rückt vor. Mehrere Löcher lassen sich mit Relais verknüpfen, etwa verheiratet und in Irland geboren.
+  herstellung: >-
+    Die Karten wurden mit einem Storchschnabel-Locher gestanzt, 700 Stück am Tag galten als gute Leistung. Später kamen Tastatur,
+    Drucker und Rechenwerk dazu.
+  wirkung: >-
+    Versicherungen, Bahnen und Ämter führten Buch auf Karten. Holleriths Firma ging 1911 in dem Konzern auf, der sich ab 1924 IBM
+    nannte. Dieselbe Technik half dem NS-Staat, Menschen zu erfassen und zu verfolgen.
+  besonders: >-
+    Zugschaffner lochten auf Fahrkarten die Merkmale des Reisenden, blonde Haare, große Nase, damit niemand sie weitergab. Das
+    brachte Hollerith auf seine Idee.
+  stationen:
+    - { jahr: 1890, art: erfindung, ort: "Washington, USA", region: nordamerika, lat: 38.9, lon: -77.04, text: "62 Millionen Menschen werden mit Karten gezählt." }
+    - { jahr: 1910, art: verbreitung, ort: "Deutschland", region: europa, lat: 52.5, lon: 13.4, text: "Die Dehomag vertreibt Hollerith-Maschinen in Lizenz." }
+  links:
+    - { von: jacquard, typ: historisch, text: "Loch oder kein Loch, das Prinzip kam vom Webstuhl." }
+    - { von: elektromagnet, typ: technisch, text: "Er bewegt Zähler und Sortierklappen." }
+    - { von: siegel, typ: parallel, text: "Verwaltung sucht seit jeher Wege, Daten eindeutig zu machen." }
+  quellen: [hollerith-1890, hollerith-1982, heide-2009]
+  labor: lochkarte
+
+- id: roentgen
+  epoche: strom
+  kategorie: medizin
+  art: entdeckung
+  gewicht: 2
+  jahr: 1895
+  genauigkeit: genau
+  name: Röntgenstrahlen
+  auch: [X-Strahlen, Radiografie, Marie Curie, Computertomografie]
+  kurz: Unsichtbare Strahlen gehen durch Fleisch, aber kaum durch Knochen. Ärzte können in den Körper sehen, ohne ihn zu öffnen.
+  personen:
+    - { name: Wilhelm Conrad Röntgen, leben: "1845–1923", rolle: "entdeckte die Strahlen" }
+    - { name: Marie Skłodowska-Curie, leben: "1867–1934", rolle: "brachte im Ersten Weltkrieg fahrbare Röntgengeräte an die Front" }
+  materialien: [Vakuumröhre, Hochspannung, Fotoplatte]
+  problem: >-
+    Wo sitzt die Kugel, wo ist der Bruch? Ärzte tasteten, vermuteten und schnitten auf Verdacht.
+  funktion: >-
+    Elektronen prallen in der Röhre mit hoher Geschwindigkeit auf Metall. Beim Abbremsen entsteht Licht mit extrem kurzer Welle.
+    Weiches Gewebe lässt es durch, das Kalzium der Knochen schluckt viel. Auf der Fotoplatte bleibt ein Schatten.
+  herstellung: >-
+    Röntgen hatte seine Röhre mit schwarzem Karton umhüllt. Trotzdem leuchtete im Dunkeln ein beschichteter Schirm in der Nähe. Er
+    schloss sich wochenlang im Labor ein, bevor er etwas sagte.
+  wirkung: >-
+    Nach wenigen Wochen wurde weltweit durchleuchtet, auch in Schuhgeschäften. Dass die Strahlen Krebs auslösen, bezahlten viele
+    Pioniere mit dem Leben. Später machten sie den Bau von Kristallen und der DNA sichtbar.
+  besonders: >-
+    Er ließ nichts patentieren. Das Preisgeld des ersten Physik-Nobelpreises schenkte er der Universität Würzburg.
+  stationen:
+    - { jahr: 1895, art: entdeckung, ort: "Würzburg, Deutschland", region: europa, lat: 49.79, lon: 9.93, text: "Am 8. November bemerkt Röntgen das Leuchten." }
+    - { jahr: 1971, art: weiterentwicklung, ort: "Wimbledon, England", region: europa, lat: 51.43, lon: -0.17, text: "Godfrey Hounsfields Computertomograf zeigt ein Gehirn in Schichten." }
+  links:
+    - { von: vakuum, typ: technisch, text: "Elektronen fliegen nur in guter Leere weit genug." }
+    - { von: fotografie, typ: technisch, text: "Die Platte machte das Unsichtbare sichtbar." }
+    - { von: anatomie, typ: historisch, text: "Die Karte des Körpers, nun am lebenden Menschen." }
+  quellen: [roentgen-1896, kevles-1997]
+
+- id: funk
+  epoche: strom
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: 1896
+  genauigkeit: genau
+  name: Funk und Radio
+  auch: [Marconi, Bose, Popow, Antenne, Rundfunk]
+  kurz: Nachrichten ohne Draht, von Schiff zu Schiff und bald in jedes Wohnzimmer. Eine Antenne ruft, und Millionen hören zu.
+  personen:
+    - { name: Guglielmo Marconi, leben: "1874–1937", rolle: "machte aus Versuchen ein Geschäft" }
+    - { name: Jagadish Chandra Bose, leben: "1858–1937", rolle: "erforschte in Kalkutta Millimeterwellen und baute Empfänger" }
+    - { name: Alexander Popow, leben: "1859–1906", rolle: "zeigte 1895 in Sankt Petersburg einen Empfänger" }
+    - { name: Reginald Fessenden, leben: "1866–1932", rolle: "übertrug Sprache und Musik" }
+  materialien: [Kupferdraht, Kristall, Metallpulver]
+  problem: >-
+    Schiffe auf See waren stumm. Kabel kann man zu keinem Schiff legen.
+  funktion: >-
+    Schnell wechselnder Strom in einer Antenne strahlt Wellen ab. In der Empfangsantenne erzeugen sie einen winzigen Strom mit
+    derselben Schwingung. Ein Kreis aus Spule und Kondensator lässt nur eine Frequenz durch, so findet man den Sender. Für Sprache
+    lässt man die Stärke der Welle im Rhythmus des Schalls schwanken.
+  herstellung: >-
+    Marconi verlängerte die Antenne und erdete sie, dadurch stieg die Reichweite von Metern auf Kilometer. Boses Empfänger mit Bleiglanzkristall gehört zu den ersten Halbleitern in einem
+    Gerät.
+  wirkung: >-
+    Notrufe retteten Leben, auch die der rund 700 Überlebenden der Titanic. Ab 1920 brachte der Rundfunk Musik, Nachrichten und Propaganda in
+    die Häuser. Alles Drahtlose von heute stammt davon ab.
+  besonders: >-
+    1901 empfing Marconi in Neufundland drei Punkte aus Cornwall. Nach damaligem Wissen hätte die Welle ins All verschwinden müssen.
+    Eine leitende Schicht hoch in der Atmosphäre warf sie zurück.
+  debatte: >-
+    Wer hat das Radio erfunden? Bose, Lodge, Popow, Tesla und Marconi haben jeweils Teile beigetragen. Ob Marconis Signal 1901 wirklich
+    über den Atlantik kam, bezweifeln manche Fachleute.
+  stationen:
+    - { jahr: 1895, art: erfindung, ort: "Kalkutta, Indien", region: suedasien, lat: 22.58, lon: 88.36, text: "Bose zündet mit unsichtbaren Wellen durch Wände hindurch Schießpulver." }
+    - { jahr: 1896, art: erfindung, ort: "Bologna und London", region: europa, lat: 51.51, lon: -0.1, text: "Marconi meldet sein Patent an." }
+    - { jahr: 1901, art: skalierung, ort: "Signal Hill, Neufundland", region: nordamerika, lat: 47.57, lon: -52.68, text: "Drei Punkte über den Atlantik." }
+    - { jahr: 1920, art: verbreitung, ort: "Pittsburgh, USA", region: nordamerika, lat: 40.44, lon: -79.99, text: "Regelmäßiger Rundfunk beginnt mit Wahlergebnissen." }
+  links:
+    - { von: maxwell, typ: historisch, text: "Hertz’ Versuche lieferten Sender und Empfänger." }
+    - { von: telegraf, typ: historisch, text: "Zuerst übertrug man Morsezeichen." }
+    - { von: telefon, typ: technisch, text: "Mikrofon und Hörer waren vorhanden." }
+  quellen: [hong-2001, aitken-1985, bose-2017]
+  labor: funk
+
+- id: film
+  epoche: strom
+  kategorie: kultur
+  art: erfindung
+  gewicht: 1
+  jahr: 1895
+  genauigkeit: genau
+  name: Film
+  auch: [Kino, Kinematograf, Lumière, Méliès]
+  kurz: Sechzehn Standbilder pro Sekunde, und das Auge sieht Bewegung. Aus einer Jahrmarktsattraktion wird eine Kunst.
+  personen:
+    - { name: Auguste Lumière, leben: "1862–1954", rolle: "entwickelte mit seinem Bruder den Kinematografen" }
+    - { name: Louis Lumière, leben: "1864–1948", rolle: "löste den ruckweisen Filmtransport" }
+    - { name: Alice Guy, leben: "1873–1968", rolle: "drehte 1896 einen der ersten Spielfilme" }
+  materialien: [Zelluloid, Silbersalz, Bogenlampe]
+  problem: >-
+    Fotografien froren Bewegung ein. Man wollte sie wieder in Gang setzen und vielen zugleich zeigen.
+  funktion: >-
+    Ein Bild steht kurz still, eine Blende verdunkelt, der Film rückt weiter, das nächste Bild steht. Unser Gehirn ergänzt die
+    Bewegung dazwischen. Ohne die dunkle Pause sähe man nur Schlieren.
+  herstellung: >-
+    Den ruckweisen Transport löste Louis Lumière mit einem Greifer nach Art der Nähmaschine. Sein Gerät konnte aufnehmen, kopieren und
+    vorführen und wog fünf Kilogramm.
+  wirkung: >-
+    Binnen eines Jahres liefen Filme auf allen bewohnten Kontinenten. Kino wurde das erste Massenmedium aus bewegten Bildern, für
+    Unterhaltung wie für Propaganda. Heute hat Indien die größte Filmproduktion nach Anzahl der Titel.
+  besonders: >-
+    Dass das Publikum vor dem einfahrenden Zug flüchtete, ist eine schöne Legende. Zeitgenössische Berichte darüber gibt es nicht.
+  stationen:
+    - { jahr: 1888, art: erfindung, ort: "Leeds, England", region: europa, lat: 53.83, lon: -1.5, text: "Louis Le Prince filmt zwei Sekunden in einem Garten." }
+    - { jahr: 1895, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.87, lon: 2.33, text: "Erste Vorführung der Lumières vor zahlendem Publikum am 28. Dezember." }
+    - { jahr: 1913, art: verbreitung, ort: "Mumbai, Indien", region: suedasien, lat: 18.96, lon: 72.82, text: "Raja Harishchandra, Indiens erster langer Spielfilm." }
+  links:
+    - { von: fotografie, typ: technisch, text: "Kurze Belichtung und biegsamer Film." }
+    - { von: naehmaschine, typ: technisch, text: "Der Greifer ahmt den Stofftransport nach." }
+    - { von: bildkunst, typ: historisch, text: "Schon Höhlenmaler deuteten Bewegung mit mehreren Beinpaaren an." }
+  quellen: [groo-2013, musser-1990]
+
+- id: elektron
+  epoche: strom
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1897
+  genauigkeit: genau
+  name: Elektron
+  auch: [Thomson, Kathodenstrahl, Atom, Elementarteilchen]
+  kurz: Es gibt etwas, das rund 1800-mal leichter ist als das leichteste Atom. Alles, was wir elektronisch nennen, handelt davon.
+  personen:
+    - { name: Joseph John Thomson, leben: "1856–1940", rolle: "maß das Verhältnis von Ladung zu Masse" }
+  materialien: [Vakuumröhre, Magnete, Metallplatten]
+  problem: >-
+    In luftleeren Röhren leuchtete es grün gegenüber der Kathode. Waren das Wellen oder Teilchen? Englische und deutsche Physiker
+    stritten jahrelang.
+  funktion: >-
+    Thomson lenkte den Strahl mit einem Magneten zur einen und mit elektrischer Spannung zur anderen Seite ab. Aus dem Gleichgewicht
+    beider Kräfte errechnete er, wie leicht die Teilchen sind. Das Ergebnis war für jedes Metall und jedes Gas gleich. Sie sind also
+    in allen Stoffen.
+  herstellung: >-
+    Entscheidend war ein besseres Vakuum. Früheren Versuchen hatte Restgas die elektrische Ablenkung verdorben.
+  wirkung: >-
+    Das unteilbare Atom war teilbar. Strom in Metallen, chemische Bindung, Röhren, Bildschirme und Chips erklären sich über
+    Elektronen. Thomsons Aufbau wurde zur Bildröhre des Fernsehers.
+  besonders: >-
+    Thomson galt als so ungeschickt, dass sein Assistent ihn von den Apparaten fernhielt. Sieben seiner Schüler bekamen später den
+    Nobelpreis, ebenso sein Sohn.
+  stationen:
+    - { jahr: 1897, art: entdeckung, ort: "Cambridge, England", region: europa, lat: 52.2, lon: 0.12, text: "Thomsons Messungen am Cavendish-Laboratorium." }
+  links:
+    - { von: vakuum, typ: technisch, text: "Ein Strahl braucht freie Bahn." }
+    - { von: elektromagnet, typ: technisch, text: "Magnetfelder biegen seine Bahn." }
+    - { von: roentgen, typ: historisch, text: "Beide experimentierten mit denselben Röhren." }
+  quellen: [thomson-1897, kragh-1999]
+
+- id: bakelit
+  epoche: strom
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: 1907
+  genauigkeit: genau
+  name: Kunststoff
+  auch: [Bakelit, Plastik, Baekeland, Polymer, Phenolharz]
+  kurz: Der erste Werkstoff, dessen Bausteine in keiner Pflanze und in keinem Tier vorkommen. Man presst ihn heiß in Form, und er bleibt so.
+  personen:
+    - { name: Leo Hendrik Baekeland, leben: "1863–1944", rolle: "beherrschte als Erster die Reaktion" }
+  materialien: [Phenol, Formaldehyd, Holzmehl]
+  problem: >-
+    Die junge Elektroindustrie brauchte Isolierstoff. Schellack, ein Harz von Läusen aus Indien, reichte nicht: Für ein Kilogramm arbeiten Zehntausende Tiere ein halbes Jahr.
+  funktion: >-
+    Kleine Moleküle verbinden sich zu einem Netz ohne Ende. Beim Erhitzen vernetzt es sich endgültig und schmilzt nie wieder. Andere
+    Kunststoffe bestehen aus langen Einzelketten, die sich beim Erwärmen lösen. Sie lassen sich immer wieder umformen.
+  herstellung: >-
+    Andere Chemiker hatten die klebrige Masse als Pfusch weggeworfen. Baekeland bändigte die Reaktion mit Druck und Hitze in einem
+    Kessel, den er Bakelizer nannte.
+  wirkung: >-
+    Telefone, Steckdosen, Radios und Zahnräder bestanden aus Bakelit. Seit 1950 wurden über acht Milliarden Tonnen Kunststoff
+    hergestellt, der größte Teil liegt auf Deponien oder in der Umwelt.
+  besonders: >-
+    Baekeland war schon reich, bevor er damit anfing. Er hatte sein Fotopapier an Eastman Kodak verkauft.
+  debatte: >-
+    Zelluloid von 1870 ist älter, besteht aber aus umgewandelter Pflanzenfaser. Zählt man Kautschuk dazu, verarbeiteten Menschen in
+    Mesoamerika Polymere schon vor 3600 Jahren.
+  stationen:
+    - { jahr: 1907, art: erfindung, ort: "Yonkers, USA", region: nordamerika, lat: 40.94, lon: -73.89, text: "Baekelands Labor in einer Scheune am Hudson." }
+    - { jahr: 1933, art: weiterentwicklung, ort: "Northwich, England", region: europa, lat: 53.26, lon: -2.51, text: "Ein Druckversuch misslingt, übrig bleibt Polyethylen." }
+  links:
+    - { von: kautschuk, typ: parallel, text: "Auch Gummi entsteht, wenn Ketten sich vernetzen." }
+    - { von: kokshochofen, typ: technisch, text: "Phenol gewann man aus Steinkohlenteer der Kokereien." }
+    - { von: stromnetz, typ: historisch, text: "Schalter und Stecker brauchten einen Isolierstoff." }
+  quellen: [baekeland-1909, meikle-1995, geyer-2017]

@@ -206,3 +206,19 @@
   autoren: "World Health Organization"
   titel: "Smallpox"
   url: https://www.who.int/health-topics/smallpox
+- id: mactutor-boole
+  typ: nachschlagewerk
+  autoren: "O’Connor, J. J.; Robertson, E. F."
+  titel: "George Boole (MacTutor History of Mathematics)"
+  url: https://mathshistory.st-andrews.ac.uk/Biographies/Boole/
+- id: mactutor-turing
+  typ: nachschlagewerk
+  autoren: "O’Connor, J. J.; Robertson, E. F."
+  titel: "Alan Turing (MacTutor History of Mathematics)"
+  url: https://mathshistory.st-andrews.ac.uk/Biographies/Turing/
+- id: tesla-patent
+  typ: patent
+  autoren: "Tesla, N."
+  jahr: 1888
+  titel: "Electro-magnetic motor (US 381 968)"
+  url: https://patents.google.com/patent/US381968A/en
