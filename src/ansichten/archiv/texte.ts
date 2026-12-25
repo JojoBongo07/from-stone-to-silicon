@@ -52,6 +52,7 @@ export const txt = mehrsprachig({
     notizHinweis: 'Notizen bleiben auf diesem Gerät. Im Feldbuch kannst du sie sichern.',
     versuch: 'In der Werkstatt ausprobieren',
     imBaumZeigen: 'Im Baum zeigen',
+    aufKarteZeigen: 'Auf der Karte zeigen',
     aelter: 'Älter',
     juenger: 'Jünger',
     zurueck: 'Zum Archiv',

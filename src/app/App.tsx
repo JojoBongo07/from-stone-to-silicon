@@ -19,6 +19,8 @@ const ANSICHTEN: Partial<Record<View, ComponentType>> = {
   tal: lazy(() => import('../ansichten/tal/Tal.tsx')),
   karte: lazy(() => import('../ansichten/karte/Karte.tsx')),
   feldbuch: lazy(() => import('../ansichten/feldbuch/Feldbuch.tsx')),
+  quellen: lazy(() => import('../ansichten/quellen/Quellen.tsx')),
+  ueber: lazy(() => import('../ansichten/ueber/Ueber.tsx')),
 };
 
 export function App() {

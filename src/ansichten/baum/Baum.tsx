@@ -15,6 +15,7 @@ import { Bild } from '../archiv/Bestand.tsx';
 import { ordne } from './anordnung.ts';
 import { BAHNNAME, Baumbild, RAND_OBEN } from './zeichnung.ts';
 import { txt } from './texte.ts';
+import { Kantenbild } from './Kantenbild.tsx';
 import s from './baum.module.css';
 
 type Tafel = 'filter' | 'pfade' | 'weg' | null;
@@ -413,20 +414,6 @@ function Tafelrahmen({ titel, onZu, children, kopf }: { titel: string; onZu: () 
       </header>
       <div className={s.inhalt}>{children}</div>
     </section>
-  );
-}
-
-/** Kleine Linie in der Art der Kante, wie im Baum gezeichnet */
-export function Kantenbild({ typ, farbe }: { typ: Edge['typ']; farbe?: string }) {
-  const e = farbe ? tech(farbe)?.epoche : undefined;
-  return (
-    <svg className={cx(s.kantenbild, 'zeit')} style={e && zeitStil(e)} viewBox="0 0 36 10" width={36} height={10} aria-hidden="true">
-      {typ === 'parallel' ? (
-        <path d="M0 3h36M0 7h36" strokeWidth={1.6} />
-      ) : (
-        <path d="M0 5h36" strokeWidth={typ === 'technisch' ? 3 : typ === 'plausibel' ? 2.4 : 1.4} strokeDasharray={typ === 'plausibel' ? '0.1 5' : undefined} strokeLinecap={typ === 'plausibel' ? 'round' : 'butt'} />
-      )}
-    </svg>
   );
 }
 

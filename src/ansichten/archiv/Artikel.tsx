@@ -174,6 +174,9 @@ function Werkzeuge({ t }: { t: TechCore }) {
         <KnopfVerweis klein art="still" icon="baum" href={href('baum', t.id)}>
           {tx.imBaumZeigen}
         </KnopfVerweis>
+        <KnopfVerweis klein art="still" icon="karte" href={href('karte', t.id)}>
+          {tx.aufKarteZeigen}
+        </KnopfVerweis>
       </div>
       {offen && (
         <label className={s.notiz}>
@@ -291,7 +294,7 @@ function Kanten({ l, t }: { l: Edge[]; t: TechCore }) {
 function Quellen({ a }: { a: Article }) {
   const tx = txt.use();
   const { daten } = useLaden('quellen', ladeQuellen);
-  const l = a.quellen.map((id) => daten?.find((q) => q.id === id)).filter((q): q is Source => !!q);
+  const l = a.quellen.map((id) => daten?.find((q) => q.id === id)).filter((q) => !!q);
   return (
     <section className={s.abschnitt}>
       <h2>{tx.quellen}</h2>

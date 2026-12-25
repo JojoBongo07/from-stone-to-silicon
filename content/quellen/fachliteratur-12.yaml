@@ -198,9 +198,9 @@
   typ: artikel
   autoren: "Einstein, A."
   jahr: 1905
-  titel: "On the Electrodynamics of Moving Bodies (1905)"
-  in: "The Essential Einstein: Scientific Writings, 43-72"
-  doi: 10.1515/9780691272184-005
+  titel: "Zur Elektrodynamik bewegter Körper"
+  in: "Annalen der Physik 322(10), 891-921"
+  doi: 10.1002/andp.19053221004
 - id: tomaszewski-2002
   typ: artikel
   autoren: "Tomaszewski, P. E."
@@ -338,7 +338,7 @@
   typ: artikel
   autoren: "Mizushima, K.; Jones, P. C.; Wiseman, P. J.; Goodenough, J. B."
   jahr: 1980
-  titel: "LixCoO2 (0<x<1): A new cathode material for batteries of high energy density"
+  titel: "LiₓCoO₂ (0 < x ≤ 1): A new cathode material for batteries of high energy density"
   in: "Materials Research Bulletin 15(6), 783-789"
   doi: 10.1016/0025-5408(80)90012-4
 - id: nakamura-1994

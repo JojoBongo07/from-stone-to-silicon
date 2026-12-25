@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TechGraph } from '../core/graph.ts';
 import { zeitfarbe, type Zeitfarbe } from '../design/interferenz.ts';
-import type { Article, CoreData, Epoch, ExtraData, MapPoint, Source, TechCore, Vocab } from './types.ts';
+import type { Article, Beleg, CoreData, Epoch, ExtraData, MapPoint, TechCore, Vocab } from './types.ts';
 import type { CategoryId, EpochId, KindId, LinkType, RegionId } from './vocab.ts';
 
 /** Zugriff auf die gebauten Inhalte. Der Kern wird vor dem ersten Rendern geladen, alles andere bei Bedarf. */
@@ -10,7 +10,7 @@ type Json<T> = { default: T };
 const kerne = import.meta.glob<Json<CoreData>>('../generated/*/core.json');
 const artikelDateien = import.meta.glob<Json<Record<string, Article>>>('../generated/*/artikel-*.json');
 const punkteDateien = import.meta.glob<Json<MapPoint[]>>('../generated/*/punkte.json');
-const quellenDateien = import.meta.glob<Json<Source[]>>('../generated/*/quellen.json');
+const quellenDateien = import.meta.glob<Json<Beleg[]>>('../generated/*/quellen.json');
 const sucheDateien = import.meta.glob<Json<Record<string, string>>>('../generated/*/suche.json');
 const extraDateien = import.meta.glob<Json<ExtraData>>('../generated/*/extra.json');
 
@@ -78,7 +78,7 @@ export async function ladeArtikel(id: string): Promise<Article> {
   return a;
 }
 export const ladePunkte = (): Promise<MapPoint[]> => einmal('punkte', () => aus(punkteDateien, 'punkte.json'));
-export const ladeQuellen = (): Promise<Source[]> => einmal('quellen', () => aus(quellenDateien, 'quellen.json'));
+export const ladeQuellen = (): Promise<Beleg[]> => einmal('quellen', () => aus(quellenDateien, 'quellen.json'));
 export const ladeExtra = (): Promise<ExtraData> => einmal('extra', () => aus(extraDateien, 'extra.json'));
 
 export const ladeSuchwoerter = (): Promise<Record<string, string>> => einmal('suche', () => aus(sucheDateien, 'suche.json'));

@@ -70,4 +70,11 @@ export interface ExtraData {
   pfade: Path[];
 }
 
+/** Quelle samt dem, was sie belegt: Einträge, `labor:<id>`, `vergleich:<id>`, `tal` */
+export interface Beleg extends Source {
+  fuer: string[];
+  /** gegen Crossref, Open Library oder die Webseite abgeglichen (scripts/verify-sources.ts) */
+  geprueft?: boolean;
+}
+
 export type { Comparison, Epoch, Path, Source, Station, Tech, Vocab };

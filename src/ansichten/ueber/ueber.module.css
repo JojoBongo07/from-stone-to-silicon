@@ -1,0 +1,286 @@
+.ueber {
+  padding-bottom: var(--a8);
+}
+.kopf,
+.abschnitt {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: var(--a3) clamp(2rem, 5vw, 6rem);
+  padding-inline: clamp(var(--a4), 2.2vw, var(--a6));
+}
+.kopf {
+  align-items: end;
+  padding-block: clamp(2rem, 4.5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+}
+.kopf h1 {
+  font-size: var(--g6);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.kopf p {
+  max-width: 40rem;
+  font-size: var(--g2);
+  line-height: 1.45;
+}
+.abschnitt {
+  padding-top: var(--a7);
+}
+.abschnitt > h2 {
+  font-size: var(--g3);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.abschnitt > div {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--a3);
+}
+.abschnitt p:global(.lese),
+.punkte {
+  max-width: 40rem;
+}
+
+/* Quarzkeil ------------------------------------------------------------------------------------------- */
+.keil {
+  margin-top: var(--a5);
+  padding: var(--a5) clamp(var(--a4), 2.2vw, var(--a6)) var(--a4);
+  background: var(--bg);
+  color: var(--fg);
+}
+.keil canvas {
+  display: block;
+  width: 100%;
+  height: clamp(5rem, 11vw, 9rem);
+  image-rendering: auto;
+}
+.keil svg {
+  width: 100%;
+  height: 3.5rem;
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-width: 1;
+}
+.keil ol {
+  display: grid;
+  grid-template-columns: repeat(17, minmax(0, 1fr));
+}
+.keil li {
+  min-width: 0;
+  text-align: center;
+  font-size: var(--g-1);
+  font-weight: 540;
+}
+.keil li a {
+  display: block;
+  padding: var(--a2) 0;
+  color: var(--zeit);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.keil li a:hover {
+  text-decoration: underline;
+}
+.keil > p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--a2);
+  color: var(--fg-2);
+  font-size: var(--g-1);
+}
+.keil[data-hoch] {
+  display: grid;
+  grid-template: 34rem / minmax(5rem, 1fr) 3rem auto;
+  padding-block: var(--a5);
+}
+.keil[data-hoch] canvas,
+.keil[data-hoch] svg {
+  width: 100%;
+  height: 100%;
+}
+.keil[data-hoch] ol {
+  grid-template: repeat(17, 1fr) / auto;
+}
+.keil[data-hoch] li {
+  display: grid;
+  align-items: center;
+  text-align: left;
+  font-size: var(--g0);
+}
+.keil[data-hoch] li a {
+  padding: 0 var(--a2);
+  line-height: 2rem;
+}
+.keil[data-hoch] > p {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: var(--a4);
+}
+/* Telefon und schmale Fenster: 17 Namen nebeneinander brauchen Platz */
+@media (max-width: 75rem) {
+  .keil:not([data-hoch]) li {
+    font-size: 0.75rem;
+  }
+}
+
+/* Linien ---------------------------------------------------------------------------------------------- */
+.linien {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--a4);
+  width: 100%;
+  margin: var(--a2) 0;
+}
+.linien ol {
+  display: grid;
+}
+.linien li {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 11rem) 1fr;
+  align-items: center;
+  gap: 0 var(--a3);
+  padding-block: var(--a3);
+  border-top: 1px solid var(--linie);
+}
+.linien li > svg {
+  width: calc(100% + var(--a4));
+}
+.von,
+.nach {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  font-weight: 560;
+}
+.von svg,
+.nach svg {
+  flex: none;
+  color: var(--zeit);
+}
+.linien li > p:last-child {
+  grid-column: 2;
+  font-size: var(--g0);
+}
+.linien li > p:last-child span {
+  display: block;
+  color: var(--fg-2);
+}
+.nach {
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  width: clamp(7rem, 12vw, 10rem);
+  padding: var(--a3);
+  text-align: center;
+  background: var(--feld);
+  border-left: 4px solid var(--zeit);
+}
+.nach strong {
+  font-size: var(--g1);
+}
+.nach span {
+  font-size: var(--g-1);
+  font-weight: 400;
+}
+
+/* Listen ---------------------------------------------------------------------------------------------- */
+.formen,
+.jahre,
+.tasten,
+.bausteine {
+  width: 100%;
+  margin-block: var(--a2);
+}
+.formen > div,
+.jahre > div,
+.tasten > div,
+.bausteine > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
+  gap: var(--a1) var(--a4);
+  align-items: baseline;
+  padding-block: var(--a3);
+  border-top: 1px solid var(--linie);
+}
+.formen dt {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  font-weight: 560;
+}
+.jahre dt span {
+  display: block;
+  font-size: var(--g2);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--zeit);
+}
+.jahre dt a {
+  font-size: var(--g-1);
+}
+.bausteine dt {
+  font-weight: 560;
+}
+.tasten kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  margin-right: var(--a1);
+  padding-inline: var(--a2);
+  font: inherit;
+  font-size: var(--g-1);
+  font-weight: 560;
+  background: var(--feld);
+  border: 1px solid var(--linie);
+}
+.punkte {
+  display: grid;
+  gap: var(--a3);
+}
+
+@media (max-width: 59.99rem) {
+  .kopf,
+  .abschnitt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kopf p {
+    font-size: var(--g1);
+  }
+  .abschnitt {
+    padding-top: var(--a6);
+  }
+}
+@media (max-width: 47.99rem) {
+  .linien {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .linien li {
+    grid-template-columns: auto 1fr;
+    row-gap: var(--a1);
+  }
+  .linien li > svg {
+    width: 100%;
+  }
+  .linien li > p:last-child {
+    grid-column: 1 / -1;
+  }
+  .nach {
+    order: -1;
+    flex-direction: row;
+    width: auto;
+    border-left: 0;
+    border-bottom: 4px solid var(--zeit);
+  }
+  .formen > div,
+  .jahre > div,
+  .bausteine > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tasten > div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+}

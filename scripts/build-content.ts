@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { CONTENT, ContentError, ROOT, loadContent } from './lib-content.ts';
 import type { Content } from './lib-content.ts';
-import type { Article, CoreData, Edge, ExtraData, MapPoint, TechCore } from '../src/content/types.ts';
+import type { Article, Beleg, CoreData, Edge, ExtraData, MapPoint, TechCore } from '../src/content/types.ts';
 import type { RegionId } from '../src/content/vocab.ts';
 
 const OUT = join(ROOT, 'src/generated');
@@ -148,7 +148,28 @@ function emit(content: Content, lang: string): void {
 
   const extra: ExtraData = { vergleiche: content.vergleiche, pfade: content.pfade };
   write('extra.json', extra);
-  write('quellen.json', content.quellen);
+  const fuer = nutzung(content);
+  const pruefung = join(ROOT, 'docs/quellenpruefung.json');
+  const geprueft = existsSync(pruefung) ? (JSON.parse(readFileSync(pruefung, 'utf8')) as Record<string, { ok: boolean }>) : {};
+  write('quellen.json', content.quellen.map((q): Beleg => ({ ...q, fuer: fuer.get(q.id) ?? [], geprueft: geprueft[q.id]?.ok || undefined })));
+}
+
+/** Wofür eine Quelle steht: Einträge, Vergleiche, dazu Experimente und Ereignisse, deren Texte im Code liegen */
+function nutzung(content: Content): Map<string, string[]> {
+  const m = new Map<string, string[]>();
+  const nimm = (q: string, wer: string): void => {
+    const l = m.get(q) ?? [];
+    if (!l.includes(wer)) m.set(q, [...l, wer]);
+  };
+  for (const t of content.tech) for (const q of t.quellen) nimm(q, t.id);
+  for (const v of content.vergleiche) for (const q of v.quellen) nimm(q, `vergleich:${v.id}`);
+  const imCode = (datei: string, wer: string): void => {
+    for (const [, l] of readFileSync(datei, 'utf8').matchAll(/quellen: \[([^\]]*)\]/gi)) for (const [, q] of l!.matchAll(/'([^']+)'/g)) nimm(q!, wer);
+  };
+  const versuche = join(ROOT, 'src/labor/versuche');
+  for (const f of readdirSync(versuche)) if (f.endsWith('.tsx')) imCode(join(versuche, f), `labor:${f.slice(0, -4)}`);
+  for (const f of ['ereignisse', 'bedienung']) imCode(join(ROOT, `src/tal/texte/${f}.de.ts`), 'tal');
+  return m;
 }
 
 try {
@@ -158,10 +179,9 @@ try {
   const langDir = join(CONTENT, 'sprachen');
   const langs = existsSync(langDir) ? readdirSync(langDir) : [];
   for (const l of langs) emit(localized(content, l), l);
-  const used = new Set([
-    ...content.tech.flatMap((t) => t.quellen),
-    ...content.vergleiche.flatMap((v) => v.quellen),
-  ]);
+  const used = nutzung(content);
+  const fehlt = [...used].filter(([q]) => !content.quellen.some((x) => x.id === q));
+  if (fehlt.length) throw new ContentError(fehlt.map(([q, wer]) => `Quelle „${q}“ fehlt, gebraucht von ${wer.join(', ')}`));
   const unused = content.quellen.filter((q) => !used.has(q.id)).map((q) => q.id);
   console.log(
     `Inhalte: ${content.tech.length} Technologien, ${content.tech.reduce((n, t) => n + t.links.length, 0)} Verbindungen, ` +

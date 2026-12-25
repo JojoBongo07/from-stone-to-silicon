@@ -16,7 +16,7 @@
   typ: artikel
   autoren: "Leeuwenhoek, A. V."
   jahr: 1677
-  titel: "Observations, communicated to the publisher by Mr. Antony van Leewenhoeck, in a dutch letter of the 9th Octob. 1676. here English'd: concerning little animals by him observed in rain-well-sea- and snow water; as also in water wherein pepper had lain infused"
+  titel: "Observations, communicated to the publisher by Mr. Antony van Leewenhoeck, concerning little animals by him observed in rain-well-sea- and snow water"
   in: "Philosophical Transactions of the Royal Society of London 12(133), 821-831"
   doi: 10.1098/rstl.1677.0003
 - id: havil-2014
@@ -37,7 +37,7 @@
   typ: artikel
   autoren: "Miles, J. W."
   jahr: 1989
-  titel: "THE PENDULUM FROM HUYGENS' HOROLOGIUM TO SYMMETRY BREAKING AND CHAOS"
+  titel: "The Pendulum from Huygens’ Horologium to Symmetry Breaking and Chaos"
   in: "Theoretical and Applied Mechanics, 193-215"
   doi: 10.1016/b978-0-444-87302-6.50020-x
 - id: baillie-1941
@@ -121,7 +121,7 @@
   typ: artikel
   autoren: "Volta, A."
   jahr: 1800
-  titel: "XVII. On the electricity excited by the mere contact of conducting substances of different kinds. In a letter from Mr. Alexander Volta, F. R. S. Professor of Natural Philosophy in the University of Pavia, to the Rt. Hon. Sir Joseph Banks, Bart. K.B. P. R. S"
+  titel: "On the electricity excited by the mere contact of conducting substances of different kinds"
   in: "Philosophical Transactions of the Royal Society of London 90, 403-431"
   doi: 10.1098/rstl.1800.0018
 - id: woodbury-1960
@@ -147,10 +147,10 @@
   doi: 10.1016/0008-8846(84)90097-8
 - id: carnot-1890
   typ: buch
-  autoren: "Carnot, S.; Thurston, R. H.; Thurston, R. H. u. a."
+  autoren: "Carnot, S.; Thurston, R. H. (Hg.)"
   jahr: 1890
   titel: "Reflections on the motive power of heat and on machines fitted to develop that power"
-  in: "J. Wiley"
+  in: "John Wiley & Sons, New York"
   doi: 10.5962/bhl.title.17778
 - id: faraday-1832
   typ: artikel
@@ -219,6 +219,6 @@
   typ: buch
   autoren: "Hooke, R."
   jahr: 1745
-  titel: "Micrographia restaurata, or, The copper plates of Dr. Hooke's wonderful discoveries by the microscope, reprinted and fully explained : whereby the most valuable particulars in that celebrated author's Micrographia are brought together in a narrow compass; and intermixed, occasionally, with many entertaining and instructive discoveries and observations in natural history"
-  in: "[s.n.]"
+  titel: "Micrographia restaurata, or, The copper plates of Dr. Hooke’s wonderful discoveries by the microscope"
+  in: "London"
   doi: 10.5962/bhl.title.107919

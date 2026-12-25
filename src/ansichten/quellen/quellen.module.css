@@ -1,0 +1,161 @@
+.quellen {
+  min-height: calc(100dvh - var(--kopf-h));
+  padding-bottom: var(--a8);
+}
+.kopf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 40rem);
+  align-items: end;
+  gap: var(--a3) clamp(2rem, 6vw, 7rem);
+  padding: clamp(2rem, 4.5vw, 4rem) clamp(var(--a4), 2.2vw, var(--a6)) clamp(1.25rem, 2.5vw, 2.25rem);
+}
+.kopf h1 {
+  font-size: var(--g6);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.leiste {
+  position: sticky;
+  top: var(--kopf-h);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2) var(--a4);
+  padding: var(--a3) clamp(var(--a4), 2.2vw, var(--a6));
+  background: var(--bg);
+  border-block: 1px solid var(--linie);
+}
+.suchfeld {
+  position: relative;
+  flex: 1 1 14rem;
+  max-width: 24rem;
+}
+.suchfeld svg {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.suchfeld input {
+  width: 100%;
+  height: 2.75rem;
+  padding-left: 2.375rem;
+}
+.arten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--a1);
+}
+.arten button {
+  min-height: 2.25rem;
+  padding: 0 var(--a2);
+  font-size: var(--g-1);
+  font-weight: 520;
+}
+.arten button span {
+  color: var(--fg-2);
+  font-weight: 400;
+}
+.arten button:hover {
+  background: var(--feld-2);
+}
+.arten button[aria-pressed='true'] {
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+}
+.arten button[aria-pressed='true'] span {
+  color: inherit;
+}
+.leer {
+  padding: var(--a6) clamp(var(--a4), 2.2vw, var(--a6));
+}
+.inhalt {
+  position: relative;
+  padding: var(--a5) clamp(var(--a4), 2.2vw, var(--a6)) 0;
+}
+.register {
+  position: sticky;
+  top: calc(var(--kopf-h) + 4.5rem);
+  float: right;
+  display: grid;
+  margin-left: var(--a5);
+}
+.register button {
+  min-width: 2rem;
+  height: 1.5rem;
+  font-size: var(--g-1);
+  font-weight: 560;
+  color: var(--fg-2);
+}
+.register button:hover {
+  background: var(--feld-2);
+  color: var(--fg);
+}
+.gruppe {
+  display: grid;
+  grid-template-columns: clamp(4rem, 11vw, 11rem) minmax(0, 1fr);
+  scroll-margin-top: calc(var(--kopf-h) + 5rem);
+  content-visibility: auto;
+}
+.gruppe h2 {
+  font-size: var(--g4);
+  line-height: 1;
+  padding-top: var(--a3);
+}
+.gruppe ol {
+  border-bottom: 1px solid var(--linie);
+}
+.gruppe li {
+  padding: var(--a3) 0;
+  border-top: 1px solid var(--linie);
+  max-width: 62rem;
+}
+.gruppe li > p {
+  font-size: var(--g-1);
+}
+.gruppe li > .werk {
+  font-size: var(--g1);
+  line-height: 1.35;
+  max-width: none;
+}
+.werk a {
+  text-decoration-color: var(--linie);
+}
+.werk a:hover {
+  text-decoration-color: currentColor;
+}
+.werk svg {
+  display: inline-block;
+  vertical-align: -1px;
+  color: var(--fg-2);
+}
+.angaben {
+  color: var(--fg-2);
+}
+.belegt {
+  margin-top: var(--a1);
+}
+@media (max-width: 47.99rem) {
+  .kopf {
+    grid-template-columns: 1fr;
+  }
+  .leiste {
+    position: static;
+  }
+  .suchfeld {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .register {
+    display: none;
+  }
+  .gruppe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gruppe h2 {
+    font-size: var(--g3);
+    padding: var(--a4) 0 var(--a2);
+  }
+}
