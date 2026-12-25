@@ -1,7 +1,7 @@
 /**
  * Entwicklungswerkzeug: rendert einen Schauplatz der Reise aus mehreren Blickwinkeln nebeneinander.
  * /tools/szene.html?id=saat&b=900&h=620&v=<azimut,hoehe,abstand,x,y,z>;<…>  – Lagen in Metern der Szene;
- * ein leerer Blick ist die Kamera der Reise.
+ * ein leerer Blick ist die Kamera der Reise. „@12“ hinter einem Blick lässt vorher 12 Sekunden vergehen.
  */
 import { epochen, ladeKern } from '../src/content/data.ts';
 import { Welt } from '../src/reise/welt.ts';
@@ -30,8 +30,14 @@ for (let i = 0; i < 400 && (innen.lauf || !innen.jetzt); i++) {
   lauf(1);
   await new Promise((r) => setTimeout(r, 25));
 }
-for (const v of (p.get('v') ?? '').split(';')) {
-  if (v) {
+const reise = { ...innen.soll, ziel: (innen.soll.ziel as unknown as { toArray(): [number, number, number] }).toArray() };
+for (const wahl of (p.get('v') ?? '').split(';')) {
+  const [v, vor] = wahl.split('@');
+  if (vor) lauf(Math.round(Number(vor) * 20));
+  if (!v) {
+    Object.assign(innen.soll, { azimut: reise.azimut, hoehe: reise.hoehe, abstand: reise.abstand });
+    innen.soll.ziel.set(...reise.ziel);
+  } else {
     const [a = 0, h = 0.3, ab = 24, x = 0, y = 0, z = 0] = v.split(',').map(Number), m = innen.jetzt!.mass;
     innen.soll.azimut = a;
     innen.soll.hoehe = h;

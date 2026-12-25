@@ -96,6 +96,8 @@ export class Buehne {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
+    // Schauplätze lassen Bewegtes hinter einem Tor verschwinden
+    this.renderer.localClippingEnabled = true;
     this.renderer.setClearColor(0x000000, 0);
     if (this.stufe === 'niedrig' && istSoftware(this.renderer.getContext())) this.skala = 0.8;
     this.ro = new ResizeObserver(() => this.messe());
