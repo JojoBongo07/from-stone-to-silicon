@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { klemme } from '../core/zahlen.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
-import { Bau, dreh, rohr, tuch, weg, type Geo, type P2, type V3 } from '../three/kit.ts';
+import { Bau, GRAD, dreh, extr, kasten, rohr, rundeck, tuch, weg, type Geo, type P2, type V3 } from '../three/kit.ts';
 import { streu } from '../three/landschaft.ts';
 import { stoff } from '../three/stoff.ts';
 
@@ -353,4 +354,40 @@ export function aufschrift(g: THREE.Object3D, b: number, h: number, pos: V3, w: 
     c.textBaseline = 'middle';
     c.fillText(t, w.links ? 0 : B / 2, H * 0.54);
   });
+}
+
+/** Weicher Übergang von 0 nach 1 */
+export const weich = (t: number): number => { const k = klemme(t, 0, 1); return k * k * (3 - 2 * k); };
+/** Kleine Kugeln, deren Orte jede Aufnahme neu gesetzt werden; r = 0 blendet eine aus */
+export class Schwarm {
+  readonly netz: THREE.InstancedMesh;
+  private readonly o = new THREE.Object3D();
+  private readonly ruhe: V3;
+  constructor(g: THREE.Object3D, n: number, r: number, mat: THREE.Material, ruhe: V3 = [0, 0.5, 0]) {
+    this.ruhe = ruhe;
+    this.netz = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 14, 10), mat, n);
+    this.netz.frustumCulled = false;
+    this.netz.userData.unberuecksichtigt = true;
+    g.add(this.netz);
+  }
+  setze(i: number, p: V3 | null, r = 1): void {
+    this.o.position.set(...(p ?? this.ruhe));
+    this.o.scale.setScalar(p ? r : 0);
+    this.o.updateMatrix();
+    this.netz.setMatrixAt(i, this.o.matrix);
+    this.netz.instanceMatrix.needsUpdate = true;
+  }
+}
+/** Tafel im Holzrahmen auf zwei Füßen; das Bild lässt sich jederzeit neu zeichnen */
+export function anzeige(g: THREE.Object3D, b: number, h: number, px: number, pos: V3, dreh = 0, grund = '#efe8d6'): (f: Maler) => void {
+  const s = schirm(b, h, px, { grund, rau: 0.9 }), o = new THREE.Group(), q = new Bau(), hz = stoff('holz', { farbe: '#6b4c34', farbe2: '#432e1e' });
+  q.nimm(extr(rundeck(b + 0.14, h + 0.14, 0.03), 0.05, { loecher: [rundeck(b - 0.02, h - 0.02, 0.01)], fase: 0.008 }), hz).nimm(kasten(b, h, 0.02, 0.004), hz, [0, 0, -0.022]);
+  const unten = pos[1] - h / 2;
+  if (unten > 0.1) for (const k of [-1, 1]) q.nimm(kasten(0.06, h + unten, 0.05, 0.008), hz, [k * b * 0.4, -unten / 2, -0.05]).nimm(kasten(0.07, 0.05, 0.46, 0.01), hz, [k * b * 0.4, -h / 2 - unten + 0.025, -0.05]);
+  s.mesh.position.z = 0.004;
+  o.add(q.fertig(), s.mesh);
+  o.position.set(...pos);
+  o.rotation.y = dreh * GRAD;
+  g.add(o);
+  return s.male;
 }

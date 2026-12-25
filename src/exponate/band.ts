@@ -8,45 +8,8 @@ import { stab } from '../three/landschaft.ts';
 import { figur } from '../three/figuren.ts';
 import { stoff } from '../three/stoff.ts';
 import type { Exponatbau } from './index.ts';
-import { HALB, guss, holz, klar, kupfer, lack, matt, messing, offen, stahl } from './stoffe.ts';
-import { Faeden, aufschrift, bildnetz, schirm, schrift, teil, wickel } from './teile.ts';
-
-const weich = (t: number): number => { const k = klemme(t, 0, 1); return k * k * (3 - 2 * k); };
-const alu = (): THREE.Material => stoff('glatt', { farbe: '#c2c7ca', rau: 0.3, metall: 0.65 });
-const schwarz = (): THREE.Material => stoff('glatt', { farbe: '#1b1a1a', rau: 0.3 });
-/** Kleine Kugeln, deren Orte jede Aufnahme neu gesetzt werden; r = 0 blendet eine aus */
-class Schwarm {
-  readonly netz: THREE.InstancedMesh;
-  private readonly o = new THREE.Object3D();
-  private readonly ruhe: V3;
-  constructor(g: THREE.Object3D, n: number, r: number, mat: THREE.Material, ruhe: V3 = [0, 0.5, 0]) {
-    this.ruhe = ruhe;
-    this.netz = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 14, 10), mat, n);
-    this.netz.frustumCulled = false;
-    this.netz.userData.unberuecksichtigt = true;
-    g.add(this.netz);
-  }
-  setze(i: number, p: V3 | null, r = 1): void {
-    this.o.position.set(...(p ?? this.ruhe));
-    this.o.scale.setScalar(p ? r : 0);
-    this.o.updateMatrix();
-    this.netz.setMatrixAt(i, this.o.matrix);
-    this.netz.instanceMatrix.needsUpdate = true;
-  }
-}
-/** Tafel im Holzrahmen auf zwei Füßen; das Bild lässt sich jederzeit neu zeichnen */
-function anzeige(g: THREE.Object3D, b: number, h: number, px: number, pos: V3, dreh = 0, grund = '#efe8d6'): (f: Parameters<ReturnType<typeof schirm>['male']>[0]) => void {
-  const s = schirm(b, h, px, { grund, rau: 0.9 }), o = new THREE.Group(), q = new Bau(), hz = holz('#6b4c34', '#432e1e');
-  q.nimm(extr(rundeck(b + 0.14, h + 0.14, 0.03), 0.05, { loecher: [rundeck(b - 0.02, h - 0.02, 0.01)], fase: 0.008 }), hz).nimm(kasten(b, h, 0.02, 0.004), hz, [0, 0, -0.022]);
-  const unten = pos[1] - h / 2;
-  if (unten > 0.1) for (const k of [-1, 1]) q.nimm(kasten(0.06, h + unten, 0.05, 0.008), hz, [k * b * 0.4, -unten / 2, -0.05]).nimm(kasten(0.07, 0.05, 0.46, 0.01), hz, [k * b * 0.4, -h / 2 - unten + 0.025, -0.05]);
-  s.mesh.position.z = 0.004;
-  o.add(q.fertig(), s.mesh);
-  o.position.set(...pos);
-  o.rotation.y = dreh * GRAD;
-  g.add(o);
-  return s.male;
-}
+import { HALB, alu, guss, holz, klar, kupfer, lack, matt, messing, offen, schwarz, stahl } from './stoffe.ts';
+import { Faeden, Schwarm, anzeige, aufschrift, bildnetz, schirm, schrift, teil, weich, wickel } from './teile.ts';
 
 const exponate: Record<string, Exponatbau> = {
   flugzeug: () => {

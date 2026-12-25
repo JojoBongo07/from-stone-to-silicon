@@ -20,3 +20,5 @@ export const seide = (f = '#3f6b52', f2 = '#2a4a38'): THREE.Material => stoff('g
 export const offen = (weit: number): { von: number; bis: number } => ({ von: Math.PI / 2 + (weit / 2) * GRAD, bis: Math.PI * 2.5 - (weit / 2) * GRAD });
 /** Hintere Hälfte eines Drehkörpers: Schnitt genau in der xy-Ebene */
 export const HALB = { von: Math.PI, bis: Math.PI * 2 };
+export const alu = (): THREE.Material => stoff('glatt', { farbe: '#c2c7ca', rau: 0.3, metall: 0.65 });
+export const schwarz = (): THREE.Material => stoff('glatt', { farbe: '#1b1a1a', rau: 0.3 });

@@ -84,6 +84,15 @@ export function vitrine(u: Umfeld, ex: Exponat, opt: { steuerung?: boolean; auft
     if (!(o instanceof THREE.Mesh) || o.userData.unberuecksichtigt) return;
     const p = (o.geometry as THREE.BufferGeometry).getAttribute('position');
     const n = Math.max(1, Math.floor(p.count / 700));
+    if (o instanceof THREE.InstancedMesh) {
+      const m = new THREE.Matrix4();
+      for (let j = 0, k = Math.max(1, Math.floor(o.count / 160)); j < o.count; j += k) {
+        o.getMatrixAt(j, m);
+        if (Math.abs(m.determinant()) < 1e-12) continue;
+        for (let i = 0, w = Math.max(1, Math.floor(p.count / 10)); i < p.count; i += w) proben.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(m).applyMatrix4(o.matrixWorld));
+      }
+      return;
+    }
     for (let i = 0; i < p.count; i += n) proben.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld));
   });
   const einpassen = (): void => {
