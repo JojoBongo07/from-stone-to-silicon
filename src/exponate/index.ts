@@ -25,7 +25,8 @@ export interface Exponat {
   /** Was das Modell vereinfacht */
   hinweis?: string;
 }
-export type Exponatbau = () => Exponat;
+/** `vorher` lädt Daten, die das Modell beim Bauen braucht */
+export type Exponatbau = (() => Exponat) & { vorher?: () => Promise<unknown> };
 export type Exponatdatei = { default: Record<string, Exponatbau> };
 
 const dateien = import.meta.glob<Exponatdatei>('./[a-z]*.ts');
@@ -42,10 +43,21 @@ function datei(e: EpochId): Promise<Exponatdatei> {
   return p;
 }
 
+/** Beschriftete Modelle zeichnen auf eine Leinwand; dafür müssen die Schriften schon da sein. */
+let schriften: Promise<unknown> | undefined;
+const ladeSchriften = (): Promise<unknown> =>
+  (schriften ??= Promise.race([
+    Promise.all(["500 24px 'Geologica Variable'", "400 24px 'Literata Variable'"].map((f) => document.fonts?.load(f, 'Aa1²½'))),
+    new Promise((r) => setTimeout(r, 1200)),
+  ]).catch(() => undefined));
+
 export async function ladeExponat(id: string): Promise<Exponatbau | undefined> {
   const t = tech(id);
   if (!t) return undefined;
-  return (await datei(t.epoche)).default[id];
+  const [d] = await Promise.all([datei(t.epoche), ladeSchriften()]);
+  const bau = d.default[id];
+  await bau?.vorher?.();
+  return bau;
 }
 
 /** Umhüllung eines Modells ohne unsichtbare Teile */

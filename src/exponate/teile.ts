@@ -270,3 +270,51 @@ export function keilzahl(c: CanvasRenderingContext2D, x: number, y: number, s: n
   }
   return u - x;
 }
+
+/** Ebenes Bild in der xy-Ebene, das sich neu zeichnen lässt */
+export function schirm(b: number, h: number, px: number, w: Parameters<typeof bildstoff>[4] = {}): { mesh: THREE.Mesh; male: (f: Maler) => void } {
+  const m = bildstoff(b, h, px, () => undefined, w), k = m.map!.image as HTMLCanvasElement, c = k.getContext('2d')!;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(b, h), m);
+  return {
+    mesh,
+    male: (f) => {
+      if (w.durchsichtig) c.clearRect(0, 0, k.width, k.height);
+      else {
+        c.fillStyle = w.grund ?? '#e6ddc6';
+        c.fillRect(0, 0, k.width, k.height);
+      }
+      f(c, k.width, k.height);
+      m.map!.needsUpdate = true;
+    },
+  };
+}
+
+/** Einfache chinesische Schriftzeichen als Striche im Einheitsquadrat; so hängt nichts an installierten Schriften */
+const STRICHE: Record<string, number[][]> = {
+  大: [[0.1, 0.35, 0.9, 0.35], [0.5, 0.08, 0.48, 0.4, 0.12, 0.95], [0.5, 0.4, 0.9, 0.95]],
+  天: [[0.2, 0.15, 0.8, 0.15], [0.1, 0.42, 0.9, 0.42], [0.5, 0.15, 0.47, 0.48, 0.12, 0.95], [0.52, 0.45, 0.9, 0.95]],
+  人: [[0.5, 0.08, 0.44, 0.5, 0.1, 0.95], [0.47, 0.42, 0.9, 0.95]],
+  日: [[0.25, 0.1, 0.25, 0.9, 0.75, 0.9, 0.75, 0.1, 0.25, 0.1], [0.25, 0.5, 0.75, 0.5]],
+  月: [[0.3, 0.08, 0.3, 0.6, 0.15, 0.95], [0.3, 0.08, 0.78, 0.08, 0.78, 0.95, 0.65, 0.88], [0.3, 0.35, 0.78, 0.35], [0.3, 0.62, 0.78, 0.62]],
+  山: [[0.5, 0.1, 0.5, 0.85], [0.15, 0.4, 0.15, 0.85, 0.85, 0.85, 0.85, 0.4]],
+  水: [[0.5, 0.06, 0.5, 0.92, 0.4, 0.85], [0.12, 0.35, 0.4, 0.35, 0.12, 0.8], [0.85, 0.2, 0.56, 0.42, 0.9, 0.85]],
+  木: [[0.1, 0.32, 0.9, 0.32], [0.5, 0.06, 0.5, 0.95], [0.48, 0.34, 0.1, 0.78], [0.52, 0.34, 0.9, 0.78]],
+  王: [[0.18, 0.14, 0.82, 0.14], [0.24, 0.5, 0.76, 0.5], [0.12, 0.88, 0.88, 0.88], [0.5, 0.14, 0.5, 0.88]],
+  田: [[0.18, 0.14, 0.18, 0.88, 0.82, 0.88, 0.82, 0.14, 0.18, 0.14], [0.18, 0.5, 0.82, 0.5], [0.5, 0.14, 0.5, 0.88]],
+  中: [[0.2, 0.25, 0.2, 0.62, 0.8, 0.62, 0.8, 0.25, 0.2, 0.25], [0.5, 0.04, 0.5, 0.96]],
+  土: [[0.25, 0.4, 0.75, 0.4], [0.5, 0.1, 0.5, 0.88], [0.1, 0.88, 0.9, 0.88]],
+  石: [[0.1, 0.14, 0.9, 0.14], [0.46, 0.14, 0.1, 0.62], [0.36, 0.48, 0.36, 0.92, 0.82, 0.92, 0.82, 0.48, 0.36, 0.48]],
+  白: [[0.5, 0.02, 0.42, 0.2], [0.24, 0.2, 0.24, 0.92, 0.78, 0.92, 0.78, 0.2, 0.24, 0.2], [0.24, 0.55, 0.78, 0.55]],
+  生: [[0.3, 0.1, 0.14, 0.38], [0.25, 0.28, 0.86, 0.28], [0.2, 0.56, 0.8, 0.56], [0.1, 0.9, 0.9, 0.9], [0.52, 0.06, 0.52, 0.9]],
+  文: [[0.48, 0.03, 0.54, 0.17], [0.1, 0.28, 0.9, 0.28], [0.7, 0.28, 0.5, 0.65, 0.12, 0.95], [0.3, 0.28, 0.5, 0.65, 0.9, 0.95]],
+};
+export const HAN = Object.keys(STRICHE);
+export function han(c: CanvasRenderingContext2D, zeichen: string, x: number, y: number, s: number, spiegel = false, dick = 0.1): void {
+  c.lineCap = c.lineJoin = 'round';
+  c.lineWidth = s * dick;
+  for (const l of STRICHE[zeichen] ?? []) {
+    c.beginPath();
+    for (let i = 0; i < l.length; i += 2) c[i ? 'lineTo' : 'moveTo'](x + (spiegel ? 1 - l[i]! : l[i]!) * s, y + l[i + 1]! * s);
+    c.stroke();
+  }
+}

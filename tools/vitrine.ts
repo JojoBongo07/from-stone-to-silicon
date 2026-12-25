@@ -1,4 +1,5 @@
 /** Entwicklungswerkzeug: rendert Exponate als Bilder für Kontaktbögen und Vorschaubilder. */
+import '../src/design/fonts.css';
 import { alleTech, ladeKern } from '../src/content/data.ts';
 import { useFeldbuch } from '../src/core/feldbuch.ts';
 import { ladeExponat } from '../src/exponate/index.ts';
