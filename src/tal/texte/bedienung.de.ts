@@ -23,6 +23,9 @@ export const UI = {
   ladefehler: 'Diese Datei enthält keinen Spielstand aus dem Tal.',
   voll: 'Acht Täler sind gespeichert. Lösche eines, um ein neues zu beginnen.',
   sichern: 'Spielstand sichern',
+  gesichert: 'Spielstand als Datei gesichert.',
+  nichtDa: 'Dieses Tal gibt es nicht mehr',
+  nichtDaText: 'Der Spielstand wurde gelöscht oder liegt in einem anderen Browser. Gesicherte Dateien kannst du in der Auswahl einlesen.',
   ueberModell: 'So rechnet das Tal',
   zurAuswahl: 'Alle Täler',
   menue: 'Spielstand',
@@ -167,6 +170,8 @@ export const UI = {
   geschichte: 'Geschichte',
   rueckZahlen: (selbst: number, fremd: number, verloren: number) =>
     `${zahl(selbst)} Fertigkeiten habt ihr selbst gefunden, ${zahl(fremd)} von anderen gelernt${verloren ? `, ${zahl(verloren)} zwischendurch vergessen` : ' und keine vergessen'}.`,
+  umgekehrt: (a: string, b: string) => `${a} kam bei euch vor ${b}. In der Geschichte war es umgekehrt.`,
+  fertigText: 'Im Reinraum zeichnet Licht Muster auf eine Scheibe aus Silizium. Dasselbe Element steckte im Feuerstein, mit dem hier alles begann.',
   rueckZiel: 'Du hast vieles gewusst, was damals niemand wissen konnte: dass es Bronze geben wird, dass sich Schrift lohnt, wohin die Reise geht. Die Menschen, die das alles wirklich erfanden, lösten nur das Problem, das gerade vor ihnen lag. Ein Ziel hatte die Geschichte nicht.',
   weiterImTal: 'Zurück ins Tal',
   neuesTal: 'Ein anderes Tal',

@@ -2,12 +2,12 @@ import * as THREE from 'three';
 import { zufall, zwischen } from '../../core/zufall.ts';
 import { figur } from '../../three/figuren.ts';
 import { Bau, rohr, type V3 } from '../../three/kit.ts';
-import { Gelaende, LAUB, gras, huegel, laubbaum, rauch, sterne, streu, stufe } from '../../three/landschaft.ts';
+import { Gelaende, LAUB, gras, huegel, laubbaum, rauch, sterne, streu, stufe, randStoff } from '../../three/landschaft.ts';
 import { feldstein, feuerstelle } from '../../three/natur.ts';
 import { stoff } from '../../three/stoff.ts';
 import { STEINE, steinNetz, zweiseitig } from '../../three/stein.ts';
 import { fisch } from '../../exponate/feuer.ts';
-import { randStoff, type Szenenbau } from '../welt.ts';
+import type { Szenenbau } from '../welt.ts';
 
 /** Nacht am Hula-See, Gesher Benot Ya’akov: Das Feuer schafft einen Raum aus Licht. */
 const bau: Szenenbau = (u) => {

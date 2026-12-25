@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import { zufall, zwischen } from '../../core/zufall.ts';
 import { figur } from '../../three/figuren.ts';
 import { Bau, kugel, lege, verbinde, type V3 } from '../../three/kit.ts';
-import { Gelaende, LAUB, akazie, busch, gras, huegel, streu, stufe } from '../../three/landschaft.ts';
+import { Gelaende, LAUB, akazie, busch, gras, huegel, streu, stufe, randStoff } from '../../three/landschaft.ts';
 import { feldstein } from '../../three/natur.ts';
 import { stoff } from '../../three/stoff.ts';
-import { randStoff, type Szenenbau } from '../welt.ts';
+import type { Szenenbau } from '../welt.ts';
 
 /** Blaue Stunde am Turkana-See: Jemand schlägt Basalt auf Basalt. */
 const bau: Szenenbau = (u) => {

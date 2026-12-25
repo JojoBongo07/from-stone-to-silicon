@@ -74,34 +74,6 @@ function kernStoff(farben: THREE.Color[], lage: { value: number }): THREE.MeshSt
   return m;
 }
 
-/** Bodenprofil am Scheibenrand */
-export function randStoff(erde: string, tief: string, wasser = '#2b4d55'): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.96 });
-  const u = { cE: { value: new THREE.Color(erde) }, cT: { value: new THREE.Color(tief) }, cW: { value: new THREE.Color(wasser) } };
-  m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, u);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aNass; varying float vNass; varying vec3 vOrt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOrt = (modelMatrix*vec4(position,1.)).xyz; vNass = aNass;');
-    sh.fragmentShader = sh.fragmentShader
-      .replace(
-        '#include <common>',
-        `#include <common>
-        varying float vNass; varying vec3 vOrt; uniform vec3 cE,cT,cW;
-        float h21(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
-        float gl(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }`,
-      )
-      .replace(
-        '#include <color_fragment>',
-        `float bogen = atan(vOrt.z,vOrt.x)*10.; float y = vOrt.y + (gl(vec2(bogen*.6,1.))-.5)*.3;
-        float t = smoothstep(.1,-1.1,y);
-        vec3 col = mix(cE,cT,t); float band = gl(vec2(bogen*.25,y*7.)); col *= .62+.62*band;
-        float st = smoothstep(.72,.8,gl(vec2(bogen*3.1,y*4.6))); col = mix(col, cT*1.5+.03, st*.6);
-        col *= .8+.4*gl(vec2(bogen*14.,y*22.));
-        diffuseColor.rgb = mix(col, cW*(.8+.3*gl(vec2(bogen*.7,y*9.))), smoothstep(.02,.4,vNass));`,
-      );
-  };
-  return m;
-}
-
 interface Zustand {
   azimut: number;
   hoehe: number;

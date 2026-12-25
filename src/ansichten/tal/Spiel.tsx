@@ -1,0 +1,182 @@
+import { useEffect, useRef, useState } from 'react';
+import { SCHMAL, useMedien } from '../../app/umwelt.ts';
+import { tech } from '../../content/data.ts';
+import { href } from '../../core/router.ts';
+import { zahl } from '../../core/time.ts';
+import { archivId, juengste } from '../../tal/auskunft.ts';
+import { talTexte } from '../../tal/texte/index.ts';
+import { vorratsraum } from '../../tal/maschine.ts';
+import { Dialog, KnopfVerweis, Segmente, SymbolKnopf, cx, melde, zeitStil } from '../../ui/index.tsx';
+import { Arbeit, Hinweis, Zeitlauf } from './Arbeit.tsx';
+import { Chronik, Saetze } from './Chronik.tsx';
+import { Ereignis, Quellenzeile } from './Ereignis.tsx';
+import { HandVorlagen } from './Hand.tsx';
+import { Balken, Ideen } from './Ideen.tsx';
+import { Kern } from './Kern.tsx';
+import { Koennen } from './Koennen.tsx';
+import { Land } from './Land.tsx';
+import { Rueckblick } from './Rueckblick.tsx';
+import { Schauplatz } from './Schauplatz.tsx';
+import { useSpiel, type Spiel as Partie } from './spielstand.ts';
+import s from './tal.module.css';
+
+type Blatt = 'arbeit' | 'ideen' | 'koennen' | 'land' | 'chronik';
+
+export function Spiel({ id }: { id: string }) {
+  const sp = useSpiel(id), t = talTexte.use();
+  if (!sp)
+    return (
+      <div className={cx('kreide', s.fehlt404)}>
+        <h1>{t.ui.nichtDa}</h1>
+        <p className="lese">{t.ui.nichtDaText}</p>
+        <KnopfVerweis href={href('tal')} art="haupt">{t.ui.zurAuswahl}</KnopfVerweis>
+      </div>
+    );
+  return <Tafel sp={sp} />;
+}
+
+function Tafel({ sp }: { sp: Partie }) {
+  const t = talTexte.use(), { ui } = t, { z, a } = sp;
+  const schmal = useMedien(SCHMAL);
+  const [blatt, setBlatt] = useState<Blatt>(schmal ? 'arbeit' : 'ideen');
+  const [ziel, setZiel] = useState<number | null>(null);
+  const [rueck, setRueck] = useState(false);
+  const [modell, setModell] = useState(false);
+  const wahl: Blatt = !schmal && blatt === 'arbeit' ? 'ideen' : blatt;
+  const inhalt = useRef<HTMLDivElement>(null);
+  const farbe = zeitStil(tech(archivId(z.welt, juengste(z).id))!.epoche);
+
+  // Der Chip ist da oder das Tal erloschen: einmal von selbst zurückblicken
+  const fertig = z.bauten.includes('reinraum'), gezeigt = useRef(fertig || !!z.zuEnde);
+  useEffect(() => {
+    if (gezeigt.current || (!fertig && !z.zuEnde)) return;
+    gezeigt.current = true;
+    const h = setTimeout(() => setRueck(true), 1800);
+    return () => clearTimeout(h);
+  }, [fertig, z.zuEnde]);
+  useEffect(() => {
+    document.title = `${t.welt[z.welt].n}, ${ui.generation} ${z.runde} – From Stone to Silicon`;
+  }, [z.welt, z.runde, t, ui]);
+
+  const oeffne = (b: Blatt): void => {
+    setBlatt(b);
+    setZiel(null);
+    inhalt.current?.scrollTo({ top: 0 });
+  };
+  const sichern = (): void => {
+    const u = URL.createObjectURL(new Blob([JSON.stringify(sp.stand)], { type: 'application/json' })), l = document.createElement('a');
+    l.href = u;
+    l.download = `tal-${z.welt}-generation-${z.runde}.json`;
+    l.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+    melde(ui.gesichert, 'sichern');
+  };
+  const reifeIdeen = Object.keys(z.ideen).length;
+  const blaetter: { wert: Blatt; name: string }[] = [
+    ...(schmal ? [{ wert: 'arbeit' as const, name: ui.arbeit }] : []),
+    { wert: 'ideen', name: reifeIdeen ? `${ui.ideen} ${reifeIdeen}` : ui.ideen },
+    { wert: 'koennen', name: ui.koennen },
+    { wert: 'land', name: ui.land },
+    { wert: 'chronik', name: ui.chronik },
+  ];
+  const neues = sp.neues.length > 0 && z.runde > 1 && <Saetze liste={sp.neues.slice(0, 7)} z={z} />;
+
+  return (
+    <div className={cx('zeit', s.spiel)} style={farbe}>
+      <HandVorlagen />
+      {!schmal && (
+        <div className={cx('kreide', s.links)}>
+          <div className={s.rollt}>
+            <Hinweis sp={sp} />
+            <Arbeit sp={sp} />
+          </div>
+          <Zeitlauf sp={sp} />
+        </div>
+      )}
+      <div className={cx('flint', s.mitte)}>
+        <Schauplatz z={z} />
+        <header className={s.kopfleiste} data-kopf>
+          <div>
+            <h1>{t.welt[z.welt].n}</h1>
+            <p className="zahl">{ui.generation} {zahl(z.runde)}</p>
+          </div>
+          <Stand sp={sp} />
+          <nav className={s.werkzeuge} aria-label={ui.menue}>
+            <a href={href('tal')} className={s.alle}>{ui.zurAuswahl}</a>
+            <SymbolKnopf name="info" label={ui.ueberModell} onClick={() => setModell(true)} />
+            <SymbolKnopf name="sichern" label={ui.sichern} onClick={sichern} />
+          </nav>
+        </header>
+        <Ereignis sp={sp} />
+        {!schmal && (
+          <div className={s.neues} aria-live="polite" data-weg={!!z.ereignis || !!sp.nachklang || undefined}>
+            {neues}
+          </div>
+        )}
+        <Kern z={z} onWahl={(g) => (setBlatt('chronik'), setZiel(g))} />
+      </div>
+      <div className={cx('kreide', s.rechts)}>
+        <Segmente label={ui.ansicht} className={s.blaetter} wert={wahl} optionen={blaetter} onWahl={oeffne} />
+        <div ref={inhalt} className={s.rollt}>
+          {schmal && (
+            <>
+              {neues && <div className={s.neuesSchmal} aria-live="polite">{neues}</div>}
+              <Hinweis sp={sp} />
+            </>
+          )}
+          {wahl === 'arbeit' && <Arbeit sp={sp} />}
+          {wahl === 'ideen' && <Ideen sp={sp} />}
+          {wahl === 'koennen' && <Koennen sp={sp} />}
+          {wahl === 'land' && <Land sp={sp} />}
+          {wahl === 'chronik' && <Chronik z={z} ziel={ziel} onRueckblick={() => setRueck(true)} />}
+        </div>
+        {schmal && <Zeitlauf sp={sp} />}
+      </div>
+      <Rueckblick z={z} offen={rueck} fertig={fertig} onZu={() => setRueck(false)} />
+      <Modell offen={modell} onZu={() => setModell(false)} />
+      <p className="sr" role="status">{a.hungern > 0 ? ui.hunger(a.hungern) : ''}</p>
+    </div>
+  );
+}
+
+function Stand({ sp }: { sp: Partie }) {
+  const t = talTexte.use(), { ui } = t, { z, a, davor } = sp;
+  const d = davor ? z.menschen - davor.menschen : 0;
+  const werte = (['halt', 'gesund', 'wald', 'vorrat'] as const).filter((k) => k !== 'vorrat' || vorratsraum(a.q) > 0);
+  return (
+    <dl className={s.stand}>
+      <div className={s.leute}>
+        <dt>{ui.menschen}</dt>
+        <dd className="zahl">
+          {zahl(z.menschen)}
+          {d !== 0 && <small data-ton={d > 0 ? 'gut' : 'schlecht'}>{d > 0 ? '+' : '−'}{zahl(Math.abs(d))}</small>}
+        </dd>
+      </div>
+      {werte.map((k) => {
+        const v = z[k], e = davor ? v - davor[k] : 0;
+        return (
+          <div key={k} data-schlecht={(k !== 'vorrat' && v < 0.35) || undefined} title={ui.werte[k]![1]}>
+            <dt>{ui.werte[k]![0]}</dt>
+            <dd>
+              <Balken anteil={v} />
+              <span className="zahl">{Math.round(v * 100)}</span>
+              <small aria-hidden="true">{Math.abs(e) < 0.01 ? '' : e > 0 ? '▴' : '▾'}</small>
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+export function Modell({ offen, onZu }: { offen: boolean; onZu: () => void }) {
+  const { ui } = talTexte.use();
+  return (
+    <Dialog offen={offen} onZu={onZu} titel={ui.ueberModell}>
+      {ui.modell.map((x) => (
+        <p key={x} className="lese">{x}</p>
+      ))}
+      <Quellenzeile ids={ui.modellQuellen} />
+    </Dialog>
+  );
+}

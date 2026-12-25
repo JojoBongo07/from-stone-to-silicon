@@ -1,0 +1,1237 @@
+/* Aufbau: Kreide links (Arbeit), Feuerstein in der Mitte (Tal), Kreide rechts (Wissen) ------------ */
+.spiel {
+  display: grid;
+  grid-template-columns: 21rem minmax(0, 1fr) 23.5rem;
+  height: calc(100dvh - var(--kopf-h) - var(--fuss-h));
+  overflow: hidden;
+}
+.links,
+.rechts {
+  --zeit: var(--zeit-k);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.mitte {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.rollt {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Szene -------------------------------------------------------------------------------------------- */
+.szene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.szene:active {
+  cursor: grabbing;
+}
+.szene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.szene [data-schild] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.125rem 0.4375rem 0.1875rem;
+  background: rgb(18 22 26 / 0.82);
+  color: #e4e8e5;
+  font-size: var(--g-1);
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.szene [data-schild] b {
+  font-weight: 460;
+}
+.szene [data-schild='bau'],
+.szene [data-schild='nachbar'] {
+  background: #e4e8e5;
+  color: #14181c;
+}
+.szene [data-schild] i {
+  width: 0.5rem;
+  height: 0.5rem;
+  outline: 1px solid rgb(228 232 229 / 0.45);
+}
+.ohne {
+  position: absolute;
+  inset: auto var(--a5) 40%;
+  max-width: 26rem;
+  margin-inline: auto;
+  color: var(--fg-2);
+  text-align: center;
+}
+
+.kopfleiste {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--a2) var(--a4);
+  padding: var(--a4) var(--a3) var(--a5) var(--a5);
+  pointer-events: none;
+  background: linear-gradient(rgb(18 22 26 / 0.86), rgb(18 22 26 / 0.6) 62%, transparent);
+}
+.kopfleiste > * {
+  pointer-events: auto;
+}
+.kopfleiste h1 {
+  font-size: var(--g3);
+  line-height: 1.05;
+}
+.kopfleiste h1 + p {
+  color: var(--fg-2);
+}
+.werkzeuge {
+  display: flex;
+  align-items: center;
+  margin-top: -0.375rem;
+}
+.alle {
+  padding: var(--a3) var(--a2);
+  font-size: var(--g-1);
+}
+
+.stand {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--a2) clamp(var(--a4), 1.6vw, var(--a6));
+}
+.stand dt {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.stand dd {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.25rem;
+  font-size: var(--g-1);
+}
+.stand .balken {
+  width: 3.25rem;
+}
+.stand dd > span:nth-child(2) {
+  min-width: 1.25rem;
+  text-align: right;
+}
+.stand dd small {
+  width: 0.625rem;
+  color: var(--fg-2);
+}
+.stand > div[data-schlecht] dt {
+  color: var(--fg);
+  font-weight: 640;
+}
+.stand .leute dd {
+  align-items: baseline;
+  font-size: 1.75rem;
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stand .leute dd small {
+  width: auto;
+  min-width: 2.25rem;
+  font-size: var(--g-1);
+  font-weight: 460;
+  letter-spacing: 0;
+}
+.stand .leute dd small[data-ton='schlecht'] {
+  color: var(--fg);
+}
+
+.balken {
+  position: relative;
+  flex: none;
+  display: block;
+  height: 0.4375rem;
+  background: var(--feld-2);
+}
+.balken i {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+  transition: width 500ms var(--bremse);
+}
+[data-schlecht] > dd > .balken i {
+  background: repeating-linear-gradient(135deg, var(--fg) 0 3px, transparent 3px 6px);
+}
+
+/* Meldungen der letzten Generation */
+.neues {
+  position: absolute;
+  z-index: 2;
+  left: var(--a5);
+  bottom: 4rem;
+  max-width: min(26rem, calc(100% - var(--a7)));
+  transition: opacity var(--tempo);
+}
+.neues[data-weg] {
+  opacity: 0;
+  pointer-events: none;
+}
+.neues .saetze {
+  gap: 2px;
+}
+.neues .saetze li {
+  width: fit-content;
+  padding: 0.25rem 0.625rem 0.3125rem 1.375rem;
+  background: rgb(18 22 26 / 0.8);
+}
+.neues .saetze li::before {
+  left: 0.5rem;
+}
+
+.saetze {
+  display: grid;
+  gap: var(--a1);
+}
+.saetze li {
+  position: relative;
+  padding-left: 1rem;
+}
+.saetze li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: 1px solid var(--fg-2);
+  clip-path: none;
+}
+.saetze li[data-ton='gut']::before {
+  background: var(--zeit);
+  border-color: var(--zeit);
+}
+.saetze li[data-ton='schlecht']::before {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+.neues .saetze li::before {
+  top: 0.72em;
+}
+
+/* Bohrkern des Tals */
+.kern {
+  position: relative;
+  height: 2.5rem;
+}
+.mitte > .kern {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+}
+.kern canvas {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background: rgb(18 22 26 / 0.7);
+}
+.kern i {
+  position: absolute;
+  inset-block: 0;
+  min-width: 2px;
+  border-inline: 1px solid #fff;
+  pointer-events: none;
+}
+.kern p {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  translate: -50%;
+  padding: 0.25rem 0.5rem;
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+  font-size: var(--g-1);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Arbeit ------------------------------------------------------------------------------------------- */
+.vorlagen {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.hand {
+  width: 2.125rem;
+  height: 2.5rem;
+  color: var(--zeit);
+  overflow: visible;
+}
+.handLeer {
+  opacity: 0.15;
+}
+.handKlein {
+  width: 1.375rem;
+  height: 1.625rem;
+}
+.arbeit {
+  padding-bottom: var(--a4);
+}
+.handkopf {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 var(--a3);
+  padding: var(--a4) var(--a4) var(--a2);
+}
+.handkopf h2,
+.blattkopf h2 {
+  font-size: var(--g2);
+}
+.handkopf p {
+  text-align: right;
+  color: var(--fg-2);
+}
+.handkopf p.offen {
+  color: var(--fg);
+  font-weight: 620;
+}
+.wand {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0;
+  margin-top: var(--a3);
+}
+.wand .hand {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.wand .hand:nth-child(3n + 1) {
+  margin-top: 0.3125rem;
+}
+.wand .hand:nth-child(4n + 2) {
+  margin-top: 0.125rem;
+}
+
+.gruppe h3 {
+  padding: var(--a3) var(--a4) var(--a1);
+  font-size: var(--g-1);
+  font-weight: 560;
+  letter-spacing: 0;
+  color: var(--fg-2);
+}
+.zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-top: 1px solid var(--linie);
+  padding-right: var(--a1);
+}
+.zeilenname {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  min-height: 3rem;
+  padding: 0.3125rem 0 0.375rem var(--a4);
+  text-align: left;
+  line-height: 1.25;
+}
+.zeilenname:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.zeilenname strong {
+  font-weight: 560;
+}
+.zeilenname span {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+.zeilenname span[data-warnung] {
+  color: var(--fg);
+  font-weight: 560;
+}
+.zeile[data-null] strong {
+  font-weight: 420;
+}
+.zeile[data-gesperrt] strong {
+  color: var(--fg-2);
+}
+.reihe {
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: start;
+  display: flex;
+  justify-content: flex-end;
+  width: 8.5rem;
+  padding: 0.1875rem 0.125rem 0 0;
+  pointer-events: none;
+}
+.reihe .hand {
+  flex: 0 1 1.1875rem;
+  min-width: 0;
+  animation: abdruck 260ms var(--bremse);
+}
+@keyframes abdruck {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+.steller {
+  grid-area: 1 / 2;
+  display: flex;
+}
+.steller button {
+  width: 2.625rem;
+  height: 2.75rem;
+}
+.erklaerung {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--a2);
+  padding: 0 var(--a4) var(--a3);
+  font-size: var(--g-1);
+  color: var(--fg);
+}
+.erklaerung ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem var(--a3);
+  color: var(--fg-2);
+}
+.erklaerung b {
+  color: var(--fg);
+  font-weight: 560;
+}
+.handfuss {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--a2);
+  padding: var(--a4) var(--a4) 0;
+  border-top: 1px solid var(--linie);
+}
+
+.zeitlauf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--a3) var(--a1);
+  align-items: center;
+  padding: var(--a3) var(--a4) var(--a4);
+  border-top: 2px solid var(--fg);
+  background: var(--bg);
+}
+.vorschau {
+  grid-column: 1 / -1;
+  min-height: 2.8em;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.vorschau strong {
+  font-weight: 640;
+}
+.vorschau[data-warnung] {
+  padding: var(--a2) var(--a3);
+  margin: 0 calc(-1 * var(--a3));
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+}
+
+.hinweis {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--a1) var(--a3);
+  align-items: start;
+  padding: var(--a4) var(--a4) var(--a2);
+  background: var(--feld);
+  border-bottom: 1px solid var(--linie);
+}
+.hinweis button {
+  grid-column: 2;
+  justify-self: start;
+  margin-left: calc(-1 * var(--a3));
+}
+
+/* Blätter rechts ------------------------------------------------------------------------------------ */
+.blaetter {
+  display: flex;
+  flex-wrap: nowrap;
+  border-width: 0 0 1px;
+  padding: var(--a2) var(--a3);
+}
+.blaetter button {
+  flex: 1 1 auto;
+  min-height: 2.5rem;
+  padding-inline: 0.5rem;
+  font-size: var(--g0);
+}
+.blatt {
+  display: grid;
+  gap: var(--a6);
+  padding: var(--a4) var(--a4) var(--a6);
+}
+.blattkopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--a3);
+  margin-bottom: var(--a2);
+}
+.blattkopf p {
+  color: var(--fg-2);
+  font-size: var(--g-1);
+}
+.leise {
+  color: var(--fg-2);
+}
+.fehlt {
+  font-size: var(--g-1);
+  line-height: 1.45;
+}
+.fehlt b {
+  font-weight: 620;
+}
+
+.ideen li,
+.bauten li {
+  position: relative;
+  display: grid;
+  gap: var(--a1);
+  padding: var(--a3) 0 var(--a4) var(--a4);
+  border-top: 1px solid var(--linie);
+}
+.ideen li::before,
+.bauten li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.95rem;
+  bottom: var(--a4);
+  width: 0.3125rem;
+  background: var(--zeit, var(--fg-2));
+  opacity: 0.35;
+}
+.ideen li[data-verfolgt]::before,
+.bauten li[data-verfolgt]::before {
+  opacity: 1;
+}
+.bauten li::before {
+  background: var(--fg);
+}
+.ideen h3,
+.bauten h3,
+.nachbarn h3,
+.vermaechtnisse h3 {
+  font-size: var(--g1);
+  font-weight: 620;
+  line-height: 1.2;
+}
+.spur {
+  font-family: var(--schrift-lese);
+  line-height: 1.45;
+}
+.quelle {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.ideefuss {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--a3);
+  margin-top: var(--a1);
+  font-size: var(--g-1);
+  line-height: 1.25;
+}
+.bauten .ideefuss > span:empty:first-child {
+  display: none;
+}
+.bauten .ideefuss:has(> span:empty:first-child) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ideefuss .balken i {
+  background: var(--zeit, var(--fg));
+}
+.ahnungen {
+  margin-top: var(--a4);
+  padding: var(--a3) var(--a4) var(--a4);
+  background: var(--feld);
+}
+.ahnungen h3 {
+  margin-bottom: var(--a2);
+  font-size: var(--g0);
+  font-weight: 620;
+}
+.ahnungen ul {
+  display: grid;
+  gap: var(--a2);
+  font-family: var(--schrift-lese);
+  line-height: 1.45;
+}
+
+/* Können: ein Mosaik wie Körner im Dünnschliff */
+.mosaik {
+  display: grid;
+  grid-template-columns: repeat(var(--spalten), minmax(0, 1fr));
+  gap: 2px;
+}
+.mosaik button {
+  position: relative;
+  aspect-ratio: 1 / 0.84;
+}
+.mosaik button::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: polygon(4% 9%, 62% 0, 98% 14%, 100% 78%, 71% 100%, 9% 94%, 0 46%);
+}
+.mosaik button:nth-child(3n + 1)::before {
+  clip-path: polygon(0 0, 88% 5%, 100% 38%, 92% 100%, 27% 96%, 3% 81%);
+}
+.mosaik button:nth-child(4n + 3)::before {
+  clip-path: polygon(12% 0, 100% 3%, 96% 62%, 84% 100%, 0 97%, 5% 34%);
+}
+.mosaik button:nth-child(7n + 5)::before {
+  clip-path: polygon(0 12%, 34% 0, 93% 2%, 100% 57%, 90% 97%, 38% 100%, 2% 88%);
+}
+.mosaik [data-stand='kann']::before {
+  background: color-mix(in oklab, var(--zeit) calc(28% + 72% * var(--kraft)), var(--bg));
+}
+.mosaik [data-stand='kann'][data-schwach]::before {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--zeit) calc(30% + 70% * var(--kraft)), var(--bg)) 0 4px,
+    var(--bg) 4px 6px
+  );
+}
+.mosaik [data-stand='idee']::before {
+  clip-path: none;
+  inset: 3px;
+  border: 2px solid var(--zeit);
+}
+.mosaik [data-stand='fremd']::before {
+  clip-path: none;
+  inset: 0;
+  background: radial-gradient(circle, var(--linie) 2px, transparent 2.6px);
+}
+.mosaik button:hover::after,
+.mosaik button[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--fg);
+}
+.mosaik button[aria-selected='true']::after {
+  border-width: 2px;
+}
+.karte {
+  display: grid;
+  gap: var(--a3);
+  padding: var(--a4) 0 0;
+  border-top: 4px solid var(--zeit, var(--linie));
+  margin-top: calc(-1 * var(--a3));
+}
+.karte h3 {
+  font-size: var(--g2);
+}
+.verbreitung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--a2);
+}
+.verbreitung b {
+  font-weight: 560;
+}
+.kerben {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: var(--a1);
+}
+.kerben i {
+  width: 0.5rem;
+  height: 1rem;
+  background: var(--feld-2);
+}
+.kerben i[data-an] {
+  background: var(--zeit);
+}
+.paare {
+  display: grid;
+}
+.paare > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--a4);
+  padding: 0.375rem 0;
+  border-top: 1px solid var(--linie);
+}
+.paare dd {
+  text-align: right;
+}
+
+/* Land */
+.werte {
+  display: grid;
+  gap: var(--a3);
+}
+.werte > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--a4);
+  align-items: baseline;
+}
+.werte dt {
+  font-weight: 560;
+}
+.werte dd {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+}
+.werte dd .balken {
+  width: 6.5rem;
+}
+.werte dd b {
+  min-width: 1.75rem;
+  text-align: right;
+  font-weight: 560;
+}
+.werte p {
+  grid-column: 1 / -1;
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.blatt section > h3 {
+  margin: var(--a4) 0 var(--a2);
+  font-size: var(--g0);
+  font-weight: 620;
+}
+.marken {
+  display: grid;
+  gap: var(--a1);
+}
+.nachbarn {
+  display: grid;
+}
+.nachbarn li,
+.vermaechtnisse li {
+  display: grid;
+  gap: var(--a1);
+  padding: var(--a3) 0;
+  border-top: 1px solid var(--linie);
+}
+.vermaechtnisse {
+  margin-top: var(--a3);
+}
+.vermaechtnisse li p {
+  color: var(--fg-2);
+}
+.vermaechtnisse li .balken {
+  width: 100%;
+  margin-top: var(--a1);
+}
+.vermaechtnisse .erreicht p {
+  color: var(--fg);
+}
+.vermaechtnisse .erreicht h3::before {
+  content: '';
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.875rem;
+  margin-right: var(--a2);
+  background: var(--zeit);
+  clip-path: polygon(0 0, 60% 0, 100% 30%, 100% 100%, 0 100%);
+}
+
+/* Chronik */
+.chronik > li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--a2);
+  padding: var(--a2) 0;
+  border-top: 1px solid var(--linie);
+}
+.chronik h3 {
+  font-size: var(--g0);
+  font-weight: 460;
+  letter-spacing: 0;
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+.chronik > li[data-ziel] {
+  background: var(--feld);
+}
+
+/* Ereignis: Karte über der Szene ----------------------------------------------------------------- */
+.ereignis {
+  position: absolute;
+  z-index: 4;
+  left: var(--a5);
+  right: var(--a5);
+  bottom: 3.75rem;
+  max-width: 34rem;
+  max-height: calc(100% - 12.5rem);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  clip-path: polygon(0 0, calc(100% - var(--abschlag)) 0, 100% var(--abschlag), 100% 100%, 0 100%);
+  animation: auftauchen 360ms var(--bremse);
+}
+@keyframes auftauchen {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+.ereignis > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a3);
+  padding: var(--a3) var(--a5) var(--a2) var(--a5);
+}
+.ereignis h2 {
+  font-size: var(--g3);
+  outline: none;
+}
+.ereignisInhalt {
+  display: grid;
+  gap: var(--a4);
+  padding: 0 var(--a5) var(--a5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ereignisInhalt > button {
+  justify-self: start;
+}
+.wahlen {
+  display: grid;
+  gap: var(--a2);
+}
+.wahlen button {
+  display: grid;
+  gap: var(--a1);
+  width: 100%;
+  padding: var(--a3) var(--a4);
+  text-align: left;
+  background: var(--feld);
+  border: 1px solid var(--linie);
+}
+.wahlen button:hover:not(:disabled) {
+  border-color: var(--fg);
+}
+.wahlen button:disabled {
+  background: transparent;
+  color: var(--fg-2);
+}
+.wahlen strong {
+  font-size: var(--g1);
+  font-weight: 620;
+}
+.folgen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem var(--a4);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.folgen li {
+  position: relative;
+  padding-left: 0.9375rem;
+}
+.folgen li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  background: var(--fg-2);
+  clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%);
+}
+.folgen li[data-ton='gut']::before {
+  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
+}
+.echo {
+  display: grid;
+  gap: var(--a2);
+  padding: var(--a4);
+  background: var(--feld);
+}
+.echo h3 {
+  font-size: var(--g1);
+  font-weight: 620;
+}
+.echo .quellen,
+.quellen {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Rückblick ----------------------------------------------------------------------------------------- */
+.rueckblick {
+  width: min(56rem, calc(100vw - 2rem));
+}
+.rueckblick > div {
+  display: grid;
+  gap: var(--a5);
+}
+.rueckblick section > h3 {
+  font-size: var(--g2);
+  margin-bottom: var(--a2);
+}
+.steigbild {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(3rem, 14vw, 9rem) minmax(0, 1fr);
+  margin-top: var(--a4);
+}
+.steigbild svg {
+  width: 100%;
+  height: calc(var(--n) * 1.5rem);
+}
+.steig li {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--a2);
+  height: 1.5rem;
+  padding: 0 var(--a2) 0 0;
+  font-size: var(--g-1);
+  white-space: nowrap;
+}
+.steig span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.steig small {
+  font-size: inherit;
+  color: var(--fg-2);
+  min-width: 1.75rem;
+  text-align: right;
+}
+.steigRechts li {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  padding: 0 0 0 var(--a2);
+}
+.steigRechts li small {
+  flex: none;
+  width: 9rem;
+  text-align: left;
+}
+.steigRechts li span {
+  flex: 1;
+}
+.steig li[data-aktiv] {
+  background: var(--feld);
+  font-weight: 620;
+}
+.dialogfuss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a3);
+  margin-top: var(--a4);
+}
+
+/* Auswahl ------------------------------------------------------------------------------------------- */
+.auswahl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(35rem, 46vw);
+  height: calc(100dvh - var(--kopf-h) - var(--fuss-h));
+}
+.wahltafel {
+  --zeit: var(--fg);
+  display: grid;
+  align-content: start;
+  gap: var(--a6);
+  padding: var(--a6) clamp(var(--a4), 2.6vw, var(--a6)) 0;
+  overflow-y: auto;
+}
+.wahltafel header {
+  display: grid;
+  gap: var(--a4);
+}
+.wahltafel h1 {
+  font-size: var(--g5);
+  font-weight: 740;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.wahltafel h2 {
+  font-size: var(--g2);
+  margin-bottom: var(--a3);
+}
+.wahltafel .wand {
+  max-width: 28rem;
+  margin: 0;
+}
+.welten {
+  display: grid;
+}
+.welten label {
+  position: relative;
+  display: grid;
+  gap: 0.125rem;
+  padding: var(--a3) var(--a3) var(--a3) var(--a6);
+  border-top: 1px solid var(--linie);
+  cursor: pointer;
+}
+.welten label[data-an] {
+  gap: var(--a2);
+  background: var(--feld);
+}
+.welten label:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.welten input {
+  position: absolute;
+  left: 0.5rem;
+  top: 1.0625rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  margin: 0;
+  appearance: none;
+  border: 1.5px solid var(--fg);
+  cursor: pointer;
+}
+.welten input:checked {
+  background: var(--fg);
+  clip-path: polygon(0 0, 60% 0, 100% 40%, 100% 100%, 0 100%);
+}
+.welten label:has(:focus-visible) {
+  outline: 2px solid var(--fokus);
+  outline-offset: -2px;
+}
+.welten strong {
+  font-size: var(--g1);
+  font-weight: 620;
+}
+.welten small {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.welten b {
+  font-weight: 620;
+}
+.staende li {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--linie);
+}
+.staende a {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--a3);
+  padding: var(--a3) 0;
+  text-decoration: none;
+}
+.staende a:hover strong {
+  text-decoration: underline;
+}
+.staende span {
+  color: var(--fg-2);
+}
+.wahltafel footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2);
+  padding: var(--a4) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--linie);
+}
+.fehlt404 {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--a4);
+  min-height: calc(100dvh - var(--kopf-h) - var(--fuss-h));
+  padding: var(--a6) clamp(var(--a4), 8vw, var(--a8));
+}
+.fehlt404 h1 {
+  font-size: var(--g4);
+}
+
+/* Breite Schirme */
+@media (min-width: 90rem) {
+  .spiel {
+    grid-template-columns: 23rem minmax(0, 1fr) 27rem;
+  }
+}
+/* Tablet: Szene oben, zwei Spalten darunter */
+@media (max-width: 68.74rem) and (min-width: 48rem) {
+  .spiel {
+    grid-template: minmax(16rem, 42%) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .mitte {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .links {
+    grid-area: 2 / 1;
+    border-right: 1px solid var(--linie);
+  }
+  .rechts {
+    grid-area: 2 / 2;
+  }
+  .ereignis {
+    max-height: calc(100% - 4.5rem);
+  }
+  .auswahl {
+    grid-template: 38vh auto / minmax(0, 1fr);
+    height: auto;
+  }
+  .wahltafel {
+    overflow: visible;
+  }
+}
+/* Telefon: Szene oben, ein Blatt darunter, Zeitlauf unten */
+@media (max-width: 47.99rem) {
+  .spiel {
+    grid-template: minmax(10.5rem, 34%) minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .kopfleiste {
+    gap: var(--a1);
+    padding: var(--a2) var(--a1) var(--a3) var(--a4);
+  }
+  .kopfleiste > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--a2);
+    padding-top: var(--a2);
+  }
+  .kopfleiste h1 {
+    font-size: var(--g1);
+  }
+  .kopfleiste h1 + p {
+    font-size: var(--g-1);
+  }
+  .werkzeuge {
+    margin-top: 0;
+  }
+  .alle {
+    padding-block: var(--a2);
+  }
+  .stand {
+    gap: var(--a1) var(--a3);
+    padding-right: var(--a3);
+    justify-content: space-between;
+  }
+  .stand dt {
+    font-size: 0.75rem;
+  }
+  .stand .leute dd {
+    font-size: 1.25rem;
+  }
+  .stand .leute dd small {
+    min-width: 0;
+  }
+  .stand > div:not(.leute) dd > :not(.balken) {
+    display: none;
+  }
+  .stand .balken {
+    width: 100%;
+    min-width: 2.5rem;
+  }
+  .kern {
+    height: 1.75rem;
+  }
+  .blaetter {
+    padding: var(--a1);
+  }
+  .blaetter button {
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .neuesSchmal {
+    padding: var(--a3) var(--a4);
+    background: var(--feld);
+    border-bottom: 1px solid var(--linie);
+  }
+  .zeitlauf {
+    padding: var(--a2) var(--a3) var(--a3) var(--a4);
+    gap: var(--a2) var(--a1);
+  }
+  .vorschau {
+    font-size: var(--g-1);
+  }
+  .ereignis {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--fuss-h);
+    max-width: none;
+    max-height: calc(100dvh - var(--kopf-h) - var(--fuss-h) - 6.5rem);
+    z-index: calc(var(--ebene-kopf) - 1);
+    border-top: 2px solid var(--fg);
+  }
+  .ereignis > header {
+    padding: var(--a2) var(--a5) var(--a1) var(--a4);
+  }
+  .ereignisInhalt {
+    padding: 0 var(--a4) var(--a4);
+  }
+  .steigbild {
+    grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+  }
+  .steigRechts li small {
+    display: none;
+  }
+  .auswahl {
+    display: block;
+    height: auto;
+  }
+  .auswahl .mitte {
+    position: relative;
+    height: 40dvh;
+  }
+  .auswahl .szene {
+    touch-action: pan-y;
+  }
+  .wahltafel {
+    padding: var(--a5) var(--a4) 0;
+    overflow: visible;
+  }
+  .wahltafel footer {
+    bottom: var(--fuss-h);
+  }
+}
+/* Kurze Querformate: die Szene weicht der Bedienung */
+@media (max-height: 30rem) and (max-width: 47.99rem) {
+  .spiel {
+    grid-template-rows: 7rem minmax(0, 1fr);
+  }
+}

@@ -15,6 +15,8 @@ export interface Programm {
   /** Ein Zeitschritt. Rückgabe `true`: Es bewegt sich noch etwas, bitte weiterzeichnen. */
   takt?(dt: number, t: number): boolean | void;
   groesse?(breite: number, hoehe: number): void;
+  /** Mindestabstand zweier Bilder in ms, damit ruhige Szenen Strom sparen */
+  abstand?(): number;
   /** eigener Zeichenweg, z. B. für mehrere Durchgänge */
   zeichne?(renderer: THREE.WebGLRenderer): void;
   entsorge?(): void;
@@ -169,7 +171,8 @@ export class Buehne {
     this.raf = 0;
     const p = this.programm;
     if (!p) return;
-    const roh = this.zuletzt ? jetzt - this.zuletzt : 16;
+    const roh = this.zuletzt ? jetzt - this.zuletzt : 16, pause = p.abstand?.() ?? 0;
+    if (this.zuletzt && roh < pause - 4) return this.anstoss();
     const dt = Math.min(roh / 1000, 0.05);
     this.uhr += dt;
     uZeit.value = this.uhr;
@@ -177,7 +180,7 @@ export class Buehne {
     this.zeichne();
     if (weiter) {
       this.zuletzt = jetzt;
-      this.passeAn(roh);
+      if (!pause) this.passeAn(roh);
       this.anstoss();
     } else {
       this.zuletzt = 0;

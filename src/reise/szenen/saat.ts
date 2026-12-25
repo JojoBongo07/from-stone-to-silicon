@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import { zufall, zwischen } from '../../core/zufall.ts';
 import { figur } from '../../three/figuren.ts';
 import { Bau, dreh, kasten, quader, rohr, tuch, type V3 } from '../../three/kit.ts';
-import { Gelaende, LAUB, gras, huegel, laubbaum, rauch, stab, stufe } from '../../three/landschaft.ts';
+import { Gelaende, LAUB, gras, huegel, laubbaum, rauch, stab, stufe, randStoff } from '../../three/landschaft.ts';
 import { stoff } from '../../three/stoff.ts';
 import { tier } from '../../three/tiere.ts';
-import { randStoff, type Szenenbau } from '../welt.ts';
+import type { Szenenbau } from '../welt.ts';
 
 /** Morgen in Çatalhöyük: Häuser Wand an Wand, Einstieg durchs Dach, davor die Felder. */
 const bau: Szenenbau = (u) => {
