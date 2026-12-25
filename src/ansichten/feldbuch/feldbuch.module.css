@@ -1,0 +1,211 @@
+.oben {
+  padding: clamp(2rem, 4.5vw, 4rem) clamp(var(--a4), 2.2vw, var(--a6)) var(--a5);
+}
+.oben header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 36rem);
+  align-items: end;
+  gap: var(--a3) clamp(2rem, 6vw, 7rem);
+}
+.oben h1 {
+  font-size: var(--g6);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.mosaik {
+  margin-top: clamp(1.5rem, 3vw, 2.75rem);
+}
+.mosaik svg {
+  display: block;
+  cursor: pointer;
+}
+.mosaik path {
+  stroke: var(--bg);
+  stroke-width: 1.6;
+  transition: fill 600ms var(--bremse);
+}
+.mosaik path[data-rand] {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.mosaik path[data-rand='an'] {
+  stroke: #fff;
+  stroke-width: 3.5;
+}
+.mosaik ol {
+  display: grid;
+  grid-template-columns: repeat(17, minmax(0, 1fr));
+  margin-top: var(--a2);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.mosaik li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mosaik figcaption {
+  min-height: 2.75rem;
+  padding-top: var(--a3);
+  color: var(--fg-2);
+}
+.mosaik figcaption a {
+  color: var(--fg);
+}
+.unten {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--a6) clamp(2rem, 6vw, 7rem);
+  padding: clamp(1.5rem, 3.5vw, 3.5rem) clamp(var(--a4), 2.2vw, var(--a6)) var(--a8);
+}
+.unten > div {
+  display: grid;
+  align-content: start;
+  gap: var(--a7);
+}
+.unten h2 {
+  font-size: var(--g3);
+  margin-bottom: var(--a3);
+}
+.weiter li {
+  border-top: 1px solid var(--linie);
+}
+.weiter li:last-child {
+  border-bottom: 1px solid var(--linie);
+}
+.weiter a {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.125rem var(--a3);
+  padding: var(--a3) 0;
+  text-decoration: none;
+}
+.weiter a > * {
+  grid-column: 2;
+}
+.weiter a > svg {
+  grid-area: 1 / 1 / span 3 / 2;
+  color: var(--zeit);
+  margin-top: 0.125rem;
+}
+.weiter strong {
+  font-size: var(--g2);
+  line-height: 1.2;
+}
+.weiter a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.weiter small {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.zeilen li {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  border-top: 1px solid var(--linie);
+}
+.zeilen li:last-child {
+  border-bottom: 1px solid var(--linie);
+}
+.zeilen a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  min-width: 0;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+.zeilen a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.zeilen strong {
+  font-weight: 560;
+}
+.zeilen small {
+  flex: none;
+  white-space: nowrap;
+  margin-left: auto;
+  font-size: var(--g-1);
+  color: var(--fg-2);
+  text-align: right;
+}
+.versuche a > span {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.versuche i {
+  width: 0.75rem;
+  height: 0.875rem;
+  box-shadow: inset 0 0 0 1.5px var(--linie);
+  clip-path: polygon(0 0, 60% 0, 100% 30%, 100% 100%, 0 100%);
+  background: var(--feld-2);
+}
+.versuche i[data-an] {
+  background: var(--zeit);
+  box-shadow: none;
+}
+.reise {
+  display: grid;
+  grid-template-columns: repeat(17, minmax(0, 1fr));
+  gap: 3px;
+}
+.reise a {
+  display: block;
+  height: 2.75rem;
+  background: var(--feld-2);
+  box-shadow: inset 0 0 0 1.5px var(--linie);
+  clip-path: polygon(0 0, 60% 0, 100% 18%, 100% 100%, 0 100%);
+}
+.reise a[data-an] {
+  background: var(--zeit);
+  box-shadow: none;
+}
+.reise a:hover {
+  filter: brightness(0.88);
+}
+.notizen li + li {
+  margin-top: var(--a4);
+}
+.notizen h3 {
+  font-size: var(--g1);
+  margin-bottom: var(--a1);
+}
+.notizen textarea {
+  width: 100%;
+  min-height: 5rem;
+  field-sizing: content;
+  resize: vertical;
+}
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a2);
+  margin-top: var(--a4);
+}
+.abstand {
+  margin-top: var(--a3);
+}
+@media (max-width: 63.99rem) {
+  .unten {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 47.99rem) {
+  .oben header {
+    grid-template-columns: 1fr;
+  }
+  .mosaik figcaption {
+    position: sticky;
+    bottom: var(--fuss-h);
+    padding: var(--a3) 0;
+    background: var(--bg);
+  }
+}

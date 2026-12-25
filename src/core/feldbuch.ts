@@ -69,6 +69,21 @@ export function pruefeFeldbuch(raw: unknown): FeldbuchDaten | null {
   };
 }
 
+/** Zwei Feldbücher vereinen. Einstellungen und Reihenfolge kommen vom ersten; bei zwei Notizen bleiben beide. */
+export function vereine(a: FeldbuchDaten, b: FeldbuchDaten): FeldbuchDaten {
+  const beide = (x: string[], y: string[]): string[] => [...new Set([...x, ...y])];
+  const gelesen = { ...b.gelesen };
+  for (const [k, v] of Object.entries(a.gelesen)) gelesen[k] = Math.min(v, gelesen[k] ?? v);
+  const notizen = { ...a.notizen };
+  for (const [k, v] of Object.entries(b.notizen)) {
+    const n = notizen[k];
+    notizen[k] = !n || v.includes(n) ? v : n.includes(v) ? n : `${n}\n\n${v}`.slice(0, 5000);
+  }
+  const labore: Record<string, string[]> = {};
+  for (const k of beide(Object.keys(a.labore), Object.keys(b.labore))) labore[k] = beide(a.labore[k] ?? [], b.labore[k] ?? []);
+  return { version: 1, stationen: beide(a.stationen, b.stationen), gelesen, gemerkt: beide(a.gemerkt, b.gemerkt), notizen, labore, pfade: beide(a.pfade, b.pfade), einstellungen: a.einstellungen };
+}
+
 interface FeldbuchStore extends FeldbuchDaten {
   besuche(station: string): void;
   lies(tech: string): void;

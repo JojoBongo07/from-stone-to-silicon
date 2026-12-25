@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SCHMAL, useMedien } from '../../app/umwelt.ts';
 import { tech } from '../../content/data.ts';
+import { speichereDatei } from '../../core/datei.ts';
 import { href } from '../../core/router.ts';
 import { zahl } from '../../core/time.ts';
 import { archivId, juengste } from '../../tal/auskunft.ts';
@@ -64,11 +65,7 @@ function Tafel({ sp }: { sp: Partie }) {
     inhalt.current?.scrollTo({ top: 0 });
   };
   const sichern = (): void => {
-    const u = URL.createObjectURL(new Blob([JSON.stringify(sp.stand)], { type: 'application/json' })), l = document.createElement('a');
-    l.href = u;
-    l.download = `tal-${z.welt}-generation-${z.runde}.json`;
-    l.click();
-    setTimeout(() => URL.revokeObjectURL(u), 1000);
+    speichereDatei(`tal-${z.welt}-generation-${z.runde}.json`, JSON.stringify(sp.stand));
     melde(ui.gesichert, 'sichern');
   };
   const reifeIdeen = Object.keys(z.ideen).length;

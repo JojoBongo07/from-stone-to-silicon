@@ -1,0 +1,488 @@
+.ansicht {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(22rem, 25vw);
+  height: calc(100dvh - var(--kopf-h) - var(--fuss-h));
+}
+.buehne {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Weltkarte ----------------------------------------------------------------------------------------- */
+.welt {
+  position: absolute;
+  inset: 0;
+}
+.welt canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.welt canvas:active {
+  cursor: grabbing;
+}
+.welt canvas:focus-visible {
+  outline: 2px solid var(--fokus);
+  outline-offset: -4px;
+}
+.zoom {
+  position: absolute;
+  top: var(--a3);
+  right: var(--a3);
+  display: grid;
+  background: rgb(18 22 26 / 0.7);
+}
+.jahr {
+  position: absolute;
+  top: var(--a4);
+  left: clamp(var(--a4), 2.2vw, var(--a6));
+  display: grid;
+  gap: 0.25rem;
+  pointer-events: none;
+}
+.jahr strong {
+  font-size: clamp(2rem, 1rem + 2.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.jahr span {
+  color: var(--fg-2);
+}
+.buehne > .legende {
+  grid-row: 2;
+}
+.buehne > .streifen {
+  grid-row: 3;
+}
+
+/* Legende, zugleich Filter --------------------------------------------------------------------------- */
+.legende {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--a1);
+  padding: 0 clamp(var(--a3), 1.8vw, var(--a5)) var(--a2);
+}
+.legende button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 var(--a3) 0 var(--a2);
+  font-size: var(--g-1);
+  color: var(--fg);
+}
+.legende button:hover {
+  background: var(--feld);
+}
+.legende button[aria-pressed='false'] {
+  color: var(--fg-2);
+  text-decoration: line-through;
+}
+.legende button[aria-pressed='false'] svg {
+  opacity: 0.35;
+}
+.legende label {
+  margin-left: auto;
+}
+.legende select {
+  height: 2.25rem;
+  padding: 0 var(--a2);
+  border: 1px solid var(--linie);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--g-1);
+}
+
+/* Zeitstreifen ---------------------------------------------------------------------------------------- */
+.streifen {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--a2);
+  padding: 0 clamp(var(--a4), 2.2vw, var(--a6)) var(--a4) clamp(var(--a2), 1.2vw, var(--a4));
+}
+.kern {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.kern > svg {
+  display: block;
+  width: 100%;
+  height: 0.875rem;
+}
+.kern > svg path {
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-width: 1px;
+}
+.schliff {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+}
+.kern input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.kern > i {
+  position: absolute;
+  top: 0;
+  bottom: -0.375rem;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--fg);
+  box-shadow: 0 0 0 1.5px var(--bg);
+  pointer-events: none;
+}
+.kern > i::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 1rem;
+  height: 0.625rem;
+  margin-left: -0.5rem;
+  background: var(--fg);
+  clip-path: polygon(50% 0, 100% 60%, 100% 100%, 0 100%, 0 60%);
+}
+.kern input:focus-visible ~ i {
+  box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 4px var(--fokus);
+}
+
+/* Regionen im Vergleich ------------------------------------------------------------------------------- */
+.regionen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: clamp(5.5rem, 12vh, 8rem) clamp(var(--a4), 2.2vw, var(--a6)) var(--a4) calc(clamp(var(--a2), 1.2vw, var(--a4)) + 2.75rem + var(--a2));
+  overflow: hidden auto;
+}
+.regionen section {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 2.375rem;
+  border-top: 1px solid var(--linie);
+}
+.regionen h3 {
+  font-size: var(--g-1);
+  font-weight: 520;
+  line-height: 1.35;
+  padding-top: 2px;
+}
+.regionen h3 small {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--fg-2);
+}
+.zeile {
+  position: relative;
+  flex: 1;
+  min-height: 1rem;
+  cursor: pointer;
+}
+.zeile > i {
+  position: absolute;
+  bottom: 1px;
+  width: 3px;
+  margin-left: -1.5px;
+}
+.zeile > i[data-aus] {
+  opacity: 0.14;
+}
+.zeile > i[data-wahl] {
+  z-index: 1;
+  outline: 2px solid var(--fg);
+}
+.fahne {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 0.375rem);
+  padding: 0.125rem 0.5rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: var(--g-1);
+  font-weight: 560;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.fahneLinks {
+  translate: -100% 0;
+}
+.lot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--fg);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Tafel -------------------------------------------------------------------------------------------------- */
+.tafel {
+  min-width: 0;
+  padding: var(--a5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.tafel h2 {
+  font-size: var(--g1);
+  margin-bottom: var(--a2);
+}
+.tafel > section {
+  margin-top: var(--a5);
+}
+.kopf {
+  display: grid;
+  justify-items: start;
+  gap: var(--a3);
+}
+.kopf h1 {
+  font-size: var(--g5);
+}
+.zurueck {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2rem;
+  margin-left: -0.25rem;
+  font-size: var(--g-1);
+  text-decoration: none;
+}
+.zurueck:hover {
+  text-decoration: underline;
+}
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a2);
+}
+.fund {
+  position: relative;
+  padding: var(--a4);
+  background: var(--feld-2);
+  clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 0 100%);
+}
+.fund > button {
+  position: absolute;
+  top: var(--a2);
+  right: 1.25rem;
+}
+.fund h2 {
+  padding-right: 3.5rem;
+}
+.fund article + article {
+  margin-top: var(--a4);
+  padding-top: var(--a3);
+  border-top: 1px solid var(--linie);
+}
+.fund h3 {
+  font-size: var(--g2);
+  line-height: 1.2;
+  padding-right: 3rem;
+}
+.fund h3 a {
+  text-decoration: none;
+}
+.fund h3 a:hover {
+  text-decoration: underline;
+}
+.angabe {
+  margin: var(--a1) 0 var(--a2);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.angabe svg {
+  display: inline-block;
+  color: var(--zeit);
+  vertical-align: -2px;
+}
+.leise {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.mehr {
+  display: inline-block;
+  margin-top: var(--a3);
+  font-weight: 560;
+  font-size: var(--g-1);
+}
+.gerade ol {
+  border-bottom: 1px solid var(--linie);
+}
+.gerade button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: var(--a2);
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--linie);
+  text-align: left;
+  font-size: var(--g-1);
+  line-height: 1.35;
+}
+.gerade button:hover {
+  background: var(--feld-2);
+}
+.gerade button[aria-pressed='true'] {
+  background: var(--feld);
+}
+.gerade svg {
+  color: var(--zeit);
+  align-self: center;
+}
+.gerade strong {
+  font-size: var(--g0);
+  font-weight: 560;
+  margin-right: 0.25rem;
+}
+.gerade span {
+  color: var(--fg-2);
+}
+.gerade strong {
+  color: var(--fg);
+}
+.gerade small {
+  font-size: inherit;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.wegwahl p {
+  margin-top: var(--a3);
+  font-size: var(--g-1);
+}
+.stationen li {
+  padding: var(--a3) 0;
+  border-top: 1px solid var(--linie);
+  transition: opacity 300ms;
+}
+.stationen li[data-kommt] {
+  opacity: 0.45;
+}
+.stationen button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--a3);
+  width: 100%;
+  min-height: 2.75rem;
+  text-align: left;
+}
+.stationen button > i {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: #12161a;
+  color: var(--farbe);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--g-1);
+  clip-path: polygon(0 0, 65% 0, 100% 35%, 100% 100%, 0 100%);
+}
+.stationen button[aria-pressed='true'] strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.stationen strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.stationen small {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.stationen .lese {
+  margin-top: var(--a1);
+}
+.hinweis {
+  display: grid;
+  gap: var(--a2);
+  margin-top: var(--a5);
+  padding-top: var(--a3);
+  border-top: 1px solid var(--linie);
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+
+/* Kleine und hochkante Schirme: Karte oben, Tafel darunter ------------------------------------------------ */
+@media (max-width: 47.99rem), (orientation: portrait) {
+  .ansicht {
+    grid-template: 52% minmax(0, 1fr) / minmax(0, 1fr);
+  }
+}
+@media (max-width: 47.99rem) {
+  .ansicht {
+    grid-template-rows: 54% minmax(0, 1fr);
+  }
+  .zoom {
+    top: var(--a1);
+    right: var(--a1);
+    grid-auto-flow: column;
+    background: none;
+  }
+  .jahr {
+    top: var(--a3);
+  }
+  .legende {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 var(--a2);
+  }
+  .legende button {
+    flex: none;
+    padding: 0 var(--a2);
+    min-height: 2.5rem;
+  }
+  .legende label {
+    margin-left: 0;
+  }
+  .streifen {
+    padding: 0 var(--a4) var(--a3) var(--a1);
+    gap: 0;
+  }
+  .schliff {
+    height: 1.75rem;
+  }
+  .regionen {
+    margin: 4.75rem var(--a4) var(--a2) calc(var(--a1) + 2.75rem);
+  }
+  .tafel {
+    padding: var(--a4);
+  }
+  .kopf h1 {
+    font-size: var(--g4);
+  }
+}
+@media (max-height: 30rem) and (orientation: landscape) {
+  .ansicht {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 20rem;
+  }
+  .legende {
+    display: none;
+  }
+}
