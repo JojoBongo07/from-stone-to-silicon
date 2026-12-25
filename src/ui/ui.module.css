@@ -284,8 +284,17 @@
   transform: translateX(-50%);
   display: grid;
   gap: var(--a2);
-  width: min(28rem, calc(100vw - 2rem));
+  justify-items: center;
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 2rem));
   pointer-events: none;
+}
+/* Auf schmalen Schirmen unten, damit oben der Tisch frei bleibt */
+@media (max-width: 47.99rem) {
+  .meldungen {
+    top: auto;
+    bottom: calc(var(--fuss-h) + var(--a3) + env(safe-area-inset-bottom, 0px));
+  }
 }
 .meldung {
   display: flex;

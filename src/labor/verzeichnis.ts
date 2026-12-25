@@ -6,7 +6,7 @@ export const GRUPPEN: Record<Versuchsgruppe, string> = {
   hand: 'Stein, Holz, Faser',
   erde: 'Feuer, Erz, Wasser',
   kraft: 'Kraft und Getriebe',
-  strom: 'Strom',
+  strom: 'Strom und Licht',
   zeichen: 'Zeichen und Rechnen',
 };
 
@@ -190,6 +190,26 @@ export const LABORE: LaborEintrag[] = [
     tech: ['kupferverhuettung', 'eisen', 'eisen-afrika', 'gusseisen', 'kokshochofen'],
     aufgaben: ['kupfer', 'wind', 'luppe', 'guss'],
     laden: () => import('./versuche/ofen.tsx'),
+  },
+  {
+    id: 'linsen',
+    titel: 'Linsen und Licht',
+    frage: 'Wie holt gebogenes Glas das Ferne und das Winzige heran?',
+    gruppe: 'strom',
+    epoche: 'mass',
+    tech: ['brille', 'fernrohr', 'mikroskop', 'optik'],
+    aufgaben: ['lesen', 'aufrecht', 'monde', 'staebchen'],
+    laden: () => import('./versuche/linsen.tsx'),
+  },
+  {
+    id: 'rakete',
+    titel: 'Der Weg in den Umlauf',
+    frage: 'Warum fällt ein Satellit nicht herunter?',
+    gruppe: 'kraft',
+    epoche: 'orbit',
+    tech: ['satellit', 'fluessigrakete', 'gravitation', 'raumflug', 'wiederverwendbare-rakete', 'mondlandung'],
+    aufgaben: ['kugel', 'raum', 'sputnik', 'wostok'],
+    laden: () => import('./versuche/rakete.tsx'),
   },
 ];
 

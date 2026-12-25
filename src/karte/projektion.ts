@@ -25,6 +25,13 @@ export interface Kartenpfade {
 }
 let pfade: Promise<Kartenpfade> | undefined;
 
+/** Nur die Landflächen, für andere Projektionen */
+export const ladeLand = (): Promise<GeoPermissibleObjects> =>
+  import('world-atlas/land-110m.json').then((m) => {
+    const topo = (m.default ?? m) as unknown as Topology;
+    return feature(topo, topo.objects.land!) as GeoPermissibleObjects;
+  });
+
 export function ladeKarte(): Promise<Kartenpfade> {
   pfade ??= import('world-atlas/land-110m.json').then((m) => {
     const topo = (m.default ?? m) as unknown as Topology;

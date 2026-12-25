@@ -252,7 +252,7 @@
   typ: institution
   autoren: "NASA History Office"
   titel: "Sputnik and the Dawn of the Space Age"
-  url: https://history.nasa.gov/sputnik/
+  url: https://www.nasa.gov/history/sputnik/index.html
 - id: nasa-apollo11
   typ: institution
   autoren: "NASA"
@@ -368,3 +368,29 @@
   autoren: "Computer History Museum"
   titel: "Development of Zone Refining (The Silicon Engine, 1951)"
   url: https://www.computerhistory.org/siliconengine/development-of-zone-refining/
+- id: galileo-projekt-fernrohr
+  typ: institution
+  autoren: "Van Helden, A.; The Galileo Project"
+  jahr: 1995
+  titel: "The Telescope"
+  in: "Rice University, Houston"
+  url: http://galileo.rice.edu/sci/instruments/telescope.html
+- id: fas-r7
+  typ: institution
+  autoren: "Federation of American Scientists"
+  jahr: 2000
+  titel: "R-7 / SS-6 Sapwood"
+  in: "Russia Nuclear Forces Guide"
+  url: https://nuke.fas.org/guide/russia/icbm/r-7.htm
+- id: virginia-newtons-berg
+  typ: institution
+  autoren: "Fowler, M."
+  titel: "Newton’s Mountain. Nach der Zeichnung in „A Treatise of the System of the World“"
+  in: "Galileo and Einstein, University of Virginia"
+  url: https://galileoandeinstein.phys.virginia.edu/more_stuff/Applets/NewtMtn/home.html
+- id: krebs-wostok
+  typ: nachschlagewerk
+  autoren: "Krebs, G. D."
+  titel: "Vostok (3K, 1–6)"
+  in: "Gunter’s Space Page"
+  url: https://space.skyrocket.de/doc_sdat/vostok-3k.htm

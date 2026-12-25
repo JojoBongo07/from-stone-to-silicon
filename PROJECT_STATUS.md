@@ -19,24 +19,23 @@ Pull Request ohne Auftrag.
 - **Fundament**: Vite, React, TypeScript, Three.js, Zustand; Inhaltspipeline YAML → geprüft → JSON
   (`npm run content`), Router, Speicher, Suche, Kopfzeile, Einstellungen, Fehlergrenze
 - **Startseite** mit Fragen als Einstieg
-- **Inhalte**: 278 Einträge, 789 Verbindungen, 737 Stationen, 693 Quellen, 17 Epochen, Vergleiche, Pfade
+- **Inhalte**: 278 Einträge, 789 Verbindungen, 737 Stationen, 702 Quellen, 17 Epochen, Vergleiche, Pfade
 - **Technologiebaum**: Anordnung je Epoche, Zoom, Filter, Suche, Pfade, Verbindung zwischen zwei Einträgen
 - **Archiv**: Liste, Filter, Schubladen, Artikelseiten
 - **Reise**: Bohrkern, Zeitleiste, Tafel mit Weltkarte und Vergleich; alle 17 Schauplätze in
   `src/reise/szenen/` (Bauteile in `teile.ts`, Figuren und Landschaft in `src/three/`)
 - **Karte, Feldbuch, Quellen, Über**: fertig, jeweils groß und auf dem Telefon angesehen
-- **Werkstatt**: Rahmen, 2D-Fläche, Kurven, Werkbank und 16 Experimente: steinschlagen, steinaxt,
-  materialvergleich, flaschenzug, bewaesserung, dampfmaschine, generator, elektromotor, verbrennungsmotor,
-  druckpresse, stromkreis, logik, prozessor, smartphone, rohstoffe, lithografie. Damit sind alle im Auftrag
-  verlangten Experimente da
+- **Werkstatt**: Rahmen, 2D-Fläche, Kurven, Werkbank und 20 Experimente: steinschlagen, steinaxt,
+  materialvergleich, flaschenzug, bewaesserung, ofen, linsen, rakete, dampfmaschine, generator, elektromotor,
+  verbrennungsmotor, druckpresse, stromkreis, logik, prozessor, pakete, smartphone, rohstoffe, lithografie. Damit
+  sind alle im Auftrag verlangten Experimente da und alle, auf die eine Epoche verweist
 - **Das Tal** (Simulationsspiel): Rechenkern `src/tal/` (88 Fertigkeiten, 22 Bauten, 28 Ereignisse, 4 Täler,
   Berater, Spielstände mit Ausfuhr und Einlesen), Oberfläche `src/ansichten/tal/`, 3D-Tal `src/tal/land/`
 - 11 Exponate mit Vorschaubildern
 
 ## Offen
 
-- Werkstatt, eigene Ergänzungen: feuer, seil, weben, bogen, ofen, linsen, uhr, fluegel, umlaufbahn, pakete,
-  gps, neuron, sprachmodell, impfung, schrift, telegraf. Am Ende müssen alle `labor:`-Verweise in den
+- Werkstatt, eigene Ergänzungen: feuer, seil, weben, bogen, uhr, fluegel, gps, neuron, sprachmodell, impfung, schrift, telegraf. Am Ende müssen alle `labor:`-Verweise in den
   Inhalten existieren oder entfernt werden:
   `LABOR_VOLLSTAENDIG=1 npx vitest run tests/unit/labor-verzeichnis.test.ts`
 - In der Szene `feuer` fehlt noch der Speer als Fundstück
@@ -46,12 +45,10 @@ Pull Request ohne Auftrag.
 
 ## Nächste konkrete Schritte
 
-1. Vier Experimente, auf die die Epochen verweisen: `ofen` (erz, eisen), `linsen` (wege, mass), `rakete`
-   (orbit), `pakete` (netz)
-2. Exponate je Epoche in `src/exponate/<epoche>.ts` (11 von 278 da); danach `npm run thumbs`. Bis dahin zeigt
+1. Exponate je Epoche in `src/exponate/<epoche>.ts` (11 von 278 da); danach `npm run thumbs`. Bis dahin zeigt
    ein Artikel ohne Exponat links eine leere dunkle Fläche: braucht ein gutes Ersatzbild
-3. Weitere eigene Experimente, dann übrige `labor:`-Verweise umhängen oder entfernen
-4. Prüfzyklen, E2E, Dokumentation, Einzeldatei-Fassung (`npm run build:single`)
+2. Weitere eigene Experimente, dann übrige `labor:`-Verweise umhängen oder entfernen
+3. Prüfzyklen, E2E, Dokumentation, Einzeldatei-Fassung (`npm run build:single`)
 
 ### Werkzeuge zum Ansehen
 
@@ -79,16 +76,16 @@ Pull Request ohne Auftrag.
 
 - `npm run content`: fehlerfrei
 - `npx tsc --noEmit`: fehlerfrei
-- `npx vitest run`: 131 Tests in 13 Dateien bestanden
+- `npx vitest run`: 173 Tests in 19 Dateien bestanden
 - Das Tal über die Oberfläche gespielt: Desktop 24 und Telefon 14 Schritte mit Rat, Ideen, Bauten und
   Ereignissen, danach Spielstand ausgeführt, eingelesen und gelöscht; kaputte Datei wird abgewiesen. Alle vier
   Täler in früher und später Zeit angesehen, Tag und Nacht in mittlerer Qualität. Berater durch alle Täler
   gerechnet (12 Zufallswerte je Tal): Chip im Mittel nach 135 bis 149 Generationen, keine Gemeinschaft erlischt
 - Alle 17 Schauplätze in der echten Reise-Ansicht bei 1440 × 900 und 390 × 844 angesehen, ohne Fehler in der
   Konsole. Höchste Last: Highland Park mit rund 360 Zeichenaufrufen und 660 000 Dreiecken
-- `npm run sources:verify`: 693 von 693 Quellen ohne Beanstandung
-- Sichtprüfung per Browser-Automatisierung: Start, Baum, Archiv, Artikel, Reise (Desktop), 16 Experimente.
-  Mit echten Klicks durchgespielt sind alle Aufgaben von bewaesserung und materialvergleich sowie schneide und
+- `npm run sources:verify`: 693 von 693 Quellen ohne Beanstandung (danach neun dazugekommen, einzeln geprüft)
+- Sichtprüfung per Browser-Automatisierung: Start, Baum, Archiv, Artikel, Reise (Desktop), 20 Experimente.
+  Mit echten Klicks durchgespielt sind alle Aufgaben von bewaesserung, materialvergleich, pakete, ofen, linsen und rakete sowie schneide und
   vergleich im Steinbeil. Noch nicht über die Oberfläche gelöst: generator, elektromotor, dampfmaschine,
   druckpresse (satz, auflage), stromkreis (reihe), logik, prozessor (zaehler, malnehmen), smartphone (akku),
   rohstoffe (weg), steinaxt (stiel). Die Rechenmodelle dahinter sind getestet
