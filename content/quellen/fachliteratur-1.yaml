@@ -1,0 +1,847 @@
+- id: harmand-2015
+  typ: artikel
+  autoren: "Harmand, S.; Lewis, J. E.; Feibel, C. S. u. a."
+  jahr: 2015
+  titel: "3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya"
+  in: "Nature 521(7552), 310-315"
+  doi: 10.1038/nature14464
+- id: archer-2020
+  typ: artikel
+  autoren: "Archer, W.; Aldeias, V.; McPherron, S. P."
+  jahr: 2020
+  titel: "What is ‘in situ’? A reply to Harmand et al. (2015)"
+  in: "Journal of Human Evolution 142, 102740"
+  doi: 10.1016/j.jhevol.2020.102740
+- id: semaw-1997
+  typ: artikel
+  autoren: "Semaw, S.; Renne, P.; Harris, J. W. K. u. a."
+  jahr: 1997
+  titel: "2.5-million-year-old stone tools from Gona, Ethiopia"
+  in: "Nature 385(6614), 333-336"
+  doi: 10.1038/385333a0
+- id: braun-2019
+  typ: artikel
+  autoren: "Braun, D. R.; Aldeias, V.; Archer, W. u. a."
+  jahr: 2019
+  titel: "Earliest known Oldowan artifacts at >2.58 Ma from Ledi-Geraru, Ethiopia, highlight early technological diversity"
+  in: "Proceedings of the National Academy of Sciences 116(24), 11712-11717"
+  doi: 10.1073/pnas.1820177116
+- id: plummer-2023
+  typ: artikel
+  autoren: "Plummer, T. W.; Oliver, J. S.; Finestone, E. M. u. a."
+  jahr: 2023
+  titel: "Expanded geographic distribution and dietary strategies of the earliest Oldowan hominins and Paranthropus"
+  in: "Science 379(6632), 561-566"
+  doi: 10.1126/science.abo7452
+- id: braun-2025
+  typ: artikel
+  autoren: "Braun, D. R.; Palcu Rolier, D. V.; Advokaat, E. L. u. a."
+  jahr: 2025
+  titel: "Early Oldowan technology thrived during Pliocene environmental change in the Turkana Basin, Kenya"
+  in: "Nature Communications 16(1), 9401"
+  doi: 10.1038/s41467-025-64244-x
+- id: torre-2025
+  typ: artikel
+  autoren: "de la Torre, I.; Doyon, L.; Benito-Calvo, A. u. a."
+  jahr: 2025
+  titel: "Systematic bone tool production at 1.5 million years ago"
+  in: "Nature 640(8057), 130-134"
+  doi: 10.1038/s41586-025-08652-5
+- id: lepre-2011
+  typ: artikel
+  autoren: "Lepre, C. J.; Roche, H.; Kent, D. V. u. a."
+  jahr: 2011
+  titel: "An earlier origin for the Acheulian"
+  in: "Nature 477(7362), 82-85"
+  doi: 10.1038/nature10372
+- id: beyene-2013
+  typ: artikel
+  autoren: "Beyene, Y.; Katoh, S.; WoldeGabriel, G. u. a."
+  jahr: 2013
+  titel: "The characteristics and chronology of the earliest Acheulean at Konso, Ethiopia"
+  in: "Proceedings of the National Academy of Sciences 110(5), 1584-1591"
+  doi: 10.1073/pnas.1221285110
+- id: berna-2012
+  typ: artikel
+  autoren: "Berna, F.; Goldberg, P.; Horwitz, L. K. u. a."
+  jahr: 2012
+  titel: "Microstratigraphic evidence of in situ fire in the Acheulean strata of Wonderwerk Cave, Northern Cape province, South Africa"
+  in: "Proceedings of the National Academy of Sciences 109(20)"
+  doi: 10.1073/pnas.1117620109
+- id: goren-inbar-2004
+  typ: artikel
+  autoren: "Goren-Inbar, N.; Alperson, N.; Kislev, M. E. u. a."
+  jahr: 2004
+  titel: "Evidence of Hominin Control of Fire at Gesher Benot Ya`aqov, Israel"
+  in: "Science 304(5671), 725-727"
+  doi: 10.1126/science.1095443
+- id: davis-2025
+  typ: artikel
+  autoren: "Davis, R.; Hatch, M.; Hoare, S. u. a."
+  jahr: 2025
+  titel: "Earliest evidence of making fire"
+  in: "Nature 649(8097), 631-637"
+  doi: 10.1038/s41586-025-09855-6
+- id: zohar-2022
+  typ: artikel
+  autoren: "Zohar, I.; Alperson-Afil, N.; Goren-Inbar, N. u. a."
+  jahr: 2022
+  titel: "Evidence for the cooking of fish 780,000 years ago at Gesher Benot Ya’aqov, Israel"
+  in: "Nature Ecology & Evolution 6(12), 2016-2028"
+  doi: 10.1038/s41559-022-01910-z
+- id: thieme-1997
+  typ: artikel
+  autoren: "Thieme, H."
+  jahr: 1997
+  titel: "Lower Palaeolithic hunting spears from Germany"
+  in: "Nature 385(6619), 807-810"
+  doi: 10.1038/385807a0
+- id: hutson-2025
+  typ: artikel
+  autoren: "Hutson, J. M.; Bittmann, F.; Fischer, P. u. a."
+  jahr: 2025
+  titel: "Revised age for Schöningen hunting spears indicates intensification of Neanderthal cooperative behavior around 200,000 years ago"
+  in: "Science Advances 11(19), eadv0752"
+  doi: 10.1126/sciadv.adv0752
+- id: barham-2023
+  typ: artikel
+  autoren: "Barham, L.; Duller, G. A. T.; Candy, I. u. a."
+  jahr: 2023
+  titel: "Evidence for the earliest structural use of wood at least 476,000 years ago"
+  in: "Nature 622(7981), 107-111"
+  doi: 10.1038/s41586-023-06557-9
+- id: adler-2014
+  typ: artikel
+  autoren: "Adler, D. S.; Wilkinson, K. N.; Blockley, S. u. a."
+  jahr: 2014
+  titel: "Early Levallois technology and the Lower to Middle Paleolithic transition in the Southern Caucasus"
+  in: "Science 345(6204), 1609-1613"
+  doi: 10.1126/science.1256484
+- id: mazza-2006
+  typ: artikel
+  autoren: "Mazza, P. P. A.; Martini, F.; Sala, B. u. a."
+  jahr: 2006
+  titel: "A new Palaeolithic discovery: tar-hafted stone tools in a European Mid-Pleistocene bone-bearing bed"
+  in: "Journal of Archaeological Science 33(9), 1310-1318"
+  doi: 10.1016/j.jas.2006.01.006
+- id: niekus-2019
+  typ: artikel
+  autoren: "Niekus, M. J. L. T.; Kozowyk, P. R. B.; Langejans, G. H. J. u. a."
+  jahr: 2019
+  titel: "Middle Paleolithic complex technology and a Neandertal tar-backed tool from the Dutch North Sea"
+  in: "Proceedings of the National Academy of Sciences 116(44), 22081-22087"
+  doi: 10.1073/pnas.1907828116
+- id: schmidt-2019
+  typ: artikel
+  autoren: "Schmidt, P.; Blessing, M.; Rageot, M. u. a."
+  jahr: 2019
+  titel: "Birch tar production does not prove Neanderthal behavioral complexity"
+  in: "Proceedings of the National Academy of Sciences 116(36), 17707-17711"
+  doi: 10.1073/pnas.1911137116
+- id: schmidt-2023
+  typ: artikel
+  autoren: "Schmidt, P.; Koch, T. J.; Blessing, M. A. u. a."
+  jahr: 2023
+  titel: "Production method of the Königsaue birch tar documents cumulative culture in Neanderthals"
+  in: "Archaeological and Anthropological Sciences 15(6), 84"
+  doi: 10.1007/s12520-023-01789-2
+- id: wilkins-2012
+  typ: artikel
+  autoren: "Wilkins, J.; Schoville, B. J.; Brown, K. S.; Chazan, M."
+  jahr: 2012
+  titel: "Evidence for Early Hafted Hunting Technology"
+  in: "Science 338(6109), 942-946"
+  doi: 10.1126/science.1227608
+- id: henshilwood-2011
+  typ: artikel
+  autoren: "Henshilwood, C. S.; d’Errico, F.; van Niekerk, K. L. u. a."
+  jahr: 2011
+  titel: "A 100,000-Year-Old Ochre-Processing Workshop at Blombos Cave, South Africa"
+  in: "Science 334(6053), 219-222"
+  doi: 10.1126/science.1211535
+- id: toups-2010
+  typ: artikel
+  autoren: "Toups, M. A.; Kitchen, A.; Light, J. E.; Reed, D. L."
+  jahr: 2010
+  titel: "Origin of Clothing Lice Indicates Early Clothing Use by Anatomically Modern Humans in Africa"
+  in: "Molecular Biology and Evolution 28(1), 29-32"
+  doi: 10.1093/molbev/msq234
+- id: hallett-2021
+  typ: artikel
+  autoren: "Hallett, E. Y.; Marean, C. W.; Steele, T. E. u. a."
+  jahr: 2021
+  titel: "A worked bone assemblage from 120,000–90,000 year old deposits at Contrebandiers Cave, Atlantic Coast, Morocco"
+  in: "iScience 24(9), 102988"
+  doi: 10.1016/j.isci.2021.102988
+- id: hardy-2020
+  typ: artikel
+  autoren: "Hardy, B. L.; Moncel, M. H.; Kerfant, C. u. a."
+  jahr: 2020
+  titel: "Direct evidence of Neanderthal fibre technology and its cognitive and behavioral implications"
+  in: "Scientific Reports 10(1), 4889"
+  doi: 10.1038/s41598-020-61839-w
+- id: derrico-2018
+  typ: artikel
+  autoren: "d’Errico, F.; Doyon, L.; Zhang, S. u. a."
+  jahr: 2018
+  titel: "The origin and evolution of sewing technologies in Eurasia and North America"
+  in: "Journal of Human Evolution 125, 71-86"
+  doi: 10.1016/j.jhevol.2018.10.004
+- id: sehasseh-2021
+  typ: artikel
+  autoren: "Sehasseh, E. M.; Fernandez, P.; Kuhn, S. u. a."
+  jahr: 2021
+  titel: "Early Middle Stone Age personal ornaments from Bizmoune Cave, Essaouira, Morocco"
+  in: "Science Advances 7(39), eabi8620"
+  doi: 10.1126/sciadv.abi8620
+- id: brown-2012
+  typ: artikel
+  autoren: "Brown, K. S.; Marean, C. W.; Jacobs, Z. u. a."
+  jahr: 2012
+  titel: "An early and enduring advanced technology originating 71,000 years ago in South Africa"
+  in: "Nature 491(7425), 590-593"
+  doi: 10.1038/nature11660
+- id: lombard-2010
+  typ: artikel
+  autoren: "Lombard, M.; Phillipson, L."
+  jahr: 2010
+  titel: "Indications of bow and stone-tipped arrow use 64 000 years ago in KwaZulu-Natal, South Africa"
+  in: "Antiquity 84(325), 635-648"
+  doi: 10.1017/s0003598x00100134
+- id: metz-2023
+  typ: artikel
+  autoren: "Metz, L.; Lewis, J. E.; Slimak, L."
+  jahr: 2023
+  titel: "Bow-and-arrow, technology of the first modern humans in Europe 54,000 years ago at Mandrin, France"
+  in: "Science Advances 9(8), eadd4675"
+  doi: 10.1126/sciadv.add4675
+- id: isaksson-2026
+  typ: artikel
+  autoren: "Isaksson, S.; Högberg, A.; Lombard, M."
+  jahr: 2026
+  titel: "Direct evidence for poison use on microlithic arrowheads in Southern Africa at 60,000 years ago"
+  in: "Science Advances 12(2), eadz3281"
+  doi: 10.1126/sciadv.adz3281
+- id: clarkson-2017
+  typ: artikel
+  autoren: "Clarkson, C.; Jacobs, Z.; Marwick, B. u. a."
+  jahr: 2017
+  titel: "Human occupation of northern Australia by 65,000 years ago"
+  in: "Nature 547(7663), 306-310"
+  doi: 10.1038/nature22968
+- id: hiscock-2016
+  typ: artikel
+  autoren: "Hiscock, P.; O’Connor, S.; Balme, J.; Maloney, T."
+  jahr: 2016
+  titel: "World’s earliest ground-edge axe production coincides with human colonisation of Australia"
+  in: "Australian Archaeology 82(1), 2-11"
+  doi: 10.1080/03122417.2016.1164379
+- id: oktaviana-2026
+  typ: artikel
+  autoren: "Oktaviana, A. A.; Joannes-Boyau, R.; Hakim, B. u. a."
+  jahr: 2026
+  titel: "Rock art from at least 67,800 years ago in Sulawesi"
+  in: "Nature 650(8102), 652-656"
+  doi: 10.1038/s41586-025-09968-y
+- id: conard-2009
+  typ: artikel
+  autoren: "Conard, N. J.; Malina, M.; Münzel, S. C."
+  jahr: 2009
+  titel: "New flutes document the earliest musical tradition in southwestern Germany"
+  in: "Nature 460(7256), 737-740"
+  doi: 10.1038/nature08169
+- id: fujita-2016
+  typ: artikel
+  autoren: "Fujita, M.; Yamasaki, S.; Katagiri, C. u. a."
+  jahr: 2016
+  titel: "Advanced maritime adaptation in the western Pacific coastal region extends back to 35,000–30,000 years before present"
+  in: "Proceedings of the National Academy of Sciences 113(40), 11184-11189"
+  doi: 10.1073/pnas.1607857113
+- id: oconnor-2011
+  typ: artikel
+  autoren: "O’Connor, S.; Ono, R.; Clarkson, C."
+  jahr: 2011
+  titel: "Pelagic Fishing at 42,000 Years Before the Present and the Maritime Skills of Modern Humans"
+  in: "Science 334(6059), 1117-1121"
+  doi: 10.1126/science.1207703
+- id: wu-2012
+  typ: artikel
+  autoren: "Wu, X.; Zhang, C.; Goldberg, P. u. a."
+  jahr: 2012
+  titel: "Early Pottery at 20,000 Years Ago in Xianrendong Cave, China"
+  in: "Science 336(6089), 1696-1700"
+  doi: 10.1126/science.1218643
+- id: craig-2013
+  typ: artikel
+  autoren: "Craig, O. E.; Saul, H.; Lucquin, A. u. a."
+  jahr: 2013
+  titel: "Earliest evidence for the use of pottery"
+  in: "Nature 496(7445), 351-354"
+  doi: 10.1038/nature12109
+- id: vandiver-1989
+  typ: artikel
+  autoren: "Vandiver, P. B.; Soffer, O.; Klima, B.; Svoboda, J."
+  jahr: 1989
+  titel: "The Origins of Ceramic Technology at Dolni Věstonice, Czechoslovakia"
+  in: "Science 246(4933), 1002-1008"
+  doi: 10.1126/science.246.4933.1002
+- id: derrico-2012
+  typ: artikel
+  autoren: "d’Errico, F.; Backwell, L.; Villa, P. u. a."
+  jahr: 2012
+  titel: "Early evidence of San material culture represented by organic artifacts from Border Cave, South Africa"
+  in: "Proceedings of the National Academy of Sciences 109(33), 13214-13219"
+  doi: 10.1073/pnas.1204213109
+- id: janssens-2018
+  typ: artikel
+  autoren: "Janssens, L.; Giemsch, L.; Schmitz, R. u. a."
+  jahr: 2018
+  titel: "A new look at an old dog: Bonn-Oberkassel reconsidered"
+  in: "Journal of Archaeological Science 92, 126-138"
+  doi: 10.1016/j.jas.2018.01.004
+- id: kvavadze-2009
+  typ: artikel
+  autoren: "Kvavadze, E.; Bar-Yosef, O.; Belfer-Cohen, A. u. a."
+  jahr: 2009
+  titel: "30,000-Year-Old Wild Flax Fibers"
+  in: "Science 325(5946), 1359-1359"
+  doi: 10.1126/science.1175404
+- id: macdonald-2024
+  typ: artikel
+  autoren: "MacDonald, B. L.; Velliky, E. C.; Forrester, B. u. a."
+  jahr: 2024
+  titel: "Ochre communities of practice in Stone Age Eswatini"
+  in: "Nature Communications 15(1), 9201"
+  doi: 10.1038/s41467-024-53050-6
+- id: yashuv-2024
+  typ: artikel
+  autoren: "Yashuv, T.; Grosman, L."
+  jahr: 2024
+  titel: "12,000-year-old spindle whorls and the innovation of wheeled rotational technologies"
+  in: "PLOS ONE 19(11), e0312007"
+  doi: 10.1371/journal.pone.0312007
+- id: riehl-2013
+  typ: artikel
+  autoren: "Riehl, S.; Zeidi, M.; Conard, N. J."
+  jahr: 2013
+  titel: "Emergence of Agriculture in the Foothills of the Zagros Mountains of Iran"
+  in: "Science 341(6141), 65-67"
+  doi: 10.1126/science.1236743
+- id: zuo-2017
+  typ: artikel
+  autoren: "Zuo, X.; Lu, H.; Jiang, L. u. a."
+  jahr: 2017
+  titel: "Dating rice remains through phytolith carbon-14 study reveals domestication at the beginning of the Holocene"
+  in: "Proceedings of the National Academy of Sciences 114(25), 6486-6491"
+  doi: 10.1073/pnas.1704304114
+- id: piperno-2009
+  typ: artikel
+  autoren: "Piperno, D. R.; Ranere, A. J.; Holst, I. u. a."
+  jahr: 2009
+  titel: "Starch grain and phytolith evidence for early ninth millennium B.P. maize from the Central Balsas River Valley, Mexico"
+  in: "Proceedings of the National Academy of Sciences 106(13), 5019-5024"
+  doi: 10.1073/pnas.0812525106
+- id: denham-2003
+  typ: artikel
+  autoren: "Denham, T. P.; Haberle, S. G.; Lentfer, C. u. a."
+  jahr: 2003
+  titel: "Origins of Agriculture at Kuk Swamp in the Highlands of New Guinea"
+  in: "Science 301(5630), 189-193"
+  doi: 10.1126/science.1085255
+- id: zeder-2008
+  typ: artikel
+  autoren: "Zeder, M. A."
+  jahr: 2008
+  titel: "Domestication and early agriculture in the Mediterranean Basin: Origins, diffusion, and impact"
+  in: "Proceedings of the National Academy of Sciences 105(33), 11597-11604"
+  doi: 10.1073/pnas.0801317105
+- id: dietrich-2012
+  typ: artikel
+  autoren: "Dietrich, O.; Heun, M.; Notroff, J. u. a."
+  jahr: 2012
+  titel: "The role of cult and feasting in the emergence of Neolithic communities. New evidence from Göbekli Tepe, south-eastern Turkey"
+  in: "Antiquity 86(333), 674-695"
+  doi: 10.1017/s0003598x00047840
+- id: liu-2018
+  typ: artikel
+  autoren: "Liu, L.; Wang, J.; Rosenberg, D. u. a."
+  jahr: 2018
+  titel: "Fermented beverage and food storage in 13,000 y-old stone mortars at Raqefet Cave, Israel: Investigating Natufian ritual feasting"
+  in: "Journal of Archaeological Science: Reports 21, 783-793"
+  doi: 10.1016/j.jasrep.2018.08.008
+- id: mcgovern-2004
+  typ: artikel
+  autoren: "McGovern, P. E.; Zhang, J.; Tang, J. u. a."
+  jahr: 2004
+  titel: "Fermented beverages of pre- and proto-historic China"
+  in: "Proceedings of the National Academy of Sciences 101(51), 17593-17598"
+  doi: 10.1073/pnas.0407921102
+- id: salque-2012
+  typ: artikel
+  autoren: "Salque, M.; Bogucki, P. I.; Pyzel, J. u. a."
+  jahr: 2012
+  titel: "Earliest evidence for cheese making in the sixth millennium bc in northern Europe"
+  in: "Nature 493(7433), 522-525"
+  doi: 10.1038/nature11698
+- id: coppa-2006
+  typ: artikel
+  autoren: "Coppa, A.; Bondioli, L.; Cucina, A. u. a."
+  jahr: 2006
+  titel: "Early Neolithic tradition of dentistry"
+  in: "Nature 440(7085), 755-756"
+  doi: 10.1038/440755a
+- id: arranz-2018
+  typ: artikel
+  autoren: "Arranz-Otaegui, A.; Gonzalez Carretero, L.; Ramsey, M. N. u. a."
+  jahr: 2018
+  titel: "Archaeobotanical evidence reveals the origins of bread 14,400 years ago in northeastern Jordan"
+  in: "Proceedings of the National Academy of Sciences 115(31), 7925-7930"
+  doi: 10.1073/pnas.1801071115
+- id: larson-2014
+  typ: artikel
+  autoren: "Larson, G.; Piperno, D. R.; Allaby, R. G. u. a."
+  jahr: 2014
+  titel: "Current perspectives and the future of domestication studies"
+  in: "Proceedings of the National Academy of Sciences 111(17), 6139-6146"
+  doi: 10.1073/pnas.1323964111
+- id: pompeani-2021
+  typ: artikel
+  autoren: "Pompeani, D. P.; Steinman, B. A.; Abbott, M. B. u. a."
+  jahr: 2021
+  titel: "ON THE TIMING OF THE OLD COPPER COMPLEX IN NORTH AMERICA: A COMPARISON OF RADIOCARBON DATES FROM DIFFERENT ARCHAEOLOGICAL CONTEXTS"
+  in: "Radiocarbon 63(2), 513-531"
+  doi: 10.1017/rdc.2021.7
+- id: kuijt-2009
+  typ: artikel
+  autoren: "Kuijt, I.; Finlayson, B."
+  jahr: 2009
+  titel: "Evidence for food storage and predomestication granaries 11,000 years ago in the Jordan Valley"
+  in: "Proceedings of the National Academy of Sciences 106(27), 10966-10970"
+  doi: 10.1073/pnas.0812764106
+- id: adovasio-1996
+  typ: artikel
+  autoren: "Adovasio, J. M.; Soffer, O.; Klíma, B."
+  jahr: 1996
+  titel: "Upper Palaeolithic fibre technology: interlaced woven finds from Pavlov I, Czech Republic, c. 26,000 years ago"
+  in: "Antiquity 70(269), 526-534"
+  doi: 10.1017/s0003598x0008368x
+- id: cattelain-1989
+  typ: artikel
+  autoren: "Cattelain, P."
+  jahr: 1989
+  titel: "Un crochet de propulseur solutréen de la grotte de Combe-Saunière 1 (Dordogne)"
+  in: "Bulletin de la Société préhistorique française 86(7), 213-216"
+  doi: 10.3406/bspf.1989.9386
+- id: debeaune-1987
+  typ: artikel
+  autoren: "de Beaune, S. A."
+  jahr: 1987
+  titel: "Palaeolithic Lamps and Their Specialization: A Hypothesis"
+  in: "Current Anthropology 28(4), 569-577"
+  doi: 10.1086/203565
+- id: stapert-1999
+  typ: artikel
+  autoren: "Stapert, D.; Johansen, L."
+  jahr: 1999
+  titel: "Flint and pyrite: making fire in the Stone Age"
+  in: "Antiquity 73(282), 765-777"
+  doi: 10.1017/s0003598x00065510
+- id: cotterell-1985
+  typ: artikel
+  autoren: "Cotterell, B.; Kamminga, J.; Dickson, F. P."
+  jahr: 1985
+  titel: "The essential mechanics of conchoidal flaking"
+  in: "International Journal of Fracture 29(4), 205-221"
+  doi: 10.1007/bf00125471
+- id: radivojevic-2010
+  typ: artikel
+  autoren: "Radivojević, M.; Rehren, T.; Pernicka, E. u. a."
+  jahr: 2010
+  titel: "On the origins of extractive metallurgy: new evidence from Europe"
+  in: "Journal of Archaeological Science 37(11), 2775-2787"
+  doi: 10.1016/j.jas.2010.06.012
+- id: radivojevic-2013
+  typ: artikel
+  autoren: "Radivojević, M.; Rehren, T.; Kuzmanović-Cvetković, J. u. a."
+  jahr: 2013
+  titel: "Tainted ores and the rise of tin bronzes in Eurasia,c. 6500 years ago"
+  in: "Antiquity 87(338), 1030-1045"
+  doi: 10.1017/s0003598x0004984x
+- id: librado-2021
+  typ: artikel
+  autoren: "Librado, P.; Khan, N.; Fages, A. u. a."
+  jahr: 2021
+  titel: "The origins and spread of domestic horses from the Western Eurasian steppes"
+  in: "Nature 598(7882), 634-640"
+  doi: 10.1038/s41586-021-04018-9
+- id: hosler-1999
+  typ: artikel
+  autoren: "Hosler, D.; Burkett, S. L.; Tarkanian, M. J."
+  jahr: 1999
+  titel: "Prehistoric Polymers: Rubber Processing in Ancient Mesoamerica"
+  in: "Science 284(5422), 1988-1991"
+  doi: 10.1126/science.284.5422.1988
+- id: saturno-2006
+  typ: artikel
+  autoren: "Saturno, W. A.; Stuart, D.; Beltrán, B."
+  jahr: 2006
+  titel: "Early Maya Writing at San Bartolo, Guatemala"
+  in: "Science 311(5765), 1281-1283"
+  doi: 10.1126/science.1121745
+- id: rodriguez-2006
+  typ: artikel
+  autoren: "del Carmen Rodríguez Martínez, M.; Ceballos, P. O.; Coe, M. D. u. a."
+  jahr: 2006
+  titel: "Oldest Writing in the New World"
+  in: "Science 313(5793), 1610-1614"
+  doi: 10.1126/science.1131492
+- id: ialongo-2021
+  typ: artikel
+  autoren: "Ialongo, N.; Hermann, R.; Rahmstorf, L."
+  jahr: 2021
+  titel: "Bronze Age weight systems as a measure of market integration in Western Eurasia"
+  in: "Proceedings of the National Academy of Sciences 118(27), e2105873118"
+  doi: 10.1073/pnas.2105873118
+- id: rehren-2005
+  typ: artikel
+  autoren: "Rehren, T.; Pusch, E. B."
+  jahr: 2005
+  titel: "Late Bronze Age Glass Production at Qantir-Piramesses, Egypt"
+  in: "Science 308(5729), 1756-1758"
+  doi: 10.1126/science.1110466
+- id: gong-2016
+  typ: artikel
+  autoren: "Gong, Y.; Li, L.; Gong, D. u. a."
+  jahr: 2016
+  titel: "Biomolecular Evidence of Silk from 8,500 Years Ago"
+  in: "PLOS ONE 11(12), e0168042"
+  doi: 10.1371/journal.pone.0168042
+- id: erb-satullo-2019
+  typ: artikel
+  autoren: "Erb-Satullo, N. L."
+  jahr: 2019
+  titel: "The Innovation and Adoption of Iron in the Ancient Near East"
+  in: "Journal of Archaeological Research 27(4), 557-607"
+  doi: 10.1007/s10814-019-09129-6
+- id: killick-2016
+  typ: artikel
+  autoren: "Killick, D."
+  jahr: 2016
+  titel: "A global perspective on the pyrotechnologies of Sub-Saharan Africa"
+  in: "Azania: Archaeological Research in Africa 51(1), 62-87"
+  doi: 10.1080/0067270x.2016.1150082
+- id: holl-2009
+  typ: artikel
+  autoren: "Holl, A. F. C."
+  jahr: 2009
+  titel: "Early West African Metallurgies: New Data and Old Orthodoxy"
+  in: "Journal of World Prehistory 22(4), 415-438"
+  doi: 10.1007/s10963-009-9030-6
+- id: rehren-2013
+  typ: artikel
+  autoren: "Rehren, T.; Belgya, T.; Jambon, A. u. a."
+  jahr: 2013
+  titel: "5,000 years old Egyptian iron beads made from hammered meteoritic iron"
+  in: "Journal of Archaeological Science 40(12), 4785-4792"
+  doi: 10.1016/j.jas.2013.06.002
+- id: comelli-2016
+  typ: artikel
+  autoren: "Comelli, D.; D'orazio, M.; Folco, L. u. a."
+  jahr: 2016
+  titel: "The meteoritic origin of Tutankhamun's iron dagger blade"
+  in: "Meteoritics & Planetary Science 51(7), 1301-1309"
+  doi: 10.1111/maps.12664
+- id: tewari-2003
+  typ: artikel
+  autoren: "Tewari, R."
+  jahr: 2003
+  titel: "The origins of iron working in India: new evidence from the Central Ganga Plain and the Eastern Vindhyas"
+  in: "Antiquity 77(297), 536-544"
+  doi: 10.1017/s0003598x00092590
+- id: freeth-2006
+  typ: artikel
+  autoren: "Freeth, T.; Bitsakis, Y.; Moussas, X. u. a."
+  jahr: 2006
+  titel: "Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism"
+  in: "Nature 444(7119), 587-591"
+  doi: 10.1038/nature05357
+- id: freeth-2021
+  typ: artikel
+  autoren: "Freeth, T.; Higgon, D.; Dacanalis, A. u. a."
+  jahr: 2021
+  titel: "A Model of the Cosmos in the ancient Greek Antikythera Mechanism"
+  in: "Scientific Reports 11(1), 5821"
+  doi: 10.1038/s41598-021-84310-w
+- id: seymour-2023
+  typ: artikel
+  autoren: "Seymour, L. M.; Maragh, J.; Sabatini, P. u. a."
+  jahr: 2023
+  titel: "Hot mixing: Mechanistic insights into the durability of ancient Roman concrete"
+  in: "Science Advances 9(1), eadd1602"
+  doi: 10.1126/sciadv.add1602
+- id: jackson-2017
+  typ: artikel
+  autoren: "Jackson, M. D.; Mulcahy, S. R.; Chen, H. u. a."
+  jahr: 2017
+  titel: "Phillipsite and Al-tobermorite mineral cements produced through low-temperature water-rock reactions in Roman marine concrete"
+  in: "American Mineralogist 102(7), 1435-1450"
+  doi: 10.2138/am-2017-5993ccby
+- id: reibold-2006
+  typ: artikel
+  autoren: "Reibold, M.; Paufler, P.; Levin, A. A. u. a."
+  jahr: 2006
+  titel: "Carbon nanotubes in an ancient Damascus sabre"
+  in: "Nature 444(7117), 286-286"
+  doi: 10.1038/444286a
+- id: kingery-1988
+  typ: artikel
+  autoren: "Kingery, W. D.; Vandiver, P. B.; Prickett, M."
+  jahr: 1988
+  titel: "The Beginnings of Pyrotechnology, Part II: Production and Use of Lime and Gypsum Plaster in the Pre-Pottery Neolithic near East"
+  in: "Journal of Field Archaeology 15(2), 219"
+  doi: 10.2307/530304
+- id: akkermans-1996
+  typ: artikel
+  autoren: "Akkermans, P. A.; Duistermaat, K."
+  jahr: 1996
+  titel: "Of storage and nomads. The sealings from Late Neolithic, Sabi Abyad, Syria."
+  in: "Paléorient 22(2), 17-44"
+  doi: 10.3406/paleo.1996.4635
+- id: barber-1991
+  typ: buch
+  autoren: "Barber, E. J. W."
+  jahr: 1991
+  titel: "Prehistoric Textiles"
+  in: "Princeton University Press"
+  doi: 10.1515/9780691201412
+- id: roux-2009
+  typ: artikel
+  autoren: "Roux, V.; de Miroschedji, P."
+  jahr: 2009
+  titel: "Revisiting the History of the Potter's Wheel in the Southern Levant"
+  in: "Levant 41(2), 155-173"
+  doi: 10.1179/007589109x12484491671095
+- id: baldi-2016
+  typ: artikel
+  autoren: "Baldi, J.; Roux, V."
+  jahr: 2016
+  titel: "The innovation of the potter's wheel: a comparative perspective between Mesopotamia and the southern Levant"
+  in: "Levant 48(3), 236-253"
+  doi: 10.1080/00758914.2016.1230379
+- id: carter-2006
+  typ: artikel
+  autoren: "Carter, R."
+  jahr: 2006
+  titel: "Boat remains and maritime trade in the Persian Gulf during the sixth and fifth millennia BC"
+  in: "Antiquity 80(307), 52-63"
+  doi: 10.1017/s0003598x0009325x
+- id: jansen-1989
+  typ: artikel
+  autoren: "Jansen, M."
+  jahr: 1989
+  titel: "Water supply and sewage disposal at Mohenjo‐Daro"
+  in: "World Archaeology 21(2), 177-192"
+  doi: 10.1080/00438243.1989.9980100
+- id: cotterell-1986
+  typ: artikel
+  autoren: "Cotterell, B.; Dickson, F. P.; Kamminga, J."
+  jahr: 1986
+  titel: "Ancient Egyptian water-clocks: A reappraisal"
+  in: "Journal of Archaeological Science 13(1), 31-50"
+  doi: 10.1016/0305-4403(86)90025-7
+- id: hoeflmayer-2021
+  typ: artikel
+  autoren: "Höflmayer, F.; Misgav, H.; Webster, L.; Streit, K."
+  jahr: 2021
+  titel: "Early alphabetic writing in the ancient Near East: the ‘missing link’ from Tel Lachish"
+  in: "Antiquity 95(381), 705-719"
+  doi: 10.15184/aqy.2020.157
+- id: middendorp-2010
+  typ: artikel
+  autoren: "van Middendorp, J. J.; Sanchez, G. M.; Burridge, A. L."
+  jahr: 2010
+  titel: "The Edwin Smith papyrus: a clinical reappraisal of the oldest known document on spinal injuries"
+  in: "European Spine Journal 19(11), 1815-1823"
+  doi: 10.1007/s00586-010-1523-6
+- id: liu-2020
+  typ: artikel
+  autoren: "Liu, K.; Wu, X.; Guo, Z. u. a."
+  jahr: 2020
+  titel: "RADIOCARBON DATING OF ORACLE BONES OF LATE SHANG PERIOD IN ANCIENT CHINA"
+  in: "Radiocarbon 63(1), 155-175"
+  doi: 10.1017/rdc.2020.90
+- id: robson-2009
+  typ: buch
+  autoren: "Robson, E."
+  jahr: 2009
+  titel: "Mathematics in Ancient Iraq"
+  in: "Princeton University Press"
+  doi: 10.1515/9780691201405
+- id: good-2009
+  typ: artikel
+  autoren: "Good, I. L.; Kenoyer, J. M.; Meadow, R. H."
+  jahr: 2009
+  titel: "NEW EVIDENCE FOR EARLY SILK IN THE INDUS CIVILIZATION*"
+  in: "Archaeometry 51(3), 457-466"
+  doi: 10.1111/j.1475-4754.2008.00454.x
+- id: nissen-1986
+  typ: artikel
+  autoren: "Nissen, H. J."
+  jahr: 1986
+  titel: "The archaic texts from Uruk"
+  in: "World Archaeology 17(3), 317-334"
+  doi: 10.1080/00438243.1986.9979973
+- id: kirch-2017
+  typ: buch
+  autoren: "Kirch, P. V."
+  jahr: 2017
+  titel: "On the Road of the Winds"
+  in: "University of California Press"
+  doi: 10.1525/9780520968899
+- id: aranguren-2007
+  typ: artikel
+  autoren: "Aranguren, B.; Becattini, R.; Mariotti Lippi, M.; Revedin, A."
+  jahr: 2007
+  titel: "Grinding flour in Upper Palaeolithic Europe (25000 years bp)"
+  in: "Antiquity 81(314), 845-855"
+  doi: 10.1017/s0003598x00095946
+- id: revedin-2010
+  typ: artikel
+  autoren: "Revedin, A.; Aranguren, B.; Becattini, R. u. a."
+  jahr: 2010
+  titel: "Thirty thousand-year-old evidence of plant food processing"
+  in: "Proceedings of the National Academy of Sciences 107(44), 18815-18819"
+  doi: 10.1073/pnas.1006993107
+- id: love-2012
+  typ: artikel
+  autoren: "Love, S."
+  jahr: 2012
+  titel: "The Geoarchaeology of Mudbricks in Architecture: A Methodological Study fromÇatalhöyük,Turkey"
+  in: "Geoarchaeology 27(2), 140-156"
+  doi: 10.1002/gea.21401
+- id: evershed-2008
+  typ: artikel
+  autoren: "Evershed, R. P.; Payne, S.; Sherratt, A. G. u. a."
+  jahr: 2008
+  titel: "Earliest date for milk use in the Near East and southeastern Europe linked to cattle herding"
+  in: "Nature 455(7212), 528-531"
+  doi: 10.1038/nature07180
+- id: sherratt-1997
+  typ: artikel
+  autoren: "Edinburgh University Press"
+  jahr: 1997
+  titel: "6 Plough and Pastoralism: Aspects of the Secondary Products Revolution (1981)"
+  in: "Economy and Society in Prehistoric Europe, 158-198"
+  doi: 10.1515/9781474472562-009
+- id: kenoyer-2021
+  typ: artikel
+  autoren: "Kenoyer, J. M."
+  jahr: 2021
+  titel: "Glazed Steatite and Faience Technology at Harappa, Pakistan (>3700–1900 BCE): Technological and Experimental Studies of Production and Variation"
+  in: "Ancient Glass of South Asia, 39-100"
+  doi: 10.1007/978-981-16-3656-1_3
+- id: outram-2009
+  typ: artikel
+  autoren: "Outram, A. K.; Stear, N. A.; Bendrey, R. u. a."
+  jahr: 2009
+  titel: "The Earliest Horse Harnessing and Milking"
+  in: "Science 323(5919), 1332-1335"
+  doi: 10.1126/science.1168594
+- id: lindner-2020
+  typ: artikel
+  autoren: "Lindner, S."
+  jahr: 2020
+  titel: "Chariots in the Eurasian Steppe: a Bayesian approach to the emergence of horse-drawn transport in the early second millennium BC"
+  in: "Antiquity 94(374), 361-380"
+  doi: 10.15184/aqy.2020.37
+- id: regulski-2016
+  typ: artikel
+  autoren: "Regulski, I."
+  jahr: 2016
+  titel: "The Origins and Early Development of Writing in Egypt"
+  in: "Online Only -- Archaeology"
+  doi: 10.1093/oxfordhb/9780199935413.013.61
+- id: thoury-2016
+  typ: artikel
+  autoren: "Thoury, M.; Mille, B.; Séverin-Fabiani, T. u. a."
+  jahr: 2016
+  titel: "High spatial dynamics-photoluminescence imaging reveals the metallurgy of the earliest lost-wax cast object"
+  in: "Nature Communications 7(1), 13356"
+  doi: 10.1038/ncomms13356
+- id: solecki-1969
+  typ: artikel
+  autoren: "Solecki, R. S."
+  jahr: 1969
+  titel: "A Copper Mineral Pendant from Northern Iraa"
+  in: "Antiquity 43(172), 311-314"
+  doi: 10.1017/s0003598x00107525
+- id: bakker-1999
+  typ: artikel
+  autoren: "Bakker, J. A.; Kruk, J.; Lanting, A. E.; Milisauskas, S."
+  jahr: 1999
+  titel: "The earliest evidence of wheeled vehicles in Europe and the Near East"
+  in: "Antiquity 73(282), 778-790"
+  doi: 10.1017/s0003598x00065522
+- id: anthony-2007
+  typ: buch
+  autoren: "Anthony, D. W."
+  jahr: 2007
+  titel: "The Horse, the Wheel, and Language"
+  in: "Princeton University Press"
+  doi: 10.1515/9780691292601
+- id: tallet-2014
+  typ: artikel
+  autoren: "Tallet, P.; Marouard, G."
+  jahr: 2014
+  titel: "THE HARBOR OF KHUFU on the Red Sea Coast at Wadi al-Jarf, Egypt"
+  in: "Near Eastern Archaeology 77(1), 4-14"
+  doi: 10.5615/neareastarch.77.1.0004
+- id: oates-1972
+  typ: artikel
+  autoren: "Oates, J."
+  jahr: 1972
+  titel: "A Radiocarbon Date from Choga Mami"
+  in: "Iraq 34(1), 49"
+  doi: 10.2307/4199930
+- id: oleson-2009
+  typ: buch
+  autoren: "Oleson, J. P."
+  jahr: 2009
+  titel: "The Oxford Handbook of Engineering and Technology in the Classical World"
+  in: "Oxford University Press"
+  doi: 10.1093/oxfordhb/9780199734856.001.0001
+- id: wilson-2002
+  typ: artikel
+  autoren: "Wilson, A."
+  jahr: 2002
+  titel: "Machines, Power and the Ancient Economy"
+  in: "Journal of Roman Studies 92, 1-32"
+  doi: 10.2307/3184857
+- id: bloom-2001
+  typ: buch
+  autoren: "Yale University Press"
+  jahr: 2001
+  titel: "Paper Before Print: The History and Impact of Paper in the Islamic World"
+  in: "Yale University Press"
+  doi: 10.37862/aaeportal.00217
+- id: eisenstein-1980
+  typ: buch
+  autoren: "Eisenstein, E. L."
+  jahr: 1980
+  titel: "The Printing Press as an Agent of Change"
+  in: "Cambridge University Press"
+  doi: 10.1017/cbo9781107049963
+- id: kahng-1991
+  typ: artikel
+  autoren: "Kahng, D."
+  jahr: 1991
+  titel: "Silicon-Silicon Dioxide Surface Device"
+  in: "Semiconductor Devices: Pioneering Papers, 583-596"
+  doi: 10.1142/9789814503464_0076
+- id: gilligan-2024
+  typ: artikel
+  autoren: "Gilligan, I.; d’Errico, F.; Doyon, L. u. a."
+  jahr: 2024
+  titel: "Paleolithic eyed needles and the evolution of dress"
+  in: "Science Advances 10(26), eadp2887"
+  doi: 10.1126/sciadv.adp2887

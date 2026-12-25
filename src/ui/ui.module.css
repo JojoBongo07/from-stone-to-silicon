@@ -1,0 +1,331 @@
+/* Knöpfe ------------------------------------------------------------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a2);
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  font-weight: 520;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid var(--linie);
+  background: transparent;
+  color: var(--fg);
+  transition:
+    background-color var(--tempo),
+    color var(--tempo),
+    border-color var(--tempo);
+}
+.knopf:hover {
+  background: var(--feld);
+  border-color: var(--fg-2);
+}
+.knopf:active {
+  transform: translateY(1px);
+}
+.knopf:disabled {
+  opacity: 0.45;
+}
+.haupt {
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+  border-color: var(--umkehr-bg);
+  /* abgeschlagene Ecke: das Zeichen für die wichtigste Handlung */
+  clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 0.75rem, 100% 100%, 0 100%);
+  padding-right: 1.5rem;
+}
+.haupt:hover {
+  background: color-mix(in oklab, var(--umkehr-bg), var(--bg) 14%);
+  border-color: transparent;
+}
+.haupt:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--umkehr-fg);
+}
+.still {
+  border-color: transparent;
+  padding-inline: var(--a3);
+}
+.klein {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--g-1);
+}
+@media (pointer: coarse) {
+  .klein {
+    min-height: 2.75rem;
+  }
+}
+
+.symbol {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--fg);
+  text-decoration: none;
+  transition: background-color var(--tempo);
+}
+.symbol:hover {
+  background: var(--feld);
+}
+.symbol[aria-pressed='true'],
+.symbol[aria-expanded='true'] {
+  background: var(--feld-2);
+}
+.symbol:disabled {
+  opacity: 0.4;
+}
+.symbolKlein {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+@media (pointer: coarse) {
+  .symbolKlein {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* Umschalter ---------------------------------------------------------- */
+.segmente {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--linie);
+  padding: 2px;
+  gap: 2px;
+}
+.segmente button {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--g-1);
+  font-weight: 480;
+  color: var(--fg-2);
+}
+.segmente button:hover {
+  color: var(--fg);
+}
+.segmente button[aria-checked='true'],
+.segmente button[aria-selected='true'] {
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+}
+
+.schalter {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  min-height: 2.75rem;
+  width: 100%;
+  text-align: left;
+}
+.schalter i {
+  flex: none;
+  position: relative;
+  width: 2.5rem;
+  height: 1.375rem;
+  border: 1px solid var(--fg-2);
+  transition: background-color var(--tempo);
+}
+.schalter i::after {
+  content: '';
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 1rem;
+  background: var(--fg-2);
+  transition:
+    transform var(--tempo) var(--bremse),
+    background-color var(--tempo);
+}
+.schalter[aria-checked='true'] i {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+.schalter[aria-checked='true'] i::after {
+  transform: translateX(1.125rem);
+  background: var(--bg);
+}
+
+/* Regler --------------------------------------------------------------- */
+.regler {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--a3);
+  align-items: baseline;
+}
+.regler label {
+  font-weight: 480;
+}
+.regler output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.regler input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.regler input:active {
+  cursor: grabbing;
+}
+.regler input::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--fg) var(--fuellung, 0%), var(--linie) var(--fuellung, 0%));
+}
+.regler input::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--fg) var(--fuellung, 0%), var(--linie) var(--fuellung, 0%));
+}
+.regler input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.125rem;
+  height: 1.625rem;
+  margin-top: calc(-0.8125rem + 1.5px);
+  background: var(--fg);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, 65% 0, 100% 22%, 100% 100%, 0 100%);
+}
+.regler input::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.625rem;
+  background: var(--fg);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, 65% 0, 100% 22%, 100% 100%, 0 100%);
+}
+.reglerEnden {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--a4);
+  margin-top: -0.25rem;
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+
+/* Felder --------------------------------------------------------------- */
+.feld {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--feld);
+  border: 1px solid var(--linie);
+  border-radius: 0;
+}
+.feld::placeholder {
+  color: var(--fg-2);
+  opacity: 1;
+}
+
+/* Objektschild --------------------------------------------------------- */
+.schild {
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - var(--abschlag)) 0, 100% var(--abschlag), 100% 100%, 0 100%);
+}
+
+/* Dialog ----------------------------------------------------------------- */
+.dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: min(48rem, calc(100dvh - 3rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgb(10 13 16 / 0.72);
+}
+.dialogKopf {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a4);
+  padding: var(--a4) var(--a4) var(--a3) var(--a5);
+  background: var(--bg);
+}
+.dialogKopf h2 {
+  font-size: var(--g3);
+}
+.dialogInhalt {
+  padding: 0 var(--a5) var(--a5);
+}
+
+/* Zeitmarke: kleines Farbfeld, das eine Epoche bezeichnet ---------------- */
+.marke {
+  display: inline-block;
+  flex: none;
+  width: 0.625rem;
+  height: 0.875rem;
+  background: var(--zeit);
+  clip-path: polygon(0 0, 60% 0, 100% 30%, 100% 100%, 0 100%);
+}
+
+/* Meldungen -------------------------------------------------------------- */
+.meldungen {
+  position: fixed;
+  z-index: var(--ebene-meldung);
+  left: 50%;
+  bottom: calc(var(--fuss-h) + var(--a4));
+  transform: translateX(-50%);
+  display: grid;
+  gap: var(--a2);
+  width: min(28rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.meldung {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  padding: var(--a3) var(--a4);
+  pointer-events: auto;
+  animation: auftauchen 240ms var(--bremse);
+}
+@keyframes auftauchen {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/* Ladezustand -------------------------------------------------------------- */
+.laedt {
+  display: grid;
+  place-items: center;
+  gap: var(--a3);
+  min-height: 12rem;
+  color: var(--fg-2);
+}
+.laedt i {
+  width: 8rem;
+  height: 3px;
+  background: var(--linie);
+  overflow: hidden;
+  position: relative;
+}
+.laedt i::after {
+  content: '';
+  position: absolute;
+  inset: 0 60% 0 0;
+  background: var(--fg-2);
+  animation: gleiten 1.1s infinite alternate ease-in-out;
+}
+@keyframes gleiten {
+  to {
+    transform: translateX(150%);
+  }
+}

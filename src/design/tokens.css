@@ -1,0 +1,97 @@
+:root {
+  /* Grundmaterial */
+  --kernschatten: #12161a;
+  --feuerstein: #1b2025;
+  --bruchkante: #2a3138;
+  --bruchkante-hell: #3b444c;
+  --rinde: #9aa6a3;
+  --kreide-farbe: #e4e8e5;
+  --kreide-hell: #f3f5f3;
+  --kreide-tief: #cfd6d2;
+
+  /* Schrift */
+  --schrift-anzeige: 'Geologica Variable', 'Segoe UI', system-ui, sans-serif;
+  --schrift-lese: 'Literata Variable', Georgia, 'Times New Roman', serif;
+
+  /* Größenleiter (Quarte 1,333 gedämpft, fließend) */
+  --g-1: 0.8125rem;
+  --g0: 0.9375rem;
+  --g1: 1.0625rem;
+  --g2: 1.3125rem;
+  --g3: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  --g4: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);
+  --g5: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --g6: clamp(3rem, 1.2rem + 7vw, 7rem);
+
+  /* Abstände: Vielfache von 4 px */
+  --a1: 0.25rem;
+  --a2: 0.5rem;
+  --a3: 0.75rem;
+  --a4: 1rem;
+  --a5: 1.5rem;
+  --a6: 2rem;
+  --a7: 3rem;
+  --a8: 4.5rem;
+
+  --kopf-h: 3.5rem;
+  --fuss-h: 0rem;
+  /* abgeschlagene Ecke der Objektschilder */
+  --abschlag: 1.375rem;
+
+  --tempo: 180ms;
+  --bremse: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --ebene-kopf: 40;
+  --ebene-lade: 50;
+  --ebene-dialog: 60;
+  --ebene-meldung: 70;
+}
+
+@media (max-width: 47.99rem) {
+  :root {
+    --kopf-h: 3.25rem;
+    --fuss-h: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+    --abschlag: 1.125rem;
+  }
+}
+
+/* Flächen. Jede Fläche setzt den vollständigen Satz an Rollen. */
+.flint {
+  --bg: var(--feuerstein);
+  --fg: var(--kreide-farbe);
+  --fg-2: #a9b4b1;
+  --linie: #39424a;
+  --feld: var(--bruchkante);
+  --feld-2: #333c44;
+  --umkehr-bg: var(--kreide-farbe);
+  --umkehr-fg: var(--feuerstein);
+  --fokus: #ffffff;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+.kreide {
+  --bg: var(--kreide-farbe);
+  --fg: #1a1f24;
+  --fg-2: #4d5957;
+  --linie: #b9c3be;
+  --feld: var(--kreide-hell);
+  --feld-2: var(--kreide-tief);
+  --umkehr-bg: var(--feuerstein);
+  --umkehr-fg: var(--kreide-farbe);
+  --fokus: #0d1114;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Zeitfarbe: Elemente erhalten --zeit-f/-k inline, die Fläche wählt die lesbare Variante. */
+.zeit {
+  --zeit: var(--zeit-f);
+}
+.kreide .zeit,
+.kreide.zeit {
+  --zeit: var(--zeit-k);
+}
+.kreide .flint .zeit,
+.kreide .flint.zeit {
+  --zeit: var(--zeit-f);
+}

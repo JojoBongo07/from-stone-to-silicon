@@ -1,0 +1,112 @@
+- id: lomekwi
+  epoche: schlag
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 3
+  jahr: -3300000
+  genauigkeit: circa
+  umstritten: true
+  name: Steinwerkzeuge von Lomekwi
+  auch: [Lomekwian, Lomekwi 3, erste Steinwerkzeuge, Schlagstein, Amboss]
+  kurz: Grobe Abschläge und schwere Ambosse vom Turkana-See, älter als alle bekannten Vertreter der Gattung Homo.
+  materialien: [Basalt, Phonolith, Trachyphonolith]
+  problem: >-
+    Fleisch, Mark und harte Knollen stecken hinter Haut, Knochen und Schale. Zähne und
+    Fingernägel eines Homininen reichen dafür kaum aus. Gesucht war etwas, das schneidet
+    oder zertrümmert, wo der eigene Körper versagt.
+  funktion: >-
+    Beim Schlag auf einen Stein löst sich entlang eines kegelförmigen Risses ein Abschlag.
+    Seine Kante ist nur Bruchteile eines Millimeters dick und schneidet Haut sofort. Die
+    großen Blöcke dienten zugleich als Amboss: Schlagspuren zeigen, dass auf ihnen auch
+    gehämmert wurde.
+  herstellung: >-
+    Die Blöcke waren bis zu 15 Kilogramm schwer. Vermutlich wurden sie auf einem Amboss
+    abgestützt und mit einem Hammerstein bearbeitet oder selbst mit beiden Händen gegen den
+    Amboss geschlagen. Beides verlangt weniger Fingerfertigkeit als das spätere freihändige
+    Schlagen.
+  wirkung: >-
+    Sollte die Datierung stimmen, begann Werkzeugherstellung mehrere hunderttausend Jahre vor
+    den ältesten bekannten Menschen der Gattung Homo. Technik wäre dann keine Folge des
+    Menschseins, sondern eine seiner Voraussetzungen.
+  besonders: >-
+    Das Team um Sonia Harmand fand den Platz 2011, weil es in einem trockenen Flussbett falsch
+    abgebogen war.
+  debatte: >-
+    Mehrere Fachleute bezweifeln, dass alle Stücke ungestört in der 3,3 Millionen Jahre alten
+    Schicht lagen; einige könnten von oben eingerutscht sein. Das Grabungsteam widerspricht und
+    hat seither weitere Funde vorgelegt. Bis zu einer Klärung gelten die Oldowan-Funde ab etwa
+    2,6 bis 3 Millionen Jahren als sicherer Anfang.
+  stationen:
+    - jahr: -3300000
+      art: erfindung
+      ort: Lomekwi 3, Kenia
+      region: ostafrika
+      lat: 3.91
+      lon: 35.85
+      umstritten: true
+      text: 149 Artefakte wurden 2015 veröffentlicht, darunter Kerne, Abschläge und mögliche Ambosse.
+  quellen: [harmand-2015, archer-2020, plummer-2023]
+  labor: steinschlagen
+
+- id: oldowan
+  epoche: schlag
+  kategorie: werkzeug
+  art: weiterentwicklung
+  gewicht: 3
+  jahr: -2750000
+  genauigkeit: circa
+  name: Oldowan-Abschlag
+  auch: [Oldowan, Olduvai, Geröllgerät, Chopper, Abschlag, Kern]
+  kurz: Mit wenigen gezielten Schlägen entsteht aus einem Flusskiesel eine Schneide, die schärfer ist als viele Messer.
+  materialien: [Basalt, Quarzit, Trachyt, Hornstein]
+  problem: >-
+    Ein zufällig scharfer Stein ist selten zur Stelle, wenn ein Kadaver vor anderen
+    Aasfressern zerlegt werden muss. Wer Schneiden selbst erzeugen kann, muss sie nicht mehr
+    suchen, sondern nur noch das passende Rohmaterial mitführen.
+  funktion: >-
+    Entscheidend ist der Winkel. Trifft der Hammerstein nahe der Kante und liegt der Winkel
+    zwischen Schlagfläche und Außenseite unter 90 Grad, läuft der Bruch flach durch den Stein
+    und trennt einen dünnen, scharfen Abschlag ab. Bei stumpfem Winkel prellt der Schlag ab
+    oder der Kern zersplittert.
+  herstellung: >-
+    Ein rundlicher Flusskiesel als Hammer, ein Geröll als Kern. Eine Hand hält, die andere
+    schlägt freihändig. Nach jedem Treffer wird der Kern gedreht, um die nächste brauchbare
+    Kante zu finden. Ein geübter Mensch braucht dafür weniger als eine Minute.
+  wirkung: >-
+    Schnittspuren auf Knochen belegen, dass Tiere damit zerlegt wurden, in Nyayanga sogar
+    Flusspferde. Fleisch, Mark und zerstampfte Pflanzen lieferten energiereiche Nahrung. Die
+    Technik blieb fast eine Million Jahre im Kern unverändert und verbreitete sich bis nach Asien.
+  besonders: >-
+    In Nyayanga lagen die Werkzeuge neben Zähnen von Paranthropus, einem Verwandten, der nicht
+    zu unseren Vorfahren zählt. Vielleicht stellte nicht nur eine Homininenart Werkzeuge her.
+  debatte: >-
+    Welche Homininen das Oldowan schufen, ist offen. Für Nyayanga reicht die Datierung von 3,03
+    bis 2,58 Millionen Jahren, für Namorotukunan ist ein Beginn um 2,75 Millionen Jahre belegt.
+  stationen:
+    - jahr: -2750000
+      art: weiterentwicklung
+      ort: Namorotukunan, Turkana-Becken, Kenia
+      region: ostafrika
+      lat: 4.0
+      lon: 36.3
+      text: Über rund 300 000 Jahre hinweg entstehen hier nahezu gleiche Abschläge, trotz starker Klimawechsel.
+    - jahr: -2580000
+      art: weiterentwicklung
+      ort: Ledi-Geraru und Gona, Äthiopien
+      region: ostafrika
+      lat: 11.2
+      lon: 40.6
+      text: Systematisch geschlagene Kerne und Abschläge aus sorgfältig gewählten Gesteinen.
+    - jahr: -1850000
+      art: verbreitung
+      ort: Dmanissi, Georgien
+      region: westasien
+      lat: 41.33
+      lon: 44.35
+      text: Oldowan-artige Geräte begleiten einige der frühesten Homininen außerhalb Afrikas.
+  links:
+    - von: lomekwi
+      typ: plausibel
+      text: Beide brechen Stein gezielt. Ob eine Tradition die andere fortsetzt, ist unbekannt, denn dazwischen liegen Hunderttausende Jahre ohne Funde.
+  quellen: [braun-2025, braun-2019, plummer-2023, semaw-1997]
+  labor: steinschlagen

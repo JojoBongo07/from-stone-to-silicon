@@ -1,0 +1,379 @@
+- id: faustkeil
+  epoche: feuer
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 3
+  jahr: -1760000
+  genauigkeit: circa
+  name: Faustkeil
+  auch: [Handkeil, Acheuléen, Biface, Zweiseiter, handaxe]
+  kurz: Beidseitig behauen, tropfenförmig, symmetrisch. Das erste Werkzeug, dessen Form vor dem ersten Schlag feststand.
+  materialien: [Feuerstein, Quarzit, Basalt, Obsidian]
+  problem: >-
+    Ein Abschlag ist scharf, aber klein und schnell stumpf. Zum Zerlegen großer Tiere, zum
+    Hacken von Holz und zum Graben braucht es ein Gerät, das gut in der Hand liegt, lange
+    schneidet und sich nachschärfen lässt.
+  funktion: >-
+    Zwei gewölbte Flächen treffen sich ringsum in einer Schneide. Das Gewicht sitzt im breiten
+    Ende, die Spitze dringt ein, die Längskanten schneiden. Wird eine Kante stumpf, genügen
+    wenige Schläge zum Nachschärfen. Der Faustkeil ist zugleich Gerät und Rohstoffvorrat für
+    frische Abschläge.
+  herstellung: >-
+    Zuerst wird ein großer Rohling mit dem Hammerstein grob in Form gebracht. Dann folgen
+    flachere Abschläge von beiden Seiten. Spätere Faustkeile wurden mit einem weichen Schlägel
+    aus Geweih, Knochen oder Holz überarbeitet, der lange, dünne Abschläge löst. Bei jedem
+    Schlag muss die Zielform im Kopf bleiben.
+  wirkung: >-
+    Über mehr als eine Million Jahre blieb dieses Gerät in Gebrauch, von Südafrika bis England
+    und Indien. Es zeigt Planung in mehreren Schritten und vermutlich auch Unterricht, denn
+    die Herstellung lernt man nicht durch bloßes Zusehen.
+  besonders: >-
+    Manche Faustkeile sind symmetrischer, als es für die Arbeit nötig wäre. Ob daraus ein Sinn
+    für Schönheit spricht, bleibt eine offene Frage.
+  debatte: >-
+    In Ostasien sind Faustkeile lange selten. Das wurde früher als Rückstand gedeutet. Heute
+    werden andere Rohstoffe, Werkzeuge aus vergänglichem Bambus oder Holz und Wanderungsgeschichte
+    als Erklärungen diskutiert.
+  stationen:
+    - jahr: -1760000
+      art: erfindung
+      ort: Kokiselei 4, Kenia
+      region: ostafrika
+      lat: 4.1
+      lon: 35.86
+      text: Die ältesten bekannten Faustkeile und Picken, nur wenige Kilometer von Lomekwi entfernt.
+    - jahr: -1750000
+      art: weiterentwicklung
+      ort: Konso, Äthiopien
+      region: ostafrika
+      lat: 5.3
+      lon: 37.4
+      text: Eine Folge von Fundschichten zeigt, wie Faustkeile über 900 000 Jahre dünner und symmetrischer wurden.
+    - jahr: -780000
+      art: verbreitung
+      ort: Gesher Benot Ya’aqov, Israel
+      region: westasien
+      lat: 33.0
+      lon: 35.63
+      text: Große Faustkeile aus Basalt am Ufer des einstigen Hula-Sees.
+    - jahr: -400000
+      art: verbreitung
+      ort: Barnham und Swanscombe, England
+      region: europa
+      lat: 52.36
+      lon: 0.73
+      text: Faustkeile aus Feuerstein im Nordwesten Europas.
+  links:
+    - von: oldowan
+      typ: technisch
+      text: Wer einen Faustkeil formt, muss Schlagwinkel und Bruchverhalten beherrschen, das Können des Oldowan.
+  quellen: [lepre-2011, beyene-2013, torre-2025]
+  labor: steinschlagen
+
+- id: knochenwerkzeug
+  epoche: feuer
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 1
+  jahr: -1500000
+  genauigkeit: circa
+  name: Behauene Knochenwerkzeuge
+  auch: [Knochengerät, Elefantenknochen, Flusspferdknochen]
+  kurz: In der Olduvai-Schlucht wurden Elefantenknochen wie Stein behauen, eine Million Jahre früher als gedacht.
+  materialien: [Elefantenknochen, Flusspferdknochen]
+  problem: >-
+    Nicht überall liegt guter Stein in großen Blöcken bereit. Die Gliedmaßen von Elefanten und
+    Flusspferden liefern dagegen lange, dicke und zähe Rohlinge, sofern man an die Kadaver kommt.
+  funktion: >-
+    Frischer Knochen bricht ähnlich wie Stein in muscheligen Abschlägen, ist aber zäher und
+    leichter. Kräftige Schläge an der Kante lassen eine gekerbte Schneide oder Spitze entstehen,
+    geeignet für schwere Arbeiten.
+  herstellung: >-
+    Der Schaft wurde aufgebrochen und mit einem Hammerstein entlang der Kante behauen. Die
+    27 Stücke aus Olduvai sind bis zu 38 Zentimeter lang und folgen einem einheitlichen Muster.
+  wirkung: >-
+    Der Fund zeigt, dass frühe Menschen das Prinzip des Abschlagens von Stein auf einen anderen
+    Werkstoff übertrugen. Diese Fähigkeit zur Übertragung ist ein Grundmuster aller späteren
+    Technikgeschichte.
+  besonders: >-
+    Vor der Veröffentlichung 2025 galten systematisch hergestellte Knochenwerkzeuge als höchstens
+    rund 500 000 Jahre alt.
+  stationen:
+    - jahr: -1500000
+      art: erfindung
+      ort: Olduvai-Schlucht, Tansania
+      region: ostafrika
+      lat: -2.99
+      lon: 35.35
+      text: 27 behauene Knochen, überwiegend von Elefanten und Flusspferden, aus einer einzigen Fundschicht.
+  links:
+    - von: faustkeil
+      typ: plausibel
+      text: Die Knochen wurden nach demselben Verfahren behauen wie die zeitgleichen Faustkeile.
+  quellen: [torre-2025, lepre-2011]
+
+- id: feuernutzung
+  epoche: feuer
+  kategorie: energie
+  art: entdeckung
+  gewicht: 3
+  jahr: -1000000
+  genauigkeit: circa
+  umstritten: true
+  name: Nutzung des Feuers
+  auch: [Feuer, Lagerfeuer, Herdstelle, Feuerkontrolle]
+  kurz: Lange bevor Menschen Feuer machen konnten, holten sie es aus der Natur, hüteten es und saßen daran.
+  materialien: [Holz, trockenes Gras, Knochen]
+  problem: >-
+    Nächte sind kalt und dunkel, Raubtiere sehen besser als Menschen, rohe Nahrung kostet
+    stundenlanges Kauen. Buschbrände zeigten, dass Flammen all das ändern. Doch wie hält man
+    fest, was von selbst verschwindet?
+  funktion: >-
+    Feuer ist eine sich selbst erhaltende Reaktion: Hitze treibt brennbare Gase aus dem Holz, die
+    mit Sauerstoff verbrennen und neue Hitze liefern. Brennstoff, Luft und Temperatur müssen
+    stimmen. Glut unter Asche überdauert Stunden und lässt sich mit trockenem Gras wieder
+    entfachen.
+  herstellung: >-
+    Zunächst wurde Feuer nicht hergestellt, sondern eingesammelt: ein glimmender Ast nach
+    Blitzschlag oder Buschbrand. Wer es behalten wollte, musste Brennholz beschaffen, Wache
+    halten und sich absprechen.
+  wirkung: >-
+    Feuer verlängerte den Tag, schuf Wärme in kühleren Breiten und einen Ort, an dem man
+    zusammenkommt. Es wurde zur Grundlage fast aller späteren Werkstoffe: Pech, Keramik, Kalk,
+    Kupfer, Glas, Eisen und schließlich Silizium.
+  besonders: >-
+    In der Wonderwerk-Höhle liegen verbrannte Knochen und Pflanzenasche 30 Meter vom Eingang
+    entfernt. So weit trägt kein Buschbrand.
+  debatte: >-
+    Ältere Spuren, etwa aus Koobi Fora (rund 1,5 Millionen Jahre), könnten natürlichen Ursprungs
+    sein. Umstritten ist auch, ab wann Menschen Feuer regelmäßig nutzten; viele europäische
+    Fundplätze vor 400 000 Jahren zeigen keine Spur davon.
+  stationen:
+    - jahr: -1000000
+      art: entdeckung
+      ort: Wonderwerk-Höhle, Südafrika
+      region: suedafrika
+      lat: -27.84
+      lon: 23.55
+      text: Asche und verbrannte Knochen tief in der Höhle, zusammen mit Faustkeilen.
+    - jahr: -780000
+      art: weiterentwicklung
+      ort: Gesher Benot Ya’aqov, Israel
+      region: westasien
+      lat: 33.0
+      lon: 35.63
+      text: Häufungen verbrannter Feuersteinsplitter deuten auf wiederholt genutzte Feuerstellen.
+  links:
+    - von: oldowan
+      typ: plausibel
+      text: Beim Steineschlagen entstehen Funken. Ob das jemals zum Feuer führte, ist Vermutung.
+  quellen: [berna-2012, goren-inbar-2004, davis-2025]
+  labor: feuer
+
+- id: kochen
+  epoche: feuer
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: -780000
+  genauigkeit: circa
+  umstritten: true
+  name: Kochen
+  auch: [Garen, Braten, Fisch, Nahrungszubereitung]
+  kurz: Hitze verdaut vor. Gegarte Nahrung liefert mehr Energie und spart jeden Tag Stunden des Kauens.
+  materialien: [Feuer, Fisch, Fleisch, stärkehaltige Pflanzen]
+  problem: >-
+    Rohe Knollen, Samen und zähes Fleisch geben ihre Energie nur langsam frei. Schimpansen
+    kauen viele Stunden am Tag. Ein großes Gehirn verbraucht aber viel Energie und lässt wenig
+    Zeit für stundenlanges Kauen.
+  funktion: >-
+    Hitze lässt Stärke aufquellen, löst Kollagen zu Gelatine und entfaltet Eiweiße, sodass
+    Verdauungsenzyme leichter angreifen. Zugleich sterben Parasiten und viele Keime ab, und
+    manche Pflanzengifte zerfallen.
+  herstellung: >-
+    Die Karpfenreste von Gesher Benot Ya’aqov wurden bei mäßiger Hitze unter etwa 500 Grad
+    erwärmt, also gegart und nicht einfach ins Feuer geworfen. Wie das genau geschah, ist nicht
+    überliefert.
+  wirkung: >-
+    Kleine Backenzähne und ein kürzerer Darm passen zu weicher, gegarter Kost. Kochen verlangt
+    außerdem, mit dem Essen zu warten, zu teilen und Vorräte zu bewachen. Die Mahlzeit wurde
+    zum sozialen Ereignis.
+  besonders: >-
+    Der Nachweis gelang über Fischzähne: Beim Erhitzen wachsen die winzigen Kristalle im
+    Zahnschmelz messbar.
+  debatte: >-
+    Aus der schrumpfenden Zahngröße schließen manche Forschende auf Kochen schon vor fast zwei
+    Millionen Jahren. Feuerstellen aus dieser Zeit fehlen jedoch.
+  stationen:
+    - jahr: -780000
+      art: erfindung
+      ort: Gesher Benot Ya’aqov, Israel
+      region: westasien
+      lat: 33.0
+      lon: 35.63
+      text: Zähne großer Karpfen, bei mäßiger Hitze gegart.
+  links:
+    - von: feuernutzung
+      typ: technisch
+      text: Kochen setzt ein Feuer voraus, das man hüten und dessen Hitze man dosieren kann.
+  quellen: [zohar-2022, organ-2011]
+
+- id: holzbau
+  epoche: feuer
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: -476000
+  genauigkeit: circa
+  name: Zusammengefügtes Holz von Kalambo
+  auch: [Kalambo Falls, Holzkonstruktion, Baumstamm, Holzbau]
+  kurz: Zwei Baumstämme, durch eine Kerbe verbunden. Die älteste bekannte Holzkonstruktion stammt aus Sambia.
+  materialien: [Buschweidenholz]
+  problem: >-
+    Flussufer bieten Wasser, Nahrung und Holz, doch der Boden ist nass und wird überflutet. Wer
+    dort bleiben oder arbeiten will, braucht einen festen, trockenen Untergrund.
+  funktion: >-
+    Eine eingeschnittene Kerbe legt zwei Stämme quer übereinander fest, sodass sie nicht rollen
+    oder rutschen. Dieselbe Verbindung hält bis heute Blockhäuser zusammen. Aus einzelnen Teilen
+    entsteht ein Bauwerk, das mehr kann als jedes Teil allein.
+  herstellung: >-
+    Die Stämme zeigen Hack- und Schabespuren. Mit Steinwerkzeugen wurden Rinde und Äste entfernt
+    und eine breite Kerbe ausgearbeitet. Das verlangt den Plan eines Ganzen, bevor die Teile
+    fertig sind.
+  wirkung: >-
+    Der Fund widerspricht dem Bild von rastlos umherziehenden frühen Menschen. Wer Plattformen,
+    Stege oder Unterstände baut, investiert in einen Ort und kehrt zurück.
+  besonders: >-
+    Holz überdauert nur selten so lange. Am Kalambo-Fluss blieb es erhalten, weil es durchgehend
+    unter Wasser lag. Wahrscheinlich war die „Steinzeit“ vor allem eine Holzzeit.
+  debatte: >-
+    Wozu die Konstruktion diente, ist unklar. Diskutiert werden Plattform, Steg oder Fundament
+    einer Behausung.
+  stationen:
+    - jahr: -476000
+      art: erfindung
+      ort: Kalambo Falls, Sambia
+      region: suedafrika
+      lat: -8.6
+      lon: 31.24
+      text: Zwei ineinandergreifende Stämme sowie Grabstock, Keil und gekerbter Ast.
+  links:
+    - von: faustkeil
+      typ: technisch
+      text: Kerben und Glätten gelangen mit großen Schneidgeräten, die am selben Ort gefunden wurden.
+  quellen: [barham-2023, milks-2023]
+
+- id: speer
+  epoche: feuer
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 2
+  jahr: -400000
+  genauigkeit: circa
+  name: Holzspeer
+  auch: [Schöninger Speere, Lanze, Clacton, Wurfspeer]
+  kurz: Glatt geschabt, austariert, tödlich. Speere aus Fichte und Eibe zeigen geplante Jagd auf große Tiere.
+  materialien: [Fichte, Kiefer, Eibe]
+  problem: >-
+    Ein Wildpferd ist schneller und stärker als jeder Mensch. Wer es erlegen will, muss Abstand
+    halten und trotzdem tief treffen.
+  funktion: >-
+    Der Speer bündelt die Kraft des Körpers auf eine winzige Fläche. Bei den Schöninger Speeren
+    liegt der Schwerpunkt im vorderen Drittel, wie bei heutigen Wurfspeeren. Dadurch fliegen sie
+    stabil mit der Spitze voran.
+  herstellung: >-
+    Junge, langsam gewachsene Fichten wurden gefällt, entrindet und geglättet. Die Spitze liegt
+    leicht neben der Stammmitte, denn dort ist das Holz härter als im weichen Mark. Ein solches
+    Detail setzt Erfahrung voraus.
+  wirkung: >-
+    Rund um die Speere lagen die Reste zahlreicher Pferde. Solche Jagden gelingen nur in der
+    Gruppe, mit Absprache, Ortskenntnis und Geduld.
+  besonders: >-
+    Bei Nachbauten durchschlugen geübte Werfer auf 15 bis 20 Meter die Haut eines Zieltieres. Die
+    Speere sind also echte Fernwaffen.
+  debatte: >-
+    Die Speere galten lange als 400 000 oder 300 000 Jahre alt. Eine Studie von 2025 datiert sie
+    anhand von Schneckendeckeln auf rund 200 000 Jahre, womit Neandertaler die wahrscheinlichen
+    Hersteller wären. Älter bleibt die Speerspitze von Clacton.
+  stationen:
+    - jahr: -400000
+      art: erfindung
+      ort: Clacton-on-Sea, England
+      region: europa
+      lat: 51.79
+      lon: 1.15
+      text: Eine abgebrochene Spitze aus Eibenholz, das älteste bekannte bearbeitete Holzgerät für die Jagd.
+    - jahr: -200000
+      art: weiterentwicklung
+      ort: Schöningen, Deutschland
+      region: europa
+      lat: 52.13
+      lon: 10.97
+      umstritten: true
+      text: Mehrere vollständig erhaltene Speere und Wurfhölzer inmitten von Pferdeknochen.
+  links:
+    - von: faustkeil
+      typ: technisch
+      text: Zum Fällen, Entrinden und Glätten brauchte es scharfe Steinkanten.
+    - von: holzbau
+      typ: parallel
+      text: Beide belegen geplante Holzbearbeitung, unabhängig voneinander in Afrika und Europa.
+  quellen: [thieme-1997, hutson-2025, allington-jones-2015]
+
+- id: feuer-machen
+  epoche: feuer
+  kategorie: energie
+  art: erfindung
+  gewicht: 3
+  jahr: -400000
+  genauigkeit: circa
+  name: Feuer machen
+  auch: [Feuererzeugung, Pyrit, Feuerstein, Feuerbohrer, Funken, Zunder]
+  kurz: Ein Funke aus Pyrit und Feuerstein. Von nun an kam das Feuer mit, wohin die Menschen gingen.
+  materialien: [Pyrit, Feuerstein, Zunder, Holz]
+  problem: >-
+    Gehütetes Feuer kann erlöschen: durch Regen, Unachtsamkeit oder auf Wanderung. Wer es nicht
+    neu entfachen kann, bleibt vom nächsten Blitzschlag abhängig.
+  funktion: >-
+    Schlägt Feuerstein auf Pyrit, reißt er winzige Splitter ab, die an der Luft verglühen und
+    heiß genug sind, um feinen Zunder zum Glimmen zu bringen. Beim Feuerbohren leistet Reibung
+    dasselbe: Heißer Holzstaub entzündet sich bei etwa 400 Grad. Vorsichtiges Blasen liefert
+    Sauerstoff.
+  herstellung: >-
+    Nötig sind trockener Zunder, etwa Zunderschwamm oder Pflanzenfasern, eine Pyritknolle und
+    eine Feuersteinkante. Der schwierigste Teil ist nicht der Funke, sondern der Übergang vom
+    Glimmen zur Flamme.
+  wirkung: >-
+    Feuer wurde planbar. Menschen konnten kältere Regionen dauerhaft bewohnen, Nahrung jederzeit
+    garen und Werkstoffe gezielt erhitzen.
+  besonders: >-
+    Pyrit kommt in der Umgebung von Barnham kaum vor. Jemand hat ihn von weiter her mitgebracht,
+    vermutlich weil bekannt war, wozu er taugt.
+  debatte: >-
+    Barnham verschiebt den Nachweis um rund 350 000 Jahre nach hinten. Weil Feuerzeuge selten
+    erkannt werden, dürfte die Fähigkeit älter sein und an mehreren Orten entstanden oder wieder
+    verloren gegangen sein.
+  stationen:
+    - jahr: -400000
+      art: erfindung
+      ort: Barnham, England
+      region: europa
+      lat: 52.36
+      lon: 0.73
+      text: Mehrfach erhitzter Boden, durch Hitze gesprungene Faustkeile und zwei Bruchstücke Pyrit.
+    - jahr: -50000
+      art: verbreitung
+      ort: Nordfrankreich
+      region: europa
+      lat: 49.5
+      lon: 1.5
+      text: Faustkeile von Neandertalern tragen Schlagspuren, wie sie beim Funkenschlagen mit Pyrit entstehen.
+  links:
+    - von: feuernutzung
+      typ: historisch
+      text: Wer Feuer erzeugt, kannte es vorher. Hunderttausende Jahre des Hütens gingen voraus.
+    - von: faustkeil
+      typ: plausibel
+      text: Beim Behauen von Feuerstein sprühen Funken. Der Schritt zum Feuerschlagen lag nahe.
+  quellen: [davis-2025, stapert-1999]
+  labor: feuer

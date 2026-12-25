@@ -1,0 +1,102 @@
+kategorien:
+  kultur:
+    name: Kunst und Symbol
+    kurz: Kunst
+    text: Bilder, Klänge und Schmuck. Hier wird sichtbar, dass Menschen Dinge bedeuten lassen.
+  kommunikation:
+    name: Zeichen und Kommunikation
+    kurz: Zeichen
+    text: Schrift, Druck, Draht und Funk. Wissen verlässt den Kopf und überdauert den Menschen.
+  rechnen:
+    name: Rechnen und Elektronik
+    kurz: Rechnen
+    text: Vom Zählstab über das Zahnrad bis zum Schaltkreis.
+  wissen:
+    name: Messen und Erkennen
+    kurz: Messen
+    text: Instrumente, Mathematik und Entdeckungen, die späteren Erfindungen den Weg ebneten.
+  medizin:
+    name: Medizin
+    kurz: Medizin
+    text: Heilen, vorbeugen, operieren und den Körper verstehen.
+  energie:
+    name: Feuer und Energie
+    kurz: Energie
+    text: Vom Lagerfeuer bis zur Solarzelle. Mehr verfügbare Energie veränderte fast alles andere.
+  material:
+    name: Werkstoffe
+    kurz: Stoffe
+    text: Gebrannter Ton, Bronze, Stahl, Silizium. Neue Stoffe machten neue Dinge möglich.
+  werkzeug:
+    name: Werkzeuge und Fertigung
+    kurz: Werkzeug
+    text: Dinge, mit denen man andere Dinge herstellt.
+  textil:
+    name: Faser und Kleidung
+    kurz: Faser
+    text: Schnur, Nadel, Webstuhl. Weiche Technik, von der archäologisch wenig übrig bleibt.
+  nahrung:
+    name: Nahrung und Landwirtschaft
+    kurz: Nahrung
+    text: Kochen, säen, bewässern, haltbar machen.
+  bauen:
+    name: Bauen und Infrastruktur
+    kurz: Bauen
+    text: Häuser, Mörtel, Leitungen und Straßen.
+  verkehr:
+    name: Bewegung und Transport
+    kurz: Verkehr
+    text: Boot, Rad, Schiene, Flugzeug, Rakete.
+regionen:
+  ostafrika: { name: Ostafrika }
+  suedafrika: { name: Südliches Afrika }
+  westafrika: { name: West- und Zentralafrika }
+  nordafrika: { name: Nordafrika und Niltal }
+  westasien: { name: Westasien }
+  zentralasien: { name: Zentralasien und Steppe }
+  suedasien: { name: Südasien }
+  ostasien: { name: Ostasien }
+  suedostasien: { name: Südostasien }
+  ozeanien: { name: Australien und Ozeanien }
+  europa: { name: Europa }
+  nordamerika: { name: Nordamerika }
+  mesoamerika: { name: Mesoamerika }
+  suedamerika: { name: Südamerika }
+  weltraum: { name: Weltraum }
+arten:
+  erfindung:
+    name: Erfindung
+    text: Etwas Neues, das es in dieser Form vorher nicht gab.
+  entdeckung:
+    name: Entdeckung
+    text: Eine Gesetzmäßigkeit oder ein Stoff, die schon existierten und nun verstanden wurden.
+  weiterentwicklung:
+    name: Weiterentwicklung
+    text: Eine entscheidende Verbesserung von etwas Bekanntem.
+  verbreitung:
+    name: Verbreitung
+    text: Eine Technik gelangt an neue Orte und verändert sich dabei.
+  skalierung:
+    name: Industrielle Skalierung
+    text: Aus einem Einzelstück oder Labormuster wird Massenware.
+beziehungen:
+  technisch:
+    name: Technische Voraussetzung
+    text: Ohne das eine funktioniert das andere nicht.
+    hin: machte möglich
+    her: setzt voraus
+  historisch:
+    name: Belegter Zusammenhang
+    text: Schriftliche oder archäologische Zeugnisse belegen den Einfluss.
+    hin: führte zu
+    her: geht zurück auf
+  parallel:
+    name: Parallele Entwicklung
+    text: Ähnliche Lösung, unabhängig oder gleichzeitig an anderem Ort gefunden.
+    hin: parallel zu
+    her: parallel zu
+  plausibel:
+    name: Möglicher Einfluss
+    text: Ein Zusammenhang liegt nahe, ist aber nicht gesichert.
+    hin: beeinflusste vielleicht
+    her: vielleicht beeinflusst von
