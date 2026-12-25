@@ -90,3 +90,29 @@
   titel: "Salt, Seed, and Yields in Sumerian Agriculture. A Critique of the Theory of Progressive Salinization"
   in: "Zeitschrift für Assyriologie 75(1), 7-38"
   doi: 10.1515/zava.1985.75.1.7
+- id: saraydar-1971
+  typ: artikel
+  autoren: "Saraydar, S.; Shimada, I."
+  jahr: 1971
+  titel: "A Quantitative Comparison of Efficiency between a Stone Axe and a Steel Axe"
+  in: "American Antiquity 36(2), 216-217"
+  doi: 10.2307/278680
+- id: putz-2023
+  typ: artikel
+  autoren: "Putz, F. E.; Fletcher, T.; u. a."
+  jahr: 2023
+  titel: "Tree Felling with Stone Axes: Pre-Bending Matters but Feller Sex Does Not"
+  in: "Forests 14(2), 202"
+  doi: 10.3390/f14020202
+- id: penn-faellen
+  typ: museum
+  autoren: "Mathieu, J. R."
+  titel: "A Tree Falls in Philadelphia"
+  in: "Expedition Magazine, Penn Museum"
+  url: https://www.penn.museum/sites/expedition/a-tree-falls-in-philadelphia/
+- id: iceman-ausruestung
+  typ: museum
+  autoren: "Südtiroler Archäologiemuseum"
+  titel: "Ötzi: Equipment"
+  in: "iceman.it"
+  url: https://www.iceman.it/en/equipment/

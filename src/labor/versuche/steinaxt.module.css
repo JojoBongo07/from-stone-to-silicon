@@ -1,0 +1,35 @@
+.bild {
+  position: relative;
+  height: 13rem;
+  background: #1b2025;
+}
+.keil p {
+  margin: var(--a2) 0 0;
+  font-size: var(--g0);
+}
+.log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--g-1);
+  font-variant-numeric: tabular-nums;
+}
+.log th,
+.log td {
+  padding: var(--a2) var(--a2) var(--a2) 0;
+  border-bottom: 1px solid var(--linie);
+  text-align: right;
+  vertical-align: baseline;
+}
+.log th:first-child {
+  text-align: left;
+  font-weight: 560;
+}
+.log thead th {
+  color: var(--fg-2);
+  font-weight: 460;
+}
+.log small {
+  display: block;
+  font-weight: 400;
+  color: var(--fg-2);
+}

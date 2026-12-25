@@ -151,6 +151,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['plan', 'gefaelle', 'salz'],
     laden: () => import('./versuche/bewaesserung.tsx'),
   },
+  {
+    id: 'steinaxt',
+    titel: 'Das Steinbeil',
+    frage: 'Warum fällt ein Stein am Stiel einen Baum und derselbe Stein in der Hand kaum?',
+    gruppe: 'hand',
+    epoche: 'gefuege',
+    tech: ['steinbeil', 'schaeftung', 'bronze', 'stahl'],
+    aufgaben: ['stiel', 'schneide', 'vergleich'],
+    laden: () => import('./versuche/steinaxt.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);
