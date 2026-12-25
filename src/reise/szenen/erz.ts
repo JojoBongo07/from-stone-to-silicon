@@ -142,7 +142,7 @@ const bau: Szenenbau = (u) => {
   };
   const b1 = boot([mitte(5.4) + 0.5, 0, 5.4], -98, false);
   b1.nimm(stab([0.4, 0.4, 0], [0.4, 6.4, 0], 0.07), 'holz').nimm(stab([0.42, 5.9, -2.2], [0.42, 5.9, 2.2], 0.05), 'holz').nimm(stab([0.42, 1.9, -2.1], [0.42, 1.9, 2.1], 0.045), 'holz');
-  b1.nimm(segel([[0.5, 1.95, 2.1], [0.5, 1.95, -2.1], [0.5, 5.85, -2.15], [0.5, 5.85, 2.15]], [0.75, 0, 0]), stoff('gewebe', { farbe: '#e4d7b4', farbe2: '#d3c194', doppelseitig: true, skala: 0.45 }));
+  b1.nimm(segel([[0.5, 1.95, 2.1], [0.5, 1.95, -2.1], [0.5, 5.85, -2.15], [0.5, 5.85, 2.15]], [0.75, 0, 0]), stoff('gewebe', { farbe: '#e4d7b4', farbe2: '#d3c194', doppelseitig: true, skala: 3.5, relief: 0.3 }));
   for (const s of [-1, 1]) b1.nimm(stab([0.4, 6.3, 0], [-3.5, 1.2, s * 0.5], 0.014, 5), 'seil');
   b1.nimm(stab([0.4, 6.3, 0], [3.9, 2.1, 0], 0.014, 5), 'seil');
   figur(b, b1.welt([-3.1, 0.75, 0]), b1.dreh + 90, { haltung: 'arbeiten', gewand: 'schurz', gewandfarbe: '#cbb88e', farbe: '#7d5439' });

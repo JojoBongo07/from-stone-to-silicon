@@ -190,18 +190,35 @@ export interface Rumpfmass {
   flach?: number;
 }
 /** Bootsrumpf entlang x, Bug bei +x; Kiel auf Höhe 0. Liefert Schale und Deckform (Halbbreite, Reling je Stelle). */
-export function rumpf(m: Rumpfmass): { schale: Geo; breite: (u: number) => number; bord: (u: number) => number } {
+export function rumpf(m: Rumpfmass): {
+  schale: Geo;
+  breite: (u: number) => number;
+  bord: (u: number) => number;
+  /** Ausschnitt der Schale; v läuft von einer Reling (0) über den Kiel (0,5) zur anderen (1) */
+  stueck: (u0: number, u1: number, v0: number, v1: number) => Geo;
+  /** Querschott an der Stelle u, `bis` = Anteil der Höhe */
+  schott: (u: number, bis?: number, dick?: number) => Geo;
+} {
   const { lang, breit, hoch, bug = hoch * 0.6, heck = hoch * 0.4, spiegel = 0.3, flach = 0.2 } = m;
   // u: 0 Heck … 1 Bug
   const breite = (u: number): number => (breit / 2) * Math.min(1, (spiegel + (1 - spiegel) * Math.sin(Math.min(1, u * 1.9) * Math.PI * 0.5)) * Math.sin(Math.min(1, (1 - u) * 2.1) * Math.PI * 0.5) ** 0.72);
   const bord = (u: number): number => hoch + heck * Math.max(0, 1 - u * 2.4) ** 2 + bug * Math.max(0, (u - 0.55) / 0.45) ** 2;
   const kiel = (u: number): number => hoch * 0.5 * Math.max(0, (u - 0.72) / 0.28) ** 2 + hoch * 0.24 * Math.max(0, 1 - u * 4) ** 2;
-  const schale = tuch(lang, hoch * 2 + breit, (u, v) => {
+  const lage = (u: number, v: number): V3 => {
     const k = v * 2 - 1, s = Math.abs(k), w = breite(u), a = kiel(u), o = bord(u);
     const e = 0.42 - 0.27 * flach, y = a + (o - a) * s ** (1 / e / 1.6) * 0.999, x = w * Math.min(1, s ** e * 1.0);
     return [(u - 0.5) * lang + (u > 0.9 ? (s * (u - 0.9)) / 0.1 : 0) * hoch * 0.35, y, Math.sign(k) * x];
-  }, 48, 26);
-  return { schale, breite, bord };
+  };
+  const stueck = (u0: number, u1: number, v0: number, v1: number): Geo => tuch(lang * (u1 - u0), (hoch * 2 + breit) * (v1 - v0), (u, v) => lage(u0 + (u1 - u0) * u, v0 + (v1 - v0) * v), Math.max(4, Math.round(48 * (u1 - u0))), Math.max(6, Math.round(26 * (v1 - v0))));
+  const schott = (u: number, bis = 1, dick = 0.07): Geo => {
+    const l: P2[] = [];
+    for (let i = 0; i <= 24; i++) {
+      const p = lage(u, 0.5 - bis / 2 + (bis * i) / 24);
+      l.push([p[2], p[1]]);
+    }
+    return lege(extr(l, dick), [(u - 0.5) * lang, 0, 0], [0, -90, 0]);
+  };
+  return { schale: stueck(0, 1, 0, 1), breite, bord, stueck, schott };
 }
 /** Deck auf Höhe `y` zwischen u0 und u1 */
 export function deck(m: Rumpfmass, y: number, u0 = 0.05, u1 = 0.92): Geo {
@@ -211,13 +228,25 @@ export function deck(m: Rumpfmass, y: number, u0 = 0.05, u1 = 0.92): Geo {
     return [(q - 0.5) * m.lang, y, -(v * 2 - 1) * r.breite(q) * 0.96];
   }, 24, 2);
 }
+/** Streifen der runden Scheibe zwischen zwei parallelen Linien: Kaimauern, Straßen, Gleisbetten */
+export function streifen(r: number, w: { winkel: number; von: number; bis: number; unten: number; oben: number; achse?: 'x' | 'y' | 'z' }): Geo {
+  const a = w.winkel * GRAD, n = [Math.sin(a), Math.cos(a)] as const, l: P2[] = [];
+  const punkt = (d: number, s: number): P2 => [n[0] * d + n[1] * s, n[1] * d - n[0] * s];
+  for (const s of [1, -1]) for (let i = 0; i <= 12; i++) {
+    const d = s > 0 ? w.von + ((w.bis - w.von) * i) / 12 : w.bis + ((w.von - w.bis) * i) / 12;
+    l.push(punkt(d, s * Math.sqrt(Math.max(0, r * r - d * d))));
+  }
+  return lege(extr(l, w.oben - w.unten, { achse: w.achse }), [0, (w.oben + w.unten) / 2, 0], [90, 0, 0]);
+}
 /** Segeltuch zwischen vier Ecken (unten links, unten rechts, oben rechts, oben links), vom Wind gewölbt */
 export function segel(e: [V3, V3, V3, V3], bauch: V3, nu = 14, nv = 14): Geo {
-  const [a, b, c, d] = e;
-  return tuch(3, 3, (u, v) => {
+  return tuch(3, 3, segelpunkt(e, bauch), nu, nv);
+}
+export function segelpunkt([a, b, c, d]: [V3, V3, V3, V3], bauch: V3): (u: number, v: number) => V3 {
+  return (u, v) => {
     const w = Math.sin(Math.PI * u) * Math.sin(Math.PI * Math.min(1, v * 0.9 + 0.06));
     return [0, 1, 2].map((i) => (a[i]! * (1 - u) + b[i]! * u) * (1 - v) + (d[i]! * (1 - u) + c[i]! * u) * v + bauch[i]! * w) as V3;
-  }, nu, nv);
+  };
 }
 
 /** Zweirädriger Karren, Deichsel nach +x */
