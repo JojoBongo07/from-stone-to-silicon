@@ -407,7 +407,7 @@
   links:
     - { von: thermodynamik, typ: technisch, text: "Ein Kühlschrank ist eine rückwärts laufende Wärmekraftmaschine." }
     - { von: fermentation, typ: historisch, text: "Untergäriges Bier braucht Kälte, Brauer zahlten die Entwicklung." }
-  quellen: [rees-2016, smil-2005]
+  quellen: [rees-2016, molina-1974, smil-2005, farman-1985]
   labor: dampfmaschine
 
 - id: phonograph

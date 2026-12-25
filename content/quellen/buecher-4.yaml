@@ -1,0 +1,36 @@
+# Bücher IV, geprüft über OpenLibrary.
+- id: reagle-2010
+  typ: buch
+  autoren: "Reagle, J. M."
+  jahr: 2010
+  titel: "Good Faith Collaboration: The Culture of Wikipedia"
+  in: "MIT Press"
+  isbn: "9780262014472"
+- id: neufeld-1995
+  typ: buch
+  autoren: "Neufeld, M. J."
+  jahr: 1995
+  titel: "The Rocket and the Reich: Peenemünde and the Coming of the Ballistic Missile Era"
+  in: "Free Press"
+  isbn: "9780029228951"
+- id: weart-2003
+  typ: buch
+  autoren: "Weart, S. R."
+  jahr: 2003
+  titel: "The Discovery of Global Warming"
+  in: "Harvard University Press"
+  isbn: "9780674011571"
+- id: nebeker-2009
+  typ: buch
+  autoren: "Nebeker, F."
+  jahr: 2009
+  titel: "Dawn of the Electronic Age: Electrical Technologies in the Shaping of the Modern World, 1914 to 1945"
+  in: "Wiley-IEEE Press"
+  isbn: "9780470260654"
+- id: strasser-1982
+  typ: buch
+  autoren: "Strasser, S."
+  jahr: 1982
+  titel: "Never Done: A History of American Housework"
+  in: "Pantheon Books"
+  isbn: "9780394510248"

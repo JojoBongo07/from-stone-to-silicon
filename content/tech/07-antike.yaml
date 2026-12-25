@@ -112,7 +112,7 @@
   links:
     - { von: bogen, typ: technisch, text: "Die Armbrust ist ein quer montierter Bogen." }
     - { von: bronze, typ: technisch, text: "Nur präzise gegossenes Metall hält den Zug der Sehne." }
-  quellen: [li-xiuzhen-2014, oleson-2009, temple-1986]
+  quellen: [li-xiuzhen-2014, oleson-2009, temple-1986, bevan-2018]
   labor: bogen
 
 - id: strasse
@@ -189,7 +189,7 @@
     - { von: kanalisation, typ: historisch, text: "Sauberes Wasser hinein, schmutziges hinaus: Beides gehört zusammen." }
     - { von: qanat, typ: parallel, text: "Auch dort trägt ein genaues Gefälle das Wasser." }
     - { von: kalkputz, typ: technisch, text: "Die Auskleidung ist ein weiterentwickelter Kalkputz." }
-  quellen: [hodge-1992, unesco-pont-du-gard, oleson-2009]
+  quellen: [hodge-1992, unesco-pont-du-gard, oleson-2009, hodge-2013]
   labor: bewaesserung
 
 - id: wootz
@@ -352,7 +352,7 @@
     - { von: reibstein, typ: technisch, text: "Gemahlen wird weiter zwischen zwei Steinen." }
     - { von: aquaedukt, typ: technisch, text: "Oft kam das Wasser aus einer Fernleitung." }
     - { von: brot, typ: historisch, text: "Der Bedarf an Mehl trieb die Entwicklung." }
-  quellen: [wilson-2002, suermelihindi-2018, lucas-2006]
+  quellen: [wilson-2002, suermelihindi-2018, lucas-2006, gimpel-1975]
 
 - id: beton
   epoche: antike

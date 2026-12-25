@@ -1,0 +1,99 @@
+# Moderne IV, Metadaten aus Crossref, von Hand bereinigt.
+- id: heilmeier-1968
+  typ: artikel
+  autoren: "Heilmeier, G. H.; Zanoni, L. A.; Barton, L. A."
+  jahr: 1968
+  titel: "Dynamic scattering: A new electrooptic effect in certain classes of nematic liquid crystals"
+  in: "Proceedings of the IEEE 56(7), 1162-1171"
+  doi: 10.1109/proc.1968.6513
+- id: schadt-1971
+  typ: artikel
+  autoren: "Schadt, M.; Helfrich, W."
+  jahr: 1971
+  titel: "Voltage-dependent optical activity of a twisted nematic liquid crystal"
+  in: "Applied Physics Letters 18(4), 127-128"
+  doi: 10.1063/1.1653593
+- id: kodama-1981
+  typ: artikel
+  autoren: "Kodama, H."
+  jahr: 1981
+  titel: "Automatic method for fabricating a three-dimensional plastic model with photo-hardening polymer"
+  in: "Review of Scientific Instruments 52(11), 1770-1773"
+  doi: 10.1063/1.1136492
+- id: nathanson-1967
+  typ: artikel
+  autoren: "Nathanson, H. C.; Newell, W. E.; Wickstrom, R. A.; Davis, J. R."
+  jahr: 1967
+  titel: "The resonant gate transistor"
+  in: "IEEE Transactions on Electron Devices 14(3), 117-133"
+  doi: 10.1109/t-ed.1967.15912
+- id: shaeffer-2013
+  typ: artikel
+  autoren: "Shaeffer, D. K."
+  jahr: 2013
+  titel: "MEMS inertial sensors: A tutorial overview"
+  in: "IEEE Communications Magazine 51(4), 100-109"
+  doi: 10.1109/mcom.2013.6495768
+- id: crow-1997
+  typ: artikel
+  autoren: "Crow, B. P.; Widjaja, I.; Kim, J. G.; Sakai, P. T."
+  jahr: 1997
+  titel: "IEEE 802.11 Wireless Local Area Networks"
+  in: "IEEE Communications Magazine 35(9), 116-126"
+  doi: 10.1109/35.620533
+- id: jack-2014
+  typ: artikel
+  autoren: "Jack, W.; Suri, T."
+  jahr: 2014
+  titel: "Risk Sharing and Transactions Costs: Evidence from Kenya's Mobile Money Revolution"
+  in: "American Economic Review 104(1), 183-223"
+  doi: 10.1257/aer.104.1.183
+- id: strubell-2019
+  typ: artikel
+  autoren: "Strubell, E.; Ganesh, A.; McCallum, A."
+  jahr: 2019
+  titel: "Energy and Policy Considerations for Deep Learning in NLP"
+  in: "Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, 3645-3650"
+  doi: 10.18653/v1/p19-1355
+- id: lander-2001
+  typ: artikel
+  autoren: "International Human Genome Sequencing Consortium"
+  jahr: 2001
+  titel: "Initial sequencing and analysis of the human genome"
+  in: "Nature 409(6822), 860-921"
+  doi: 10.1038/35057062
+- id: nurk-2022
+  typ: artikel
+  autoren: "Nurk, S.; Koren, S.; Rhie, A. u. a."
+  jahr: 2022
+  titel: "The complete sequence of a human genome"
+  in: "Science 376(6588), 44-53"
+  doi: 10.1126/science.abj6987
+- id: frangoul-2021
+  typ: artikel
+  autoren: "Frangoul, H.; Altshuler, D.; Cappellini, M. D. u. a."
+  jahr: 2021
+  titel: "CRISPR-Cas9 Gene Editing for Sickle Cell Disease and β-Thalassemia"
+  in: "New England Journal of Medicine 384(3), 252-260"
+  doi: 10.1056/nejmoa2031054
+- id: garcia-swartz-2022
+  typ: buch
+  autoren: "Garcia-Swartz, D.; Campbell-Kelly, M."
+  jahr: 2022
+  titel: "Cellular: An Economic and Business History of the International Mobile-Phone Industry"
+  in: "The MIT Press"
+  doi: 10.7551/mitpress/11542.001.0001
+- id: deberdt-2021
+  typ: artikel
+  autoren: "Deberdt, R."
+  jahr: 2021
+  titel: "The Democratic Republic of the Congo (DRC)’s response to artisanal cobalt mining: The Entreprise Générale du Cobalt (EGC)"
+  in: "The Extractive Industries and Society 8(4), 101013"
+  doi: 10.1016/j.exis.2021.101013
+- id: watson-2022
+  typ: artikel
+  autoren: "Watson, O. J.; Barnsley, G.; Toor, J. u. a."
+  jahr: 2022
+  titel: "Global impact of the first year of COVID-19 vaccination: a mathematical modelling study"
+  in: "The Lancet Infectious Diseases 22(9), 1293-1302"
+  doi: 10.1016/S1473-3099(22)00320-6

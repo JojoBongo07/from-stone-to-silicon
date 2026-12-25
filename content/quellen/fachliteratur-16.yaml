@@ -1,0 +1,106 @@
+# Moderne III, Metadaten aus Crossref, von Hand bereinigt.
+- id: murray-2022
+  typ: artikel
+  autoren: "Murray, C. J. L.; Ikuta, K. S.; Sharara, F. u. a."
+  jahr: 2022
+  titel: "Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis"
+  in: "The Lancet 399(10325), 629-655"
+  doi: 10.1016/s0140-6736(21)02724-0
+- id: pincus-1958
+  typ: artikel
+  autoren: "Pincus, G.; Rock, J.; Garcia, C. R. u. a."
+  jahr: 1958
+  titel: "Fertility control with oral medication"
+  in: "American Journal of Obstetrics and Gynecology 75(6), 1333-1346"
+  doi: 10.1016/0002-9378(58)90722-1
+- id: keeling-1960
+  typ: artikel
+  autoren: "Keeling, C. D."
+  jahr: 1960
+  titel: "The Concentration and Isotopic Abundances of Carbon Dioxide in the Atmosphere"
+  in: "Tellus A: Dynamic Meteorology and Oceanography 12(2), 200-203"
+  doi: 10.3402/tellusa.v12i2.9366
+- id: manabe-1967
+  typ: artikel
+  autoren: "Manabe, S.; Wetherald, R. T."
+  jahr: 1967
+  titel: "Thermal Equilibrium of the Atmosphere with a Given Distribution of Relative Humidity"
+  in: "Journal of the Atmospheric Sciences 24(3), 241-259"
+  doi: 10.1175/1520-0469(1967)024<0241:teotaw>2.0.co;2
+- id: arrhenius-1896
+  typ: artikel
+  autoren: "Arrhenius, S."
+  jahr: 1896
+  titel: "On the influence of carbonic acid in the air upon the temperature of the ground"
+  in: "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 41(251), 237-276"
+  doi: 10.1080/14786449608620846
+- id: giles-2005
+  typ: artikel
+  autoren: "Giles, J."
+  jahr: 2005
+  titel: "Internet encyclopaedias go head to head"
+  in: "Nature 438(7070), 900-901"
+  doi: 10.1038/438900a
+- id: masanet-2020
+  typ: artikel
+  autoren: "Masanet, E.; Shehabi, A.; Lei, N. u. a."
+  jahr: 2020
+  titel: "Recalibrating global data center energy-use estimates"
+  in: "Science 367(6481), 984-986"
+  doi: 10.1126/science.aba3758
+- id: engelbart-1962
+  typ: artikel
+  autoren: "Engelbart, D. C."
+  jahr: 1962
+  titel: "Augmenting Human Intellect: A Conceptual Framework"
+  in: "Defense Technical Information Center"
+  doi: 10.21236/ad0289565
+- id: chang-1974
+  typ: artikel
+  autoren: "Chang, A. C. Y.; Cohen, S. N."
+  jahr: 1974
+  titel: "Genome Construction Between Bacterial Species In Vitro: Replication and Expression of Staphylococcus Plasmid Genes in Escherichia coli"
+  in: "Proceedings of the National Academy of Sciences 71(4), 1030-1034"
+  doi: 10.1073/pnas.71.4.1030
+- id: molina-1974
+  typ: artikel
+  autoren: "Molina, M. J.; Rowland, F. S."
+  jahr: 1974
+  titel: "Stratospheric sink for chlorofluoromethanes: chlorine atom-catalysed destruction of ozone"
+  in: "Nature 249(5460), 810-812"
+  doi: 10.1038/249810a0
+- id: farman-1985
+  typ: artikel
+  autoren: "Farman, J. C.; Gardiner, B. G.; Shanklin, J. D."
+  jahr: 1985
+  titel: "Large losses of total ozone in Antarctica reveal seasonal ClOx/NOx interaction"
+  in: "Nature 315(6016), 207-210"
+  doi: 10.1038/315207a0
+- id: jackson-2019
+  typ: artikel
+  autoren: "Jackson, R."
+  jahr: 2019
+  titel: "Eunice Foote, John Tyndall and a question of priority"
+  in: "Notes and Records: the Royal Society Journal of the History of Science 74(1), 105-118"
+  doi: 10.1098/rsnr.2018.0066
+- id: soto-2009
+  typ: buch
+  autoren: "Soto Laveaga, G."
+  jahr: 2009
+  titel: "Jungle Laboratories: Mexican Peasants, National Projects, and the Making of the Pill"
+  in: "Duke University Press"
+  doi: 10.1215/9780822391968
+- id: neufeld-2009
+  typ: artikel
+  autoren: "Neufeld, M. J."
+  jahr: 2009
+  titel: "Mittelbau Main Camp [aka Dora]"
+  in: "The United States Holocaust Memorial Museum ENCYCLOPEDIA OF CAMPS AND GHETTOS"
+  doi: 10.1353/document.1951
+- id: doudna-2014
+  typ: artikel
+  autoren: "Doudna, J. A.; Charpentier, E."
+  jahr: 2014
+  titel: "The new frontier of genome engineering with CRISPR-Cas9"
+  in: "Science 346(6213), 1258096"
+  doi: 10.1126/science.1258096

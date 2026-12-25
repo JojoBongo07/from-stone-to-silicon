@@ -210,7 +210,7 @@
     - von: schaeftung
       typ: technisch
       text: Sicheln bestehen aus kleinen Klingen, die in einen Griff geklebt sind.
-  quellen: [riehl-2013, zeder-2008, larson-2014, purugganan-2009, manning-2011]
+  quellen: [riehl-2013, zeder-2008, larson-2014, purugganan-2009, manning-2011, bar-yosef-1998, marciniak-2022, bocquet-appel-2008]
   labor: bewaesserung
 
 - id: goebekli
@@ -707,7 +707,7 @@
     - von: ackerbau
       typ: parallel
       text: Eigenständig entstanden, ohne Getreide und ohne Vieh.
-  quellen: [denham-2003, unesco-kuk]
+  quellen: [denham-2003, unesco-kuk, hughes-2017]
 
 - id: bohrer
   epoche: saat
@@ -976,7 +976,7 @@
     - von: ackerbau
       typ: technisch
       text: Bewässerung erweitert den Feldbau auf Gebiete ohne ausreichenden Regen.
-  quellen: [oates-1972, dillehay-2005]
+  quellen: [oates-1972, dillehay-2005, unesco-dujiangyan]
   labor: bewaesserung
 
 - id: kaese

@@ -174,7 +174,7 @@
     - { von: wassermuehle, typ: technisch, text: "Arkwrights Maschine hängt am Wasserrad." }
     - { von: baumwolle, typ: historisch, text: "Kattun aus Indien setzte den Maßstab." }
     - { von: kolumbus-austausch, typ: historisch, text: "Baumwolle von Plantagen versklavter Menschen in Amerika." }
-  quellen: [allen-2009b, allen-2009, parthasarathi-2011]
+  quellen: [allen-2009b, allen-2009, parthasarathi-2011, beckert-2014]
   labor: weben
 
 - id: watt
@@ -921,7 +921,7 @@
     - { von: rechenmaschine, typ: technisch, text: "Zahnrad und Übertrag, nun von selbst aneinandergereiht." }
     - { von: drehbank, typ: technisch, text: "Sein Mechaniker Joseph Clement hatte bei Maudslay gearbeitet." }
     - { von: algebra, typ: historisch, text: "Verfahren in Schritten, die eine Maschine ausführen kann." }
-  quellen: [bromley-1998, lovelace-2009, swade-2000, fuegi-2003]
+  quellen: [bromley-1998, lovelace-2009, swade-2000, fuegi-2003, bromley-1982]
   labor: prozessor
 
 - id: telegraf

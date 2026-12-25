@@ -156,7 +156,7 @@
     - { von: alphabet, typ: technisch, text: "Wenige Zeichen machen den Letternguss erst lohnend." }
     - { von: kodex, typ: historisch, text: "Das gedruckte Buch übernimmt die Gestalt des geschriebenen." }
     - { von: muenze, typ: plausibel, text: "Stempelschneiden kannten Goldschmiede und Münzer." }
-  quellen: [eisenstein-1979, febvre-1976, buringh-2009]
+  quellen: [eisenstein-1979, febvre-1976, buringh-2009, fuessel-2005, eisenstein-1980]
   labor: druckpresse
 
 - id: kolumbus-austausch

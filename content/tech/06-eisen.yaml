@@ -162,7 +162,7 @@
   links:
     - { von: toepferofen, typ: plausibel, text: "Erfahrung mit hohen Brenntemperaturen half vermutlich." }
     - { von: eisen, typ: parallel, text: "Derselbe chemische Weg, möglicherweise unabhängig gefunden." }
-  quellen: [killick-2016, fagg-rackham-2017, humphris-2017, unesco-burkina]
+  quellen: [killick-2016, fagg-rackham-2017, humphris-2017, unesco-burkina, unesco-meroe]
   labor: ofen
 
 - id: muenze

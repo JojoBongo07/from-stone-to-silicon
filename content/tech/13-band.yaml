@@ -1,0 +1,635 @@
+- id: flugzeug
+  epoche: band
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 3
+  jahr: 1903
+  genauigkeit: genau
+  name: Flugzeug
+  auch: [Wright, Flyer, Lilienthal, Santos-Dumont, Tragfläche]
+  kurz: Zwei Fahrradbauer lösen, woran alle anderen scheiterten. Auftrieb und Motor hatten viele, die Steuerung hatte keiner.
+  personen:
+    - { name: Wilbur Wright, leben: "1867–1912", rolle: "baute und flog mit seinem Bruder den Flyer" }
+    - { name: Orville Wright, leben: "1871–1948", rolle: "steuerte den ersten Flug" }
+    - { name: Otto Lilienthal, leben: "1848–1896", rolle: "flog über tausendmal mit Gleitern und maß den Auftrieb gewölbter Flächen" }
+    - { name: Alberto Santos-Dumont, leben: "1873–1932", rolle: "flog 1906 in Paris als Erster öffentlich in Europa" }
+  materialien: [Fichtenholz, Musselin, Stahldraht, Aluminium]
+  problem: >-
+    Ein Ballon treibt, wohin der Wind will. Gleiter kippten in jeder Böe. Otto Lilienthal stürzte 1896 aus fünfzehn Metern zu Tode.
+  funktion: >-
+    Eine gewölbte Fläche, leicht angestellt, lenkt Luft nach unten. Als Gegenkraft entsteht Auftrieb. Stellt man sie zu steil, reißt
+    die Strömung ab, und das Flugzeug fällt. Die Wrights verdrehten die Flügelspitzen gegeneinander und konnten so Schräglagen
+    ausgleichen. Dazu kamen Höhen- und Seitenruder: drei Achsen, wie noch heute.
+  herstellung: >-
+    Weil gedruckte Tabellen nicht stimmten, bauten die Brüder einen Windkanal aus einer Kiste und prüften rund zweihundert Profile.
+    Den leichten Motor goss und bohrte ihr Mechaniker Charlie Taylor in sechs Wochen.
+  wirkung: >-
+    Elf Jahre später flogen Aufklärer über den Fronten des Ersten Weltkriegs, bald darauf Bomber. Seit den Fünfzigern reist man in
+    Stunden zwischen Kontinenten. Krankheiten, Waren und Menschen sind seitdem schneller unterwegs als je zuvor.
+  besonders: >-
+    Der erste Flug dauerte zwölf Sekunden und führte 37 Meter weit. Das ist kürzer als die Kabine mancher heutigen
+    Langstreckenflugzeuge.
+  debatte: >-
+    In Brasilien gilt Santos-Dumont als Erfinder: Sein Flugzeug rollte aus eigener Kraft los, der Flyer startete auf einer Schiene.
+    Für ältere Flüge, etwa von Gustav Weißkopf, fehlen belastbare Belege.
+  stationen:
+    - { jahr: 1891, art: erfindung, ort: "Derwitz bei Potsdam, Deutschland", region: europa, lat: 52.41, lon: 12.82, text: "Lilienthal gleitet erstmals sicher durch die Luft." }
+    - { jahr: 1903, art: erfindung, ort: "Kitty Hawk, USA", region: nordamerika, lat: 36.02, lon: -75.67, text: "Vier Motorflüge am 17. Dezember." }
+    - { jahr: 1906, art: verbreitung, ort: "Paris, Frankreich", region: europa, lat: 48.87, lon: 2.24, text: "Santos-Dumont fliegt vor Publikum 220 Meter weit." }
+    - { jahr: 1914, art: skalierung, ort: "St. Petersburg, Florida", region: nordamerika, lat: 27.77, lon: -82.63, text: "Erste Linienflüge mit einem zahlenden Passagier." }
+  links:
+    - { von: verbrennungsmotor, typ: technisch, text: "Neun Kilowatt bei achtzig Kilogramm Gewicht." }
+    - { von: fahrrad, typ: historisch, text: "Wer Rad fährt, weiß, dass man das Gleichgewicht ständig selbst herstellen muss." }
+    - { von: ballon, typ: historisch, text: "Er hatte bewiesen, dass Menschen fliegen dürfen." }
+    - { von: aluminium, typ: technisch, text: "Der Motorblock war aus Aluminium gegossen." }
+    - { von: segel, typ: parallel, text: "Auch ein Segel am Wind ist ein Flügel." }
+  quellen: [crouch-1989, jex-1985, anderson-1997]
+  labor: fluegel
+
+- id: elektronenroehre
+  epoche: band
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1906
+  genauigkeit: genau
+  name: Elektronenröhre
+  auch: [Triode, Audion, Verstärkerröhre, Fleming, De Forest]
+  kurz: Ein kleines Signal steuert einen großen Strom. Mit diesem gläsernen Ventil beginnt die Elektronik.
+  personen:
+    - { name: John Ambrose Fleming, leben: "1849–1945", rolle: "baute 1904 die Diode" }
+    - { name: Lee de Forest, leben: "1873–1961", rolle: "setzte 1906 das Gitter hinein" }
+    - { name: Robert von Lieben, leben: "1878–1913", rolle: "entwickelte in Wien unabhängig eine Verstärkerröhre" }
+  materialien: [Glas, Wolfram, Nickelblech, Vakuum]
+  problem: >-
+    Telefongespräche verblassten nach einigen Hundert Kilometern. Funkempfänger brachten nur ein Flüstern in den Kopfhörer. Niemand
+    konnte ein schwaches Signal stärker machen.
+  funktion: >-
+    Ein glühender Draht verdampft Elektronen, eine positive Platte zieht sie an. Dazwischen sitzt ein feines Gitter. Schon eine
+    kleine negative Spannung an ihm stößt die Elektronen zurück. So öffnet und schließt ein winziges Signal einen starken Strom.
+    Lässt man nur ganz auf oder ganz zu gelten, wird aus dem Verstärker ein Schalter.
+  herstellung: >-
+    Glasbläser schmolzen die Drähte luftdicht ein, Pumpen leerten den Kolben. Erst mit sehr gutem Vakuum arbeitete die Röhre
+    zuverlässig, um 1913.
+  wirkung: >-
+    1915 telefonierte New York mit San Francisco. Rundfunk, Tonfilm, Fernsehen und Radar beruhten auf Röhren. Der Rechner ENIAC
+    enthielt 18000 davon und verbrauchte 150 Kilowatt.
+  besonders: >-
+    De Forest wusste nicht, warum seine Röhre funktionierte. Er hielt Gasreste darin für nötig. In Wahrheit störten sie.
+  stationen:
+    - { jahr: 1904, art: erfindung, ort: "London, England", region: europa, lat: 51.52, lon: -0.13, text: "Flemings Ventil richtet Funksignale gleich." }
+    - { jahr: 1906, art: erfindung, ort: "New York, USA", region: nordamerika, lat: 40.75, lon: -73.99, text: "De Forests Audion mit drittem Anschluss." }
+    - { jahr: 1915, art: skalierung, ort: "New York bis San Francisco", region: nordamerika, lat: 37.78, lon: -122.42, text: "Röhrenverstärker tragen Sprache quer durch das Land." }
+  links:
+    - { von: gluehlampe, typ: technisch, text: "Edison bemerkte 1883 einen Strom durch das Vakuum seiner Lampen und wusste nichts damit anzufangen." }
+    - { von: elektron, typ: technisch, text: "Es sind Elektronen, die da fliegen." }
+    - { von: funk, typ: historisch, text: "Funker suchten einen empfindlichen Empfänger." }
+    - { von: telefon, typ: historisch, text: "Telefongesellschaften brauchten Verstärker." }
+  quellen: [adams-2011, hong-2001]
+
+- id: relativitaet
+  epoche: band
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1905
+  genauigkeit: genau
+  name: Relativitätstheorie
+  auch: [Einstein, Raumzeit, Lichtgeschwindigkeit, Sonnenfinsternis]
+  kurz: Licht ist für alle gleich schnell. Dafür gehen Uhren verschieden schnell. Dein Navi rechnet das jeden Tag ein.
+  personen:
+    - { name: Albert Einstein, leben: "1879–1955", rolle: "stellte beide Theorien auf" }
+    - { name: Hermann Minkowski, leben: "1864–1909", rolle: "verband Raum und Zeit zu einer Geometrie" }
+    - { name: Arthur Eddington, leben: "1882–1944", rolle: "maß 1919 die Ablenkung des Sternenlichts" }
+  materialien: [Papier, Gedankenexperimente]
+  problem: >-
+    Maxwells Gleichungen verlangen eine feste Lichtgeschwindigkeit. Bewegt man sich auf das Licht zu, müsste es schneller
+    ankommen. Messungen fanden davon nichts.
+  funktion: >-
+    Einstein nahm die Messungen ernst. Wenn Licht für alle gleich schnell ist, können Zeit und Länge nicht für alle gleich sein.
+    Bewegte Uhren gehen langsamer. Zehn Jahre später bezog er die Schwerkraft ein: Masse krümmt Raum und Zeit, und in ihrer Nähe
+    vergeht Zeit langsamer.
+  herstellung: >-
+    1905 arbeitete er am Patentamt in Bern, sechs Tage die Woche. Vielleicht halfen ihm Anträge zum Gleichstellen von Bahnhofsuhren.
+    Für die Schwerkraft musste er erst die Geometrie gekrümmter Räume lernen.
+  wirkung: >-
+    Die Gleichung E = mc² erklärt, woher Sterne ihre Energie nehmen und warum Kernspaltung so viel freisetzt. Ohne Korrektur für
+    beide Effekte würde die Ortung per Satellit jeden Tag um rund zehn Kilometer ungenauer.
+  besonders: >-
+    1915 rechnete Einstein nach, ob seine Theorie die winzige Abweichung der Merkurbahn trifft. Sie traf. Er sagte später, er sei
+    tagelang außer sich gewesen vor Freude.
+  stationen:
+    - { jahr: 1905, art: entdeckung, ort: "Bern, Schweiz", region: europa, lat: 46.95, lon: 7.45, text: "Spezielle Relativitätstheorie." }
+    - { jahr: 1915, art: weiterentwicklung, ort: "Berlin, Deutschland", region: europa, lat: 52.46, lon: 13.3, text: "Allgemeine Relativitätstheorie mit Schwerkraft." }
+    - { jahr: 1919, art: entdeckung, ort: "Insel Príncipe im Golf von Guinea", region: westafrika, lat: 1.62, lon: 7.4, text: "Bei einer Sonnenfinsternis erscheinen Sterne verschoben, wie vorhergesagt." }
+    - { jahr: 1919, art: entdeckung, ort: "Sobral, Brasilien", region: suedamerika, lat: -3.69, lon: -40.35, text: "Die zweite Expedition liefert die besseren Platten." }
+  links:
+    - { von: maxwell, typ: historisch, text: "Der Ausgangspunkt war ein Widerspruch in der Theorie des Lichts." }
+    - { von: gravitation, typ: historisch, text: "Newtons Kraft wird zur Krümmung." }
+    - { von: chronometer, typ: plausibel, text: "Uhren an verschiedenen Orten abzugleichen, war um 1900 ein Alltagsproblem." }
+  quellen: [einstein-1905, kragh-1999, ashby-2003]
+  labor: gps
+
+- id: haber-bosch
+  epoche: band
+  kategorie: nahrung
+  art: skalierung
+  gewicht: 3
+  jahr: 1909
+  bis: 1913
+  genauigkeit: genau
+  name: Haber-Bosch-Verfahren
+  auch: [Ammoniak, Kunstdünger, Stickstoff, Haber, Bosch]
+  kurz: Dünger aus Luft. Ungefähr jeder zweite Mensch lebt heute von Getreide, das ohne dieses Verfahren nicht gewachsen wäre.
+  personen:
+    - { name: Fritz Haber, leben: "1868–1934", rolle: "fand die Reaktion im Labor, leitete später den Gaskrieg" }
+    - { name: Carl Bosch, leben: "1874–1940", rolle: "machte daraus eine Fabrik" }
+    - { name: Robert Le Rossignol, leben: "1884–1976", rolle: "baute die Hochdruckapparatur" }
+    - { name: Alwin Mittasch, leben: "1869–1953", rolle: "fand den billigen Katalysator aus Eisen" }
+  materialien: [Luft, Wasserstoff, Eisen, Stahl]
+  problem: >-
+    Pflanzen brauchen Stickstoff. Die Luft besteht zu vier Fünfteln daraus, aber die Atome hängen dreifach aneinander. Europa düngte
+    mit Vogelmist und Salpeter aus Südamerika, und die Vorräte schwanden.
+  funktion: >-
+    Aus Stickstoff und Wasserstoff wird Ammoniak. Hoher Druck begünstigt das, Hitze beschleunigt es und schadet zugleich der
+    Ausbeute. Ein Katalysator aus Eisen macht den Kompromiss möglich: rund 200 Atmosphären und 450 bis 500 Grad. Was nicht reagiert,
+    läuft wieder im Kreis.
+  herstellung: >-
+    Unter diesen Bedingungen dringt Wasserstoff in Stahl ein und macht ihn spröde, die Rohre platzten. Bosch steckte ein weiches
+    Eisenrohr in einen dicken Stahlmantel mit feinen Bohrungen. Der Wasserstoff entwich, der Mantel hielt.
+  wirkung: >-
+    Erträge vervielfachten sich, die Menschheit wuchs von 1,8 auf über 8 Milliarden. Dasselbe Ammoniak lieferte Sprengstoff für zwei
+    Weltkriege. Überschüssiger Dünger lässt Seen kippen, und das Verfahren braucht etwa ein Prozent der Energie der Welt.
+  besonders: >-
+    Etwa die Hälfte des Stickstoffs in deinem Körper ist einmal durch eine solche Anlage gegangen.
+  debatte: >-
+    Haber bekam 1918 den Nobelpreis, obwohl er den Einsatz von Giftgas an der Front organisiert hatte. Als Jude musste er 1933
+    Deutschland verlassen.
+  stationen:
+    - { jahr: 1909, art: erfindung, ort: "Karlsruhe, Deutschland", region: europa, lat: 49.01, lon: 8.41, text: "Aus Habers Apparat tropft flüssiges Ammoniak." }
+    - { jahr: 1913, art: skalierung, ort: "Oppau bei Ludwigshafen, Deutschland", region: europa, lat: 49.52, lon: 8.41, text: "Die erste Fabrik liefert dreißig Tonnen am Tag." }
+  links:
+    - { von: thermodynamik, typ: technisch, text: "Sie sagte voraus, wie viel Ammoniak bei welchem Druck entsteht." }
+    - { von: kuehlung, typ: technisch, text: "Reinen Stickstoff gewann man aus verflüssigter Luft nach Linde." }
+    - { von: bessemer, typ: technisch, text: "Druckbehälter aus großen Stahlblöcken." }
+    - { von: ackerbau, typ: historisch, text: "Zehntausend Jahre lang begrenzte Stickstoff jede Ernte." }
+    - { von: schiesspulver, typ: historisch, text: "Auch für Munition brauchte man Salpeter." }
+  quellen: [smil-2001, erisman-2008]
+
+- id: waschmaschine
+  epoche: band
+  kategorie: textil
+  art: weiterentwicklung
+  gewicht: 1
+  jahr: 1910
+  genauigkeit: circa
+  name: Elektrische Waschmaschine
+  auch: [Haushaltsgeräte, Bügeleisen, Staubsauger, Hausarbeit]
+  kurz: Der Waschtag war Schwerstarbeit. Ein Motor nahm sie ab, und trotzdem blieb die Hausarbeit gleich lang.
+  personen: []
+  materialien: [Kupfer, Holz, verzinktes Blech, Elektromotor]
+  problem: >-
+    Für eine Wäsche schleppte man annähernd zweihundert Liter Wasser, heizte Kessel, rieb, wrang und bügelte mit Eisen vom Herd. Das
+    war fast immer Arbeit von Frauen, eigenen oder bezahlten.
+  funktion: >-
+    Wasser, Seife, Wärme und Bewegung lösen den Schmutz. Je mehr man von einem hat, desto weniger braucht man vom anderen. Die
+    Trommel hebt die Wäsche und lässt sie fallen, das ersetzt das Reiben. Beim Schleudern drückt die Fliehkraft das Wasser durch
+    Löcher nach außen.
+  herstellung: >-
+    Die ersten Maschinen waren Holzbottiche mit angeschraubtem Motor. Selbsttätige Geräte, die füllen, waschen und schleudern, kamen
+    ab den späten Dreißigern.
+  wirkung: >-
+    Die Plackerei verschwand, und viele Frauen konnten außer Haus arbeiten. Zugleich stiegen die Ansprüche. Was früher Wäscherinnen,
+    Dienstmädchen und Kinder miterledigten, machte nun eine Person allein, dafür öfter.
+  besonders: >-
+    Zeitstudien fanden zwischen den Zwanzigern und den Sechzigern kaum weniger Stunden Hausarbeit, trotz aller Geräte.
+  debatte: >-
+    Lange galt Alva Fisher aus Chicago als Erfinder um 1908. Ältere Patente widersprechen. Wer zuerst einen Motor an einen Bottich
+    schraubte, ist unbekannt.
+  stationen:
+    - { jahr: 1910, art: skalierung, ort: "Chicago, USA", region: nordamerika, lat: 41.88, lon: -87.65, text: "Elektrische Waschmaschinen gehen in Serie." }
+    - { jahr: 1955, art: verbreitung, ort: "Tokio, Japan", region: ostasien, lat: 35.68, lon: 139.69, text: "Waschmaschine, Kühlschrank und Fernseher heißen hier die drei heiligen Schätze." }
+  links:
+    - { von: elektromotor, typ: technisch, text: "Klein genug für die Küche." }
+    - { von: stromnetz, typ: technisch, text: "Wo keine Steckdose war, blieb das Waschbrett." }
+    - { von: naehmaschine, typ: historisch, text: "Sie war als erste Maschine in die Wohnung gekommen." }
+  quellen: [cowan-1983, strasser-1982]
+
+- id: fliessband
+  epoche: band
+  kategorie: werkzeug
+  art: skalierung
+  gewicht: 3
+  jahr: 1913
+  genauigkeit: genau
+  name: Fließband
+  auch: [Ford, Massenproduktion, Highland Park, Montageband, Takt]
+  kurz: Die Arbeit kommt zum Arbeiter. Aus zwölfeinhalb Stunden für ein Auto werden dreiundneunzig Minuten.
+  personen:
+    - { name: Henry Ford, leben: "1863–1947", rolle: "ließ die Methode entwickeln und senkte damit die Preise" }
+  materialien: [Kette, Rollenbahn, austauschbare Teile, Elektromotoren]
+  problem: >-
+    Ford wollte ein Auto, das sich seine eigenen Leute leisten können. Monteure liefen aber mehr umher, als sie schraubten.
+  funktion: >-
+    Man zerlegt die Montage in viele gleich lange Handgriffe. Jeder Arbeiter macht einen davon, während das Fahrgestell vorbeizieht.
+    Der langsamste Schritt bestimmt das Tempo der ganzen Linie. Teilt man ihn auf, wird alles schneller.
+  herstellung: >-
+    Zuerst baute man Schwungradmagnete am Band, dann Motoren, dann ganze Wagen. Anfangs zog ein Seil mit Winde, ab 1914 eine Kette mit
+    etwa zwei Metern in der Minute.
+  wirkung: >-
+    Das Modell T fiel von 850 auf 360 Dollar. Arbeiter hielten die Eintönigkeit nicht aus, im Jahr 1913 stellte Ford über 50000
+    Menschen ein, um 14000 Stellen zu besetzen. Darauf verdoppelte er den Lohn. Massenware, Konsum und Streiks prägten das
+    Jahrhundert.
+  besonders: >-
+    Eine Anregung kam aus den Schlachthöfen Chicagos. Dort hingen Tiere an einer Laufschiene und wurden Schritt für Schritt
+    zerlegt.
+  debatte: >-
+    Im Arsenal von Venedig wurden Galeeren schon im 16. Jahrhundert an Lagerhäusern vorbeigezogen und ausgerüstet. Fließende Fertigung
+    ist also älter als Ford, das angetriebene Band für Tausende gleicher Autos nicht.
+  stationen:
+    - { jahr: 1913, art: erfindung, ort: "Highland Park, USA", region: nordamerika, lat: 42.41, lon: -83.1, text: "Bewegte Montage in Fords Werk bei Detroit." }
+    - { jahr: 1950, art: weiterentwicklung, ort: "Toyota, Japan", region: ostasien, lat: 35.08, lon: 137.16, text: "Bei Toyota darf jeder das Band anhalten, wenn er einen Fehler sieht." }
+  links:
+    - { von: austauschteile, typ: technisch, text: "Wo gefeilt werden muss, steht das Band." }
+    - { von: automobil, typ: historisch, text: "Das Produkt, für das sich der Aufwand lohnte." }
+    - { von: stromnetz, typ: technisch, text: "Mit eigenen Motoren stehen Maschinen dort, wo der Ablauf sie braucht." }
+    - { von: toepferscheibe, typ: parallel, text: "Schon Töpfer arbeiteten in Serie und in Teilschritten." }
+  quellen: [hounshell-1984, nye-2013, flink-1988]
+  labor: fliessband
+
+- id: czochralski
+  epoche: band
+  kategorie: material
+  art: entdeckung
+  gewicht: 2
+  jahr: 1916
+  genauigkeit: genau
+  name: Kristallziehen
+  auch: [Czochralski-Verfahren, Einkristall, Ingot, Wafer]
+  kurz: Ein Chemiker taucht seine Feder versehentlich in geschmolzenes Zinn statt in die Tinte. Heute wächst so der Stoff, aus dem Chips sind.
+  personen:
+    - { name: Jan Czochralski, leben: "1885–1953", rolle: "fand das Verfahren bei der AEG in Berlin" }
+    - { name: Gordon Teal, leben: "1907–2003", rolle: "züchtete damit Germanium und Silizium für Transistoren" }
+  materialien: [Zinn, Germanium, Silizium, Quarztiegel]
+  problem: >-
+    Erstarrt Metall, wachsen viele kleine Kristalle kreuz und quer. Wer die Eigenschaften eines Stoffs messen will, stört sich an den
+    Grenzen dazwischen. Später zeigte sich: Elektronen stören sich auch daran.
+  funktion: >-
+    Man berührt die Schmelze mit einem kleinen Keim und zieht ihn langsam hoch. Atome lagern sich an und setzen seine Ordnung fort.
+    Alles hängt am Tempo: zu schnell, und der Faden reißt, zu langsam, und er wird dick.
+  herstellung: >-
+    Heute schmilzt man hochreines Silizium bei 1414 Grad unter Argon. Ein Keim, dünn wie ein Bleistift, trägt am Ende einen Kristall
+    von zwei Metern Länge und mehreren Hundert Kilogramm. Er dreht sich beim Wachsen und wird danach in Scheiben gesägt.
+  wirkung: >-
+    Gut dreißig Jahre lang interessierte das nur Metallforscher. 1950 griffen die Bell Labs darauf zurück. Fast jeder Computerchip beginnt
+    heute als Scheibe eines solchen Kristalls.
+  besonders: >-
+    Czochralski ging 1928 nach Warschau zurück. Nach dem Krieg wurde er der Zusammenarbeit mit den Deutschen beschuldigt und
+    freigesprochen, seine Hochschule strich ihn trotzdem. Erst 2011 rehabilitierte sie ihn.
+  stationen:
+    - { jahr: 1916, art: entdeckung, ort: "Berlin, Deutschland", region: europa, lat: 52.46, lon: 13.52, text: "Aus Zinn, Zink und Blei zieht Czochralski dünne Einkristalle." }
+    - { jahr: 1950, art: weiterentwicklung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Teal und Little ziehen Germanium." }
+  links:
+    - { von: thermodynamik, typ: technisch, text: "Man hält die Schmelze genau am Erstarrungspunkt." }
+    - { von: stahl, typ: historisch, text: "Metallforscher wussten, dass das Gefüge über die Eigenschaften entscheidet." }
+  quellen: [tomaszewski-2002, riordan-1997, chm-zonenreinigung]
+  labor: kristall
+
+- id: quantenmechanik
+  epoche: band
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 3
+  jahr: 1925
+  genauigkeit: genau
+  name: Quantenmechanik
+  auch: [Planck, Heisenberg, Schrödinger, Bohr, Quanten, Bändermodell]
+  kurz: Im Kleinsten gibt es Energie nur in festen Portionen. Aus dieser seltsamen Regel folgt, warum Kupfer leitet, Glas nicht und Silizium beides kann.
+  personen:
+    - { name: Max Planck, leben: "1858–1947", rolle: "führte das Quantum ein" }
+    - { name: Werner Heisenberg, leben: "1901–1976", rolle: "fand die erste geschlossene Theorie" }
+    - { name: Erwin Schrödinger, leben: "1887–1961", rolle: "beschrieb Teilchen als Wellen" }
+    - { name: Satyendra Nath Bose, leben: "1894–1974", rolle: "begründete in Dhaka eine neue Statistik der Lichtteilchen" }
+  materialien: [Papier, Spektren, Messreihen]
+  problem: >-
+    Warum glüht heißes Eisen rot und nicht ultraviolett? Warum stürzt das Elektron nicht in den Atomkern? Die alte Physik gab auf beides
+    die falsche Antwort.
+  funktion: >-
+    Elektronen verhalten sich wie Wellen, die in ein Atom passen müssen, so wie nur bestimmte Töne auf eine Saite passen. Im Kristall
+    verbreitern sich diese Stufen zu Bändern. Ist zwischen vollem und leerem Band eine schmale Lücke, genügt etwas Wärme, Licht oder
+    ein fremdes Atom, und der Stoff leitet. Das ist ein Halbleiter.
+  herstellung: >-
+    Planck passte 1900 eine Formel an Messungen an, die in Berlin den Wirkungsgrad von Glühlampen klären sollten. Fünfundzwanzig Jahre
+    später rechnete Heisenberg auf Helgoland, wohin er vor seinem Heuschnupfen geflohen war.
+  wirkung: >-
+    Transistor, Laser, Leuchtdiode, Solarzelle und Kernspintomograf lassen sich ohne sie nicht verstehen. Jedes elektronische Gerät ist angewandte Quantenmechanik.
+  besonders: >-
+    Bose schickte seinen Aufsatz an Einstein, nachdem eine Zeitschrift ihn nicht gedruckt hatte. Einstein übersetzte ihn selbst ins
+    Deutsche und ließ ihn veröffentlichen.
+  debatte: >-
+    Über die Rechnungen besteht Einigkeit, über ihre Bedeutung nicht. Was beim Messen eigentlich geschieht, wird seit hundert Jahren
+    diskutiert.
+  stationen:
+    - { jahr: 1900, art: entdeckung, ort: "Berlin, Deutschland", region: europa, lat: 52.52, lon: 13.32, text: "Planck stellt sein Strahlungsgesetz vor." }
+    - { jahr: 1924, art: entdeckung, ort: "Dhaka, Bangladesch", region: suedasien, lat: 23.73, lon: 90.39, text: "Bose leitet Plancks Gesetz völlig neu her." }
+    - { jahr: 1925, art: entdeckung, ort: "Helgoland und Göttingen, Deutschland", region: europa, lat: 51.53, lon: 9.94, text: "Heisenberg, Born und Jordan schaffen die Matrizenmechanik." }
+    - { jahr: 1931, art: weiterentwicklung, ort: "Cambridge, England", region: europa, lat: 52.2, lon: 0.12, text: "Alan Wilson erklärt, was Halbleiter sind." }
+  links:
+    - { von: elektron, typ: historisch, text: "Das Teilchen, das sich nicht wie eines benahm." }
+    - { von: gluehlampe, typ: historisch, text: "Die entscheidenden Messungen dienten der Lichttechnik." }
+    - { von: periodensystem, typ: historisch, text: "Nun war erklärt, warum sich die Eigenschaften wiederholen." }
+    - { von: maxwell, typ: historisch, text: "Licht ist Welle und Teilchen zugleich." }
+  quellen: [kragh-1999, heisenberg-1925, riordan-1997]
+
+- id: fluessigrakete
+  epoche: band
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 2
+  jahr: 1926
+  genauigkeit: genau
+  name: Flüssigkeitsrakete
+  auch: [Goddard, Ziolkowski, Oberth, V2, Raketengleichung]
+  kurz: Zweieinhalb Sekunden über einem Kohlfeld in Massachusetts, zwölf Meter hoch. So beginnt der Weg zum Mond.
+  personen:
+    - { name: Konstantin Ziolkowski, leben: "1857–1935", rolle: "Dorflehrer, berechnete 1903 den Weg ins All" }
+    - { name: Robert Goddard, leben: "1882–1945", rolle: "startete die erste Rakete mit flüssigem Treibstoff" }
+    - { name: Hermann Oberth, leben: "1894–1989", rolle: "löste mit seinem Buch 1923 eine Raketenbegeisterung aus" }
+    - { name: Wernher von Braun, leben: "1912–1977", rolle: "leitete die Entwicklung der V2, später der Mondrakete" }
+  materialien: [Benzin oder Alkohol, flüssiger Sauerstoff, Stahl]
+  problem: >-
+    Propeller brauchen Luft, und im All ist keine. Feuerwerksraketen mit Pulver lassen sich nicht drosseln und sind zu schwach.
+  funktion: >-
+    Eine Rakete stößt Masse nach hinten aus und wird nach vorn gedrückt, ganz ohne Luft. Ihre Endgeschwindigkeit hängt nur davon ab,
+    wie schnell der Strahl ist und welcher Anteil des Startgewichts Treibstoff war. Wirft man leere Stufen ab, kommt man weiter.
+  herstellung: >-
+    Sauerstoff muss bei minus 183 Grad getankt werden und verdampft ständig. In der Brennkammer herrschen über 2500 Grad, mehr als
+    Stahl aushält. Deshalb fließt der Treibstoff zuerst durch ihre Wand und kühlt sie.
+  wirkung: >-
+    Aus der Waffe wurde der Träger für Satelliten und Menschen. Dieselbe Technik trägt bis heute Atomsprengköpfe.
+  besonders: >-
+    Die New York Times spottete 1920, Goddard wisse nicht, dass eine Rakete im leeren Raum nichts zum Abstoßen habe. Am Tag nach dem
+    Start von Apollo 11 druckte sie eine Berichtigung.
+  debatte: >-
+    Die V2 wurde ab 1943 im Lager Mittelbau-Dora von Häftlingen gebaut. Etwa 20000 Menschen starben dort und in den Außenlagern. Das
+    sind mehr, als durch die Rakete selbst ums Leben kamen.
+  stationen:
+    - { jahr: 1903, art: entdeckung, ort: "Kaluga, Russland", region: europa, lat: 54.51, lon: 36.26, text: "Ziolkowski veröffentlicht die Raketengleichung." }
+    - { jahr: 1926, art: erfindung, ort: "Auburn, USA", region: nordamerika, lat: 42.21, lon: -71.83, text: "Goddards Rakete steigt zwölf Meter hoch." }
+    - { jahr: 1944, art: weiterentwicklung, ort: "Peenemünde, Deutschland", region: europa, lat: 54.14, lon: 13.79, text: "Eine V2 steigt als erstes Gerät über hundert Kilometer hoch." }
+  links:
+    - { von: schiesspulver, typ: historisch, text: "Feuerpfeile flogen in China schon vor achthundert Jahren." }
+    - { von: kuehlung, typ: technisch, text: "Flüssigen Sauerstoff gibt es seit Lindes Verfahren in Mengen." }
+    - { von: gravitation, typ: technisch, text: "Newton hatte gesagt, wie schnell man werden muss." }
+  quellen: [goddard-1919, neufeld-1995, neufeld-2009, siddiqi-2010]
+  labor: rakete
+
+- id: fernsehen
+  epoche: band
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 1927
+  genauigkeit: genau
+  name: Fernsehen
+  auch: [Farnsworth, Baird, Zworykin, Bildröhre, Takayanagi]
+  kurz: Ein Bild wird in Zeilen zerschnitten, gefunkt und so schnell wieder zusammengesetzt, dass das Auge den Trick nicht bemerkt.
+  personen:
+    - { name: Philo Farnsworth, leben: "1906–1971", rolle: "übertrug das erste vollelektronische Bild" }
+    - { name: Kenjiro Takayanagi, leben: "1899–1990", rolle: "zeigte 1926 in Japan ein Schriftzeichen auf einer Bildröhre" }
+    - { name: John Logie Baird, leben: "1888–1946", rolle: "führte 1926 in London ein mechanisches System vor" }
+    - { name: Wladimir Zworykin, leben: "1888–1982", rolle: "entwickelte die Kameraröhre der RCA" }
+  materialien: [Glas, Leuchtstoff, Elektronenröhren]
+  problem: >-
+    Ton ließ sich senden, Bilder nicht. Ein Bild hat Hunderttausende Punkte, ein Funkkanal kann aber zu jedem Zeitpunkt nur einen Wert
+    übertragen.
+  funktion: >-
+    Man überträgt die Punkte nacheinander, Zeile für Zeile. In der Kamera macht Licht aus einer Fläche ein Ladungsbild, das ein
+    Elektronenstrahl abtastet. Im Empfänger läuft ein zweiter Strahl im Gleichtakt über den Leuchtschirm, mal heller, mal dunkler.
+    Fünfundzwanzig Bilder in der Sekunde genügen.
+  herstellung: >-
+    Frühe Geräte zerlegten das Bild mit einer gelochten Scheibe, die Paul Nipkow 1884 erdacht hatte. Mehr als ein flackerndes
+    Briefmarkenbild gab das nicht her.
+  wirkung: >-
+    Mondlandung, Kriege und Fußballspiele fanden im Wohnzimmer statt. Politiker lernten, in die Kamera zu blicken. Am Abend saß eine
+    halbe Nation vor demselben Programm.
+  besonders: >-
+    Farnsworth soll die Idee mit vierzehn beim Pflügen gekommen sein: ein Feld, Zeile für Zeile. Auf dem ersten übertragenen Bild war
+    nur ein Strich zu sehen.
+  stationen:
+    - { jahr: 1926, art: erfindung, ort: "Hamamatsu, Japan", region: ostasien, lat: 34.71, lon: 137.73, text: "Takayanagi zeigt das Zeichen イ auf einer Bildröhre." }
+    - { jahr: 1927, art: erfindung, ort: "San Francisco, USA", region: nordamerika, lat: 37.8, lon: -122.4, text: "Farnsworth überträgt eine Linie, ganz ohne bewegte Teile." }
+    - { jahr: 1936, art: verbreitung, ort: "London, England", region: europa, lat: 51.59, lon: -0.13, text: "Die BBC sendet regelmäßig in hoher Auflösung." }
+  links:
+    - { von: film, typ: historisch, text: "Einzelbilder in schneller Folge, das kannte man." }
+    - { von: elektronenroehre, typ: technisch, text: "Erst Verstärker machten das schwache Bildsignal brauchbar." }
+    - { von: elektron, typ: technisch, text: "Thomsons Versuchsröhre, mit Leuchtschirm am Ende." }
+    - { von: funk, typ: technisch, text: "Dieselben Wellen, tausendmal mehr Information." }
+  quellen: [abramson-1981, nebeker-2009]
+  labor: bildschirm
+
+- id: penicillin
+  epoche: band
+  kategorie: medizin
+  art: entdeckung
+  gewicht: 3
+  jahr: 1928
+  genauigkeit: genau
+  name: Penicillin
+  auch: [Antibiotikum, Fleming, Florey, Chain, Heatley, Resistenz]
+  kurz: Ein Schimmel tötet Bakterien. Von der Beobachtung bis zur Medizin vergingen dreizehn Jahre, und viele mussten daran arbeiten.
+  personen:
+    - { name: Alexander Fleming, leben: "1881–1955", rolle: "bemerkte die Wirkung des Schimmels" }
+    - { name: Howard Florey, leben: "1898–1968", rolle: "leitete in Oxford die Entwicklung zum Medikament" }
+    - { name: Ernst Chain, leben: "1906–1979", rolle: "reinigte den Wirkstoff" }
+    - { name: Norman Heatley, leben: "1911–2004", rolle: "züchtete den Pilz in Bettpfannen und erfand die Gewinnung" }
+  materialien: [Schimmelpilz, Maisquellwasser, Stahltanks]
+  problem: >-
+    Ein Kratzer am Rosenstrauch konnte tödlich enden. Gegen Bakterien im Blut gab es fast nichts.
+  funktion: >-
+    Bakterien haben eine feste Wand, menschliche Zellen nicht. Penicillin blockiert das Enzym, das diese Wand vernetzt. Beim Wachsen
+    bekommt sie Löcher, und das Bakterium platzt. Dem Menschen schadet das nicht, sofern er nicht allergisch ist.
+  herstellung: >-
+    Der Pilz gab winzige Mengen her. In den USA fand man, dass er in Abwasser der Maisstärke zwölfmal so viel bildet. Eine verschimmelte
+    Melone vom Markt in Peoria lieferte den besten Stamm. Gezüchtet wurde in belüfteten Tanks, hoch wie Häuser.
+  wirkung: >-
+    Lungenentzündung, Wundbrand und Syphilis verloren ihren Schrecken. Operationen, Transplantationen und Chemotherapie wurden erst mit
+    Antibiotika vertretbar. Doch Bakterien passen sich an: Über eine Million Menschen sterben jährlich an resistenten Keimen.
+  besonders: >-
+    Der erste Patient war 1941 ein Polizist. Es ging ihm rasch besser. Der Wirkstoff war so knapp, dass man ihn aus dem Urin des Mannes
+    zurückgewann. Er reichte trotzdem nicht, der Mann starb.
+  debatte: >-
+    Schimmel auf Wunden legten Menschen schon in der Antike, und mehrere Forscher beschrieben vor Fleming, dass Pilze Bakterien
+    hemmen. Fleming warnte 1945 selbst vor Resistenzen durch zu geringe Dosen.
+  stationen:
+    - { jahr: 1928, art: entdeckung, ort: "London, England", region: europa, lat: 51.52, lon: -0.17, text: "Fleming kommt aus dem Urlaub und findet eine verschimmelte Schale." }
+    - { jahr: 1941, art: erfindung, ort: "Oxford, England", region: europa, lat: 51.76, lon: -1.25, text: "Erste Behandlung eines Menschen." }
+    - { jahr: 1943, art: skalierung, ort: "Peoria und New York, USA", region: nordamerika, lat: 40.69, lon: -89.59, text: "Gärtanks liefern Dosen für alle Fronten." }
+  links:
+    - { von: keimtheorie, typ: historisch, text: "Man wusste, wen man bekämpfen muss." }
+    - { von: fermentation, typ: technisch, text: "Ein Medikament aus dem Gärbottich." }
+    - { von: mikroskop, typ: technisch, text: "So unterschied man Freund und Feind auf der Platte." }
+  quellen: [fleming-1929, bud-2007, murray-2022, who-resistenz]
+
+- id: nylon
+  epoche: band
+  kategorie: textil
+  art: erfindung
+  gewicht: 1
+  jahr: 1935
+  genauigkeit: genau
+  name: Nylon
+  auch: [Kunstfaser, Polyamid, Carothers, Strümpfe, Polyester]
+  kurz: Eine Faser aus Kohle, Luft und Wasser, so versprach es die Werbung. Dünner als Seide und fester.
+  personen:
+    - { name: Wallace Carothers, leben: "1896–1937", rolle: "leitete die Grundlagenforschung bei DuPont" }
+  materialien: [Kohle, später Erdöl, Ammoniak]
+  problem: >-
+    Seide kam fast ausschließlich aus Japan. Kunstseide aus Zellulose hing schlaff und riss im nassen Zustand.
+  funktion: >-
+    Zwei Sorten kurzer Moleküle mit je zwei Haken reagieren miteinander und bilden Ketten. Zieht man den Faden kalt auf das Vierfache,
+    richten sich die Ketten aus und halten einander fest. Erst dadurch wird er reißfest.
+  herstellung: >-
+    Die Schmelze wird durch feine Düsen gepresst wie bei einer Spinne, abgekühlt, gestreckt und aufgewickelt. Das Strecken entdeckte
+    Carothers’ Mitarbeiter Julian Hill, als er mit einem Klumpen den Flur entlanglief.
+  wirkung: >-
+    Zuerst Zahnbürsten, 1940 Strümpfe, im Krieg Fallschirme und Seile. Polyester und Acryl folgten. Heute bestehen rund zwei Drittel
+    aller Textilfasern aus Kunststoff, und ihr Abrieb findet sich im Meer.
+  besonders: >-
+    Carothers erlebte den Erfolg nicht. Er litt an Depressionen und nahm sich 1937 das Leben, drei Wochen nach der Patentanmeldung.
+  stationen:
+    - { jahr: 1935, art: erfindung, ort: "Wilmington, USA", region: nordamerika, lat: 39.77, lon: -75.56, text: "Das Polymer 66 wird am 28. Februar hergestellt." }
+    - { jahr: 1938, art: erfindung, ort: "Berlin, Deutschland", region: europa, lat: 52.5, lon: 13.5, text: "Paul Schlack entwickelt Perlon aus einem einzigen Baustein." }
+  links:
+    - { von: seide, typ: historisch, text: "Das Vorbild, das man ersetzen wollte." }
+    - { von: bakelit, typ: technisch, text: "Baekeland hatte gezeigt, dass man Riesenmoleküle bauen kann." }
+    - { von: haber-bosch, typ: technisch, text: "Hochdruckchemie und Ammoniak lieferten die Bausteine." }
+  quellen: [hermes-1996, hounshell-1988]
+
+- id: radar
+  epoche: band
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 1935
+  genauigkeit: genau
+  name: Radar
+  auch: [Watson-Watt, Hülsmeyer, Magnetron, Funkortung, Mikrowelle]
+  kurz: Rufen und auf das Echo warten, mit Licht statt mit Schall. Aus der Zeit wird Entfernung.
+  personen:
+    - { name: Christian Hülsmeyer, leben: "1881–1957", rolle: "ortete 1904 Schiffe mit Funkwellen" }
+    - { name: Robert Watson-Watt, leben: "1892–1973", rolle: "leitete den Aufbau der britischen Radarkette" }
+    - { name: John Randall, leben: "1905–1984", rolle: "baute mit Harry Boot das Hohlraummagnetron" }
+  materialien: [Elektronenröhren, Kupfer, Magnete]
+  problem: >-
+    Bomber flogen 1934 schneller, als Jäger aufsteigen konnten. Bis man sie hörte, war es zu spät.
+  funktion: >-
+    Ein Sender schickt einen kurzen Impuls aus und schweigt. Das Echo eines Flugzeugs in 150 Kilometern Entfernung kommt nach einer
+    tausendstel Sekunde zurück. Je kürzer die Welle, desto kleiner die Antenne und desto schärfer das Bild.
+  herstellung: >-
+    Kurze Wellen mit hoher Leistung lieferte erst das Magnetron: ein Kupferblock mit Bohrungen, in dem Elektronen im Kreis laufen und
+    Hohlräume anblasen wie Flaschen. Großbritannien schenkte es 1940 den USA, um deren Industrie zu gewinnen.
+  wirkung: >-
+    Die Radarkette half, 1940 die Luftschlacht um England zu bestehen. Heute führt Radar Flugzeuge und Schiffe, misst Regen und hält
+    im Auto den Abstand. Die Suche nach guten Detektoren trieb die Forschung an reinem Germanium und Silizium an.
+  besonders: >-
+    1945 schmolz dem Techniker Percy Spencer neben einem Magnetron der Schokoriegel in der Tasche. Daraus wurde der Mikrowellenherd.
+  debatte: >-
+    In den Dreißigern arbeiteten mindestens acht Länder unabhängig voneinander daran, meist streng geheim. Einen einzelnen Erfinder gibt
+    es nicht.
+  stationen:
+    - { jahr: 1904, art: erfindung, ort: "Köln, Deutschland", region: europa, lat: 50.94, lon: 6.97, text: "Hülsmeyers Telemobiloskop läutet, wenn ein Schiff kommt." }
+    - { jahr: 1935, art: erfindung, ort: "Daventry, England", region: europa, lat: 52.26, lon: -1.16, text: "Ein Bomber wird mit Rundfunkwellen entdeckt." }
+    - { jahr: 1940, art: weiterentwicklung, ort: "Birmingham, England", region: europa, lat: 52.45, lon: -1.93, text: "Das Hohlraummagnetron." }
+  links:
+    - { von: funk, typ: technisch, text: "Marconi hatte Echos schon vorgeschlagen." }
+    - { von: elektronenroehre, typ: technisch, text: "Sie erzeugt und verstärkt die Impulse." }
+    - { von: fernsehen, typ: technisch, text: "Die Bildröhre wurde zum Radarschirm." }
+  quellen: [buderi-1996, swords-1986, nebeker-2009]
+
+- id: strahltriebwerk
+  epoche: band
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 2
+  jahr: 1937
+  bis: 1939
+  genauigkeit: genau
+  name: Strahltriebwerk
+  auch: [Düsentriebwerk, Whittle, Ohain, Turbofan, Jet]
+  kurz: Ansaugen, verdichten, verbrennen, ausstoßen, alles gleichzeitig und ohne Kolben. Propeller stoßen an die Schallmauer, dieser Motor nicht.
+  personen:
+    - { name: Frank Whittle, leben: "1907–1996", rolle: "patentierte 1930 das Prinzip und ließ 1937 ein Triebwerk laufen" }
+    - { name: Hans von Ohain, leben: "1911–1998", rolle: "brachte 1939 das erste Strahlflugzeug in die Luft" }
+  materialien: [warmfester Stahl, Nickellegierungen, Kerosin]
+  problem: >-
+    Kolbenmotoren wurden immer schwerer und verloren in großer Höhe Luft und Kraft. Propellerspitzen gerieten an die
+    Schallgeschwindigkeit und wurden wirkungslos.
+  funktion: >-
+    Ein Verdichter presst Luft in die Brennkammer, Kerosin brennt darin ununterbrochen. Das heiße Gas treibt eine Turbine, die den
+    Verdichter dreht, und schießt mit dem Rest seiner Kraft hinten hinaus. Moderne Triebwerke drehen damit vor allem ein großes
+    Gebläse, das kalte Luft außen vorbeischiebt. Das ist leiser und sparsamer.
+  herstellung: >-
+    Turbinenschaufeln glühen in Gas, das heißer ist als ihr Schmelzpunkt. Man gießt sie im Wachsausschmelzverfahren aus einem einzigen
+    Kristall und bläst Kühlluft durch feine Kanäle.
+  wirkung: >-
+    Reisen über Ozeane schrumpften von Tagen auf Stunden. 2019 zählte die Luftfahrt über vier Milliarden Passagiere. Sie verursacht rund
+    zweieinhalb Prozent des menschlichen Kohlendioxids.
+  besonders: >-
+    Whittle konnte 1935 die fünf Pfund Gebühr nicht aufbringen, das Luftfahrtministerium wollte nicht zahlen. So verfiel sein Patent.
+  stationen:
+    - { jahr: 1937, art: erfindung, ort: "Rugby, England", region: europa, lat: 52.38, lon: -1.25, text: "Whittles Triebwerk läuft am 12. April auf dem Prüfstand." }
+    - { jahr: 1939, art: erfindung, ort: "Rostock, Deutschland", region: europa, lat: 54.12, lon: 12.09, text: "Die Heinkel He 178 fliegt fünf Tage vor Kriegsbeginn." }
+    - { jahr: 1952, art: skalierung, ort: "London bis Johannesburg", region: suedafrika, lat: -26.13, lon: 28.23, text: "Erste Fluglinie mit Strahlflugzeugen." }
+  links:
+    - { von: dampfturbine, typ: technisch, text: "Verdichter und Turbine auf einer Welle." }
+    - { von: flugzeug, typ: historisch, text: "Es war schneller geworden, als sein Antrieb vertrug." }
+    - { von: wachsguss, typ: technisch, text: "Ein sechstausend Jahre altes Verfahren formt die Schaufeln." }
+    - { von: aeolipile, typ: parallel, text: "Auch Herons Kugel lief durch Rückstoß." }
+  quellen: [constant-1980, dawson-2000, smil-2010]
+
+- id: kernspaltung
+  epoche: band
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1938
+  genauigkeit: genau
+  name: Kernspaltung
+  auch: [Hahn, Meitner, Atombombe, Kettenreaktion, Uran]
+  kurz: Ein Urankern zerbricht und setzt millionenfach mehr Energie frei als jedes Feuer. Keine sieben Jahre später fiel die Bombe auf Hiroshima.
+  personen:
+    - { name: Otto Hahn, leben: "1879–1968", rolle: "wies mit Straßmann das Barium nach" }
+    - { name: Lise Meitner, leben: "1878–1968", rolle: "deutete das Ergebnis als Spaltung, im Exil in Schweden" }
+    - { name: Fritz Straßmann, leben: "1902–1980", rolle: "führte die chemischen Analysen mit durch" }
+    - { name: Otto Robert Frisch, leben: "1904–1979", rolle: "rechnete mit Meitner und prägte das Wort" }
+  materialien: [Uran, Paraffin, Zählrohre]
+  problem: >-
+    Forscher beschossen Uran mit Neutronen und hofften auf schwerere Elemente. Was sie fanden, verhielt sich wie Barium, das nur halb so
+    schwer ist. Das galt als unmöglich.
+  funktion: >-
+    Ein Neutron bringt den großen Kern zum Schwingen wie einen Wassertropfen, bis er sich teilt. Die Bruchstücke wiegen zusammen etwas
+    weniger als vorher, der Rest ist Energie. Dabei fliegen zwei bis drei neue Neutronen heraus, die weitere Kerne spalten können. Läuft
+    das gebremst ab, hat man einen Reaktor, ungebremst eine Bombe.
+  herstellung: >-
+    Der Versuch passte auf einen Tisch und steht heute im Deutschen Museum. Die Bombe verlangte Fabriken von der Größe einer Stadt, um
+    das seltene Uran 235 abzutrennen.
+  wirkung: >-
+    Bis Ende 1945 starben in Hiroshima und Nagasaki nach Schätzungen über 200000 Menschen. Seither leben alle mit der Möglichkeit, sich
+    selbst auszulöschen. Kernkraftwerke liefern heute rund ein Zehntel des Stroms.
+  besonders: >-
+    Meitner hatte die Versuche jahrelang mitgeleitet und musste als Jüdin im Sommer 1938 fliehen. Hahn schrieb ihr das rätselhafte
+    Ergebnis per Brief. Die Lösung fand sie bei einem Spaziergang im Schnee.
+  debatte: >-
+    Den Nobelpreis bekam Hahn allein. Dass Meitner übergangen wurde, gilt heute vielen als eines der klarsten Fehlurteile des Komitees.
+  stationen:
+    - { jahr: 1915, art: entdeckung, ort: "Shinkolobwe, Kongo", region: suedafrika, lat: -11.05, lon: 26.55, text: "Die reichste Uranmine der Welt. Ihr Erz steckte später in der Bombe." }
+    - { jahr: 1938, art: entdeckung, ort: "Berlin, Deutschland", region: europa, lat: 52.45, lon: 13.28, text: "Hahn und Straßmann finden Barium im bestrahlten Uran." }
+    - { jahr: 1938, art: entdeckung, ort: "Kungälv, Schweden", region: europa, lat: 57.87, lon: 11.98, text: "Meitner und Frisch erkennen an Weihnachten die Spaltung." }
+    - { jahr: 1942, art: weiterentwicklung, ort: "Chicago, USA", region: nordamerika, lat: 41.79, lon: -87.6, text: "Fermis Reaktor unter einer Sporttribüne hält sich selbst in Gang." }
+  links:
+    - { von: roentgen, typ: historisch, text: "Auf der Suche nach ähnlichen Strahlen fand Becquerel 1896 die Radioaktivität." }
+    - { von: relativitaet, typ: technisch, text: "Fehlende Masse mal Lichtgeschwindigkeit im Quadrat." }
+    - { von: periodensystem, typ: technisch, text: "Nur gute Chemie konnte Barium von Radium unterscheiden." }
+    - { von: quantenmechanik, typ: technisch, text: "Sie beschreibt, was Kerne zusammenhält." }
+  quellen: [hahn-1939, meitner-1939, rhodes-1986]

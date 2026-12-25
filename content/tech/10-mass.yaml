@@ -237,7 +237,7 @@
   links:
     - { von: raederuhr, typ: technisch, text: "Das Räderwerk bleibt, der Taktgeber wird ersetzt." }
     - { von: fernrohr, typ: historisch, text: "Astronomen verlangten nach genauerer Zeit." }
-  quellen: [landes-1983, miles-1989, dohrn-1996]
+  quellen: [landes-1983, miles-1989, dohrn-1996, baillie-1941]
   labor: uhr
 
 - id: mikroskop
@@ -279,7 +279,7 @@
     - { von: brille, typ: technisch, text: "Linsenschleifen war ein eingeführtes Handwerk." }
     - { von: fernrohr, typ: technisch, text: "Dieselben zwei Linsen, umgekehrt benutzt." }
     - { von: glas, typ: technisch, text: "Klares Glas in winzigen Tropfen." }
-  quellen: [leeuwenhoek-1677, lane-2015, cocquyt-2021]
+  quellen: [leeuwenhoek-1677, lane-2015, cocquyt-2021, hooke-1745]
   labor: linsen
 
 - id: zeitschrift
@@ -315,7 +315,7 @@
   links:
     - { von: buchdruck, typ: technisch, text: "Regelmäßig, schnell und in gleicher Fassung." }
     - { von: universitaet, typ: historisch, text: "Gelehrte brauchten ein Forum außerhalb der Hörsäle." }
-  quellen: [moxham-2022, fyfe-2018, shapin-2011]
+  quellen: [moxham-2022, fyfe-2018, shapin-2011, wootton-2015]
 
 - id: infinitesimal
   epoche: mass

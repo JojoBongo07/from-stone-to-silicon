@@ -276,7 +276,7 @@
   links:
     - { von: feuernutzung, typ: technisch, text: "Holzkohle ist ein Drittel des Geheimnisses." }
     - { von: destillation, typ: parallel, text: "Beide entstammen alchemistischen Versuchsküchen." }
-  quellen: [andrade-2016, lorge-2008, partington-1960]
+  quellen: [andrade-2016, lorge-2008, partington-1960, buchanan-2016]
 
 - id: astrolab
   epoche: wege
@@ -632,7 +632,7 @@
     - { von: wasseruhr, typ: historisch, text: "Sie löst die Wasseruhr ab und übernimmt deren Glockenwerk." }
     - { von: antikythera, typ: plausibel, text: "Die Kunst, mit Zahnrädern zu zählen, könnte über Byzanz und Bagdad überlebt haben." }
     - { von: eisen, typ: technisch, text: "Geschmiedete Räder, die jahrelang laufen." }
-  quellen: [landes-1983, dohrn-1996, needham-1960]
+  quellen: [landes-1983, dohrn-1996, needham-1960, usher-1929]
   labor: uhr
 
 - id: dschunke

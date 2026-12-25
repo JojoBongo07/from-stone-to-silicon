@@ -1,0 +1,514 @@
+- id: smartphone
+  epoche: silizium
+  kategorie: kommunikation
+  art: weiterentwicklung
+  gewicht: 3
+  jahr: 2007
+  genauigkeit: genau
+  name: Smartphone
+  auch: [iPhone, Android, Handy, App, Touchscreen]
+  kurz: Kein einziges Teil darin war neu. Neu war, alles zusammen in eine Hand zu legen.
+  personen:
+    - { name: Steve Jobs, leben: "1955–2011", rolle: "stellte 2007 das iPhone vor" }
+    - { name: Andy Rubin, leben: "geb. 1963", rolle: "begann die Entwicklung von Android" }
+  materialien: [Silizium, Glas, Aluminium, Kupfer, Lithium, Kobalt, Gold, Seltene Erden]
+  problem: >-
+    Man trug Telefon, Kamera, Musikspieler, Karte, Kalender und Taschenrechner einzeln mit sich, oder eben nicht.
+  funktion: >-
+    Ein Rechner von der Größe eines Fingernagels verwaltet alles. Sensoren melden Berührung, Lage, Licht und Ort, Funkchips halten bis zu
+    fünf Netze gleichzeitig. Programme bitten das Betriebssystem um diese Dienste, statt sie selbst zu bauen. Deshalb kann jeder neue
+    Anwendungen schreiben, an die der Hersteller nie dachte.
+  herstellung: >-
+    30 bis 70 chemische Elemente aus allen Erdteilen, rund 20 Milliarden Transistoren, etwa 190 Gramm. Chips kommen meist aus Taiwan und
+    Südkorea, zusammengebaut wird in China, Indien und Vietnam. Hunderte Firmen sind beteiligt.
+  wirkung: >-
+    Mehr als vier Milliarden Menschen besitzen eines. Es ersetzte Dutzende Gegenstände, brachte Bildung und Bankkonten in entlegene Dörfer
+    und nahm vielen den Schlaf. Ob es Kindern schadet, wird erforscht und gestritten.
+  besonders: >-
+    Es rechnet schneller als der stärkste Supercomputer der frühen Neunziger. Meistens zeigt es damit kurze Filme.
+  debatte: >-
+    Schon 1994 verkaufte IBM mit dem Simon ein Telefon mit Berührungsbildschirm und Programmen. In Japan surfte man ab 1999 mit dem Handy. Das
+    iPhone war nicht das erste Smartphone, aber das Vorbild für alle folgenden.
+  stationen:
+    - { jahr: 1994, art: erfindung, ort: "USA", region: nordamerika, lat: 33.75, lon: -84.39, text: "IBM Simon, ein halbes Kilogramm schwer." }
+    - { jahr: 1999, art: verbreitung, ort: "Tokio, Japan", region: ostasien, lat: 35.68, lon: 139.76, text: "i-mode bringt Internetdienste auf Millionen Handys." }
+    - { jahr: 2007, art: weiterentwicklung, ort: "San Francisco, USA", region: nordamerika, lat: 37.78, lon: -122.4, text: "Das iPhone kommt ohne Tasten aus." }
+    - { jahr: 2011, art: skalierung, ort: "Shenzhen und Zhengzhou, China", region: ostasien, lat: 22.54, lon: 114.06, text: "Fabriken mit Hunderttausenden Beschäftigten." }
+  links:
+    - { von: mobiltelefon, typ: historisch, text: "Es telefoniert auch noch." }
+    - { von: mikroprozessor, typ: technisch, text: "Sparsam genug für einen Tag ohne Steckdose." }
+    - { von: touchscreen, typ: technisch, text: "Eine Oberfläche, die jede Taste sein kann." }
+    - { von: lithium-ionen, typ: technisch, text: "Viel Energie bei wenig Gewicht." }
+    - { von: flash, typ: technisch, text: "Speicher, der einen Sturz überlebt." }
+    - { von: ccd, typ: technisch, text: "Eine Kamera, dünner als ein Zentimeter." }
+    - { von: gps, typ: technisch, text: "Es weiß, wo es ist." }
+    - { von: mems, typ: technisch, text: "Es spürt, wo oben ist." }
+    - { von: wlan, typ: technisch, text: "Schnelles Netz zu Hause." }
+    - { von: lcd, typ: technisch, text: "Ein flacher Bildschirm in Farbe." }
+    - { von: gui, typ: historisch, text: "Zeigen statt tippen, nun mit dem Finger." }
+    - { von: www, typ: historisch, text: "Das Web war der erste Grund, ständig online zu sein." }
+  quellen: [merchant-2017, agar-2003, graedel-2015]
+  labor: smartphone
+
+- id: mobile-money
+  epoche: silizium
+  kategorie: kultur
+  art: erfindung
+  gewicht: 1
+  jahr: 2007
+  genauigkeit: genau
+  name: Mobiles Geld
+  auch: [M-Pesa, Kenia, SMS, Zahlungsverkehr, Safaricom]
+  kurz: Geld per SMS, ohne Bank und ohne Internet. Kenia zahlte mit dem Telefon, als Europa noch Scheine zählte.
+  personen:
+    - { name: Michael Joseph, rolle: "führte M-Pesa bei Safaricom ein" }
+    - { name: Nick Hughes, rolle: "entwickelte die Idee bei Vodafone" }
+  materialien: [Mobilfunknetz, SIM-Karten, Kioske]
+  problem: >-
+    Wer in Nairobi arbeitete, schickte Geld mit dem Busfahrer ins Dorf und hoffte. Ein Konto hatte kaum jeder Fünfte.
+  funktion: >-
+    Man gibt Bargeld an einem Kiosk ab und bekommt den Betrag im Telefon gutgeschrieben. Eine Nachricht mit Geheimzahl überträgt ihn an jede
+    Nummer. Der Empfänger holt am nächsten Kiosk wieder Scheine. Das echte Geld liegt derweil auf einem Treuhandkonto bei Banken.
+  herstellung: >-
+    Das Menü steckt auf der SIM-Karte, damit es auf dem billigsten Handy läuft. Schwieriger als die Technik war das Netz aus Zehntausenden
+    Läden, die immer genug Bargeld brauchen.
+  wirkung: >-
+    Forscher schätzen, dass M-Pesa rund zwei Prozent der kenianischen Haushalte aus der Armut half, vor allem Frauen. Bei einer Missernte
+    kommt Hilfe von Verwandten nun in Minuten. Ähnliche Dienste laufen in über neunzig Ländern.
+  besonders: >-
+    Geplant war ein System, mit dem Kleinunternehmerinnen Kredite zurückzahlen. Die Testkunden schickten einander lieber Geld.
+  stationen:
+    - { jahr: 2001, art: erfindung, ort: "Manila, Philippinen", region: suedostasien, lat: 14.6, lon: 120.98, text: "Smart Money und später GCash zeigen den Weg." }
+    - { jahr: 2007, art: erfindung, ort: "Nairobi, Kenia", region: ostafrika, lat: -1.29, lon: 36.82, text: "M-Pesa startet im März." }
+  links:
+    - { von: mobiltelefon, typ: technisch, text: "Einfache Handys mit SMS reichen." }
+    - { von: muenze, typ: historisch, text: "Geld braucht Vertrauen, kein Metall." }
+    - { von: papiergeld, typ: historisch, text: "Auch Papiergeld begann als Quittung für hinterlegte Münzen." }
+    - { von: public-key, typ: technisch, text: "Verschlüsselung schützt jede Buchung." }
+  quellen: [suri-2016, jack-2014, garcia-swartz-2022]
+
+- id: gpu
+  epoche: silizium
+  kategorie: rechnen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 2007
+  genauigkeit: genau
+  name: Grafikprozessor
+  auch: [GPU, CUDA, Parallelrechnen, Nvidia, Beschleuniger]
+  kurz: Tausende einfache Rechenwerke statt weniger kluger. Gebaut für Computerspiele, gebraucht für künstliche Intelligenz.
+  personen:
+    - { name: Jensen Huang, leben: "geb. 1963", rolle: "Mitgründer von Nvidia" }
+    - { name: Ian Buck, rolle: "machte Grafikchips frei programmierbar" }
+  materialien: [Silizium, gestapelte Speicherchips]
+  problem: >-
+    Ein Spiel muss sechzigmal in der Sekunde Millionen Bildpunkte berechnen. Ein gewöhnlicher Prozessor macht eines nach dem anderen.
+  funktion: >-
+    Alle Bildpunkte brauchen dieselbe Rechnung mit anderen Zahlen. Also gibt man einen Befehl und lässt ihn Tausende Rechenwerke zugleich
+    ausführen. Das nützt überall, wo man lange Zahlenreihen malnimmt und zusammenzählt: beim Wetter, bei Molekülen, in neuronalen Netzen.
+  herstellung: >-
+    2007 bekam die Hardware eine Sprache, mit der man sie für beliebige Aufgaben nutzen kann. Vorher tarnten Forscher ihre Zahlen als
+    Bilder.
+  wirkung: >-
+    Ohne sie wäre das Lernen tiefer Netze zu langsam geblieben. Heute stehen Zehntausende in einer Halle und ziehen so viel Strom wie eine
+    Stadt. Wer sie bekommt, ist zu einer Frage der Weltpolitik geworden.
+  besonders: >-
+    Das Netz, das 2012 den Durchbruch brachte, wurde in einem Kinderzimmer mit zwei Spielekarten trainiert.
+  stationen:
+    - { jahr: 1999, art: erfindung, ort: "Santa Clara, USA", region: nordamerika, lat: 37.37, lon: -121.96, text: "Die GeForce 256 wird als erste GPU beworben." }
+    - { jahr: 2007, art: weiterentwicklung, ort: "Santa Clara, USA", region: nordamerika, lat: 37.37, lon: -121.96, text: "Mit CUDA rechnet sie alles." }
+  links:
+    - { von: mikroprozessor, typ: technisch, text: "Derselbe Werkstoff, eine andere Aufteilung der Arbeit." }
+    - { von: gui, typ: historisch, text: "Bilder auf dem Schirm verlangten immer mehr Rechenarbeit." }
+    - { von: fliessband, typ: parallel, text: "Viele einfache Handgriffe zugleich statt eines Meisters." }
+  quellen: [nickolls-2010, miller-2022]
+  labor: neuron
+
+- id: windrad
+  epoche: silizium
+  kategorie: energie
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 2008
+  genauigkeit: circa
+  name: Windkraftanlage
+  auch: [Windenergie, Tvind, Gedser, Rotorblatt, Offshore]
+  kurz: Drei Flügel, länger als ein Fußballfeld. Die besten bauten zuerst dänische Schmiede und Lehrer, nicht die Luftfahrtkonzerne.
+  personen:
+    - { name: James Blyth, leben: "1839–1906", rolle: "erzeugte 1887 in Schottland als Erster Strom aus Wind" }
+    - { name: Poul la Cour, leben: "1846–1908", rolle: "fand heraus, dass wenige schnelle Flügel besser sind" }
+    - { name: Johannes Juul, leben: "1887–1969", rolle: "baute 1957 in Gedser das Vorbild der heutigen Anlagen" }
+  materialien: [Glasfaser, Kohlefaser, Stahl, Neodym]
+  problem: >-
+    Öl wurde 1973 schlagartig teuer, und Kohlendioxid heizt das Klima. Wind weht umsonst, aber unregelmäßig und dünn verteilt.
+  funktion: >-
+    Ein Rotorblatt ist ein Tragflügel. Der Wind erzeugt Auftrieb, der es im Kreis zieht, die Spitze ist dabei bis zu achtmal schneller als
+    der Wind. Mehr als 59 Prozent der Energie kann keine Anlage entnehmen, sonst bliebe die Luft dahinter stehen. Doppelter Durchmesser
+    bringt vierfache Leistung, doppelter Wind die achtfache.
+  herstellung: >-
+    Blätter aus Glasfaser und Harz werden in Formen gelegt, die über hundert Meter lang sind. Der Turm wächst mit, weil der Wind oben
+    stärker und ruhiger weht.
+  wirkung: >-
+    Wind liefert rund acht Prozent des Stroms der Welt, in Dänemark mehr als die Hälfte. An Land gehört er zu den billigsten Quellen. Netze
+    müssen lernen, mit Flauten umzugehen, Anwohner mit dem Anblick.
+  besonders: >-
+    1978 stellten Lehrer und Schüler der Schule Tvind mit vielen Freiwilligen die damals größte Windkraftanlage der Welt auf. Sie drehte sich noch über vierzig Jahre später.
+  debatte: >-
+    In Deutschland und den USA setzten Staat und Industrie auf Riesen mit zwei Flügeln, die bald zerbrachen. Dänemark begann klein und
+    lernte aus jedem Schaden.
+  stationen:
+    - { jahr: 1887, art: erfindung, ort: "Marykirk, Schottland", region: europa, lat: 56.78, lon: -2.52, text: "Blyth beleuchtet sein Ferienhaus." }
+    - { jahr: 1957, art: weiterentwicklung, ort: "Gedser, Dänemark", region: europa, lat: 54.58, lon: 11.93, text: "Juuls Anlage läuft zehn Jahre fast ohne Wartung." }
+    - { jahr: 1978, art: skalierung, ort: "Tvind, Dänemark", region: europa, lat: 56.27, lon: 8.27, text: "Zwei Megawatt, selbst gebaut." }
+    - { jahr: 2008, art: skalierung, ort: "Gansu, China", region: ostasien, lat: 40.5, lon: 96.0, text: "Hier entsteht einer der größten Windparks der Welt." }
+  links:
+    - { von: windmuehle, typ: historisch, text: "Tausend Jahre altes Prinzip, neues Profil." }
+    - { von: flugzeug, typ: technisch, text: "Das Wissen über Tragflügel kam aus der Luftfahrt." }
+    - { von: drehstrom, typ: technisch, text: "Generator und Netz sind hundert Jahre alt." }
+    - { von: klimaforschung, typ: historisch, text: "Sie lieferte den Grund für den Ausbau." }
+  quellen: [maegaard-2013, heymann-1998, nielsen-2012, smil-2017]
+  labor: fluegel
+
+- id: elektroauto
+  epoche: silizium
+  kategorie: verkehr
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 2008
+  genauigkeit: circa
+  name: Elektroauto
+  auch: [E-Auto, Elektromobilität, Jenatzy, Tesla, BYD]
+  kurz: Um 1900 fuhr mehr als jedes dritte Auto in den USA elektrisch. Hundert Jahre später kommt es wieder, mit einer besseren Batterie.
+  personen:
+    - { name: Camille Jenatzy, leben: "1868–1913", rolle: "fuhr 1899 elektrisch als Erster schneller als hundert Kilometer pro Stunde" }
+    - { name: Wang Chuanfu, leben: "geb. 1966", rolle: "Chemiker, machte aus einer Akkufabrik den Autohersteller BYD" }
+  materialien: [Lithium, Eisenphosphat oder Nickel, Kupfer, Siliziumkarbid]
+  problem: >-
+    Verbrennungsmotoren verheizen den größten Teil des Tanks und stoßen Abgase aus. Batterien waren schwer, und die Reichweite endete am
+    Stadtrand.
+  funktion: >-
+    Eine Batterie speist einen Drehfeldmotor, elektronische Schalter formen den Gleichstrom zu Wechselstrom. Beim Bremsen wird der Motor
+    zum Generator und lädt zurück. Rund achtzig Prozent der Energie kommen an den Rädern an, beim Verbrenner etwa ein Viertel.
+  herstellung: >-
+    Tausende Zellen werden zu einem Block im Fahrzeugboden verbunden, gekühlt und einzeln überwacht. Ein Getriebe mit Gängen, Auspuff und
+    Kupplung entfallen.
+  wirkung: >-
+    2024 war weltweit mehr als jeder fünfte Neuwagen elektrisch, in Norwegen fast jeder. Wie sauber er fährt, hängt vom Strom ab. Straßen,
+    Parkplätze und Staus bleiben dieselben.
+  besonders: >-
+    Frauen galten um 1900 als wichtigste Kundschaft: Ein Elektroauto musste man nicht ankurbeln, eine Arbeit, die Handgelenke brach. Dann
+    kam der elektrische Anlasser, ausgerechnet er machte den Benziner bequem.
+  stationen:
+    - { jahr: 1899, art: erfindung, ort: "Achères bei Paris, Frankreich", region: europa, lat: 48.96, lon: 2.07, text: "Jenatzys Wagen erreicht 105 Kilometer pro Stunde." }
+    - { jahr: 2008, art: weiterentwicklung, ort: "Kalifornien, USA", region: nordamerika, lat: 37.48, lon: -122.15, text: "Ein Sportwagen mit Tausenden Laptop-Zellen fährt fast 400 Kilometer." }
+    - { jahr: 2020, art: skalierung, ort: "Shenzhen, China", region: ostasien, lat: 22.7, lon: 114.35, text: "China baut inzwischen mehr als die Hälfte aller Elektroautos." }
+  links:
+    - { von: automobil, typ: historisch, text: "Der alte Rivale von 1900." }
+    - { von: lithium-ionen, typ: technisch, text: "Vier- bis sechsmal so viel Energie pro Kilogramm wie eine Bleibatterie." }
+    - { von: drehstrom, typ: technisch, text: "Ein Motor nach Teslas Prinzip." }
+    - { von: mosfet, typ: technisch, text: "Leistungstransistoren schalten Hunderte Ampere." }
+  quellen: [kirsch-2000, fletcher-2011, ziegler-2021]
+  labor: elektromotor
+
+- id: pv-skalierung
+  epoche: silizium
+  kategorie: energie
+  art: skalierung
+  gewicht: 2
+  jahr: 2010
+  genauigkeit: circa
+  name: Solarstrom für alle
+  auch: [Photovoltaik, Einspeisevergütung, Lernkurve, Solarmodul]
+  kurz: Mit jeder Verdopplung der Menge sank der Preis um etwa ein Fünftel, fünfzig Jahre lang. Aus der teuersten Stromquelle wurde die billigste.
+  personen:
+    - { name: Martin Green, leben: "geb. 1948", rolle: "steigerte in Sydney den Wirkungsgrad und bildete viele spätere Hersteller aus" }
+    - { name: Hermann Scheer, leben: "1944–2010", rolle: "setzte in Deutschland die Vergütung für Solarstrom mit durch" }
+    - { name: Shi Zhengrong, leben: "geb. 1963", rolle: "Schüler von Green, gründete den ersten großen chinesischen Hersteller" }
+  materialien: [Silizium, Silber, Glas, Aluminium]
+  problem: >-
+    Solarzellen funktionierten seit 1954, waren aber Hunderte Male zu teuer. Ohne Käufer keine Fabriken, ohne Fabriken kein niedriger Preis.
+  funktion: >-
+    Jede verdoppelte Gesamtmenge bringt Übung: dünnere Scheiben, weniger Silber, schnellere Maschinen, größere Fabriken. Diesen
+    Zusammenhang nennt man Lernkurve. Er gilt auch für Batterien und Transistoren, für Kohle und Kernkraft dagegen nicht.
+  herstellung: >-
+    Silizium wird gezogen, mit Diamantdraht in Scheiben gesägt, dünner als eine Postkarte, beschichtet, bedruckt und unter Glas verlötet.
+    Fast alles davon geschieht heute in China.
+  wirkung: >-
+    2024 wurde mehr Solarleistung gebaut als alle anderen Kraftwerke zusammen. In Pakistan und Südafrika kauften Menschen Module von sich
+    aus, weil das Netz versagte. Mittags gibt es vielerorts nun zu viel Strom, abends zu wenig.
+  besonders: >-
+    Es war eine Staffel: Die USA erfanden die Zelle, Japan baute sie in Taschenrechner und auf Dächer, Deutschland bezahlte den Markt, China
+    die Fabriken.
+  debatte: >-
+    Ein großer Teil des Siliziums stammte aus der Region Xinjiang, wo Uiguren zur Arbeit gezwungen wurden. Staaten verbieten deshalb
+    Einfuhren, Lieferketten sind aber schwer zu prüfen.
+  stationen:
+    - { jahr: 1994, art: verbreitung, ort: "Japan", region: ostasien, lat: 35.68, lon: 139.69, text: "Zuschüsse für Solardächer." }
+    - { jahr: 2000, art: skalierung, ort: "Deutschland", region: europa, lat: 52.52, lon: 13.4, text: "Ein Gesetz garantiert feste Preise für zwanzig Jahre." }
+    - { jahr: 2010, art: skalierung, ort: "Jiangsu, China", region: ostasien, lat: 31.5, lon: 120.3, text: "Riesige Fabriken senken die Preise um neunzig Prozent." }
+  links:
+    - { von: solarzelle, typ: historisch, text: "Dieselbe Zelle wie 1954, nur milliardenfach." }
+    - { von: czochralski, typ: technisch, text: "Kristalle nach dem Verfahren von 1916." }
+    - { von: fliessband, typ: historisch, text: "Menge senkt den Preis, das hatte Ford gezeigt." }
+    - { von: klimaforschung, typ: historisch, text: "Ohne sie hätte niemand den Markt bezahlt." }
+  quellen: [nemet-2019, owid-solar, creutzig-2017]
+  labor: solarzelle
+
+- id: deep-learning
+  epoche: silizium
+  kategorie: rechnen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 2012
+  genauigkeit: genau
+  name: Tiefes Lernen
+  auch: [Deep Learning, neuronales Netz, Backpropagation, Hinton, AlexNet, AlphaGo]
+  kurz: Dreißig Jahre lang hielten viele es für eine Sackgasse. Dann bekam die Idee genug Beispiele und genug Rechenkraft.
+  personen:
+    - { name: Geoffrey Hinton, leben: "geb. 1947", rolle: "hielt jahrzehntelang an neuronalen Netzen fest" }
+    - { name: Yann LeCun, leben: "geb. 1960", rolle: "ließ Netze handgeschriebene Ziffern lesen" }
+    - { name: Kunihiko Fukushima, leben: "geb. 1936", rolle: "entwarf 1980 in Japan das Vorbild der Bilderkennung" }
+    - { name: Fei-Fei Li, leben: "geb. 1976", rolle: "ließ 14 Millionen Bilder beschriften" }
+    - { name: Alex Krizhevsky, rolle: "trainierte 2012 das entscheidende Netz" }
+  materialien: [Grafikprozessoren, beschriftete Daten]
+  problem: >-
+    Ein einzelnes künstliches Neuron trennt nur mit einer Geraden. Viele Schichten können mehr, aber niemand wusste, wie man die inneren
+    Schichten anlernt.
+  funktion: >-
+    Ein Bild durchläuft viele Schichten. Die ersten reagieren auf Kanten, spätere auf Augen und Räder, die letzte sagt Katze. Ist das falsch,
+    rechnet man rückwärts aus, welchen Anteil jedes Gewicht am Fehler hatte, und verschiebt es ein wenig. Nach Millionen Beispielen stimmt es
+    meistens. Warum genau, steht nirgends geschrieben.
+  herstellung: >-
+    Zehntausende Menschen in 167 Ländern sortierten für wenige Cent pro Stück Bilder. Ohne diese Arbeit hätte das Netz nichts zu lernen
+    gehabt.
+  wirkung: >-
+    Übersetzung, Spracherkennung und Diagnosen machten Sprünge. AlphaFold sagte die Form von 200 Millionen Eiweißen voraus. Vorher brauchte man für eine einzige oft eine ganze Doktorarbeit. Gesichter lassen sich nun überall erkennen, auch von Diktaturen.
+  besonders: >-
+    2016 machte das Programm AlphaGo gegen den Meister Lee Sedol einen Zug, den Fachleute für einen Fehler hielten. Damit gewann es die Partie.
+  debatte: >-
+    Netze übernehmen die Vorurteile ihrer Beispiele. Gesichtserkennung irrte sich anfangs bei dunkelhäutigen Frauen weit öfter als bei
+    hellhäutigen Männern.
+  stationen:
+    - { jahr: 1980, art: erfindung, ort: "Tokio, Japan", region: ostasien, lat: 35.68, lon: 139.69, text: "Fukushimas Neocognitron." }
+    - { jahr: 1986, art: weiterentwicklung, ort: "San Diego, USA", region: nordamerika, lat: 32.88, lon: -117.23, text: "Rückwärtsrechnen macht tiefe Netze lernfähig." }
+    - { jahr: 2012, art: weiterentwicklung, ort: "Toronto, Kanada", region: nordamerika, lat: 43.66, lon: -79.4, text: "Ein tiefes Netz gewinnt den Bilderwettbewerb mit großem Abstand." }
+    - { jahr: 2016, art: verbreitung, ort: "Seoul, Südkorea", region: ostasien, lat: 37.57, lon: 126.98, text: "AlphaGo schlägt Lee Sedol." }
+  links:
+    - { von: perceptron, typ: historisch, text: "Viele Schichten statt einer." }
+    - { von: gpu, typ: technisch, text: "Aus Jahren Rechenzeit werden Tage." }
+    - { von: infinitesimal, typ: technisch, text: "Lernen heißt hier, einer Ableitung bergab zu folgen." }
+    - { von: www, typ: technisch, text: "Das Netz lieferte Milliarden Bilder und Texte." }
+    - { von: ccd, typ: technisch, text: "Digitalkameras lieferten die Bilder." }
+  quellen: [rumelhart-1986, krizhevsky-2017, lecun-2015, silver-2016, jumper-2021, werbos-1990, nobel-physik-2024]
+  labor: neuron
+
+- id: crispr
+  epoche: silizium
+  kategorie: medizin
+  art: erfindung
+  gewicht: 2
+  jahr: 2012
+  genauigkeit: genau
+  name: CRISPR
+  auch: [Genschere, Cas9, Charpentier, Doudna, Mojica]
+  kurz: Bakterien merken sich ihre Feinde und zerschneiden sie. Diese Abwehr lässt sich auf jede Stelle im Erbgut richten.
+  personen:
+    - { name: Francisco Mojica, leben: "geb. 1963", rolle: "erkannte in Salzbakterien ein Immunsystem" }
+    - { name: Emmanuelle Charpentier, leben: "geb. 1968", rolle: "fand das fehlende RNA-Stück" }
+    - { name: Jennifer Doudna, leben: "geb. 1964", rolle: "machte mit Charpentier daraus ein Werkzeug" }
+    - { name: Yoshizumi Ishino, leben: "geb. 1957", rolle: "beschrieb 1987 in Osaka die seltsamen Wiederholungen" }
+  materialien: [Enzym Cas9, künstliche RNA]
+  problem: >-
+    Gene ließen sich einfügen, aber kaum an einer bestimmten Stelle ändern. Jede neue Stelle verlangte ein neues, mühsam gebautes Eiweiß.
+  funktion: >-
+    Ein Stück RNA mit zwanzig Buchstaben dient als Suchbild. Das Eiweiß Cas9 trägt es am Erbgut entlang, bis es passt, und schneidet beide
+    Stränge durch. Die Zelle flickt den Bruch und macht dabei oft Fehler, das Gen ist aus. Legt man eine Vorlage bei, schreibt sie den
+    gewünschten Text hinein.
+  herstellung: >-
+    Die passende RNA bestellt man für wenige Euro. Statt Monaten dauert der Versuch Tage.
+  wirkung: >-
+    Seit 2023 ist eine Behandlung der Sichelzellkrankheit zugelassen, die vor allem Menschen afrikanischer Herkunft trifft. Sie kostet über
+    zwei Millionen Dollar. Pilze, die nicht braun werden, und Weizen gegen Mehltau gibt es bereits.
+  besonders: >-
+    Mojica fand die Wiederholungen 1993 in Mikroben aus einer Saline bei Alicante. Zehn Jahre später verstand er im Sommerurlaub, wozu sie
+    dienen.
+  debatte: >-
+    2018 gab He Jiankui in China bekannt, dass Kinder mit veränderten Genen geboren worden waren. Fachleute waren entsetzt, er kam ins
+    Gefängnis. Wo Heilen endet und Züchten beginnt, muss die Gesellschaft entscheiden.
+  stationen:
+    - { jahr: 1987, art: entdeckung, ort: "Osaka, Japan", region: ostasien, lat: 34.82, lon: 135.52, text: "Ishino sieht merkwürdige Wiederholungen im Erbgut." }
+    - { jahr: 1993, art: entdeckung, ort: "Alicante, Spanien", region: europa, lat: 38.38, lon: -0.51, text: "Mojica findet sie in Salzmikroben." }
+    - { jahr: 2012, art: erfindung, ort: "Berkeley, USA, und Umeå, Schweden", region: europa, lat: 63.82, lon: 20.3, text: "Doudna und Charpentier zeigen das programmierbare Werkzeug." }
+  links:
+    - { von: gentechnik, typ: technisch, text: "Schneiden konnte man schon, nun wählt man die Stelle." }
+    - { von: dna, typ: technisch, text: "Buchstaben erkennen einander paarweise." }
+    - { von: fermentation, typ: historisch, text: "Joghurthersteller wiesen 2007 nach, dass sich Bakterien damit gegen Viren wehren." }
+  quellen: [jinek-2012, doudna-2017, frangoul-2021, nobel-chemie-2020, doudna-2014]
+  labor: dna
+
+- id: sprachmodell
+  epoche: silizium
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 3
+  jahr: 2017
+  bis: 2022
+  genauigkeit: genau
+  name: Sprachmodell
+  auch: [Transformer, ChatGPT, künstliche Intelligenz, LLM, KI]
+  kurz: Eine Maschine, die das nächste Wort errät. Damit sie es gut errät, muss sie erstaunlich viel über die Welt gelernt haben.
+  personen:
+    - { name: "Ashish Vaswani, Noam Shazeer, Niki Parmar und fünf weitere", rolle: "beschrieben 2017 den Transformer" }
+    - { name: Claude Shannon, leben: "1916–2001", rolle: "ließ schon 1948 Wörter nach Wahrscheinlichkeit aneinanderreihen" }
+  materialien: [Grafikprozessoren, Billionen Wörter, Strom]
+  problem: >-
+    Bisherige Netze lasen einen Satz Wort für Wort und hatten den Anfang vergessen, bevor sie am Ende waren.
+  funktion: >-
+    Jedes Wort wird zu einer langen Zahlenreihe. Schicht um Schicht schaut jedes Wort auf alle anderen und nimmt von denen, die wichtig sind,
+    etwas auf. So weiß die Bank am Ende, ob sie am Fluss oder in der Stadt steht. Zuletzt errechnet das Modell für jedes mögliche nächste
+    Wort eine Wahrscheinlichkeit, wählt eines aus und beginnt von vorn.
+  herstellung: >-
+    Zuerst liest es große Teile des Internets und unzählige Bücher und übt monatelang das Erraten. Danach bewerten Menschen Antworten, damit
+    es hilfreich wird. Viele von ihnen sitzen in Kenia, Indien oder auf den Philippinen und sind schlecht bezahlt.
+  wirkung: >-
+    Ende 2022 wurde ChatGPT binnen zwei Monaten von rund hundert Millionen Menschen benutzt. Schreiben, Programmieren, Übersetzen und Lernen
+    verändern sich. Welche Berufe das trägt, welche es verschlingt, weiß noch niemand.
+  besonders: >-
+    Auch bei dieser Anwendung hat ein Sprachmodell mitgeschrieben. Seine Angaben wurden mit Quellen belegt, damit du sie prüfen kannst.
+  debatte: >-
+    Modelle erfinden Dinge, die plausibel klingen. Ob sie verstehen, was sie sagen, ist umstritten. Offen ist auch, wem die Texte gehören,
+    aus denen sie lernten, und wie viel Strom, Wasser und Macht sich in wenigen Firmen ballen soll.
+  stationen:
+    - { jahr: 2017, art: erfindung, ort: "Mountain View, USA", region: nordamerika, lat: 37.42, lon: -122.08, text: "Ein Aufsatz mit acht Verfassern stellt den Transformer vor." }
+    - { jahr: 2022, art: verbreitung, ort: "San Francisco, USA", region: nordamerika, lat: 37.76, lon: -122.41, text: "ChatGPT erscheint am 30. November." }
+    - { jahr: 2025, art: verbreitung, ort: "Hangzhou, China", region: ostasien, lat: 30.27, lon: 120.15, text: "DeepSeek veröffentlicht ein starkes Modell zum freien Herunterladen." }
+  links:
+    - { von: deep-learning, typ: technisch, text: "Tiefe Netze, nun für Sprache." }
+    - { von: gpu, typ: technisch, text: "Zehntausende arbeiten monatelang zusammen." }
+    - { von: informationstheorie, typ: historisch, text: "Shannon maß, wie vorhersagbar Sprache ist." }
+    - { von: keilschrift, typ: historisch, text: "Fünftausend Jahre Schrift sind sein Rohstoff." }
+    - { von: suchmaschine, typ: historisch, text: "Wer sucht, will meist eine Antwort und keine Liste." }
+    - { von: wikipedia, typ: technisch, text: "Freie Texte gehörten zu den wichtigsten Vorlagen." }
+  quellen: [vaswani-2017, lecun-2015, bender-2021, shannon-1948, strubell-2019]
+  labor: sprachmodell
+
+- id: euv
+  epoche: silizium
+  kategorie: werkzeug
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 2018
+  genauigkeit: circa
+  name: EUV-Lithografie
+  auch: [ASML, Zeiss, Chipfertigung, Zinntröpfchen, extremes Ultraviolett]
+  kurz: Fünfzigtausend Zinntröpfchen pro Sekunde, jedes vom Laser getroffen. Ihr Licht zeichnet Linien, die schmaler sind als ein Virus.
+  personen:
+    - { name: Hiroo Kinoshita, rolle: "zeigte 1986 in Japan, dass sich mit solchem Licht belichten lässt" }
+    - { name: Vadim Banine, rolle: "entwickelte bei ASML die Lichtquelle mit" }
+  materialien: [Zinn, Kohlendioxidlaser, Spiegel aus Molybdän und Silizium]
+  problem: >-
+    Mit Licht kann man nichts zeichnen, was viel feiner ist als seine Welle. Das bisherige war mit 193 Nanometern ausgereizt.
+  funktion: >-
+    Ein Laser trifft jedes Tröpfchen zweimal: Der erste Blitz drückt es flach, der zweite macht daraus ein Plasma, heißer als die Oberfläche
+    der Sonne. Es strahlt mit 13,5 Nanometern. Weil Glas und Luft dieses Licht verschlucken, läuft alles im Vakuum und über Spiegel.
+  herstellung: >-
+    Die Spiegel sind so glatt, dass auf die Größe Deutschlands gestreckt die höchste Erhebung einen Zehntelmillimeter mäße. Eine Maschine wiegt
+    180 Tonnen, besteht aus hunderttausend Teilen und kostet weit über hundert Millionen Euro.
+  wirkung: >-
+    Damit wachsen die Chips für Telefone und KI. Weltweit baut nur eine Firma diese Maschinen, in den Niederlanden, mit Optik aus
+    Oberkochen und Lasern aus Ditzingen. Wer sie kaufen darf, entscheiden Regierungen.
+  besonders: >-
+    Von der ersten Idee bis zur Serie vergingen über dreißig Jahre. Mehrmals galt das Vorhaben als gescheitert.
+  stationen:
+    - { jahr: 1986, art: erfindung, ort: "Atsugi, Japan", region: ostasien, lat: 35.44, lon: 139.36, text: "Kinoshita projiziert erste Muster." }
+    - { jahr: 2018, art: skalierung, ort: "Veldhoven, Niederlande", region: europa, lat: 51.41, lon: 5.41, text: "Die Maschinen gehen in die Serienfertigung." }
+    - { jahr: 2020, art: verbreitung, ort: "Tainan, Taiwan", region: ostasien, lat: 23.1, lon: 120.27, text: "Milliarden Transistoren pro Chip für Telefone." }
+  links:
+    - { von: fotolithografie, typ: technisch, text: "Dasselbe Prinzip mit vierzehnmal kürzerer Welle." }
+    - { von: laser, typ: technisch, text: "Kohlendioxidlaser, sonst zum Schneiden von Stahl." }
+    - { von: vakuum, typ: technisch, text: "Schon ein Hauch Luft schluckt das Licht." }
+    - { von: fernrohr, typ: technisch, text: "Polierte Spiegel, genauer als in jeder Sternwarte." }
+  quellen: [banine-2011, bakshi-2018, miller-2022, williams-2002]
+  labor: lithografie
+
+- id: quantencomputer
+  epoche: silizium
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 1
+  jahr: 2019
+  genauigkeit: circa
+  name: Quantencomputer
+  auch: [Qubit, Superposition, Verschränkung, Shor, Feynman]
+  kurz: Ein Rechner, der die Regeln der Quantenwelt selbst benutzt. Er kann manches, was kein anderer kann, bisher aber kaum etwas Nützliches.
+  personen:
+    - { name: Richard Feynman, leben: "1918–1988", rolle: "schlug 1981 vor, Natur mit Natur zu berechnen" }
+    - { name: Peter Shor, leben: "geb. 1959", rolle: "zeigte 1994, dass solche Rechner Verschlüsselung brechen könnten" }
+  materialien: [Supraleiter, einzelne Ionen, Helium]
+  problem: >-
+    Schon ein mittelgroßes Molekül genau zu berechnen, überfordert jeden Supercomputer. Mit jedem weiteren Elektron verdoppelt sich der
+    Aufwand.
+  funktion: >-
+    Ein Bit ist 0 oder 1. Ein Qubit ist eine Mischung aus beidem, bis man es misst. Fünfzig verbundene Qubits tragen über eine Billiarde
+    Werte zugleich. Lesen kann man am Ende nur einen. Die Kunst besteht darin, die falschen Ergebnisse sich wie Wellen auslöschen zu lassen.
+  herstellung: >-
+    Supraleitende Schaltkreise hängen in einem Kühler bei einem Hundertstel Grad über dem absoluten Nullpunkt. Jede Störung zerstört die
+    Rechnung in Mikrosekunden.
+  wirkung: >-
+    Praktisch noch gering. Man hofft auf Medikamente, Werkstoffe und bessere Katalysatoren. Verschlüsselungen werden vorsorglich schon
+    ausgetauscht.
+  besonders: >-
+    2019 meldete Google eine Rechnung in 200 Sekunden, für die ein Supercomputer zehntausend Jahre brauche. Andere fanden bald einen Weg in
+    wenigen Tagen und später in Sekunden.
+  stationen:
+    - { jahr: 1981, art: entdeckung, ort: "Cambridge, USA", region: nordamerika, lat: 42.36, lon: -71.09, text: "Feynmans Vortrag am MIT." }
+    - { jahr: 2019, art: erfindung, ort: "Santa Barbara, USA", region: nordamerika, lat: 34.42, lon: -119.7, text: "53 Qubits rechnen eine künstliche Aufgabe." }
+    - { jahr: 2020, art: erfindung, ort: "Hefei, China", region: ostasien, lat: 31.82, lon: 117.23, text: "Ein Aufbau aus Licht löst eine ähnliche Aufgabe." }
+  links:
+    - { von: quantenmechanik, typ: technisch, text: "Was sonst stört, wird zum Rechenwerk." }
+    - { von: kuehlung, typ: technisch, text: "Kälter als das Weltall." }
+    - { von: public-key, typ: historisch, text: "Die Drohung, Verschlüsselung zu brechen, brachte das Geld." }
+  quellen: [arute-2019, preskill-2018]
+
+- id: mrna
+  epoche: silizium
+  kategorie: medizin
+  art: erfindung
+  gewicht: 2
+  jahr: 2020
+  genauigkeit: genau
+  name: mRNA-Impfstoff
+  auch: [Karikó, Weissman, Corona, Covid-19, Boten-RNA]
+  kurz: Man spritzt eine Bauanleitung statt eines Erregers. Der Körper stellt das Übungsziel selbst her und wirft die Anleitung danach weg.
+  personen:
+    - { name: Katalin Karikó, leben: "geb. 1955", rolle: "glaubte an die Idee, obwohl man sie herabstufte" }
+    - { name: Drew Weissman, leben: "geb. 1959", rolle: "fand mit ihr den Weg am Immunsystem vorbei" }
+    - { name: Özlem Türeci, leben: "geb. 1967", rolle: "entwickelte mit Uğur Şahin bei BioNTech den Impfstoff" }
+    - { name: Uğur Şahin, leben: "geb. 1965", rolle: "entwickelte mit Özlem Türeci den Impfstoff" }
+  materialien: [RNA, Fetttröpfchen, Salz, Zucker]
+  problem: >-
+    Einen Impfstoff zu züchten, dauerte Jahre. Künstliche RNA wäre schneller herzustellen, löste aber heftige Entzündungen aus und zerfiel
+    sofort.
+  funktion: >-
+    RNA trägt Baupläne vom Erbgut zu den Eiweißfabriken der Zelle. Karikó und Weissman tauschten einen ihrer vier Buchstaben gegen einen
+    leicht veränderten, danach schlug das Immunsystem keinen Alarm mehr. Verpackt in Fetttröpfchen gelangt sie in die Zelle. Diese baut das
+    Eiweiß von der Oberfläche des Virus nach, und die Abwehr lernt es kennen. Nach wenigen Tagen ist die RNA abgebaut.
+  herstellung: >-
+    Als chinesische Forscher im Januar 2020 das Erbgut des Virus veröffentlichten, stand der Entwurf binnen Tagen. Elf Monate später war der
+    Impfstoff geprüft und zugelassen.
+  wirkung: >-
+    Impfungen gegen Covid-19 verhinderten allein im ersten Jahr nach Schätzungen vierzehn bis zwanzig Millionen Todesfälle. Verteilt wurden
+    sie ungerecht, viele afrikanische Länder warteten am längsten. Impfungen gegen Krebs werden erprobt.
+  besonders: >-
+    Karikós Aufsatz von 2005 beachtete fast niemand. 2023 bekam sie dafür den Nobelpreis.
+  stationen:
+    - { jahr: 2005, art: entdeckung, ort: "Philadelphia, USA", region: nordamerika, lat: 39.95, lon: -75.19, text: "Veränderte Bausteine machen RNA verträglich." }
+    - { jahr: 2020, art: erfindung, ort: "Mainz, Deutschland", region: europa, lat: 49.99, lon: 8.26, text: "BioNTechs Impfstoff wird im Dezember zugelassen." }
+    - { jahr: 2021, art: verbreitung, ort: "Kapstadt, Südafrika", region: suedafrika, lat: -33.89, lon: 18.5, text: "Ein Zentrum baut mRNA-Technik für ärmere Länder auf." }
+  links:
+    - { von: pockenimpfung, typ: historisch, text: "Dasselbe Ziel: üben, bevor es ernst wird." }
+    - { von: variolation, typ: historisch, text: "Tausend Jahre Erfahrung mit vorsorglicher Ansteckung." }
+    - { von: dna, typ: technisch, text: "Ohne den genetischen Code kein Bauplan." }
+    - { von: gentechnik, typ: technisch, text: "Enzyme aus Bakterien schreiben die RNA ab." }
+  quellen: [kariko-2005, polack-2020, watson-2022, nobel-medizin-2023]
+  labor: impfung

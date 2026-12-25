@@ -222,3 +222,149 @@
   jahr: 1888
   titel: "Electro-magnetic motor (US 381 968)"
   url: https://patents.google.com/patent/US381968A/en
+- id: vaswani-2017
+  typ: artikel
+  autoren: "Vaswani, A.; Shazeer, N.; Parmar, N. u. a."
+  jahr: 2017
+  titel: "Attention Is All You Need"
+  url: https://arxiv.org/abs/1706.03762
+- id: noaa-co2
+  typ: institution
+  autoren: "NOAA Global Monitoring Laboratory"
+  titel: "Trends in Atmospheric Carbon Dioxide"
+  url: https://gml.noaa.gov/ccgg/trends/
+- id: ifr-geschichte
+  typ: institution
+  autoren: "International Federation of Robotics"
+  titel: "Robot History"
+  url: https://ifr.org/robot-history
+- id: who-resistenz
+  typ: institution
+  autoren: "Weltgesundheitsorganisation (WHO)"
+  titel: "Antimicrobial resistance (Fact sheet)"
+  url: https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance
+- id: nasa-voyager
+  typ: institution
+  autoren: "NASA"
+  titel: "Voyager"
+  url: https://science.nasa.gov/mission/voyager/
+- id: nasa-sputnik
+  typ: institution
+  autoren: "NASA History Office"
+  titel: "Sputnik and the Dawn of the Space Age"
+  url: https://history.nasa.gov/sputnik/
+- id: nasa-apollo11
+  typ: institution
+  autoren: "NASA"
+  titel: "Apollo 11"
+  url: https://www.nasa.gov/mission/apollo-11/
+- id: nasa-iss
+  typ: institution
+  autoren: "NASA"
+  titel: "International Space Station"
+  url: https://www.nasa.gov/international-space-station/
+- id: nasa-webb
+  typ: institution
+  autoren: "NASA"
+  titel: "James Webb Space Telescope"
+  url: https://science.nasa.gov/mission/webb/
+- id: nasa-hubble
+  typ: institution
+  autoren: "NASA"
+  titel: "Hubble Space Telescope"
+  url: https://science.nasa.gov/mission/hubble/
+- id: nobel-physik-1956
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physics 1956 (Shockley, Bardeen, Brattain)"
+  url: https://www.nobelprize.org/prizes/physics/1956/summary/
+- id: nobel-physik-2000
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physics 2000 (Alferov, Kroemer, Kilby)"
+  url: https://www.nobelprize.org/prizes/physics/2000/summary/
+- id: nobel-physik-2009
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physics 2009 (Kao, Boyle, Smith)"
+  url: https://www.nobelprize.org/prizes/physics/2009/summary/
+- id: nobel-physik-2014
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physics 2014 (Akasaki, Amano, Nakamura)"
+  url: https://www.nobelprize.org/prizes/physics/2014/summary/
+- id: nobel-physik-2021
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physics 2021 (Manabe, Hasselmann, Parisi)"
+  url: https://www.nobelprize.org/prizes/physics/2021/summary/
+- id: nobel-physik-2024
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physics 2024 (Hopfield, Hinton)"
+  url: https://www.nobelprize.org/prizes/physics/2024/summary/
+- id: nobel-chemie-2019
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Chemistry 2019 (Goodenough, Whittingham, Yoshino)"
+  url: https://www.nobelprize.org/prizes/chemistry/2019/summary/
+- id: nobel-chemie-2020
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Chemistry 2020 (Charpentier, Doudna)"
+  url: https://www.nobelprize.org/prizes/chemistry/2020/summary/
+- id: nobel-medizin-2015
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physiology or Medicine 2015 (Campbell, Ōmura, Tu)"
+  url: https://www.nobelprize.org/prizes/medicine/2015/summary/
+- id: nobel-medizin-2023
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physiology or Medicine 2023 (Karikó, Weissman)"
+  url: https://www.nobelprize.org/prizes/medicine/2023/summary/
+- id: nobel-medizin-2003
+  typ: institution
+  autoren: "Nobel Prize Outreach"
+  titel: "The Nobel Prize in Physiology or Medicine 2003 (Lauterbur, Mansfield)"
+  url: https://www.nobelprize.org/prizes/medicine/2003/summary/
+- id: chm-transistor
+  typ: museum
+  autoren: "Computer History Museum"
+  titel: "Invention of the Point-Contact Transistor (The Silicon Engine, 1947)"
+  url: https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/
+- id: chm-mosfet
+  typ: museum
+  autoren: "Computer History Museum"
+  titel: "Metal Oxide Semiconductor (MOS) Transistor Demonstrated (The Silicon Engine, 1960)"
+  url: https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/
+- id: chm-ic
+  typ: museum
+  autoren: "Computer History Museum"
+  titel: "All Semiconductor „Solid Circuit“ is Demonstrated (The Silicon Engine, 1958)"
+  url: https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/
+- id: chm-planar
+  typ: museum
+  autoren: "Computer History Museum"
+  titel: "Practical Monolithic Integrated Circuit Concept Patented (The Silicon Engine, 1959)"
+  url: https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/
+- id: chm-mikroprozessor
+  typ: museum
+  autoren: "Computer History Museum"
+  titel: "Microprocessor Integrates CPU Function onto a Single Chip (The Silicon Engine, 1971)"
+  url: https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/
+- id: chm-lithografie
+  typ: museum
+  autoren: "Computer History Museum"
+  titel: "Photolithography Techniques Are Used to Make Silicon Devices (The Silicon Engine, 1955)"
+  url: https://www.computerhistory.org/siliconengine/photolithography-techniques-are-used-to-make-silicon-devices/
+- id: chm-lizenz
+  typ: museum
+  autoren: "Computer History Museum"
+  titel: "Bell Labs Licenses Transistor Technology (The Silicon Engine, 1952)"
+  url: https://www.computerhistory.org/siliconengine/bell-labs-licenses-transistor-technology/
+- id: chm-zonenreinigung
+  typ: museum
+  autoren: "Computer History Museum"
+  titel: "Development of Zone Refining (The Silicon Engine, 1951)"
+  url: https://www.computerhistory.org/siliconengine/development-of-zone-refining/

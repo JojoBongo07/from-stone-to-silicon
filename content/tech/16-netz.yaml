@@ -1,0 +1,796 @@
+- id: internet
+  epoche: netz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: 1969
+  genauigkeit: genau
+  name: Internet
+  auch: [ARPANET, TCP/IP, Paketvermittlung, Router, Baran, Cerf]
+  kurz: Nachrichten werden in Pakete zerlegt, die sich ihren Weg selbst suchen. Das erste Wort im Netz sollte LOGIN heißen. Es wurde LO, dann stürzte der Rechner ab.
+  personen:
+    - { name: Paul Baran, leben: "1926–2011", rolle: "beschrieb ein Netz, das Ausfälle übersteht" }
+    - { name: Donald Davies, leben: "1924–2000", rolle: "fand die Idee unabhängig in England und nannte die Teile Pakete" }
+    - { name: Vint Cerf, leben: "geb. 1943", rolle: "entwarf mit Kahn die Sprache des Internets" }
+    - { name: Bob Kahn, leben: "geb. 1938", rolle: "entwarf mit Cerf die Sprache des Internets" }
+    - { name: Louis Pouzin, leben: "geb. 1931", rolle: "zeigte mit dem Netz CYCLADES, dass die Endgeräte sich um Fehler kümmern können" }
+  materialien: [Telefonleitungen, Kleinrechner, Glasfaser]
+  problem: >-
+    Forschungsinstitute besaßen teure Rechner, die einander nicht verstanden. Eine Telefonverbindung blockiert die ganze Leitung, auch
+    wenn gerade niemand spricht.
+  funktion: >-
+    Jede Nachricht wird in Stücke geteilt. Auf jedem stehen Ziel, Absender und Nummer. Vermittlungsrechner schauen nur auf die Adresse und
+    reichen das Stück an den nächsten weiter, der gerade frei ist. Am Ziel wird sortiert, Fehlendes wird nachgefordert. Fällt ein Knoten
+    aus, nehmen die Pakete einen anderen Weg.
+  herstellung: >-
+    Das ARPANET verband anfangs vier Orte. Das eigentliche Internet entstand, als man 1974 Regeln veröffentlichte, mit denen sich beliebige
+    Netze zusammenschließen lassen. Am 1. Januar 1983 stellten alle um.
+  wirkung: >-
+    Rund sechs Milliarden Menschen sind heute online, gut zwei Milliarden sind es nicht. Arbeit, Einkauf, Freundschaft, Betrug und Politik
+    finden darin statt. Kein Staat und keine Firma besitzt es ganz.
+  besonders: >-
+    Die ersten Regeln hießen Bitte um Kommentare. So heißen die Dokumente bis heute, inzwischen sind es über neuntausend.
+  debatte: >-
+    Oft liest man, das Netz sei gebaut worden, um einen Atomkrieg zu überstehen. Das galt für Barans Entwurf. Beim ARPANET ging es darum,
+    Rechner zu teilen.
+  stationen:
+    - { jahr: 1969, art: erfindung, ort: "Los Angeles, USA", region: nordamerika, lat: 34.07, lon: -118.44, text: "Am 29. Oktober geht die erste Nachricht nach Stanford." }
+    - { jahr: 1973, art: verbreitung, ort: "Kjeller, Norwegen", region: europa, lat: 59.97, lon: 11.04, text: "Der erste Anschluss außerhalb Amerikas, über Satellit." }
+    - { jahr: 1974, art: weiterentwicklung, ort: "Stanford, USA", region: nordamerika, lat: 37.43, lon: -122.17, text: "Cerf und Kahn beschreiben TCP." }
+    - { jahr: 1982, art: verbreitung, ort: "Seoul, Südkorea", region: ostasien, lat: 37.46, lon: 126.95, text: "Chon Kilnam verbindet zwei Institute mit denselben Regeln." }
+  links:
+    - { von: telefon, typ: technisch, text: "Die ersten Verbindungen waren gemietete Telefonleitungen." }
+    - { von: computer, typ: technisch, text: "Jeder Knoten ist ein Rechner." }
+    - { von: informationstheorie, typ: technisch, text: "Prüfsummen erkennen beschädigte Pakete." }
+    - { von: telegraf, typ: historisch, text: "Auch Telegramme wurden gespeichert und weitergereicht." }
+    - { von: strasse, typ: parallel, text: "Auch Rom gewann durch ein Netz, in dem viele Wege führen." }
+  quellen: [abbate-1999, cerf-1974, leiner-2009, itu-2025]
+  labor: pakete
+
+- id: ccd
+  epoche: netz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 1
+  jahr: 1969
+  genauigkeit: genau
+  name: Bildsensor
+  auch: [CCD, CMOS-Sensor, Digitalkamera, Pixel]
+  kurz: Millionen kleiner Eimer fangen Licht. Danach reicht man sie weiter und zählt, was darin ist. Das ist ein digitales Foto.
+  personen:
+    - { name: Willard Boyle, leben: "1924–2011", rolle: "skizzierte mit Smith das Prinzip in einer Stunde" }
+    - { name: George E. Smith, leben: "1930–2025", rolle: "skizzierte mit Boyle das Prinzip" }
+    - { name: Steven Sasson, leben: "geb. 1950", rolle: "baute 1975 bei Kodak die erste Digitalkamera" }
+    - { name: Eric Fossum, leben: "geb. 1957", rolle: "entwickelte den Sensor, der heute in Telefonen steckt" }
+  materialien: [Silizium, Farbfilter, Mikrolinsen]
+  problem: >-
+    Film musste entwickelt werden. Aus dem All konnte man ihn nur mit Kapseln zurückholen.
+  funktion: >-
+    Licht schlägt in Silizium Elektronen frei, je heller, desto mehr. Jeder Bildpunkt sammelt sie. Beim CCD wandern die Ladungen Reihe für
+    Reihe zum Rand und werden dort gemessen. Beim neueren CMOS-Sensor hat jeder Punkt seinen eigenen Verstärker. Farbe sieht er nicht,
+    dafür sitzen rote, grüne und blaue Filter davor.
+  herstellung: >-
+    Der Sensor entsteht wie ein Chip durch Belichten und Ätzen. Eine Linse über jedem Bildpunkt lenkt das Licht an den Leitungen vorbei.
+  wirkung: >-
+    Heute werden jährlich weit über eine Billion Fotos gemacht. Teleskope, Endoskope und Autos sehen damit. Kodak, wo die Digitalkamera
+    entstand, meldete 2012 Insolvenz an.
+  besonders: >-
+    Sassons erste Kamera wog knapp vier Kilogramm und brauchte 23 Sekunden für ein Bild mit 10000 Punkten.
+  stationen:
+    - { jahr: 1969, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Boyle und Smith erfinden das CCD." }
+    - { jahr: 1993, art: weiterentwicklung, ort: "Pasadena, USA", region: nordamerika, lat: 34.2, lon: -118.17, text: "Fossum entwickelt bei der NASA Sensoren mit wenig Strombedarf." }
+  links:
+    - { von: fotografie, typ: historisch, text: "Silizium löst das Silber ab." }
+    - { von: mosfet, typ: technisch, text: "Jeder Bildpunkt ist mit einem solchen Bauteil gebaut." }
+    - { von: solarzelle, typ: technisch, text: "Derselbe Effekt, zum Messen statt zum Heizen genutzt." }
+  quellen: [boyle-1970, fossum-1997, nobel-physik-2009]
+
+- id: mikroprozessor
+  epoche: netz
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 3
+  jahr: 1971
+  genauigkeit: genau
+  name: Mikroprozessor
+  auch: [Intel 4004, CPU, Faggin, Shima, Prozessor]
+  kurz: Ein ganzer Rechner auf einem Fingernagel. Bestellt hatte ihn ein japanischer Hersteller von Tischrechnern.
+  personen:
+    - { name: Federico Faggin, leben: "geb. 1941", rolle: "entwarf den Chip" }
+    - { name: Masatoshi Shima, leben: "geb. 1943", rolle: "brachte die Logik von der Firma Busicom mit" }
+    - { name: Ted Hoff, leben: "geb. 1937", rolle: "schlug statt zwölf Spezialchips vier allgemeine vor" }
+    - { name: Stanley Mazor, leben: "geb. 1941", rolle: "arbeitete am Befehlssatz" }
+  materialien: [Silizium, Siliziumdioxid, Aluminium]
+  problem: >-
+    Für jedes neue Rechnermodell mussten neue Chips entworfen werden. So viele Entwickler gab es nicht.
+  funktion: >-
+    Statt eines festen Ablaufs liegt im Speicher ein Programm. Der Chip holt Befehl um Befehl, addiert, vergleicht und springt. Derselbe
+    Chip steuert dann eine Kasse, eine Ampel oder ein Spiel, je nachdem, was im Speicher steht.
+  herstellung: >-
+    Faggin zeichnete die 2300 Transistoren mit seinem Team von Hand, Rechteck für Rechteck. Seine Initialen stehen am Rand des Chips.
+  wirkung: >-
+    Rechenleistung wurde ein Bauteil für wenige Dollar. Sie steckt in Waschmaschinen, Herzschrittmachern und Zahnbürsten. Seit 1971 stieg
+    die Zahl der Transistoren pro Chip etwa auf das Zehnmillionenfache.
+  besonders: >-
+    Busicom besaß die Rechte und gab sie gegen einen Preisnachlass zurück. Kurz darauf ging die Firma bankrott.
+  debatte: >-
+    Auch Texas Instruments und die US-Marine arbeiteten an Prozessoren auf einem oder wenigen Chips. Der 4004 war der erste, den jeder
+    kaufen konnte.
+  stationen:
+    - { jahr: 1971, art: erfindung, ort: "Santa Clara, USA", region: nordamerika, lat: 37.37, lon: -121.96, text: "Der Intel 4004 kommt in den Handel." }
+    - { jahr: 1985, art: weiterentwicklung, ort: "Cambridge, England", region: europa, lat: 52.18, lon: 0.15, text: "Sophie Wilson und Steve Furber entwerfen den sparsamen ARM-Prozessor." }
+  links:
+    - { von: ic, typ: technisch, text: "Genug Transistoren auf einem Stück für ein ganzes Rechenwerk." }
+    - { von: speicherprogramm, typ: technisch, text: "Holen, deuten, ausführen, wie beim Manchester Baby." }
+    - { von: mosfet, typ: technisch, text: "Der 4004 nutzte MOS-Transistoren mit Silizium als Elektrode." }
+    - { von: rechenmaschine, typ: historisch, text: "Der Auftrag war ein Tischrechner." }
+  quellen: [faggin-1996, haigh-2021, chm-mikroprozessor]
+  labor: prozessor
+
+- id: lcd
+  epoche: netz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 1
+  jahr: 1971
+  genauigkeit: genau
+  name: Flüssigkristallanzeige
+  auch: [LCD, Flachbildschirm, TFT, OLED, Taschenrechner]
+  kurz: Eine Flüssigkeit, deren Moleküle sich wie ein Schwarm ausrichten. Mit wenig Spannung öffnet und schließt sie Millionen winziger Fenster.
+  personen:
+    - { name: Friedrich Reinitzer, leben: "1857–1927", rolle: "Botaniker, fand 1888 in Prag die Flüssigkristalle" }
+    - { name: George Heilmeier, leben: "1936–2014", rolle: "zeigte 1968 die erste Anzeige" }
+    - { name: Martin Schadt, leben: "geb. 1938", rolle: "erfand mit Helfrich die verdrillte Zelle" }
+    - { name: Wolfgang Helfrich, leben: "geb. 1932", rolle: "erfand mit Schadt die verdrillte Zelle" }
+  materialien: [Flüssigkristalle, Glas, Polarisationsfolie, Indiumzinnoxid]
+  problem: >-
+    Bildröhren waren tief, schwer und hungrig. Tragbare Geräte brauchten etwas Flaches, das mit einer Knopfzelle auskommt.
+  funktion: >-
+    Zwei Filter, die nur in einer Richtung schwingendes Licht durchlassen, stehen quer zueinander. Dazwischen verdreht der Flüssigkristall
+    das Licht um neunzig Grad, es kommt durch. Legt man Spannung an, stellen sich die Moleküle auf, das Licht wird nicht mehr gedreht, der
+    Punkt bleibt dunkel.
+  herstellung: >-
+    Zwischen zwei Glasplatten bleiben wenige Tausendstel Millimeter. Bei Fernsehern sitzt hinter jedem Farbpunkt ein eigener Transistor,
+    aufgedampft auf Glas von der Größe eines Garagentors.
+  wirkung: >-
+    Uhren und Taschenrechner machten den Anfang, dann Laptops, Telefone und Fernseher. Bildschirme passen nun in jede Tasche. In neueren
+    Telefonen leuchten organische Stoffe selbst, dort entfällt das Licht dahinter.
+  besonders: >-
+    Reinitzer hatte einen Stoff aus Karotten untersucht. Er schien zwei Schmelzpunkte zu haben.
+  stationen:
+    - { jahr: 1968, art: erfindung, ort: "Princeton, USA", region: nordamerika, lat: 40.33, lon: -74.63, text: "Heilmeiers Gruppe bei RCA zeigt eine Anzeige." }
+    - { jahr: 1971, art: weiterentwicklung, ort: "Basel, Schweiz", region: europa, lat: 47.56, lon: 7.6, text: "Schadt und Helfrich veröffentlichen die verdrillte Zelle." }
+    - { jahr: 1973, art: skalierung, ort: "Nara, Japan", region: ostasien, lat: 34.6, lon: 135.83, text: "Sharp verkauft Taschenrechner mit LCD." }
+  links:
+    - { von: fernsehen, typ: historisch, text: "Die Bildröhre sollte flach werden." }
+    - { von: optik, typ: technisch, text: "Polarisiertes Licht kannte man seit zweihundert Jahren." }
+    - { von: ic, typ: technisch, text: "Dünne Transistoren steuern jeden Punkt." }
+  quellen: [kawamoto-2002, schadt-1971, heilmeier-1968]
+  labor: bildschirm
+
+- id: artemisinin
+  epoche: netz
+  kategorie: medizin
+  art: entdeckung
+  gewicht: 1
+  jahr: 1972
+  genauigkeit: genau
+  name: Artemisinin
+  auch: [Malaria, Tu Youyou, Beifuß, Qinghao, Projekt 523]
+  kurz: In einem 1600 Jahre alten Rezept steht, man solle das Kraut kalt auspressen. Dieser Hinweis führte zum wichtigsten Mittel gegen Malaria.
+  personen:
+    - { name: Tu Youyou, leben: "geb. 1930", rolle: "leitete die Suche und testete den Auszug an sich selbst" }
+    - { name: Ge Hong, leben: "283–343", rolle: "Arzt und Alchemist, notierte das Rezept" }
+  materialien: [Einjähriger Beifuß, Äther]
+  problem: >-
+    Malariaerreger waren gegen Chloroquin unempfindlich geworden. Im Vietnamkrieg erkrankten mehr Soldaten, als verwundet wurden. Nordvietnam
+    bat China um Hilfe.
+  funktion: >-
+    Das Molekül enthält eine Brücke aus zwei Sauerstoffatomen. Der Malariaerreger frisst Blut und sammelt dabei Eisen. Trifft Eisen auf die
+    Brücke, zerfällt sie in aggressive Bruchstücke, die den Parasiten von innen zerstören.
+  herstellung: >-
+    Tus Gruppe durchsuchte Hunderte alte Rezepte. Der Beifuß wirkte mal gut, mal gar nicht. Erst als sie ihn bei niedriger Temperatur mit
+    Äther auszog, blieb der Stoff heil.
+  wirkung: >-
+    Kombiniert mit einem zweiten Mittel ist er seit 2006 die empfohlene Behandlung. Zusammen mit Moskitonetzen rettete er Millionen Leben,
+    vor allem von Kindern in Afrika. In Südostasien und Ostafrika zeigen sich erste Resistenzen.
+  besonders: >-
+    Tu Youyou hatte weder einen Doktortitel noch im Ausland studiert. 2015 bekam sie den Nobelpreis für Medizin.
+  debatte: >-
+    Am Projekt arbeiteten über fünfhundert Menschen. Dass eine Einzelne geehrt wurde, führte in China zu Diskussionen.
+  stationen:
+    - { jahr: 340, art: entdeckung, ort: "Südchina", region: ostasien, lat: 23.1, lon: 113.3, text: "Ge Hong empfiehlt den ausgepressten Saft gegen Fieberanfälle." }
+    - { jahr: 1972, art: entdeckung, ort: "Peking, China", region: ostasien, lat: 39.94, lon: 116.42, text: "Der reine Wirkstoff wird gewonnen." }
+    - { jahr: 2006, art: verbreitung, ort: "Afrika südlich der Sahara", region: ostafrika, lat: -1.29, lon: 36.82, text: "Kombinationen mit Artemisinin werden Standard." }
+  links:
+    - { von: keimtheorie, typ: historisch, text: "1880 sah Alphonse Laveran den Erreger im Blut." }
+    - { von: destillation, typ: technisch, text: "Wirkstoffe aus Pflanzen trennen, eine Kunst der Alchemisten." }
+    - { von: papier, typ: plausibel, text: "Ein abgeschriebenes und gedrucktes Buch trug den Hinweis durch die Jahrhunderte." }
+  quellen: [tu-2011, rao-2016, nobel-medizin-2015]
+
+- id: mobiltelefon
+  epoche: netz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: 1973
+  genauigkeit: genau
+  name: Mobiltelefon
+  auch: [Handy, Mobilfunk, Funkzelle, GSM, Cooper, SMS]
+  kurz: Man ruft keinen Ort mehr an, man ruft einen Menschen an. Möglich machen das Tausende kleiner Funkzellen, die einen unbemerkt weiterreichen.
+  personen:
+    - { name: Martin Cooper, leben: "geb. 1928", rolle: "führte das erste Gespräch mit einem Handgerät" }
+    - { name: Amos Joel, leben: "1918–2008", rolle: "löste die Übergabe von Zelle zu Zelle" }
+  materialien: [Mikrochips, Akkus, Antennen]
+  problem: >-
+    Autotelefone gab es seit den Vierzigern. Eine Stadt teilte sich aber ein Dutzend Kanäle, die Warteliste war jahrelang.
+  funktion: >-
+    Man teilt das Land in Zellen mit je einem schwachen Sender. Weit entfernte Zellen dürfen dieselbe Frequenz benutzen, so reicht sie für
+    alle. Dein Telefon misst ständig, welcher Mast am stärksten ist. Wird ein anderer besser, wechselt das Gespräch in Sekundenbruchteilen.
+  herstellung: >-
+    Die Zellen erdachten Techniker der Bell Labs schon 1947. Umsetzen ließen sie sich erst mit Rechnern, die Tausende Telefone gleichzeitig
+    verfolgen, und mit Chips für die Hosentasche.
+  wirkung: >-
+    In Afrika übersprangen ganze Länder das Festnetz. Heute gibt es mehr Mobilfunkverträge als Menschen. Verabredungen wurden ungefähr, und
+    niemand ist mehr nicht erreichbar.
+  besonders: >-
+    Cooper rief als Erstes seinen Konkurrenten bei den Bell Labs an. Das Gerät wog über ein Kilogramm und hielt eine halbe Stunde. Er
+    meinte, länger hätte man es ohnehin nicht halten können.
+  stationen:
+    - { jahr: 1973, art: erfindung, ort: "New York, USA", region: nordamerika, lat: 40.76, lon: -73.98, text: "Coopers Anruf auf der Sixth Avenue am 3. April." }
+    - { jahr: 1979, art: skalierung, ort: "Tokio, Japan", region: ostasien, lat: 35.68, lon: 139.76, text: "Das erste kommerzielle Zellennetz." }
+    - { jahr: 1991, art: weiterentwicklung, ort: "Helsinki, Finnland", region: europa, lat: 60.17, lon: 24.94, text: "Das erste digitale GSM-Gespräch." }
+    - { jahr: 2000, art: verbreitung, ort: "Subsahara-Afrika", region: westafrika, lat: 6.52, lon: 3.38, text: "Mobilfunk überholt vielerorts das Festnetz." }
+  links:
+    - { von: telefon, typ: historisch, text: "Das Kabel fällt weg." }
+    - { von: funk, typ: technisch, text: "Zwei Funkkanäle, einer hin, einer her." }
+    - { von: mikroprozessor, typ: technisch, text: "Er sucht Zellen, wechselt Kanäle und spart Strom." }
+    - { von: informationstheorie, typ: technisch, text: "Sprache wird zu Bits, Fehler werden berichtigt." }
+  quellen: [agar-2003, garcia-swartz-2022, itu-2025]
+  labor: funkzellen
+
+- id: gui
+  epoche: netz
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1973
+  genauigkeit: genau
+  name: Grafische Benutzeroberfläche
+  auch: [Maus, Fenster, Xerox Alto, Engelbart, Macintosh, Smalltalk]
+  kurz: Zeigen statt tippen. Der Bildschirm wird zum Schreibtisch, mit Papieren, Ordnern und einem Papierkorb.
+  personen:
+    - { name: Ivan Sutherland, leben: "geb. 1938", rolle: "zeichnete 1963 direkt auf dem Bildschirm" }
+    - { name: Douglas Engelbart, leben: "1925–2013", rolle: "erfand die Maus und zeigte 1968 fast alles, was heute üblich ist" }
+    - { name: Alan Kay, leben: "geb. 1940", rolle: "entwickelte überlappende Fenster" }
+    - { name: Adele Goldberg, leben: "geb. 1945", rolle: "entwickelte Smalltalk mit und warnte davor, es Apple zu zeigen" }
+  materialien: [Bildröhre, Maus, Bitmap-Speicher]
+  problem: >-
+    Computer verstanden nur eingetippte Befehle. Wer sie nicht auswendig konnte, blieb draußen.
+  funktion: >-
+    Jeder Bildpunkt hat eine Stelle im Speicher. Ändert ein Programm sie, ändert sich das Bild. Fenster, Knöpfe und Zeiger sind Muster in
+    diesem Speicher. Bei jedem Klick prüft der Rechner, welches Muster unter dem Zeiger liegt, und tut, was dazu vereinbart ist.
+  herstellung: >-
+    Engelbarts erste Maus war ein Holzklotz mit zwei Rädern. Bei Xerox in Palo Alto baute man ab 1973 Rechner mit Fenstern, für den Laden
+    waren sie viel zu teuer.
+  wirkung: >-
+    Computer wurden für alle bedienbar, auch für Grafiker, Schüler und Großeltern. Dafür sieht man weniger davon, was im Inneren geschieht.
+  besonders: >-
+    Engelbart führte 1968 neunzig Minuten lang Maus, Verweise, gemeinsames Schreiben und Videogespräche vor. Man nannte es später die Mutter aller Vorführungen.
+  stationen:
+    - { jahr: 1963, art: erfindung, ort: "Cambridge, USA", region: nordamerika, lat: 42.36, lon: -71.09, text: "Sutherlands Sketchpad mit Lichtgriffel." }
+    - { jahr: 1968, art: erfindung, ort: "San Francisco, USA", region: nordamerika, lat: 37.78, lon: -122.42, text: "Engelbarts Vorführung." }
+    - { jahr: 1973, art: weiterentwicklung, ort: "Palo Alto, USA", region: nordamerika, lat: 37.4, lon: -122.15, text: "Der Xerox Alto mit Fenstern und Maus." }
+    - { jahr: 1984, art: skalierung, ort: "Cupertino, USA", region: nordamerika, lat: 37.33, lon: -122.03, text: "Der Macintosh bringt sie in den Handel." }
+  links:
+    - { von: fernsehen, typ: technisch, text: "Der Bildschirm war schon da." }
+    - { von: computer, typ: historisch, text: "Aus Kabeln und Lochkarten wird ein Gespräch." }
+    - { von: perspektive, typ: plausibel, text: "Eine Fläche, die einen Raum vortäuscht." }
+  quellen: [sutherland-1963, engelbart-1962, hiltzik-1999]
+
+- id: gentechnik
+  epoche: netz
+  kategorie: medizin
+  art: erfindung
+  gewicht: 2
+  jahr: 1973
+  genauigkeit: genau
+  name: Gentechnik
+  auch: [Rekombinante DNA, Insulin, PCR, Plasmid, Cohen, Boyer]
+  kurz: Mit Schere und Kleber aus Bakterien setzt man ein Gen in ein fremdes Lebewesen. Seither brauen Mikroben menschliches Insulin.
+  personen:
+    - { name: Stanley Cohen, leben: "geb. 1935", rolle: "kannte die Ringe aus DNA, die Bakterien tauschen" }
+    - { name: Herbert Boyer, leben: "geb. 1936", rolle: "kannte das Enzym, das DNA an fester Stelle schneidet" }
+    - { name: Paul Berg, leben: "1926–2023", rolle: "verband 1972 erstmals DNA verschiedener Herkunft" }
+    - { name: Frederick Sanger, leben: "1918–2013", rolle: "machte DNA lesbar" }
+    - { name: Kary Mullis, leben: "1944–2019", rolle: "erfand das Vervielfältigen mit PCR" }
+  materialien: [Bakterien, Enzyme, Plasmide]
+  problem: >-
+    Zuckerkranke spritzten Insulin von Schweinen und Rindern. Für den Jahresbedarf eines Menschen brauchte man Dutzende Tiere.
+  funktion: >-
+    Bestimmte Enzyme schneiden DNA immer an derselben Buchstabenfolge und hinterlassen überstehende Enden. Schneidet man zwei verschiedene
+    Moleküle damit, passen ihre Enden zusammen. Ein zweites Enzym verklebt sie. Den neuen Ring nimmt ein Bakterium auf, vermehrt sich und
+    liest das fremde Gen ab wie sein eigenes.
+  herstellung: >-
+    Cohen und Boyer verabredeten den Versuch 1972 in einem Imbiss in Waikiki, nach einer Tagung auf Hawaii.
+  wirkung: >-
+    Insulin, Wachstumshormon und Impfstoffe kommen aus Tanks. Pflanzen bekamen Gene gegen Insekten und Unkrautmittel, was bis heute Streit
+    auslöst. Mit PCR genügt ein einziges Haar, um einen Täter oder ein Virus zu finden.
+  besonders: >-
+    1975 trafen sich Forscher in Asilomar und legten sich selbst Regeln auf, bevor sie weitermachten. Das hatte es noch nie gegeben.
+  stationen:
+    - { jahr: 1973, art: erfindung, ort: "Stanford und San Francisco, USA", region: nordamerika, lat: 37.43, lon: -122.17, text: "Ein Bakterium trägt neu zusammengesetzte DNA." }
+    - { jahr: 1982, art: skalierung, ort: "Indianapolis, USA", region: nordamerika, lat: 39.76, lon: -86.16, text: "Menschliches Insulin aus Bakterien wird zugelassen." }
+  links:
+    - { von: dna, typ: technisch, text: "Erst die Struktur verriet, wo man schneiden kann." }
+    - { von: fermentation, typ: technisch, text: "Mikroben im Tank, wie beim Bier, nur mit neuem Rezept." }
+    - { von: viehhaltung, typ: historisch, text: "Zucht verändert Gene seit zehntausend Jahren, langsam und blind." }
+  quellen: [cohen-1973, chang-1974, sanger-1977, saiki-1988]
+  labor: dna
+
+- id: mrt
+  epoche: netz
+  kategorie: medizin
+  art: erfindung
+  gewicht: 1
+  jahr: 1973
+  genauigkeit: genau
+  name: Kernspintomografie
+  auch: [MRT, Magnetresonanz, Lauterbur, Mansfield, Supraleiter]
+  kurz: Der Wasserstoff in deinem Körper singt, wenn man ihn richtig anstößt. Aus der Tonhöhe folgt der Ort, aus dem Klang das Gewebe.
+  personen:
+    - { name: Paul Lauterbur, leben: "1929–2007", rolle: "machte aus einem Messverfahren ein Bild" }
+    - { name: Peter Mansfield, leben: "1933–2017", rolle: "beschleunigte es bis zur Praxistauglichkeit" }
+    - { name: Raymond Damadian, leben: "1936–2022", rolle: "schlug vor, Tumore so zu erkennen" }
+  materialien: [Supraleitende Spulen, flüssiges Helium, Kupfer]
+  problem: >-
+    Röntgenbilder zeigen Knochen gut und Gehirn, Muskeln oder Knorpel schlecht. Außerdem schaden die Strahlen.
+  funktion: >-
+    Wasserstoffkerne sind kleine Kreisel mit einem Magnetpol. Ein starkes Feld richtet sie aus, ein Funkimpuls kippt sie, und beim
+    Zurückschwingen senden sie selbst. Macht man das Feld an einer Seite etwas stärker, schwingen sie dort schneller. So verrät die Frequenz,
+    woher das Signal kommt.
+  herstellung: >-
+    Ein Rechner setzt aus Tausenden solcher Messungen ein Schnittbild zusammen. Die Spule liegt in flüssigem Helium bei minus 269 Grad, ihr
+    Strom kreist jahrelang ohne Verlust.
+  wirkung: >-
+    Tumore, Schlaganfälle und Bandscheiben werden ohne Schnitt sichtbar. Forscher sehen dem Gehirn beim Denken zu.
+  besonders: >-
+    Lauterburs Aufsatz wurde zuerst abgelehnt, die Bilder seien zu unscharf. Er sagte später, man könne die Wissenschaftsgeschichte aus
+    abgelehnten Aufsätzen schreiben.
+  debatte: >-
+    Damadian ging beim Nobelpreis 2003 leer aus und protestierte in ganzseitigen Zeitungsanzeigen.
+  stationen:
+    - { jahr: 1973, art: erfindung, ort: "Stony Brook, USA", region: nordamerika, lat: 40.91, lon: -73.12, text: "Lauterbur bildet zwei Wasserröhrchen ab." }
+    - { jahr: 1977, art: weiterentwicklung, ort: "Nottingham, England", region: europa, lat: 52.94, lon: -1.2, text: "Mansfields Gruppe zeigt einen Finger im Querschnitt." }
+  links:
+    - { von: roentgen, typ: historisch, text: "Der nächste Blick in den Körper, diesmal ohne Röntgenstrahlen." }
+    - { von: funk, typ: technisch, text: "Es sind Radiowellen, die der Körper beantwortet." }
+    - { von: computer, typ: technisch, text: "Ohne Rechner bliebe es ein Rauschen." }
+    - { von: quantenmechanik, typ: technisch, text: "Der Spin der Kerne ist reine Quantenphysik." }
+  quellen: [lauterbur-1973, kevles-1997, nobel-medizin-2003]
+
+- id: pc
+  epoche: netz
+  kategorie: rechnen
+  art: skalierung
+  gewicht: 2
+  jahr: 1975
+  bis: 1977
+  genauigkeit: genau
+  name: Persönlicher Computer
+  auch: [PC, Altair, Apple II, Heimcomputer, IBM PC]
+  kurz: Ein Bausatz auf dem Titelblatt einer Bastelzeitschrift. Der Computer zieht aus dem Rechenzentrum in die Garage und ins Kinderzimmer.
+  personen:
+    - { name: Ed Roberts, leben: "1941–2010", rolle: "verkaufte den Altair 8800 als Bausatz" }
+    - { name: Steve Wozniak, leben: "geb. 1950", rolle: "entwarf den Apple II" }
+    - { name: Dan Bricklin, leben: "geb. 1951", rolle: "erfand mit Bob Frankston die Tabellenkalkulation" }
+  materialien: [Mikroprozessor, Speicherchips, Kunststoffgehäuse]
+  problem: >-
+    Computer gehörten Behörden und Konzernen. Wer rechnen wollte, reichte Karten ein und wartete.
+  funktion: >-
+    Prozessor, Speicher, Tastatur und Bildschirm hängen an gemeinsamen Leitungen. Steckplätze nehmen Erweiterungen auf, die auch andere
+    Firmen bauen dürfen. Diese Offenheit machte aus Geräten einen Markt.
+  herstellung: >-
+    Der Altair kam in Tüten und musste gelötet werden. Programme gab man mit Kippschaltern ein, die Antwort waren blinkende Lämpchen.
+  wirkung: >-
+    Tabellen, Texte und Spiele kamen auf jeden Schreibtisch. Eine Generation lernte Programmieren, weil der Rechner beim Einschalten auf
+    Befehle wartete. Software wurde ein eigenes Geschäft.
+  besonders: >-
+    Die Tabellenkalkulation VisiCalc verkaufte mehr Computer als jede Werbung. Buchhalter kauften den Apple II nur ihretwegen.
+  stationen:
+    - { jahr: 1975, art: erfindung, ort: "Albuquerque, USA", region: nordamerika, lat: 35.08, lon: -106.65, text: "Altair 8800, 439 Dollar als Bausatz." }
+    - { jahr: 1977, art: skalierung, ort: "Cupertino, USA", region: nordamerika, lat: 37.32, lon: -122.03, text: "Der Apple II ist fertig gebaut und zeigt Farben." }
+    - { jahr: 1981, art: skalierung, ort: "Boca Raton, USA", region: nordamerika, lat: 26.37, lon: -80.1, text: "Der IBM PC wird überall nachgebaut." }
+  links:
+    - { von: mikroprozessor, typ: technisch, text: "Ein Chip ersetzt den Schrank." }
+    - { von: festplatte, typ: technisch, text: "Magnetische Scheiben, geschrumpft auf Handgröße." }
+    - { von: programmiersprache, typ: technisch, text: "BASIC machte das Programmieren für Laien zugänglich." }
+  quellen: [ceruzzi-1998, haigh-2021]
+
+- id: public-key
+  epoche: netz
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1976
+  genauigkeit: genau
+  name: Verschlüsselung mit öffentlichem Schlüssel
+  auch: [Kryptografie, RSA, Diffie, Hellman, Merkle, HTTPS]
+  kurz: Zwei Fremde vereinbaren in aller Öffentlichkeit ein Geheimnis, und kein Lauscher kennt es. Jeder Einkauf im Netz beruht darauf.
+  personen:
+    - { name: Whitfield Diffie, leben: "geb. 1944", rolle: "fand mit Hellman die Idee" }
+    - { name: Martin Hellman, leben: "geb. 1945", rolle: "fand mit Diffie das Verfahren" }
+    - { name: Ralph Merkle, leben: "geb. 1952", rolle: "hatte als Student einen ähnlichen Gedanken" }
+    - { name: James Ellis, leben: "1924–1997", rolle: "entdeckte das Prinzip schon um 1970 beim britischen Geheimdienst" }
+  materialien: [Zahlentheorie]
+  problem: >-
+    Jede Geheimschrift braucht einen Schlüssel, und den muss man vorher übergeben. Wie soll das mit Millionen Unbekannten gehen?
+  funktion: >-
+    Manche Rechnungen sind in einer Richtung leicht und zurück praktisch unmöglich. Zwei große Primzahlen malzunehmen, dauert keinen
+    Augenblick. Sie aus dem Ergebnis zu finden, dauert länger als das Alter der Welt. So kann man einen Schlüssel zum Zusperren
+    veröffentlichen und den zum Aufsperren für sich behalten.
+  herstellung: >-
+    Diffie war monatelang durch die USA gefahren und hatte jeden befragt, der etwas über das geheime Fach wusste. Rivest, Shamir und
+    Adleman fanden 1977 das Verfahren mit den Primzahlen.
+  wirkung: >-
+    Das Schloss in der Adresszeile, Bezahlkarten, Updates und Nachrichten beruhen darauf. Regierungen versuchen seither immer wieder,
+    Hintertüren zu verlangen.
+  besonders: >-
+    Der britische Geheimdienst hatte es Jahre früher und hielt es für unpraktisch. Bekannt wurde das erst 1997, wenige Wochen nach dem Tod
+    von James Ellis.
+  stationen:
+    - { jahr: 1970, art: entdeckung, ort: "Cheltenham, England", region: europa, lat: 51.9, lon: -2.12, text: "Ellis beweist im Geheimen, dass es möglich ist." }
+    - { jahr: 1976, art: erfindung, ort: "Stanford, USA", region: nordamerika, lat: 37.43, lon: -122.17, text: "Diffie und Hellman veröffentlichen neue Wege der Kryptografie." }
+  links:
+    - { von: turingmaschine, typ: historisch, text: "Was ein Rechner in vertretbarer Zeit nicht kann, wird zum Schutz." }
+    - { von: informationstheorie, typ: historisch, text: "Shannon hatte Geheimschriften mathematisch behandelt." }
+    - { von: siegel, typ: parallel, text: "Auch ein Siegel beweist, von wem etwas stammt." }
+  quellen: [diffie-1976, levy-2001]
+  labor: schluessel
+
+- id: lithium-ionen
+  epoche: netz
+  kategorie: energie
+  art: erfindung
+  gewicht: 2
+  jahr: 1980
+  bis: 1991
+  genauigkeit: genau
+  name: Lithium-Ionen-Akku
+  auch: [Goodenough, Whittingham, Yoshino, Kobalt, Batterie]
+  kurz: Lithium pendelt zwischen zwei Regalen aus Kristall. Beim Laden hin, beim Entladen zurück, tausendmal und mehr.
+  personen:
+    - { name: Stanley Whittingham, leben: "geb. 1941", rolle: "ließ Lithium in einen Kristall wandern" }
+    - { name: John Goodenough, leben: "1922–2023", rolle: "fand in Oxford das Kobaltoxid mit hoher Spannung" }
+    - { name: Rachid Yazami, leben: "geb. 1953", rolle: "zeigte in Grenoble, dass Graphit Lithium aufnimmt" }
+    - { name: Akira Yoshino, leben: "geb. 1948", rolle: "baute 1985 die sichere Zelle ohne Lithiummetall" }
+  materialien: [Lithium, Kobalt, Nickel, Graphit, Kupfer]
+  problem: >-
+    Lithium ist das leichteste Metall und gibt viel Energie ab. Metallisches Lithium wächst beim Laden aber zu Nadeln, die einen Kurzschluss
+    und Brände auslösen.
+  funktion: >-
+    Beide Pole bestehen aus Schichten, zwischen die Lithiumteilchen passen wie Bücher in ein Regal. Beim Entladen wandern sie durch eine
+    Flüssigkeit vom Graphit zum Metalloxid. Die Elektronen dürfen nicht mit und müssen außen herum durch dein Gerät. Laden kehrt alles um.
+  herstellung: >-
+    Kupfer- und Aluminiumfolien werden hauchdünn beschichtet, mit einer porösen Trennfolie dazwischen aufgewickelt und mit Elektrolyt
+    getränkt. Feuchtigkeit verträgt der Prozess nicht, es ist trockener als in der Wüste.
+  wirkung: >-
+    Ohne ihn gäbe es keine Smartphones und keine brauchbaren Elektroautos. Der Preis sank seit 1991 um rund 97 Prozent. Große Speicher
+    fangen nun Sonnenstrom für den Abend auf.
+  besonders: >-
+    Goodenough war 97, als er 2019 den Nobelpreis bekam, älter als jeder andere vor ihm. An seinem Patent hatte er nichts verdient.
+  debatte: >-
+    Mehr als die Hälfte des Kobalts kommt aus dem Kongo, ein Teil davon aus Schächten, die Menschen von Hand graben, auch Kinder. Neuere
+    Zellen kommen ohne Kobalt aus.
+  stationen:
+    - { jahr: 1980, art: erfindung, ort: "Oxford, England", region: europa, lat: 51.76, lon: -1.25, text: "Kobaltoxid als Pluspol." }
+    - { jahr: 1991, art: skalierung, ort: "Kōriyama, Japan", region: ostasien, lat: 37.4, lon: 140.36, text: "Sony liefert die ersten Zellen für Videokameras." }
+    - { jahr: 2010, art: verbreitung, ort: "Kolwezi, Kongo", region: suedafrika, lat: -10.72, lon: 25.47, text: "Kobalt für die Welt, zu hohen Kosten vor Ort." }
+  links:
+    - { von: batterie, typ: historisch, text: "Zweihundert Jahre nach Volta, mehr als dreimal so viel Spannung pro Zelle." }
+    - { von: periodensystem, typ: technisch, text: "Lithium steht oben links, leichter geht es nicht." }
+    - { von: quantenmechanik, typ: technisch, text: "Goodenough las aus den Bändern ab, welches Oxid mehr Spannung liefert." }
+  quellen: [mizushima-1980, yoshino-2012, whittingham-1976, ziegler-2021, deberdt-2021, nobel-chemie-2019]
+  labor: akku
+
+- id: 3d-druck
+  epoche: netz
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 1
+  jahr: 1981
+  bis: 1984
+  genauigkeit: genau
+  name: 3D-Druck
+  auch: [Additive Fertigung, Stereolithografie, Kodama, Hull]
+  kurz: Dinge wachsen Schicht um Schicht aus dem Nichts. Seit dem Faustkeil nahm man Material weg, nun fügt man es hinzu.
+  personen:
+    - { name: Hideo Kodama, leben: "geb. 1944", rolle: "beschrieb 1981 das Verfahren, bekam aber kein Patent" }
+    - { name: Chuck Hull, leben: "geb. 1939", rolle: "machte daraus eine Maschine und eine Firma" }
+  materialien: [Lichthärtendes Harz, Kunststoff, Metallpulver]
+  problem: >-
+    Ein einzelnes Musterteil aus Kunststoff verlangte eine teure Form und wochenlanges Warten.
+  funktion: >-
+    Ein Programm zerschneidet das Modell in dünne Scheiben. Licht härtet flüssiges Harz genau dort, wo Material sein soll. Dann sinkt die
+    Plattform um einen Zehntelmillimeter, und die nächste Schicht folgt. Andere Geräte schmelzen Kunststofffäden oder Metallpulver.
+  herstellung: >-
+    Hull arbeitete mit Harz, das Tischplatten unter Lampen hart macht. Das erste Teil war ein kleiner Augenspülbecher.
+  wirkung: >-
+    Zahnkronen, Hörgeräte, Implantate und Raketendüsen werden so gefertigt, jedes Stück anders. Für Massenware bleibt das Gießen billiger.
+  besonders: >-
+    Auch ein Töpfer, der Wülste übereinanderlegt, druckt in drei Dimensionen.
+  stationen:
+    - { jahr: 1981, art: erfindung, ort: "Nagoya, Japan", region: ostasien, lat: 35.18, lon: 136.91, text: "Kodama baut ein Haus im Taschenformat." }
+    - { jahr: 1984, art: erfindung, ort: "San Gabriel, USA", region: nordamerika, lat: 34.1, lon: -118.1, text: "Hull meldet sein Patent an." }
+  links:
+    - { von: laser, typ: technisch, text: "Sein Strahl zeichnet jede Schicht." }
+    - { von: keramik, typ: parallel, text: "Töpfe aus Wülsten entstehen seit Jahrtausenden Schicht um Schicht." }
+    - { von: bakelit, typ: technisch, text: "Harze, die beim Aushärten vernetzen." }
+    - { von: mikroprozessor, typ: technisch, text: "Er steuert Tausende Schichten ohne Pause." }
+  quellen: [kodama-1981, lipson-2013]
+
+- id: flash
+  epoche: netz
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 1
+  jahr: 1984
+  genauigkeit: genau
+  name: Flash-Speicher
+  auch: [SSD, Speicherkarte, USB-Stick, Masuoka, NAND]
+  kurz: Elektronen, eingesperrt hinter einer dünnen Glaswand, für Jahre und ohne Strom. So behalten Telefone ihre Bilder.
+  personen:
+    - { name: Fujio Masuoka, leben: "geb. 1943", rolle: "erfand ihn bei Toshiba, teils gegen den Willen seiner Vorgesetzten" }
+    - { name: Dawon Kahng, leben: "1931–1992", rolle: "beschrieb 1967 mit Simon Sze die schwebende Elektrode" }
+  materialien: [Silizium, Siliziumdioxid]
+  problem: >-
+    Chips vergessen alles, sobald der Strom ausgeht. Festplatten vergessen nicht, vertragen aber keinen Sturz.
+  funktion: >-
+    Unter der Steuerelektrode eines Transistors liegt eine zweite, die nirgends angeschlossen ist. Hohe Spannung drückt Elektronen durch
+    das Glas hindurch auf diese Insel. Dort sitzen sie fest und verändern, wie leicht der Transistor schaltet. Das kann man auslesen. Jedes
+    Beschreiben schadet dem Glas ein wenig.
+  herstellung: >-
+    Moderne Speicher stapeln über zweihundert Schichten und ätzen Löcher hindurch, die bis zu hundertmal so tief wie breit sind.
+  wirkung: >-
+    Musikspieler, Kameras, Telefone und schnelle Rechner wurden möglich. Ein Speicherstick fasst eine Bibliothek.
+  besonders: >-
+    Der Name stammt von einem Kollegen: Das Löschen ganzer Blöcke auf einmal erinnerte ihn an einen Kamerablitz.
+  stationen:
+    - { jahr: 1984, art: erfindung, ort: "Kawasaki, Japan", region: ostasien, lat: 35.53, lon: 139.7, text: "Masuoka stellt den Speicher vor." }
+  links:
+    - { von: mosfet, typ: technisch, text: "Ein Transistor mit einem Gedächtnis." }
+    - { von: quantenmechanik, typ: technisch, text: "Elektronen gelangen durch eine Wand, die sie nicht überwinden könnten." }
+    - { von: festplatte, typ: historisch, text: "Speichern ohne bewegte Teile." }
+  quellen: [masuoka-1984, haigh-2021]
+
+- id: www
+  epoche: netz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: 1989
+  bis: 1991
+  genauigkeit: genau
+  name: World Wide Web
+  auch: [WWW, Webseite, HTML, Browser, Link, Berners-Lee]
+  kurz: Ein Klick auf ein Wort führt an das andere Ende der Welt. Der Vorgesetzte notierte auf dem Entwurf, die Idee sei vage, aber aufregend.
+  personen:
+    - { name: Tim Berners-Lee, leben: "geb. 1955", rolle: "erfand Adressen, Sprache und Übertragung des Webs" }
+    - { name: Robert Cailliau, leben: "geb. 1947", rolle: "warb am CERN für das Projekt" }
+    - { name: Marc Andreessen, leben: "geb. 1971", rolle: "entwickelte mit Eric Bina den Browser Mosaic" }
+  materialien: [Software]
+  problem: >-
+    Am CERN arbeiteten Tausende Menschen mit unverträglichen Rechnern. Wer ging, nahm sein Wissen mit.
+  funktion: >-
+    Drei einfache Vereinbarungen genügen. Jede Seite hat eine Adresse, die weltweit einmalig ist. Eine Sprache beschreibt, was Überschrift,
+    Absatz und Verweis ist. Ein Protokoll regelt, wie man eine Seite anfordert. Verweise dürfen ins Leere zeigen, deshalb muss niemand um
+    Erlaubnis fragen oder alles in Ordnung halten.
+  herstellung: >-
+    Der erste Server lief auf einem Tischrechner mit dem handgeschriebenen Zettel: Diese Maschine ist ein Server, nicht ausschalten.
+  wirkung: >-
+    1993 gab das CERN alles frei, ohne Gebühren. Jeder konnte nun veröffentlichen, für ein paar Cent und für alle. Zeitungen, Handel und
+    Politik wurden davon umgewälzt, ebenso Gerüchte und Lügen.
+  besonders: >-
+    Diese Anwendung hier ist eine Webseite. Sie folgt denselben drei Vereinbarungen.
+  stationen:
+    - { jahr: 1989, art: erfindung, ort: "Genf, Schweiz", region: europa, lat: 46.23, lon: 6.05, text: "Der Vorschlag vom März." }
+    - { jahr: 1993, art: skalierung, ort: "Urbana, USA", region: nordamerika, lat: 40.11, lon: -88.23, text: "Der Browser Mosaic zeigt Bilder im Text." }
+    - { jahr: 1994, art: verbreitung, ort: "Peking, China", region: ostasien, lat: 39.98, lon: 116.33, text: "China bekommt eine vollwertige Verbindung ins Netz." }
+  links:
+    - { von: internet, typ: technisch, text: "Das Netz trägt die Pakete, das Web gibt ihnen Bedeutung." }
+    - { von: kodex, typ: historisch, text: "Blättern, Seiten und Verweise am Rand kennen Bücher seit der Antike." }
+    - { von: gui, typ: technisch, text: "Klicken musste erst erfunden sein." }
+    - { von: buchdruck, typ: parallel, text: "Auch damals sanken die Kosten des Veröffentlichens schlagartig." }
+  quellen: [berners-lee-1994, berners-lee-1999, abbate-1999]
+  labor: pakete
+
+- id: mems
+  epoche: netz
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 1
+  jahr: 1991
+  genauigkeit: circa
+  name: Mikromechanik
+  auch: [MEMS, Beschleunigungssensor, Gyroskop, Airbag, Mikrofon]
+  kurz: Federn und Gewichte aus Silizium, kleiner als ein Staubkorn. Sie sagen deinem Telefon, wo oben ist.
+  personen:
+    - { name: Harvey Nathanson, leben: "1936–2019", rolle: "baute 1965 eine schwingende Zunge auf einem Transistor" }
+    - { name: Kurt Petersen, rolle: "zeigte 1982, wie gut Silizium als Werkstoff für Mechanik ist" }
+  materialien: [Silizium, Siliziumdioxid]
+  problem: >-
+    Ein Airbag muss in Tausendstelsekunden wissen, ob das Auto aufprallt. Bisherige Sensoren waren groß wie eine Dose und teuer.
+  funktion: >-
+    Ein winziges Gewicht hängt an Federn. Beschleunigt man den Chip, bleibt es einen Moment zurück. Sein Abstand zu festen Fingern ändert
+    sich um Bruchteile eines Atomdurchmessers, und diese Änderung misst man elektrisch. Mit drei solchen Fühlern kennt man die Richtung der
+    Schwerkraft.
+  herstellung: >-
+    Man baut die Teile wie einen Chip in Schichten auf und ätzt zum Schluss die Schicht darunter weg. Dann hängen sie frei. Silizium federt
+    besser als Stahl und ermüdet kaum.
+  wirkung: >-
+    Telefone drehen ihr Bild, Uhren zählen Schritte, Drohnen halten sich in der Luft. In einem Smartphone stecken Mikrofone, Kreisel,
+    Druckfühler und Filter aus Mikromechanik.
+  besonders: >-
+    Ein Beamer für den Hörsaal kann über zwei Millionen einzeln kippbare Spiegel enthalten, jeder schmaler als ein Haar.
+  stationen:
+    - { jahr: 1965, art: erfindung, ort: "Pittsburgh, USA", region: nordamerika, lat: 40.44, lon: -79.87, text: "Nathansons schwingendes Tor." }
+    - { jahr: 1991, art: skalierung, ort: "Norwood, USA", region: nordamerika, lat: 42.19, lon: -71.2, text: "Beschleunigungssensoren für Airbags auf einem Chip." }
+  links:
+    - { von: fotolithografie, typ: technisch, text: "Dieselben Masken, Lacke und Säuren." }
+    - { von: pendeluhr, typ: technisch, text: "Ein Gewicht an einer Feder verrät die Bewegung." }
+    - { von: seismoskop, typ: parallel, text: "Zhang Hengs Gefäß tat dasselbe mit einem Pendel." }
+  quellen: [petersen-1982, nathanson-1967, shaeffer-2013]
+
+- id: blaue-led
+  epoche: netz
+  kategorie: energie
+  art: erfindung
+  gewicht: 1
+  jahr: 1993
+  genauigkeit: genau
+  name: Blaue Leuchtdiode
+  auch: [LED, Nakamura, Akasaki, Amano, Galliumnitrid, Weißlicht]
+  kurz: Rot und Grün gab es seit den Sechzigern. Erst mit Blau wurde aus Lämpchen Licht, und das Zeitalter der Glühlampe war vorbei.
+  personen:
+    - { name: Isamu Akasaki, leben: "1929–2021", rolle: "züchtete mit Amano brauchbare Kristalle" }
+    - { name: Hiroshi Amano, leben: "geb. 1960", rolle: "züchtete mit Akasaki brauchbare Kristalle" }
+    - { name: Shuji Nakamura, leben: "geb. 1954", rolle: "baute bei einer kleinen Firma die erste helle blaue Diode" }
+    - { name: Nick Holonyak, leben: "1928–2022", rolle: "baute 1962 die erste sichtbare rote" }
+  materialien: [Galliumnitrid, Indium, Saphir, Leuchtstoff]
+  problem: >-
+    Für Weiß braucht man Blau. Der einzige geeignete Stoff ließ sich nicht sauber züchten, fast alle hatten aufgegeben.
+  funktion: >-
+    An der Grenze zweier Halbleiterschichten fallen Elektronen auf eine tiefere Stufe und geben den Unterschied als Licht ab. Je größer die
+    Stufe, desto blauer. Ein gelber Leuchtstoff wandelt einen Teil um, Blau und Gelb zusammen sehen weiß aus. Wärme entsteht kaum.
+  herstellung: >-
+    Der Kristall wächst bei tausend Grad aus Gas auf einer Scheibe aus künstlichem Saphir. Nakamura baute seinen Ofen selbst um und
+    arbeitete gegen die Anweisung seines Chefs weiter.
+  wirkung: >-
+    Leuchtdioden liefern pro Watt etwa zehnmal so viel Licht wie Glühlampen und zweitausendmal so viel wie eine Öllampe. In Dörfern ohne
+    Netz leuchten sie mit einer kleinen Solarzelle.
+  besonders: >-
+    Nakamura bekam für die Erfindung zunächst etwa zweihundert Dollar Prämie. Er klagte und einigte sich auf mehrere Millionen.
+  stationen:
+    - { jahr: 1989, art: erfindung, ort: "Nagoya, Japan", region: ostasien, lat: 35.16, lon: 136.97, text: "Akasaki und Amano gelingt die fehlende Schicht." }
+    - { jahr: 1993, art: skalierung, ort: "Anan, Japan", region: ostasien, lat: 33.92, lon: 134.66, text: "Nakamuras helle Diode bei Nichia." }
+  links:
+    - { von: gluehlampe, typ: historisch, text: "Sie wird nach 130 Jahren abgelöst." }
+    - { von: transistor, typ: technisch, text: "Dieselbe Grenzschicht wie im Transistor, diesmal leuchtet sie." }
+    - { von: solarzelle, typ: technisch, text: "Sie ist eine rückwärts betriebene Solarzelle." }
+  quellen: [nakamura-1994, nobel-physik-2014, owid-licht]
+
+- id: wlan
+  epoche: netz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 1
+  jahr: 1997
+  genauigkeit: genau
+  name: WLAN
+  auch: [Wi-Fi, "IEEE 802.11", Hedy Lamarr, Bluetooth, Funknetz]
+  kurz: Internet ohne Kabel, auf einem Band, das man eigentlich für Mikrowellenherde freigehalten hatte.
+  personen:
+    - { name: John O’Sullivan, leben: "geb. 1947", rolle: "löste mit seiner Gruppe in Australien das Problem der Echos" }
+    - { name: Vic Hayes, leben: "geb. 1941", rolle: "leitete die Normung" }
+    - { name: Hedy Lamarr, leben: "1914–2000", rolle: "Schauspielerin, patentierte 1942 mit George Antheil Funk mit springender Frequenz" }
+  materialien: [Mikrochips, Antennen]
+  problem: >-
+    In Räumen prallen Funkwellen von Wänden und Möbeln ab. Hunderte Echos überlagern sich, bei hohem Tempo versteht man nichts mehr.
+  funktion: >-
+    Man teilt den Datenstrom auf viele langsame Kanäle auf, die nebeneinander senden. Jedes einzelne Zeichen dauert nun länger als das Echo
+    und stört das nächste nicht. Bevor ein Gerät sendet, hört es, ob jemand spricht, und wartet sonst eine zufällige kurze Zeit.
+  herstellung: >-
+    Die Mathematik stammte von Radioastronomen, die nach Signalen explodierender Schwarzer Löcher gesucht hatten.
+  wirkung: >-
+    Laptops, Telefone und Lampen wurden frei beweglich. Der größte Teil des Internetverkehrs im Haus läuft über Funk.
+  besonders: >-
+    Die Schwarzen Löcher fand man nie. Die Lizenzen brachten dem australischen Institut trotzdem Hunderte Millionen Dollar ein.
+  debatte: >-
+    Lamarr gilt oft als Erfinderin des WLAN. Ihr Patent sollte Torpedos vor Störsendern schützen. Der Gedanke ist verwandt, einen direkten Weg vom
+    einen zum anderen gibt es aber kaum.
+  stationen:
+    - { jahr: 1991, art: erfindung, ort: "Nieuwegein, Niederlande", region: europa, lat: 52.03, lon: 5.08, text: "WaveLAN, ein Funknetz für Kassen." }
+    - { jahr: 1992, art: erfindung, ort: "Sydney, Australien", region: ozeanien, lat: -33.77, lon: 151.1, text: "Das Patent gegen die Echos." }
+    - { jahr: 1997, art: skalierung, ort: "USA", region: nordamerika, lat: 40.74, lon: -74.0, text: "Die Norm 802.11 macht Geräte verschiedener Hersteller verträglich." }
+  links:
+    - { von: funk, typ: technisch, text: "Zurück zu Marconi, nur für zwanzig Meter." }
+    - { von: internet, typ: technisch, text: "Dieselben Pakete, die letzten Meter durch die Luft." }
+    - { von: informationstheorie, typ: technisch, text: "Sie sagt, wie viel durch einen gestörten Kanal passt." }
+  quellen: [lemstra-2010, crow-1997]
+
+- id: suchmaschine
+  epoche: netz
+  kategorie: wissen
+  art: erfindung
+  gewicht: 2
+  jahr: 1998
+  genauigkeit: genau
+  name: Suchmaschine
+  auch: [Google, PageRank, Brin, Page, Index, Spärck Jones]
+  kurz: Wichtig ist, worauf wichtige Seiten verweisen. Aus diesem Zirkelschluss lässt sich eine Rangliste des gesamten Webs berechnen.
+  personen:
+    - { name: Karen Spärck Jones, leben: "1935–2007", rolle: "zeigte 1972, warum seltene Wörter mehr aussagen" }
+    - { name: Larry Page, leben: "geb. 1973", rolle: "entwickelte mit Brin die Bewertung nach Verweisen" }
+    - { name: Sergey Brin, leben: "geb. 1973", rolle: "entwickelte mit Page die Suchmaschine" }
+  materialien: [Software, billige Rechner in großer Zahl]
+  problem: >-
+    Um 1997 gab es Millionen Seiten. Wer nach einem Wort suchte, bekam die Seite zuerst, die es am häufigsten wiederholte.
+  funktion: >-
+    Programme folgen allen Verweisen und legen ein Verzeichnis an: zu jedem Wort die Liste der Seiten. Für die Reihenfolge denkt man sich
+    jemanden, der endlos zufällig weiterklickt. Wo er sich am häufigsten aufhält, steht oben.
+  herstellung: >-
+    Page und Brin kauften die billigsten Teile, die sie bekamen, und bauten Gehäuse aus Legosteinen. Fällt ein Rechner aus, übernimmt ein
+    anderer.
+  wirkung: >-
+    Nachschlagen dauert Sekunden. Wer oben steht, wird gefunden, wer hinten steht, existiert kaum. Bezahlt wird mit Werbung und mit Daten
+    darüber, was wir suchen.
+  besonders: >-
+    Das Prinzip ähnelt einem alten Maß für wissenschaftliche Aufsätze: Gut ist, wer von Guten zitiert wird.
+  stationen:
+    - { jahr: 1998, art: erfindung, ort: "Stanford, USA", region: nordamerika, lat: 37.43, lon: -122.17, text: "Der Aufsatz über den Aufbau von Google." }
+    - { jahr: 2000, art: verbreitung, ort: "Peking, China", region: ostasien, lat: 39.98, lon: 116.31, text: "Baidu, gegründet von Robin Li, der ein ähnliches Verfahren schon 1996 beschrieben hatte." }
+  links:
+    - { von: www, typ: technisch, text: "Verweise sind Empfehlungen." }
+    - { von: zeitschrift, typ: historisch, text: "Zitate als Maß für Bedeutung kommen aus der Wissenschaft." }
+    - { von: festplatte, typ: technisch, text: "Tausende billige Platten speichern eine Kopie des Webs." }
+  quellen: [brin-1998, haigh-2021, masanet-2020]
+  labor: rangliste
+
+- id: wikipedia
+  epoche: netz
+  kategorie: wissen
+  art: erfindung
+  gewicht: 1
+  jahr: 2001
+  genauigkeit: genau
+  name: Wikipedia
+  auch: [Wiki, Enzyklopädie, freies Wissen, Cunningham, Diderot]
+  kurz: Ein Lexikon, das jeder ändern darf, kann eigentlich nicht funktionieren. Es funktioniert in über dreihundert Sprachen.
+  personen:
+    - { name: Ward Cunningham, leben: "geb. 1949", rolle: "erfand 1995 das Wiki" }
+    - { name: Jimmy Wales, leben: "geb. 1966", rolle: "gründete Wikipedia mit Sanger" }
+    - { name: Larry Sanger, leben: "geb. 1968", rolle: "gründete Wikipedia mit Wales" }
+  materialien: [Software, freie Lizenzen]
+  problem: >-
+    Große Lexika kosteten so viel wie ein Gebrauchtwagen und waren beim Erscheinen veraltet.
+  funktion: >-
+    Jede Seite hat einen Knopf zum Bearbeiten. Jede alte Fassung bleibt gespeichert, Schaden lässt sich mit einem Klick zurücknehmen. Es ist
+    leichter, Unsinn zu entfernen, als ihn zu schreiben. Behauptungen brauchen Belege, Streit wird auf einer eigenen Seite ausgetragen.
+  herstellung: >-
+    Anfangs sollte sie nur Entwürfe für ein Lexikon von Fachleuten liefern. Nach einem Jahr hatte dieses gut zwanzig Artikel, Wikipedia
+    zwanzigtausend.
+  wirkung: >-
+    Wissen ist für alle mit Netzanschluss kostenlos. Suchmaschinen und Sprachmodelle bauen darauf auf. Geschrieben wird es von wenigen,
+    meist Männern aus reichen Ländern, und das merkt man den Themen an.
+  besonders: >-
+    Ein Vergleich in Nature fand 2005 in naturwissenschaftlichen Artikeln rund vier Ungenauigkeiten pro Artikel, bei der Encyclopaedia
+    Britannica drei.
+  stationen:
+    - { jahr: 1408, art: erfindung, ort: "Nanjing, China", region: ostasien, lat: 32.05, lon: 118.78, text: "Über zweitausend Gelehrte vollenden die Yongle-Enzyklopädie." }
+    - { jahr: 1751, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.85, lon: 2.34, text: "Diderots Enzyklopädie erklärt auch das Handwerk." }
+    - { jahr: 2001, art: erfindung, ort: "San Diego, USA", region: nordamerika, lat: 32.72, lon: -117.16, text: "Wikipedia geht am 15. Januar online." }
+  links:
+    - { von: www, typ: technisch, text: "Eine Webseite, die zurückschreibt." }
+    - { von: buchdruck, typ: historisch, text: "Lexika entstanden mit dem Druck." }
+    - { von: zeitschrift, typ: historisch, text: "Gegenseitige Kontrolle, nun ohne Zulassung." }
+  quellen: [giles-2005, reagle-2010]

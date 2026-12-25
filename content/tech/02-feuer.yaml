@@ -167,7 +167,7 @@
     - von: oldowan
       typ: plausibel
       text: Beim Steineschlagen entstehen Funken. Ob das jemals zum Feuer führte, ist Vermutung.
-  quellen: [berna-2012, goren-inbar-2004, davis-2025]
+  quellen: [berna-2012, goren-inbar-2004, davis-2025, smithsonian-feuer]
   labor: feuer
 
 - id: kochen
@@ -318,7 +318,7 @@
     - von: holzbau
       typ: parallel
       text: Beide belegen geplante Holzbearbeitung, unabhängig voneinander in Afrika und Europa.
-  quellen: [thieme-1997, hutson-2025, allington-jones-2015, milks-2019]
+  quellen: [thieme-1997, hutson-2025, allington-jones-2015, milks-2019, conard-2020]
 
 - id: feuer-machen
   epoche: feuer

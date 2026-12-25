@@ -1,0 +1,364 @@
+- id: satellit
+  epoche: orbit
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 3
+  jahr: 1957
+  genauigkeit: genau
+  name: Satellit
+  auch: [Sputnik, Umlaufbahn, Koroljow, Nachrichtensatellit, Erdbeobachtung]
+  kurz: Eine Kugel fällt um die Erde herum und kommt nie an. Ihr Piepsen hört jeder Funkamateur, und die Welt hält den Atem an.
+  personen:
+    - { name: Sergei Koroljow, leben: "1907–1966", rolle: "leitete Bau und Start, sein Name blieb bis zu seinem Tod geheim" }
+    - { name: Michail Tichonrawow, leben: "1900–1974", rolle: "drängte früh auf einen künstlichen Satelliten" }
+  materialien: [Aluminium, Silber-Zink-Batterien, Röhrensender]
+  problem: >-
+    Jede Rakete war bisher zurückgefallen. Um oben zu bleiben, braucht man keine größere Höhe, man braucht mehr Tempo.
+  funktion: >-
+    Wirft man einen Stein waagerecht, fällt er im Bogen. Wirft man ihn mit fast acht Kilometern pro Sekunde, krümmt sich die Erde genauso
+    schnell unter ihm weg, wie er fällt. Er umrundet sie in anderthalb Stunden. In 36000 Kilometern Höhe dauert ein Umlauf einen Tag, dann
+    steht der Satellit scheinbar still.
+  herstellung: >-
+    Der geplante Forschungssatellit wurde nicht fertig. Koroljow ließ rasch eine einfache Kugel bauen: 58 Zentimeter, vier Antennen, zwei
+    Sender, Batterien für drei Wochen. Er ließ sie polieren, damit man sie sieht.
+  wirkung: >-
+    Der Schock im Westen führte zur Gründung der NASA und zu viel Geld für Schulen und Forschung. Heute beobachten Satelliten Wetter,
+    Ernten und Eis, verbinden Schiffe und Dörfer und spähen Truppen aus. Über zehntausend sind in Betrieb, dazu kommen Unmengen Schrott.
+  besonders: >-
+    Was die Leute mit bloßem Auge sahen, war meist die ausgebrannte Raketenstufe. Die Kugel selbst war zu klein.
+  stationen:
+    - { jahr: 1957, art: erfindung, ort: "Baikonur, Kasachstan", region: zentralasien, lat: 45.92, lon: 63.34, text: "Sputnik startet am 4. Oktober." }
+    - { jahr: 1964, art: weiterentwicklung, ort: "Erdumlaufbahn über dem Pazifik", region: weltraum, text: "Syncom 3 steht über dem Äquator still und überträgt die Olympischen Spiele aus Tokio." }
+    - { jahr: 1975, art: verbreitung, ort: "Bengaluru, Indien", region: suedasien, lat: 12.97, lon: 77.59, text: "Aryabhata, Indiens erster Satellit." }
+  links:
+    - { von: fluessigrakete, typ: technisch, text: "Eine Interkontinentalrakete ohne Sprengkopf." }
+    - { von: gravitation, typ: technisch, text: "Newton malte sich das schon aus, mit einer Kanonenkugel auf einem sehr hohen Berg." }
+    - { von: funk, typ: technisch, text: "Ohne Sender wüsste niemand, dass er da ist." }
+  quellen: [siddiqi-2010, nasa-sputnik]
+  labor: umlaufbahn
+
+- id: klimaforschung
+  epoche: orbit
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1958
+  genauigkeit: genau
+  name: Messung des Klimawandels
+  auch: [Keeling-Kurve, Treibhauseffekt, Kohlendioxid, Klimamodell, Manabe, Foote]
+  kurz: Auf einem Vulkan mitten im Pazifik misst seit 1958 ein Gerät die Luft. Seine Kurve steigt jedes Jahr. Sie zeigt den Preis des Feuers.
+  personen:
+    - { name: Eunice Foote, leben: "1819–1888", rolle: "zeigte 1856, dass Kohlendioxid Wärme hält" }
+    - { name: Svante Arrhenius, leben: "1859–1927", rolle: "berechnete 1896 die Erwärmung" }
+    - { name: Charles David Keeling, leben: "1928–2005", rolle: "begann die Messreihe" }
+    - { name: Syukuro Manabe, leben: "geb. 1931", rolle: "entwickelte das erste überzeugende Klimamodell" }
+  materialien: [Infrarotmessgerät, Luftproben, Rechner]
+  problem: >-
+    Seit der Dampfmaschine geht Kohlenstoff in die Luft, der Jahrmillionen im Boden lag. Die meisten Forscher glaubten, das Meer schlucke
+    alles. Gemessen hatte es niemand genau.
+  funktion: >-
+    Sonnenlicht dringt durch die Luft und erwärmt den Boden. Er strahlt Wärme zurück, und die fangen Kohlendioxid, Wasserdampf und Methan
+    teilweise ab. Mehr davon heißt: weniger Wärme entkommt, bis es unten warm genug ist, um das auszugleichen. Klimamodelle berechnen das
+    für Säulen aus Luft, die einander beeinflussen.
+  herstellung: >-
+    Keeling verglich die Luft im Stundentakt mit einem Gas bekannter Zusammensetzung. Der Mauna Loa liegt weit weg von Städten und Wäldern.
+    Für ältere Zeiten bohrt man Luftbläschen aus dem Eis der Antarktis.
+  wirkung: >-
+    1958 waren es 315 Teilchen Kohlendioxid auf eine Million, heute sind es über 425. Die Erde ist rund 1,3 Grad wärmer als vor der
+    Industrialisierung. Seit dem Vertrag von Paris 2015 wollen fast alle Staaten gegensteuern. Bisher reicht es nicht.
+  besonders: >-
+    In der Kurve sieht man die Nordhalbkugel atmen: Jeden Sommer binden Blätter Kohlenstoff, jeden Winter geben sie ihn frei.
+  stationen:
+    - { jahr: 1856, art: entdeckung, ort: "Seneca Falls, USA", region: nordamerika, lat: 42.91, lon: -76.8, text: "Footes Versuche mit Glaszylindern in der Sonne." }
+    - { jahr: 1896, art: entdeckung, ort: "Stockholm, Schweden", region: europa, lat: 59.33, lon: 18.06, text: "Arrhenius rechnet ein Jahr lang von Hand." }
+    - { jahr: 1958, art: entdeckung, ort: "Mauna Loa, Hawaii", region: ozeanien, lat: 19.54, lon: -155.58, text: "Die Messreihe beginnt." }
+    - { jahr: 1967, art: weiterentwicklung, ort: "Princeton, USA", region: nordamerika, lat: 40.35, lon: -74.6, text: "Manabe und Wetherald berechnen die Folgen einer Verdopplung." }
+  links:
+    - { von: watt, typ: historisch, text: "Mit Kohle für Dampfmaschinen begann der Anstieg." }
+    - { von: erdoel, typ: historisch, text: "Der zweite große Brennstoff." }
+    - { von: computer, typ: technisch, text: "Klimamodelle liefen von Anfang an auf den schnellsten Rechnern." }
+    - { von: thermometer, typ: technisch, text: "Ohne alte Messreihen kein Vergleich." }
+  quellen: [keeling-1960, manabe-1967, arrhenius-1896, jackson-2019, weart-2003, noaa-co2, nobel-physik-2021]
+  labor: treibhaus
+
+- id: raumflug
+  epoche: orbit
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 2
+  jahr: 1961
+  genauigkeit: genau
+  name: Bemannter Raumflug
+  auch: [Gagarin, Wostok, Tereschkowa, Raumkapsel, Hitzeschild]
+  kurz: Ein Mensch umrundet die Erde in 108 Minuten. Er sieht sie blau, rund und ohne Grenzen.
+  personen:
+    - { name: Juri Gagarin, leben: "1934–1968", rolle: "flog als Erster" }
+    - { name: Walentina Tereschkowa, leben: "geb. 1937", rolle: "flog 1963 als erste Frau, allein und drei Tage lang" }
+    - { name: Katherine Johnson, leben: "1918–2020", rolle: "berechnete Flugbahnen für die NASA" }
+  materialien: [Aluminium, Kunstharz mit Asbest, Fallschirmseide]
+  problem: >-
+    Oben fehlen Luft und Druck, es ist zugleich glühend heiß und eiskalt. Und niemand wusste, ob ein Mensch in der Schwerelosigkeit bei
+    Verstand bleibt.
+  funktion: >-
+    Die Kapsel ist ein Stück Erde zum Mitnehmen: Luft, Druck, Wärme. Beim Rückflug wird sie nicht durch Reibung heiß, sie presst die Luft
+    vor sich zusammen, bis diese glüht. Der Hitzeschild verkohlt und trägt die Hitze mit sich fort.
+  herstellung: >-
+    Die Wostok war eine Kugel, weil eine Kugel nicht gesteuert werden muss. Der schwere Boden dreht sie von allein richtig. Vor Gagarin
+    flogen Hunde, Laika überlebte ihren Flug nicht.
+  wirkung: >-
+    Mehr als sechshundert Menschen waren bisher im All. Bilder der Erde von außen veränderten, wie viele sie sehen. Der Wettlauf der
+    Supermächte wurde teilweise am Himmel ausgetragen statt auf dem Schlachtfeld.
+  besonders: >-
+    Die Steuerung war gesperrt, der Zahlencode lag in einem versiegelten Umschlag. Mehrere Leute hatten ihn Gagarin vorher heimlich
+    verraten. Er landete am eigenen Fallschirm neben einer Bäuerin und ihrer Enkelin.
+  stationen:
+    - { jahr: 1961, art: erfindung, ort: "Baikonur, Kasachstan", region: zentralasien, lat: 45.92, lon: 63.34, text: "Gagarin startet am 12. April." }
+    - { jahr: 2003, art: verbreitung, ort: "Jiuquan, China", region: ostasien, lat: 40.96, lon: 100.3, text: "Yang Liwei, der erste Chinese im All." }
+  links:
+    - { von: satellit, typ: technisch, text: "Dieselbe Rakete mit einer Stufe mehr." }
+    - { von: ballon, typ: historisch, text: "Schon 1783 schickte man zuerst Tiere hinauf." }
+  quellen: [siddiqi-2010, harland-2005]
+  labor: umlaufbahn
+
+- id: mondlandung
+  epoche: orbit
+  kategorie: verkehr
+  art: skalierung
+  gewicht: 3
+  jahr: 1969
+  genauigkeit: genau
+  name: Mondlandung
+  auch: [Apollo 11, Saturn V, Armstrong, Margaret Hamilton, Landefähre]
+  kurz: Vierhunderttausend Menschen bringen zwei auf den Mond. Der Bordrechner kommt mit vier Kilobyte Arbeitsspeicher aus.
+  personen:
+    - { name: Neil Armstrong, leben: "1930–2012", rolle: "betrat als Erster den Mond" }
+    - { name: Buzz Aldrin, leben: "geb. 1930", rolle: "folgte ihm nach neunzehn Minuten" }
+    - { name: Michael Collins, leben: "1930–2021", rolle: "umkreiste den Mond allein" }
+    - { name: Margaret Hamilton, leben: "geb. 1936", rolle: "leitete die Entwicklung der Bordsoftware" }
+    - { name: John Houbolt, leben: "1919–2014", rolle: "setzte das Rendezvous in der Mondumlaufbahn durch" }
+  materialien: [Aluminium, Titan, flüssiger Wasserstoff, Integrierte Schaltkreise]
+  problem: >-
+    Eine Rakete, die auf dem Mond landet und von dort zurückfliegt, wäre unvorstellbar groß geworden.
+  funktion: >-
+    Man lässt fast alles unterwegs zurück. Von knapp 3000 Tonnen beim Start kehrten nicht einmal sechs zurück. Ein leichtes Landegerät
+    trennt sich vom Mutterschiff, sein Unterteil bleibt auf dem Mond, und beide treffen sich im Umlauf wieder. Jede Tonne, die man nicht
+    abbremst, spart viele Tonnen Treibstoff.
+  herstellung: >-
+    Das Programm für den Rechner wurde buchstäblich gewebt: Arbeiterinnen fädelten Drähte durch oder neben winzige Ringe, für jede 1 und
+    jede 0.
+  wirkung: >-
+    Zwölf Menschen standen bis 1972 auf dem Mond und brachten 382 Kilogramm Gestein mit. Daraus erfuhr man, dass er vermutlich aus
+    Trümmern der jungen Erde entstand. Das Programm verschlang zeitweise vier Prozent des US-Haushalts und machte den Mikrochip zur
+    Serienware.
+  besonders: >-
+    Kurz vor der Landung meldete der Rechner Überlastung. Die Bordsoftware warf Unwichtiges ab und rechnete das Wesentliche weiter.
+    Armstrong landete mit Treibstoff für wenige Dutzend Sekunden.
+  stationen:
+    - { jahr: 1969, art: skalierung, ort: "Cape Canaveral, USA", region: nordamerika, lat: 28.61, lon: -80.6, text: "Start am 16. Juli, vier Tage später die Landung." }
+    - { jahr: 2019, art: verbreitung, ort: "Rückseite des Mondes", region: weltraum, text: "Die chinesische Sonde Chang’e 4 landet dort, wo noch niemand war." }
+    - { jahr: 2023, art: verbreitung, ort: "Nahe dem Südpol des Mondes", region: weltraum, text: "Indiens Chandrayaan-3 setzt sanft auf." }
+  links:
+    - { von: raumflug, typ: historisch, text: "Acht Jahre nach Gagarin." }
+    - { von: fluessigrakete, typ: technisch, text: "Saturn V, 110 Meter hoch, mit flüssigem Wasserstoff in den oberen Stufen." }
+    - { von: ic, typ: technisch, text: "Der Bordrechner war einer der ersten aus Mikrochips." }
+    - { von: gravitation, typ: technisch, text: "Die Bahn hätte Newton nachrechnen können." }
+    - { von: webstuhl, typ: plausibel, text: "Der Festspeicher wurde von geübten Weberinnen gefädelt." }
+  quellen: [chaikin-1994, mindell-2008, nasa-apollo11]
+  labor: rakete
+
+- id: raumstation
+  epoche: orbit
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 1
+  jahr: 1971
+  genauigkeit: genau
+  name: Raumstation
+  auch: [ISS, Mir, Saljut, Tiangong, Skylab]
+  kurz: Seit dem 2. November 2000 ist immer jemand im All. Die Station ist so groß wie ein Fußballfeld und wurde im Flug gebaut.
+  personen: []
+  materialien: [Aluminium, Kevlar, Solarzellen]
+  problem: >-
+    Kapseln reichten für Tage. Was Monate ohne Schwerkraft mit Körper, Pflanzen und Stoffen machen, ließ sich darin nicht erforschen.
+  funktion: >-
+    Oben herrscht fast so viel Schwerkraft wie unten. Schwerelos ist man, weil Station und Mensch gemeinsam fallen. Solarflügel liefern
+    Strom, Luft und Wasser werden zurückgewonnen, auch aus Schweiß und Urin. Weil noch Spuren von Luft bremsen, muss die Station regelmäßig
+    angehoben werden.
+  herstellung: >-
+    Über vierzig Flüge trugen die Teile hinauf. Rund 420 Tonnen wurden bei 28000 Kilometern pro Stunde verschraubt, viele von Hand.
+  wirkung: >-
+    Fünfzehn Länder arbeiten auf der ISS zusammen, auch wenn sie sich am Boden streiten. Man lernte, wie Knochen und Muskeln schwinden und
+    was dagegen hilft. Seit 2021 betreibt China eine eigene Station.
+  besonders: >-
+    Auf der ISS geht die Sonne sechzehnmal am Tag auf.
+  stationen:
+    - { jahr: 1971, art: erfindung, ort: "Erdumlaufbahn", region: weltraum, text: "Saljut 1. Ihre erste Besatzung stirbt beim Rückflug." }
+    - { jahr: 1998, art: skalierung, ort: "Erdumlaufbahn", region: weltraum, text: "Das erste Modul der ISS." }
+    - { jahr: 2021, art: verbreitung, ort: "Erdumlaufbahn", region: weltraum, text: "Chinas Station Tiangong." }
+  links:
+    - { von: raumflug, typ: historisch, text: "Aus dem Ausflug wird ein Aufenthalt." }
+    - { von: solarzelle, typ: technisch, text: "Strom gibt es dort oben nur von der Sonne." }
+  quellen: [harland-2005, nasa-iss]
+
+- id: raumsonde
+  epoche: orbit
+  kategorie: wissen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1977
+  genauigkeit: genau
+  name: Raumsonde
+  auch: [Voyager, Swing-by, Planeten, Marsrover]
+  kurz: Voyager 1 ist weiter von uns entfernt als jedes andere Ding, das Menschen gebaut haben. Sie sendet noch.
+  personen:
+    - { name: Gary Flandro, leben: "geb. 1934", rolle: "entdeckte die seltene Stellung der Planeten" }
+    - { name: Michael Minovitch, leben: "1936–2022", rolle: "berechnete das Schwungholen an Planeten" }
+    - { name: Ed Stone, leben: "1936–2024", rolle: "leitete die Forschung fünfzig Jahre lang" }
+    - { name: Carl Sagan, leben: "1934–1996", rolle: "stellte die goldene Schallplatte zusammen" }
+  materialien: [Aluminium, Plutonium 238, Gold, Kupfer]
+  problem: >-
+    Bis Neptun bräuchte ein gewöhnlicher Flug dreißig Jahre. Keine Rakete war stark genug für einen kürzeren.
+  funktion: >-
+    Eine Sonde fliegt dicht hinter einem Planeten vorbei. Seine Schwerkraft zieht sie mit, und sie verlässt ihn schneller, als sie kam. Der
+    Planet wird dabei unmessbar langsamer. Alle 176 Jahre stehen die vier äußeren Planeten so, dass man von einem zum nächsten geschleudert
+    werden kann. 1977 war so ein Jahr.
+  herstellung: >-
+    Weit draußen reicht Sonnenlicht nicht. Der Zerfall von Plutonium liefert Wärme, Thermoelemente machen daraus Strom, jedes Jahr etwas
+    weniger. Der Rechner hat 70 Kilobyte Speicher.
+  wirkung: >-
+    Voyager fand aktive Vulkane auf dem Mond Io, einen Ozean unter dem Eis von Europa und den Sturm auf Neptun. Seit 2012 fliegt die erste
+    Sonde zwischen den Sternen.
+  besonders: >-
+    An Bord ist eine vergoldete Schallplatte mit Grüßen in 55 Sprachen, Bach, Chuck Berry und einem Lied der Navajo. Auch Akkadisch ist dabei, das seit
+    zweitausend Jahren niemand mehr spricht.
+  stationen:
+    - { jahr: 1970, art: erfindung, ort: "Venus", region: weltraum, text: "Venera 7 funkt als erste Sonde von einem anderen Planeten." }
+    - { jahr: 1977, art: weiterentwicklung, ort: "Cape Canaveral, USA", region: nordamerika, lat: 28.58, lon: -80.58, text: "Beide Voyager-Sonden starten." }
+    - { jahr: 2014, art: verbreitung, ort: "Marsumlaufbahn", region: weltraum, text: "Indiens Mangalyaan erreicht den Mars beim ersten Versuch." }
+  links:
+    - { von: satellit, typ: technisch, text: "Aus dem Umlauf wird ein Weg hinaus." }
+    - { von: gravitation, typ: technisch, text: "Geschwindigkeit, geborgt von Jupiter." }
+    - { von: informationstheorie, typ: technisch, text: "Ohne Fehlerkorrektur wäre ihr Signal nur Rauschen." }
+    - { von: phonograph, typ: historisch, text: "Die haltbarste Tonaufnahme der Menschheit." }
+  quellen: [kohlhase-1977, nasa-voyager]
+  labor: umlaufbahn
+
+- id: gps
+  epoche: orbit
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 3
+  jahr: 1978
+  bis: 1995
+  genauigkeit: genau
+  name: Satellitennavigation
+  auch: [GPS, Galileo, BeiDou, GLONASS, Atomuhr, Ortung]
+  kurz: Vier fliegende Uhren sagen dir, wie spät es ist. Aus den Unterschieden folgt, wo du stehst.
+  personen:
+    - { name: Roger Easton, leben: "1921–2014", rolle: "schlug Uhren auf Satelliten vor" }
+    - { name: Ivan Getting, leben: "1912–2003", rolle: "trieb die Ortung mit Satelliten voran" }
+    - { name: Bradford Parkinson, leben: "geb. 1935", rolle: "führte die Entwürfe zusammen" }
+    - { name: Gladys West, leben: "1930–2026", rolle: "Mathematikerin, berechnete die genaue Form der Erde mit" }
+  materialien: [Atomuhren, Solarzellen, Mikrochips]
+  problem: >-
+    U-Boote, Flugzeuge und Soldaten mussten überall und bei jedem Wetter wissen, wo sie sind. Sterne sieht man nur in klaren Nächten.
+  funktion: >-
+    Jeder Satellit funkt ständig Uhrzeit und Standort. Das Signal braucht etwa siebzig tausendstel Sekunden zu dir. Aus der Verspätung
+    folgt der Abstand, also eine Kugel um den Satelliten. Drei Kugeln schneiden sich in deinem Ort. Der vierte Satellit wird gebraucht,
+    weil deine eigene Uhr ungenau ist.
+  herstellung: >-
+    Eine milliardstel Sekunde Fehler sind dreißig Zentimeter. Deshalb fliegen Atomuhren mit. Man stellt sie absichtlich etwas langsamer
+    ein, weil sie oben durch die Relativität schneller gehen.
+  wirkung: >-
+    Karten zeigen nun immer den eigenen Standpunkt. Traktoren fahren zentimetergenau, Banken und Mobilfunknetze stellen danach ihre Uhren.
+    Wie abhängig wir sind, merkt man, wenn das Signal gestört wird.
+  besonders: >-
+    Dein Gerät sendet dabei nichts. Es hört nur zu, deshalb können beliebig viele mithören.
+  debatte: >-
+    Das System gehört dem US-Militär, das die Genauigkeit bis 2000 absichtlich verschlechterte. Russland, Europa und China bauten auch
+    deshalb eigene.
+  stationen:
+    - { jahr: 1978, art: erfindung, ort: "Erdumlaufbahn", region: weltraum, text: "Der erste GPS-Satellit." }
+    - { jahr: 1995, art: skalierung, ort: "Colorado, USA", region: nordamerika, lat: 38.8, lon: -104.52, text: "24 Satelliten, das System ist voll einsatzbereit." }
+    - { jahr: 2020, art: verbreitung, ort: "Xichang, China", region: ostasien, lat: 28.25, lon: 102.03, text: "BeiDou deckt die ganze Erde ab." }
+  links:
+    - { von: satellit, typ: historisch, text: "Aus dem Piepsen des Sputnik errechneten Physiker seine Bahn. Umgekehrt ging es auch." }
+    - { von: relativitaet, typ: technisch, text: "Ohne sie läge man nach einem Tag zehn Kilometer daneben." }
+    - { von: chronometer, typ: historisch, text: "Harrison brachte die Heimatzeit mit aufs Schiff, GPS funkt sie." }
+    - { von: kompass, typ: parallel, text: "Auch er zeigte den Weg, wenn kein Stern zu sehen war." }
+    - { von: weltkarte, typ: technisch, text: "Ein Ort braucht ein Netz aus Koordinaten." }
+  quellen: [easton-2013, ceruzzi-2018, ashby-2003]
+  labor: gps
+
+- id: weltraumteleskop
+  epoche: orbit
+  kategorie: wissen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1990
+  genauigkeit: genau
+  name: Weltraumteleskop
+  auch: [Hubble, Webb, Infrarot, Urknall, Nancy Roman]
+  kurz: Über der Luft zittern die Sterne nicht. Ein Spiegel im All sieht Licht, das vor über dreizehn Milliarden Jahren losgeflogen ist.
+  personen:
+    - { name: Lyman Spitzer, leben: "1914–1997", rolle: "schlug 1946 ein Teleskop im All vor" }
+    - { name: Nancy Grace Roman, leben: "1925–2018", rolle: "setzte Hubble bei der NASA durch" }
+  materialien: [Glas, Beryllium, Gold, Kunststofffolie]
+  problem: >-
+    Die Luft flimmert und verschluckt große Teile des Lichts. Selbst das größte Fernrohr auf einem Berg sieht nur verwaschene Punkte.
+  funktion: >-
+    Ein gewölbter Spiegel sammelt Licht und wirft es auf Sensoren. Je größer er ist, desto schwächere Objekte sieht man. Weil sich das All
+    ausdehnt, wird altes Licht gedehnt, bis es Wärmestrahlung ist. Webb misst genau diese und muss deshalb selbst sehr kalt sein.
+  herstellung: >-
+    Hubbles Spiegel war um ein Fünfzigstel einer Haarbreite falsch geschliffen. 1993 setzten Astronauten im All eine Korrekturoptik ein.
+    Webbs Spiegel besteht aus 18 vergoldeten Sechsecken und musste sich nach dem Start entfalten.
+  wirkung: >-
+    Die Aufnahmen halfen, das Alter des Universums auf rund 13,8 Milliarden Jahre einzugrenzen, und zeigten, dass es sich immer schneller ausdehnt. Bilder ferner
+    Galaxien hängen in Kinderzimmern.
+  besonders: >-
+    Für die berühmteste Aufnahme richtete man Hubble zehn Tage lang auf ein scheinbar leeres Stück Himmel, so klein wie ein Sandkorn am
+    ausgestreckten Arm. Darauf waren rund dreitausend Galaxien.
+  stationen:
+    - { jahr: 1990, art: weiterentwicklung, ort: "Erdumlaufbahn", region: weltraum, text: "Hubble wird ausgesetzt." }
+    - { jahr: 2021, art: weiterentwicklung, ort: "Anderthalb Millionen Kilometer von der Erde", region: weltraum, text: "Webb startet zu seinem Platz im Schatten seines Schirms." }
+  links:
+    - { von: fernrohr, typ: historisch, text: "Vierhundert Jahre nach Galilei, ohne Wetter." }
+    - { von: satellit, typ: technisch, text: "Die Sternwarte fliegt." }
+    - { von: ccd, typ: technisch, text: "Digitale Sensoren funken Bilder zur Erde, Film müsste man abholen." }
+  quellen: [zimmerman-2008, gardner-2006, nasa-hubble, nasa-webb]
+  labor: linsen
+
+- id: wiederverwendbare-rakete
+  epoche: orbit
+  kategorie: verkehr
+  art: weiterentwicklung
+  gewicht: 1
+  jahr: 2015
+  genauigkeit: genau
+  name: Wiederverwendbare Rakete
+  auch: [SpaceX, Falcon 9, Space Shuttle, Landung]
+  kurz: Eine Raketenstufe kommt zurück, dreht sich um und landet auf ihren Beinen. Vorher warf man nach jedem Flug die ganze Maschine ins Meer.
+  personen: []
+  materialien: [Aluminium-Lithium, Titan, Kerosin, flüssiger Sauerstoff]
+  problem: >-
+    Eine Rakete kostet so viel wie ein Verkehrsflugzeug und flog bisher einmal. Treibstoff macht weniger als ein Prozent der Kosten aus.
+  funktion: >-
+    Die erste Stufe trennt sich in etwa siebzig Kilometern Höhe, dreht mit Gasdüsen um und zündet erneut. Gitterflossen steuern sie durch
+    die Luft. Kurz vor dem Boden brennt ein einzelnes Triebwerk genau so lange, dass Tempo und Höhe zugleich null werden. Schweben kann sie
+    nicht, dafür ist es zu stark.
+  herstellung: >-
+    Der Preis der Rückkehr ist Treibstoff, der für die Nutzlast fehlt. Viele Landungen misslangen, die Firma veröffentlichte einen Film mit
+    den schönsten Explosionen.
+  wirkung: >-
+    Einzelne Stufen flogen über dreißigmal. Starts wurden billiger, und die Zahl der Satelliten hat sich in wenigen Jahren vervielfacht.
+    Astronomen klagen über Lichtspuren auf ihren Aufnahmen.
+  besonders: >-
+    Das Space Shuttle kam schon 1981 zurück. Die Wartung zwischen zwei Flügen dauerte aber Monate und kostete mehr als manche neue Rakete.
+  stationen:
+    - { jahr: 1981, art: erfindung, ort: "Edwards, USA", region: nordamerika, lat: 34.9, lon: -117.88, text: "Das Shuttle Columbia landet wie ein Flugzeug." }
+    - { jahr: 2015, art: weiterentwicklung, ort: "Cape Canaveral, USA", region: nordamerika, lat: 28.49, lon: -80.54, text: "Eine Falcon 9 landet nach einem Start in die Umlaufbahn." }
+  links:
+    - { von: fluessigrakete, typ: technisch, text: "Drosselbare, neu zündbare Triebwerke." }
+    - { von: gps, typ: technisch, text: "Sie muss auf wenige Meter genau wissen, wo sie ist." }
+  quellen: [berger-2021, harland-2005]
+  labor: rakete

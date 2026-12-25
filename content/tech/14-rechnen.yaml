@@ -1,0 +1,900 @@
+- id: turingmaschine
+  epoche: rechnen
+  kategorie: rechnen
+  art: entdeckung
+  gewicht: 3
+  jahr: 1936
+  genauigkeit: genau
+  name: Turingmaschine
+  auch: [Turing, Berechenbarkeit, Halteproblem, universelle Maschine]
+  kurz: Ein Band, ein Lesekopf, ein paar Regeln. Turing zeigt auf Papier, dass eine einzige Maschine alles rechnen kann, was sich überhaupt rechnen lässt.
+  personen:
+    - { name: Alan Turing, leben: "1912–1954", rolle: "erdachte die Maschine und bewies ihre Grenzen" }
+    - { name: Alonzo Church, leben: "1903–1995", rolle: "kam im selben Jahr auf anderem Weg zum gleichen Ergebnis" }
+  materialien: [Papier, Bleistift]
+  problem: >-
+    Gibt es ein Verfahren, das für jede mathematische Aussage entscheidet, ob sie beweisbar ist? Um Nein zu beweisen, musste man zuerst
+    sagen, was ein Verfahren überhaupt ist.
+  funktion: >-
+    Ein Kopf steht über einem Feld eines endlosen Bandes. Er liest das Zeichen, schaut in seiner Tabelle nach, schreibt etwas, rückt
+    ein Feld weiter und wechselt den Zustand. Mehr kann er nicht. Turing legte die Tabelle einer Maschine selbst als Zeichen aufs Band.
+    Dann genügt eine universelle Maschine, die jede andere nachahmt. Das ist die Idee des Programms.
+  herstellung: >-
+    Turing fragte sich, was ein Mensch beim Rechnen mit Bleistift und Karopapier wirklich tut, und strich alles Überflüssige weg.
+  wirkung: >-
+    Sein Aufsatz begründete die Informatik, bevor es Computer gab. Er zeigte auch, was sie nie können werden: Für beliebige Programme
+    lässt sich nicht vorhersagen, ob sie je fertig werden.
+  besonders: >-
+    Turing war 23. Im Krieg half er, die Verschlüsselung der Enigma zu brechen. 1952 wurde er wegen seiner Homosexualität verurteilt
+    und zu einer Hormonbehandlung gezwungen. Zwei Jahre später war er tot. Erst 2013 begnadigte ihn die Königin.
+  stationen:
+    - { jahr: 1936, art: entdeckung, ort: "Cambridge, England", region: europa, lat: 52.2, lon: 0.12, text: "Der Aufsatz über berechenbare Zahlen." }
+    - { jahr: 1936, art: entdeckung, ort: "Princeton, USA", region: nordamerika, lat: 40.35, lon: -74.66, text: "Church veröffentlicht seinen Beweis einige Monate früher." }
+  links:
+    - { von: boole, typ: historisch, text: "Logik war zur Rechenaufgabe geworden." }
+    - { von: analytical-engine, typ: plausibel, text: "Babbages Maschine hätte dasselbe gekonnt. Turing kannte sie wohl erst später genauer." }
+    - { von: algebra, typ: historisch, text: "Al-Chwarizmi gab dem Algorithmus seinen Namen." }
+  quellen: [turing-1937, sep-turingmaschine, copeland-2004, mactutor-turing]
+  labor: turing
+
+- id: schaltalgebra
+  epoche: rechnen
+  kategorie: rechnen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1937
+  genauigkeit: genau
+  name: Schaltalgebra
+  auch: [Shannon, Logikgatter, Relais, UND, ODER, Addierer]
+  kurz: Ein Student bemerkt, dass Relais denken können. Zwei Schalter hintereinander sind ein UND, zwei nebeneinander ein ODER.
+  personen:
+    - { name: Claude Shannon, leben: "1916–2001", rolle: "schrieb darüber mit 21 seine Masterarbeit" }
+    - { name: Akira Nakashima, leben: "1908–1970", rolle: "veröffentlichte in Japan ab 1935 dieselbe Entdeckung" }
+    - { name: George Stibitz, leben: "1904–1995", rolle: "baute 1937 am Küchentisch einen Addierer aus Relais" }
+  materialien: [Relais, Kupferdraht]
+  problem: >-
+    Telefonämter waren riesige Schaltungen aus Relais. Man entwarf sie nach Erfahrung und Gefühl, Fehler suchte man tagelang.
+  funktion: >-
+    Setzt man für Strom fließt eine 1 und für Strom fließt nicht eine 0, folgen Schaltungen den Regeln von George Boole. Man kann sie als
+    Formel aufschreiben, kürzen und mit weniger Teilen bauen. Aus UND, ODER und NICHT entsteht ein Addierer und daraus jede Rechnung.
+  herstellung: >-
+    Shannon kannte Booles Algebra aus einem Philosophieseminar und Relais von einem Rechengerät am MIT, das er betreute. Niemand hatte
+    vor ihm im Westen beides zusammen gesehen.
+  wirkung: >-
+    Schaltungen entwerfen wurde zur Rechenaufgabe. Bis heute ist jeder Chip aus Milliarden dieser Gatter zusammengesetzt, nur sind die
+    Schalter Transistoren.
+  besonders: >-
+    Man hat sie die wichtigste Masterarbeit des Jahrhunderts genannt. Shannon jonglierte später auf dem Einrad durch die Flure der Bell
+    Labs.
+  stationen:
+    - { jahr: 1935, art: entdeckung, ort: "Tokio, Japan", region: ostasien, lat: 35.69, lon: 139.69, text: "Nakashima beschreibt Relaisschaltungen bei NEC algebraisch." }
+    - { jahr: 1937, art: entdeckung, ort: "Cambridge, USA", region: nordamerika, lat: 42.36, lon: -71.09, text: "Shannons Masterarbeit am MIT." }
+  links:
+    - { von: boole, typ: historisch, text: "Achtzig Jahre alte Logik bekommt Drähte." }
+    - { von: elektromagnet, typ: technisch, text: "Ein Relais ist ein Schalter, den ein Magnet bedient." }
+    - { von: telefon, typ: historisch, text: "Die größten Schaltungen der Zeit standen in Telefonämtern." }
+    - { von: binaer, typ: technisch, text: "Zwei Zustände, zwei Ziffern." }
+  quellen: [shannon-1938, haigh-2021]
+  labor: logik
+
+- id: computer
+  epoche: rechnen
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 3
+  jahr: 1941
+  bis: 1945
+  genauigkeit: genau
+  name: Computer
+  auch: [Zuse Z3, Colossus, ENIAC, Rechner, Elektronenrechner]
+  kurz: Drei Länder im Krieg, drei Maschinen, drei Geheimnisse. Keine der Gruppen wusste, dass die anderen am selben Ziel bauten.
+  personen:
+    - { name: Konrad Zuse, leben: "1910–1995", rolle: "baute die programmgesteuerte Z3" }
+    - { name: Tommy Flowers, leben: "1905–1998", rolle: "baute den Colossus aus Telefontechnik" }
+    - { name: John Mauchly, leben: "1907–1980", rolle: "entwarf den ENIAC" }
+    - { name: J. Presper Eckert, leben: "1919–1995", rolle: "machte 18000 Röhren zuverlässig" }
+    - { name: "Kay McNulty, Betty Jennings, Betty Snyder, Marlyn Wescoff, Fran Bilas, Ruth Lichterman", rolle: "programmierten den ENIAC" }
+    - { name: John Atanasoff, leben: "1903–1995", rolle: "baute ab 1939 einen elektronischen Rechner für Gleichungen" }
+  materialien: [Relais, Elektronenröhren, Lochstreifen]
+  problem: >-
+    Jede Kanone brauchte eine Tabelle mit Tausenden Flugbahnen. Eine Rechnerin mit Tischmaschine saß an einer einzigen etwa dreißig
+    Stunden. Computer war damals eine Berufsbezeichnung.
+  funktion: >-
+    Zahlen werden als Schalterstellungen gespeichert, Schaltungen addieren sie, ein Programm bestimmt die Reihenfolge. Zuse las Befehle
+    von gelochtem Filmstreifen. Colossus verglich 5000 Zeichen in der Sekunde. Der ENIAC addierte 5000-mal in der Sekunde, man
+    programmierte ihn mit Kabeln und Schaltern.
+  herstellung: >-
+    Zuse baute die Vorläuferin in der Wohnung seiner Eltern. Beim ENIAC fürchteten alle, dass ständig Röhren durchbrennen. Eckert
+    betrieb sie mit verminderter Spannung und schaltete nie ab. So fiel nur alle ein bis zwei Tage eine aus.
+  wirkung: >-
+    Was Monate dauerte, war in Minuten erledigt. Zu den ersten Aufgaben des ENIAC gehörte die Wasserstoffbombe. In wenigen Jahren
+    entstanden überall Rechner, in Manchester, Sydney, Moskau, Tokio und Kalkutta.
+  besonders: >-
+    Bei der Vorstellung des ENIAC wurden die sechs Programmiererinnen nicht erwähnt. Auf den Fotos hielt man sie für Vorführdamen.
+  debatte: >-
+    Welche Maschine der erste Computer war, hängt von der Definition ab: programmgesteuert die Z3, elektronisch der Rechner von
+    Atanasoff, elektronisch und für viele Zwecke der ENIAC. Colossus blieb bis in die Siebziger geheim.
+  stationen:
+    - { jahr: 1941, art: erfindung, ort: "Berlin, Deutschland", region: europa, lat: 52.5, lon: 13.39, text: "Zuses Z3 mit 2600 Relais. Sie wird im Krieg zerstört." }
+    - { jahr: 1944, art: erfindung, ort: "Bletchley Park, England", region: europa, lat: 52.0, lon: -0.74, text: "Colossus hilft, Fernschreiben des deutschen Oberkommandos zu entziffern." }
+    - { jahr: 1945, art: erfindung, ort: "Philadelphia, USA", region: nordamerika, lat: 39.95, lon: -75.19, text: "Der ENIAC nimmt die Arbeit auf." }
+  links:
+    - { von: elektronenroehre, typ: technisch, text: "Ein Schalter ohne bewegte Teile, tausendmal schneller als ein Relais." }
+    - { von: schaltalgebra, typ: technisch, text: "Sie sagt, wie man aus Schaltern Rechenwerke baut. Zuse fand die Regeln selbst." }
+    - { von: rechenmaschine, typ: historisch, text: "Dieselben Rechenarten, ohne Kurbel." }
+    - { von: lochkarte, typ: historisch, text: "Ein- und Ausgabe des ENIAC liefen über Karten." }
+    - { von: analytical-engine, typ: parallel, text: "Babbages Plan, unabhängig neu erfunden." }
+  quellen: [haigh-2016, mccartney-1999, ceruzzi-1998]
+  labor: prozessor
+
+- id: speicherprogramm
+  epoche: rechnen
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1945
+  bis: 1948
+  genauigkeit: genau
+  name: Speicherprogramm
+  auch: [Von-Neumann-Architektur, EDVAC, Manchester Baby, Prozessor, Befehlszyklus]
+  kurz: Befehle liegen als Zahlen im selben Speicher wie die Daten. Von nun an ist eine neue Maschine nur noch ein neuer Text.
+  personen:
+    - { name: John von Neumann, leben: "1903–1957", rolle: "schrieb 1945 den Entwurf auf" }
+    - { name: Freddie Williams, leben: "1911–1977", rolle: "baute mit Tom Kilburn den ersten lauffähigen Rechner dieser Art" }
+    - { name: Tom Kilburn, leben: "1921–2001", rolle: "schrieb das erste gespeicherte Programm" }
+  materialien: [Kathodenstrahlröhren, Quecksilberröhren]
+  problem: >-
+    Den ENIAC auf eine neue Aufgabe umzustecken, dauerte Tage. Die Rechnung selbst war dann in Minuten vorbei.
+  funktion: >-
+    Ein Zähler zeigt auf die nächste Speicherzelle. Der Prozessor holt die Zahl, die dort steht, deutet sie als Befehl, führt ihn aus und
+    zählt weiter. Ein Sprungbefehl verstellt den Zähler, so entstehen Schleifen und Entscheidungen. Holen, deuten, ausführen: Das macht
+    jeder Prozessor noch heute, nur milliardenfach in der Sekunde.
+  herstellung: >-
+    Es fehlte ein schneller Speicher. In Manchester nahm man Bildröhren, auf deren Schirm Ladungspunkte für einen Moment stehen bleiben,
+    und frischte sie ständig auf.
+  wirkung: >-
+    Software wurde ein eigenes Ding, das man kopieren, verkaufen und verbessern kann. Weil Programme Daten sind, können Programme andere
+    Programme übersetzen, prüfen und leider auch befallen.
+  besonders: >-
+    Das erste Programm hatte 17 Befehle und suchte den größten Teiler einer Zahl. Es lief 52 Minuten.
+  debatte: >-
+    Der Entwurf trug nur von Neumanns Namen. Eckert und Mauchly hatten die Idee zuvor mit entwickelt und fühlten sich betrogen. Wer was
+    beitrug, ist nicht mehr zu klären.
+  stationen:
+    - { jahr: 1945, art: entdeckung, ort: "Philadelphia, USA", region: nordamerika, lat: 39.95, lon: -75.19, text: "Der Entwurf des EDVAC wird verteilt." }
+    - { jahr: 1948, art: erfindung, ort: "Manchester, England", region: europa, lat: 53.47, lon: -2.23, text: "Das Manchester Baby führt ein gespeichertes Programm aus." }
+  links:
+    - { von: computer, typ: historisch, text: "Gelernt aus der Mühe mit den Kabeln des ENIAC." }
+    - { von: turingmaschine, typ: plausibel, text: "Von Neumann kannte Turings Aufsatz. Wie viel er ihm verdankte, ist offen." }
+    - { von: jacquard, typ: parallel, text: "Auch dort lag das Muster außerhalb der Maschine." }
+  quellen: [von-neumann-1945, haigh-2016, haigh-2021]
+  labor: prozessor
+
+- id: transistor
+  epoche: rechnen
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 3
+  jahr: 1947
+  genauigkeit: genau
+  name: Transistor
+  auch: [Bardeen, Brattain, Shockley, Halbleiter, Germanium]
+  kurz: Zwei Goldkontakte auf einem Germaniumkristall, gehalten von einer gebogenen Büroklammer. Das Bauteil, von dem die Menschheit heute mehr herstellt als von allem anderen.
+  personen:
+    - { name: John Bardeen, leben: "1908–1991", rolle: "verstand, was an der Oberfläche geschieht" }
+    - { name: Walter Brattain, leben: "1902–1987", rolle: "baute den Versuch auf" }
+    - { name: William Shockley, leben: "1910–1989", rolle: "leitete die Gruppe und erfand den Flächentransistor" }
+  materialien: [Germanium, Goldfolie, Kunststoff]
+  problem: >-
+    Röhren glühten, brauchten viel Strom, waren groß und gingen kaputt. Das Telefonnetz wuchs und brauchte Millionen Schalter.
+  funktion: >-
+    Reines Germanium leitet schlecht. Fügt man ein fremdes Atom unter vielen Millionen hinzu, gibt es entweder ein Elektron zu viel oder
+    eines zu wenig. An der Grenze zwischen beiden Sorten entsteht eine Sperre. Ein kleiner Strom an der mittleren Schicht öffnet sie für
+    einen großen. Das leistet auch die Röhre, nur ohne Glut und ohne Vakuum.
+  herstellung: >-
+    Brattain klebte Goldfolie um ein Kunststoffdreieck, schnitt sie an der Spitze mit einer Rasierklinge durch und drückte das Ganze mit
+    einer Feder auf den Kristall. Die Kontakte lagen etwa fünf Hundertstel Millimeter auseinander.
+  wirkung: >-
+    Zuerst kamen Hörgeräte, dann Taschenradios, dann Computer in Schrankgröße. Heute entstehen in einem Jahr mehr
+    Transistoren, als es Sandkörner an allen Stränden geben dürfte.
+  besonders: >-
+    Die Telefongesellschaft AT&T gab Lizenzen für 25000 Dollar ab, auch an eine kleine Firma aus Tokio, die sich bald Sony nannte.
+  debatte: >-
+    Julius Lilienfeld ließ sich schon 1925 einen Feldeffekttransistor patentieren, fand aber kein Material dafür. In Paris bauten Herbert
+    Mataré und Heinrich Welker 1948 unabhängig einen Spitzentransistor.
+  stationen:
+    - { jahr: 1947, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Vorführung in den Bell Labs kurz vor Weihnachten." }
+    - { jahr: 1948, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.95, lon: 2.52, text: "Mataré und Welker finden den Effekt ebenfalls." }
+    - { jahr: 1954, art: weiterentwicklung, ort: "Dallas, USA", region: nordamerika, lat: 32.78, lon: -96.8, text: "Gordon Teal stellt den Siliziumtransistor vor, der Hitze verträgt." }
+    - { jahr: 1955, art: verbreitung, ort: "Tokio, Japan", region: ostasien, lat: 35.62, lon: 139.74, text: "Sony verkauft Transistorradios." }
+  links:
+    - { von: quantenmechanik, typ: technisch, text: "Ohne das Bändermodell hätte niemand gewusst, wonach er sucht." }
+    - { von: elektronenroehre, typ: historisch, text: "Sie sollte ersetzt werden." }
+    - { von: czochralski, typ: technisch, text: "Zuverlässige Transistoren brauchen fehlerfreie Kristalle." }
+    - { von: radar, typ: historisch, text: "Aus der Radarforschung kam reines Germanium." }
+    - { von: periodensystem, typ: technisch, text: "Es verrät, welche Fremdatome ein Elektron mehr oder weniger haben." }
+  quellen: [bardeen-1948, riordan-1997, chm-transistor, nobel-physik-1956, chm-lizenz]
+  labor: transistor
+
+- id: informationstheorie
+  epoche: rechnen
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1948
+  genauigkeit: genau
+  name: Informationstheorie
+  auch: [Bit, Shannon, Entropie, Fehlerkorrektur, Kompression]
+  kurz: Information lässt sich messen, unabhängig von ihrer Bedeutung. Die Einheit ist die kleinste mögliche Antwort, ja oder nein.
+  personen:
+    - { name: Claude Shannon, leben: "1916–2001", rolle: "begründete die Theorie" }
+    - { name: Richard Hamming, leben: "1915–1998", rolle: "fand Codes, die ihre Fehler selbst berichtigen" }
+  materialien: [Papier]
+  problem: >-
+    Jede Leitung rauscht. Ingenieure glaubten, dass man für weniger Fehler immer langsamer senden müsse.
+  funktion: >-
+    Eine Nachricht enthält so viel Information, wie sie überrascht. Ein e im Deutschen überrascht kaum, ein y schon. Deshalb kann man
+    Häufiges kurz schreiben und spart Platz. Umgekehrt fügt man gezielt Überflüssiges hinzu, an dem der Empfänger Fehler erkennt und
+    behebt. Für jeden Kanal gibt es ein genaues Höchsttempo. Darunter lassen sich Fehler beliebig selten machen.
+  herstellung: >-
+    Shannon entwickelte die Theorie über Jahre neben seiner Arbeit an Verschlüsselung. Auf das Wort Bit brachte ihn sein Kollege John
+    Tukey.
+  wirkung: >-
+    Musikdateien, Videoanrufe, QR-Codes und Funk zu fernen Raumsonden beruhen darauf. Sprache, Bild und Ton sind seither dasselbe: Bits.
+  besonders: >-
+    Voyager 1 sendet aus über 25 Milliarden Kilometern mit der Leistung einer Kühlschranklampe. Fehlerkorrektur macht es lesbar.
+  stationen:
+    - { jahr: 1948, art: entdeckung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Shannons Aufsatz erscheint in zwei Teilen." }
+  links:
+    - { von: telegraf, typ: historisch, text: "Schon Morse gab dem häufigen e das kürzeste Zeichen." }
+    - { von: schaltalgebra, typ: historisch, text: "Derselbe Kopf, zehn Jahre später." }
+    - { von: thermodynamik, typ: technisch, text: "Die Formel gleicht der für Entropie." }
+    - { von: binaer, typ: technisch, text: "Das Bit ist eine Binärziffer." }
+  quellen: [shannon-1948, haigh-2021]
+  labor: fehler
+
+- id: programmiersprache
+  epoche: rechnen
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1952
+  bis: 1957
+  genauigkeit: genau
+  name: Programmiersprache
+  auch: [Compiler, Hopper, FORTRAN, COBOL, Software]
+  kurz: Die Maschine übersetzt sich ihre Befehle selbst. Menschen schreiben fast wie in Formeln, der Compiler macht Nullen und Einsen daraus.
+  personen:
+    - { name: Grace Hopper, leben: "1906–1992", rolle: "schrieb den ersten Compiler und prägte COBOL" }
+    - { name: John Backus, leben: "1924–2007", rolle: "leitete die Entwicklung von FORTRAN" }
+    - { name: Konrad Zuse, leben: "1910–1995", rolle: "entwarf in den Vierzigern den Plankalkül, der ungenutzt blieb" }
+  materialien: [Lochkarten, Magnetband]
+  problem: >-
+    Programme bestanden aus Zahlenkolonnen, für jeden Rechner andere. Ein einziger Schreibfehler kostete Tage. Programmieren war teurer
+    als die Maschine.
+  funktion: >-
+    Ein Compiler liest den Text, zerlegt ihn nach den Regeln einer Grammatik und erzeugt für jede Anweisung passende Maschinenbefehle.
+    Aus A plus B wird: hole A, hole B, addiere, speichere. Derselbe Text läuft auf verschiedenen Rechnern, jeder hat seinen eigenen
+    Übersetzer.
+  herstellung: >-
+    Hopper sammelte bewährte Programmstücke auf Magnetband und ließ die Maschine sie zusammensetzen. Backus’ Gruppe brauchte drei Jahre,
+    bis der erzeugte Code so schnell war wie handgeschriebener. Vorher hätte ihn niemand benutzt.
+  wirkung: >-
+    Wissenschaftler programmierten nun selbst. Tausende Sprachen folgten. Vieles in Banken und Behörden läuft noch auf COBOL. Heute
+    schreiben Sprachmodelle Programme auf Zuruf.
+  besonders: >-
+    Hoppers Vorgesetzte glaubten ihr nicht. Sie habe einen laufenden Compiler gehabt, und niemand habe ihn anrühren wollen, sagte sie
+    später. Man habe ihr erklärt, Computer könnten nur rechnen.
+  stationen:
+    - { jahr: 1952, art: erfindung, ort: "Philadelphia, USA", region: nordamerika, lat: 39.99, lon: -75.16, text: "Hoppers System A-0." }
+    - { jahr: 1957, art: skalierung, ort: "New York, USA", region: nordamerika, lat: 40.76, lon: -73.97, text: "IBM liefert FORTRAN aus." }
+  links:
+    - { von: speicherprogramm, typ: technisch, text: "Programme sind Daten, also können Programme sie herstellen." }
+    - { von: algebra, typ: historisch, text: "FORTRAN steht für Formelübersetzer." }
+    - { von: analytical-engine, typ: historisch, text: "Ada Lovelace hatte Rechenschritte als Tabelle notiert." }
+  quellen: [hopper-1952, backus-1978, beyer-2009]
+  labor: prozessor
+
+- id: antibabypille
+  epoche: rechnen
+  kategorie: medizin
+  art: erfindung
+  gewicht: 2
+  jahr: 1951
+  bis: 1960
+  genauigkeit: genau
+  name: Antibabypille
+  auch: [Pille, Verhütung, Miramontes, Pincus, Norethisteron, Barbasco]
+  kurz: Eine mexikanische Wurzel, ein 26-jähriger Student, zwei hartnäckige Frauen. Wenige Milligramm trennen Sex von Schwangerschaft.
+  personen:
+    - { name: Luis Miramontes, leben: "1925–2004", rolle: "stellte in Mexiko-Stadt das Hormon Norethisteron her" }
+    - { name: Carl Djerassi, leben: "1923–2015", rolle: "leitete das Labor zusammen mit George Rosenkranz" }
+    - { name: Gregory Pincus, leben: "1903–1967", rolle: "entwickelte daraus ein Verhütungsmittel" }
+    - { name: Margaret Sanger, leben: "1879–1966", rolle: "Frauenrechtlerin, gab den Anstoß" }
+    - { name: Katharine McCormick, leben: "1875–1967", rolle: "Biologin und Erbin, bezahlte fast alles" }
+  materialien: [Diosgenin aus Yamswurzeln]
+  problem: >-
+    Verhütung war unsicher, oft verboten und meist Sache des Mannes. Hormone waren teurer als Gold, man gewann sie aus Tierorganen.
+  funktion: >-
+    Der Körper verhindert in der Schwangerschaft selbst einen weiteren Eisprung, mit dem Hormon Progesteron. Ein künstliches Hormon
+    täuscht diesen Zustand vor. Natürliches Progesteron wird im Magen zerstört. Das veränderte Molekül übersteht ihn und wirkt als
+    Tablette.
+  herstellung: >-
+    Tausende mexikanische Kleinbauern gruben die Wurzel Barbasco aus dem Regenwald. Ihr Inhaltsstoff ähnelt den Hormonen so sehr, dass
+    wenige chemische Schritte genügen.
+  wirkung: >-
+    Frauen konnten Ausbildung und Beruf planen. Familien wurden kleiner. Weltweit nehmen heute rund 150 Millionen Frauen die Pille.
+  besonders: >-
+    Verkauft wurde sie zuerst gegen Regelbeschwerden. Auf der Packung stand die Warnung, dass sie den Eisprung verhindert. Auffallend
+    viele Frauen klagten plötzlich über Regelbeschwerden.
+  debatte: >-
+    Die großen Versuche fanden ab 1956 in Puerto Rico statt. Den Frauen wurde nicht gesagt, dass es ein Versuch ist, und Nebenwirkungen
+    wurden abgetan. Die erste Pille enthielt ein Vielfaches der heutigen Dosis.
+  stationen:
+    - { jahr: 1951, art: erfindung, ort: "Mexiko-Stadt", region: mesoamerika, lat: 19.43, lon: -99.13, text: "Miramontes stellt am 15. Oktober Norethisteron her." }
+    - { jahr: 1956, art: weiterentwicklung, ort: "San Juan, Puerto Rico", region: mesoamerika, lat: 18.4, lon: -66.06, text: "Feldversuche an Frauen in einer Neubausiedlung." }
+    - { jahr: 1960, art: verbreitung, ort: "USA", region: nordamerika, lat: 38.9, lon: -77.04, text: "Zulassung als Verhütungsmittel." }
+  links:
+    - { von: periodensystem, typ: technisch, text: "Chemiker bauen Moleküle nun Atom für Atom um." }
+    - { von: penicillin, typ: parallel, text: "Auch hier wurde aus einem Naturstoff eine Industrie." }
+  quellen: [soto-2009, pincus-1958, marks-2017]
+
+- id: dna
+  epoche: rechnen
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 3
+  jahr: 1953
+  genauigkeit: genau
+  name: Struktur der DNA
+  auch: [Doppelhelix, Franklin, Watson, Crick, Gene, Erbgut]
+  kurz: Eine verdrehte Leiter aus vier Bausteinen. Leben speichert seinen Bauplan digital, seit fast vier Milliarden Jahren.
+  personen:
+    - { name: Rosalind Franklin, leben: "1920–1958", rolle: "machte mit Raymond Gosling das entscheidende Röntgenbild" }
+    - { name: James Watson, leben: "1928–2025", rolle: "schlug mit Crick das Modell vor" }
+    - { name: Francis Crick, leben: "1916–2004", rolle: "schlug mit Watson das Modell vor" }
+    - { name: Maurice Wilkins, leben: "1916–2004", rolle: "zeigte Watson Franklins Aufnahme" }
+  materialien: [DNA-Fasern, Röntgenstrahlen, Blech und Draht]
+  problem: >-
+    Kinder ähneln ihren Eltern. Irgendwo in der Zelle muss die Anleitung liegen, und sie muss sich kopieren lassen.
+  funktion: >-
+    Zwei Stränge winden sich umeinander. Zwischen ihnen passen nur bestimmte Paare zusammen, A mit T und G mit C. Trennt man die
+    Stränge, ist jeder eine Vorlage für den anderen. Je drei Buchstaben stehen für eine Aminosäure, und aus Aminosäuren baut die Zelle
+    Eiweiße.
+  herstellung: >-
+    Franklin zog feuchte DNA zu Fasern und bestrahlte sie über sechzig Stunden. Das Muster zeigte ein Kreuz, das Zeichen einer Spirale.
+    Watson und Crick bogen aus Blech und Draht ein Modell, bis alles passte.
+  wirkung: >-
+    Die Biologie wurde zur Informationswissenschaft. Man lernte, Gene zu lesen, zu kopieren und zu verändern. Die Reihenfolge der drei
+    Milliarden Buchstaben des Menschen lag 2003 weitgehend vor, ganz vollständig erst 2022.
+  besonders: >-
+    Die DNA einer einzigen Zelle ist ausgestreckt etwa zwei Meter lang.
+  debatte: >-
+    Watson und Crick nutzten Franklins Daten ohne ihr Wissen. Sie starb mit 37 Jahren an Krebs, vier Jahre bevor die drei Männer den
+    Nobelpreis bekamen. Dass sie die Struktur selbst fast gelöst hatte, zeigen ihre Notizen.
+  stationen:
+    - { jahr: 1869, art: entdeckung, ort: "Tübingen, Deutschland", region: europa, lat: 48.52, lon: 9.05, text: "Friedrich Miescher findet in Eiter einen Stoff aus dem Zellkern." }
+    - { jahr: 1952, art: entdeckung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "Foto 51 am King’s College." }
+    - { jahr: 1953, art: entdeckung, ort: "Cambridge, England", region: europa, lat: 52.2, lon: 0.12, text: "Das Modell der Doppelhelix." }
+  links:
+    - { von: roentgen, typ: technisch, text: "Kristalle beugen Röntgenlicht und verraten ihre Atome." }
+    - { von: mikroskop, typ: historisch, text: "Man hatte Chromosomen gesehen, aber nicht verstanden." }
+    - { von: informationstheorie, typ: plausibel, text: "Biologen sprachen bald von Code, Kopie und Abschrift." }
+  quellen: [watson-1953, judson-1979, lander-2001, nurk-2022]
+  labor: dna
+
+- id: solarzelle
+  epoche: rechnen
+  kategorie: energie
+  art: erfindung
+  gewicht: 2
+  jahr: 1954
+  genauigkeit: genau
+  name: Solarzelle
+  auch: [Photovoltaik, Chapin, Fuller, Pearson, Silizium]
+  kurz: Licht fällt auf Silizium, und es fließt Strom. Nichts bewegt sich, nichts verbrennt, nichts nutzt sich ab.
+  personen:
+    - { name: Daryl Chapin, leben: "1906–1995", rolle: "suchte Strom für Telefonanlagen in den Tropen" }
+    - { name: Calvin Fuller, leben: "1902–1994", rolle: "brachte die Fremdatome ins Silizium" }
+    - { name: Gerald Pearson, leben: "1905–1987", rolle: "bemerkte die starke Wirkung von Licht" }
+    - { name: Edmond Becquerel, leben: "1820–1891", rolle: "entdeckte 1839 den Effekt" }
+  materialien: [Silizium, Bor, Phosphor oder Arsen, Silber]
+  problem: >-
+    Verstärker in abgelegenen Telefonleitungen liefen mit Trockenbatterien, die in feuchter Hitze rasch verdarben.
+  funktion: >-
+    Zwei Schichten Silizium, eine mit zu vielen, eine mit zu wenigen Elektronen. An ihrer Grenze entsteht ein elektrisches Feld. Ein
+    Lichtteilchen schlägt ein Elektron frei, das Feld schiebt es auf eine Seite. Verbindet man beide Seiten mit einem Draht, fließt es
+    zurück und leistet Arbeit.
+  herstellung: >-
+    Man erhitzte Siliziumscheiben in einem Gas, das Fremdatome in die Oberfläche einbrachte. Die Zelle erreichte sechs Prozent
+    Wirkungsgrad. Heute sind über zwanzig üblich.
+  wirkung: >-
+    Zuerst waren Zellen so teuer, dass nur die Raumfahrt sie nutzte. Vanguard 1 funkte 1958 mit Sonnenstrom sechs Jahre lang. Aus der
+    Nische wurde die billigste Stromquelle, die es je gab.
+  besonders: >-
+    Bei der Vorführung drehte sich ein Spielzeugriesenrad im Lampenlicht.
+  stationen:
+    - { jahr: 1839, art: entdeckung, ort: "Paris, Frankreich", region: europa, lat: 48.84, lon: 2.36, text: "Becquerel sieht Strom, wenn Licht auf Metall in einer Lösung fällt." }
+    - { jahr: 1954, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Die erste brauchbare Siliziumzelle." }
+  links:
+    - { von: transistor, typ: technisch, text: "Dieselbe Grenzschicht, diesmal vom Licht angetrieben." }
+    - { von: quantenmechanik, typ: technisch, text: "Licht kommt in Portionen, jede befreit höchstens ein Elektron." }
+    - { von: batterie, typ: historisch, text: "Sie sollte die Batterie im Dschungel ablösen." }
+  quellen: [chapin-1954, perlin-2013]
+  labor: solarzelle
+
+- id: kernkraftwerk
+  epoche: rechnen
+  kategorie: energie
+  art: skalierung
+  gewicht: 1
+  jahr: 1954
+  genauigkeit: genau
+  name: Kernkraftwerk
+  auch: [Atomkraft, Reaktor, Tschernobyl, Fukushima, Endlager]
+  kurz: Eine Dampfmaschine, geheizt mit zerfallenden Atomkernen. Ein Kilogramm Uranbrennstoff ersetzt viele Waggons Kohle.
+  personen:
+    - { name: Igor Kurtschatow, leben: "1903–1960", rolle: "leitete das sowjetische Atomprogramm" }
+    - { name: Enrico Fermi, leben: "1901–1954", rolle: "baute 1942 den ersten Reaktor" }
+  materialien: [Uran, Stahl, Beton, Wasser]
+  problem: >-
+    Nach dem Krieg suchten Staaten eine friedliche Rechtfertigung für die teure Technik. Zugleich stieg der Strombedarf steil an.
+  funktion: >-
+    In Brennstäben spalten Neutronen Urankerne und setzen neue Neutronen frei. Wasser bremst sie, damit sie weitere Kerne treffen, und
+    trägt die Wärme fort. Steuerstäbe schlucken Neutronen und regeln so die Leistung. Der Rest ist ein gewöhnliches Dampfkraftwerk.
+  herstellung: >-
+    Uran 235 muss von 0,7 auf drei bis fünf Prozent angereichert werden. Druckbehälter und Hülle sollen selbst eine Kernschmelze
+    einschließen.
+  wirkung: >-
+    Rund 400 Reaktoren liefern etwa ein Zehntel des Stroms, fast ohne Kohlendioxid. In Tschernobyl 1986 und Fukushima 2011 wurden ganze
+    Landstriche unbewohnbar.
+  besonders: >-
+    Auch nach dem Abschalten strahlen die Spaltprodukte weiter und müssen gekühlt werden. Genau daran scheiterte Fukushima, als der
+    Tsunami die Notstromdiesel überflutete.
+  debatte: >-
+    Pro erzeugter Kilowattstunde sterben daran weit weniger Menschen als an Kohle. Ungelöst ist, wer den Abfall über Jahrzehntausende
+    bewacht. Finnland hat als erstes Land ein Endlager gebaut.
+  stationen:
+    - { jahr: 1954, art: erfindung, ort: "Obninsk, Russland", region: europa, lat: 55.08, lon: 36.57, text: "Ein Reaktor speist fünf Megawatt ins Netz." }
+    - { jahr: 1956, art: skalierung, ort: "Calder Hall, England", region: europa, lat: 54.42, lon: -3.49, text: "Vier größere Reaktoren, die auch Plutonium für Waffen liefern." }
+  links:
+    - { von: kernspaltung, typ: technisch, text: "Die Kettenreaktion, sorgfältig gebremst." }
+    - { von: dampfturbine, typ: technisch, text: "Am Ende treibt Dampf ein Schaufelrad." }
+    - { von: beton, typ: technisch, text: "Meterdicke Wände halten die Strahlung zurück." }
+  quellen: [josephson-1999, smil-2006]
+
+- id: fotolithografie
+  epoche: rechnen
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 2
+  jahr: 1957
+  genauigkeit: circa
+  name: Fotolithografie
+  auch: [Fotolack, Planarprozess, Hoerni, Belichtung, Maske]
+  kurz: Schaltungen werden gedruckt, mit Licht. Eine Idee aus der Druckerei macht aus Einzelstücken Milliarden.
+  personen:
+    - { name: Jules Andrus, rolle: "nutzte mit Walter Bond in den Bell Labs Fotolack auf Silizium" }
+    - { name: Jay Lathrop, leben: "1927–2022", rolle: "projizierte mit James Nall Muster durch ein umgedrehtes Mikroskop" }
+    - { name: Jean Hoerni, leben: "1924–1997", rolle: "ließ die schützende Oxidschicht auf dem Transistor" }
+  materialien: [Fotolack, Siliziumdioxid, Quarzmasken, Flusssäure]
+  problem: >-
+    Transistoren baute man einzeln unter dem Mikroskop. Frauen mit ruhiger Hand lackierten winzige Flecken und schlossen Drähte an.
+  funktion: >-
+    Silizium wird mit einem Lack bestrichen, der auf Licht reagiert. Man belichtet ihn durch eine Maske und wäscht die weichen Stellen
+    weg. Eine Säure ätzt nun nur dort, wo kein Lack ist. In die offenen Fenster bringt man Fremdatome ein. Dann folgt die nächste
+    Schicht, bei modernen Chips über hundertmal.
+  herstellung: >-
+    Entscheidend war ein Zufall aus dem Jahr 1955: Silizium überzieht sich in feuchter Hitze mit Glas, das Fremdatome abhält. Germanium
+    kann das nicht. So setzte sich Silizium durch.
+  wirkung: >-
+    Ob man einen Transistor belichtet oder eine Million, dauert gleich lang. Deshalb wurden Chips Jahr für Jahr billiger, während sie
+    mehr konnten.
+  besonders: >-
+    Das Verfahren stammt vom Steindruck ab, den Alois Senefelder 1796 für Theaterstücke und Noten erfand. Lithografie heißt Schreiben auf
+    Stein, und auf Stein schreibt man noch immer.
+  stationen:
+    - { jahr: 1955, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Oxidmaske und Fotolack in den Bell Labs." }
+    - { jahr: 1959, art: weiterentwicklung, ort: "Palo Alto, USA", region: nordamerika, lat: 37.44, lon: -122.14, text: "Hoernis Planarprozess bei Fairchild." }
+  links:
+    - { von: fotografie, typ: technisch, text: "Lichtempfindliche Schichten kannte man seit Niépce." }
+    - { von: buchdruck, typ: historisch, text: "Einmal setzen, tausendmal drucken." }
+    - { von: transistor, typ: historisch, text: "Man wollte viele zugleich herstellen." }
+    - { von: mikroskop, typ: technisch, text: "Umgedreht verkleinert es, statt zu vergrößern." }
+  quellen: [chm-lithografie, lecuyer-2006, bassett-2002]
+  labor: lithografie
+
+- id: container
+  epoche: rechnen
+  kategorie: verkehr
+  art: skalierung
+  gewicht: 2
+  jahr: 1956
+  genauigkeit: genau
+  name: Container
+  auch: [McLean, Frachtschiff, Globalisierung, TEU]
+  kurz: Eine Blechkiste mit genormten Ecken. Sie enthält keinerlei Hightech und hat den Welthandel stärker verändert als mancher Vertrag.
+  personen:
+    - { name: Malcom McLean, leben: "1913–2001", rolle: "Fuhrunternehmer, belud das erste Containerschiff" }
+    - { name: Keith Tantlinger, leben: "1919–2011", rolle: "entwarf Ecken und Drehverschlüsse" }
+  materialien: [Stahlblech, genormte Eckbeschläge]
+  problem: >-
+    Ein Schiff mit gemischter Ladung lag eine Woche im Hafen. Säcke, Fässer und Kisten wurden einzeln getragen, und manches kam nie an.
+  funktion: >-
+    Alle Kisten haben dieselben Maße und an jeder Ecke dasselbe Loch. Kräne greifen hinein, Drehzapfen verriegeln sie auf Schiff, Zug und
+    Lastwagen. Was drin ist, spielt keine Rolle.
+  herstellung: >-
+    Die Kiste war einfach, die Einigung schwer. Erst 1968 und 1970 einigte sich die Welt auf Maße. Tantlinger überließ dafür sein Patent
+    der Allgemeinheit.
+  wirkung: >-
+    Umschlagkosten sanken von rund sechs Dollar auf sechzehn Cent pro Tonne. Fabriken konnten in Asien stehen und für Europa fertigen.
+    Hafenarbeiter verloren zu Tausenden ihre Arbeit, alte Häfen verödeten, neue entstanden.
+  besonders: >-
+    Eine Flasche Wein von Australien nach Hamburg zu bringen, kostet auf See nur wenige Cent.
+  stationen:
+    - { jahr: 1956, art: erfindung, ort: "Newark, USA", region: nordamerika, lat: 40.69, lon: -74.15, text: "Die Ideal X läuft mit 58 Kisten aus." }
+    - { jahr: 1972, art: skalierung, ort: "Singapur", region: suedostasien, lat: 1.27, lon: 103.84, text: "Der Hafen setzt früh auf Container und wird zum Drehkreuz." }
+    - { jahr: 2010, art: verbreitung, ort: "Shanghai, China", region: ostasien, lat: 30.63, lon: 122.07, text: "Seitdem der größte Containerhafen der Welt." }
+  links:
+    - { von: austauschteile, typ: technisch, text: "Norm statt Einzelstück, nun für die Fracht." }
+    - { von: dampfschiff, typ: historisch, text: "Frachtlinien nach Fahrplan gab es seit seinem Jahrhundert." }
+    - { von: siegel, typ: parallel, text: "Auch Waren in Uruk reisten verschlossen und versiegelt." }
+  quellen: [levinson-2006, smil-2010]
+
+- id: festplatte
+  epoche: rechnen
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 1
+  jahr: 1956
+  genauigkeit: genau
+  name: Festplatte
+  auch: [RAMAC, Magnetspeicher, Magnetband, Datenbank]
+  kurz: Ein Schrank mit fünfzig rotierenden Scheiben speichert fünf Megabyte. Zum ersten Mal muss man nicht mehr von vorn suchen.
+  personen:
+    - { name: Reynold Johnson, leben: "1906–1998", rolle: "leitete die Entwicklung bei IBM in San José" }
+  materialien: [Aluminium, Eisenoxid]
+  problem: >-
+    Auf Magnetband und Lochkarten liegt alles hintereinander. Um einen Kunden zu finden, musste man den ganzen Stapel durchlaufen.
+  funktion: >-
+    Ein winziger Elektromagnet schwebt über einer Scheibe und richtet kleinste Bereiche nach oben oder unten aus. Das ist eine 1 oder 0.
+    Beim Lesen spürt er die Richtung. Weil der Arm jede Spur direkt anfahren kann, dauert der Zugriff auf jeden Eintrag nur einen Bruchteil einer
+    Sekunde.
+  herstellung: >-
+    Die Beschichtung war verwandt mit dem Rostschutzanstrich der Golden Gate Bridge. Man goss sie auf die drehende Scheibe, durch einen
+    Seidenstrumpf gefiltert.
+  wirkung: >-
+    Buchungen, Lagerbestände und Kontostände ließen sich sofort abfragen. Rechenzentren speichern noch immer den größten Teil aller Daten
+    auf Festplatten.
+  besonders: >-
+    Das Gerät wog etwa eine Tonne und wurde vermietet. Eine Speicherkarte mit dem Zweihunderttausendfachen ist kleiner als ein
+    Fingernagel.
+  stationen:
+    - { jahr: 1928, art: erfindung, ort: "Dresden, Deutschland", region: europa, lat: 51.05, lon: 13.74, text: "Fritz Pfleumer klebt Eisenpulver auf Papier, das erste Tonband." }
+    - { jahr: 1956, art: erfindung, ort: "San José, USA", region: nordamerika, lat: 37.33, lon: -121.89, text: "IBM stellt den RAMAC vor." }
+  links:
+    - { von: elektromagnet, typ: technisch, text: "Schreiben heißt magnetisieren." }
+    - { von: phonograph, typ: technisch, text: "Drehende Scheibe, Arm und Spur." }
+    - { von: computer, typ: historisch, text: "Rechnen ging schnell, Suchen nicht." }
+  quellen: [stevens-1981, haigh-2021]
+
+- id: perceptron
+  epoche: rechnen
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1958
+  genauigkeit: genau
+  name: Künstliches Neuron
+  auch: [Perzeptron, Rosenblatt, Dartmouth, künstliche Intelligenz, McCulloch, Pitts]
+  kurz: Eine Maschine, der man die Regel nicht sagt. Man zeigt ihr Beispiele, und sie dreht so lange an ihren Reglern, bis es stimmt.
+  personen:
+    - { name: Frank Rosenblatt, leben: "1928–1971", rolle: "Psychologe, baute das Perzeptron" }
+    - { name: Warren McCulloch, leben: "1898–1969", rolle: "beschrieb 1943 mit Walter Pitts das Neuron als Schalter" }
+    - { name: John McCarthy, leben: "1927–2011", rolle: "prägte 1955 den Begriff künstliche Intelligenz" }
+  materialien: [Fotozellen, Potentiometer, Elektromotoren]
+  problem: >-
+    Rechner folgten Anweisungen. Für vieles, was ein Kind kann, kennt niemand die Anweisung, etwa ein A von einem B zu unterscheiden.
+  funktion: >-
+    Jeder Eingang bekommt ein Gewicht. Das Neuron zählt alles gewichtet zusammen und meldet sich, wenn eine Schwelle überschritten ist.
+    Liegt es falsch, verschiebt man jedes Gewicht ein kleines Stück in die richtige Richtung. Nach vielen Beispielen trennt es die beiden
+    Gruppen, sofern eine gerade Linie dazwischen passt.
+  herstellung: >-
+    Das Gerät Mark I sah mit 400 Fotozellen. Die Gewichte waren Drehwiderstände, die kleine Motoren verstellten.
+  wirkung: >-
+    Die Presse versprach denkende Maschinen. 1969 zeigten Marvin Minsky und Seymour Papert, was ein einzelnes Neuron nicht kann, und das
+    Geld versiegte. In vielen Schichten gestapelt, wurde es fünfzig Jahre später zur Grundlage der heutigen KI.
+  besonders: >-
+    Die New York Times schrieb 1958, die Marine erwarte einen Rechner, der gehen, sprechen, sehen und sich seiner selbst bewusst sein
+    werde.
+  stationen:
+    - { jahr: 1956, art: erfindung, ort: "Hanover, USA", region: nordamerika, lat: 43.7, lon: -72.29, text: "Eine Sommertagung in Dartmouth gibt der künstlichen Intelligenz ihren Namen." }
+    - { jahr: 1958, art: erfindung, ort: "Buffalo, USA", region: nordamerika, lat: 42.89, lon: -78.88, text: "Rosenblatts Perzeptron." }
+  links:
+    - { von: computer, typ: technisch, text: "Zuerst lief das Perzeptron als Programm auf einer IBM 704." }
+    - { von: schaltalgebra, typ: historisch, text: "McCulloch und Pitts dachten sich Neuronen als Logikgatter." }
+    - { von: mikroskop, typ: historisch, text: "Ramón y Cajal hatte einzelne Nervenzellen sichtbar gemacht." }
+  quellen: [rosenblatt-1958, lecun-2015]
+  labor: neuron
+
+- id: ic
+  epoche: rechnen
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 3
+  jahr: 1958
+  bis: 1959
+  genauigkeit: genau
+  name: Integrierter Schaltkreis
+  auch: [Mikrochip, Kilby, Noyce, IC, Fairchild, Texas Instruments]
+  kurz: Alle Bauteile und Leitungen in einem einzigen Stück Silizium. Niemand muss mehr löten.
+  personen:
+    - { name: Jack Kilby, leben: "1923–2005", rolle: "zeigte als Erster eine Schaltung aus einem Stück Halbleiter" }
+    - { name: Robert Noyce, leben: "1927–1990", rolle: "fand den Weg, der sich fertigen lässt" }
+  materialien: [Silizium, Siliziumdioxid, Aluminium]
+  problem: >-
+    Schaltungen mit Zehntausenden Teilen hatten Hunderttausende Lötstellen, von Hand gesetzt. Eine schlechte genügte. Ingenieure nannten
+    das die Tyrannei der Zahlen.
+  funktion: >-
+    Transistoren, Widerstände und Kondensatoren lassen sich alle aus Silizium machen. Noyce legte sie nebeneinander unter eine isolierende
+    Glasschicht, ätzte Löcher hinein und dampfte Leiterbahnen aus Aluminium darüber. Herstellung und Verdrahtung wurden ein einziger
+    Druckvorgang.
+  herstellung: >-
+    Kilby war neu bei Texas Instruments und hatte noch keinen Anspruch auf Sommerurlaub. Allein im Labor kam ihm die Idee. Sein Muster aus
+    Germanium verband er mit fliegenden Golddrähten.
+  wirkung: >-
+    Die ersten Käufer waren Raketenbauer und das Apollo-Programm. 1965 sagte Gordon Moore voraus, dass sich die Zahl der Bauteile
+    regelmäßig verdoppelt. Das hielt über fünfzig Jahre.
+  besonders: >-
+    Noyce und Moore gehörten zu acht Männern, die 1957 ihren schwierigen Chef Shockley verließen und Fairchild gründeten. Aus dieser Firma
+    ging ein großer Teil des Silicon Valley hervor.
+  stationen:
+    - { jahr: 1958, art: erfindung, ort: "Dallas, USA", region: nordamerika, lat: 32.93, lon: -96.75, text: "Kilbys Muster schwingt am 12. September." }
+    - { jahr: 1959, art: erfindung, ort: "Palo Alto, USA", region: nordamerika, lat: 37.42, lon: -122.1, text: "Noyces Entwurf mit aufgedruckten Leitungen." }
+    - { jahr: 1987, art: skalierung, ort: "Hsinchu, Taiwan", region: ostasien, lat: 24.77, lon: 121.0, text: "Morris Chang gründet eine Fabrik, die nur für andere fertigt." }
+  links:
+    - { von: transistor, typ: technisch, text: "Er ist der Baustein, den man vervielfacht." }
+    - { von: fotolithografie, typ: technisch, text: "Sie druckt alle Teile zugleich." }
+    - { von: aluminium, typ: technisch, text: "Es haftet auf Glas und leitet gut." }
+  quellen: [kilby-1976, chm-ic, chm-planar, riordan-1997, nobel-physik-2000, moore-1998]
+  labor: lithografie
+
+- id: mosfet
+  epoche: rechnen
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1959
+  bis: 1960
+  genauigkeit: genau
+  name: MOS-Transistor
+  auch: [MOSFET, Feldeffekttransistor, Kahng, Atalla, CMOS]
+  kurz: Ein Schalter, der nur ein elektrisches Feld braucht und im Ruhezustand fast nichts verbraucht. Fast jeder Transistor der Welt ist einer davon.
+  personen:
+    - { name: Mohamed Atalla, leben: "1924–2009", rolle: "Ingenieur aus Ägypten, zähmte die Oberfläche des Siliziums" }
+    - { name: Dawon Kahng, leben: "1931–1992", rolle: "Physiker aus Korea, baute mit ihm den Transistor" }
+    - { name: Frank Wanlass, leben: "1933–2010", rolle: "erfand 1963 die sparsame CMOS-Schaltung" }
+  materialien: [Silizium, Siliziumdioxid, Metall]
+  problem: >-
+    Bisherige Transistoren brauchten einen ständigen Steuerstrom. Viele davon auf engem Raum wurden heiß.
+  funktion: >-
+    Über dem Silizium liegt eine hauchdünne Glasschicht, darauf eine Elektrode. Legt man Spannung an, zieht ihr Feld Elektronen unter das
+    Glas, und es bildet sich ein leitender Kanal. Nimmt man sie weg, verschwindet er. Durch die Elektrode selbst fließt kein Strom.
+  herstellung: >-
+    Freie Bindungen an der Siliziumoberfläche hatten das Feld bisher abgeschirmt. Atalla ließ sorgfältig Oxid aufwachsen und sättigte sie
+    ab.
+  wirkung: >-
+    Man kann ihn immer weiter verkleinern, dabei wird er schneller und sparsamer. Das trug fünfzig Jahre Fortschritt. Heute umschließt die
+    Elektrode den Kanal von allen Seiten, weil sonst selbst im ausgeschalteten Zustand Strom fließt.
+  besonders: >-
+    Die Bell Labs hielten ihn für langsam und wenig nützlich. Kahng schlug schon 1961 vor, ganze Schaltungen daraus zu bauen.
+  stationen:
+    - { jahr: 1960, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Kahng und Atalla führen den Transistor vor." }
+    - { jahr: 1963, art: weiterentwicklung, ort: "Palo Alto, USA", region: nordamerika, lat: 37.4, lon: -122.14, text: "Zwei Sorten im Gegentakt, CMOS spart Strom." }
+  links:
+    - { von: transistor, typ: technisch, text: "Die Idee des Feldeffekts war sogar älter, sie scheiterte an der Oberfläche." }
+    - { von: fotolithografie, typ: technisch, text: "Dieselbe Oxidschicht, nun als Bauteil." }
+  quellen: [kahng-1991, bassett-2002, dennard-1974, chm-mosfet]
+  labor: transistor
+
+- id: laser
+  epoche: rechnen
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 2
+  jahr: 1960
+  genauigkeit: genau
+  name: Laser
+  auch: [Maiman, Townes, Gould, Rubin, kohärentes Licht]
+  kurz: Licht im Gleichschritt. Als er erfunden war, nannte man ihn eine Lösung auf der Suche nach einem Problem.
+  personen:
+    - { name: Theodore Maiman, leben: "1927–2007", rolle: "baute den ersten Laser" }
+    - { name: Charles Townes, leben: "1915–2015", rolle: "schuf mit dem Maser die Grundlage" }
+    - { name: Gordon Gould, leben: "1920–2005", rolle: "prägte den Namen und stritt dreißig Jahre um Patente" }
+  materialien: [Rubin, Spiegel, Blitzlampe]
+  problem: >-
+    Lampenlicht läuft in alle Richtungen und mischt alle Farben. Forscher wünschten sich einen Strahl, der so geordnet ist wie eine
+    Radiowelle.
+  funktion: >-
+    Man hebt viele Atome mit einem Blitz auf eine höhere Stufe. Fliegt ein Lichtteilchen vorbei, gibt ein Atom ein zweites ab, das ihm
+    völlig gleicht. Zwei Spiegel werfen das Licht hin und her, aus zwei werden vier, aus vier acht. Einer ist etwas durchlässig, dort tritt
+    der Strahl aus.
+  herstellung: >-
+    Fachleute hielten Rubin für ungeeignet. Maiman rechnete nach, steckte einen fingerlangen Stab in eine gewendelte Blitzlampe und
+    drückte ab.
+  wirkung: >-
+    Laser schneiden Stahl und Hornhaut, lesen Preisschilder, tragen das Internet durch Glasfasern und erzeugen das Licht, mit dem Chips
+    belichtet werden.
+  besonders: >-
+    Eine führende Fachzeitschrift lehnte Maimans Aufsatz ab. Er erschien auf einer knappen Seite in Nature.
+  stationen:
+    - { jahr: 1917, art: entdeckung, ort: "Berlin, Deutschland", region: europa, lat: 52.46, lon: 13.3, text: "Einstein sagt voraus, dass Licht Licht auslösen kann." }
+    - { jahr: 1960, art: erfindung, ort: "Malibu, USA", region: nordamerika, lat: 34.04, lon: -118.69, text: "Maimans Rubinlaser blitzt am 16. Mai." }
+  links:
+    - { von: quantenmechanik, typ: technisch, text: "Feste Energiestufen machen gleiche Lichtteilchen möglich." }
+    - { von: radar, typ: historisch, text: "Townes kam von der Mikrowellentechnik." }
+    - { von: optik, typ: historisch, text: "Tausend Jahre nach Ibn al-Haitham lässt sich Licht ordnen." }
+  quellen: [maiman-1960, hecht-2005]
+  labor: laser
+
+- id: roboter
+  epoche: rechnen
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 1
+  jahr: 1961
+  genauigkeit: genau
+  name: Industrieroboter
+  auch: [Unimate, Devol, Engelberger, Automatisierung]
+  kurz: Ein Arm mit Gedächtnis. Er hebt glühende Gussteile aus der Form, ohne müde zu werden und ohne sich zu verbrennen.
+  personen:
+    - { name: George Devol, leben: "1912–2011", rolle: "patentierte die programmierbare Bewegung" }
+    - { name: Joseph Engelberger, leben: "1925–2015", rolle: "machte daraus ein Unternehmen" }
+  materialien: [Stahl, Hydraulik, Magnettrommel]
+  problem: >-
+    Automaten konnten eine einzige Bewegung. Änderte sich das Produkt, baute man sie um. Manche Arbeiten waren für Menschen zu heiß, zu
+    giftig oder zu eintönig.
+  funktion: >-
+    Man führt den Arm einmal durch die Bewegung, er merkt sich die Stellung jedes Gelenks. Beim Abspielen vergleicht er ständig, wo er ist
+    und wo er sein soll, und steuert nach. Eine neue Aufgabe ist nur eine neue Aufzeichnung.
+  herstellung: >-
+    Sechs Gelenke genügen, um jeden Punkt aus jeder Richtung zu erreichen. Früher bewegte sie Öldruck, heute sind es Elektromotoren mit
+    fein untersetzten Getrieben.
+  wirkung: >-
+    Schweißen, Lackieren und Stapeln übernahmen Maschinen. Weltweit arbeiten über vier Millionen, mehr als die Hälfte der neuen in China.
+    Vielerorts verschwanden Fabrikjobs, anderswo entstanden neue.
+  besonders: >-
+    Das Wort Roboter stammt aus einem tschechischen Theaterstück von Karel Čapek aus dem Jahr 1920. Robota heißt Fronarbeit.
+  stationen:
+    - { jahr: 1206, art: erfindung, ort: "Diyarbakır, Türkei", region: westasien, lat: 37.91, lon: 40.24, text: "Al-Dschazari beschreibt Musikautomaten mit umsteckbaren Nocken." }
+    - { jahr: 1961, art: erfindung, ort: "Ewing, USA", region: nordamerika, lat: 40.27, lon: -74.8, text: "Unimate arbeitet bei General Motors." }
+    - { jahr: 1969, art: verbreitung, ort: "Kobe, Japan", region: ostasien, lat: 34.69, lon: 135.2, text: "Kawasaki baut Unimates in Lizenz." }
+  links:
+    - { von: fliessband, typ: historisch, text: "Dort war die Arbeit schon in gleiche Handgriffe zerlegt." }
+    - { von: speicherprogramm, typ: technisch, text: "Bewegung wird zu gespeicherten Zahlen." }
+    - { von: antikythera, typ: parallel, text: "Automaten faszinieren seit der Antike." }
+  quellen: [gasparetto-2018, ifr-geschichte]
+
+- id: touchscreen
+  epoche: rechnen
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 1
+  jahr: 1965
+  genauigkeit: genau
+  name: Berührungsbildschirm
+  auch: [Touchscreen, Johnson, kapazitiv, Multitouch]
+  kurz: Dein Finger verändert ein elektrisches Feld. Der Bildschirm weiß dadurch, wo du bist, ohne dass du drücken musst.
+  personen:
+    - { name: Eric Arthur Johnson, rolle: "entwickelte ihn für die britische Flugsicherung" }
+  materialien: [Glas, Kupferdraht, später Indiumzinnoxid]
+  problem: >-
+    Fluglotsen tippten Kennungen ab, die sie vor sich auf dem Schirm sahen. Das kostete Zeit und erzeugte Fehler.
+  funktion: >-
+    Unter dem Glas liegt ein Gitter durchsichtiger Leiterbahnen mit einem schwachen Feld. Der Körper besteht größtenteils aus salzigem
+    Wasser und leitet. Nähert sich ein Finger, zieht er Ladung ab. Der Chip misst an allen Kreuzungen und errechnet die Mitte, auch für
+    mehrere Finger zugleich.
+  herstellung: >-
+    Heute dampft man eine Schicht aus Indium und Zinn auf Glas, so dünn, dass man hindurchsehen kann. Indium ist selten und fällt fast nur
+    als Nebenprodukt von Zink an.
+  wirkung: >-
+    Jahrzehntelang fand man ihn nur an Automaten. 2007 verschwand mit ihm die Tastatur vom Telefon. Kleinkinder, die nicht lesen können,
+    bedienen seither Computer.
+  besonders: >-
+    Das CERN baute sich ab 1973 eigene Berührungsbildschirme, um damit einen Teilchenbeschleuniger zu steuern.
+  stationen:
+    - { jahr: 1965, art: erfindung, ort: "Malvern, England", region: europa, lat: 52.11, lon: -2.33, text: "Johnson beschreibt den kapazitiven Bildschirm." }
+    - { jahr: 1973, art: weiterentwicklung, ort: "Genf, Schweiz", region: europa, lat: 46.23, lon: 6.05, text: "Bent Stumpe baut Bedienpulte für das CERN." }
+  links:
+    - { von: fernsehen, typ: technisch, text: "Der Bildschirm bekommt einen Tastsinn." }
+    - { von: radar, typ: historisch, text: "Entwickelt am britischen Radarinstitut." }
+  quellen: [johnson-1965, merchant-2017]
+
+- id: glasfaser
+  epoche: rechnen
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 1966
+  bis: 1970
+  genauigkeit: genau
+  name: Glasfaser
+  auch: [Lichtleiter, Kao, Corning, Seekabel, Totalreflexion]
+  kurz: Ein Faden aus Glas, so rein, dass man durch kilometerdicke Scheiben sehen könnte. Licht läuft darin um den Globus.
+  personen:
+    - { name: Charles Kao, leben: "1933–2018", rolle: "erkannte, dass nur Verunreinigungen im Weg stehen" }
+    - { name: Robert Maurer, rolle: "stellte bei Corning mit Donald Keck und Peter Schultz die erste klare Faser her" }
+    - { name: Narinder Singh Kapany, leben: "1926–2020", rolle: "leitete in den Fünfzigern Bilder durch Faserbündel" }
+  materialien: [Quarzglas, Germanium, Kunststoffhülle]
+  problem: >-
+    Kupferkabel wurden mit jeder höheren Frequenz verlustreicher. Licht könnte weit mehr Daten tragen, doch Glas verschluckte es nach
+    wenigen Metern.
+  funktion: >-
+    Der Kern besteht aus etwas dichterem Glas als der Mantel. Licht, das flach auf die Grenze trifft, wird vollständig zurückgeworfen und
+    läuft so um Kurven. Ein Laser blinkt Milliarden Mal in der Sekunde, viele Farben zugleich. Alle achtzig bis hundert Kilometer frischt
+    ein Verstärker das Licht auf.
+  herstellung: >-
+    Reinstes Glas wächst aus Gas Schicht um Schicht in einem Rohr. Man schmilzt es zu einem Stab und zieht daraus in einem Turm einen
+    Faden, dünner als ein Haar und viele Kilometer lang.
+  wirkung: >-
+    Über 95 Prozent des Datenverkehrs zwischen Kontinenten laufen durch Fasern am Meeresgrund. Eine einzelne trägt Millionen
+    Videogespräche zugleich.
+  besonders: >-
+    Schon 1842 ließ Daniel Colladon in Genf Licht in einem Wasserstrahl um die Kurve laufen, zur Unterhaltung.
+  stationen:
+    - { jahr: 1966, art: entdeckung, ort: "Harlow, England", region: europa, lat: 51.77, lon: 0.1, text: "Kao und George Hockham veröffentlichen ihre Rechnung." }
+    - { jahr: 1970, art: erfindung, ort: "Corning, USA", region: nordamerika, lat: 42.14, lon: -77.05, text: "Die erste Faser, die Licht weit genug trägt." }
+    - { jahr: 2009, art: verbreitung, ort: "Mombasa, Kenia", region: ostafrika, lat: -4.05, lon: 39.67, text: "Seekabel schließen Ostafrika an das schnelle Netz an." }
+  links:
+    - { von: laser, typ: technisch, text: "Er liefert das geordnete Licht." }
+    - { von: glas, typ: technisch, text: "Ein viertausend Jahre alter Stoff, endlich rein." }
+    - { von: seekabel, typ: historisch, text: "Dieselben Routen, millionenfach mehr Nachrichten." }
+    - { von: optik, typ: historisch, text: "Gebrochenes und gespiegeltes Licht, seit Ibn al-Haitham vermessen." }
+  quellen: [kao-1966, hecht-1999, nobel-physik-2009]
+  labor: glasfaser
+
+- id: gruene-revolution
+  epoche: rechnen
+  kategorie: nahrung
+  art: skalierung
+  gewicht: 2
+  jahr: 1966
+  genauigkeit: circa
+  name: Grüne Revolution
+  auch: [Hochertragssorten, Borlaug, Yuan Longping, Swaminathan, IR8]
+  kurz: Kurzer Halm, schwere Ähre. Neue Sorten, Dünger und Wasser verdoppeln Ernten in Asien und Lateinamerika, zu einem Preis.
+  personen:
+    - { name: Norman Borlaug, leben: "1914–2009", rolle: "züchtete in Mexiko kurzhalmigen Weizen" }
+    - { name: M. S. Swaminathan, leben: "1925–2023", rolle: "führte die Sorten in Indien ein" }
+    - { name: Yuan Longping, leben: "1930–2021", rolle: "entwickelte in China den Hybridreis" }
+    - { name: Gonjiro Inazuka, leben: "1897–1988", rolle: "züchtete den Weizen Norin 10, von dem der kurze Halm stammt" }
+  materialien: [Saatgut, Stickstoffdünger, Pumpen, Pflanzenschutzmittel]
+  problem: >-
+    Die Bevölkerung wuchs schneller als die Ernte. Düngte man alte Sorten, wurden die Ähren so schwer, dass der Halm umknickte.
+  funktion: >-
+    Zwergwuchsgene halten den Halm kurz. Was die Pflanze an Stroh spart, steckt sie ins Korn, und sie bleibt auch bei viel Dünger stehen.
+    Borlaug züchtete abwechselnd im Hochland und am Meer. So gewann er zwei Ernten im Jahr und Sorten, denen die Tageslänge gleichgültig
+    ist.
+  herstellung: >-
+    Jede Kreuzung entsteht von Hand: Man entfernt die Staubbeutel einer Blüte und bestäubt sie mit einer anderen. Tausende Linien wachsen
+    nebeneinander, die meisten verwirft man.
+  wirkung: >-
+    Indien verdreifachte seine Weizenernte binnen gut zwanzig Jahren. Hungersnöte wurden seltener. Zugleich sanken Grundwasserspiegel,
+    Böden versalzten, alte Sorten verschwanden, und Kleinbauern ohne Geld für Dünger blieben zurück.
+  besonders: >-
+    Der entscheidende Weizen kam aus Japan. Ein amerikanischer Berater hatte dort 1946 Körner eingesammelt und nach Hause geschickt.
+  debatte: >-
+    Große Teile Afrikas profitierten kaum: Dort wachsen andere Pflanzen, es fehlten Wasser, Straßen und Kredite. Ob mehr Ertrag oder
+    gerechtere Verteilung den Hunger besiegt, bleibt umstritten.
+  stationen:
+    - { jahr: 1954, art: weiterentwicklung, ort: "Ciudad Obregón, Mexiko", region: mesoamerika, lat: 27.49, lon: -109.94, text: "Borlaug kreuzt die japanischen Zwerggene ein." }
+    - { jahr: 1966, art: erfindung, ort: "Los Baños, Philippinen", region: suedostasien, lat: 14.17, lon: 121.25, text: "Der Reis IR8 wird freigegeben." }
+    - { jahr: 1968, art: skalierung, ort: "Punjab, Indien und Pakistan", region: suedasien, lat: 30.9, lon: 75.85, text: "Rekordernten füllen Schulen, die als Speicher dienen." }
+    - { jahr: 1973, art: weiterentwicklung, ort: "Hunan, China", region: ostasien, lat: 28.2, lon: 112.97, text: "Yuan Longpings Hybridreis." }
+  links:
+    - { von: haber-bosch, typ: technisch, text: "Ohne Stickstoffdünger bringen die Sorten kaum mehr als alte." }
+    - { von: ackerbau, typ: historisch, text: "Zehntausend Jahre Auslese, beschleunigt auf zwanzig." }
+    - { von: bewaesserung, typ: technisch, text: "Hohe Erträge brauchen verlässliches Wasser." }
+    - { von: mais, typ: historisch, text: "Hybridmais hatte gezeigt, was gezielte Kreuzung bringt." }
+    - { von: reis, typ: historisch, text: "Zwei alte Unterarten, zwei neue Wege." }
+  quellen: [evenson-2003, smil-2001]

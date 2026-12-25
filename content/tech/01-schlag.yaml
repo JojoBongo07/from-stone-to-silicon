@@ -45,7 +45,7 @@
       lon: 35.85
       umstritten: true
       text: 149 Artefakte wurden 2015 veröffentlicht, darunter Kerne, Abschläge und mögliche Ambosse.
-  quellen: [harmand-2015, archer-2020, plummer-2023]
+  quellen: [harmand-2015, archer-2020, plummer-2023, smithsonian-steinwerkzeuge]
   labor: steinschlagen
 
 - id: oldowan
@@ -115,7 +115,7 @@
     - von: lomekwi
       typ: plausibel
       text: Beide brechen Stein gezielt. Ob eine Tradition die andere fortsetzt, ist unbekannt, denn dazwischen liegen Hunderttausende Jahre ohne Funde.
-  quellen: [braun-2025, braun-2019, plummer-2023, semaw-1997, zhu-2018]
+  quellen: [braun-2025, braun-2019, plummer-2023, semaw-1997, zhu-2018, toth-1985, smithsonian-early-stone-age]
   labor: steinschlagen
 
 - id: steintransport
