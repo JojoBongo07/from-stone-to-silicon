@@ -1,0 +1,126 @@
+# Quellen für das Spiel „Das Tal“: Grundannahmen des Modells und geschichtliche Echos der Ereignisse
+- id: sikora-2017
+  typ: artikel
+  autoren: "Sikora, M.; Seguin-Orlando, A.; Sousa, V. C. u. a."
+  jahr: 2017
+  titel: "Ancient genomes show social and reproductive behavior of early Upper Paleolithic foragers"
+  in: "Science 358(6363), 659-662"
+  doi: 10.1126/science.aao1807
+- id: powell-2009
+  typ: artikel
+  autoren: "Powell, A.; Shennan, S.; Thomas, M. G."
+  jahr: 2009
+  titel: "Late Pleistocene Demography and the Appearance of Modern Human Behavior"
+  in: "Science 324(5932), 1298-1301"
+  doi: 10.1126/science.1170165
+- id: henrich-2004
+  typ: artikel
+  autoren: "Henrich, J."
+  jahr: 2004
+  titel: "Demography and Cultural Evolution: How Adaptive Cultural Processes Can Produce Maladaptive Losses—The Tasmanian Case"
+  in: "American Antiquity 69(2), 197-214"
+  doi: 10.2307/4128416
+- id: weiss-1993
+  typ: artikel
+  autoren: "Weiss, H.; Courty, M. A.; Wetterstrom, W. u. a."
+  jahr: 1993
+  titel: "The Genesis and Collapse of Third Millennium North Mesopotamian Civilization"
+  in: "Science 261(5124), 995-1004"
+  doi: 10.1126/science.261.5124.995
+- id: oppenheimer-2003
+  typ: artikel
+  autoren: "Oppenheimer, C."
+  jahr: 2003
+  titel: "Climatic, environmental and human consequences of the largest known historic eruption: Tambora volcano (Indonesia) 1815"
+  in: "Progress in Physical Geography: Earth and Environment 27(2), 230-259"
+  doi: 10.1191/0309133303pp379ra
+- id: bell-2001
+  typ: artikel
+  autoren: "Bell, M. L.; Davis, D. L."
+  jahr: 2001
+  titel: "Reassessment of the lethal London fog of 1952: novel indicators of acute and chronic consequences of acute exposure to air pollution"
+  in: "Environmental Health Perspectives 109(suppl 3), 389-394"
+  doi: 10.1289/ehp.01109s3389
+- id: yoshida-2013
+  typ: artikel
+  autoren: "Yoshida, K.; Schuenemann, V. J.; Cano, L. M. u. a."
+  jahr: 2013
+  titel: "The rise and fall of the Phytophthora infestans lineage that triggered the Irish potato famine"
+  in: "eLife 2, e00731"
+  doi: 10.7554/elife.00731
+- id: haak-2015
+  typ: artikel
+  autoren: "Haak, W.; Lazaridis, I.; Patterson, N. u. a."
+  jahr: 2015
+  titel: "Massive migration from the steppe was a source for Indo-European languages in Europe"
+  in: "Nature 522(7555), 207-211"
+  doi: 10.1038/nature14317
+- id: koch-2019
+  typ: artikel
+  autoren: "Koch, A.; Brierley, C.; Maslin, M. M.; Lewis, S. L."
+  jahr: 2019
+  titel: "Earth system impacts of the European arrival and Great Dying in the Americas after 1492"
+  in: "Quaternary Science Reviews 207, 13-36"
+  doi: 10.1016/j.quascirev.2018.12.004
+- id: wahl-2012
+  typ: artikel
+  autoren: "Wahl, J.; Trautmann, I."
+  jahr: 2012
+  titel: "The Neolithic massacre at Talheim"
+  in: "Sticks, Stones, and Broken Bones, 77-100"
+  doi: 10.1093/acprof:osobl/9780199573066.003.0005
+- id: bocquet-appel-2011
+  typ: artikel
+  autoren: "Bocquet-Appel, J. P."
+  jahr: 2011
+  titel: "When the World’s Population Took Off: The Springboard of the Neolithic Demographic Transition"
+  in: "Science 333(6042), 560-561"
+  doi: 10.1126/science.1208880
+- id: bowles-2011
+  typ: artikel
+  autoren: "Bowles, S."
+  jahr: 2011
+  titel: "Cultivation of cereals by the first farmers was not more productive than foraging"
+  in: "Proceedings of the National Academy of Sciences 108(12), 4760-4765"
+  doi: 10.1073/pnas.1010733108
+- id: warde-2006
+  typ: artikel
+  autoren: "Warde, P."
+  jahr: 2006
+  titel: "Fear of Wood Shortage and the Reality of the Woodland in Europe, c.1450-1850"
+  in: "History Workshop Journal 62(1), 28-57"
+  doi: 10.1093/hwj/dbl009
+- id: vaesen-2016
+  typ: artikel
+  autoren: "Vaesen, K.; Collard, M.; Cosgrove, R.; Roebroeks, W."
+  jahr: 2016
+  titel: "Population size does not explain past changes in cultural complexity"
+  in: "Proceedings of the National Academy of Sciences 113(16)"
+  doi: 10.1073/pnas.1520288113
+- id: blazina-2015
+  typ: buch
+  autoren: "Blažina Tomić, Z.; Blažina, V."
+  jahr: 2015
+  titel: "Expelling the Plague: The Health Office and the Implementation of Quarantine in Dubrovnik, 1377-1533"
+  in: "McGill-Queen's University Press"
+  doi: 10.1515/9780773597112
+- id: bauchmueller-2014
+  typ: artikel
+  autoren: "Bauchmüller, M."
+  jahr: 2014
+  titel: "Schönen Gruß aus der Zukunft"
+  in: "Aus Politik und Zeitgeschichte, Bundeszentrale für politische Bildung"
+  url: https://www.bpb.de/shop/zeitschriften/apuz/188657/schoenen-gruss-aus-der-zukunft/
+- id: na-luddites
+  typ: museum
+  autoren: "The National Archives"
+  titel: "Why did the Luddites protest?"
+  in: "nationalarchives.gov.uk"
+  url: https://www.nationalarchives.gov.uk/education/teaching-resources/why-did-the-luddites-protest/
+- id: london-1666
+  typ: primaer
+  autoren: "Statutes of the Realm, 18 & 19 Charles II, c. 8"
+  jahr: 1667
+  titel: "An Act for rebuilding the Citty of London"
+  in: "British History Online"
+  url: https://www.british-history.ac.uk/statutes-realm/vol5/pp603-612
