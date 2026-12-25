@@ -1,0 +1,243 @@
+- id: eisen
+  epoche: eisen
+  kategorie: material
+  art: erfindung
+  gewicht: 3
+  jahr: -1200
+  genauigkeit: circa
+  umstritten: true
+  name: Eisen
+  auch: [Eisenverhüttung, Rennofen, Luppe, Schmiedeeisen, Meteoreisen]
+  kurz: Das häufigste Gebrauchsmetall der Erde wurde erst spät genutzt. Im Rennofen schmilzt es nicht, es wächst als Schwamm.
+  materialien: [Eisenerz, Holzkohle, Lehm, Blasebalg]
+  problem: >-
+    Bronze braucht Zinn, und Zinn ist selten. Eisenerz liegt dagegen fast überall. Doch reines Eisen schmilzt erst
+    bei 1538 Grad, viel heißer, als ein früher Ofen wurde.
+  funktion: >-
+    Man muss es nicht schmelzen. Glühende Holzkohle liefert Kohlenmonoxid, und dieses Gas zieht den Sauerstoff aus
+    dem Erz. Das geht schon ab etwa 800 Grad. Bei 1200 Grad verflüssigt sich nur das Gestein und läuft als Schlacke
+    ab. Zurück bleibt ein poröser Klumpen Metall, die Luppe.
+  herstellung: >-
+    Ein Schacht aus Lehm wird abwechselnd mit Erz und Holzkohle gefüllt und stundenlang beblasen. Die Luppe kommt
+    glühend auf den Amboss. Hammerschläge pressen die restliche Schlacke heraus, bis dichtes Schmiedeeisen entsteht.
+  wirkung: >-
+    Eisen machte Metall alltäglich. Äxte, Pflugscharen und Nägel kamen in Haushalte, die nie Bronze besessen hatten.
+    Mit Eisenäxten wurden schwere Böden gerodet, mit Eisenwaffen zogen größere Heere los. Der Bedarf an Holzkohle
+    lichtete ganze Landschaften.
+  besonders: >-
+    Lange vor dem ersten Ofen gab es Eisen aus dem Himmel. Perlen aus Gerzeh in Ägypten und der Dolch des
+    Tutanchamun bestehen aus Meteoriten, erkennbar am hohen Nickelgehalt.
+  debatte: >-
+    Früher erklärte man den Wechsel mit einem Mangel an Zinn um 1200 v. Chr. Heute gilt das als zu einfach: Eisen
+    setzte sich langsam und regional verschieden durch. In Tamil Nadu wurden Daten von über 3000 v. Chr. vorgestellt.
+    Sie stammen von Reis, Holzkohle und Keramik aus denselben Gräbern und werden geprüft.
+  stationen:
+    - { jahr: -3200, art: entdeckung, ort: "Gerzeh, Ägypten", region: nordafrika, lat: 29.45, lon: 31.2, text: "Neun Perlen aus gehämmertem Meteoreisen." }
+    - { jahr: -1800, art: erfindung, ort: "Gangesebene, Indien", region: suedasien, lat: 24.9, lon: 83.0, umstritten: true, text: "Schlacken und Öfen an mehreren Fundorten deuten auf frühe Verhüttung." }
+    - { jahr: -1200, art: verbreitung, ort: "Zypern und Levante", region: westasien, lat: 33.9, lon: 35.2, text: "Messer und Werkzeuge aus Eisen werden häufiger, neben Bronze." }
+    - { jahr: -800, art: verbreitung, ort: "Hallstatt, Österreich", region: europa, lat: 47.56, lon: 13.65, text: "Schwerter und Geräte aus Eisen in Mitteleuropa." }
+  links:
+    - { von: kupferverhuettung, typ: technisch, text: "Ofen, Holzkohle und Gebläse waren aus der Kupferzeit bekannt." }
+    - { von: bronze, typ: plausibel, text: "Eisenoxid diente als Zuschlag beim Kupferschmelzen. Dabei könnten erste Eisenklumpen angefallen sein." }
+  quellen: [erb-satullo-2019, rehren-2013, comelli-2016, tewari-2003, tylecote-1976]
+  labor: ofen
+
+- id: qanat
+  epoche: eisen
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: -1000
+  genauigkeit: circa
+  umstritten: true
+  name: Qanat
+  auch: [Kanat, Foggara, Falaj, Karez, Bewässerungsstollen]
+  kurz: Ein Stollen holt Grundwasser aus dem Berg und leitet es unter der Wüste hindurch, ohne Pumpe und fast ohne Verdunstung.
+  materialien: [Fels, Lehm, Tonringe]
+  problem: >-
+    Am Rand der Wüste gibt es Wasser, aber tief unter den Hängen. Brunnen liefern wenig, und in offenen Kanälen
+    verdunstet das meiste, bevor es die Felder erreicht.
+  funktion: >-
+    Ein Stollen mit sehr geringem Gefälle trifft weit oben am Hang auf das Grundwasser. Von dort fließt es allein durch
+    sein Gewicht heraus, Tag und Nacht. Weil er nur so viel entnimmt, wie nachsickert, kann ein Qanat Jahrhunderte
+    laufen.
+  herstellung: >-
+    Zuerst sucht man mit einem Mutterschacht das Wasser. Dann graben Fachleute den Stollen vom Austritt her bergauf.
+    Alle paar Dutzend Meter führt ein Schacht nach oben, für Luft, Licht und den Aushub. Von oben sieht das aus wie
+    eine Kette kleiner Krater.
+  wirkung: >-
+    Qanate machten Oasen und Städte möglich, wo kein Fluss fließt. Sie verlangten genaue Regeln: Wer bekommt wie lange
+    Wasser? Wasseruhren und Wassermeister teilten es ein. Die Technik verbreitete sich von Iran bis Marokko, Spanien
+    und Xinjiang.
+  besonders: >-
+    Die Schächte dienten auch als Kühlung. Mancher Windturm im iranischen Yazd saugt Luft über das kalte Wasser des
+    Qanats und führt sie ins Haus.
+  debatte: >-
+    Ob Qanate in Iran oder im Südosten Arabiens entstanden sind, ist offen. Dort gibt es Stollen aus der Zeit um
+    1000 v. Chr. Datieren lässt sich ein Stollen schwer, weil er ständig ausgeräumt wird.
+  stationen:
+    - { jahr: -1000, art: erfindung, ort: "Al Ain, Vereinigte Arabische Emirate", region: westasien, lat: 24.2, lon: 55.75, umstritten: true, text: "Wasserstollen aus der Eisenzeit, bei Siedlungen derselben Epoche." }
+    - { jahr: -500, art: verbreitung, ort: "Gonabad, Iran", region: westasien, lat: 34.35, lon: 58.68, text: "Eine der größten Anlagen, bis heute in Betrieb." }
+    - { jahr: 800, art: verbreitung, ort: "Turpan, China", region: zentralasien, lat: 42.95, lon: 89.18, umstritten: true, text: "Karez-Systeme am Rand der Taklamakan; ihr Alter ist unklar." }
+  links:
+    - { von: brunnen, typ: technisch, text: "Ein Qanat beginnt mit einem Brunnenschacht." }
+    - { von: bergbau, typ: technisch, text: "Stollen vortreiben, belüften, abstützen: Das konnten Bergleute." }
+    - { von: bewaesserung, typ: historisch, text: "Er versorgt Felder, die bis dahin trocken lagen." }
+  quellen: [magee-2005, unesco-qanat]
+  labor: bewaesserung
+
+- id: stahl
+  epoche: eisen
+  kategorie: material
+  art: weiterentwicklung
+  gewicht: 3
+  jahr: -1000
+  genauigkeit: circa
+  name: Stahl
+  auch: [Aufkohlen, Härten, Anlassen, Abschrecken]
+  kurz: Ein wenig Kohlenstoff macht aus Eisen Stahl. Wer ihn glühend ins Wasser taucht, härtet ihn. Warum, wusste lange niemand.
+  materialien: [Schmiedeeisen, Holzkohle, Wasser]
+  problem: >-
+    Reines Schmiedeeisen ist weicher als gute Bronze. Eine Klinge daraus verbiegt sich und wird schnell stumpf.
+  funktion: >-
+    Wandern bei Rotglut Kohlenstoffatome ins Eisen, sitzen sie zwischen den Eisenatomen und verspannen das Gitter. Schon
+    ein halbes Prozent genügt. Beim Abschrecken bleibt keine Zeit, sich zu ordnen: Der Stahl wird glashart und spröde.
+    Sanftes Erwärmen, das Anlassen, gibt ihm Zähigkeit zurück.
+  herstellung: >-
+    Das Werkstück liegt lange in glühender Holzkohle und nimmt außen Kohlenstoff auf. Dann wird es gefaltet und
+    verschweißt, zum Härten in Wasser getaucht und noch einmal erwärmt. Die Glühfarbe diente als Thermometer.
+  wirkung: >-
+    Stahl hält eine Schneide. Meißel, Feilen, Rasiermesser und Schwerter wurden dadurch erst richtig gut. Drei
+    Jahrtausende lang blieb er trotzdem teuer, weil er nur in kleinen Stücken entstand.
+  besonders: >-
+    Das Zischen beim Härten war so bekannt, dass Homer damit einen Schrei beschreibt: wie wenn ein Schmied eine Axt in
+    kaltes Wasser taucht, denn das gibt dem Eisen Kraft.
+  stationen:
+    - { jahr: -1000, art: weiterentwicklung, ort: "Zypern und Levante", region: westasien, lat: 34.9, lon: 33.4, text: "Messerklingen mit aufgekohlter, teils abgeschreckter Schneide." }
+    - { jahr: -300, art: weiterentwicklung, ort: "Südindien und Sri Lanka", region: suedasien, lat: 11.0, lon: 77.6, text: "Tiegelstahl aus geschlossenen Gefäßen, gleichmäßiger als alles zuvor." }
+    - { jahr: -100, art: weiterentwicklung, ort: "Henan, China", region: ostasien, lat: 34.7, lon: 113.0, text: "Stahl durch Entkohlen von Gusseisen, also auf dem umgekehrten Weg." }
+  links:
+    - { von: eisen, typ: technisch, text: "Stahl ist Eisen mit etwas Kohlenstoff." }
+    - { von: birkenpech, typ: parallel, text: "Auch hier steuert man einen Stoff über Hitze und Luftabschluss, ohne die Chemie zu kennen." }
+  quellen: [tylecote-1976, erb-satullo-2019, craddock-1995]
+  labor: materialvergleich
+
+- id: eisen-afrika
+  epoche: eisen
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: -750
+  genauigkeit: circa
+  umstritten: true
+  name: Eisen in Afrika
+  auch: [Nok-Kultur, Taruga, Meroë, afrikanische Eisenverhüttung]
+  kurz: Südlich der Sahara begann die Metallzeit fast überall gleich mit Eisen. Die Öfen dort gehören zu den vielfältigsten der Welt.
+  materialien: [Eisenerz, Holzkohle, Lehm, Tondüsen]
+  problem: >-
+    Zum Roden und Hacken im tropischen Afrika taugten Steinbeile nur mühsam. Eisenreiche Krusten lagen vielerorts
+    offen an der Oberfläche. Es fehlte der Ofen, der daraus Metall macht.
+  funktion: >-
+    Tondüsen führen Luft tief in den Schacht. Manche Öfen kamen ganz ohne Blasebalg aus: Ein hoher Turm zieht wie ein
+    Kamin und saugt die Luft durch viele Öffnungen am Fuß an. Wie im Rennofen entsteht eine Luppe aus festem Eisen,
+    bei manchen Bauarten kohlenstoffreich wie Stahl.
+  herstellung: >-
+    Schächte aus Lehm wurden über einer Grube gebaut, in die die Schlacke lief. In Burkina Faso stehen Naturzugöfen
+    noch heute mannshoch und höher in der Landschaft. Verhüttung war oft Handwerk, Ritual und Geheimnis zugleich.
+  wirkung: >-
+    Eiserne Hacken und Äxte veränderten Feldbau und Rodung. Schmiede hatten eine Sonderstellung, mal geehrt, mal
+    gefürchtet. Meroë am Nil wurde über Jahrhunderte zu einem großen Eisenzentrum.
+  besonders: >-
+    In großen Teilen des Kontinents gab es keine Bronzezeit. Auf Stein folgte gleich Eisen. Das Schema Stein, Bronze,
+    Eisen beschreibt also einige Weltgegenden, kein Gesetz.
+  debatte: >-
+    Kam das Wissen aus dem Norden, oder entstand es unabhängig? Sehr frühe Daten sprechen für eine eigene Erfindung,
+    sind aber unsicher: In diese Zeit fällt ein flacher Abschnitt der Eichkurve, der Radiokohlenstoffdaten
+    verschwimmen lässt. Außerdem kann altes Holz im Ofen gelandet sein.
+  stationen:
+    - { jahr: -750, art: erfindung, ort: "Douroula, Burkina Faso", region: westafrika, lat: 12.59, lon: -3.33, umstritten: true, text: "Ältester der fünf Fundorte, die heute Welterbe sind." }
+    - { jahr: -600, art: erfindung, ort: "Taruga, Nigeria", region: westafrika, lat: 8.97, lon: 7.9, text: "Schachtöfen der Nok-Kultur mit Tondüsen." }
+    - { jahr: -600, art: verbreitung, ort: "Meroë, Sudan", region: nordafrika, lat: 16.94, lon: 33.75, text: "Eisenherstellung über mehr als tausend Jahre." }
+    - { jahr: 200, art: verbreitung, ort: "Große Seen, Ostafrika", region: ostafrika, lat: -1.4, lon: 31.0, text: "Eisen, Ackerbau und Bantusprachen breiten sich nach Süden aus." }
+  links:
+    - { von: toepferofen, typ: plausibel, text: "Erfahrung mit hohen Brenntemperaturen half vermutlich." }
+    - { von: eisen, typ: parallel, text: "Derselbe chemische Weg, möglicherweise unabhängig gefunden." }
+  quellen: [killick-2016, fagg-rackham-2017, humphris-2017, unesco-burkina]
+  labor: ofen
+
+- id: muenze
+  epoche: eisen
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: -630
+  genauigkeit: circa
+  name: Münze
+  auch: [Geld, Prägung, Elektron, Kaurigeld, Spatenmünze]
+  kurz: Ein Stempel bürgt für das Gewicht. Aus Metall, das man wiegen muss, wird Geld, das man zählt.
+  materialien: [Elektron, Silber, Gold, Bronze, Prägestempel]
+  problem: >-
+    Wer mit Silber zahlte, musste es bei jedem Kauf wiegen und prüfen. Das dauerte und lud zum Betrug ein.
+  funktion: >-
+    Eine Münze trägt ein Versprechen. Das Bild sagt, wer für Gewicht und Gehalt geradesteht. Solange man dieser
+    Stelle vertraut, genügt Zählen. Deshalb darf der Metallwert auch unter dem aufgeprägten Wert liegen.
+  herstellung: >-
+    In Lydien legte man einen abgewogenen Metallklumpen auf einen Stempel und schlug mit einem Punzen darauf. In China
+    goss man Münzen aus Bronze, zuerst in Form kleiner Spaten und Messer.
+  wirkung: >-
+    Münzen machten kleine Geschäfte leicht. Herrscher konnten Söldner bezahlen, Steuern in Geld verlangen und
+    ihr Bild bis in jedes Dorf tragen. Zugleich ließ sich Vermögen nun horten, verleihen und entwerten.
+  besonders: >-
+    Die ersten lydischen Münzen bestehen aus Elektron, einer Mischung aus Gold und Silber, deren Gehalt schwankte.
+    Vielleicht war der Stempel gerade deshalb nötig.
+  debatte: >-
+    In Lydien, China und Indien entstanden Münzen in ähnlicher Zeit und sehr verschiedener Form. Vieles spricht für
+    getrennte Anfänge. Die Werkstatt von Guanzhuang gilt als die älteste sicher datierte Münzstätte.
+  stationen:
+    - { jahr: -630, art: erfindung, ort: "Sardes und Ephesos, Türkei", region: westasien, lat: 38.49, lon: 28.04, text: "Geprägte Stücke aus Elektron, gefunden unter dem Artemistempel." }
+    - { jahr: -600, art: erfindung, ort: "Guanzhuang, China", region: ostasien, lat: 34.8, lon: 113.3, text: "Gussformen für Spatenmünzen, datiert auf etwa 640 bis 550 v. Chr." }
+    - { jahr: -500, art: verbreitung, ort: "Nordindien", region: suedasien, lat: 27.5, lon: 82.0, text: "Silberstücke mit mehreren eingeschlagenen Zeichen." }
+  links:
+    - { von: waage, typ: technisch, text: "Ohne genormtes Gewicht kein genormter Wert." }
+    - { von: siegel, typ: plausibel, text: "Ein Bild, das für etwas bürgt, war vom Siegel bekannt." }
+    - { von: gold, typ: technisch, text: "Edelmetall ist teilbar, haltbar und schwer zu fälschen." }
+  quellen: [schaps-2003, zhao-2021]
+
+- id: terra-preta
+  epoche: eisen
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: -500
+  genauigkeit: circa
+  umstritten: true
+  name: Terra preta
+  auch: [Schwarzerde, Amazonien, Pflanzenkohle, Indianerschwarzerde]
+  kurz: In Amazonien machten Menschen aus Kohle, Asche und Abfall einen der fruchtbarsten Böden der Tropen.
+  materialien: [Holzkohle, Asche, Küchenabfall, Tonscherben]
+  problem: >-
+    Tropischer Regen wäscht Nährstoffe aus dem Boden. Felder im Regenwald sind oft nach wenigen Ernten erschöpft.
+  funktion: >-
+    Schwelend verkohlte Pflanzenreste verrotten kaum. Ihre porösen Stücke halten Nährstoffe und Wasser fest wie ein
+    Schwamm und bieten Mikroben Platz. Zusammen mit Knochen, Asche und Fäkalien entsteht ein dunkler Boden, der
+    Jahrhunderte fruchtbar bleibt.
+  herstellung: >-
+    Vermutlich geschah vieles beiläufig: Feuerstellen, Kehricht und Kompost rund um Siedlungen. Über Generationen
+    wuchs eine Schicht, die stellenweise mehr als einen Meter dick ist und voller Scherben steckt.
+  wirkung: >-
+    Die schwarzen Flecken zeigen, wo Menschen lange und zahlreich lebten. Amazonien war vor 1500 keine unberührte
+    Wildnis. Ganze Landschaften waren von Menschen geformt.
+  besonders: >-
+    Bauern der Region bevorzugen diese Flächen bis heute. Forschende versuchen, das Prinzip als Pflanzenkohle für
+    andere Böden zu nutzen und dabei Kohlenstoff im Boden zu binden.
+  debatte: >-
+    War der Boden Absicht oder Nebenprodukt? Vielleicht beides nacheinander: Erst entstand er rund ums Haus, dann
+    erkannte man seinen Wert.
+  stationen:
+    - { jahr: -500, art: erfindung, ort: "Zentralamazonien, Brasilien", region: suedamerika, lat: -3.25, lon: -60.2, umstritten: true, text: "Schwarze Böden rund um frühe Großsiedlungen, einzelne Stellen sind älter." }
+    - { jahr: 800, art: verbreitung, ort: "Santarém, Brasilien", region: suedamerika, lat: -2.44, lon: -54.7, text: "Ausgedehnte Flächen entlang der großen Flüsse." }
+  links:
+    - { von: feuernutzung, typ: technisch, text: "Kohle entsteht, wenn Feuer zu wenig Luft bekommt." }
+    - { von: keramik, typ: historisch, text: "Unzählige Scherben stecken im Boden und helfen beim Datieren." }
+    - { von: kuk, typ: parallel, text: "Auch in Neuguinea veränderten Menschen tropische Böden, um sie dauerhaft zu nutzen." }
+  quellen: [glaser-2012, glaser-2004]

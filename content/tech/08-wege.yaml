@@ -1,0 +1,908 @@
+- id: porzellan
+  epoche: wege
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: 580
+  genauigkeit: circa
+  name: Porzellan
+  auch: [Kaolin, Xing-Ware, Jingdezhen, Meissen, weißes Gold]
+  kurz: Weiß, dünn, wasserdicht und klangvoll. Tausend Jahre lang wusste nur Ostasien, wie es geht.
+  materialien: [Kaolin, Feldspat, Quarz, Glasur]
+  problem: >-
+    Gewöhnlicher Ton bleibt porös und dunkel. Gefäße aus Metall sind schwer und verändern den Geschmack von Tee und
+    Wein.
+  funktion: >-
+    Ab etwa 1250 Grad schmilzt der Feldspat zu Glas und füllt die Poren. Das Kaolin bildet darin feine Nadeln, die das
+    Stück in Form halten. Der Scherben wird dicht, hart und bei geringer Dicke durchscheinend.
+  herstellung: >-
+    Das Pulver wird geschlämmt, geknetet, gedreht und getrocknet. Kapseln aus Ton schützen die Ware im Ofen vor Asche.
+    Drachenöfen am Hang brannten viele tausend Stücke auf einmal.
+  wirkung: >-
+    Porzellan wurde zur ersten Marke der Weltwirtschaft. Schalen aus Jingdezhen reisten nach Ostafrika, Persien und
+    Europa. Dort versuchten Werkstätten jahrhundertelang, es nachzumachen, und verbesserten nebenbei ihre Keramik.
+  besonders: >-
+    In Sachsen gelang es 1708. Johann Friedrich Böttger war eigentlich eingesperrt, um Gold zu machen; Ehrenfried
+    Walther von Tschirnhaus lieferte Öfen und Methode.
+  stationen:
+    - { jahr: 580, art: erfindung, ort: "Xing-Öfen, Hebei, China", region: ostasien, lat: 37.44, lon: 114.5, text: "Frühes weißes Porzellan mit sehr hoher Brenntemperatur." }
+    - { jahr: 1004, art: skalierung, ort: "Jingdezhen, China", region: ostasien, lat: 29.29, lon: 117.2, text: "Die Stadt wird zum Zentrum der Weltproduktion." }
+    - { jahr: 1300, art: verbreitung, ort: "Kilwa, Tansania", region: ostafrika, lat: -8.96, lon: 39.52, text: "Chinesische Schalen schmücken Häuser und Gräber der Swahili-Küste." }
+    - { jahr: 1708, art: erfindung, ort: "Dresden und Meißen, Sachsen", region: europa, lat: 51.16, lon: 13.47, text: "Europäisches Hartporzellan." }
+  links:
+    - { von: toepferofen, typ: technisch, text: "Ohne sehr heiße, gleichmäßige Öfen bleibt der Scherben porös." }
+    - { von: keramik, typ: technisch, text: "Porzellan ist Keramik aus ausgesuchten Rohstoffen." }
+    - { von: glas, typ: parallel, text: "Auch hier schmilzt ein Teil der Masse zu Glas." }
+  quellen: [zong-2022, temple-1986, deng-2011]
+  labor: ofen
+
+- id: zahl-null
+  epoche: wege
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 3
+  jahr: 628
+  genauigkeit: genau
+  name: "Null"
+  auch: [Zero, Stellenwertsystem, indische Ziffern, Dezimalsystem, Brahmagupta]
+  kurz: Ein Zeichen für nichts. Erst damit lassen sich beliebig große Zahlen mit zehn Ziffern schreiben und schriftlich rechnen.
+  personen:
+    - { name: Brahmagupta, leben: "598 bis nach 665", rolle: "formulierte Rechenregeln für die Null" }
+  materialien: [Birkenrinde, Palmblatt, Stein]
+  problem: >-
+    Wer Zahlen nur nach Größe aufreiht, braucht für jede Zehnerstufe neue Zeichen. Addieren geht, Multiplizieren wird
+    zur Qual. Und 26 sieht aus wie 206, wenn man die leere Stelle bloß weglässt.
+  funktion: >-
+    Im Stellenwertsystem zählt, wo eine Ziffer steht. Die Null hält leere Plätze frei. Brahmagupta ging weiter und
+    behandelte sie als Zahl: Eine Zahl minus sich selbst ist null, und null zu addieren ändert nichts.
+  herstellung: >-
+    Die Regeln stehen in Versform in einem astronomischen Lehrbuch auf Sanskrit. Geschrieben wurde die Null als Punkt
+    oder kleiner Kreis.
+  wirkung: >-
+    Mit indischen Ziffern wurde Rechnen eine schriftliche Fertigkeit, die man jedem beibringen kann. Buchhaltung,
+    Astronomie und Ingenieurkunst bauten darauf auf. Heute besteht jede digitale Nachricht aus Nullen und Einsen.
+  besonders: >-
+    Beim Teilen durch null lag Brahmagupta daneben: Null durch null sei null, schrieb er. Dass man dafür keinen sinnvollen
+    Wert festlegen kann, klärten erst spätere Jahrhunderte.
+  debatte: >-
+    Die Null hat mehrere Ursprünge. Babylonische Schreiber setzten ein Lückenzeichen, die Maya hatten ein eigenes
+    Symbol. Die Bakhshali-Handschrift mit Punkten als Null wurde auf das 3. Jahrhundert datiert; Fachleute für indische
+    Mathematik halten sie für deutlich jünger.
+  stationen:
+    - { jahr: -300, art: erfindung, ort: "Babylonien, Irak", region: westasien, lat: 32.5, lon: 44.4, text: "Zwei schräge Keile markieren eine leere Stelle." }
+    - { jahr: -36, art: erfindung, ort: "Chiapa de Corzo, Mexiko", region: mesoamerika, lat: 16.7, lon: -93.0, text: "Die Lange Zählung setzt ein Stellenwertsystem mit Null voraus." }
+    - { jahr: 628, art: erfindung, ort: "Bhinmal, Indien", region: suedasien, lat: 25.0, lon: 72.27, text: "Brahmagupta rechnet mit der Null." }
+    - { jahr: 683, art: verbreitung, ort: "Sambor, Kambodscha", region: suedostasien, lat: 12.77, lon: 105.96, text: "Inschrift mit einem Punkt als Null in der Jahreszahl 605." }
+    - { jahr: 1202, art: verbreitung, ort: "Pisa, Italien", region: europa, lat: 43.72, lon: 10.4, text: "Leonardo Fibonacci stellt die indischen Ziffern in Europa vor." }
+  links:
+    - { von: sexagesimal, typ: plausibel, text: "Der Gedanke, dass die Stelle den Wert bestimmt, war in Babylon alt." }
+    - { von: maya-schrift, typ: parallel, text: "Die Maya hatten unabhängig ein Nullzeichen." }
+    - { von: kerbstock, typ: technisch, text: "Am Anfang steht das Zählen mit Zeichen." }
+  quellen: [mactutor-null, plofker-2008, wujastyk-2017]
+
+- id: blockdruck
+  epoche: wege
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 650
+  genauigkeit: circa
+  name: Blockdruck
+  auch: [Holztafeldruck, Diamant-Sutra, Xylografie]
+  kurz: Eine Seite wird seitenverkehrt in Holz geschnitten, eingefärbt und abgerieben. Text vervielfältigt sich.
+  materialien: [Birnbaumholz, Tusche, Papier, Bürste]
+  problem: >-
+    Im Buddhismus gilt es als verdienstvoll, heilige Texte zu vermehren. Von Hand ging das langsam und mit Fehlern.
+  funktion: >-
+    Was drucken soll, bleibt stehen, alles andere wird weggeschnitten. Dünnes Papier nimmt die Tusche schon bei leichtem
+    Reiben an, eine Presse ist unnötig. Die Platten lassen sich lagern und Jahre später wieder verwenden.
+  herstellung: >-
+    Der Schreiber malt die Seite auf dünnes Papier. Es wird umgedreht auf die Holztafel geklebt, der Schnitzer folgt den
+    Linien. Ein Drucker schaffte danach über tausend Abzüge am Tag.
+  wirkung: >-
+    Sutren, Kalender, Schulbücher und Medizin wurden erschwinglich. Unter den Song druckte der Staat die Klassiker, und die
+    Beamtenprüfung stand mehr Menschen offen. Für Schriften mit Tausenden Zeichen blieb der Blockdruck lange günstiger als
+    einzelne Lettern.
+  besonders: >-
+    Das Diamant-Sutra von 868 trägt als ältestes erhaltenes gedrucktes Buch ein vollständiges Datum. Am Ende steht, dass
+    es zur freien Verteilung bestimmt war.
+  debatte: >-
+    Wann genau es begann, ist unklar. Eine Dharani-Rolle aus Korea lag in einer Pagode, die 751 fertig wurde. Ob sie dort
+    oder in China gedruckt wurde, ist umstritten.
+  stationen:
+    - { jahr: 650, art: erfindung, ort: "Tang-China", region: ostasien, lat: 34.34, lon: 108.94, text: "Buddhistische Texte und Bilder werden mit Stempeln und Platten vervielfältigt." }
+    - { jahr: 751, art: verbreitung, ort: "Gyeongju, Korea", region: ostasien, lat: 35.79, lon: 129.33, umstritten: true, text: "Gedruckte Dharani-Rolle in der Pagode von Bulguksa." }
+    - { jahr: 770, art: skalierung, ort: "Nara, Japan", region: ostasien, lat: 34.68, lon: 135.8, text: "Kaiserin Shōtoku lässt der Überlieferung nach eine Million kleine Gebete drucken." }
+    - { jahr: 868, art: weiterentwicklung, ort: "Dunhuang, China", region: ostasien, lat: 40.04, lon: 94.8, text: "Diamant-Sutra, fünf Meter lang, mit Titelbild und Datum." }
+  links:
+    - { von: siegel, typ: historisch, text: "Stempel und Siegel zeigten, wie sich Schrift abdrücken lässt." }
+    - { von: papier, typ: technisch, text: "Nur ein billiger, saugfähiger Bogen lohnt die Mühe." }
+  quellen: [barrett-2008, deng-2011]
+  labor: druckpresse
+
+- id: krankenhaus
+  epoche: wege
+  kategorie: medizin
+  art: erfindung
+  gewicht: 2
+  jahr: 805
+  genauigkeit: circa
+  name: Krankenhaus
+  auch: [Bimaristan, Hospital, Xenodochion]
+  kurz: Ein Haus nur zum Heilen, mit Ärzten, Apotheke und Stationen. In Bagdad und Kairo wurde es zur Einrichtung für alle.
+  personen:
+    - { name: ar-Razi, leben: "um 865–925", rolle: "Arzt und Leiter von Krankenhäusern in Rey und Bagdad" }
+  materialien: [Ziegel, Arzneien, Bücher]
+  problem: >-
+    Kranke pflegte die Familie. Wer arm oder fremd war, hatte niemanden, und Ärzte lernten jeder für sich.
+  funktion: >-
+    Viele Kranke an einem Ort lassen sich nach Leiden trennen, beobachten und vergleichen. Der Arzt sieht an einem Tag mehr
+    Fälle als sonst im Jahr. Schüler gehen mit, Akten werden geführt, Arzneien im Haus gemischt.
+  herstellung: >-
+    Stiftungen, die Waqf, sicherten Gebäude, Löhne und Essen auf Dauer. Kairos Krankenhaus des Sultans Qalawun von 1284
+    hatte getrennte Säle, fließendes Wasser und eine eigene Apotheke.
+  wirkung: >-
+    Medizin wurde zu etwas, das man gemeinsam lernt und prüft. Behandelt wurde unabhängig von Rang und Religion, oft
+    kostenlos. Lehrbücher von ar-Razi und Ibn Sina blieben bis in die Neuzeit in Gebrauch.
+  besonders: >-
+    Ar-Razi soll Fleischstücke in mehreren Vierteln Bagdads aufgehängt haben, um den gesündesten Platz für ein Krankenhaus
+    zu finden: dort, wo es am langsamsten verdarb.
+  debatte: >-
+    Ältere Wurzeln gibt es viele: Pflegehäuser im Byzantinischen Reich, Klosterspitäler in Sri Lanka und Indien. Wie eng
+    der Zusammenhang war, wird diskutiert. Auch wurden nicht alle Bimaristane gleich gut geführt.
+  stationen:
+    - { jahr: 370, art: erfindung, ort: "Caesarea, Kappadokien", region: westasien, lat: 38.72, lon: 35.49, text: "Bischof Basilius gründet ein Haus für Kranke und Arme." }
+    - { jahr: 805, art: weiterentwicklung, ort: "Bagdad, Irak", region: westasien, lat: 33.34, lon: 44.4, text: "Unter Harun ar-Raschid entsteht das erste bezeugte Krankenhaus der Stadt." }
+    - { jahr: 1284, art: skalierung, ort: "Kairo, Ägypten", region: nordafrika, lat: 30.05, lon: 31.26, text: "Der Bimaristan des Qalawun nimmt Tausende auf." }
+  links:
+    - { von: chirurgie, typ: historisch, text: "Ägyptische und indische Heilkunst wurde übersetzt und weitergeführt." }
+    - { von: papier, typ: technisch, text: "Lehrbücher und Krankenakten brauchen billiges Schreibmaterial." }
+    - { von: stadt, typ: historisch, text: "Große Städte brachten viele Kranke zusammen." }
+  quellen: [ragab-2015, pormann-2007]
+
+- id: algebra
+  epoche: wege
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 3
+  jahr: 825
+  genauigkeit: circa
+  name: Algebra und Algorithmus
+  auch: [al-Chwarizmi, Gleichung, Haus der Weisheit, Rechenverfahren]
+  kurz: Rechnen mit dem Unbekannten, nach festen Schritten. Aus dem Namen eines Gelehrten wurde das Wort Algorithmus.
+  personen:
+    - { name: Muhammad ibn Musa al-Chwarizmi, leben: "um 780–850", rolle: "schrieb das namengebende Lehrbuch" }
+  materialien: [Papier, Tinte]
+  problem: >-
+    Erbschaften teilen, Kanäle vermessen, Preise berechnen: Immer steckte eine unbekannte Größe in der Aufgabe. Jede
+    Aufgabe hatte ihren eigenen Trick.
+  funktion: >-
+    Al-Chwarizmi ordnet alle Aufgaben mit einer Unbekannten und ihrem Quadrat in sechs Grundformen. Zwei Schritte führen
+    dorthin: Fehlendes auf beiden Seiten ergänzen, al-dschabr, und Gleiches gegeneinander aufheben. Dann folgt für jede Form
+    ein festes Verfahren, begründet mit einer Zeichnung.
+  herstellung: >-
+    Das Buch kommt ohne Symbole aus, selbst Zahlen stehen als Wörter da. Eine zweite Schrift erklärt das Rechnen mit
+    indischen Ziffern. Erhalten ist sie nur in lateinischer Übersetzung.
+  wirkung: >-
+    Ein Verfahren, das jeder nach Vorschrift ausführen kann, braucht am Ende keinen Menschen mehr. Auf diesem Gedanken ruhen
+    Rechentabellen, Maschinen und Programme. Omar Chayyam und andere dehnten die Methode auf Gleichungen dritten Grades aus.
+  besonders: >-
+    Lateinische Übersetzer machten aus al-Chwarizmi „Algoritmi“. Zwei Wörter der Informatik stammen damit aus Bagdad:
+    Algebra und Algorithmus.
+  stationen:
+    - { jahr: 825, art: erfindung, ort: "Bagdad, Irak", region: westasien, lat: 33.34, lon: 44.4, text: "Das Buch über Ergänzung und Ausgleich entsteht." }
+    - { jahr: 1070, art: weiterentwicklung, ort: "Samarkand, Usbekistan", region: zentralasien, lat: 39.65, lon: 66.97, text: "Omar Chayyam löst kubische Gleichungen mit Kegelschnitten." }
+    - { jahr: 1145, art: verbreitung, ort: "Segovia, Spanien", region: europa, lat: 40.95, lon: -4.12, text: "Robert von Chester übersetzt das Buch ins Lateinische." }
+  links:
+    - { von: zahl-null, typ: historisch, text: "Al-Chwarizmi erklärte die indischen Ziffern samt Null." }
+    - { von: sexagesimal, typ: plausibel, text: "Babylonische Schreiber lösten schon quadratische Aufgaben nach Rezept." }
+    - { von: papier, typ: technisch, text: "Bagdads Gelehrte arbeiteten auf Papier." }
+  quellen: [rashed-1994, mactutor-al-khwarizmi]
+
+- id: destillation
+  epoche: wege
+  kategorie: material
+  art: weiterentwicklung
+  gewicht: 1
+  jahr: 850
+  genauigkeit: circa
+  name: Destillation
+  auch: [Alambik, Rosenwasser, Alkohol, Alchemie, Kolben]
+  kurz: "Erhitzen, abkühlen, auffangen. So trennt man, was sich mischen lässt: Duft von Blüten, Alkohol von Wein."
+  personen:
+    - { name: Dschabir ibn Hayyan, leben: "8. Jahrhundert, historisch unsicher", rolle: "unter seinem Namen kursieren viele alchemistische Schriften" }
+    - { name: al-Kindi, leben: "um 801–873", rolle: "beschreibt das Destillieren von Duftstoffen" }
+  materialien: [Glas, Ton, Kupfer, Wasser]
+  problem: >-
+    Düfte, Öle und Säuren stecken fein verteilt in Pflanzen und Mineralen. Pressen und Kochen reichen nicht, um sie rein zu
+    bekommen.
+  funktion: >-
+    Jeder Stoff verdampft bei einer anderen Temperatur. Alkohol siedet bei 78 Grad, Wasser bei 100. Der Dampf steigt in
+    einen Helm, kühlt ab und läuft als Flüssigkeit durch einen Schnabel in ein zweites Gefäß.
+  herstellung: >-
+    Glasbläser fertigten Kolben, Helm und Rohr. Dicht wurden die Fugen mit Lehm oder Teig. In Damaskus standen Anlagen mit
+    vielen Kolben übereinander, die Rosenwasser für den Export lieferten.
+  wirkung: >-
+    Aus Alchemistenküchen kamen Geräte, die Labore bis heute nutzen. Starke Säuren und reiner Alkohol öffneten der Chemie
+    neue Wege. Schnaps, Parfüm und viel später Benzin beruhen auf demselben Vorgang.
+  besonders: >-
+    Das Wort Alkohol stammt aus dem Arabischen und meinte zuerst ein feines Pulver, mit dem man die Augen schminkte.
+  debatte: >-
+    Einfache Destilliergeräte beschrieben schon Alchemisten im römischen Ägypten, darunter Maria, die man die Jüdin nannte.
+    Für ältere Funde aus Mesopotamien und vom Indus ist die Deutung umstritten.
+  stationen:
+    - { jahr: 200, art: erfindung, ort: "Alexandria, Ägypten", region: nordafrika, lat: 31.2, lon: 29.9, text: "Zeichnungen zeigen Kolben mit Helm und Ablaufrohr." }
+    - { jahr: 850, art: weiterentwicklung, ort: "Bagdad und Kufa, Irak", region: westasien, lat: 32.03, lon: 44.4, text: "Rezepte für Duftöle, Rosenwasser und Säuren." }
+    - { jahr: 1150, art: weiterentwicklung, ort: "Salerno, Italien", region: europa, lat: 40.68, lon: 14.77, text: "Ein Text beschreibt, wie man brennbares Wasser aus Wein gewinnt." }
+  links:
+    - { von: glasblasen, typ: technisch, text: "Kolben und Rohre aus geblasenem Glas." }
+    - { von: fermentation, typ: technisch, text: "Ohne Gärung kein Alkohol zum Brennen." }
+    - { von: birkenpech, typ: parallel, text: "Auch Birkenpech entsteht durch Erhitzen in einem geschlossenen Raum." }
+  quellen: [forbes-1970, hassan-1986]
+
+- id: schiesspulver
+  epoche: wege
+  kategorie: energie
+  art: erfindung
+  gewicht: 3
+  jahr: 850
+  genauigkeit: circa
+  name: Schießpulver
+  auch: [Schwarzpulver, Feuerpfeil, Salpeter, Feuerwerk]
+  kurz: Salpeter, Schwefel und Kohle. Daoistische Alchemisten suchten Lebenselixiere und fanden eine Mischung, die brennt, ohne Luft zu brauchen.
+  materialien: [Salpeter, Schwefel, Holzkohle]
+  problem: >-
+    Alchemisten mischten Minerale in der Hoffnung auf Unsterblichkeit. Dabei gingen Häuser in Flammen auf. Eine Warnung
+    davor ist der älteste Hinweis auf das Pulver.
+  funktion: >-
+    Salpeter bringt den Sauerstoff mit, Kohle und Schwefel sind der Brennstoff. Deshalb brennt das Gemisch auch
+    eingeschlossen. In Sekundenbruchteilen entsteht heißes Gas, das ein Vielfaches an Platz verlangt. Offen verpufft es, in
+    einer festen Hülle sprengt es.
+  herstellung: >-
+    Salpeter wurde aus Böden mit verrottetem Mist ausgelaugt und auskristallisiert. Die gemahlenen Zutaten mischte man
+    feucht. Gekörntes Pulver brennt schneller und gleichmäßiger als Staub.
+  wirkung: >-
+    Zuerst kamen Brandpfeile, Bomben und Raketen, dann Rohre. Burgen wurden wertlos, Heere teurer, Staaten größer. Im
+    Bergbau und Tunnelbau sparte Sprengen ungeheure Arbeit.
+  besonders: >-
+    Das Militärhandbuch Wujing Zongyao von 1044 nennt drei Rezepte mit genauen Mengen, die ältesten der Welt.
+  debatte: >-
+    Dass China es nur für Feuerwerk nutzte, ist eine Legende. Die Song setzten Pulverwaffen in großer Zahl ein.
+  stationen:
+    - { jahr: 850, art: entdeckung, ort: "China, daoistische Texte", region: ostasien, lat: 34.3, lon: 108.9, text: "Warnung vor einer Mischung, die Bärte und Häuser verbrennt." }
+    - { jahr: 1044, art: weiterentwicklung, ort: "Kaifeng, China", region: ostasien, lat: 34.8, lon: 114.35, text: "Drei Rezepte im Militärhandbuch Wujing Zongyao." }
+    - { jahr: 1260, art: verbreitung, ort: "Syrien und Ägypten", region: westasien, lat: 33.5, lon: 36.3, text: "Arabische Handbücher beschreiben Salpeterreinigung und Raketen." }
+    - { jahr: 1267, art: verbreitung, ort: "Oxford, England", region: europa, lat: 51.75, lon: -1.26, text: "Roger Bacon erwähnt ein Pulver, das knallt wie Donner." }
+  links:
+    - { von: feuernutzung, typ: technisch, text: "Holzkohle ist ein Drittel des Geheimnisses." }
+    - { von: destillation, typ: parallel, text: "Beide entstammen alchemistischen Versuchsküchen." }
+  quellen: [andrade-2016, lorge-2008, partington-1960]
+
+- id: astrolab
+  epoche: wege
+  kategorie: wissen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 850
+  genauigkeit: circa
+  name: Astrolabium
+  auch: [Astrolab, Rete, Gebetszeiten, Sternhöhe]
+  kurz: Der Himmel als flache Scheibe zum Drehen. Sie sagt Uhrzeit, Sonnenaufgang und Richtung voraus.
+  personen:
+    - { name: Mariam al-Idschliyya, leben: "10. Jahrhundert", rolle: "in Aleppo als Instrumentenbauerin bezeugt" }
+  materialien: [Messing]
+  problem: >-
+    Wann ist Gebetszeit, wo liegt Mekka, wie spät ist es nachts? Wer das aus Sternen lesen will, muss aufwendig rechnen.
+  funktion: >-
+    Die Himmelskugel wird auf eine Ebene abgebildet, Kreise bleiben dabei Kreise. Ein durchbrochenes Netz trägt die Sterne
+    und dreht sich über einer Platte mit Horizontlinien für die eigene geografische Breite. Man misst die Höhe eines Sterns,
+    stellt das Netz passend und liest die Zeit ab.
+  herstellung: >-
+    Messingplatten wurden gegossen, gehämmert, graviert und gesägt. Für jede Breite brauchte man eine eigene Einlegeplatte.
+    Meister signierten und datierten ihre Stücke.
+  wirkung: >-
+    Das Astrolab war Rechner, Lehrmittel und Statussymbol. Es trug Astronomie von Bagdad bis Córdoba und weiter an die
+    Universitäten Europas. Geoffrey Chaucer schrieb 1391 eine Anleitung, angeblich für den zehnjährigen Lewis.
+  besonders: >-
+    Manche Autoren zählten Hunderte Anwendungen auf. Das kleinste bekannte Prinzip dahinter ist trotzdem nur eine einzige
+    Drehung pro Sterntag.
+  debatte: >-
+    Die Theorie stammt aus der griechischen Spätantike. Erhaltene Instrumente gibt es erst aus der islamischen Welt.
+  stationen:
+    - { jahr: 370, art: erfindung, ort: "Alexandria, Ägypten", region: nordafrika, lat: 31.2, lon: 29.9, text: "Theon beschreibt Bau und Gebrauch." }
+    - { jahr: 850, art: weiterentwicklung, ort: "Bagdad, Irak", region: westasien, lat: 33.34, lon: 44.4, text: "Instrumente für Gebetszeiten und Gebetsrichtung." }
+    - { jahr: 1030, art: weiterentwicklung, ort: "Toledo, Spanien", region: europa, lat: 39.86, lon: -4.03, text: "Az-Zarqali entwirft eine Platte, die für alle Breiten gilt." }
+  links:
+    - { von: antikythera, typ: plausibel, text: "Beide bilden den Himmel mechanisch nach." }
+    - { von: kalender, typ: historisch, text: "Beobachtung des Himmels ordnet Tag und Jahr." }
+    - { von: algebra, typ: parallel, text: "Dieselben Gelehrten trieben Rechenkunst und Instrumentenbau." }
+  quellen: [king-2005, evans-1998, king-1999]
+
+- id: windmuehle
+  epoche: wege
+  kategorie: energie
+  art: erfindung
+  gewicht: 2
+  jahr: 900
+  genauigkeit: circa
+  name: Windmühle
+  auch: [Sistan, Bockwindmühle, Nashtifan, Segel]
+  kurz: In Ostpersien drehten sich senkrechte Segel wie eine Drehtür, in Europa schräge Flügel im Wind. Zwei Lösungen für dieselbe Kraft.
+  materialien: [Holz, Lehm, Schilf, Tuch]
+  problem: >-
+    Wo kein Bach fließt, steht jede Wassermühle still. In Sistan weht dafür monatelang ein starker Wind aus einer Richtung.
+  funktion: >-
+    Bei der persischen Mühle stehen die Flügel um eine senkrechte Achse. Eine Mauer schirmt die Hälfte ab, die sonst gegen
+    den Wind laufen müsste. Europäische Flügel stehen schräg wie ein Segel und werden seitlich weggedrückt. Das ist
+    wirksamer, verlangt aber, dass die Mühle dem Wind nachgedreht wird.
+  herstellung: >-
+    In Sistan genügten Lehmmauern, Holz und Schilf, ganz ohne Getriebe. Die Bockwindmühle steht drehbar auf einem Pfosten,
+    ein Winkelgetriebe führt die Kraft zum Stein.
+  wirkung: >-
+    In den Niederlanden legten Windmühlen Land trocken, sägten Holz und pressten Öl. Bis zur Dampfmaschine war Wind neben
+    Wasser die wichtigste Kraftquelle. Der Gedanke kehrte mit der Stromerzeugung zurück.
+  besonders: >-
+    In Nashtifan im Iran standen noch in unserem Jahrhundert Mühlen dieser alten Bauart und mahlten.
+  debatte: >-
+    Ob die europäische Mühle von der persischen abstammt, ist nicht belegt. Die Bauweisen unterscheiden sich so stark, dass
+    viele von einer eigenen Erfindung ausgehen.
+  stationen:
+    - { jahr: 900, art: erfindung, ort: "Sistan, Iran und Afghanistan", region: westasien, lat: 31.0, lon: 61.5, text: "Geografen berichten von Mühlen, die der Wind dreht." }
+    - { jahr: 1185, art: erfindung, ort: "Weedley, England", region: europa, lat: 53.8, lon: -0.6, text: "Erste sichere Erwähnung einer europäischen Windmühle." }
+    - { jahr: 1430, art: weiterentwicklung, ort: "Niederlande", region: europa, lat: 52.6, lon: 4.8, text: "Windmühlen treiben Schöpfräder und entwässern Polder." }
+  links:
+    - { von: wassermuehle, typ: technisch, text: "Mahlwerk und Getriebe wurden übernommen." }
+    - { von: segel, typ: plausibel, text: "Flügel sind Segel, die im Kreis fahren." }
+  quellen: [lucas-2006, hill-1984, hassan-1986]
+  labor: segeln
+
+- id: universitaet
+  epoche: wege
+  kategorie: wissen
+  art: erfindung
+  gewicht: 2
+  jahr: 1088
+  genauigkeit: circa
+  name: Universität
+  auch: [Hochschule, Madrasa, Bologna, Nalanda, Sankore, Prüfung]
+  kurz: Lehrende und Lernende bilden eine Körperschaft mit eigenen Regeln. Wissen bekommt ein Haus und einen Abschluss.
+  materialien: [Bücher, Hörsäle, Urkunden]
+  problem: >-
+    Gelehrte wanderten, Schulen verschwanden mit ihrem Meister. Wer etwas gelernt hatte, konnte es andernorts nicht
+    beweisen.
+  funktion: >-
+    Eine Körperschaft überlebt ihre Mitglieder. Sie legt Lehrpläne fest, prüft und verleiht Titel, die überall gelten.
+    Disputationen zwingen dazu, Gründe zu nennen und Einwände auszuhalten.
+  herstellung: >-
+    In Bologna schlossen sich Studierende zusammen und stellten Professoren ein, in Paris organisierten sich die Lehrer.
+    Schreiber verliehen geprüfte Vorlagen heftweise zum Abschreiben.
+  wirkung: >-
+    Aristoteles, Euklid und Ibn Sina kamen über Übersetzungen aus dem Arabischen in die Hörsäle. Aus Universitäten gingen
+    Ärzte, Juristen und später fast alle Naturforscher hervor.
+  besonders: >-
+    Nalanda in Indien lehrte ab dem 5. Jahrhundert Tausende, auch Pilger aus China wie Xuanzang. Es bestand rund
+    achthundert Jahre, länger als die meisten heutigen Universitäten.
+  debatte: >-
+    Welche ist die älteste? Al-Qarawiyyin in Fès geht auf eine Moschee von 859 zurück, Bologna nennt 1088 als Gründungsjahr.
+    Die Antwort hängt davon ab, ob man eine Stätte des Lernens meint oder eine Körperschaft mit Abschlüssen.
+  stationen:
+    - { jahr: 450, art: erfindung, ort: "Nalanda, Indien", region: suedasien, lat: 25.14, lon: 85.44, text: "Klosteruniversität mit Studierenden aus ganz Asien." }
+    - { jahr: 859, art: erfindung, ort: "Fès, Marokko", region: nordafrika, lat: 34.06, lon: -4.97, text: "Moschee al-Qarawiyyin, später ein Zentrum der Lehre." }
+    - { jahr: 1088, art: erfindung, ort: "Bologna, Italien", region: europa, lat: 44.49, lon: 11.34, text: "Körperschaft der Studierenden mit geprüften Abschlüssen." }
+    - { jahr: 1350, art: verbreitung, ort: "Timbuktu, Mali", region: westafrika, lat: 16.77, lon: -3.01, text: "Gelehrte und Bibliotheken rund um die Moschee Sankoré." }
+  links:
+    - { von: kodex, typ: technisch, text: "Ein Studium ohne Bücher zum Nachschlagen ist kaum denkbar." }
+    - { von: papier, typ: historisch, text: "Billigere Abschriften brachten mehr Texte in Umlauf." }
+    - { von: krankenhaus, typ: parallel, text: "Auch dort wurde Lehren und Prüfen zur festen Einrichtung." }
+  quellen: [unesco-nalanda, unesco-fes, unesco-timbuktu]
+
+- id: quipu
+  epoche: wege
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 900
+  genauigkeit: circa
+  name: Khipu
+  auch: [Quipu, Knotenschrift, Inka, Wari]
+  kurz: Zahlen aus Knoten. Mit Schnüren verwalteten die Reiche der Anden Menschen, Speicher und Abgaben.
+  materialien: [Baumwolle, Alpakawolle]
+  problem: >-
+    Ein Reich über Tausende Kilometer Gebirge muss wissen, was in den Speichern liegt und wer Arbeitsdienst schuldet. Eine
+    Schrift auf Papier oder Ton gab es nicht.
+  funktion: >-
+    Von einer Hauptschnur hängen viele Nebenschnüre. Die Lage eines Knotens zeigt Einer, Zehner oder Hunderter, die Art des
+    Knotens den Wert. Eine Stelle ohne Knoten bedeutet null. Farbe, Zwirnrichtung und Anordnung trugen weitere
+    Bedeutung.
+  herstellung: >-
+    Schnüre aus Baumwolle oder Kamelidenwolle wurden gesponnen, gefärbt und verknotet. Ausgebildete Fachleute, die
+    Quipucamayoc, legten Khipus an, lasen sie vor und bewahrten sie auf.
+  wirkung: >-
+    Volkszählung, Steuern und Vorräte ließen sich zentral verwalten. Läufer trugen Khipus über das Straßennetz. Die Spanier
+    akzeptierten sie anfangs vor Gericht als Beweis.
+  besonders: >-
+    Khipus sind leicht, bruchfest und lassen sich nachträglich ändern. In einigen Andendörfern wurden sie bis ins 20.
+    Jahrhundert geführt.
+  debatte: >-
+    Zahlen kann man lesen. Ob manche Khipus auch Namen und Erzählungen enthalten, ist die große offene Frage. Ein Abgleich
+    mit einer Steuerliste aus dem Santa-Tal liefert Hinweise auf Namen.
+  stationen:
+    - { jahr: 900, art: erfindung, ort: "Wari-Reich, Peru", region: suedamerika, lat: -13.06, lon: -74.2, text: "Umwickelte, bunte Schnüre; der älteste sichere Typ." }
+    - { jahr: 1450, art: skalierung, ort: "Cusco, Peru", region: suedamerika, lat: -13.52, lon: -71.98, text: "Die Inka verwalten damit ein Reich von Millionen Menschen." }
+  links:
+    - { von: schnur, typ: technisch, text: "Aus einer der ältesten Techniken wird ein Datenspeicher." }
+    - { von: baumwolle, typ: technisch, text: "Feste, gut färbbare Fäden." }
+    - { von: keilschrift, typ: parallel, text: "Auch dort begann alles mit der Buchführung." }
+    - { von: zahl-null, typ: parallel, text: "Eine leere Stelle als Null, unabhängig gefunden." }
+  quellen: [ascher-1981, urton-2003, medrano-2018, cherkinsky-2014]
+
+- id: optik
+  epoche: wege
+  kategorie: wissen
+  art: entdeckung
+  gewicht: 2
+  jahr: 1021
+  genauigkeit: circa
+  name: Optik und Experiment
+  auch: [Ibn al-Haitham, Alhazen, Camera obscura, Lochkamera, Lichtstrahl]
+  kurz: Licht kommt ins Auge, statt aus ihm heraus. Ibn al-Haitham zeigte es mit Versuchen, die jeder nachmachen kann.
+  personen:
+    - { name: Ibn al-Haitham, leben: "um 965–1040", rolle: "Verfasser des Buchs der Optik" }
+  materialien: [dunkler Raum, Lampen, Spiegel, Glaskugel]
+  problem: >-
+    Wie sehen wir? Manche antike Autoren glaubten, das Auge sende Strahlen aus. Andere dachten an Abbilder, die sich von den
+    Dingen lösen.
+  funktion: >-
+    Mehrere Lampen vor einem Loch ergeben an der Wand dahinter ebenso viele Lichtflecke. Verdeckt man eine Lampe,
+    verschwindet nur ihr Fleck. Licht läuft also geradeaus und durchdringt sich, ohne sich zu stören. Jeder Punkt eines
+    Gegenstands sendet es in alle Richtungen.
+  herstellung: >-
+    Ibn al-Haitham beschreibt Räume, Rohre und Maße so genau, dass andere seine Versuche wiederholen können. Er ändert immer
+    nur eine Bedingung und zieht dann den Schluss.
+  wirkung: >-
+    Das Buch der Optik wurde um 1200 ins Lateinische übersetzt und prägte Roger Bacon, Kepler und die Maler der
+    Perspektive. Brille, Fernrohr und Kamera beruhen auf diesen Einsichten.
+  besonders: >-
+    Der Überlieferung nach sollte er für den Kalifen die Nilflut regeln, erkannte, dass es nicht ging, und stellte sich
+    verrückt, um der Strafe zu entgehen. Unter Hausarrest soll er am Buch gearbeitet haben.
+  stationen:
+    - { jahr: 1021, art: entdeckung, ort: "Kairo, Ägypten", region: nordafrika, lat: 30.05, lon: 31.26, text: "Das siebenbändige Buch der Optik entsteht." }
+    - { jahr: 1267, art: verbreitung, ort: "Oxford und Paris", region: europa, lat: 51.75, lon: -1.26, text: "Roger Bacon arbeitet mit der lateinischen Übersetzung." }
+  links:
+    - { von: glas, typ: technisch, text: "Kugeln und Spiegel dienten als Versuchsobjekte." }
+    - { von: algebra, typ: historisch, text: "Ibn al-Haitham verband Messung mit Mathematik." }
+  quellen: [mactutor-al-haytham, al-khalili-2015]
+  labor: linsen
+
+- id: papiergeld
+  epoche: wege
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 1024
+  genauigkeit: genau
+  name: Papiergeld
+  auch: [Jiaozi, Banknote, Inflation, Währung]
+  kurz: Quittungen für schwere Eisenmünzen wurden selbst zum Zahlungsmittel. Der Staat Song druckte die ersten Banknoten.
+  materialien: [Papier, Druckplatten, Siegel]
+  problem: >-
+    In Sichuan zahlte man mit Eisenmünzen. Für einen Ballen Seide brauchte man davon so viele, dass man sie auf Wagen lud.
+  funktion: >-
+    Kaufleute nahmen die Münzen in Verwahrung und gaben einen Schein dafür. Wer den Schein weiterreicht, reicht den Anspruch
+    weiter. Das funktioniert, solange alle glauben, dass er eingelöst wird.
+  herstellung: >-
+    Gedruckt wurde mit mehreren Platten und Farben, dazu kamen Siegel und Unterschriften gegen Fälschung. Die Scheine galten
+    nur zwei bis drei Jahre und mussten dann gegen neue getauscht werden.
+  wirkung: >-
+    Handel über weite Strecken wurde einfacher. Regierungen entdeckten zugleich die Versuchung, mehr zu drucken, als sie
+    decken konnten. Unter den Yuan und frühen Ming verloren die Scheine drastisch an Wert, und China kehrte zum Silber zurück.
+  besonders: >-
+    Marco Polo beschrieb staunend, wie der Großkhan aus der Rinde von Maulbeerbäumen Geld machen ließ. In Europa gab
+    Schweden 1661 die ersten Banknoten aus.
+  stationen:
+    - { jahr: 995, art: erfindung, ort: "Chengdu, China", region: ostasien, lat: 30.66, lon: 104.06, text: "Kaufleute geben private Depotscheine aus." }
+    - { jahr: 1024, art: skalierung, ort: "Sichuan, China", region: ostasien, lat: 30.6, lon: 104.1, text: "Der Staat übernimmt die Ausgabe der Jiaozi." }
+    - { jahr: 1661, art: verbreitung, ort: "Stockholm, Schweden", region: europa, lat: 59.33, lon: 18.07, text: "Die erste europäische Notenbank druckt Scheine und geht bald pleite." }
+  links:
+    - { von: muenze, typ: historisch, text: "Der Schein verspricht Münzen." }
+    - { von: blockdruck, typ: technisch, text: "Gleiche Scheine in großer Zahl verlangen Druckplatten." }
+    - { von: papier, typ: technisch, text: "Zähes Papier aus Maulbeerbast hält den Umlauf aus." }
+  quellen: [von-glahn-1996, von-glahn-2026]
+
+- id: bewegliche-lettern
+  epoche: wege
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 1045
+  genauigkeit: circa
+  name: Bewegliche Lettern
+  auch: [Bi Sheng, Jikji, Metalllettern, Goryeo, Wang Zhen]
+  kurz: Jedes Zeichen ein eigener Stempel, der sich neu zusammensetzen lässt. Zuerst aus Ton, dann aus Holz, in Korea aus Metall.
+  personen:
+    - { name: Bi Sheng, leben: "um 970–1051", rolle: "erfand Lettern aus gebranntem Ton" }
+  materialien: [Ton, Holz, Bronze, Harz, Wachs]
+  problem: >-
+    Für jede Seite eine neue Holzplatte zu schneiden dauert. Danach stapeln sich Platten, die man nur für dieses eine Buch
+    brauchen kann.
+  funktion: >-
+    Einzelne Typen stehen in einem Rahmen, festgehalten von einer Schicht aus Harz und Wachs. Nach dem Druck erwärmt man die
+    Platte und nimmt sie wieder heraus. Für das Chinesische braucht man allerdings Tausende verschiedene Typen und häufige
+    mehrfach.
+  herstellung: >-
+    Bi Sheng schnitt Zeichen in weichen Ton und brannte sie. In Korea goss man Typen aus Bronze, wahrscheinlich in Formen
+    aus feinem Sand oder über Wachsmodelle.
+  wirkung: >-
+    In Ostasien blieb der Satz mit Lettern eine Ergänzung zum Blockdruck, gut für kleine Auflagen vieler Titel. Wo eine
+    Schrift mit wenigen Zeichen auskam, lag sein großer Vorteil offen da.
+  besonders: >-
+    Das koreanische Buch Jikji wurde 1377 mit Metalllettern gedruckt, 78 Jahre vor Gutenbergs Bibel. Der erhaltene Band liegt
+    in der französischen Nationalbibliothek.
+  debatte: >-
+    Dass Gutenberg von ostasiatischen Lettern wusste, ist denkbar, aber durch nichts belegt.
+  stationen:
+    - { jahr: 1045, art: erfindung, ort: "China, Nördliche Song", region: ostasien, lat: 30.25, lon: 120.16, text: "Shen Kuo berichtet über Bi Shengs Tonlettern." }
+    - { jahr: 1298, art: weiterentwicklung, ort: "Jingde, Anhui, China", region: ostasien, lat: 30.3, lon: 118.5, text: "Wang Zhen setzt Holzlettern an drehbaren Tischen." }
+    - { jahr: 1377, art: weiterentwicklung, ort: "Cheongju, Korea", region: ostasien, lat: 36.64, lon: 127.47, text: "Jikji, ältestes erhaltenes Buch aus Metalllettern." }
+  links:
+    - { von: blockdruck, typ: historisch, text: "Farbe, Papier und Reibetechnik blieben gleich." }
+    - { von: wachsguss, typ: technisch, text: "Kleine Metalltypen verlangen Feinguss." }
+    - { von: siegel, typ: technisch, text: "Jede Type ist ein winziges Siegel." }
+  quellen: [ra-2006, unesco-jikji, deng-2011]
+  labor: druckpresse
+
+- id: kompass
+  epoche: wege
+  kategorie: wissen
+  art: erfindung
+  gewicht: 3
+  jahr: 1088
+  genauigkeit: circa
+  name: Kompass
+  auch: [Magnetnadel, Südweiser, Shen Kuo, Magnetit]
+  kurz: Eine magnetische Nadel zeigt den Weg bei Nebel und Wolken. China nutzte sie zuerst, um Häuser und Gräber auszurichten.
+  personen:
+    - { name: Shen Kuo, leben: "1031–1095", rolle: "beschrieb die Magnetnadel und ihre Abweichung von Süden" }
+  materialien: [Magneteisenstein, Eisennadel, Wasser, Seidenfaden]
+  problem: >-
+    Auf hoher See gibt es keine Wegzeichen. Bei bedecktem Himmel verschwinden auch Sonne und Sterne, und Schiffe blieben im
+    Hafen.
+  funktion: >-
+    Flüssiges Eisen im Erdkern erzeugt ein Magnetfeld, das vom einen Pol zum anderen reicht. Eine leichte, frei bewegliche
+    Nadel stellt sich in dieses Feld. Weil magnetischer und geografischer Pol nicht zusammenfallen, zeigt sie fast überall
+    ein wenig daneben.
+  herstellung: >-
+    Man streicht eine Nadel mehrmals in derselben Richtung über einen Magnetstein. Dann schwimmt sie auf Wasser, hängt an
+    einem Faden oder balanciert auf einer Spitze.
+  wirkung: >-
+    Schiffe konnten auch bei Wolken Kurs halten und die Saison verlängern. Mit Kurslinien entstanden im Mittelmeer die ersten
+    genauen Seekarten. Ohne Kompass wären die Ozeanfahrten des 15. Jahrhunderts kaum denkbar.
+  besonders: >-
+    Chinesische Texte lassen die Nadel nach Süden zeigen. Physikalisch ist das dasselbe, sie hat ja zwei Enden.
+  debatte: >-
+    Ob der Kompass aus China nach Westen wanderte, ist unklar. In Europa taucht er um 1187 auf, in arabischen Quellen erst
+    etwas später.
+  stationen:
+    - { jahr: 1044, art: erfindung, ort: "Kaifeng, China", region: ostasien, lat: 34.8, lon: 114.35, text: "Ein magnetisierter Fisch aus Eisenblech schwimmt in einer Schale." }
+    - { jahr: 1088, art: weiterentwicklung, ort: "Zhenjiang, China", region: ostasien, lat: 32.2, lon: 119.45, text: "Shen Kuo vergleicht vier Aufhängungen der Nadel." }
+    - { jahr: 1117, art: verbreitung, ort: "Guangzhou, China", region: ostasien, lat: 23.13, lon: 113.26, text: "Ein Bericht beschreibt die Nadel auf Schiffen." }
+    - { jahr: 1187, art: verbreitung, ort: "England und Frankreich", region: europa, lat: 48.85, lon: 2.35, umstritten: true, text: "Alexander Neckam erwähnt eine Nadel, die Seeleuten den Norden zeigt." }
+  links:
+    - { von: eisen, typ: technisch, text: "Nur Eisen und wenige andere Stoffe lassen sich dauerhaft magnetisieren." }
+    - { von: nadel, typ: technisch, text: "Die Magnetnadel war zuerst eine Nähnadel." }
+    - { von: segel, typ: historisch, text: "Fernfahrt verlangte nach einer Richtung bei jedem Wetter." }
+  quellen: [li-shuhua-1954, aczel-2001, temple-1986]
+
+- id: raederuhr
+  epoche: wege
+  kategorie: wissen
+  art: erfindung
+  gewicht: 3
+  jahr: 1283
+  genauigkeit: circa
+  name: Räderuhr
+  auch: [Mechanische Uhr, Hemmung, Turmuhr, Su Song, Spindelhemmung]
+  kurz: Ein fallendes Gewicht, immer wieder angehalten. Das Ticken zerlegt die Zeit in gleiche Stücke.
+  personen:
+    - { name: Su Song, leben: "1020–1101", rolle: "baute einen astronomischen Uhrturm mit Wasserhemmung" }
+  materialien: [Eisen, Bronze, Seil, Stein]
+  problem: >-
+    Klöster brauchten feste Gebetszeiten, Städte Arbeits- und Marktzeiten. Sonnenuhren schweigen nachts, Wasseruhren frieren
+    im Winter ein.
+  funktion: >-
+    Ein Gewicht will das Räderwerk antreiben. Die Hemmung lässt es nur zahnweise laufen: Ein Hebel hält das Rad an, ein
+    schwingender Balken stößt ihn wieder weg. So wird aus einem Fallen ein Takt. Diesen Takt zählen die Zahnräder.
+  herstellung: >-
+    Schmiede fertigten eiserne Räder und Rahmen für Turmuhren, mannshoch und ohne Zifferblatt. Sie schlugen nur die Glocke.
+    Man stellte sie täglich nach der Sonne, denn sie gingen leicht eine Viertelstunde falsch.
+  wirkung: >-
+    Stunden wurden gleich lang, im Sommer wie im Winter. Arbeit ließ sich nach Zeit bezahlen. Uhrmacher wurden zu den besten
+    Feinmechanikern ihrer Zeit und bauten später Instrumente und Automaten.
+  besonders: >-
+    Su Songs Turm in Kaifeng hatte schon um 1090 eine Art Hemmung, bei der sich Becher an einem Rad mit Wasser füllten. Er ging
+    verloren, als die Stadt 1127 erobert wurde.
+  debatte: >-
+    Wo und von wem die europäische Hemmung erfunden wurde, ist unbekannt. Dass ein Hinweis aus China half, ist möglich, aber
+    nicht belegt.
+  stationen:
+    - { jahr: 1090, art: erfindung, ort: "Kaifeng, China", region: ostasien, lat: 34.8, lon: 114.35, text: "Su Songs Uhrturm mit Wasserrad und Hemmung." }
+    - { jahr: 1283, art: erfindung, ort: "Dunstable, England", region: europa, lat: 51.89, lon: -0.52, text: "Ein Kloster schafft eine Uhr mit Gewicht an." }
+    - { jahr: 1386, art: verbreitung, ort: "Salisbury, England", region: europa, lat: 51.06, lon: -1.8, text: "Eine der ältesten Uhren, die noch laufen." }
+  links:
+    - { von: wasseruhr, typ: historisch, text: "Sie löst die Wasseruhr ab und übernimmt deren Glockenwerk." }
+    - { von: antikythera, typ: plausibel, text: "Die Kunst, mit Zahnrädern zu zählen, könnte über Byzanz und Bagdad überlebt haben." }
+    - { von: eisen, typ: technisch, text: "Geschmiedete Räder, die jahrelang laufen." }
+  quellen: [landes-1983, dohrn-1996, needham-1960]
+  labor: uhr
+
+- id: dschunke
+  epoche: wege
+  kategorie: verkehr
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 1100
+  genauigkeit: circa
+  name: Hochseedschunke
+  auch: [Dschunke, Schott, Heckruder, Zheng He, Quanzhou]
+  kurz: Wasserdichte Schotten, Ruder am Heck, Segel mit Latten. Chinas Handelsschiffe waren jahrhundertelang die größten und sichersten.
+  personen:
+    - { name: Zheng He, leben: "1371–1433", rolle: "führte sieben Flotten bis Ostafrika" }
+  materialien: [Tanne, Kiefer, Kampferholz, Eisennägel, Tungöl]
+  problem: >-
+    Der Handel mit Porzellan und Seide ging über Monate auf offener See. Ein einziges Leck kostete Schiff, Ladung und
+    Mannschaft.
+  funktion: >-
+    Querwände teilen den Rumpf in Kammern. Läuft eine voll, tragen die übrigen das Schiff. Zugleich versteifen sie den Rumpf.
+    Das Lattensegel hat viele kleine Felder, steht flach im Wind und lässt sich wie eine Jalousie verkleinern. Das Ruder am
+    Heck wirkt tiefer und kräftiger als ein Seitenruder.
+  herstellung: >-
+    Mehrere Lagen Planken wurden mit Eisennägeln befestigt und mit einem Kitt aus Kalk, Hanf und Tungöl gedichtet.
+  wirkung: >-
+    Von Quanzhou aus verbanden solche Schiffe China mit Java, Indien und Arabien. Europäische Werften übernahmen
+    Schottwände erst im 18. und 19. Jahrhundert.
+  besonders: >-
+    1974 fand man im Schlick vor Quanzhou ein Handelsschiff aus den 1270er Jahren mit dreizehn Abteilungen. An Bord lagen vor
+    allem Dufthölzer und Gewürze.
+  debatte: >-
+    Zheng Hes größte Schiffe sollen 130 Meter lang gewesen sein. Viele Fachleute halten das bei Holz für unmöglich und
+    rechnen mit etwa der Hälfte.
+  stationen:
+    - { jahr: 1100, art: weiterentwicklung, ort: "Quanzhou, China", region: ostasien, lat: 24.87, lon: 118.68, text: "Hafen für Fahrten bis Arabien, Schiffe mit Kompass und Schotten." }
+    - { jahr: 1405, art: skalierung, ort: "Nanjing, China", region: ostasien, lat: 32.06, lon: 118.77, text: "Zheng Hes erste Flotte mit über 27000 Menschen." }
+    - { jahr: 1418, art: verbreitung, ort: "Malindi, Kenia", region: ostafrika, lat: -3.22, lon: 40.12, text: "Die Flotte erreicht Ostafrika und bringt eine Giraffe heim." }
+  links:
+    - { von: segel, typ: technisch, text: "Das Segel bekommt Latten und dreht sich um den Mast." }
+    - { von: boot, typ: technisch, text: "Flussschiffe mit Querwänden waren das Vorbild." }
+    - { von: kompass, typ: historisch, text: "Hochseefahrt auch unter Wolken." }
+    - { von: porzellan, typ: historisch, text: "Schwere, wasserfeste Ladung füllte den Kiel." }
+  quellen: [kimura-2016, levathes-1994, deng-2011]
+  labor: segeln
+
+- id: trockenmauer
+  epoche: wege
+  kategorie: bauen
+  art: weiterentwicklung
+  gewicht: 1
+  jahr: 1100
+  genauigkeit: circa
+  name: Mauern ohne Mörtel
+  auch: [Groß-Simbabwe, Trockenmauerwerk, Granit]
+  kurz: Eine elf Meter hohe Mauer aus einer Million Granitblöcken, ohne ein Gramm Mörtel. Groß-Simbabwe war Hauptstadt eines Handelsreichs.
+  materialien: [Granit]
+  problem: >-
+    Die Herrscher eines wachsenden Reichs wollten ihren Bezirk abgrenzen und zeigen, wer sie sind. Der Baustoff lag überall
+    herum, Kalk für Mörtel dagegen nicht.
+  funktion: >-
+    Granit platzt bei Hitze und Kälte in flachen Schalen ab. Daraus schlug man ziegelgroße Blöcke. Jede Lage liegt etwas
+    zurückgesetzt, so lehnt sich die Mauer an sich selbst. Reibung und Gewicht halten, was anderswo Mörtel hält, und kleine
+    Bewegungen richten keinen Schaden an.
+  herstellung: >-
+    Außen sorgfältig behauene Lagen, innen ein Kern aus Bruchstein. Die Große Einfriedung ist 250 Meter lang und an der Basis
+    stellenweise über fünf Meter dick.
+  wirkung: >-
+    Die Stadt lebte von Rindern, Gold und Fernhandel. Glasperlen und Porzellan kamen über Kilwa. Hunderte kleinere Anlagen
+    derselben Bauweise stehen im südlichen Afrika.
+  besonders: >-
+    Das Land trägt den Namen der Ruine. Dzimba dza mabwe bedeutet auf Shona Häuser aus Stein.
+  debatte: >-
+    Kolonialbehörden behaupteten lange, Phönizier oder Araber hätten gebaut. Archäologen widerlegten das schon ab 1905. Heute
+    werden vor allem Ablauf und Zahl der Bewohner diskutiert.
+  stationen:
+    - { jahr: 1100, art: weiterentwicklung, ort: "Groß-Simbabwe", region: suedafrika, lat: -20.27, lon: 30.93, text: "Steinmauern auf dem Hügel und im Tal, erbaut von Vorfahren der Shona." }
+    - { jahr: 1450, art: verbreitung, ort: "Khami, Simbabwe", region: suedafrika, lat: -20.16, lon: 28.38, text: "Nachfolgestadt mit verzierten Terrassenmauern." }
+  links:
+    - { von: goebekli, typ: parallel, text: "Auch dort fügte man Steinmauern ohne Mörtel." }
+    - { von: gold, typ: historisch, text: "Goldhandel finanzierte die Stadt." }
+    - { von: eisen-afrika, typ: technisch, text: "Eisenwerkzeug half beim Zurichten des Granits." }
+  quellen: [chirikure-2020, chirikure-2008, unesco-simbabwe]
+
+- id: chinampa
+  epoche: wege
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: 1150
+  genauigkeit: circa
+  name: Chinampa
+  auch: [schwimmende Gärten, Azteken, Xochimilco, Hochbeet]
+  kurz: Felder mitten im See, aus Schlamm und Schilf. Sie ernährten eine der größten Städte der Welt.
+  materialien: [Schlamm, Schilf, Weidenstämme]
+  problem: >-
+    Im Hochtal von Mexiko drohten Trockenheit und Frost. Flache Seen gab es reichlich, Ackerland am Ufer kaum.
+  funktion: >-
+    Lange, schmale Beete liegen knapp über dem Wasser. Feuchtigkeit steigt von unten auf, Gießen ist kaum nötig. Das Wasser
+    der Kanäle speichert Wärme und mildert Nachtfröste. Schlamm vom Grund düngt die Beete immer wieder neu.
+  herstellung: >-
+    Man steckte ein Rechteck im flachen See ab, schichtete Schilf und Schlamm auf und pflanzte Weiden an die Ränder. Ihre
+    Wurzeln halten das Ufer. Setzlinge zog man auf eigenen Flößen vor.
+  wirkung: >-
+    Mehrere Ernten im Jahr waren möglich. Boote brachten Mais, Bohnen, Chili und Blumen nach Tenochtitlan, eine Stadt mit wohl
+    rund 200000 Menschen. Sie wuchs selbst auf solchem Boden.
+  besonders: >-
+    Schwimmende Gärten waren es nie, die Beete stehen fest auf dem Grund. In Xochimilco am Rand von Mexiko-Stadt werden
+    einige bis heute bestellt.
+  stationen:
+    - { jahr: 1150, art: erfindung, ort: "Xaltocan, Mexiko", region: mesoamerika, lat: 19.71, lon: -99.05, text: "Hochbeete im nördlichen See, lange vor den Azteken." }
+    - { jahr: 1430, art: skalierung, ort: "Xochimilco und Chalco, Mexiko", region: mesoamerika, lat: 19.26, lon: -99.1, text: "Planmäßige Anlage auf Tausenden Hektar." }
+  links:
+    - { von: mais, typ: technisch, text: "Hauptfrucht der Beete." }
+    - { von: kuk, typ: parallel, text: "In Neuguinea legte man Jahrtausende früher Beete im Sumpf an." }
+    - { von: bewaesserung, typ: parallel, text: "Hier kommt nicht das Wasser zum Feld, das Feld kommt ins Wasser." }
+  quellen: [frederick-2007, morehart-2014, unesco-xochimilco]
+
+- id: spinnrad
+  epoche: wege
+  kategorie: textil
+  art: erfindung
+  gewicht: 2
+  jahr: 1150
+  genauigkeit: circa
+  umstritten: true
+  name: Spinnrad
+  auch: [Handspindelrad, Charkha, Flügelspinnrad, Riemenantrieb]
+  kurz: Ein großes Rad dreht über eine Schnur eine kleine Spindel. Der Faden entsteht drei- bis zehnmal so schnell.
+  materialien: [Holz, Schnur, Eisen]
+  problem: >-
+    Weber hatten nie genug Garn. Für einen Webstuhl mussten mehrere Menschen mit der Handspindel spinnen, meist Frauen in
+    jeder freien Minute.
+  funktion: >-
+    Eine Schnur läuft um ein großes und ein kleines Rad. Eine Umdrehung des großen lässt die Spindel dutzende Male rotieren.
+    Beim Verdrehen klemmen sich die Fasern gegenseitig fest. Danach wird der fertige Faden auf dieselbe Spindel gewickelt.
+  herstellung: >-
+    Ein leichtes Holzrad mit Speichen oder Schnurbespannung, dazu ein Gestell mit Lagern. Spätere Räder bekamen einen Flügel,
+    der gleichzeitig dreht und aufwickelt, und ein Trittbrett.
+  wirkung: >-
+    Tuch wurde billiger. Aus abgelegter Wäsche wurden Lumpen und daraus Papier, gerade rechtzeitig vor dem Buchdruck. Der
+    Riemenantrieb des Spinnrads läuft später in jeder Fabrik.
+  besonders: >-
+    Eine Zunftordnung aus Speyer erlaubte um 1280 Radgarn nur für den Schuss, die querlaufenden Fäden. Für die stark belastete
+    Kette war es noch zu schwach.
+  debatte: >-
+    Indien, China und die islamische Welt kommen als Ursprung in Frage. Bilder und Texte erscheinen in allen drei Regionen
+    in ähnlicher Zeit.
+  stationen:
+    - { jahr: 1150, art: erfindung, ort: "Indien, China oder Iran", region: suedasien, lat: 28.6, lon: 77.2, umstritten: true, text: "Frühe Belege in mehreren Regionen Asiens." }
+    - { jahr: 1237, art: verbreitung, ort: "Bagdad, Irak", region: westasien, lat: 33.34, lon: 44.4, text: "Eine Buchmalerei zeigt ein Spinnrad." }
+    - { jahr: 1280, art: verbreitung, ort: "Speyer, Deutschland", region: europa, lat: 49.32, lon: 8.43, text: "Zunftordnung schränkt Garn vom Rad ein." }
+    - { jahr: 1313, art: skalierung, ort: "Nordchina", region: ostasien, lat: 35.5, lon: 114.5, text: "Wang Zhen beschreibt wassergetriebene Räder mit 32 Spindeln für Ramie." }
+  links:
+    - { von: spindel, typ: technisch, text: "Die Spindel bleibt, sie liegt jetzt waagrecht und wird angetrieben." }
+    - { von: rad, typ: technisch, text: "Ein Rad, das Geschwindigkeit übersetzt." }
+    - { von: baumwolle, typ: historisch, text: "Kurze Baumwollfasern ließen sich am Rad gut verspinnen." }
+  quellen: [white-1962, pacey-1990, hassan-1986]
+
+- id: kurbelwelle
+  epoche: wege
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 2
+  jahr: 1206
+  genauigkeit: genau
+  name: Kurbel und Pleuel
+  auch: [Kurbelwelle, al-Dschazari, Hierapolis, Kolbenpumpe]
+  kurz: Drehung wird zum Hin und Her und umgekehrt. Ohne dieses Gelenk gäbe es weder Dampfmaschine noch Automotor.
+  personen:
+    - { name: al-Dschazari, leben: "1136–1206", rolle: "beschrieb Maschinen mit Kurbel und Kolben im Detail" }
+  materialien: [Holz, Eisen, Kupfer]
+  problem: >-
+    Ein Wasserrad dreht sich. Eine Säge muss hin und her, eine Pumpe auf und ab. Menschenarme können dazwischen vermitteln,
+    aber sie ermüden.
+  funktion: >-
+    Sitzt ein Zapfen neben der Drehachse, beschreibt er einen Kreis. Eine Stange daran wird bei jeder Umdrehung einmal gezogen
+    und einmal geschoben. An den beiden Totpunkten steht das Gestänge still, darüber hilft nur Schwung hinweg.
+  herstellung: >-
+    Al-Dschazari zeichnete seine Maschinen mit allen Teilen und Maßen, damit Handwerker sie nachbauen konnten. Seine Pumpe
+    hatte zwei Kolben in Kupferzylindern, die sich abwechseln.
+  wirkung: >-
+    Das Gelenk steckt in Sägewerken, Pumpen, Dampfmaschinen, Fahrrädern und Verbrennungsmotoren. Kaum ein mechanisches Bauteil
+    hat eine so lange Laufbahn.
+  besonders: >-
+    Ein Relief auf einem Sarkophag aus Hierapolis zeigt eine Steinsäge am Wasserrad mit Kurbel und Pleuel, rund tausend Jahre
+    vor al-Dschazari. Darunter steht der Name des Müllers Marcus Aurelius Ammianos.
+  stationen:
+    - { jahr: 100, art: erfindung, ort: "Han-China", region: ostasien, lat: 34.6, lon: 112.4, text: "Tonmodelle zeigen Kornfegen mit Handkurbel." }
+    - { jahr: 250, art: erfindung, ort: "Hierapolis, Türkei", region: westasien, lat: 37.92, lon: 29.13, text: "Steinsäge am Wasserrad mit Kurbel und Pleuelstange." }
+    - { jahr: 1206, art: weiterentwicklung, ort: "Diyarbakır, Türkei", region: westasien, lat: 37.91, lon: 40.24, text: "Doppelkolbenpumpe im Maschinenbuch des al-Dschazari." }
+  links:
+    - { von: wassermuehle, typ: technisch, text: "Das Wasserrad liefert die Drehung." }
+    - { von: rad, typ: technisch, text: "Ein Zapfen neben der Achse genügt." }
+  quellen: [ritti-2007, jazari-1974]
+
+- id: brille
+  epoche: wege
+  kategorie: medizin
+  art: erfindung
+  gewicht: 2
+  jahr: 1286
+  genauigkeit: circa
+  name: Brille
+  auch: [Lesebrille, Linse, Beryll, Augenglas]
+  kurz: Zwei geschliffene Gläser geben alternden Augen die Nähe zurück. Wer lesen und fein arbeiten muss, gewinnt Jahrzehnte.
+  materialien: [Glas, Bergkristall, Horn, Eisen]
+  problem: >-
+    Ab etwa 45 Jahren wird die Augenlinse starr. Nahes verschwimmt. Schreiber, Goldschmiede und Weber mussten aufhören, wenn
+    sie am meisten konnten.
+  funktion: >-
+    Eine nach außen gewölbte Linse bündelt das Licht schon vor dem Auge. Der Augenlinse bleibt weniger zu tun, und das Bild
+    liegt wieder scharf auf der Netzhaut. Gegen Kurzsichtigkeit braucht es die umgekehrte, hohle Form.
+  herstellung: >-
+    Klares Glas wird mit Sand und Schmirgel in einer Schale rund geschliffen und dann poliert. Zwei Gläser in Fassungen aus
+    Horn oder Knochen, mit einem Niet verbunden, klemmte man auf die Nase.
+  wirkung: >-
+    Das Berufsleben gelernter Leute verlängerte sich. Brillenmacher in Venedig und Florenz schliffen bald Linsen in Serie. Aus
+    ihren Werkstätten kamen um 1600 Fernrohr und Mikroskop.
+  besonders: >-
+    1306 predigte Giordano da Pisa in Florenz, die Kunst der Brille sei noch keine zwanzig Jahre alt, und er habe selbst mit
+    dem Mann gesprochen, der sie erfand. Den Namen nannte er nicht.
+  debatte: >-
+    Der oft genannte Erfinder Salvino degli Armati ist eine Erfindung des 17. Jahrhunderts.
+  stationen:
+    - { jahr: 1286, art: erfindung, ort: "Pisa, Italien", region: europa, lat: 43.72, lon: 10.4, text: "Unbekannter Handwerker; Alessandro della Spina macht das Wissen öffentlich." }
+    - { jahr: 1301, art: skalierung, ort: "Venedig, Italien", region: europa, lat: 45.44, lon: 12.33, text: "Zunftregeln schützen Käufer vor falschem Kristallglas." }
+    - { jahr: 1450, art: weiterentwicklung, ort: "Florenz, Italien", region: europa, lat: 43.77, lon: 11.26, text: "Hohle Linsen für Kurzsichtige, Verkauf nach Altersstufen." }
+  links:
+    - { von: glasblasen, typ: technisch, text: "Klares, blasenfreies Glas ist die Voraussetzung." }
+    - { von: optik, typ: plausibel, text: "Die Gesetze der Lichtbrechung waren in Gelehrtenkreisen bekannt. Ob die Handwerker sie kannten, ist offen." }
+    - { von: kodex, typ: historisch, text: "Wer viel liest, vermisst die Nähe zuerst." }
+  quellen: [rosen-1956, ilardi-2007]
+  labor: linsen
+
+- id: feuerwaffe
+  epoche: wege
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 2
+  jahr: 1288
+  genauigkeit: circa
+  name: Feuerwaffe
+  auch: [Kanone, Handrohr, Feuerlanze, Geschütz]
+  kurz: Aus der Feuerlanze, einem Bambusrohr voller Pulver, wurde ein Metallrohr, das Kugeln verschießt.
+  materialien: [Bronze, Eisen, Schießpulver, Stein]
+  problem: >-
+    Die Song standen starken Reiterheeren gegenüber. Brandsätze erschreckten Pferde, durchschlugen aber keine Rüstung und
+    keine Mauer.
+  funktion: >-
+    Schließt die Kugel das Rohr gut ab, kann das Gas nur nach vorn. Es schiebt sie auf der ganzen Länge des Laufs an. Je
+    dichter der Sitz und je länger das Rohr, desto mehr Energie bekommt das Geschoss.
+  herstellung: >-
+    Kurze Handrohre goss man aus Bronze wie Glocken. Große Geschütze entstanden auch aus Eisenstäben, die mit heißen Ringen
+    zusammengehalten wurden wie ein Fass.
+  wirkung: >-
+    Burgmauern hielten dem Beschuss nicht mehr stand. Festungen, Heere und Steuern wuchsen. Gewalt wurde unpersönlicher und
+    billiger, mit Folgen für alle Kontinente.
+  besonders: >-
+    Eine Kanone ist eine Wärmekraftmaschine mit einem einzigen Takt. Christiaan Huygens versuchte um 1673, mit Pulver einen
+    Kolben zu bewegen. Daraus entwickelte sein Gehilfe Denis Papin die Idee der Dampfmaschine.
+  debatte: >-
+    Warum entwickelte Europa die Geschütze ab dem 15. Jahrhundert schneller weiter? Ein Vorschlag: Chinas Stadtmauern aus
+    gestampfter Erde waren so dick, dass große Kanonen dort wenig nützten.
+  stationen:
+    - { jahr: 1132, art: erfindung, ort: "De’an, China", region: ostasien, lat: 31.26, lon: 113.69, text: "Feuerlanzen verteidigen eine belagerte Stadt." }
+    - { jahr: 1288, art: weiterentwicklung, ort: "Heilongjiang, China", region: ostasien, lat: 45.5, lon: 126.9, text: "Handrohr aus Bronze, das älteste erhaltene." }
+    - { jahr: 1326, art: verbreitung, ort: "Florenz und England", region: europa, lat: 43.77, lon: 11.26, text: "Erste Urkunde und erstes Bild einer Kanone in Europa." }
+    - { jahr: 1453, art: skalierung, ort: "Konstantinopel", region: westasien, lat: 41.02, lon: 28.93, text: "Osmanische Riesengeschütze brechen die Stadtmauer." }
+  links:
+    - { von: schiesspulver, typ: technisch, text: "Ohne Treibgas kein Schuss." }
+    - { von: bronze, typ: technisch, text: "Zähes Metall hält dem Druck stand." }
+    - { von: wachsguss, typ: technisch, text: "Glocken- und Bronzegießer hatten das nötige Können." }
+  quellen: [andrade-2016, lorge-2008]

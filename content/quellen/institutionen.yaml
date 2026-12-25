@@ -171,3 +171,33 @@
   autoren: "Our World in Data"
   titel: "Solar photovoltaic panel prices"
   url: https://ourworldindata.org/grapher/solar-pv-prices
+- id: unesco-simbabwe
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Great Zimbabwe National Monument"
+  url: https://whc.unesco.org/en/list/364/
+- id: unesco-fes
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Medina of Fez"
+  url: https://whc.unesco.org/en/list/170/
+- id: unesco-nalanda
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Archaeological Site of Nalanda Mahavihara at Nalanda, Bihar"
+  url: https://whc.unesco.org/en/list/1502/
+- id: unesco-xochimilco
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Historic Centre of Mexico City and Xochimilco"
+  url: https://whc.unesco.org/en/list/412/
+- id: unesco-timbuktu
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Timbuktu"
+  url: https://whc.unesco.org/en/list/119/
+- id: unesco-jikji
+  typ: institution
+  autoren: "UNESCO Memory of the World"
+  titel: "Baegun hwasang chorok buljo jikji simche yojeol (vol. II)"
+  url: https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests

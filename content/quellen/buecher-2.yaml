@@ -1,0 +1,232 @@
+# Weitere Monografien, geprüft über OpenLibrary (Titel, Autor, Jahr, ISBN soweit verzeichnet).
+- id: dohrn-1996
+  typ: buch
+  autoren: "Dohrn-van Rossum, G."
+  jahr: 1996
+  titel: "History of the Hour: Clocks and Modern Temporal Orders"
+  in: "University of Chicago Press"
+  isbn: "9780226155111"
+- id: evans-1998
+  typ: buch
+  autoren: "Evans, J."
+  jahr: 1998
+  titel: "The History and Practice of Ancient Astronomy"
+  in: "Oxford University Press"
+  isbn: "9780195095395"
+- id: hassan-1986
+  typ: buch
+  autoren: "al-Hassan, A. Y.; Hill, D. R."
+  jahr: 1986
+  titel: "Islamic Technology: An Illustrated History"
+  in: "Cambridge University Press / UNESCO"
+  isbn: "9780521263337"
+- id: deng-2011
+  typ: buch
+  autoren: "Deng, Y."
+  jahr: 2005
+  titel: "Ancient Chinese Inventions"
+  in: "China Intercontinental Press; Neuausgabe Cambridge University Press 2011"
+  isbn: "9780521186926"
+- id: barrett-2008
+  typ: buch
+  autoren: "Barrett, T. H."
+  jahr: 2008
+  titel: "The Woman Who Discovered Printing"
+  in: "Yale University Press"
+  isbn: "9780300127287"
+- id: ascher-1981
+  typ: buch
+  autoren: "Ascher, M.; Ascher, R."
+  jahr: 1981
+  titel: "Code of the Quipu: A Study in Media, Mathematics, and Culture"
+  in: "University of Michigan Press"
+  isbn: "9780486295541"
+- id: urton-2003
+  typ: buch
+  autoren: "Urton, G."
+  jahr: 2003
+  titel: "Signs of the Inka Khipu"
+  in: "University of Texas Press"
+  isbn: "9780292785397"
+- id: hyslop-1984
+  typ: buch
+  autoren: "Hyslop, J."
+  jahr: 1984
+  titel: "The Inka Road System"
+  in: "Academic Press"
+  isbn: "9780123634603"
+- id: levathes-1994
+  typ: buch
+  autoren: "Levathes, L."
+  jahr: 1994
+  titel: "When China Ruled the Seas"
+  in: "Simon & Schuster / Oxford University Press"
+  isbn: "9781504007375"
+- id: temple-1986
+  typ: buch
+  autoren: "Temple, R. K. G."
+  jahr: 1986
+  titel: "The Genius of China: 3,000 Years of Science, Discovery, and Invention"
+  in: "Simon & Schuster"
+  isbn: "9780671620288"
+- id: king-1999
+  typ: buch
+  autoren: "King, D. A."
+  jahr: 1999
+  titel: "World-Maps for Finding the Direction and Distance to Mecca"
+  in: "Brill"
+  isbn: "9789004113671"
+- id: gimpel-1975
+  typ: buch
+  autoren: "Gimpel, J."
+  jahr: 1975
+  titel: "The Medieval Machine: The Industrial Revolution of the Middle Ages"
+  in: "Gollancz / Penguin"
+  isbn: "9780575021358"
+- id: hill-1984
+  typ: buch
+  autoren: "Hill, D. R."
+  jahr: 1984
+  titel: "A History of Engineering in Classical and Medieval Times"
+  in: "Croom Helm / Open Court"
+  isbn: "9780875484228"
+- id: aczel-2001
+  typ: buch
+  autoren: "Aczel, A. D."
+  jahr: 2001
+  titel: "The Riddle of the Compass: The Invention That Changed the World"
+  in: "Harcourt"
+  isbn: "9780151005062"
+- id: wagner-1993
+  typ: buch
+  autoren: "Wagner, D. B."
+  jahr: 1993
+  titel: "Iron and Steel in Ancient China"
+  in: "Brill"
+  isbn: "9789004096325"
+- id: tylecote-1976
+  typ: buch
+  autoren: "Tylecote, R. F."
+  jahr: 1976
+  titel: "A History of Metallurgy"
+  in: "Metals Society"
+  isbn: "9780904357066"
+- id: partington-1960
+  typ: buch
+  autoren: "Partington, J. R."
+  jahr: 1960
+  titel: "A History of Greek Fire and Gunpowder"
+  in: "Heffer; Nachdruck Johns Hopkins University Press"
+  isbn: "9780801859540"
+- id: casson-1971
+  typ: buch
+  autoren: "Casson, L."
+  jahr: 1971
+  titel: "Ships and Seamanship in the Ancient World"
+  in: "Princeton University Press"
+  isbn: "9780691035369"
+- id: edgerton-1975
+  typ: buch
+  autoren: "Edgerton, S. Y."
+  jahr: 1975
+  titel: "The Renaissance Rediscovery of Linear Perspective"
+  in: "Basic Books"
+  isbn: "9780465069156"
+- id: smith-1993
+  typ: buch
+  autoren: "Smith, R. C."
+  jahr: 1993
+  titel: "Vanguard of Empire: Ships of Exploration in the Age of Columbus"
+  in: "Oxford University Press"
+  isbn: "9780195073577"
+- id: omalley-1964
+  typ: buch
+  autoren: "O’Malley, C. D."
+  jahr: 1964
+  titel: "Andreas Vesalius of Brussels, 1514–1564"
+  in: "University of California Press"
+  url: https://openlibrary.org/works/OL160767W
+- id: brotton-2012
+  typ: buch
+  autoren: "Brotton, J."
+  jahr: 2012
+  titel: "A History of the World in Twelve Maps"
+  in: "Allen Lane / Viking"
+  isbn: "9780670023394"
+- id: monmonier-2004
+  typ: buch
+  autoren: "Monmonier, M."
+  jahr: 2004
+  titel: "Rhumb Lines and Map Wars: A Social History of the Mercator Projection"
+  in: "University of Chicago Press"
+  isbn: "9780226534312"
+- id: gingerich-2004
+  typ: buch
+  autoren: "Gingerich, O."
+  jahr: 2004
+  titel: "The Book Nobody Read: Chasing the Revolutions of Nicolaus Copernicus"
+  in: "Walker & Company"
+  isbn: "9780802714152"
+- id: chang-2004
+  typ: buch
+  autoren: "Chang, H."
+  jahr: 2004
+  titel: "Inventing Temperature: Measurement and Scientific Progress"
+  in: "Oxford University Press"
+  isbn: "9780198038245"
+- id: westfall-1980
+  typ: buch
+  autoren: "Westfall, R. S."
+  jahr: 1980
+  titel: "Never at Rest: A Biography of Isaac Newton"
+  in: "Cambridge University Press"
+  isbn: "9780521231435"
+- id: pacey-1990
+  typ: buch
+  autoren: "Pacey, A."
+  jahr: 1990
+  titel: "Technology in World Civilization: A Thousand-Year History"
+  in: "MIT Press"
+  isbn: "9780262660723"
+- id: kemp-1990
+  typ: buch
+  autoren: "Kemp, M."
+  jahr: 1990
+  titel: "The Science of Art: Optical Themes in Western Art from Brunelleschi to Seurat"
+  in: "Yale University Press"
+  isbn: "9780300043372"
+- id: febvre-1976
+  typ: buch
+  autoren: "Febvre, L.; Martin, H.-J."
+  jahr: 1976
+  titel: "The Coming of the Book: The Impact of Printing 1450–1800"
+  in: "Verso / NLB"
+  isbn: "9780902308176"
+- id: middleton-1964
+  typ: buch
+  autoren: "Middleton, W. E. K."
+  jahr: 1964
+  titel: "The History of the Barometer"
+  in: "Johns Hopkins Press"
+  isbn: "9780801871542"
+- id: sobel-1995
+  typ: buch
+  autoren: "Sobel, D."
+  jahr: 1995
+  titel: "Longitude"
+  in: "Walker"
+  isbn: "9780613022200"
+- id: drake-1978
+  typ: buch
+  autoren: "Drake, S."
+  jahr: 1978
+  titel: "Galileo at Work: His Scientific Biography"
+  in: "University of Chicago Press"
+  isbn: "9780226162263"
+- id: campbell-kelly-2003
+  typ: buch
+  autoren: "Campbell-Kelly, M.; Croarken, M.; Flood, R.; Robson, E. (Hrsg.)"
+  jahr: 2003
+  titel: "The History of Mathematical Tables: From Sumer to Spreadsheets"
+  in: "Oxford University Press"
+  isbn: "9780198508410"

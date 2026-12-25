@@ -1,0 +1,42 @@
+- id: zong-2022
+  typ: artikel
+  autoren: "Zong, R.; Lu, X.; Wang, H. u. a."
+  jahr: 2022
+  titel: "Tracing the origin of Chinese early white porcelain in the late sixth century—evidence from Xing kiln"
+  in: "Archaeometry 65(3), 515-529"
+  doi: 10.1111/arcm.12840
+- id: bagnall-2009
+  typ: buch
+  autoren: "Bagnall, R. S."
+  jahr: 2009
+  titel: "Early Christian Books in Egypt"
+  in: "Princeton University Press"
+  doi: 10.1515/9781400833788
+- id: weller-2005
+  typ: artikel
+  autoren: "Weller, O.; Dumitroaia, G."
+  jahr: 2005
+  titel: "The earliest salt production in the world: an early Neolithic exploitation in Poiana Slatinei-Lunca, Romania"
+  in: "Antiquity Project Gallery, 2002–2016 79(306), 1-4"
+  doi: 10.15184/s2978855200904505
+- id: flad-2011
+  typ: artikel
+  autoren: "Flad, R. K."
+  jahr: 2011
+  titel: "Ancient Salt Production in Sichuan"
+  in: "Salt Production and Social Hierarchy in Ancient China, 35-59"
+  doi: 10.1017/cbo9780511921094.004
+- id: chirikure-2020
+  typ: artikel
+  autoren: "Chirikure, S."
+  jahr: 2020
+  titel: "Chronology of Great Zimbabwe – relative, absolute, and integrated"
+  in: "Great Zimbabwe, 78-110"
+  doi: 10.4324/9780367810412-5
+- id: chirikure-2008
+  typ: artikel
+  autoren: "Chirikure, S.; Pikirayi, I."
+  jahr: 2008
+  titel: "Inside and outside the dry stone walls: revisiting the material culture of Great Zimbabwe"
+  in: "Antiquity 82(318), 976-993"
+  doi: 10.1017/s0003598x00097726

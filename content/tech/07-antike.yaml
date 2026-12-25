@@ -1,0 +1,730 @@
+- id: flaschenzug
+  epoche: antike
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 3
+  jahr: -515
+  genauigkeit: circa
+  name: Kran und Flaschenzug
+  auch: [Rolle, Trispastos, Winde, Tretkran, Archimedes]
+  kurz: Wer das Seil über mehrere Rollen führt, hebt mit einem Bruchteil der Kraft. Bezahlt wird mit Weg.
+  personen:
+    - { name: Archimedes, leben: "um 287–212 v. Chr.", rolle: "beschrieb die Gesetze von Hebel und Rollenzug" }
+  materialien: [Holz, Seil, Bronze, Eisen]
+  problem: >-
+    Ein Steinblock wiegt Tonnen. Über Rampen brauchte man dafür viele Menschen und viel Platz. Eine kleine Stadt hatte
+    beides nicht.
+  funktion: >-
+    Hängt die Last an einer losen Rolle, tragen zwei Seilstücke je die halbe Last. Bei vier Seilstücken ist es ein
+    Viertel, dafür zieht man viermal so viel Seil. Die Arbeit bleibt gleich, sie verteilt sich nur auf mehr Weg.
+    Reibung in den Rollen nimmt etwas davon wieder weg.
+  herstellung: >-
+    Zwei schräge Balken tragen oben den Rollenblock. Eine Winde wickelt das Seil auf, bei großen Kränen ein Tretrad,
+    in dem Menschen laufen. Zange oder Wolf, ein Keilschloss im Stein, halten den Block.
+  wirkung: >-
+    Kleine Trupps konnten nun bauen, wofür man vorher Heere brauchte. Tempel, Häfen, Theater und Schiffsladungen
+    hängen an diesem Prinzip, später Kathedralen und Containerhäfen.
+  besonders: >-
+    Schon um 700 v. Chr. haben Tempelsteine bei Korinth Rillen für Seile. Man hob sie wohl mit einfachen Geräten an,
+    gut ein Jahrhundert vor den ersten Spuren echter Kräne.
+  stationen:
+    - { jahr: -700, art: entdeckung, ort: "Korinth und Isthmia, Griechenland", region: europa, lat: 37.91, lon: 22.99, text: "Seilrillen an Steinblöcken belegen erste Hebeversuche." }
+    - { jahr: -515, art: erfindung, ort: "Griechenland", region: europa, lat: 37.97, lon: 23.73, text: "Löcher für Zangen und Wolf zeigen, dass Kräne die Rampen ablösen." }
+    - { jahr: 100, art: weiterentwicklung, ort: "Rom, Italien", region: europa, lat: 41.89, lon: 12.49, text: "Tretradkräne; das Grabrelief der Haterier zeigt einen im Detail." }
+  links:
+    - { von: schnur, typ: technisch, text: "Alles hängt am Seil." }
+    - { von: rad, typ: technisch, text: "Eine Rolle ist ein Rad, das an Ort und Stelle bleibt." }
+    - { von: pyramide, typ: parallel, text: "In Ägypten löste man dieselbe Aufgabe mit Rampen, Schlitten und vielen Menschen." }
+  quellen: [pierattini-2019, oleson-2009, cotterell-1990]
+  labor: flaschenzug
+
+- id: gusseisen
+  epoche: antike
+  kategorie: material
+  art: erfindung
+  gewicht: 3
+  jahr: -500
+  genauigkeit: circa
+  name: Gusseisen
+  auch: [Hochofen, Roheisen, China, Temperguss]
+  kurz: In China floss Eisen gut anderthalb Jahrtausende früher als in Europa. Man goss es wie Bronze.
+  materialien: [Eisenerz, Holzkohle, Tonform, Gebläse]
+  problem: >-
+    Aus dem Rennofen kommt ein Schwamm, den man mühsam ausschmieden muss. Für viele gleiche Pflugscharen oder Töpfe ist
+    das zu langsam.
+  funktion: >-
+    Bleibt Eisen lange in sehr heißer Holzkohle, nimmt es bis zu vier Prozent Kohlenstoff auf. Damit sinkt sein
+    Schmelzpunkt von 1538 auf etwa 1150 Grad. Es wird flüssig und füllt jede Form. Der Preis dafür: Gusseisen ist
+    spröde und springt unter dem Hammer.
+  herstellung: >-
+    Hohe Schachtöfen mit starkem Gebläse schmelzen das Erz. Gegossen wird in Formen aus Ton oder Metall. Glüht man die
+    Stücke danach tagelang, verliert ihre Oberfläche Kohlenstoff und wird zäh genug für Werkzeuge.
+  wirkung: >-
+    Eisen wurde in China zur Massenware: Pflugscharen, Hacken, Kochtöpfe, Salzpfannen. 117 v. Chr. machte der Staat
+    Eisen und Salz zum Monopol und finanzierte damit Kriege und Verwaltung.
+  besonders: >-
+    Um 31 n. Chr. ließ der Beamte Du Shi Blasebälge mit Wasserkraft antreiben. Die Chronik lobt ihn, weil es die
+    Arbeit des Volkes verringerte.
+  debatte: >-
+    Warum gerade China? Eine lange Tradition des Bronzegusses mit heißen Öfen und guten Tonformen bot einen Vorsprung.
+    Eisen aus Rennöfen gab es dort ebenfalls, wie neuere Funde zeigen.
+  stationen:
+    - { jahr: -700, art: erfindung, ort: "Tianma-Qucun, China", region: ostasien, lat: 35.72, lon: 111.55, text: "Bruchstücke gehören zu den frühesten bekannten Gusseisenfunden." }
+    - { jahr: -500, art: skalierung, ort: "Zentralchina", region: ostasien, lat: 34.4, lon: 113.7, text: "Ackergeräte aus Eisen werden in Serie gegossen." }
+    - { jahr: 1200, art: verbreitung, ort: "Lapphyttan, Schweden", region: europa, lat: 60.05, lon: 15.85, text: "Hochöfen erscheinen in Nordeuropa, wohl eigenständig entwickelt." }
+  links:
+    - { von: eisen, typ: technisch, text: "Erz, Holzkohle und Schacht sind dieselben, nur heißer und länger." }
+    - { von: bronze, typ: historisch, text: "Chinas Bronzegießer brachten Formenbau und Ofentechnik mit." }
+    - { von: toepferofen, typ: technisch, text: "Öfen für hartes Steinzeug hatten die nötige Hitze vorgemacht." }
+  quellen: [wagner-1993, liu-eisen-2025, wagner-2020]
+  labor: ofen
+
+- id: armbrust
+  epoche: antike
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 1
+  jahr: -500
+  genauigkeit: circa
+  name: Armbrust
+  auch: [Abzug, Bronzeabzug, Gastraphetes, Terrakotta-Armee]
+  kurz: Ein Riegel aus Bronze hält die Sehne, bis der Finger zieht. Kraft und Zielen werden getrennt.
+  materialien: [Holz, Horn, Bronze, Sehne]
+  problem: >-
+    Ein starker Bogen verlangt jahrelange Übung und Kraft im Moment des Zielens. Für große Heere aus Bauern war das zu
+    viel verlangt.
+  funktion: >-
+    Die Sehne rastet hinter einem Haken ein. Ein kleiner Hebel mit günstigen Längen hält hunderte Kilo Zugkraft mit
+    einem Finger. Gespannt wird vorher, mit Armen, Füßen oder Winde. Danach kann der Schütze in Ruhe zielen.
+  herstellung: >-
+    Der chinesische Abzug besteht aus wenigen gegossenen Bronzeteilen, die mit Bolzen gehalten werden. Tausende fand man
+    bei der Terrakotta-Armee, so ähnlich, dass ihre Maße nur um Bruchteile eines Millimeters schwanken.
+  wirkung: >-
+    Mit kurzer Ausbildung konnten viele Soldaten mit großer Wucht schießen. Verlässliche Bauteile wurden zur
+    Staatsaufgabe, samt Prüfstempel und Verantwortlichen.
+  besonders: >-
+    Die Vermessung der Abzüge zeigt, dass sie in getrennten Werkstattgruppen entstanden, die komplette Partien
+    fertigten. Es war also Serienfertigung ohne Fließband.
+  stationen:
+    - { jahr: -500, art: erfindung, ort: "China, Zeit der Streitenden Reiche", region: ostasien, lat: 32.0, lon: 114.0, text: "Armbrüste mit Bronzeabzug kommen auf." }
+    - { jahr: -399, art: erfindung, ort: "Syrakus, Sizilien", region: europa, lat: 37.07, lon: 15.29, text: "Griechische Ingenieure bauen den Bauchspanner, Vorläufer der Katapulte." }
+    - { jahr: -210, art: skalierung, ort: "Mausoleum des Ersten Kaisers, Xi’an", region: ostasien, lat: 34.38, lon: 109.27, text: "Abzüge und Pfeilspitzen in großen, geprüften Serien." }
+  links:
+    - { von: bogen, typ: technisch, text: "Die Armbrust ist ein quer montierter Bogen." }
+    - { von: bronze, typ: technisch, text: "Nur präzise gegossenes Metall hält den Zug der Sehne." }
+  quellen: [li-xiuzhen-2014, oleson-2009, temple-1986]
+  labor: bogen
+
+- id: strasse
+  epoche: antike
+  kategorie: bauen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: -312
+  genauigkeit: genau
+  name: Straßennetz
+  auch: [Via Appia, Königsstraße, Römerstraße, Pflasterstraße, Meilenstein]
+  kurz: Eine Straße ist ein Bauwerk. Viele zusammen halten ein Reich zusammen.
+  personen:
+    - { name: Appius Claudius Caecus, leben: "um 340–273 v. Chr.", rolle: "ließ als Zensor die Via Appia bauen" }
+  materialien: [Schotter, Kies, Steinplatten, Holz]
+  problem: >-
+    Wege werden bei Regen zu Schlamm. Boten, Heere und Steuern kommen zu spät, und niemand weiß, wie weit es noch ist.
+  funktion: >-
+    Entscheidend ist die Entwässerung. Schichten aus grobem und feinem Gestein verteilen den Druck, eine leichte Wölbung
+    lässt Regen in die Gräben ablaufen. Stationen mit frischen Pferden und Meilensteine machen Reisen planbar.
+  herstellung: >-
+    Vermesser legten die Linie mit einfachen Peilgeräten fest. Soldaten und Anwohner hoben den Graben aus, füllten
+    Schichten auf und verdichteten sie. Pflaster gab es vor allem nahe den Städten, sonst genügte Kies.
+  wirkung: >-
+    Nachrichten, Waren, Religionen und Krankheiten reisten nun schneller. Viele Linien sind noch heute Hauptstraßen.
+    Straßen dienten zugleich der Kontrolle: Auf ihnen kam auch die Armee.
+  besonders: >-
+    Eine Kartierung von 2025 zählt für das Römische Reich um 150 n. Chr. fast 300000 Kilometer Straßen. Nur bei knapp
+    drei Prozent ist der genaue Verlauf gesichert.
+  stationen:
+    - { jahr: -500, art: weiterentwicklung, ort: "Susa bis Sardes, Persisches Reich", region: westasien, lat: 32.19, lon: 48.25, text: "Königsstraße mit Reiterstationen, rund 2500 Kilometer lang." }
+    - { jahr: -312, art: weiterentwicklung, ort: "Rom bis Capua, Italien", region: europa, lat: 41.85, lon: 12.52, text: "Via Appia, erste der großen römischen Fernstraßen." }
+    - { jahr: -212, art: weiterentwicklung, ort: "Xianyang, China", region: ostasien, lat: 34.33, lon: 108.7, text: "Die Gerade Straße des Ersten Kaisers führt weit nach Norden." }
+  links:
+    - { von: rad, typ: historisch, text: "Wagen verlangen festen Grund." }
+    - { von: stadt, typ: historisch, text: "Städte wollen beliefert werden." }
+    - { von: pferd, typ: historisch, text: "Reiterstaffeln machten Straßen zu Nachrichtenwegen." }
+  quellen: [oleson-2009, desoto-2025]
+
+- id: aquaedukt
+  epoche: antike
+  kategorie: bauen
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: -312
+  genauigkeit: genau
+  name: Aquädukt
+  auch: [Wasserleitung, Pont du Gard, Aqua Appia, Jerwan]
+  kurz: Kilometerlang ein winziges Gefälle halten, über Täler und durch Berge. Die berühmten Bögen sind nur der kleinste Teil.
+  materialien: [Stein, Kalkmörtel, Ziegel, Blei, Ton]
+  problem: >-
+    Eine wachsende Stadt trinkt ihre Brunnen leer und verschmutzt ihren Fluss. Sauberes Quellwasser liegt oft Dutzende
+    Kilometer entfernt.
+  funktion: >-
+    Wasser fließt von allein, solange der Kanal stetig fällt. Zu steil, und es reißt den Putz ab. Zu flach, und es setzt
+    Sand ab. Der größte Teil verläuft unter der Erde. Brücken braucht man nur, um in Tälern die Höhe zu halten.
+  herstellung: >-
+    Mit einem Nivelliertisch, dem Chorobates, wurde das Gefälle abgesteckt. Der Kanal ist mit wasserdichtem Mörtel aus
+    Kalk und Ziegelmehl ausgekleidet. In der Stadt verteilen Becken und Bleirohre das Wasser.
+  wirkung: >-
+    Rom hatte in der Kaiserzeit elf große Leitungen. Sie speisten Brunnen, Bäder, Latrinen und die Häuser der Reichen.
+    Wasser wurde zur öffentlichen Leistung und zum Zeichen von Macht.
+  besonders: >-
+    Die Leitung nach Nîmes, zu der der Pont du Gard gehört, ist rund 50 Kilometer lang und fällt dabei nur etwa
+    17 Meter. Das sind im Schnitt gut 30 Zentimeter pro Kilometer.
+  debatte: >-
+    Große Wasserleitungen sind keine römische Erfindung. Der assyrische König Sanherib ließ um 690 v. Chr. bei Jerwan
+    einen steinernen Aquädukt für Ninive bauen, auf Samos grub man um 530 v. Chr. einen Tunnel von beiden Seiten.
+  stationen:
+    - { jahr: -690, art: erfindung, ort: "Jerwan, Irak", region: westasien, lat: 36.67, lon: 43.4, text: "Kanalbrücke aus Kalkstein für die Wasserversorgung von Ninive." }
+    - { jahr: -312, art: weiterentwicklung, ort: "Rom, Italien", region: europa, lat: 41.88, lon: 12.51, text: "Aqua Appia, fast ganz unterirdisch." }
+    - { jahr: 50, art: weiterentwicklung, ort: "Pont du Gard, Frankreich", region: europa, lat: 43.947, lon: 4.535, text: "Drei Bogenreihen, fast 50 Meter hoch, ohne Mörtel gefügt." }
+  links:
+    - { von: kanalisation, typ: historisch, text: "Sauberes Wasser hinein, schmutziges hinaus: Beides gehört zusammen." }
+    - { von: qanat, typ: parallel, text: "Auch dort trägt ein genaues Gefälle das Wasser." }
+    - { von: kalkputz, typ: technisch, text: "Die Auskleidung ist ein weiterentwickelter Kalkputz." }
+  quellen: [hodge-1992, unesco-pont-du-gard, oleson-2009]
+  labor: bewaesserung
+
+- id: wootz
+  epoche: antike
+  kategorie: material
+  art: erfindung
+  gewicht: 1
+  jahr: -300
+  genauigkeit: circa
+  name: Wootz-Stahl
+  auch: [Damaszenerstahl, Tiegelstahl, Ukku, Damaszener Klinge]
+  kurz: In Südindien und Sri Lanka schmolz man Stahl in kleinen Tontiegeln. Klingen daraus tragen ein Muster wie Wasser.
+  materialien: [Eisen, Holz, Blätter, Tontiegel]
+  problem: >-
+    Aufgekohlter Schmiedestahl ist ungleichmäßig, mit weichen und harten Stellen und Resten von Schlacke.
+  funktion: >-
+    Im verschlossenen Tiegel nimmt das Eisen Kohlenstoff aus Holz und Blättern auf, bis es schmilzt. Schlacke schwimmt
+    oben. Beim langsamen Abkühlen ordnen sich harte Karbide in Schichten. Geschickt geschmiedet und geätzt, werden sie
+    als feine Linien sichtbar.
+  herstellung: >-
+    Tiegel aus Ton und Reisspelzen wurden mit Eisen und Pflanzenteilen gefüllt, zugedeckt und stundenlang erhitzt. Heraus
+    kam ein faustgroßer Kuchen, der als Barren gehandelt wurde.
+  wirkung: >-
+    Die Barren reisten über das Arabische Meer bis nach Persien und Syrien. Dort entstanden Klingen, die in Europa als
+    Damaszener berühmt wurden. Europäische Chemiker, darunter Michael Faraday, versuchten den Stahl nachzumachen und
+    lernten dabei viel über Legierungen.
+  besonders: >-
+    In einem Damaszener Säbel aus dem 17. Jahrhundert fand man 2006 Kohlenstoffnanoröhren. Hergestellt wurden sie, ohne
+    dass jemand davon wissen konnte.
+  debatte: >-
+    Um 1800 ging das Verfahren verloren. Vielleicht versiegte ein bestimmtes Erz mit Spuren von Vanadium, vielleicht
+    brach der Handel weg. Beides wird diskutiert.
+  stationen:
+    - { jahr: -300, art: erfindung, ort: "Tamil Nadu, Indien", region: suedasien, lat: 11.1, lon: 77.5, text: "Tiegelfunde und Klingen weisen auf frühen Tiegelstahl." }
+    - { jahr: 800, art: weiterentwicklung, ort: "Samanalawewa, Sri Lanka", region: suedasien, lat: 6.67, lon: 80.8, text: "Öfen am Hang nutzen den Monsunwind als Gebläse." }
+    - { jahr: 1000, art: verbreitung, ort: "Persien und Syrien", region: westasien, lat: 33.51, lon: 36.29, text: "Schmiede verarbeiten importierte und eigene Tiegelbarren." }
+  links:
+    - { von: stahl, typ: technisch, text: "Dasselbe Prinzip, aber flüssig und damit gleichmäßig." }
+    - { von: glas, typ: plausibel, text: "Mit geschlossenen Tiegeln arbeiteten auch Glasmacher." }
+  quellen: [ranganathan-2006, juleff-1996, reibold-2006]
+
+- id: maya-schrift
+  epoche: antike
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: -300
+  genauigkeit: circa
+  name: Schrift in Mesoamerika
+  auch: [Maya-Schrift, Hieroglyphen der Maya, Olmeken, Glyphen, San Bartolo]
+  kurz: Eine Schrift, die ohne Vorbild aus der Alten Welt entstand. Sie verbindet Wortzeichen und Silben.
+  materialien: [Kalkstein, Putz, Farbe, Feigenbast]
+  problem: >-
+    Herrscher wollten festhalten, wann sie geboren wurden, wen sie besiegten und welche Götter hinter ihnen standen.
+    Mündliche Überlieferung reichte dafür nicht.
+  funktion: >-
+    Ein Zeichen kann ein ganzes Wort oder eine Silbe bedeuten. Dasselbe Wort lässt sich deshalb auf mehrere Arten
+    schreiben. Die Schreiber nutzten das für Wortspiele und Schmuck. Daten stehen in einem Stellenwertsystem mit einem
+    Zeichen für Null.
+  herstellung: >-
+    Geschrieben wurde mit Pinsel auf Putz und Keramik, gemeißelt in Stein, gemalt in gefaltete Bücher aus Feigenbast. Nur
+    vier solcher Bücher sind sicher bekannt. Spanische Missionare verbrannten viele.
+  wirkung: >-
+    Dynastien, Kriege und Himmelsereignisse sind auf den Tag genau überliefert. Damit gehört Mesoamerika zu den wenigen
+    Orten der Welt, an denen Schrift unabhängig erfunden wurde.
+  besonders: >-
+    Lange hielt man die Glyphen für reine Kalendermystik. Erst in den 1950er Jahren zeigte Juri Knorosow, dass sie Silben
+    enthalten. Er arbeitete in Leningrad, ohne je eine Maya-Stadt gesehen zu haben.
+  debatte: >-
+    Noch älter wäre der Block von Cascajal mit 62 Zeichen aus der Zeit der Olmeken. Weil er nicht bei einer Grabung
+    gefunden wurde und einzigartig ist, zweifeln manche an ihm.
+  stationen:
+    - { jahr: -900, art: erfindung, ort: "Cascajal, Veracruz, Mexiko", region: mesoamerika, lat: 17.8, lon: -94.7, umstritten: true, text: "Steinblock mit unentzifferten Zeichen, den Olmeken zugeschrieben." }
+    - { jahr: -300, art: weiterentwicklung, ort: "San Bartolo, Guatemala", region: mesoamerika, lat: 17.56, lon: -89.39, text: "Gemalte Zeichen gelten als früheste sicher datierte Maya-Schrift." }
+    - { jahr: 700, art: weiterentwicklung, ort: "Palenque, Mexiko", region: mesoamerika, lat: 17.48, lon: -92.05, text: "Lange Texte erzählen die Geschichte einer Dynastie." }
+  links:
+    - { von: keilschrift, typ: parallel, text: "Gleiche Erfindung, eine halbe Welt entfernt und ohne Kontakt." }
+    - { von: kalender, typ: historisch, text: "Viele Inschriften halten Daten fest." }
+    - { von: bildkunst, typ: technisch, text: "Die Zeichen bleiben immer auch Bilder." }
+  quellen: [saturno-2006, rodriguez-2006, coe-1992]
+  labor: schrift
+
+- id: archimedische-schraube
+  epoche: antike
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 1
+  jahr: -250
+  genauigkeit: circa
+  umstritten: true
+  name: Wasserschraube
+  auch: [Archimedische Schraube, Schneckenpumpe, Förderschnecke]
+  kurz: Eine Schnecke im schrägen Rohr trägt Wasser nach oben. Gedreht wird in eine Richtung, ohne Ventile.
+  personen:
+    - { name: Archimedes, leben: "um 287–212 v. Chr.", rolle: "in antiken Texten mit der Schraube verbunden" }
+  materialien: [Holz, Pech, Bronze]
+  problem: >-
+    Felder am Nil und Stollen im Bergwerk brauchen dasselbe: Wasser muss ein, zwei Meter höher. Eimer schaffen das nur
+    stoßweise.
+  funktion: >-
+    In jeder Windung bleibt unten eine kleine Pfütze liegen. Dreht sich die Schnecke, wandert die tiefste Stelle und mit
+    ihr das Wasser aufwärts. Es fließt scheinbar bergab und kommt trotzdem höher an.
+  herstellung: >-
+    Auf einen Holzstamm wurden Weidenruten oder dünne Leisten spiralförmig aufgeklebt, mit Pech gedichtet und mit Brettern
+    ummantelt. Vitruv beschreibt es Schritt für Schritt. Gedreht wurde meist mit den Füßen.
+  wirkung: >-
+    Sie entwässerte römische Bergwerke in Spanien und bewässerte das Niltal bis ins 20. Jahrhundert. Dasselbe Prinzip
+    bewegt heute Getreide, Klärschlamm und Beton, und rückwärts betrieben liefert es Strom.
+  besonders: >-
+    Ein Relief und Texte des assyrischen Königs Sanherib lassen vermuten, dass es die Schraube schon um 700 v. Chr. in
+    Ninive gab, vielleicht sogar aus Bronze gegossen.
+  debatte: >-
+    Archimedes könnte sie in Ägypten kennengelernt statt erfunden haben. Die assyrische Deutung beruht auf einer
+    schwierigen Textstelle und ist umstritten.
+  stationen:
+    - { jahr: -700, art: erfindung, ort: "Ninive, Irak", region: westasien, lat: 36.36, lon: 43.15, umstritten: true, text: "Sanherib rühmt eine neue Art, Wasser zu heben." }
+    - { jahr: -250, art: verbreitung, ort: "Ägypten und Syrakus", region: nordafrika, lat: 31.2, lon: 29.9, text: "Griechische Autoren verbinden sie mit Archimedes." }
+    - { jahr: 50, art: verbreitung, ort: "Rio Tinto, Spanien", region: europa, lat: 37.69, lon: -6.59, text: "Mehrere Schrauben hintereinander halten Bergwerke trocken." }
+  links:
+    - { von: schaduf, typ: historisch, text: "Beide heben Wasser vom Fluss aufs Feld." }
+    - { von: bohrer, typ: plausibel, text: "Drehen, um etwas in Längsrichtung zu bewegen, ist vom Bohren vertraut." }
+  quellen: [dalley-2003, oleson-2009]
+  labor: bewaesserung
+
+- id: wassermuehle
+  epoche: antike
+  kategorie: energie
+  art: erfindung
+  gewicht: 3
+  jahr: -240
+  genauigkeit: circa
+  name: Wassermühle
+  auch: [Wasserrad, Barbegal, Zahnradgetriebe, Vitruv]
+  kurz: Zum ersten Mal arbeitet kein Körper. Der Fluss dreht das Rad, ein Zahnrad lenkt die Bewegung zum Mahlstein.
+  materialien: [Holz, Stein, Eisen]
+  problem: >-
+    Mehl für eine Familie zu mahlen kostete Stunden am Tag, fast immer die Arbeit von Frauen und Versklavten. In
+    Städten wuchs diese Last ins Unermessliche.
+  funktion: >-
+    Wasser drückt gegen Schaufeln oder füllt Kästen, deren Gewicht das Rad dreht. Beim zweiten, dem oberschlächtigen
+    Rad, wird mehr als die Hälfte der Fallenergie genutzt. Ein Winkelgetriebe dreht die waagrechte Achse in die
+    Senkrechte und lässt den Stein schneller laufen als das Rad.
+  herstellung: >-
+    Zimmerleute bauten das Rad aus Holz. Zahnkränze bestanden aus eingesetzten Pflöcken, die man einzeln ersetzen konnte.
+    Wehr und Kanal waren oft aufwendiger als die Mühle selbst.
+  wirkung: >-
+    Wasserkraft trieb bald mehr als Mühlsteine: Sägen, Hämmer, Blasebälge, Walkmühlen. Bis zur Dampfmaschine blieb sie
+    die wichtigste Maschinenkraft. Fabriken standen noch um 1800 dort, wo Wasser fiel.
+  besonders: >-
+    In Barbegal bei Arles drehten sich im 2. Jahrhundert 16 Räder in zwei Reihen am Hang. Kalkkrusten verraten, dass sie
+    jedes Jahr mehrere Monate stillstanden.
+  debatte: >-
+    Lange hieß es, die Antike habe Wassermühlen kaum genutzt, weil es Sklaven gab. Immer mehr Funde widersprechen dem.
+  stationen:
+    - { jahr: -240, art: erfindung, ort: "Östliches Mittelmeer", region: westasien, lat: 36.9, lon: 30.7, umstritten: true, text: "Frühe Beschreibungen und Bezeichnungen deuten auf das 3. Jahrhundert v. Chr." }
+    - { jahr: 31, art: erfindung, ort: "Nanyang, China", region: ostasien, lat: 33.0, lon: 112.5, text: "Wasserräder treiben Blasebälge für Eisenhütten an." }
+    - { jahr: 120, art: skalierung, ort: "Barbegal, Frankreich", region: europa, lat: 43.7, lon: 4.72, text: "Sechzehn Räder mahlen an einem einzigen Hang." }
+  links:
+    - { von: rad, typ: technisch, text: "Ein Rad, das am Ort bleibt und Arbeit abgibt." }
+    - { von: reibstein, typ: technisch, text: "Gemahlen wird weiter zwischen zwei Steinen." }
+    - { von: aquaedukt, typ: technisch, text: "Oft kam das Wasser aus einer Fernleitung." }
+    - { von: brot, typ: historisch, text: "Der Bedarf an Mehl trieb die Entwicklung." }
+  quellen: [wilson-2002, suermelihindi-2018, lucas-2006]
+
+- id: beton
+  epoche: antike
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: -150
+  genauigkeit: circa
+  name: Römischer Beton
+  auch: [Opus caementicium, Puzzolan, Pantheon, Vulkanasche]
+  kurz: Kalk, Vulkanasche und Bruchstein ergeben einen künstlichen Fels. Im Meerwasser wird er mit der Zeit sogar fester.
+  materialien: [Branntkalk, Vulkanasche, Bruchstein, Meerwasser]
+  problem: >-
+    Große Räume überspannt man mit behauenen Steinen nur mühsam. Unter Wasser hält gewöhnlicher Kalkmörtel gar nicht, er
+    braucht Luft zum Härten.
+  funktion: >-
+    Vulkanasche enthält reaktionsfreudige Kieselsäure. Mit Kalk und Wasser bildet sie feste, wasserunlösliche Minerale, an
+    der Luft und unter Wasser. In Hafenmolen lässt Meerwasser über Jahrhunderte weitere Kristalle wachsen, die Risse
+    verriegeln.
+  herstellung: >-
+    Mörtel und faustgroße Steine wurden schichtweise in eine Schalung aus Holz oder Ziegeln gegeben. In der Kuppel des
+    Pantheon mischte man oben leichten Bims, unten schweren Stein bei.
+  wirkung: >-
+    Räume wurden weit und frei. Thermen, Markthallen und Häfen ließen sich mit angelernten Arbeitern rasch errichten. Nach
+    dem Ende Westroms ging das Rezept weitgehend verloren, erst im 18. Jahrhundert suchte man wieder systematisch danach.
+  besonders: >-
+    Die Kuppel des Pantheon misst 43 Meter und ist bis heute die größte aus unbewehrtem Beton. Weiße Kalkklümpchen im
+    Mörtel galten als Pfusch. Neue Versuche zeigen, dass sie Risse von selbst verschließen können.
+  stationen:
+    - { jahr: -150, art: erfindung, ort: "Golf von Neapel, Italien", region: europa, lat: 40.82, lon: 14.12, text: "Asche aus Pozzuoli macht Mörtel wasserfest." }
+    - { jahr: -22, art: skalierung, ort: "Caesarea, Israel", region: westasien, lat: 32.5, lon: 34.89, text: "Hafenmolen im offenen Meer, die Asche kommt per Schiff aus Italien." }
+    - { jahr: 125, art: weiterentwicklung, ort: "Pantheon, Rom", region: europa, lat: 41.8986, lon: 12.4769, text: "Kuppel mit nach oben hin immer leichterem Beton." }
+  links:
+    - { von: kalkputz, typ: technisch, text: "Gebrannter Kalk ist die Grundlage." }
+    - { von: lehmziegel, typ: plausibel, text: "Auch hier wird Masse in Form gebracht statt behauen." }
+  quellen: [lancaster-2005, seymour-2023, jackson-2017]
+
+- id: antikythera
+  epoche: antike
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: -100
+  genauigkeit: circa
+  name: Mechanismus von Antikythera
+  auch: [Astronomische Uhr, Zahnräder, Planetarium]
+  kurz: Dreht man an der Kurbel, laufen Sonne, Mond und Planeten über Zifferblätter. Ein Rechner aus Bronzezahnrädern.
+  materialien: [Bronze, Holz]
+  problem: >-
+    Wann ist die nächste Finsternis? Wann beginnen die Olympischen Spiele? Die Antworten steckten in langen Tabellen
+    babylonischer Himmelsbeobachtung.
+  funktion: >-
+    Zahnräder rechnen mit Brüchen. Greifen 38 Zähne in 64, dreht sich die Welle im Verhältnis 38 zu 64. Aus solchen
+    Paaren baute man die 19 Jahre, in denen Mond und Sonne wieder zusammenpassen. Ein Stift in einem Schlitz lässt den
+    Mond mal schneller, mal langsamer laufen, wie am Himmel.
+  herstellung: >-
+    Aus Bronzeblech von ein bis zwei Millimetern Dicke wurden Räder mit dreieckigen Zähnen gefeilt, das größte mit über
+    200 Zähnen. Dreißig sind erhalten, ursprünglich waren es mehr.
+  wirkung: >-
+    Vergleichbares kennen wir erst wieder aus den Uhren des Mittelalters. Cicero erwähnt ähnliche Geräte, es war also kein
+    Einzelstück. Trotzdem riss die Tradition fast ab.
+  besonders: >-
+    Schwammtaucher fanden das Wrack 1900. Der unscheinbare Klumpen lag im Museum, bis ein Zahnrad auffiel. Erst
+    Röntgentomografie machte Tausende Buchstaben im Innern lesbar, eine Art Gebrauchsanweisung.
+  debatte: >-
+    Baujahr und Ort sind unsicher. Vorschläge reichen von etwa 200 bis 60 v. Chr., genannt werden Rhodos und Korinth. Wie
+    die Planeten angezeigt wurden, ist rekonstruiert, nicht erhalten.
+  stationen:
+    - { jahr: -100, art: erfindung, ort: "Rhodos, Griechenland", region: europa, lat: 36.44, lon: 28.22, umstritten: true, text: "Mögliche Heimat, bekannt für Astronomie und Bronzeguss." }
+    - { jahr: -65, art: verbreitung, ort: "Antikythera, Griechenland", region: europa, lat: 35.89, lon: 23.31, text: "Ein Handelsschiff sinkt mit dem Gerät an Bord." }
+  links:
+    - { von: sexagesimal, typ: historisch, text: "Babylonische Perioden stecken in den Zähnezahlen." }
+    - { von: kalender, typ: historisch, text: "Das hintere Zifferblatt ist ein Kalender aus 235 Monaten." }
+    - { von: bronze, typ: technisch, text: "Feine, haltbare Zähne brauchen Metall." }
+    - { von: wassermuehle, typ: parallel, text: "Zahnräder übertragen dort Kraft, hier Zahlen." }
+  quellen: [freeth-2006, freeth-2021]
+  labor: uhr
+
+- id: glasblasen
+  epoche: antike
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: -50
+  genauigkeit: circa
+  name: Glasblasen
+  auch: [Glasmacherpfeife, Hohlglas, Römisches Glas]
+  kurz: Ein Atemstoß durch ein Rohr, und aus einem Tropfen wird ein Gefäß. Glas wird billig wie Ton.
+  materialien: [Glas, Eisenrohr, Holzform]
+  problem: >-
+    Glasgefäße entstanden mühsam: Man wickelte Fäden um einen Kern oder schliff sie aus einem Block. Sie blieben Luxus.
+  funktion: >-
+    Zähflüssiges Glas verhält sich wie eine Seifenblase. Die Luft drückt gleichmäßig nach allen Seiten, dünne Stellen
+    kühlen schneller ab und dehnen sich dann weniger. So wird die Wand fast von selbst gleichmäßig.
+  herstellung: >-
+    Ein Rohr nimmt Glas aus dem Ofen auf. Blasen, drehen, schwenken, wieder erhitzen. Bläst man in eine Form, bekommt jedes
+    Stück dieselbe Gestalt samt Muster. Ein geübter Glasmacher braucht für einen Becher Minuten.
+  wirkung: >-
+    Innerhalb weniger Jahrzehnte trank man im ganzen Römischen Reich aus Glas. Fensterscheiben kamen dazu. Später hingen
+    an der Glasbläserei Linsen, Laborgefäße, Glühlampen und Bildröhren.
+  besonders: >-
+    Die frühesten Spuren sind Abfall: In Jerusalem lagen aufgeblasene Glasröhrchen in einer Grube, die um 50 v. Chr.
+    zugeschüttet wurde.
+  stationen:
+    - { jahr: -50, art: erfindung, ort: "Jerusalem", region: westasien, lat: 31.776, lon: 35.232, text: "Werkstattabfall mit den ersten Versuchen, Glas zu blasen." }
+    - { jahr: 20, art: verbreitung, ort: "Italien", region: europa, lat: 45.77, lon: 13.37, text: "Glasmacher aus dem Osten gründen Werkstätten, geblasenes Glas wird Alltagsware." }
+  links:
+    - { von: glas, typ: technisch, text: "Der Werkstoff war seit über tausend Jahren bekannt." }
+    - { von: eisen, typ: technisch, text: "Die Glasmacherpfeife ist ein Eisenrohr." }
+  quellen: [stern-1999, larson-2019]
+
+- id: aeolipile
+  epoche: antike
+  kategorie: energie
+  art: erfindung
+  gewicht: 1
+  jahr: 60
+  genauigkeit: circa
+  name: Dampfkugel des Heron
+  auch: [Aeolipile, Heronsball, Dampfturbine der Antike]
+  kurz: Dampf treibt eine Kugel im Kreis. Die erste bekannte Dampfmaschine leistete nichts, und das war kein Versehen.
+  personen:
+    - { name: Heron von Alexandria, leben: "1. Jahrhundert n. Chr.", rolle: "beschrieb das Gerät in seinem Werk über Druckluft und Dampf" }
+  materialien: [Bronze, Wasser, Feuer]
+  problem: >-
+    Es ging um Erkenntnis und Staunen: Heron wollte zeigen, dass Luft und Dampf Körper mit eigener Kraft sind.
+  funktion: >-
+    Dampf aus einem Kessel strömt in eine drehbare Kugel und durch zwei gebogene Düsen wieder hinaus. Der ausströmende
+    Dampf drückt die Kugel in die Gegenrichtung. Dieses Rückstoßprinzip nutzen auch Rasensprenger und Raketen.
+  herstellung: >-
+    Kessel, Rohre und Kugel aus Bronze, dazu zwei Lager, die dicht und zugleich leicht drehbar sein müssen. Genau daran
+    hakt es. Nachbauten drehen schnell, verlieren aber viel Dampf.
+  wirkung: >-
+    Keine, die wir kennen. Der Brennstoff leistet hier weniger als ein Mensch an der Kurbel. Dichte Zylinder, billige Kohle
+    und ein dringender Bedarf fehlten. Der Fall zeigt, dass Wissen allein keine Industrie macht.
+  besonders: >-
+    Heron beschreibt im selben Werk Tempeltüren, die sich durch Feuer öffnen, und einen Automaten, der gegen eine Münze
+    geweihtes Wasser ausgibt.
+  debatte: >-
+    Hätte Rom eine industrielle Revolution haben können? Berechnungen am Nachbau zeigen einen Wirkungsgrad von wohl unter
+    einem Prozent. Von dort führt kein kurzer Weg zur Pumpe im Bergwerk.
+  stationen:
+    - { jahr: 60, art: erfindung, ort: "Alexandria, Ägypten", region: nordafrika, lat: 31.2, lon: 29.9, text: "Heron beschreibt die Kugel, vor ihm nennt Vitruv ähnliche Dampfgefäße." }
+  links:
+    - { von: bronze, typ: technisch, text: "Druckfeste Gefäße brauchen gutes Metall." }
+    - { von: wasseruhr, typ: historisch, text: "Aus der Kunst der Wasseruhren kamen Ventile, Rohre und Dichtungen." }
+  quellen: [keyser-1992, oleson-2009]
+
+- id: tiefbohrung
+  epoche: antike
+  kategorie: energie
+  art: erfindung
+  gewicht: 1
+  jahr: -50
+  genauigkeit: circa
+  name: Tiefbohrung
+  auch: [Salzbrunnen, Sichuan, Erdgas, Seilbohren, Sole]
+  kurz: In Sichuan bohrte man mit Bambus und Eisen nach Salzwasser und stieß auf brennendes Gas.
+  materialien: [Eisen, Bambus, Seil, Holz]
+  problem: >-
+    Sichuan liegt weit vom Meer. Salz gab es dort nur als Sole, tief unter dem Fels.
+  funktion: >-
+    Ein schwerer Eisenmeißel hängt an einem Bambusseil. Menschen wippen auf einem Balken, heben ihn an und lassen ihn
+    fallen, tausende Male am Tag. Dabei dreht sich das Seil und zerkleinert den Fels gleichmäßig. Bambusrohre mit einem
+    Lederventil holen Schlamm und später Sole nach oben.
+  herstellung: >-
+    Zuerst grub man weite Schächte, später nur noch armdicke Bohrlöcher. Lange Bambusrohre, mit Hanf und Lack gedichtet,
+    leiteten Sole und Gas zu den Siedepfannen.
+  wirkung: >-
+    Salz wurde im Binnenland zu einer Industrie mit eigenem Rohrnetz, Investoren und Verträgen. Das Prinzip des
+    Seilbohrens tauchte im 19. Jahrhundert auch in Amerika auf und öffnete 1859 die erste moderne Ölquelle.
+  besonders: >-
+    Aus manchen Bohrungen kam Erdgas. Man leitete es durch Bambus unter die Pfannen und kochte die Sole mit dem Feuer aus
+    derselben Tiefe.
+  debatte: >-
+    Ob das Verfahren aus China nach Westen gelangte oder dort neu entstand, ist nicht belegt.
+  stationen:
+    - { jahr: -50, art: erfindung, ort: "Sichuan, China", region: ostasien, lat: 30.4, lon: 104.0, text: "Schriftquellen und Reliefs zeigen Salzbrunnen und Siedepfannen." }
+    - { jahr: 1050, art: weiterentwicklung, ort: "Zigong, China", region: ostasien, lat: 29.35, lon: 104.77, text: "Schmale, sehr tiefe Bohrlöcher mit Seil und Meißel." }
+    - { jahr: 1835, art: skalierung, ort: "Shenhai, Zigong", region: ostasien, lat: 29.37, lon: 104.8, text: "Ein Bohrloch erreicht als erstes der Welt rund 1000 Meter Tiefe." }
+  links:
+    - { von: brunnen, typ: technisch, text: "Aus dem gegrabenen Brunnen wird ein gebohrter." }
+    - { von: gusseisen, typ: technisch, text: "Schwere Meißel und große Siedepfannen aus Eisen." }
+    - { von: schnur, typ: technisch, text: "Am Bambusseil hängt das ganze Bohrgewicht." }
+  quellen: [flad-2011, deng-2011, temple-1986]
+
+- id: kodex
+  epoche: antike
+  kategorie: kommunikation
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: 85
+  genauigkeit: circa
+  name: Buch
+  auch: [Kodex, Codex, gebundenes Buch, Pergament, Seite]
+  kurz: Blätter statt Rolle. Man kann blättern, nachschlagen und beide Seiten beschreiben.
+  materialien: [Papyrus, Pergament, Leder, Faden]
+  problem: >-
+    Eine Rolle muss man abwickeln. Wer eine Stelle sucht, braucht beide Hände und Geduld, und die Rückseite bleibt meist
+    leer.
+  funktion: >-
+    Gefaltete Bögen werden am Rücken zusammengeheftet. So liegt jede Seite sofort offen. Ein Finger kann eine zweite Stelle
+    festhalten. Seitenzahlen, Register und Vergleiche werden erst dadurch praktisch.
+  herstellung: >-
+    Bögen aus Papyrus oder Pergament werden gefaltet, ineinandergelegt, mit Faden geheftet und zwischen Holzdeckel
+    gebunden. Pergament aus Tierhaut verträgt das Falzen besser als Papyrus.
+  wirkung: >-
+    Das Buch passt in die Tasche und fasst mehr Text. Christliche Gemeinden bevorzugten es früh. Bis ins 5. Jahrhundert
+    hatte es die Rolle im Mittelmeerraum weitgehend verdrängt. Bis heute folgt fast jedes Buch dieser Form.
+  besonders: >-
+    Der Dichter Martial warb um 85 n. Chr. für seine Gedichte im neuen Format: handlich, gut für die Reise, mit einer Hand
+    zu halten.
+  debatte: >-
+    Warum gerade Christen den Kodex mochten, ist offen. Vielleicht war er billiger, vielleicht wollte man sich von den
+    Rollen anderer Traditionen abheben.
+  stationen:
+    - { jahr: 85, art: erfindung, ort: "Rom, Italien", region: europa, lat: 41.9, lon: 12.48, text: "Martial erwähnt Bücher aus Pergament." }
+    - { jahr: 200, art: verbreitung, ort: "Oxyrhynchos, Ägypten", region: nordafrika, lat: 28.54, lon: 30.65, text: "Fragmente zeigen: Christliche Texte stehen fast immer im Kodex." }
+  links:
+    - { von: papyrus, typ: technisch, text: "Die ersten Kodizes bestehen oft noch aus Papyrus." }
+    - { von: alphabet, typ: historisch, text: "Lesen war verbreitet genug für Bücher im Handel." }
+    - { von: keilschrift, typ: plausibel, text: "Zusammengebundene Schreibtafeln waren im Alten Orient bekannt." }
+  quellen: [roberts-1983, bagnall-2009]
+
+- id: schubkarre
+  epoche: antike
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 1
+  jahr: 100
+  genauigkeit: circa
+  name: Schubkarre
+  auch: [Karren, Holzochse]
+  kurz: Ein Rad und zwei Griffe. Die Last ruht auf der Achse statt auf dem Rücken.
+  materialien: [Holz, Eisen, Seil]
+  problem: >-
+    Auf schmalen Pfaden zwischen Feldern passt kein Wagen. Lasten trug man am Joch oder auf dem Rücken.
+  funktion: >-
+    Die Karre ist ein Hebel auf Rädern. Sitzt das Rad in der Mitte, trägt es fast alles, und man muss nur balancieren.
+    Sitzt es vorn, hebt man einen Teil selbst, kann aber leichter kippen.
+  herstellung: >-
+    Chinesische Karren hatten ein großes Rad in der Mitte und Ladeflächen zu beiden Seiten. Europäische Bauleute setzten
+    ein kleines Rad ganz nach vorn. Manche chinesische Karre bekam sogar ein Segel.
+  wirkung: >-
+    Ein Mensch bewegte nun, wofür man vorher mehrere brauchte. In China fuhren damit Güter und Reisende, in Europa half
+    sie vor allem auf Baustellen und im Bergbau.
+  besonders: >-
+    Einfach, nützlich und doch spät: Zwischen dem ersten Wagen und der ersten Schubkarre liegen rund dreitausend Jahre.
+  debatte: >-
+    Eine griechische Bauinventur des 5. Jahrhunderts v. Chr. nennt einen einrädrigen Aufbau. Ob damit eine Schubkarre
+    gemeint ist, bleibt unsicher.
+  stationen:
+    - { jahr: 100, art: erfindung, ort: "Sichuan, China", region: ostasien, lat: 30.66, lon: 104.06, text: "Grabreliefs zeigen Karren mit einem Rad." }
+    - { jahr: 1220, art: verbreitung, ort: "Nordfrankreich", region: europa, lat: 49.0, lon: 2.5, text: "Glasfenster und Handschriften zeigen Schubkarren auf Baustellen." }
+  links:
+    - { von: rad, typ: technisch, text: "Das Rad in seiner sparsamsten Anwendung." }
+  quellen: [matthies-1991, temple-1986]
+
+- id: papier
+  epoche: antike
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: 105
+  genauigkeit: circa
+  name: Papier
+  auch: [Büttenpapier, Cai Lun, Papiermühle, Hadern]
+  kurz: Zerstampfte Fasern, in Wasser aufgeschwemmt und mit einem Sieb geschöpft. Aus Lumpen und Rinde wird Schreibfläche.
+  personen:
+    - { name: Cai Lun, leben: "gestorben 121", rolle: "stellte dem Kaiserhof 105 ein verbessertes Verfahren vor" }
+  materialien: [Maulbeerbast, Hanf, Lumpen, Wasser]
+  problem: >-
+    China schrieb auf Bambusstreifen und Seide. Das eine war schwer, das andere teuer.
+  funktion: >-
+    Pflanzenfasern bestehen aus Zellulose. Stampft man sie im Wasser, fransen sie aus. Läuft das Wasser durch ein Sieb ab,
+    legen sich die Fasern kreuz und quer übereinander. Beim Trocknen halten sie ohne Leim zusammen, weil sich ihre
+    Oberflächen chemisch aneinanderbinden.
+  herstellung: >-
+    Bast, Hanf oder Lumpen kochen, stampfen, im Bottich verrühren. Dann taucht ein feines Sieb ein und hebt eine dünne
+    Schicht heraus. Pressen, trocknen, glätten. Ein geübter Schöpfer schaffte viele hundert Blätter am Tag.
+  wirkung: >-
+    Papier machte Schreiben billig. Verwaltung, Briefe, Schulbücher und Entwürfe wurden möglich. Es ist die
+    Voraussetzung des Buchdrucks: Auf Pergament hätte sich eine Auflage kaum gelohnt.
+  besonders: >-
+    Papier brauchte rund tausend Jahre von China bis Spanien. Unterwegs änderten sich Rohstoff und Leim, und Mühlen
+    übernahmen das Stampfen. In Mesoamerika machte man aus Feigenbast unabhängig ein ähnliches Material.
+  debatte: >-
+    Cai Lun gilt als Erfinder, doch Papierreste aus Gansu sind älter. Ob das Fragment aus Fangmatan, das eine Karte
+    zeigen soll, wirklich aus dem 2. Jahrhundert v. Chr. stammt, wird diskutiert.
+  stationen:
+    - { jahr: -150, art: erfindung, ort: "Gansu, China", region: ostasien, lat: 34.58, lon: 105.72, umstritten: true, text: "Grobe Papierstücke, vermutlich als Einschlag benutzt." }
+    - { jahr: 105, art: weiterentwicklung, ort: "Luoyang, China", region: ostasien, lat: 34.62, lon: 112.45, text: "Cai Lun beschreibt Papier aus Bast, Hanf und Lumpen." }
+    - { jahr: 794, art: verbreitung, ort: "Bagdad, Irak", region: westasien, lat: 33.34, lon: 44.4, text: "Papiermühlen versorgen Kanzleien und Buchhändler." }
+    - { jahr: 1150, art: verbreitung, ort: "Xàtiva, Spanien", region: europa, lat: 38.99, lon: -0.52, text: "Berühmtes Papier aus dem muslimischen Spanien." }
+    - { jahr: 1280, art: skalierung, ort: "Fabriano, Italien", region: europa, lat: 43.34, lon: 12.9, text: "Wasserkraft, Drahtsiebe und Wasserzeichen." }
+  links:
+    - { von: seide, typ: plausibel, text: "Beim Spülen von Seidenwatte blieb ein Filz auf der Matte zurück. Das könnte die Idee geliefert haben." }
+    - { von: papyrus, typ: parallel, text: "Auch Papyrus nutzt Pflanzenfasern, aber in ganzen Streifen." }
+    - { von: orakelschrift, typ: historisch, text: "Eine schreibende Verwaltung verlangte nach billigem Material." }
+  quellen: [bloom-2001, deng-2011, hassan-1986]
+
+- id: seismoskop
+  epoche: antike
+  kategorie: wissen
+  art: erfindung
+  gewicht: 1
+  jahr: 132
+  genauigkeit: genau
+  name: Erdbebenanzeiger
+  auch: [Seismoskop, Zhang Heng, Houfeng Didong Yi]
+  kurz: Acht Drachen, acht Kröten, eine Kugel. Das Gerät meldete ein Beben, das in der Hauptstadt niemand spürte.
+  personen:
+    - { name: Zhang Heng, leben: "78–139", rolle: "Astronom und Ingenieur am Hof der Han" }
+  materialien: [Bronze]
+  problem: >-
+    Nach einem Erdbeben brauchte eine ferne Provinz Hilfe. Bis ein Bote die Hauptstadt erreichte, vergingen Tage.
+  funktion: >-
+    Im Innern eines Bronzegefäßes stand ein empfindlich ausbalanciertes Pendel oder eine Säule. Eine Erschütterung ließ sie
+    kippen und einen Hebel auslösen. Eine Kugel fiel aus einem Drachenmaul in eine Kröte und zeigte so die Richtung.
+  herstellung: >-
+    Das Gefäß maß laut Chronik rund zwei Meter und war reich verziert. Wie das Innere aussah, verrät der Text nur in
+    wenigen Worten.
+  wirkung: >-
+    Der Hof konnte handeln, bevor ein Bote kam. Zum ersten Mal übernahm ein Instrument das Fühlen über große
+    Entfernung. Moderne Seismografen, die Verlauf und Stärke aufzeichnen, folgten erst im 19. Jahrhundert.
+  besonders: >-
+    Eines Tages fiel eine Kugel, ohne dass jemand etwas bemerkt hatte. Gelehrte spotteten. Tage später traf ein Bote aus dem
+    Westen ein, wo die Erde gebebt hatte.
+  debatte: >-
+    Erhalten ist nur die Beschreibung. Mehrere Nachbauten funktionieren nach verschiedenen Prinzipien. Welcher dem
+    Original gleicht, weiß niemand.
+  stationen:
+    - { jahr: 132, art: erfindung, ort: "Luoyang, China", region: ostasien, lat: 34.7, lon: 112.6, text: "Zhang Heng stellt sein Gerät am Kaiserhof auf." }
+  links:
+    - { von: wachsguss, typ: technisch, text: "Hochentwickelter Bronzeguss." }
+    - { von: waage, typ: technisch, text: "Ein empfindliches Gleichgewicht, das auf kleinste Störung reagiert." }
+  quellen: [yan-2007, deng-2011]
+
+- id: steigbuegel
+  epoche: antike
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 1
+  jahr: 320
+  genauigkeit: circa
+  name: Steigbügel
+  auch: [Sattel, Reiterei, Panzerreiter]
+  kurz: Ein Ring für den Fuß gibt Reitern festen Halt. Er kam Jahrtausende nach dem ersten Ritt.
+  materialien: [Holz, Eisen, Bronze, Leder]
+  problem: >-
+    Ohne Halt für die Füße muss man sich mit den Schenkeln festklammern. Aufsteigen in Rüstung ist schwer, seitlicher Halt
+    fehlt.
+  funktion: >-
+    Bügel an beiden Seiten nehmen das Gewicht auf und stützen nach rechts und links. Der Reiter kann sich in ihnen
+    aufstellen, sich drehen und beide Hände benutzen.
+  herstellung: >-
+    Frühe Bügel sind aus Holz mit Metallbeschlag, spätere aus geschmiedetem Eisen. Sie hängen an Riemen am Sattel mit
+    festem Rahmen.
+  wirkung: >-
+    Reiten wurde sicherer und schneller zu lernen, für Krieger, Boten und Reisende. Über die Steppe gelangte der Bügel mit
+    den Awaren nach Europa.
+  besonders: >-
+    Eine Tonfigur aus Changsha von 302 trägt nur einen einzigen, kurzen Bügel. Er half wohl beim Aufsteigen und noch
+    nicht beim Reiten.
+  debatte: >-
+    Der Historiker Lynn White erklärte 1962 das Rittertum aus dem Steigbügel. Heute gilt das als überzogen: Lehen, Pferde
+    und Waffen hatten viele Ursachen.
+  stationen:
+    - { jahr: 302, art: erfindung, ort: "Changsha, China", region: ostasien, lat: 28.2, lon: 112.97, text: "Tonreiter mit einem einzelnen Bügel." }
+    - { jahr: 350, art: weiterentwicklung, ort: "Nordostchina", region: ostasien, lat: 41.6, lon: 120.5, text: "Paarweise Bügel in Gräbern von Reitern." }
+    - { jahr: 580, art: verbreitung, ort: "Karpatenbecken", region: europa, lat: 47.0, lon: 19.5, text: "Awaren bringen eiserne Steigbügel nach Europa." }
+  links:
+    - { von: pferd, typ: historisch, text: "Geritten wurde lange vorher." }
+    - { von: eisen, typ: technisch, text: "Geschmiedete Bügel halten auch einen gepanzerten Reiter." }
+  quellen: [dien-2017, white-1962]
