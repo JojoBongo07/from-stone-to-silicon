@@ -1,0 +1,36 @@
+.karte {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.meer {
+  fill: var(--feld);
+}
+.netz {
+  fill: none;
+  stroke: var(--linie);
+  stroke-width: 0.5;
+  opacity: 0.6;
+}
+.land {
+  fill: var(--karte-land, #a9b5b0);
+}
+:global(.flint) .land {
+  fill: #48525a;
+}
+:global(.kreide) .land {
+  fill: #a9b5b0;
+}
+.ort circle {
+  fill: var(--zeit, var(--fg));
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.ort text {
+  font: 640 13px var(--schrift-anzeige);
+  fill: var(--fg);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}

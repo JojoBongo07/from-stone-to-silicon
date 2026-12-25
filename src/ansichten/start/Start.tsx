@@ -14,7 +14,7 @@ import s from './start.module.css';
 
 const KANTEN = gestauchteKanten();
 /** Marken der Zeitachse: nur dort, wo Schichtgrenzen echte Daten tragen */
-const MARKEN: EpochId[] = ['schlag', 'feuer', 'gefuege', 'saat', 'erz', 'antike', 'druck', 'dampf', 'rechnen'];
+const MARKEN: EpochId[] = ['schlag', 'feuer', 'gefuege', 'saat', 'antike', 'druck', 'dampf', 'rechnen'];
 
 export function Start() {
   const t = txt.use();
@@ -51,13 +51,13 @@ export function Start() {
             <KnopfVerweis art="haupt" icon="reise" href={href('reise', weiter?.id)}>
               {weiter ? t.fortsetzen(weiter.titel) : t.beginnen}
             </KnopfVerweis>
-            <KnopfVerweis icon="baum" href={href('baum')}>
+            <KnopfVerweis href={href('baum')}>
               {t.baum}
             </KnopfVerweis>
-            <KnopfVerweis icon="werkstatt" href={href('werkstatt')}>
+            <KnopfVerweis href={href('werkstatt')}>
               {t.werkstatt}
             </KnopfVerweis>
-            <KnopfVerweis icon="tal" href={href('tal')}>
+            <KnopfVerweis href={href('tal')}>
               {t.tal}
             </KnopfVerweis>
           </div>

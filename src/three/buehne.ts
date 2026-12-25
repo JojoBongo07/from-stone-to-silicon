@@ -1,0 +1,222 @@
+import * as THREE from 'three';
+import { ruhe } from '../app/umwelt.ts';
+import { useFeldbuch } from '../core/feldbuch.ts';
+import { setzeFein, uZeit } from './stoff.ts';
+
+/**
+ * Bühne: ein Canvas, ein Renderer, ein Programm. Gezeichnet wird nur auf Bedarf, die
+ * Auflösung passt sich der gemessenen Bildzeit an, und ohne WebGL gibt `erstelle` null zurück.
+ */
+export type Stufe = 'hoch' | 'mittel' | 'niedrig';
+
+export interface Programm {
+  szene: THREE.Scene;
+  kamera: THREE.Camera;
+  /** Ein Zeitschritt. Rückgabe `true`: Es bewegt sich noch etwas, bitte weiterzeichnen. */
+  takt?(dt: number, t: number): boolean | void;
+  groesse?(breite: number, hoehe: number): void;
+  /** eigener Zeichenweg, z. B. für mehrere Durchgänge */
+  zeichne?(renderer: THREE.WebGLRenderer): void;
+  entsorge?(): void;
+}
+
+export interface Umfeld {
+  renderer: THREE.WebGLRenderer;
+  canvas: HTMLCanvasElement;
+  stufe: Stufe;
+  ruhig: boolean;
+  /** Bittet um ein neues Bild. */
+  anstoss(): void;
+}
+
+let softwareRenderer: boolean | undefined;
+function istSoftware(gl: WebGL2RenderingContext | WebGLRenderingContext): boolean {
+  if (softwareRenderer !== undefined) return softwareRenderer;
+  const ext = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+  softwareRenderer = /swiftshader|llvmpipe|software|basic render/i.test(name);
+  return softwareRenderer;
+}
+
+function waehleStufe(r: THREE.WebGLRenderer): Stufe {
+  const wahl = useFeldbuch.getState().einstellungen.qualitaet;
+  if (wahl !== 'auto') return wahl;
+  if (istSoftware(r.getContext())) return 'niedrig';
+  const klein = Math.min(window.screen.width, window.screen.height) < 700;
+  const kerne = navigator.hardwareConcurrency || 4;
+  return klein || kerne <= 4 ? 'mittel' : 'hoch';
+}
+
+const DPR: Record<Stufe, number> = { hoch: 2, mittel: 1.6, niedrig: 1 };
+
+export class Buehne {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly stufe: Stufe;
+  private programm: Programm | null = null;
+  private raf = 0;
+  private zuletzt = 0;
+  private uhr = 0;
+  private sichtbar = true;
+  private skala = 1;
+  private zeiten: number[] = [];
+  private ro: ResizeObserver;
+  private io: IntersectionObserver;
+  private verloren = false;
+  private angehalten = false;
+
+  static erstelle(canvas: HTMLCanvasElement): Buehne | null {
+    try {
+      return new Buehne(canvas);
+    } catch (e) {
+      console.warn('WebGL nicht verfügbar', e);
+      return null;
+    }
+  }
+
+  private readonly canvas: HTMLCanvasElement;
+  private constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    this.stufe = waehleStufe(this.renderer);
+    setzeFein(this.stufe !== 'niedrig');
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.setClearColor(0x000000, 0);
+    if (this.stufe === 'niedrig' && istSoftware(this.renderer.getContext())) this.skala = 0.8;
+    this.ro = new ResizeObserver(() => this.messe());
+    this.ro.observe(canvas);
+    this.io = new IntersectionObserver(([e]) => {
+      this.sichtbar = !!e?.isIntersecting;
+      if (this.sichtbar) this.anstoss();
+    });
+    this.io.observe(canvas);
+    document.addEventListener('visibilitychange', this.anstoss);
+    canvas.addEventListener('webglcontextlost', this.beiVerlust);
+    canvas.addEventListener('webglcontextrestored', this.beiRueckkehr);
+  }
+
+  private beiVerlust = (e: Event): void => {
+    e.preventDefault();
+    this.verloren = true;
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  };
+  private beiRueckkehr = (): void => {
+    this.verloren = false;
+    this.anstoss();
+  };
+
+  get umfeld(): Umfeld {
+    return { renderer: this.renderer, canvas: this.canvas, stufe: this.stufe, ruhig: ruhe(), anstoss: this.anstoss };
+  }
+
+  setze(p: Programm | null): void {
+    this.programm?.entsorge?.();
+    this.programm = p;
+    this.uhr = 0;
+    this.zeiten.length = 0;
+    this.messe();
+    this.anstoss();
+  }
+
+  halte(an: boolean): void {
+    this.angehalten = an;
+    if (!an) this.anstoss();
+  }
+
+  private messe(): void {
+    const w = this.canvas.clientWidth;
+    const h = this.canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, DPR[this.stufe]) * this.skala;
+    this.renderer.setPixelRatio(dpr);
+    this.renderer.setSize(w, h, false);
+    const k = this.programm?.kamera;
+    if (k instanceof THREE.PerspectiveCamera) {
+      k.aspect = w / h;
+      k.updateProjectionMatrix();
+    }
+    this.programm?.groesse?.(w, h);
+    // Sofort zeichnen: Eine Größenänderung leert das Canvas und würde sonst flackern
+    if (this.programm && !this.verloren) this.zeichne();
+  }
+
+  anstoss = (): void => {
+    if (this.raf || !this.programm || this.verloren || this.angehalten || !this.sichtbar || document.hidden) return;
+    this.raf = requestAnimationFrame(this.schritt);
+  };
+
+  private zeichne(): void {
+    const p = this.programm!;
+    if (p.zeichne) p.zeichne(this.renderer);
+    else this.renderer.render(p.szene, p.kamera);
+  }
+
+  private schritt = (jetzt: number): void => {
+    this.raf = 0;
+    const p = this.programm;
+    if (!p) return;
+    const roh = this.zuletzt ? jetzt - this.zuletzt : 16;
+    const dt = Math.min(roh / 1000, 0.05);
+    this.uhr += dt;
+    uZeit.value = this.uhr;
+    const weiter = p.takt?.(dt, this.uhr) === true;
+    this.zeichne();
+    if (weiter) {
+      this.zuletzt = jetzt;
+      this.passeAn(roh);
+      this.anstoss();
+    } else {
+      this.zuletzt = 0;
+    }
+  };
+
+  /** Bildzeit über 24 Bilder mitteln und die Auflösung in groben Schritten nachführen */
+  private passeAn(ms: number): void {
+    if (ms > 400) return;
+    this.zeiten.push(ms);
+    if (this.zeiten.length < 24) return;
+    const mitte = this.zeiten.sort((a, b) => a - b)[12]!;
+    this.zeiten = [];
+    const vorher = this.skala;
+    if (mitte > 30 && this.skala > 0.5) this.skala = Math.max(0.5, this.skala * 0.82);
+    else if (mitte < 13 && this.skala < 1) this.skala = Math.min(1, this.skala * 1.12);
+    if (vorher !== this.skala) this.messe();
+  }
+
+  entsorge(): void {
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.ro.disconnect();
+    this.io.disconnect();
+    document.removeEventListener('visibilitychange', this.anstoss);
+    this.canvas.removeEventListener('webglcontextlost', this.beiVerlust);
+    this.canvas.removeEventListener('webglcontextrestored', this.beiRueckkehr);
+    this.programm?.entsorge?.();
+    this.programm = null;
+    this.renderer.dispose();
+    this.renderer.forceContextLoss();
+  }
+}
+
+/** Gibt Geometrien und Materialien eines Teilbaums frei. */
+export function raeumeAb(o: THREE.Object3D): void {
+  o.traverse((x) => {
+    if (x instanceof THREE.Mesh || x instanceof THREE.Points || x instanceof THREE.Line) {
+      (x.geometry as THREE.BufferGeometry).dispose();
+      const m = x.material as THREE.Material | THREE.Material[];
+      for (const y of Array.isArray(m) ? m : [m]) y.dispose();
+    }
+    if (x instanceof THREE.InstancedMesh) x.dispose();
+  });
+}
+
+/** Weiche Annäherung, unabhängig von der Bildrate */
+export const daempfe = (von: number, nach: number, tempo: number, dt: number): number =>
+  nach + (von - nach) * Math.exp(-tempo * dt);
+export const klemme = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
+export const sanft = (x: number): number => {
+  const t = klemme(x);
+  return t * t * (3 - 2 * t);
+};

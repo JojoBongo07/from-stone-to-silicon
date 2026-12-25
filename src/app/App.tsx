@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, type ComponentType } from 'react';
+import { Suspense, lazy, useEffect, useRef, type ComponentType } from 'react';
 import { useFeldbuch } from '../core/feldbuch.ts';
 import { beiSpeicherfehler } from '../core/persist.ts';
 import { useRoute, type View } from '../core/router.ts';
@@ -12,6 +12,7 @@ import s from './app.module.css';
 
 const ANSICHTEN: Partial<Record<View, ComponentType>> = {
   start: Start,
+  archiv: lazy(() => import('../ansichten/archiv/Archiv.tsx')),
 
 
 

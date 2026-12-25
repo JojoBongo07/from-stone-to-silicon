@@ -1,0 +1,217 @@
+.bestand {
+  min-height: calc(100dvh - var(--kopf-h));
+  padding-bottom: var(--a8);
+}
+.kopf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 40rem);
+  align-items: end;
+  gap: var(--a3) clamp(2rem, 6vw, 7rem);
+  padding: clamp(2rem, 4.5vw, 4rem) clamp(var(--a4), 2.2vw, var(--a6)) clamp(1.25rem, 2.5vw, 2.25rem);
+}
+.kopf h1 {
+  font-size: var(--g6);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.leiste {
+  position: sticky;
+  top: var(--kopf-h);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2) var(--a4);
+  padding: var(--a3) clamp(var(--a4), 2.2vw, var(--a6));
+  border-block: 1px solid var(--linie);
+}
+.suchfeld {
+  position: relative;
+  flex: 1 1 11rem;
+  max-width: 19rem;
+}
+.suchfeld svg {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.suchfeld input {
+  width: 100%;
+  height: 2.75rem;
+  padding-left: 2.375rem;
+}
+.epochenwahl {
+  flex: 1 1 13rem;
+  max-width: 22rem;
+}
+.stand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a2) var(--a4);
+  min-height: 3rem;
+  padding: var(--a2) clamp(var(--a4), 2.2vw, var(--a6)) 0;
+  color: var(--fg-2);
+}
+.leer {
+  padding: var(--a7) clamp(var(--a4), 2.2vw, var(--a6));
+}
+.leer h2 {
+  font-size: var(--g3);
+  margin-bottom: var(--a3);
+}
+
+.gruppe {
+  padding: var(--a5) clamp(var(--a4), 2.2vw, var(--a6)) var(--a4);
+}
+.gruppe > h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--a4);
+  padding-bottom: var(--a3);
+  border-bottom: 0.375rem solid var(--zeit);
+  font-size: var(--g3);
+}
+.gruppe > h2 a {
+  text-decoration: none;
+}
+.gruppe > h2 a:hover {
+  text-decoration: underline;
+}
+.gruppe > h2 span {
+  font-size: var(--g0);
+  font-weight: 420;
+  color: var(--fg-2);
+}
+
+.liste li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 5.25rem;
+}
+.liste a {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr) 11rem 13rem 1.5rem;
+  align-items: center;
+  gap: var(--a4) var(--a5);
+  padding: var(--a2) var(--a3) var(--a2) 0;
+  border-bottom: 1px solid var(--linie);
+  text-decoration: none;
+}
+.liste a:hover {
+  background: var(--feld);
+}
+.bild {
+  display: block;
+  aspect-ratio: 256 / 208;
+  overflow: hidden;
+}
+.bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.haupt strong {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  font-size: var(--g1);
+  font-weight: 640;
+}
+.haupt > span {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--fg-2);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.zeit,
+.region {
+  color: var(--fg-2);
+  line-height: 1.35;
+}
+.zeit {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.schubladen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11.5rem, 44%), 1fr));
+  gap: 1px;
+  margin-top: 0;
+  padding: 0;
+}
+.schubladen a {
+  display: grid;
+  height: 100%;
+  align-content: start;
+  padding-bottom: var(--a4);
+  text-decoration: none;
+}
+.schubladen a > :not(.bild) {
+  padding-inline: var(--a4);
+}
+.schubladen a:hover {
+  background: var(--feld);
+}
+.schubladen strong {
+  font-weight: 560;
+  hyphens: auto;
+}
+.schubladen a > span:last-child {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+
+@media (max-width: 75rem) {
+  .liste a {
+    grid-template-columns: 6.25rem minmax(0, 1fr) 10rem 1.5rem;
+  }
+  .region {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) {
+  .kopf {
+    grid-template-columns: 1fr;
+  }
+  .leiste {
+    position: static;
+    gap: var(--a2);
+  }
+  .suchfeld,
+  .epochenwahl {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+  .kategorienwahl {
+    flex: 1 1 100%;
+    overflow-x: auto;
+  }
+  .leiste label:not(.suchfeld) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .leiste label:not(.suchfeld) select {
+    width: 100%;
+  }
+  .liste a {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: var(--a1) var(--a4);
+    align-items: start;
+    padding-block: var(--a3);
+  }
+  .liste .bild {
+    grid-row: span 2;
+  }
+  .kategorie {
+    display: none;
+  }
+  .zeit {
+    font-size: var(--g-1);
+  }
+}

@@ -1,0 +1,70 @@
+.epochen {
+  display: flex;
+  height: 2.75rem;
+  min-width: 13rem;
+}
+.epochen button {
+  flex: 1;
+  min-width: 0.75rem;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 1px;
+}
+.epochen i {
+  display: block;
+  width: 100%;
+  height: 45%;
+  background: var(--zeit);
+  transition: height var(--tempo) var(--bremse);
+}
+.epochen button:hover i {
+  height: 68%;
+}
+.epochen button[aria-pressed='true'] i {
+  height: 100%;
+}
+.epochen:has([aria-pressed='true']) button[aria-pressed='false'] i {
+  opacity: 0.45;
+}
+.kategorien {
+  display: flex;
+}
+.kategorien button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a2);
+  width: 2.5rem;
+  height: 2.75rem;
+  color: var(--fg-2);
+}
+.kategorien button:hover {
+  background: var(--feld-2);
+  color: var(--fg);
+}
+.kategorien button[aria-pressed='true'] {
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+}
+.beschriftet {
+  flex-wrap: wrap;
+  gap: var(--a1);
+}
+.beschriftet button {
+  width: auto;
+  height: 2.5rem;
+  padding-inline: var(--a3);
+  border: 1px solid var(--linie);
+  font-size: var(--g-1);
+}
+.auswahl select {
+  height: 2.75rem;
+  max-width: 10.5rem;
+  padding-inline: var(--a3) var(--a6);
+  border: 1px solid var(--linie);
+  border-radius: 0;
+  background-color: var(--feld);
+  color: var(--fg);
+  font: inherit;
+  text-overflow: ellipsis;
+}

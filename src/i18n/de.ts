@@ -83,6 +83,8 @@ export const de = {
     naeher: 'Vergrößern',
     weiter: 'Verkleinern',
     zurueck: 'Ansicht zurücksetzen',
+    bewegen: 'Bewegung starten',
+    anhalten: 'Bewegung anhalten',
   },
 } as const satisfies Baum;
 

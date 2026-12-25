@@ -1,0 +1,65 @@
+.vitrine {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 0;
+  background: radial-gradient(ellipse 75% 60% at 50% 46%, #252c32, var(--feuerstein) 78%);
+}
+.flaeche {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.flaeche:focus-visible {
+  outline-offset: -4px;
+}
+.canvas,
+.bild {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas {
+  cursor: grab;
+}
+.canvas:active {
+  cursor: grabbing;
+}
+.canvas[data-lage='laedt'] {
+  opacity: 0;
+}
+.bild {
+  object-fit: contain;
+}
+.leiste {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0 var(--a1);
+  padding: var(--a1) var(--a3);
+}
+.hinweis {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a2);
+  margin-right: auto;
+  padding-left: var(--a2);
+  color: var(--fg-2);
+  font-size: var(--g-1);
+}
+.regler {
+  display: flex;
+  align-items: center;
+  gap: var(--a4);
+  flex: 1 1 100%;
+  padding: var(--a2);
+}
+.regler input {
+  flex: 1;
+}
+.meldung {
+  padding: var(--a4);
+  color: var(--fg-2);
+}

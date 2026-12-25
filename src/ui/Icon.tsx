@@ -74,10 +74,12 @@ interface Props {
   size?: number;
   /** Flächig gefüllt (z. B. aktives Lesezeichen) */
   voll?: boolean;
+  /** Beschriftung, wenn das Zeichen allein steht */
+  title?: string;
   className?: string;
 }
 
-export function Icon({ name, size = 20, voll = false, className }: Props) {
+export function Icon({ name, size = 20, voll = false, title, className }: Props) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -88,9 +90,12 @@ export function Icon({ name, size = 20, voll = false, className }: Props) {
       stroke="currentColor"
       strokeWidth={1.6}
       strokeLinejoin="miter"
-      aria-hidden="true"
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
       focusable="false"
     >
+      {title && <title>{title}</title>}
       <path d={PFADE[name]} />
     </svg>
   );
