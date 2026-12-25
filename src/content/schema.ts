@@ -83,6 +83,8 @@ export const epochSchema = z.strictObject({
   /** Gangunterschied in nm: bestimmt die Interferenzfarbe der Epoche. */
   gamma: z.number(),
   titel: text,
+  /** Ein Wort für enge Stellen */
+  kuerzel: text,
   name: text,
   zeitraum: text,
   ort: text,

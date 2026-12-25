@@ -13,7 +13,7 @@ import { TechWahl } from '../../ui/TechWahl.tsx';
 import { Icon, Knopf, KnopfVerweis, SymbolKnopf, Zeitmarke, cx, zeitStil } from '../../ui/index.tsx';
 import { Bild } from '../archiv/Bestand.tsx';
 import { ordne } from './anordnung.ts';
-import { Baumbild, RAND_OBEN } from './zeichnung.ts';
+import { BAHNNAME, Baumbild, RAND_OBEN } from './zeichnung.ts';
 import { txt } from './texte.ts';
 import s from './baum.module.css';
 
@@ -107,7 +107,10 @@ export default function Baum() {
     };
     mass();
     // Anfang: hochkant füllt der Baum die Höhe, quer die ganze Breite
-    if (b.b < 700) b.setzeSicht({ k: (b.h - RAND_OBEN) / lage.hoehe, x: -20, y: 0 });
+    if (b.b < 700) {
+      const k = (b.h - RAND_OBEN) / lage.hoehe;
+      b.setzeSicht({ k, x: -(BAHNNAME - 24) / k, y: 0 });
+    }
     else b.zeigeAlles(0, 0, true);
     const ro = new ResizeObserver(mass);
     ro.observe(halter.current!);

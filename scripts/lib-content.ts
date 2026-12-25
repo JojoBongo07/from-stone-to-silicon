@@ -143,6 +143,9 @@ export function checkReferences(c: Content): string[] {
       seen.add(l.von);
       if (l.typ !== 'parallel' && von.jahr > t.jahr)
         p.push(`${t.id} (${t.jahr}): Voraussetzung ${l.von} (${von.jahr}) ist jünger`);
+      // Der Baum ordnet Epochen von links nach rechts; Kanten dürfen nicht zurücklaufen
+      if (l.typ !== 'parallel' && EPOCHS.indexOf(von.epoche) > EPOCHS.indexOf(t.epoche))
+        p.push(`${t.id} (${t.epoche}): Voraussetzung ${l.von} liegt in der späteren Epoche ${von.epoche}`);
     }
     t.stationen.forEach((s, i) => {
       if (s.region !== 'weltraum' && (s.lat === undefined || s.lon === undefined))

@@ -41,7 +41,28 @@ export interface Anordnung {
   hoehe: number;
 }
 
+/** Gewünschtes Verhältnis von Breite zu Höhe: So füllt die Übersicht einen Bildschirm */
+const VERHAELTNIS = 2.05;
+
+/**
+ * Probiert mehrere Dichten und nimmt die, deren Umriss dem Wunschverhältnis am nächsten kommt.
+ * Dichter gepackt heißt: weniger Breite je Epoche, dafür mehr Reihen in jeder Bahn.
+ */
 export function ordne(techs: readonly TechCore[], kanten: readonly Edge[], epochen: readonly EpochId[], opt: { dichte?: number } = {}): Anordnung {
+  if (opt.dichte !== undefined) return ordneMit(opt.dichte, techs, kanten, epochen);
+  let best: Anordnung | null = null, abstand = Infinity;
+  for (const dichte of [0.36, 0.25, 0.18, 0.13, 0.09, 0.06]) {
+    const a = ordneMit(dichte, techs, kanten, epochen);
+    const d = Math.abs(Math.log(a.breite / Math.max(a.hoehe, 1) / VERHAELTNIS));
+    if (d < abstand) {
+      abstand = d;
+      best = a;
+    } else break;
+  }
+  return best!;
+}
+
+function ordneMit(dichte: number, techs: readonly TechCore[], kanten: readonly Edge[], epochen: readonly EpochId[]): Anordnung {
   const vorhanden = new Set(techs.map((t) => t.id));
   const eltern = new Map<string, { id: string; hart: boolean }[]>();
   for (const k of kanten) {
@@ -51,8 +72,6 @@ export function ordne(techs: readonly TechCore[], kanten: readonly Edge[], epoch
     if (l) l.push(e);
     else eltern.set(k.b, [e]);
   }
-  // Je mehr Knoten, desto mehr Reihen je Bahn: Das Seitenverhältnis bleibt überschaubar
-  const dichte = opt.dichte ?? Math.min(0.62, 0.16 + 9 / Math.max(techs.length, 12));
   const sortiert = [...techs].sort((a, b) => a.jahr - b.jahr || (a.id < b.id ? -1 : 1));
   const x = new Map<string, number>();
   const abschnitte: Abschnitt[] = [];
@@ -65,6 +84,8 @@ export function ordne(techs: readonly TechCore[], kanten: readonly Edge[], epoch
     const spanne = Math.max(KB * 1.15, l.length * KB * dichte);
     const j0 = l[0]!.jahr, j1 = l[l.length - 1]!.jahr;
     let ende = start + spanne;
+    // Innerhalb einer Epoche bleibt die Zeitfolge lesbar: Jüngeres steht nie links von Älterem
+    let vorher = start, jahrVorher = -Infinity, reihe = start;
     l.forEach((t, i) => {
       const rang = l.length > 1 ? i / (l.length - 1) : 0;
       const zeit = j1 > j0 ? (t.jahr - j0) / (j1 - j0) : rang;
@@ -74,6 +95,12 @@ export function ordne(techs: readonly TechCore[], kanten: readonly Edge[], epoch
         // Technische Voraussetzungen stehen vollständig links, Einflüsse mindestens ein Stück
         if (v !== undefined) px = Math.max(px, v + (e.hart ? KB * 0.62 : KB * 0.3));
       }
+      if (t.jahr > jahrVorher) {
+        reihe = vorher;
+        jahrVorher = t.jahr;
+      }
+      px = Math.max(px, reihe);
+      vorher = Math.max(vorher, px);
       x.set(t.id, px);
       ende = Math.max(ende, px + KB);
     });

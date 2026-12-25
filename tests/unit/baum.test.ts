@@ -4,6 +4,7 @@ import type { Edge, TechCore } from '../../src/content/types.ts';
 import { TechGraph } from '../../src/core/graph.ts';
 import { zufall } from '../../src/core/zufall.ts';
 import { KB, KH, kurve, kurvenpunkt, ordne } from '../../src/ansichten/baum/anordnung.ts';
+import { TRENNSTELLEN } from '../../src/ansichten/baum/trennung.ts';
 import kern from '../../src/generated/de/core.json';
 
 /** Künstlicher Datenbestand in der Größe, die der Baum langfristig tragen soll */
@@ -54,6 +55,11 @@ describe('Anordnung des Baums', () => {
     const a = pruefe(techs, kanten);
     // Voraussetzungen stehen nie rechts von ihren Folgen
     for (const k of kanten) if (k.typ !== 'parallel') expect(a.nach.get(k.a)!.x, `${k.a} → ${k.b}`).toBeLessThan(a.nach.get(k.b)!.x);
+    // Innerhalb einer Epoche steht Jüngeres nie links von Älterem
+    for (const e of EPOCHS) {
+      const l = techs.filter((t) => t.epoche === e).sort((p, q) => p.jahr - q.jahr);
+      for (let i = 1; i < l.length; i++) if (l[i]!.jahr > l[i - 1]!.jahr) expect(a.nach.get(l[i]!.id)!.x, l[i]!.id).toBeGreaterThanOrEqual(a.nach.get(l[i - 1]!.id)!.x);
+    }
     // Epochen liegen lückenlos in zeitlicher Reihenfolge
     for (let i = 1; i < a.epochen.length; i++) expect(a.epochen[i]!.x0).toBe(a.epochen[i - 1]!.x1);
   });
@@ -116,5 +122,12 @@ describe('Graph', () => {
     const e = new TechGraph(kern.tech as unknown as TechCore[], kern.kanten as unknown as Edge[]);
     for (const x of e.nodes.keys()) expect(e.ancestors(x).has(x)).toBe(false);
     for (const k of e.edges) if (k.typ !== 'parallel') expect(e.get(k.a)!.jahr, `${k.a} → ${k.b}`).toBeLessThanOrEqual(e.get(k.b)!.jahr);
+  });
+});
+
+describe('Trennstellen', () => {
+  it('gehören zu echten Einträgen und verändern deren Namen nicht', () => {
+    const namen = new Map((kern.tech as unknown as TechCore[]).map((t) => [t.id, t.name]));
+    for (const [id, name] of Object.entries(TRENNSTELLEN)) expect(name.replaceAll('\u00AD', ''), id).toBe(namen.get(id));
   });
 });

@@ -6,6 +6,7 @@
   bis: -1800000
   gamma: 110
   titel: Erste Schläge
+  kuerzel: Homininen
   name: Frühe Homininen
   zeitraum: vor 3,3 bis 1,8 Millionen Jahren
   ort: Lomekwi am Turkana-See, Kenia
@@ -44,6 +45,7 @@
   bis: -300000
   gamma: 245
   titel: Feuer und Faustkeil
+  kuerzel: Feuer
   name: "Altsteinzeit: Feuer"
   zeitraum: vor 1,8 Millionen bis 300 000 Jahren
   ort: Gesher Benot Ya’akov am Jordan, Israel
@@ -86,6 +88,7 @@
   bis: -9700
   gamma: 335
   titel: Zusammengesetzte Dinge
+  kuerzel: Altsteinzeit
   name: "Altsteinzeit: komplexe Werkzeuge"
   zeitraum: vor 300 000 bis 12 000 Jahren
   ort: Dolní Věstonice, Mähren
@@ -130,6 +133,7 @@
   bis: -4500
   gamma: 400
   titel: Saat und Herd
+  kuerzel: Neolithikum
   name: Neolithische Revolutionen
   zeitraum: etwa 12 500 bis 4500 v. Chr.
   ort: Çatalhöyük, Anatolien
@@ -172,6 +176,7 @@
   bis: -1200
   gamma: 455
   titel: Erz und Zeichen
+  kuerzel: Bronzezeit
   name: Kupfer- und Bronzezeit, frühe Hochkulturen
   zeitraum: etwa 5500 bis 1200 v. Chr.
   ort: Uruk, Südmesopotamien
@@ -213,6 +218,7 @@
   bis: -500
   gamma: 492
   titel: Eisen und Alphabet
+  kuerzel: Eisen
   name: Eisenzeit
   zeitraum: etwa 1200 bis 500 v. Chr.
   ort: Taruga, Nok-Kultur, Nigeria
@@ -252,6 +258,7 @@
   bis: 500
   gamma: 520
   titel: Straßen, Räder, Reiche
+  kuerzel: Antike
   name: Antike
   zeitraum: 500 v. Chr. bis 500 n. Chr.
   ort: Barbegal bei Arles, Südfrankreich
@@ -294,6 +301,7 @@
   bis: 1400
   gamma: 556
   titel: Wege des Wissens
+  kuerzel: Mittelalter
   name: Mittelalter
   zeitraum: 500 bis 1400
   ort: Kaifeng, Hauptstadt der Nördlichen Song
@@ -335,6 +343,7 @@
   bis: 1600
   gamma: 604
   titel: Druck und Ozean
+  kuerzel: Renaissance
   name: Renaissance
   zeitraum: 1400 bis 1600
   ort: Lissabon, Portugal
@@ -376,6 +385,7 @@
   bis: 1712
   gamma: 655
   titel: Das Maß der Dinge
+  kuerzel: Wissenschaft
   name: Wissenschaftliche Revolution
   zeitraum: 1600 bis 1712
   ort: Sternwarte Greenwich, England
@@ -418,6 +428,7 @@
   bis: 1850
   gamma: 705
   titel: Dampf
+  kuerzel: Dampf
   name: Industrielle Revolution
   zeitraum: 1712 bis 1850
   ort: Coalbrookdale am Severn, England
@@ -463,6 +474,7 @@
   bis: 1908
   gamma: 775
   titel: Strom
+  kuerzel: Strom
   name: Elektrisches Zeitalter
   zeitraum: 1850 bis 1908
   ort: Pearl Street, New York
@@ -506,6 +518,7 @@
   bis: 1945
   gamma: 845
   titel: Am Fließband
+  kuerzel: Fließband
   name: Zeitalter der Massenproduktion
   zeitraum: 1903 bis 1945
   ort: Highland Park bei Detroit, USA
@@ -552,6 +565,7 @@
   bis: 1971
   gamma: 915
   titel: Rechnende Maschinen
+  kuerzel: Computer
   name: Computerzeitalter
   zeitraum: 1936 bis 1971
   ort: Moore School, Philadelphia, USA
@@ -595,6 +609,7 @@
   bis: 2026
   gamma: 985
   titel: Über den Himmel hinaus
+  kuerzel: Raumfahrt
   name: Raumfahrt
   zeitraum: 1957 bis heute
   ort: Baikonur, Kasachstan
@@ -636,6 +651,7 @@
   bis: 2007
   gamma: 1045
   titel: Im Netz
+  kuerzel: Digital
   name: Digitale Revolution
   zeitraum: 1969 bis 2007
   ort: CERN bei Genf, Schweiz
@@ -678,6 +694,7 @@
   bis: 2026
   gamma: 1125
   titel: Rechnender Sand
+  kuerzel: Heute
   name: Gegenwart und künstliche Intelligenz
   zeitraum: 2007 bis heute
   ort: Hsinchu, Taiwan

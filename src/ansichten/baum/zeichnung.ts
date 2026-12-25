@@ -3,6 +3,7 @@ import { epoche, epochenfarbe, kategorieName } from '../../content/data.ts';
 import type { Edge, TechCore } from '../../content/types.ts';
 import { datumKurz } from '../../core/time.ts';
 import { KATEGORIE_PFADE } from '../../ui/Icon.tsx';
+import { TRENNSTELLEN } from './trennung.ts';
 import { KB, KH, kurve, kurvenpunkt, type Anordnung, type Knoten } from './anordnung.ts';
 
 /**
@@ -28,9 +29,12 @@ export interface Hervorhebung {
 
 const FLINT = '#1b2025', KREIDE = '#e4e8e5', LEISE = '#a9b4b1', LINIE = '#39424a', BRUCH = '#2a3138';
 const SCHRIFT = "'Geologica Variable', 'Segoe UI', system-ui, sans-serif";
+const BAHNSCHRIFT = `460 11.5px ${SCHRIFT}`;
 export const K_MIN = 0.04;
 export const K_MAX = 2.6;
 export const RAND_OBEN = 44;
+/** Breite des Streifens, in dem die Namen der Bahnen stehen */
+export const BAHNNAME = 168;
 
 export class Baumbild {
   sicht: Sicht = { x: 0, y: 0, k: 0.2 };
@@ -114,7 +118,7 @@ export class Baumbild {
     return [this.sicht.x + mx / this.sicht.k, this.sicht.y + (my - RAND_OBEN) / this.sicht.k];
   }
   /** Sicht, die eine Menge von Knoten einrahmt; `rechts`/`unten` ist von der Tafel verdeckt */
-  rahmen(ids: Iterable<string> | null, rechts = 0, unten = 0, kMax = 0.95, oben = 60): Sicht {
+  rahmen(ids: Iterable<string> | null, rechts = 0, unten = 0, kMax = 0.95, oben = 60, links = 0): Sicht {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const n of ids ? [...ids].map((i) => this.a.nach.get(i)) : this.a.knoten) {
       if (!n) continue;
@@ -125,12 +129,13 @@ export class Baumbild {
     }
     if (x0 > x1) return this.sicht;
     // `oben`: Platz unter der Werkzeugleiste
-    const w = Math.max(80, this.b - rechts), h = Math.max(80, this.h - RAND_OBEN - unten - oben);
+    const w = Math.max(80, this.b - rechts - links), h = Math.max(80, this.h - RAND_OBEN - unten - oben);
     const k = Math.min(kMax, Math.max(K_MIN, Math.min(w / (x1 - x0 + 90), h / (y1 - y0 + 70))));
-    return { k, x: (x0 + x1) / 2 - w / 2 / k, y: (y0 + y1) / 2 - (oben + h / 2) / k };
+    return { k, x: (x0 + x1) / 2 - (links + w / 2) / k, y: (y0 + y1) / 2 - (oben + h / 2) / k };
   }
+  /** Der ganze Baum; links bleibt Platz für die Namen der Bahnen */
   zeigeAlles(rechts: number, unten: number, ruhig: boolean): void {
-    this.fliege(this.rahmen(null, rechts, unten, 0.6), ruhig);
+    this.fliege(this.rahmen(null, rechts, unten, 0.6, 60, BAHNNAME), ruhig);
     this.ganz = true;
   }
   fliege(nach: Sicht, ruhig: boolean): void {
@@ -364,7 +369,7 @@ export class Baumbild {
       const g = n.gewicht === 3 ? 1 : n.gewicht === 2 ? 0.72 : 0.5;
       const h = Math.max(KH * g, 3 / k), b = KB;
       c.globalAlpha = this.stark(n.id) ? 1 : 0.13;
-      c.fillStyle = an ? '#ffffff' : epochenfarbe(t.epoche).roh;
+      c.fillStyle = an ? '#ffffff' : epochenfarbe(t.epoche).flint;
       this.zelle(n.x, n.y + (KH - h) / 2, b, h, Math.min(h, b) * 0.32);
       c.fill();
     }
@@ -376,7 +381,13 @@ export class Baumbild {
     const c = this.c;
     c.font = `560 12px ${SCHRIFT}`;
     c.textBaseline = 'middle';
-    const belegt: [number, number, number, number][] = [];
+    // Die Namen der Bahnen am linken Rand sind schon vergeben
+    c.font = BAHNSCHRIFT;
+    const belegt = this.a.bahnen.map((b): [number, number, number, number] => {
+      const y = Math.max((b.y - sy) * k + RAND_OBEN, RAND_OBEN) + 11;
+      return [0, y - 9, c.measureText(kategorieName(b.kategorie)).width + 18, y + 9];
+    });
+    c.font = `560 12px ${SCHRIFT}`;
     const wichtig = (n: Knoten): number => (n.id === this.hell.aktiv || n.id === this.schwebt ? 100 : 0) + (this.hell.menge && this.stark(n.id) ? 10 : 0) + n.gewicht;
     const kandidaten = l.filter((n) => this.stark(n.id)).sort((a, b) => wichtig(b) - wichtig(a));
     const max = Math.round((this.b * this.h) / 9000);
@@ -385,8 +396,10 @@ export class Baumbild {
       if (zahl >= max) break;
       const name = this.techs.get(n.id)!.name;
       const w = c.measureText(name).width + 8;
-      const x = (n.x - sx) * k, y = (n.y + KH / 2 - sy) * k + RAND_OBEN + Math.max(11, KH * k * 0.5 + 8);
-      if (y > this.h - 8 || x + w > this.b + 20) continue;
+      // Am rechten Rand rückt der Name nach links, statt abgeschnitten zu werden
+      const nx = (n.x - sx) * k, y = (n.y + KH / 2 - sy) * k + RAND_OBEN + Math.max(11, KH * k * 0.5 + 8);
+      const x = Math.max(4, Math.min(nx, this.b - w - 2));
+      if (y > this.h - 8 || nx > this.b - 4 || nx + KB * k < 4) continue;
       const r: [number, number, number, number] = [x - 3, y - 8, x + w, y + 8];
       if (belegt.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) continue;
       belegt.push(r);
@@ -431,7 +444,7 @@ export class Baumbild {
     c.fillStyle = vorn;
     c.textBaseline = 'alphabetic';
     c.font = `600 13px ${SCHRIFT}`;
-    const zeilen = this.zeilen(t.name, KB - (bild ? 76 : 56));
+    const zeilen = this.zeilen(TRENNSTELLEN[t.id] ?? t.name, KB - (bild ? 76 : 56));
     const zweite = zeilen.length > 1;
     zeilen.forEach((z, i) => c.fillText(z, tx, y + (zweite ? 17 : 23) + i * 14.5));
     c.font = `400 11px ${SCHRIFT}`;
@@ -467,20 +480,21 @@ export class Baumbild {
     return null;
   }
   /** Zeilenumbruch auf höchstens zwei Zeilen, notfalls mit Auslassung */
-  private zeilen(text: string, breite: number): string[] {
+  zeilen(text: string, breite: number): string[] {
     const key = `${breite}|${text}`;
     const alt = this.umbruch.get(key);
     if (alt) return alt;
     const c = this.c;
     const l: string[] = [];
     let z = '';
-    for (const w of text.split(/(?<=[ -])/)) {
-      if (z && c.measureText((z + w).trimEnd()).width > breite) {
-        l.push(z.trimEnd());
+    // Weiche Trennstellen (U+00AD) zeigen nur dann einen Strich, wenn dort umbrochen wird
+    for (const w of text.split(/(?<=[ \-\u00AD])/)) {
+      if (z && c.measureText((z + w).trimEnd().replaceAll('\u00AD', '') + (w.endsWith('\u00AD') ? '-' : '')).width > breite) {
+        l.push(z.endsWith('\u00AD') ? z.slice(0, -1) + '-' : z.trimEnd());
         z = w;
-      } else z += w;
+      } else z = z.endsWith('\u00AD') ? z.slice(0, -1) + w : z + w;
     }
-    l.push(z.trimEnd());
+    l.push(z.trimEnd().replaceAll('\u00AD', ''));
     let r = l.slice(0, 2);
     if (l.length > 2) r = [l[0]!, l.slice(1).join(' ')];
     r = r.map((q) => {
@@ -501,32 +515,32 @@ export class Baumbild {
       const x0 = (e.x0 - sx) * k, x1 = (e.x1 - sx) * k;
       if (x1 < 0 || x0 > this.b) continue;
       const ep = epoche(e.epoche);
-      c.fillStyle = epochenfarbe(e.epoche).roh;
+      c.fillStyle = epochenfarbe(e.epoche).flint;
       c.fillRect(x0, RAND_OBEN - 6, x1 - x0 - Math.min(2, (x1 - x0) * 0.1), 6);
-      const l = Math.max(x0, 0) + 8, platz = Math.min(x1, this.b) - l - 8;
-      if (platz < 34) continue;
+      const l = Math.max(x0, 0) + (x1 - x0 < 110 ? 4 : 8), platz = Math.min(x1, this.b) - l - 3;
+      if (platz < 26) continue;
       c.save();
       c.beginPath();
       c.rect(l - 2, 0, platz + 4, RAND_OBEN - 7);
       c.clip();
       c.fillStyle = KREIDE;
       c.font = `600 12.5px ${SCHRIFT}`;
-      c.fillText(this.kuerze(ep.name, platz), l, 16);
+      c.fillText(c.measureText(ep.name).width <= platz ? ep.name : this.kuerze(ep.kuerzel, platz), l, 16);
       c.fillStyle = LEISE;
       c.font = `400 11.5px ${SCHRIFT}`;
-      if (platz > 60) c.fillText(this.kuerze(ep.zeitraum, platz), l, 31);
+      if (c.measureText(ep.zeitraum).width <= platz) c.fillText(ep.zeitraum, l, 31);
       c.restore();
     }
   }
   private kuerze(s: string, b: number): string {
     if (this.c.measureText(s).width <= b) return s;
     while (s.length > 1 && this.c.measureText(s + '…').width > b) s = s.slice(0, -1);
-    return s.length > 2 ? s.trimEnd() + '…' : '';
+    return s.length > 3 ? s.trimEnd() + '…' : '';
   }
 
   private maleBahnnamen(sy: number, k: number): void {
     const c = this.c;
-    c.font = `460 11.5px ${SCHRIFT}`;
+    c.font = BAHNSCHRIFT;
     c.textBaseline = 'middle';
     for (const b of this.a.bahnen) {
       const y0 = (b.y - sy) * k + RAND_OBEN, y1 = y0 + b.h * k;

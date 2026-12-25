@@ -104,9 +104,16 @@
   background: var(--feld);
 }
 .bild {
-  display: block;
+  display: grid;
   aspect-ratio: 256 / 208;
   overflow: hidden;
+}
+/* Noch kein Modell: das Zeichen des Sachbereichs hält den Platz */
+.bild svg {
+  place-self: center;
+  width: 38%;
+  height: auto;
+  color: var(--leise);
 }
 .bild img {
   display: block;

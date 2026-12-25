@@ -47,44 +47,6 @@
   quellen: [abbate-1999, cerf-1974, leiner-2009, itu-2025]
   labor: pakete
 
-- id: ccd
-  epoche: netz
-  kategorie: kommunikation
-  art: erfindung
-  gewicht: 1
-  jahr: 1969
-  genauigkeit: genau
-  name: Bildsensor
-  auch: [CCD, CMOS-Sensor, Digitalkamera, Pixel]
-  kurz: Millionen kleiner Eimer fangen Licht. Danach reicht man sie weiter und zählt, was darin ist. Das ist ein digitales Foto.
-  personen:
-    - { name: Willard Boyle, leben: "1924–2011", rolle: "skizzierte mit Smith das Prinzip in einer Stunde" }
-    - { name: George E. Smith, leben: "1930–2025", rolle: "skizzierte mit Boyle das Prinzip" }
-    - { name: Steven Sasson, leben: "geb. 1950", rolle: "baute 1975 bei Kodak die erste Digitalkamera" }
-    - { name: Eric Fossum, leben: "geb. 1957", rolle: "entwickelte den Sensor, der heute in Telefonen steckt" }
-  materialien: [Silizium, Farbfilter, Mikrolinsen]
-  problem: >-
-    Film musste entwickelt werden. Aus dem All konnte man ihn nur mit Kapseln zurückholen.
-  funktion: >-
-    Licht schlägt in Silizium Elektronen frei, je heller, desto mehr. Jeder Bildpunkt sammelt sie. Beim CCD wandern die Ladungen Reihe für
-    Reihe zum Rand und werden dort gemessen. Beim neueren CMOS-Sensor hat jeder Punkt seinen eigenen Verstärker. Farbe sieht er nicht,
-    dafür sitzen rote, grüne und blaue Filter davor.
-  herstellung: >-
-    Der Sensor entsteht wie ein Chip durch Belichten und Ätzen. Eine Linse über jedem Bildpunkt lenkt das Licht an den Leitungen vorbei.
-  wirkung: >-
-    Heute werden jährlich weit über eine Billion Fotos gemacht. Teleskope, Endoskope und Autos sehen damit. Kodak, wo die Digitalkamera
-    entstand, meldete 2012 Insolvenz an.
-  besonders: >-
-    Sassons erste Kamera wog knapp vier Kilogramm und brauchte 23 Sekunden für ein Bild mit 10000 Punkten.
-  stationen:
-    - { jahr: 1969, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Boyle und Smith erfinden das CCD." }
-    - { jahr: 1993, art: weiterentwicklung, ort: "Pasadena, USA", region: nordamerika, lat: 34.2, lon: -118.17, text: "Fossum entwickelt bei der NASA Sensoren mit wenig Strombedarf." }
-  links:
-    - { von: fotografie, typ: historisch, text: "Silizium löst das Silber ab." }
-    - { von: mosfet, typ: technisch, text: "Jeder Bildpunkt ist mit einem solchen Bauteil gebaut." }
-    - { von: solarzelle, typ: technisch, text: "Derselbe Effekt, zum Messen statt zum Heizen genutzt." }
-  quellen: [boyle-1970, fossum-1997, nobel-physik-2009]
-
 - id: mikroprozessor
   epoche: netz
   kategorie: rechnen

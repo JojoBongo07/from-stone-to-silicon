@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { bildVon } from '../../bilder/index.ts';
-import { alleTech, epochen, kategorieName, regionName } from '../../content/data.ts';
+import { alleTech, epochen, kategorieName, regionName, tech } from '../../content/data.ts';
 import type { TechCore } from '../../content/types.ts';
 import { OHNE, filterAus, filterParams, filtere, istLeer, type Filter } from '../../core/filter.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
@@ -158,5 +158,9 @@ function Eintraege({ l, modus, gemerkt }: { l: TechCore[]; modus: Modus; gemerkt
 
 export function Bild({ id }: { id: string }) {
   const b = bildVon(id);
-  return <span className={cx('flint', s.bild)}>{b && <img src={b} alt="" loading="lazy" decoding="async" width={256} height={208} />}</span>;
+  return (
+    <span className={cx('flint', s.bild)}>
+      {b ? <img src={b} alt="" loading="lazy" decoding="async" width={256} height={208} /> : <KategorieIcon id={tech(id)!.kategorie} size={34} />}
+    </span>
+  );
 }
