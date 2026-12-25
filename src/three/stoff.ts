@@ -178,6 +178,11 @@ const MUSTER = {
     `vec2 q=ebene(p)/uP.xy; float rz=floor(q.y); q.x+=.5*mod(rz,2.); vec2 i=floor(q); vec2 f=abs(fract(q)-.5); vec2 g=(.5-f)*uP.xy; float k=fein(q); float fuge=mix(.85,smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)),k); float z=mix(.5,h31(vec3(i,3.)),k); c=mix(c,uC2,z*.8); c*=.78+.4*f3(p*4.); c=mix(uC3,c,fuge);`,
     { farbe: '#b7a688', farbe2: '#93825f', farbe3: '#5b5140', rau: 0.92, relief: 0.02, p: [0.4, 0.2, 0.016, 0] },
   ),
+  raster: M(
+    `vec2 q=ebene(p)/uP.xy; vec2 g=(.5-abs(fract(q)-.5))*uP.xy; return mix(.85,smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)),fein(q))*.8;`,
+    `vec2 q=ebene(p)/uP.xy; vec2 g=(.5-abs(fract(q)-.5))*uP.xy; float k=fein(q); c=mix(c,uC2,mix(.5,h31(vec3(floor(q),3.)),k)); c=mix(uC3,c,mix(.9,smoothstep(uP.z*.45,uP.z*.75,min(g.x,g.y)),k));`,
+    { farbe: '#c9cecd', farbe2: '#bfc5c4', farbe3: '#8b9392', rau: 0.6, relief: 0.004, p: [0.6, 0.6, 0.02, 0] },
+  ),
   dielen: M(
     `vec2 q=ebene(p); float b=floor(q.x/uP.x); float g=min(fract(q.x/uP.x),1.-fract(q.x/uP.x))*uP.x; return mix(.9,smoothstep(0.,uP.z,g),fein(vec2(q.x/uP.x,0.)))*.8+n3(vec3(q.x*60.,q.y*3.,b*7.))*.3;`,
     `vec2 q=ebene(p); float b=floor(q.x/uP.x); float g=min(fract(q.x/uP.x),1.-fract(q.x/uP.x))*uP.x; float k=fein(vec2(q.x/uP.x,0.)); c=mix(c,uC2,mix(.5,h31(vec3(b,1.,4.)),k)*.8); c*=.72+.42*n3(vec3(q.x*26.,q.y*1.6,b*3.)); c*=.35+.65*mix(.92,smoothstep(0.,uP.z,g),k);`,
@@ -208,8 +213,8 @@ const MUSTER = {
   wafer: M(
     `return 0.;`,
     `float mu=dot(normalize(vViewPosition),normal); vec2 q=p.xz*uP.x; vec2 f=abs(fract(q)-.5); float ritz=smoothstep(.44,.48,max(f.x,f.y)); vec2 i=floor(q);
-     float ph=mu*9.+n3(vec3(p.xz*1.2,2.))*1.2+dot(p.xz,vec2(.7,.4)); vec3 ir=.5+.5*cos(6.2831*(ph+vec3(0.,.33,.67)));
-     float innen=step(length(p.xz),uP.y); float bl=h31(vec3(floor(q*7.),3.)); c=mix(c,mix(c,ir,.62)*(.72+.4*bl),innen*(1.-ritz)); c=mix(c,vec3(.5,.52,.55),ritz*innen*.6); r=mix(.16,.3,innen);`,
+     float ph=mu*(9.-14.*uP.z)+n3(vec3(p.xz*1.2,2.))*1.2+dot(p.xz,vec2(.7,.4)); vec3 ir=.5+.5*cos(6.2831*(ph+vec3(0.,.33,.67)));
+     float innen=step(length(p.xz),uP.y); float bl=h31(vec3(floor(q*7.),3.)); c=mix(c,mix(c,ir,.62-uP.z)*(.72+.4*bl),innen*(1.-ritz)); c=mix(c,vec3(.5,.52,.55),ritz*innen*.6); r=mix(.16,.3,innen)+uP.w;`,
     { farbe: '#8b9096', rau: 0.18, metall: 1, relief: 0, p: [9, 0.93, 0, 0] },
   ),
   schalttafel: M(

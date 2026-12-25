@@ -31,6 +31,7 @@ export const txt = mehrsprachig({
     modell: 'Freie Rekonstruktion',
     modellText: 'Haltung, Größe und Geräte folgen den Funden. Anordnung, Kleidung und Hautfarbe sind Annahmen.',
     ende: 'Hier liegt die oberste Schicht. Die nächste entsteht gerade.',
+    zurueckverfolgen: 'Wovon ein Smartphone abhängt',
     vonVorn: 'Von vorn beginnen',
     zumBaum: 'Verbindungen im Baum',
     quellen: 'Quellen',

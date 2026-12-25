@@ -20,7 +20,7 @@ const bau: Szenenbau = (u) => {
   g.add(gel.spiegel({ farbe: '#2a5560', farbe2: '#7fa9ac', skala: 0.42 }));
 
   const b = new Bau(), W = new Platz(b, [0, 0, 0]), Y = (x: number, q: number): number => gel.y(x, q);
-  const beton = stoff('beton', { farbe: '#9b9a92', farbe2: '#83827a' }), putz = stoff('lehm', { farbe: '#c9c3b2', farbe2: '#b8b2a0', farbe3: '#d6d0c0', skala: 0.7, relief: 0.1 }), boden = stoff('mauer', { farbe: '#8c8f8a', farbe2: '#9b9e98', farbe3: '#6f726d', p: [0.6, 0.6, 0.01, 0] });
+  const beton = stoff('lehm', { farbe: '#a3a29a', farbe2: '#8f8e86', farbe3: '#b0afa6', skala: 0.5, relief: 0.08 }), putz = stoff('lehm', { farbe: '#c9c3b2', farbe2: '#b8b2a0', farbe3: '#d6d0c0', skala: 0.7, relief: 0.1 }), boden = stoff('raster', { farbe: '#8c8f8a', farbe2: '#9b9e98', farbe3: '#6f726d', p: [0.6, 0.6, 0.02, 0] });
   const stahl = stoff('metall', { farbe: '#7a8286', farbe2: '#626a6e', rau: 0.5, metall: 0.4 }), dunkel = stoff('glatt', { farbe: '#17191b', rau: 0.45 });
   const warm = stoff('glatt', { farbe: '#fff', glut: '#ffe0ae', glutstaerke: 2.6 }), kuehl = stoff('glatt', { farbe: '#fff', glut: '#dcecff', glutstaerke: 2.2 });
   const HAUT = ['#e0bb9a', '#c99a76', '#7a5038', '#d8ae8c', '#a87550', '#e6c6a8'], KLEID = ['#3f6b7a', '#8a4a3a', '#5a5f3e', '#6b4c78', '#38475a', '#a07f3a'];

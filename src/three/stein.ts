@@ -98,7 +98,8 @@ export class Steinkoerper {
  */
 export class Flachkoerper {
   readonly flaechen: Flaeche[] = [];
-  readonly umriss: { c: THREE.Vector2; R: number }[] = [];
+  /** Kreisbögen, deren gemeinsame Fläche den Umriss ergibt; `unten` gilt nur unterhalb der Mitte */
+  readonly umriss: { c: THREE.Vector2; R: number; unten?: boolean }[] = [];
   /** Trägt der Rohling noch Rinde? */
   readonly rinde: boolean;
   constructor(rinde = false) {
@@ -126,6 +127,7 @@ export class Flachkoerper {
   private aussen(cx: number, sy: number): number {
     let r = Infinity;
     for (const u of this.umriss) {
+      if (u.unten && sy > 0) continue;
       const b = cx * u.c.x + sy * u.c.y;
       r = Math.min(r, b + Math.sqrt(Math.max(0, b * b - u.c.lengthSq() + u.R * u.R)));
     }
@@ -601,17 +603,18 @@ export function zweiseitig(
   const { laenge = 1.35, breite = 0.68, dicke = 0.3, bauch = -0.42, basis = 0.6, schlaege = 9, retusche = 22 } = o;
   const z = zufall(seed);
   const k = new Flachkoerper(o.rinde);
-  const Rf = (laenge * laenge * 0.62 + dicke * dicke) / (2 * dicke);
-  for (const seite of [1, -1] as const)
-    k.flaechen.push({ c: V(0, bauch * 0.4, -seite * (Rf - dicke)), R: Rf, punkt: V(0, 0, 0), narbe: false, seite });
-  // Umriss: zwei Seitenbögen, die sich in der Spitze treffen, dazu eine runde Basis
+  // Umriss: zwei Seitenbögen, die sich in der Spitze treffen, dazu eine runde Basis. Über jedem
+  // Seitenbogen wölbt sich auf beiden Seiten eine Kugelfläche, die am Rand auf null ausläuft.
   const oben = laenge - bauch;
   for (const s of [1, -1]) {
     const b = breite * zwischen(z, 0.95, 1.05);
     const Rs = (oben * oben + b * b) / (2 * b);
     k.umriss.push({ c: new THREE.Vector2(-s * (Rs - b), bauch), R: Rs });
+    const zc = (Rs * Rs - (Rs - b) ** 2 - dicke * dicke) / (2 * dicke);
+    for (const seite of [1, -1] as const)
+      k.flaechen.push({ c: V(-s * (Rs - b), bauch, -seite * zc), R: Math.hypot(Rs, zc), punkt: V(0, 0, 0), narbe: false, seite });
   }
-  k.umriss.push({ c: new THREE.Vector2(0, basis * 1.5 - laenge * 0.74), R: basis * 1.5 });
+  k.umriss.push({ c: new THREE.Vector2(0, basis * 1.2 - laenge * 0.74), R: basis * 1.2, unten: true });
   const schlag = (phi: number, seite: 1 | -1, hinein: number, s: number): void => {
     const r = k.rand(phi) * 0.996;
     const e = V(Math.cos(phi) * r, Math.sin(phi) * r, 0);

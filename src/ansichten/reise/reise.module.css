@@ -347,17 +347,20 @@
     text-overflow: ellipsis;
     font-size: var(--g-1);
   }
-  .blaettern > a[rel='next'] {
+  .blaettern > a + a,
+  .blaettern > span + a {
     justify-content: end;
   }
-  .blaettern > a[rel='next'] strong {
+  .blaettern > a + a strong,
+  .blaettern > span + a strong {
     order: -1;
   }
   .blaetter {
     align-self: stretch;
   }
   .blaetter button {
-    flex: 1;
+    flex: 1 1 auto;
+    white-space: nowrap;
     padding-inline: var(--a2);
     font-size: var(--g-1);
   }

@@ -76,6 +76,7 @@ export default function Reise() {
           {blatt === 'erzaehlung' && <Erzaehlung e={e} onOffen={setOffen} offen={offen} />}
           {blatt === 'zeitgleich' && <Zeitgleich e={e} />}
           {blatt === 'vergleich' && e.vergleich && <Vergleich id={e.vergleich} />}
+          {i === 16 && <p className={cx('lese', s.schluss)}>{t.ende}</p>}
           <nav className={s.blaettern}>
             {i > 0 ? (
               <a href={href('reise', EPOCHS[i - 1])} rel="prev">
@@ -95,7 +96,12 @@ export default function Reise() {
                 <strong>{epochen()[i + 1]!.titel}</strong>
               </a>
             ) : (
-              <p className="lese">{t.ende}</p>
+              <a href={href('baum', 'smartphone', { zug: 'vor' })}>
+                <span>
+                  {t.weiter} <Icon name="vor" size={18} />
+                </span>
+                <strong>{t.zurueckverfolgen}</strong>
+              </a>
             )}
           </nav>
         </div>
