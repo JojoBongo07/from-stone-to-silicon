@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { effektiv, generator, kurbelzahl, lampenleistung, laufeGenerator, laufeMotor, motor, type Generator, type Motor } from '../../src/labor/modelle/elektrisch.ts';
+import { lampen, loeseNetz, untersuche, type Brett, type Teil } from '../../src/labor/modelle/stromkreis.ts';
 
 const drehe = (w: Partial<Generator>, s = 6): Generator => {
   const g = Object.assign(generator(), w);
@@ -66,5 +67,31 @@ describe('Gleichstrommotor', () => {
     expect(last.w).toBeLessThan(leer.w);
     expect(last.w).toBeGreaterThan(5);
     expect(last.mittel).toBeGreaterThan(leer.mittel * 2);
+  });
+});
+
+describe('Stromkreis', () => {
+  const ring = (oben: Record<string, Teil>): Brett => ({ '0,0,s': { art: 'batterie' }, '0,1,w': { art: 'draht' }, '1,1,w': { art: 'draht' }, '2,0,s': { art: 'draht' }, ...oben });
+  it('lässt eine Lampe voll leuchten und rechnet nach Ohm', () => {
+    const b = ring({ '0,0,w': { art: 'lampe' }, '1,0,w': { art: 'draht' } });
+    expect(lampen(b)['0,0,w']).toBeCloseTo(1, 1);
+    expect(loeseNetz(b).batteriestrom).toBeCloseTo(4.5 / 15.43, 2);
+  });
+  it('halbiert den Strom in der Reihe', () => {
+    const b = ring({ '0,0,w': { art: 'lampe' }, '1,0,w': { art: 'lampe' } });
+    expect(untersuche(b)).toMatchObject({ leuchtet: 2, reihe: true, neben: false });
+  });
+  it('gibt nebeneinander beiden volle Kraft und erkennt den Schalter im Zweig', () => {
+    const b: Brett = { '0,0,s': { art: 'batterie' }, '0,0,w': { art: 'draht' }, '0,1,w': { art: 'draht' }, '1,0,s': { art: 'lampe' }, '1,0,w': { art: 'schalter', zu: true }, '1,1,w': { art: 'draht' }, '2,0,s': { art: 'lampe' } };
+    expect(untersuche(b)).toMatchObject({ leuchtet: 2, neben: true, reihe: false, schalter: true });
+  });
+  it('erkennt Kurzschluss und offene Kreise', () => {
+    expect(loeseNetz(ring({ '0,0,w': { art: 'draht' }, '1,0,w': { art: 'draht' } })).kurzschluss).toBe(true);
+    expect(loeseNetz(ring({ '0,0,w': { art: 'lampe' } })).batteriestrom).toBeLessThan(1e-6);
+  });
+  it('erfüllt die Knotenregel', () => {
+    const b: Brett = { '0,0,s': { art: 'batterie' }, '0,0,w': { art: 'draht' }, '0,1,w': { art: 'draht' }, '1,0,s': { art: 'lampe' }, '1,0,w': { art: 'widerstand' }, '1,1,w': { art: 'draht' }, '2,0,s': { art: 'lampe' } };
+    const { strom } = loeseNetz(b);
+    expect(strom['0,0,w']!).toBeCloseTo(strom['1,0,s']! + strom['1,0,w']!, 6);
   });
 });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as D from '../../src/labor/modelle/dampfmaschine.ts';
+import { HUBRAUM, besteZuendung, umlauf, ventil, volumen } from '../../src/labor/modelle/verbrennungsmotor.ts';
 import { G, MENSCH, seilweg, wirkungsgrad, zugkraft } from '../../src/labor/modelle/flaschenzug.ts';
 
 describe('Flaschenzug', () => {
@@ -62,5 +63,31 @@ describe('Dampfmaschine', () => {
     expect(D.wirkungsgrad(n)!).toBeLessThan(0.01);
     expect(D.wirkungsgrad(w)!).toBeGreaterThan(0.009);
     expect(D.wirkungsgrad(w)!).toBeLessThan(0.03);
+  });
+});
+
+describe('Verbrennungsmotor', () => {
+  it('trifft Hubraum und Verdichtungsverhältnis', () => {
+    expect(HUBRAUM * 1e6).toBeCloseTo(402, 0);
+    expect(volumen(180, 9) / volumen(0, 9)).toBeCloseTo(9, 6);
+  });
+  it('arbeitet am besten mit Frühzündung, und bei hoher Drehzahl früher', () => {
+    const a = besteZuendung(8, 2000), b = besteZuendung(8, 5000);
+    expect(a).toBeLessThan(-15);
+    expect(a).toBeGreaterThan(-35);
+    expect(b).toBeLessThan(a - 5);
+  });
+  it('wird mit höherer Verdichtung sparsamer', () => {
+    expect(umlauf({ eps: 11, n: 2000, zuendung: -27 }).wirkungsgrad).toBeGreaterThan(umlauf({ eps: 7, n: 2000, zuendung: -27 }).wirkungsgrad + 0.04);
+  });
+  it('klopft bei hoher Verdichtung, aber nicht mit späterer Zündung', () => {
+    expect(umlauf({ eps: 8, n: 2000, zuendung: -27 }).klopft).toBeNull();
+    expect(umlauf({ eps: 11, n: 2000, zuendung: -27 }).klopft).not.toBeNull();
+    expect(umlauf({ eps: 11, n: 2000, zuendung: -8 }).klopft).toBeNull();
+  });
+  it('steuert die Ventile passend zu den Takten', () => {
+    expect(ventil(90, 'ein')).toBeGreaterThan(0.8);
+    expect(ventil(300, 'ein') + ventil(300, 'aus') + ventil(400, 'ein') + ventil(400, 'aus')).toBe(0);
+    expect(ventil(630, 'aus')).toBeGreaterThan(0.8);
   });
 });

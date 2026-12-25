@@ -61,6 +61,26 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['hand', 'wender', 'last'],
     laden: () => import('./versuche/elektromotor.tsx'),
   },
+  {
+    id: 'verbrennungsmotor',
+    titel: 'Verbrennungs\u00ADmotor',
+    frage: 'Warum muss der Funke kommen, bevor der Kolben oben ist?',
+    gruppe: 'kraft',
+    epoche: 'strom',
+    tech: ['verbrennungsmotor', 'automobil', 'flugzeug'],
+    aufgaben: ['takte', 'zuendung', 'klopfen'],
+    laden: () => import('./versuche/verbrennungsmotor.tsx'),
+  },
+  {
+    id: 'druckpresse',
+    titel: 'Druckerpresse',
+    frage: 'Ab wie vielen Exemplaren lohnt es sich, eine Seite zu setzen?',
+    gruppe: 'zeichen',
+    epoche: 'druck',
+    tech: ['buchdruck', 'bewegliche-lettern', 'papier', 'blockdruck'],
+    aufgaben: ['satz', 'korrektur', 'auflage'],
+    laden: () => import('./versuche/druckpresse.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

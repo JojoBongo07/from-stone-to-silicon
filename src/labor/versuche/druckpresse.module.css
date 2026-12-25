@@ -1,0 +1,136 @@
+.werkstatt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: clamp(var(--a4), 5vh, var(--a8));
+  padding: clamp(var(--a3), 2.4vw, var(--a6));
+  overflow: auto;
+  background: #1b2025;
+  color: #e4e8e5;
+}
+.form {
+  justify-self: center;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  min-width: min(100%, 30rem);
+  background: #4b3626;
+  box-shadow: inset 0 0 0 0.375rem #6b4e36;
+}
+.zeile {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 2px;
+  min-height: 3rem;
+  padding: 0.25rem;
+  background: #2f2118;
+}
+.kasten {
+  display: grid;
+  gap: 0.375rem;
+  grid-template-columns: repeat(9, 1fr);
+  max-width: 40rem;
+  width: 100%;
+  justify-self: center;
+  padding: 0.5rem;
+  background: #6b4e36;
+}
+.fach {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  background: #2f2118;
+}
+.letter {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2.75rem;
+  padding: 0 0.125rem 0.25rem;
+  color: #eef2f2;
+  background: #717a80;
+  box-shadow:
+    inset 0 2px 0 #a7afb3,
+    inset 0 -4px 0 #474e53;
+  font: 600 1.625rem/1 'Literata Variable', serif;
+  cursor: pointer;
+}
+.letter > span {
+  transform: scaleX(-1);
+}
+.letter:hover {
+  background: #838c92;
+}
+.letter[aria-pressed='true'] {
+  color: #1b2025;
+  background: #e4e8e5;
+}
+.letter:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  z-index: 1;
+}
+.blind {
+  min-width: 1rem;
+  background: #565e63;
+}
+.leer {
+  align-self: center;
+  padding: 0 0.5rem;
+  font-size: var(--g-1);
+  color: #d8c9b8;
+}
+.abzug {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 1px 0 var(--linie);
+}
+
+@media (min-width: 48rem) and (min-height: 44rem) {
+  .letter {
+    min-width: 2.75rem;
+    height: 3.75rem;
+    font-size: 2.25rem;
+  }
+  .blind {
+    min-width: 1.5rem;
+  }
+  .kasten .letter {
+    min-width: 3.25rem;
+  }
+  .fach {
+    min-height: 4.375rem;
+  }
+  .zeile {
+    min-height: 4.25rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .werkstatt {
+    padding: var(--a2);
+    gap: var(--a2);
+  }
+  .form {
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+  .kasten {
+    grid-template-columns: repeat(9, 1fr);
+    gap: 0.1875rem;
+    padding: 0.25rem;
+  }
+  .fach {
+    min-height: 2.75rem;
+  }
+  .letter {
+    min-width: 1.75rem;
+  }
+  .kasten .letter {
+    width: 100%;
+  }
+}

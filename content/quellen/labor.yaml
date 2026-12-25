@@ -1,0 +1,50 @@
+# Quellen, auf denen die Rechenmodelle der Werkstatt beruhen
+- id: douaud-1978
+  typ: artikel
+  autoren: "Douaud, A. M.; Eyzat, P."
+  jahr: 1978
+  titel: "Four-Octane-Number Method for Predicting the Anti-Knock Behavior of Fuels and Engines"
+  in: "SAE Technical Paper 780080"
+  doi: 10.4271/780080
+- id: bookhagen-2020
+  typ: artikel
+  autoren: "Bookhagen, B.; Bastian, D.; Buchholz, P. u. a."
+  jahr: 2020
+  titel: "Metallic resources in smartphones"
+  in: "Resources Policy 68, 101750"
+  doi: 10.1016/j.resourpol.2020.101750
+- id: usgs-2025
+  typ: institution
+  autoren: "U.S. Geological Survey"
+  jahr: 2025
+  titel: "Mineral commodity summaries 2025"
+  in: "Reston, Virginia"
+  doi: 10.3133/mcs2025
+- id: jacobsen-1958
+  typ: artikel
+  autoren: "Jacobsen, T.; Adams, R. M."
+  jahr: 1958
+  titel: "Salt and Silt in Ancient Mesopotamian Agriculture"
+  in: "Science 128(3334), 1251-1258"
+  doi: 10.1126/science.128.3334.1251
+- id: broz-2006
+  typ: artikel
+  autoren: "Broz, M. E.; Cook, R. F.; Whitney, D. L."
+  jahr: 2006
+  titel: "Microhardness, toughness, and modulus of Mohs scale minerals"
+  in: "American Mineralogist 91(1), 135-142"
+  doi: 10.2138/am.2006.1844
+- id: kermack-1927
+  typ: artikel
+  autoren: "Kermack, W. O.; McKendrick, A. G."
+  jahr: 1927
+  titel: "A contribution to the mathematical theory of epidemics"
+  in: "Proceedings of the Royal Society of London A 115(772), 700-721"
+  doi: 10.1098/rspa.1927.0118
+- id: ashby-2011
+  typ: buch
+  autoren: "Ashby, M. F."
+  jahr: 2011
+  titel: "Engineering Materials and Their Properties"
+  in: "Materials Selection in Mechanical Design, 4. Auflage, Butterworth-Heinemann"
+  doi: 10.1016/b978-1-85617-663-7.00003-5
