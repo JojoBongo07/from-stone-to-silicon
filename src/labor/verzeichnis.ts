@@ -171,6 +171,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['ritzen', 'biegen', 'schmelzen', 'auftrag'],
     laden: () => import('./versuche/materialvergleich.tsx'),
   },
+  {
+    id: 'pakete',
+    titel: 'Pakete im Netz',
+    frage: 'Wie findet eine Nachricht ihren Weg, wenn niemand die ganze Karte kennt?',
+    gruppe: 'zeichen',
+    epoche: 'netz',
+    tech: ['internet', 'www', 'glasfaser', 'telefon'],
+    aufgaben: ['wege', 'ausfall', 'gespraech', 'groesse'],
+    laden: () => import('./versuche/pakete.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

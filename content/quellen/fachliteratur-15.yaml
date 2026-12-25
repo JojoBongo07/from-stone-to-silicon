@@ -216,3 +216,17 @@
   titel: "Winds of change: communication and wind power technology development in Denmark and Germany from 1973 to ca. 1985"
   in: "Engineering Studies 4(1), 11-31"
   doi: 10.1080/19378629.2011.649921
+- id: mcquillan-1980
+  typ: artikel
+  autoren: "McQuillan, J.; Richer, I.; Rosen, E."
+  jahr: 1980
+  titel: "The new routing algorithm for the ARPANET"
+  in: "IEEE Transactions on Communications 28(5), 711-719"
+  doi: 10.1109/tcom.1980.1094721
+- id: heart-1978
+  typ: institution
+  autoren: "Heart, F.; McKenzie, A.; McQuillan, J.; Walden, D."
+  jahr: 1978
+  titel: "ARPANET Completion Report, Netzkarten"
+  in: "Bolt, Beranek and Newman, Burlington"
+  url: http://som.csudh.edu/fac/lpress/history/arpamaps/

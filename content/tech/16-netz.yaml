@@ -44,7 +44,7 @@
     - { von: informationstheorie, typ: technisch, text: "Prüfsummen erkennen beschädigte Pakete." }
     - { von: telegraf, typ: historisch, text: "Auch Telegramme wurden gespeichert und weitergereicht." }
     - { von: strasse, typ: parallel, text: "Auch Rom gewann durch ein Netz, in dem viele Wege führen." }
-  quellen: [abbate-1999, cerf-1974, leiner-2009, itu-2025]
+  quellen: [abbate-1999, cerf-1974, leiner-2009, itu-2025, mcquillan-1980, heart-1978]
   labor: pakete
 
 - id: mikroprozessor

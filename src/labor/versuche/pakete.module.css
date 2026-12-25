@@ -1,0 +1,41 @@
+.satz {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--a3);
+  border: 1px solid var(--linie);
+  border-radius: 0;
+  background: var(--feld);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+}
+.leitungen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1px;
+}
+.leitungen button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--a2);
+  min-height: 2.5rem;
+  padding: var(--a2);
+  background: var(--feld);
+  font-size: var(--g-1);
+  text-align: left;
+}
+.leitungen button:hover {
+  background: var(--feld-2);
+}
+.leitungen button[aria-pressed='true'] {
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+}
+.leitungen small {
+  font-size: 0.75rem;
+  color: var(--fg-2);
+}
+.leitungen button[aria-pressed='true'] small {
+  color: inherit;
+}
