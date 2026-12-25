@@ -1,0 +1,41 @@
+.wahl {
+  position: relative;
+}
+.wahl > svg {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.wahl input {
+  width: 100%;
+  height: 2.75rem;
+  padding-left: 2.375rem;
+}
+.liste {
+  position: absolute;
+  z-index: 30;
+  inset: calc(100% + 2px) 0 auto;
+  min-width: min(20rem, 88vw);
+  max-height: 60dvh;
+  overflow-y: auto;
+  border: 1px solid var(--linie);
+}
+.liste li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--a3);
+  min-height: 2.75rem;
+  padding: var(--a1) var(--a3);
+  cursor: pointer;
+}
+.liste li[aria-selected='true'] {
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+}
+.liste small {
+  opacity: 0.75;
+  white-space: nowrap;
+}

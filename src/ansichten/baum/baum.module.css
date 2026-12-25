@@ -1,0 +1,397 @@
+.baum {
+  position: relative;
+  height: calc(100dvh - var(--kopf-h) - var(--fuss-h));
+  overflow: hidden;
+}
+.flaeche {
+  position: absolute;
+  inset: 0;
+}
+.flaeche canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.flaeche canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.leiste {
+  position: absolute;
+  left: var(--a4);
+  top: calc(44px + var(--a4));
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a2);
+  max-width: calc(100% - 2 * var(--a4));
+  pointer-events: none;
+}
+.leiste > * {
+  pointer-events: auto;
+}
+.leiste > button {
+  height: 2.75rem;
+  background: var(--feuerstein);
+}
+.leiste > button:hover {
+  background: var(--feld);
+}
+.leiste > button[aria-expanded='true'] {
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+}
+.suche {
+  width: 15rem;
+}
+
+.steuerung {
+  position: absolute;
+  left: var(--a4);
+  bottom: var(--a4);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--a2);
+}
+.uebersicht {
+  width: 220px;
+  height: 75px;
+  background: var(--kernschatten);
+  border: 1px solid var(--linie);
+  cursor: crosshair;
+  touch-action: none;
+}
+.knoepfe {
+  display: flex;
+  background: var(--feuerstein);
+  border: 1px solid var(--linie);
+}
+.legende {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--a2));
+  width: 21rem;
+  max-width: calc(100vw - 2rem);
+  padding: var(--a4) var(--a5);
+}
+.legende > div + div {
+  margin-top: var(--a3);
+}
+.legende dt {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  font-weight: 600;
+}
+.legende dd {
+  margin: 0.125rem 0 0 calc(36px + var(--a3));
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.kantenbild {
+  --zeit: var(--fg);
+  flex: none;
+  stroke: var(--zeit, var(--fg));
+  fill: none;
+}
+
+.zettel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(300px, calc(100% - 24px));
+  padding: var(--a3) var(--a4) var(--a4);
+}
+.zettelKopf {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  margin-bottom: var(--a1);
+}
+.zettelKopf button:not(:last-child) {
+  font-weight: 620;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.zettelKopf button:last-child {
+  margin-left: auto;
+}
+.zettel small {
+  color: var(--fg-2);
+}
+
+.tafel {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+}
+.tafel > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--a3);
+  padding: var(--a4) var(--a3) var(--a3) var(--a5);
+}
+.tafel h2 {
+  font-size: var(--g2);
+  line-height: 1.15;
+  padding-top: 0.5rem;
+  hyphens: auto;
+}
+.inhalt {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a4);
+  padding: 0 var(--a5) var(--a6);
+}
+.kopf {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--a4);
+}
+.kopf h2 {
+  padding-top: 0.125rem;
+}
+.kopf p {
+  margin-top: var(--a1);
+  color: var(--fg-2);
+}
+.zuege {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a2);
+}
+.zuege button[aria-pressed='true'] {
+  background: var(--umkehr-bg);
+  color: var(--umkehr-fg);
+}
+.inhalt h3 {
+  margin-top: var(--a2);
+  font-size: var(--g0);
+  font-weight: 460;
+  color: var(--fg-2);
+}
+.keine {
+  color: var(--fg-2);
+}
+.kanten {
+  display: grid;
+  gap: var(--a4);
+}
+.kanten button {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  width: 100%;
+  text-align: left;
+}
+.kanten button svg {
+  margin-left: auto;
+}
+.kanten button:hover strong {
+  text-decoration: underline;
+}
+.kanten p {
+  padding-left: 1.125rem;
+  font-size: var(--g0);
+  line-height: 1.45;
+}
+
+.paar {
+  display: flex;
+  gap: var(--a2);
+}
+.paar > * {
+  flex: 1;
+  min-width: 0;
+}
+.paar select {
+  width: 100%;
+  max-width: none;
+}
+
+.pfade li + li {
+  border-top: 1px solid var(--linie);
+}
+.pfade a {
+  display: grid;
+  gap: var(--a1);
+  padding: var(--a4) 0;
+  text-decoration: none;
+}
+.pfade a:hover strong {
+  text-decoration: underline;
+}
+.pfade strong {
+  font-size: var(--g1);
+}
+.pfadband {
+  display: flex;
+  gap: 2px;
+  height: 0.5rem;
+  margin-top: var(--a2);
+}
+.pfadband i {
+  flex: 1;
+  background: var(--zeit);
+}
+
+.schritte li {
+  padding: var(--a2) 0 var(--a3) var(--a3);
+  border-left: 2px solid var(--linie);
+}
+.schritte li[aria-current] {
+  border-left-color: var(--fg);
+  background: var(--feld);
+}
+.schritte button {
+  display: flex;
+  align-items: baseline;
+  gap: var(--a2);
+  width: 100%;
+  text-align: left;
+}
+.schritte button:hover strong {
+  text-decoration: underline;
+}
+.schritte small {
+  margin-left: auto;
+  padding-right: var(--a2);
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.schritte p {
+  padding: 0.125rem var(--a3) 0 1.125rem;
+  font-size: var(--g0);
+  line-height: 1.45;
+}
+.blaettern {
+  position: sticky;
+  bottom: calc(var(--a6) * -1);
+  display: flex;
+  align-items: center;
+  margin: auto calc(var(--a5) * -1) calc(var(--a6) * -1);
+  padding: var(--a2) var(--a4);
+  border-top: 1px solid var(--linie);
+  background: var(--bg);
+}
+.blaettern span {
+  flex: 1;
+}
+
+.wegwahl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--a2);
+}
+.wegwahl > :last-child {
+  grid-column: 1;
+}
+.wegwahl > button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.wegwahl > :first-child {
+  grid-column: 1;
+}
+.beispiele li {
+  padding: var(--a1) 0;
+}
+.beispiele p {
+  color: var(--fg-2);
+  margin-bottom: var(--a1);
+}
+.weg li > a {
+  display: block;
+  padding: var(--a2) var(--a3);
+  border-left: 5px solid var(--zeit);
+  background: var(--feld);
+  text-decoration: none;
+}
+.weg li > a:hover strong {
+  text-decoration: underline;
+}
+.weg a small,
+.weg p small {
+  color: var(--fg-2);
+}
+.weg a small {
+  float: right;
+}
+.weg p {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--a2);
+  padding: var(--a2) 0 var(--a2) var(--a3);
+  font-size: var(--g0);
+  line-height: 1.4;
+}
+.weg p small {
+  display: block;
+  font-family: var(--schrift-anzeige);
+}
+
+@media (max-width: 47.99rem) {
+  .leiste {
+    left: var(--a2);
+    top: calc(44px + var(--a2));
+    max-width: calc(100% - var(--a4));
+    flex-wrap: nowrap;
+  }
+  .leiste > button span {
+    display: none;
+  }
+  .suche {
+    width: auto;
+    flex: 1 1 9rem;
+    min-width: 0;
+  }
+  .uebersicht {
+    display: none;
+  }
+  .steuerung {
+    left: auto;
+    right: var(--a2);
+    bottom: var(--a2);
+  }
+  .steuerung[data-verdeckt] {
+    display: none;
+  }
+  .legende {
+    left: auto;
+    right: 0;
+  }
+  .tafel {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 42dvh;
+  }
+  .tafel > header {
+    padding: var(--a3) var(--a2) var(--a2) var(--a4);
+  }
+  .inhalt {
+    padding-inline: var(--a4);
+    gap: var(--a3);
+  }
+  .kopf {
+    grid-template-columns: 4rem 1fr;
+    gap: var(--a3);
+  }
+  .blaettern {
+    margin-inline: calc(var(--a4) * -1);
+  }
+}

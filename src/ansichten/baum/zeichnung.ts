@@ -50,6 +50,8 @@ export class Baumbild {
   private schwebtKante: Edge | null = null;
   private flug: { von: Sicht; nach: Sicht; t: number; dauer: number } | null = null;
   private zuletzt = 0;
+  /** Der ganze Baum ist eingerahmt und niemand hat seither verschoben */
+  ganz = false;
   /** Wird nach jedem Bild gerufen (Übersichtskarte, Beschriftungen) */
   nachBild: (() => void) | null = null;
 
@@ -98,6 +100,7 @@ export class Baumbild {
   }
   setzeSicht(s: Sicht): void {
     this.flug = null;
+    this.ganz = false;
     this.sicht = this.begrenze(s);
     this.anstoss();
   }
@@ -111,7 +114,7 @@ export class Baumbild {
     return [this.sicht.x + mx / this.sicht.k, this.sicht.y + (my - RAND_OBEN) / this.sicht.k];
   }
   /** Sicht, die eine Menge von Knoten einrahmt; `rechts`/`unten` ist von der Tafel verdeckt */
-  rahmen(ids: Iterable<string> | null, rechts = 0, unten = 0, kMax = 0.95): Sicht {
+  rahmen(ids: Iterable<string> | null, rechts = 0, unten = 0, kMax = 0.95, oben = 60): Sicht {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const n of ids ? [...ids].map((i) => this.a.nach.get(i)) : this.a.knoten) {
       if (!n) continue;
@@ -121,9 +124,14 @@ export class Baumbild {
       y1 = Math.max(y1, n.y + KH);
     }
     if (x0 > x1) return this.sicht;
-    const w = Math.max(80, this.b - rechts), h = Math.max(80, this.h - RAND_OBEN - unten);
+    // `oben`: Platz unter der Werkzeugleiste
+    const w = Math.max(80, this.b - rechts), h = Math.max(80, this.h - RAND_OBEN - unten - oben);
     const k = Math.min(kMax, Math.max(K_MIN, Math.min(w / (x1 - x0 + 90), h / (y1 - y0 + 70))));
-    return { k, x: (x0 + x1) / 2 - w / 2 / k, y: (y0 + y1) / 2 - h / 2 / k };
+    return { k, x: (x0 + x1) / 2 - w / 2 / k, y: (y0 + y1) / 2 - (oben + h / 2) / k };
+  }
+  zeigeAlles(rechts: number, unten: number, ruhig: boolean): void {
+    this.fliege(this.rahmen(null, rechts, unten, 0.6), ruhig);
+    this.ganz = true;
   }
   fliege(nach: Sicht, ruhig: boolean): void {
     const z = this.begrenze(nach);
@@ -354,7 +362,7 @@ export class Baumbild {
       const t = this.techs.get(n.id)!;
       const an = n.id === this.hell.aktiv || n.id === this.schwebt;
       const g = n.gewicht === 3 ? 1 : n.gewicht === 2 ? 0.72 : 0.5;
-      const h = Math.max(KH * g, 3 / k), b = Math.max(KB * (0.42 + 0.3 * g), 6 / k);
+      const h = Math.max(KH * g, 3 / k), b = KB;
       c.globalAlpha = this.stark(n.id) ? 1 : 0.13;
       c.fillStyle = an ? '#ffffff' : epochenfarbe(t.epoche).roh;
       this.zelle(n.x, n.y + (KH - h) / 2, b, h, Math.min(h, b) * 0.32);
@@ -407,14 +415,14 @@ export class Baumbild {
     const vorn = aktiv ? '#1a1f24' : KREIDE;
     // Bild oder Zeichen
     const bild = k > 0.5 ? this.bild(n.id) : null;
-    const tx = x + 4 + 62;
+    const tx = x + (bild ? 66 : 46);
     if (bild) {
       c.fillStyle = '#20262b';
       c.fillRect(x + 4, y, 56, KH);
       c.drawImage(bild, x + 4, y, 56, KH);
     } else {
       c.save();
-      c.translate(x + 20, y + KH / 2 - 12);
+      c.translate(x + 13, y + KH / 2 - 12);
       c.strokeStyle = aktiv ? '#4d5957' : LEISE;
       c.lineWidth = 1.5;
       c.stroke(this.icon(t.kategorie));
@@ -423,7 +431,7 @@ export class Baumbild {
     c.fillStyle = vorn;
     c.textBaseline = 'alphabetic';
     c.font = `600 13px ${SCHRIFT}`;
-    const zeilen = this.zeilen(t.name, KB - 78);
+    const zeilen = this.zeilen(t.name, KB - (bild ? 76 : 56));
     const zweite = zeilen.length > 1;
     zeilen.forEach((z, i) => c.fillText(z, tx, y + (zweite ? 17 : 23) + i * 14.5));
     c.font = `400 11px ${SCHRIFT}`;
@@ -460,7 +468,8 @@ export class Baumbild {
   }
   /** Zeilenumbruch auf höchstens zwei Zeilen, notfalls mit Auslassung */
   private zeilen(text: string, breite: number): string[] {
-    const alt = this.umbruch.get(text);
+    const key = `${breite}|${text}`;
+    const alt = this.umbruch.get(key);
     if (alt) return alt;
     const c = this.c;
     const l: string[] = [];
@@ -479,7 +488,7 @@ export class Baumbild {
       while (q.length > 3 && c.measureText(q + '…').width > breite) q = q.slice(0, -1);
       return q.trimEnd() + '…';
     });
-    this.umbruch.set(text, r);
+    this.umbruch.set(key, r);
     return r;
   }
 
