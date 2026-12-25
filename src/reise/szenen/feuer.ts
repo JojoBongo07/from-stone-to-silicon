@@ -35,7 +35,11 @@ const bau: Szenenbau = (u) => {
     fisch(b, [x * 0.82, 0.42, 0.6 + (z - 0.6) * 0.82], [0, -w + 90, 180 + 8 * i], 0.34, 1);
   }
   figur(b, [1.55, 0, 1.15], -110, { farbe: '#6b4c39', haltung: 'sitzen', groesse: 1.62 });
-  figur(b, [-1.5, 0, 0.95], 104, { farbe: '#5d4233', haltung: 'hocken', groesse: 1.7 });
+  // Eine Lanze aus Holz, deren Spitze über der Glut getrocknet wird
+  const [greif] = figur(b, [-1.5, 0, 0.95], 104, { farbe: '#5d4233', haltung: 'hocken', groesse: 1.7 });
+  const spitze: V3 = [-0.36, 0.34, 0.7];
+  const laenge = (t: number): V3 => [0, 1, 2].map((i) => spitze[i]! + (greif[i]! - spitze[i]!) * t) as V3;
+  b.nimm(rohr([spitze, laenge(0.3), laenge(1), laenge(2.5)], (t) => (t < 0.12 ? 0.003 + t * 0.13 : 0.0185), { seg: 8, stuecke: 30 }), 'holzHell');
   figur(b, [0.95, 0, -0.7], -38, { farbe: '#70513d', haltung: 'sitzen', groesse: 1.12 });
   const [hand] = figur(b, [-0.8, 0, 2.15], 158, { farbe: '#644737', haltung: 'hockenschlag', groesse: 1.72 });
   b.nimm(feldstein(0.07, 4), 'basalt', hand);
@@ -80,7 +84,7 @@ const bau: Szenenbau = (u) => {
     belichtung: 1.25,
     sterne: sterne(300, 900),
     kamera: { azimut: -0.28, hoehe: 0.3, abstand: 22, ziel: [0, 0.6, 0.1] },
-    punkte: { feuernutzung: [0, 0.85, 0.6], faustkeil: [-0.28, 0.2, 1.72], kochen: [0.55, 0.62, 1.15] },
+    punkte: { feuernutzung: [0, 0.85, 0.6], faustkeil: [-0.28, 0.2, 1.72], kochen: [0.55, 0.62, 1.15], speer: laenge(1.9) },
     takt: (_dt, t) => {
       schein.intensity = 60 * (1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 21 + 1) * 0.05 + Math.sin(t * 3.1) * 0.05);
       schein.position.x = Math.sin(t * 7) * 0.03;

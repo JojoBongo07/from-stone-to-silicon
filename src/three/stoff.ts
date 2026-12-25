@@ -174,18 +174,18 @@ const MUSTER = {
     { farbe: '#221d1a', farbe2: '#c21d02', farbe3: '#ff7a14', rau: 0.95, relief: 0.05, p: [1, 2.6, 0, 0] },
   ),
   mauer: M(
-    `vec2 q=ebene(p)/uP.xy; float rz=floor(q.y); q.x+=.5*mod(rz,2.); vec2 f=abs(fract(q)-.5); vec2 g=(.5-f)*uP.xy; float fuge=smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)); return fuge*.8+f3(p*6.)*.35;`,
-    `vec2 q=ebene(p)/uP.xy; float rz=floor(q.y); q.x+=.5*mod(rz,2.); vec2 i=floor(q); vec2 f=abs(fract(q)-.5); vec2 g=(.5-f)*uP.xy; float fuge=smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)); float z=h31(vec3(i,3.)); c=mix(c,uC2,z*.8); c*=.78+.4*f3(p*4.); c=mix(uC3,c,fuge);`,
+    `vec2 q=ebene(p)/uP.xy; float rz=floor(q.y); q.x+=.5*mod(rz,2.); vec2 f=abs(fract(q)-.5); vec2 g=(.5-f)*uP.xy; float fuge=mix(.85,smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)),fein(q)); return fuge*.8+f3(p*6.)*.35;`,
+    `vec2 q=ebene(p)/uP.xy; float rz=floor(q.y); q.x+=.5*mod(rz,2.); vec2 i=floor(q); vec2 f=abs(fract(q)-.5); vec2 g=(.5-f)*uP.xy; float k=fein(q); float fuge=mix(.85,smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)),k); float z=mix(.5,h31(vec3(i,3.)),k); c=mix(c,uC2,z*.8); c*=.78+.4*f3(p*4.); c=mix(uC3,c,fuge);`,
     { farbe: '#b7a688', farbe2: '#93825f', farbe3: '#5b5140', rau: 0.92, relief: 0.02, p: [0.4, 0.2, 0.016, 0] },
   ),
   dielen: M(
-    `vec2 q=ebene(p); float b=floor(q.x/uP.x); float g=min(fract(q.x/uP.x),1.-fract(q.x/uP.x))*uP.x; return smoothstep(0.,uP.z,g)*.8+n3(vec3(q.x*60.,q.y*3.,b*7.))*.3;`,
-    `vec2 q=ebene(p); float b=floor(q.x/uP.x); float g=min(fract(q.x/uP.x),1.-fract(q.x/uP.x))*uP.x; c=mix(c,uC2,h31(vec3(b,1.,4.))*.8); c*=.72+.42*n3(vec3(q.x*26.,q.y*1.6,b*3.)); c*=.35+.65*smoothstep(0.,uP.z,g);`,
+    `vec2 q=ebene(p); float b=floor(q.x/uP.x); float g=min(fract(q.x/uP.x),1.-fract(q.x/uP.x))*uP.x; return mix(.9,smoothstep(0.,uP.z,g),fein(vec2(q.x/uP.x,0.)))*.8+n3(vec3(q.x*60.,q.y*3.,b*7.))*.3;`,
+    `vec2 q=ebene(p); float b=floor(q.x/uP.x); float g=min(fract(q.x/uP.x),1.-fract(q.x/uP.x))*uP.x; float k=fein(vec2(q.x/uP.x,0.)); c=mix(c,uC2,mix(.5,h31(vec3(b,1.,4.)),k)*.8); c*=.72+.42*n3(vec3(q.x*26.,q.y*1.6,b*3.)); c*=.35+.65*mix(.92,smoothstep(0.,uP.z,g),k);`,
     { farbe: '#8d6a45', farbe2: '#6b4c2f', rau: 0.8, relief: 0.012, p: [0.2, 0, 0.012, 0] },
   ),
   schindel: M(
-    `vec2 q=ebene(p)/uP.xy; float z=floor(q.y); q.x+=.5*mod(z,2.); vec2 f=fract(q); return (1.-f.y)*.9+smoothstep(.0,.12,min(f.x,1.-f.x))*.4;`,
-    `vec2 q=ebene(p)/uP.xy; float z=floor(q.y); q.x+=.5*mod(z,2.); vec2 i=floor(q),f=fract(q); c=mix(c,uC2,h31(vec3(i,2.))); c*=.8+.3*f3(p*5.); c*=.45+.55*smoothstep(.0,.1,min(f.x,1.-f.x))*smoothstep(0.,.14,1.-f.y);`,
+    `vec2 q=ebene(p)/uP.xy; float z=floor(q.y); q.x+=.5*mod(z,2.); vec2 f=fract(q); return mix(.8,(1.-f.y)*.9+smoothstep(.0,.12,min(f.x,1.-f.x))*.4,fein(q));`,
+    `vec2 q=ebene(p)/uP.xy; float z=floor(q.y); q.x+=.5*mod(z,2.); vec2 i=floor(q),f=fract(q); float k=fein(q); c=mix(c,uC2,mix(.5,h31(vec3(i,2.)),k)); c*=.8+.3*f3(p*5.); c*=.45+.55*mix(.86,smoothstep(.0,.1,min(f.x,1.-f.x))*smoothstep(0.,.14,1.-f.y),k);`,
     { farbe: '#a4553a', farbe2: '#7f3e2c', rau: 0.9, relief: 0.035, p: [0.16, 0.2, 0, 0] },
   ),
   beton: M(

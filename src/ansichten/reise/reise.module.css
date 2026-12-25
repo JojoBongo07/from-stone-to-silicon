@@ -67,6 +67,8 @@
   font-weight: 740;
   font-variation-settings: 'SHRP' var(--schaerfe);
   text-wrap: balance;
+  hyphens: auto;
+  hyphenate-limit-chars: 14 6 5;
 }
 .ort {
   margin-top: var(--a3);

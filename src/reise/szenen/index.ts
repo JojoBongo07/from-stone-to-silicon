@@ -5,7 +5,11 @@ import type { Szenenbau } from '../welt.ts';
 const SZENEN: Partial<Record<EpochId, () => Promise<{ default: Szenenbau }>>> = {
   schlag: () => import('./schlag.ts'),
   feuer: () => import('./feuer.ts'),
+  gefuege: () => import('./gefuege.ts'),
   saat: () => import('./saat.ts'),
+  erz: () => import('./erz.ts'),
+  eisen: () => import('./eisen.ts'),
+  antike: () => import('./antike.ts'),
 };
 export const ladeSzene = (id: EpochId): Promise<Szenenbau> => (SZENEN[id] ?? SZENEN.schlag!)().then((m) => m.default);
 /** Nachbarn im Leerlauf vorladen */

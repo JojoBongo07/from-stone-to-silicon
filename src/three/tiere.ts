@@ -57,3 +57,21 @@ export function tier(b: Bau, art: Tierart, pos: V3, drehung = 0, opt: { mass?: n
   if (m.maehne) nimm(rohr([[L * 0.8, y + m.dick * 0.9, 0], [L + Math.cos(w) * m.hals * 0.5 - 0.1, y + 0.2 + Math.sin(w) * m.hals * 0.6, 0], [hx - 0.06, hy + 0.12, 0]], 0.055, { seg: 6, flach: 0.4 }), stoff('fell', { farbe: '#2a201a', farbe2: '#171210' }));
   if (m.schwanz) nimm(rohr([[-L * 0.98, y + m.dick * 0.5, 0], [-L - 0.1 * m.h, y, 0], [-L - 0.08 * m.h, y - m.schwanz, 0]], (t) => m.dick * (0.09 + (m.maehne ? 0.14 * t : 0)), { seg: 6 }), m.maehne ? stoff('fell', { farbe: '#2a201a', farbe2: '#171210' }) : f);
 }
+
+/** Wollhaarmammut, etwa drei Meter Schulterhöhe; Blickrichtung +x */
+export function mammut(b: Bau, pos: V3, drehung = 0, mass = 1): void {
+  const f = stoff('fell', { farbe: '#6d4a33', farbe2: '#3a261b', skala: 0.5, relief: 1.4 });
+  const nimm = (g: Parameters<Bau['nimm']>[0], st: Parameters<Bau['nimm']>[1] = f): void => void b.nimm(g, st, pos, [0, drehung, 0], mass);
+  nimm(unruhe(rohr([[-1.35, 1.55, 0], [-0.75, 1.8, 0], [0.1, 2.05, 0], [0.85, 2.1, 0]], (t) => 0.62 + 0.34 * Math.sin(0.5 + t * 2.1), { seg: 18, stuecke: 20 }), 0.07, 2.4, 3));
+  nimm(unruhe(kugel(0.78, [1, 0.95, 0.86], 18), 0.07, 2.4, 4).translate(0.55, 2.42, 0));
+  nimm(unruhe(kugel(0.95, [1.25, 0.62, 0.86], 18), 0.12, 2.6, 6).translate(-0.15, 1.28, 0));
+  nimm(kugel(0.55, [0.86, 1.15, 0.8], 16).translate(1.5, 2.45, 0));
+  nimm(unruhe(kugel(0.36, [0.9, 1, 0.9], 12), 0.05, 4, 2).translate(1.42, 2.98, 0));
+  nimm(rohr([[1.72, 2.25, 0], [2.08, 1.7, 0], [2.06, 1.05, 0], [2.18, 0.55, 0], [2.42, 0.42, 0]], (t) => 0.23 - 0.16 * t, { seg: 10 }));
+  for (const z of [-1, 1]) {
+    nimm(rohr([[1.72, 2.02, z * 0.24], [2.2, 1.35, z * 0.5], [2.85, 1.12, z * 0.52], [3.25, 1.6, z * 0.3], [3.1, 2.05, z * 0.1]], (t) => 0.1 * (1 - 0.75 * t), { seg: 9 }), 'elfenbein');
+    nimm(kugel(0.22, [0.35, 1.1, 0.9], 10).translate(1.25, 2.5, z * 0.46));
+    for (const x of [-1.0, 0.82]) nimm(rohr([[x, 1.5, z * 0.4], [x + 0.03, 0.8, z * 0.42], [x, 0.04, z * 0.42]], (t) => 0.31 - 0.07 * t, { seg: 11 }));
+  }
+  nimm(rohr([[-1.72, 1.95, 0], [-1.98, 1.6, 0], [-1.95, 1.15, 0]], 0.06, { seg: 6 }));
+}
