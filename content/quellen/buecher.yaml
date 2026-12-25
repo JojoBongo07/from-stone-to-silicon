@@ -1,0 +1,211 @@
+# Monografien, geprüft über OpenLibrary (Titel, Autor, Jahr, ISBN).
+- id: craddock-1995
+  typ: buch
+  autoren: "Craddock, P. T."
+  jahr: 1995
+  titel: "Early Metal Mining and Production"
+  in: "Edinburgh University Press"
+  isbn: "9780748604982"
+- id: roberts-1983
+  typ: buch
+  autoren: "Roberts, C. H.; Skeat, T. C."
+  jahr: 1983
+  titel: "The Birth of the Codex"
+  in: "British Academy / Oxford University Press"
+  isbn: "9780197260241"
+- id: coe-1992
+  typ: buch
+  autoren: "Coe, M. D."
+  jahr: 1992
+  titel: "Breaking the Maya Code"
+  in: "Thames & Hudson"
+  isbn: "9780500277218"
+- id: landes-1983
+  typ: buch
+  autoren: "Landes, D. S."
+  jahr: 1983
+  titel: "Revolution in Time: Clocks and the Making of the Modern World"
+  in: "Harvard University Press"
+  isbn: "9780674768024"
+- id: needham-1960
+  typ: buch
+  autoren: "Needham, J.; Wang, L.; Price, D. J. de Solla"
+  jahr: 1960
+  titel: "Heavenly Clockwork: The Great Astronomical Clocks of Medieval China"
+  in: "Cambridge University Press"
+  isbn: "9780521322768"
+- id: jazari-1974
+  typ: primaer
+  autoren: "al-Dschazarī, Ibn ar-Razzāz (übersetzt von D. R. Hill)"
+  jahr: 1974
+  titel: "The Book of Knowledge of Ingenious Mechanical Devices"
+  in: "Reidel"
+  isbn: "9789027703293"
+- id: butzer-1976
+  typ: buch
+  autoren: "Butzer, K. W."
+  jahr: 1976
+  titel: "Early Hydraulic Civilization in Egypt: A Study in Cultural Ecology"
+  in: "University of Chicago Press"
+  isbn: "9780226086347"
+- id: keightley-1978
+  typ: buch
+  autoren: "Keightley, D. N."
+  jahr: 1978
+  titel: "Sources of Shang History: The Oracle-Bone Inscriptions of Bronze Age China"
+  in: "University of California Press"
+  isbn: "9780520029699"
+- id: nicholson-2000
+  typ: buch
+  autoren: "Nicholson, P. T.; Shaw, I. (Hrsg.)"
+  jahr: 2000
+  titel: "Ancient Egyptian Materials and Technology"
+  in: "Cambridge University Press"
+  isbn: "9780521452571"
+- id: hodge-1992
+  typ: buch
+  autoren: "Hodge, A. T."
+  jahr: 2002
+  titel: "Roman Aqueducts and Water Supply"
+  in: "Duckworth (2. Auflage)"
+  isbn: "9780715631713"
+- id: white-1962
+  typ: buch
+  autoren: "White, L. T."
+  jahr: 1962
+  titel: "Medieval Technology and Social Change"
+  in: "Oxford University Press"
+  isbn: "9780195002669"
+- id: cotterell-1990
+  typ: buch
+  autoren: "Cotterell, B.; Kamminga, J."
+  jahr: 1990
+  titel: "Mechanics of Pre-Industrial Technology"
+  in: "Cambridge University Press"
+  isbn: "9780521341943"
+- id: hounshell-1984
+  typ: buch
+  autoren: "Hounshell, D. A."
+  jahr: 1984
+  titel: "From the American System to Mass Production, 1800–1932"
+  in: "Johns Hopkins University Press"
+  isbn: "9780801831584"
+- id: smil-2001
+  typ: buch
+  autoren: "Smil, V."
+  jahr: 2001
+  titel: "Enriching the Earth: Fritz Haber, Carl Bosch, and the Transformation of World Food Production"
+  in: "MIT Press"
+  isbn: "9780262194495"
+- id: rolt-1977
+  typ: buch
+  autoren: "Rolt, L. T. C.; Allen, J. S."
+  jahr: 1977
+  titel: "The Steam Engine of Thomas Newcomen"
+  in: "Moorland / Science History Publications"
+  isbn: "9780882021713"
+- id: hills-1989
+  typ: buch
+  autoren: "Hills, R. L."
+  jahr: 1989
+  titel: "Power from Steam: A History of the Stationary Steam Engine"
+  in: "Cambridge University Press"
+  isbn: "9780521343565"
+- id: hughes-1983
+  typ: buch
+  autoren: "Hughes, T. P."
+  jahr: 1983
+  titel: "Networks of Power: Electrification in Western Society, 1880–1930"
+  in: "Johns Hopkins University Press"
+  isbn: "9780801846144"
+- id: riordan-1997
+  typ: buch
+  autoren: "Riordan, M.; Hoddeson, L."
+  jahr: 1997
+  titel: "Crystal Fire: The Birth of the Information Age"
+  in: "W. W. Norton"
+  isbn: "9780393041248"
+- id: abbate-1999
+  typ: buch
+  autoren: "Abbate, J."
+  jahr: 1999
+  titel: "Inventing the Internet"
+  in: "MIT Press"
+  isbn: "9780262511155"
+- id: levinson-2006
+  typ: buch
+  autoren: "Levinson, M."
+  jahr: 2006
+  titel: "The Box: How the Shipping Container Made the World Smaller and the World Economy Bigger"
+  in: "Princeton University Press"
+  isbn: "9781400828586"
+- id: ceruzzi-1998
+  typ: buch
+  autoren: "Ceruzzi, P. E."
+  jahr: 1998
+  titel: "A History of Modern Computing"
+  in: "MIT Press"
+  isbn: "9780262532037"
+- id: eisenstein-1979
+  typ: buch
+  autoren: "Eisenstein, E. L."
+  jahr: 1979
+  titel: "The Printing Press as an Agent of Change"
+  in: "Cambridge University Press"
+  isbn: "9780521299558"
+- id: crosby-1972
+  typ: buch
+  autoren: "Crosby, A. W."
+  jahr: 1972
+  titel: "The Columbian Exchange: Biological and Cultural Consequences of 1492"
+  in: "Greenwood Press"
+  isbn: "9780275980924"
+- id: gernsheim-1969
+  typ: buch
+  autoren: "Gernsheim, H."
+  jahr: 1969
+  titel: "The History of Photography"
+  in: "Thames & Hudson"
+  isbn: "9780500010600"
+- id: standage-1998
+  typ: buch
+  autoren: "Standage, T."
+  jahr: 1998
+  titel: "The Victorian Internet"
+  in: "Walker & Company"
+  isbn: "9780802713421"
+- id: herlihy-2004
+  typ: buch
+  autoren: "Herlihy, D. V."
+  jahr: 2004
+  titel: "Bicycle: The History"
+  in: "Yale University Press"
+  isbn: "9780300104189"
+- id: essinger-2004
+  typ: buch
+  autoren: "Essinger, J."
+  jahr: 2004
+  titel: "Jacquard's Web: How a Hand-Loom Led to the Birth of the Information Age"
+  in: "Oxford University Press"
+  isbn: "9780192805775"
+- id: swade-2000
+  typ: buch
+  autoren: "Swade, D."
+  jahr: 2000
+  titel: "The Cogwheel Brain: Charles Babbage and the Quest to Build the First Computer"
+  in: "Little, Brown"
+  isbn: "9780316648479"
+- id: rhodes-1986
+  typ: buch
+  autoren: "Rhodes, R."
+  jahr: 1986
+  titel: "The Making of the Atomic Bomb"
+  in: "Simon & Schuster"
+  isbn: "9781451677614"
+- id: friedel-1986
+  typ: buch
+  autoren: "Friedel, R.; Israel, P."
+  jahr: 1986
+  titel: "Edison's Electric Light: Biography of an Invention"
+  in: "Rutgers University Press"
+  isbn: "9780813511184"

@@ -1,0 +1,1693 @@
+- id: kupferverhuettung
+  epoche: erz
+  kategorie: material
+  art: entdeckung
+  gewicht: 3
+  jahr: -5000
+  genauigkeit: circa
+  name: Kupferverhüttung
+  auch: [Verhüttung, Schmelzen, Malachit, Belovode, Vinča, Schlacke, Kupferzeit]
+  kurz: Grüner Stein plus Holzkohle plus Hitze ergibt rotes Metall. Die erste Verwandlung, die wie Zauberei wirkte.
+  materialien: [Malachit, Holzkohle, Tontiegel, Blasrohr]
+  problem: >-
+    Gediegenes Kupfer ist selten und bald aufgesammelt. Kupfererze sind häufig, sehen aber nicht im
+    Geringsten nach Metall aus.
+  funktion: >-
+    Glühende Holzkohle liefert bei wenig Luft Kohlenmonoxid. Dieses entreißt dem Erz den Sauerstoff,
+    zurück bleibt Kupfer. Das gelingt ab etwa 700 Grad. Flüssig wird das Metall erst bei 1085 Grad,
+    dann sammelt es sich unter der leichteren Schlacke.
+  herstellung: >-
+    Erz zerstoßen, mit Holzkohle in Tiegel oder Grube schichten, stundenlang durch Tonrohre Luft
+    einblasen. Danach wird die Schlacke zerschlagen und das Kupfer eingeschmolzen.
+  wirkung: >-
+    Metall kann man gießen, umschmelzen und reparieren. Es entstehen Bergwerke, Fachleute und
+    Fernhandel. Erstmals entzieht der Mensch einem Gestein ein Element, dasselbe Prinzip wie heute
+    beim Silizium.
+  besonders: >-
+    Wahrscheinlich half die Töpferei: In den Öfen der Vinča-Kultur wurden bereits Temperatur und
+    Luftzufuhr gezielt gesteuert, um schwarze Keramik zu brennen.
+  debatte: >-
+    Lange galt Vorderasien als einziger Ursprung. Die Schlacken von Belovode in Serbien sprechen für
+    eine eigene Erfindung in Südosteuropa.
+  stationen:
+    - jahr: -5000
+      art: entdeckung
+      ort: Belovode, Serbien
+      region: europa
+      lat: 44.31
+      lon: 21.41
+      text: Der älteste gesicherte Nachweis für die Verhüttung von Kupfererz.
+    - jahr: -4500
+      art: verbreitung
+      ort: Südlevante und Iran
+      region: westasien
+      lat: 31.25
+      lon: 34.79
+      text: Kupferwerkstätten bei Beerscheba und auf der iranischen Hochebene.
+    - jahr: -1000
+      art: erfindung
+      ort: Andenraum, Peru
+      region: suedamerika
+      lat: -12.2
+      lon: -76.9
+      text: Eigenständige Metallkunst der Anden, zunächst mit gehämmertem Gold und Kupfer.
+  links:
+    - von: kupfer
+      typ: historisch
+      text: Man kannte das Metall seit Jahrtausenden, bevor man lernte, es aus Erz zu gewinnen.
+    - von: toepferofen
+      typ: technisch
+      text: Hohe Temperatur und gedrosselte Luft waren Töpferwissen.
+    - von: bergbau
+      typ: technisch
+      text: Erz muss gebrochen und ausgelesen werden.
+  quellen: [radivojevic-2010, roberts-2009]
+  labor: ofen
+
+- id: toepferscheibe
+  epoche: erz
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 2
+  jahr: -4500
+  genauigkeit: circa
+  name: Töpferscheibe
+  auch: [Drehscheibe, Tournette, Schwungscheibe, Töpfern]
+  kurz: Eine drehende Steinscheibe macht aus einem Tonklumpen ein rundes Gefäß. Das Rad drehte sich, bevor es rollte.
+  materialien: [Basaltscheibe, Holz, Ton]
+  problem: >-
+    Aus Wülsten gebaute Gefäße brauchen Zeit, und keines gleicht dem anderen. Wachsende Siedlungen
+    verlangen viele gleiche Schalen und Krüge.
+  funktion: >-
+    Die Drehung führt jede Stelle des Gefäßes an derselben Hand vorbei. Unregelmäßigkeiten gleichen
+    sich aus. Eine schwere Scheibe speichert Schwung, sodass der Töpfer beide Hände zum Formen hat.
+  herstellung: >-
+    Zwei Steinscheiben mit Zapfen und Pfanne drehen aufeinander, geschmiert mit Fett. Auf der frühen,
+    langsamen Scheibe wurden Wülste geglättet. Freies Hochziehen aus einem Klumpen verlangt eine
+    schnelle Scheibe und kam später.
+  wirkung: >-
+    Keramik wurde zur Massenware und Töpfern zum Beruf. Das präzise Lager der Scheibe zeigte, wie
+    man eine schwere Last leicht drehen kann, eine Voraussetzung für jedes Wagenrad.
+  besonders: >-
+    Auf der frühesten Scheibe entstanden im Südlevante fast nur rituelle Schalen, keine Alltagsware.
+    Neue Technik beginnt oft als Besonderheit.
+  stationen:
+    - jahr: -4500
+      art: erfindung
+      ort: Südlevante
+      region: westasien
+      lat: 31.5
+      lon: 34.9
+      text: Basaltscheiben zum Nachdrehen von Wulstgefäßen.
+    - jahr: -4000
+      art: erfindung
+      ort: Mesopotamien
+      region: westasien
+      lat: 31.32
+      lon: 45.64
+      text: Unabhängige Entwicklung und Einsatz in größerem Maßstab.
+  links:
+    - von: keramik
+      typ: technisch
+      text: Die Scheibe beschleunigt ein altes Handwerk.
+    - von: spindel
+      typ: plausibel
+      text: Auch die Spindel nutzt den Schwung einer drehenden Masse.
+  quellen: [roux-2009, baldi-2016]
+
+- id: wachsguss
+  epoche: erz
+  kategorie: material
+  art: erfindung
+  gewicht: 1
+  jahr: -4000
+  genauigkeit: circa
+  name: Wachsausschmelzverfahren
+  auch: [Feinguss, Gießen, verlorene Form, Mehrgarh, Bronzeguss, Benin]
+  kurz: Ein Modell aus Wachs verschwindet, damit Metall seinen Platz einnimmt. So gießt man heute noch Turbinenschaufeln.
+  materialien: [Bienenwachs, Ton, Kupfer]
+  problem: >-
+    In einer Steinform lassen sich nur einfache Körper gießen, die man wieder herausbekommt. Hohle,
+    verzweigte oder hinterschnittene Formen sind unmöglich.
+  funktion: >-
+    Wachs wird modelliert und mit Ton umhüllt. Beim Erhitzen fließt es aus und hinterlässt einen
+    exakten Hohlraum. Das Metall füllt ihn, danach wird die Form zerschlagen.
+  herstellung: >-
+    Feinen Ton in dünnen Schichten auftragen, trocknen, brennen, Wachs auslaufen lassen, sofort das
+    heiße Metall eingießen. Jede Form ergibt genau ein Stück.
+  wirkung: >-
+    Kunstvolle Bronzen in China, Indien und Westafrika beruhen darauf. Heute heißt es Feinguss und
+    liefert Zahnkronen, Schmuck und Triebwerksteile.
+  besonders: >-
+    Das älteste bekannte Stück ist ein radförmiges Amulett aus Mehrgarh, nur zwei Zentimeter groß und
+    etwa 6000 Jahre alt.
+  stationen:
+    - jahr: -4000
+      art: erfindung
+      ort: Mehrgarh, Pakistan
+      region: suedasien
+      lat: 29.38
+      lon: 67.62
+      text: Kupferamulett in Form eines sechsspeichigen Rades.
+    - jahr: 900
+      art: weiterentwicklung
+      ort: Igbo-Ukwu, Nigeria
+      region: westafrika
+      lat: 6.02
+      lon: 7.02
+      text: Außergewöhnlich feine Bronzegefäße mit nachgebildeten Schnüren und Insekten.
+  links:
+    - von: kupferverhuettung
+      typ: technisch
+      text: Gegossen werden kann nur, was man schmelzen kann.
+    - von: keramik
+      typ: technisch
+      text: Die Gussform ist gebrannter Ton.
+  quellen: [thoury-2016, holl-2009]
+
+- id: pflug
+  epoche: erz
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 3
+  jahr: -4000
+  genauigkeit: circa
+  umstritten: true
+  name: Pflug
+  auch: [Ard, Hakenpflug, Ochsen, Zugtier, Joch, Furche]
+  kurz: Zum ersten Mal arbeitet nicht der Mensch auf dem Feld, sondern Muskelkraft, die er lenkt.
+  materialien: [Holz, Ochsengespann, Joch, Lederriemen]
+  problem: >-
+    Mit der Hacke bestellt eine Familie nur so viel Land, wie ihre Arme schaffen. Schwere Böden
+    bleiben ganz liegen.
+  funktion: >-
+    Der Hakenpflug reißt den Boden auf und schneidet Wurzeln durch. Ein Ochsenpaar zieht dauerhaft
+    etwa zehnmal so stark wie ein Mensch. Das Joch überträgt die Kraft von den Schultern der Tiere
+    auf die Zugstange.
+  herstellung: >-
+    Ein Astwinkel aus hartem Holz bildet Haken und Sohle, die Zugstange führt zum Joch. Später kamen
+    Pflugscharen aus Bronze und Eisen hinzu.
+  wirkung: >-
+    Größere Felder schaffen Überschuss, der Handwerker und Städte ernährt. Zugleich steigt der Wert
+    von Land und Vieh. Wer keine Ochsen besaß, wurde abhängig.
+  besonders: >-
+    Pflugfurchen aus der Jungsteinzeit blieben unter Grabhügeln in Nordeuropa erhalten, weil der
+    Boden dort nie wieder bearbeitet wurde.
+  debatte: >-
+    Wann genau die ersten Tiere einen Pflug zogen, ist unklar. Abnutzung an Rinderknochen deutet auf
+    ältere Zugarbeit hin als Bilder und Furchen.
+  stationen:
+    - jahr: -4000
+      art: erfindung
+      ort: Mesopotamien
+      region: westasien
+      lat: 32.0
+      lon: 45.5
+      text: Zugrinder und Haken, um 3200 v. Chr. auch als Schriftzeichen belegt.
+    - jahr: -3700
+      art: verbreitung
+      ort: Nordeuropa
+      region: europa
+      lat: 54.2
+      lon: 10.0
+      text: Pflugspuren unter Grabhügeln der Trichterbecherkultur.
+    - jahr: -2800
+      art: verbreitung
+      ort: Kalibangan, Indien
+      region: suedasien
+      lat: 29.47
+      lon: 74.13
+      text: Ein ganzes gepflügtes Feld mit gekreuzten Furchen.
+  links:
+    - von: viehhaltung
+      typ: technisch
+      text: Ochsen liefern die Zugkraft.
+    - von: ackerbau
+      typ: technisch
+      text: Der Pflug ersetzt die Hacke auf bestehenden Feldern.
+  quellen: [sherratt-1997, sasson-2014]
+
+- id: segel
+  epoche: erz
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 3
+  jahr: -5000
+  genauigkeit: circa
+  umstritten: true
+  name: Segel
+  auch: [Segelschiff, Segelboot, Mast, Rahsegel, Nil, Kuwait]
+  kurz: Der Wind bläst umsonst. Ein Tuch am Mast macht ihn zum ersten Motor, der kein Futter braucht.
+  materialien: [Leinen, Schilfmatte, Holzmast, Seil]
+  problem: >-
+    Paddeln und Rudern ermüdet, und jede zusätzliche Kraft an Bord braucht Platz und Nahrung. Lange
+    Strecken mit schwerer Ladung lohnen sich kaum.
+  funktion: >-
+    Vor dem Wind drückt die Luft das Segel wie eine Hand. Schräg gestellt, lenkt das gewölbte Tuch die
+    Strömung um und erzeugt Auftrieb wie ein Flügel. Der Rumpf verhindert das Abtreiben. So kann ein
+    Schiff sogar schräg gegen den Wind fahren.
+  herstellung: >-
+    Ein Mast, eine Rah, dazwischen gewebtes Leinen oder geflochtene Matten, gehalten und gestellt mit
+    Tauen. Ein ägyptisches Schiff brauchte viele hundert Quadratmeter Stoff und Kilometer an Seil.
+  wirkung: >-
+    Auf dem Nil bläst der Wind stromauf, das Wasser fließt stromab: eine ideale Verkehrsader. Getreide,
+    Holz und Kupfer reisten über Meere. Städte konnten von weit her versorgt werden.
+  besonders: >-
+    In As-Sabiyah in Kuwait fanden Forschende Reste eines mit Bitumen gedichteten Schilfboots und eine
+    bemalte Scheibe, die ein Boot mit zweibeinigem Mast zeigt.
+  stationen:
+    - jahr: -5000
+      art: erfindung
+      ort: As-Sabiyah, Kuwait
+      region: westasien
+      lat: 29.6
+      lon: 47.9
+      umstritten: true
+      text: Tonscheibe mit der wohl ältesten Darstellung eines Boots mit Mast.
+    - jahr: -3300
+      art: weiterentwicklung
+      ort: Niltal, Ägypten
+      region: nordafrika
+      lat: 26.18
+      lon: 31.9
+      text: Rahsegel auf bemalter Keramik der Naqada-Kultur.
+  links:
+    - von: boot
+      typ: technisch
+      text: Ein Segel braucht einen Rumpf, der es trägt und stützt.
+    - von: webstuhl
+      typ: technisch
+      text: Segel sind gewebtes Tuch von beachtlicher Größe.
+    - von: schnur
+      typ: technisch
+      text: Ohne Tauwerk lässt sich kein Mast halten und kein Segel stellen.
+  quellen: [carter-2006, bard-2012]
+  labor: segeln
+
+- id: rad
+  epoche: erz
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 3
+  jahr: -3500
+  genauigkeit: circa
+  name: Rad und Wagen
+  auch: [Rad, Achse, Karren, Wagen, Bronocice, Laibacher Moor, Wagenrad]
+  kurz: Nicht das Rad war das Schwierige, sondern die Achse. Um 3500 v. Chr. rollt es fast gleichzeitig an mehreren Orten.
+  materialien: [Eichenbohlen, Eschenachse, Tierfett, Ochsengespann]
+  problem: >-
+    Ernte, Dung und Bauholz wiegen Tonnen. Auf Schlitten geschleift, kostet jeder Meter Kraft, weil
+    die ganze Last über den Boden reibt.
+  funktion: >-
+    Das Rad ersetzt Gleiten am Boden durch Rollen. Die Reibung wandert ins Lager zwischen Nabe und
+    Achse. Dort ist der Weg viel kürzer als am Radumfang, und Fett senkt sie weiter. Je größer das Rad
+    im Verhältnis zur Achse, desto leichter der Lauf.
+  herstellung: >-
+    Ein Baumstammquerschnitt würde entlang der Fasern spalten. Deshalb fügte man zwei oder drei Bohlen
+    mit Leisten zusammen. Nabe und Achse müssen fast perfekt rund und glatt sein, Arbeit für
+    Kupfermeißel.
+  wirkung: >-
+    Ein Ochsenwagen bewegt ein Vielfaches dessen, was die Tiere tragen könnten. Felder rücken weiter
+    vom Dorf weg, Handel wird billiger. Zahnrad, Mühle und Turbine sind Kinder desselben Gedankens.
+  besonders: >-
+    Im alten Mexiko rollten kleine Tonfiguren auf Rädern. Wagen baute dort niemand, denn es gab keine
+    Zugtiere. Eine Erfindung setzt sich nur durch, wo sie in ihre Umgebung passt.
+  debatte: >-
+    Ob das Rad an einem Ort entstand und sich in wenigen Jahrhunderten ausbreitete oder mehrfach
+    erfunden wurde, lässt sich mit den heutigen Datierungen nicht entscheiden.
+  stationen:
+    - jahr: -3500
+      art: erfindung
+      ort: Bronocice, Polen
+      region: europa
+      lat: 50.35
+      lon: 20.33
+      text: Tongefäß mit Ritzzeichnungen vierrädriger Wagen.
+    - jahr: -3300
+      art: erfindung
+      ort: Uruk, Irak
+      region: westasien
+      lat: 31.32
+      lon: 45.64
+      text: Schriftzeichen für Wagen auf Tontafeln.
+    - jahr: -3150
+      art: weiterentwicklung
+      ort: Laibacher Moor, Slowenien
+      region: europa
+      lat: 45.97
+      lon: 14.47
+      text: Das älteste erhaltene Holzrad mit Achse, zusammengesetzt aus zwei Eschenbohlen.
+    - jahr: -100
+      art: erfindung
+      ort: Veracruz, Mexiko
+      region: mesoamerika
+      lat: 18.5
+      lon: -96.0
+      text: Tierfiguren aus Ton auf vier Rädern, unabhängig von Eurasien.
+  links:
+    - von: toepferscheibe
+      typ: plausibel
+      text: Drehende Scheiben mit Lager waren bekannt. Eine direkte Ableitung ist nicht belegt.
+    - von: viehhaltung
+      typ: technisch
+      text: Erst Zugtiere machen den Wagen lohnend.
+    - von: steinbeil
+      typ: technisch
+      text: Bohlen und Achsen verlangen genaue Holzbearbeitung.
+    - von: pflug
+      typ: plausibel
+      text: Ochsen im Joch zogen vermutlich zuerst Pflug oder Schlitten, dann den Wagen.
+  quellen: [bakker-1999, milisauskas-2019, anthony-2007]
+  labor: rad
+
+- id: stadt
+  epoche: erz
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: -3500
+  genauigkeit: circa
+  name: Stadt
+  auch: [Uruk, Caral, Urbanisierung, Tell Brak, Hochkultur]
+  kurz: Zehntausende Menschen, die einander nicht kennen, leben auf engem Raum. Die Stadt ist selbst eine Technologie.
+  materialien: [Lehmziegel, Getreide, Wasser, Verwaltung]
+  problem: >-
+    Ab einigen hundert Menschen kann niemand mehr alle kennen. Wer verteilt Korn, schlichtet Streit
+    und organisiert den Bau von Kanälen, wenn Verwandtschaft nicht mehr genügt?
+  funktion: >-
+    Nähe senkt Wege. Töpfer, Weber und Schmiede können sich auf eine Sache beschränken, weil Abnehmer
+    nebenan wohnen. Regeln, Tempel und Schreiber ersetzen persönliche Bekanntschaft.
+  herstellung: >-
+    Eine Stadt braucht ein Umland, das sie ernährt, Wege, die es anbinden, und Menschen, die bleiben
+    oder zuziehen. Frühe Städte wuchsen vor allem durch Zuzug, weil Krankheiten mehr Opfer forderten,
+    als Kinder geboren wurden.
+  wirkung: >-
+    Auf engem Raum treffen verschiedene Fertigkeiten aufeinander. Schrift, Rechnen, Recht und
+    Monumentalbau entstanden hier. Ebenso Ungleichheit, Abgaben und Seuchen.
+  besonders: >-
+    Caral in Peru war um 2600 v. Chr. eine Stadt mit Pyramiden und Plätzen, zeitgleich mit denen in
+    Ägypten, aber ohne Töpferei, Schrift oder Hinweise auf Befestigungen.
+  stationen:
+    - jahr: -3500
+      art: erfindung
+      ort: Uruk, Irak
+      region: westasien
+      lat: 31.32
+      lon: 45.64
+      text: Um 3000 v. Chr. lebten hier vermutlich mehrere zehntausend Menschen.
+    - jahr: -2600
+      art: erfindung
+      ort: Caral, Peru
+      region: suedamerika
+      lat: -10.89
+      lon: -77.52
+      text: Eigenständige Stadtkultur im Supe-Tal.
+    - jahr: -2600
+      art: erfindung
+      ort: Harappa und Mohenjo-Daro
+      region: suedasien
+      lat: 27.33
+      lon: 68.14
+      text: Geplante Straßennetze der Indus-Kultur.
+  links:
+    - von: bewaesserung
+      typ: historisch
+      text: Bewässerte Felder ernährten die Städte Südmesopotamiens.
+    - von: lehmziegel
+      typ: technisch
+      text: Uruk ist fast vollständig aus Lehmziegeln gebaut.
+    - von: speicher
+      typ: technisch
+      text: Zentrale Vorräte versorgen Menschen, die selbst nichts anbauen.
+    - von: siegel
+      typ: historisch
+      text: Siegel ordneten Eigentum unter Fremden.
+  quellen: [algaze-2008, unesco-caral, unesco-moenjodaro]
+
+- id: bronze
+  epoche: erz
+  kategorie: material
+  art: erfindung
+  gewicht: 3
+  jahr: -3300
+  genauigkeit: circa
+  name: Bronze
+  auch: [Zinnbronze, Legierung, Zinn, Bronzezeit, Arsenbronze]
+  kurz: Zwei weiche Metalle ergeben gemeinsam ein hartes. Der Preis dafür ist ein Handelsnetz über Kontinente.
+  materialien: [Kupfer, Zinn, Holzkohle, Gussform]
+  problem: >-
+    Reines Kupfer ist weich: Klingen verbiegen, Schneiden werden rasch stumpf. Beim Gießen bilden sich
+    Blasen.
+  funktion: >-
+    Zinnatome sind größer als Kupferatome und stören deren regelmäßige Schichten. Diese gleiten nun
+    schwerer, das Metall wird härter. Zugleich sinkt der Schmelzpunkt auf unter 1000 Grad, und die
+    Schmelze fließt besser in feine Formen.
+  herstellung: >-
+    Etwa neun Teile Kupfer und ein Teil Zinn werden im Tiegel geschmolzen und in Stein- oder Tonformen
+    gegossen. Schneiden werden kalt nachgehämmert und dadurch noch härter.
+  wirkung: >-
+    Kupfer und Zinn kommen selten am selben Ort vor. Bronze zwang Gesellschaften in Handelsnetze, die
+    von Zentralasien bis Britannien reichten. Als diese um 1200 v. Chr. zerrissen, gerieten
+    Palastreiche ins Wanken.
+  besonders: >-
+    Im Schiffswrack von Uluburun lag rund eine Tonne Zinn neben zehn Tonnen Kupfer. Etwa ein Drittel
+    des Zinns stammt aus Usbekistan und Tadschikistan.
+  debatte: >-
+    In Serbien wurde eine rund 6500 Jahre alte Folie aus Zinnbronze gefunden, vermutlich aus Erzen, die
+    beide Metalle enthielten. Gezielte Legierung setzte sich erst über tausend Jahre später durch.
+  stationen:
+    - jahr: -4500
+      art: entdeckung
+      ort: Pločnik, Serbien
+      region: europa
+      lat: 43.21
+      lon: 21.36
+      umstritten: true
+      text: Einzelnes Stück Zinnbronze, wohl aus gemischtem Erz.
+    - jahr: -3300
+      art: erfindung
+      ort: Vorderasien
+      region: westasien
+      lat: 37.0
+      lon: 41.0
+      text: Arsen- und bald auch Zinnbronze werden gezielt hergestellt.
+    - jahr: -1500
+      art: weiterentwicklung
+      ort: Zhengzhou und Anyang, China
+      region: ostasien
+      lat: 34.75
+      lon: 113.65
+      text: Gewaltige Kultgefäße, gegossen in zusammengesetzten Tonformen.
+    - jahr: -1320
+      art: verbreitung
+      ort: Uluburun, Türkei
+      region: westasien
+      lat: 36.13
+      lon: 29.69
+      text: Schiffsladung aus Kupfer und Zinn von weit entfernten Lagerstätten.
+  links:
+    - von: kupferverhuettung
+      typ: technisch
+      text: Neun Zehntel der Bronze sind verhüttetes Kupfer.
+    - von: wachsguss
+      typ: technisch
+      text: Feine Formen verlangen nach einer gut fließenden Legierung und umgekehrt.
+    - von: segel
+      typ: historisch
+      text: Zinn reiste per Schiff und Karawane über Tausende Kilometer.
+  quellen: [radivojevic-2013, powell-2022, roberts-2009]
+  labor: ofen
+
+- id: keilschrift
+  epoche: erz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: -3300
+  genauigkeit: circa
+  name: Keilschrift
+  auch: [Schrift, Uruk, Tontafel, Sumerisch, Schreiben, Griffel]
+  kurz: Die ersten Schreiber dichteten nicht, sie buchten. Aus Listen über Gerste und Bier wurde das Gedächtnis der Welt.
+  materialien: [Ton, Schilfrohrgriffel]
+  problem: >-
+    Die Tempelspeicher von Uruk geben täglich Rationen an Tausende aus. Wer erinnert sich in einem Jahr,
+    wer wie viel Gerste erhalten hat? Siegel sagen, wem etwas gehört, aber nicht, was geschah.
+  funktion: >-
+    Zeichen stehen zuerst für Dinge und Mengen. Der entscheidende Schritt ist der Lautwert: Das
+    sumerische Zeichen für Pfeil, „ti“, bezeichnet bald auch das gleich klingende Wort für Leben. Nun
+    lässt sich alles schreiben, was man sagen kann.
+  herstellung: >-
+    Feuchten Ton zu einer Tafel formen, mit dem Schilfgriffel Keile eindrücken, trocknen lassen. Wer die
+    Tafel aufheben will, brennt sie. Schüler übten jahrelang Zeichenlisten.
+  wirkung: >-
+    Verträge, Gesetze, Briefe und Sternbeobachtungen überdauern ihre Verfasser. Wissen kann wachsen,
+    ohne dass jede Generation neu beginnt. Mit der Schrift endet die Vorgeschichte.
+  besonders: >-
+    Auf mehreren Tafeln über Gerste steht „Kuschim“. Es ist vielleicht der älteste überlieferte Name
+    eines Menschen, vielleicht auch nur eine Amtsbezeichnung.
+  debatte: >-
+    Ob die Schrift in Mesopotamien etwas früher als in Ägypten entstand, ist wegen der Unschärfe der
+    Datierungen offen.
+  stationen:
+    - jahr: -3300
+      art: erfindung
+      ort: Uruk, Irak
+      region: westasien
+      lat: 31.32
+      lon: 45.64
+      text: Tausende Tafeln und Bruchstücke, überwiegend Buchhaltung.
+    - jahr: -2300
+      art: verbreitung
+      ort: Ebla, Syrien
+      region: westasien
+      lat: 35.8
+      lon: 36.8
+      text: Keilschrift wird für andere Sprachen übernommen, erste Wörterbücher entstehen.
+  links:
+    - von: siegel
+      typ: historisch
+      text: Siegelabdrücke und Zählmarken in Ton gingen den ersten Tafeln unmittelbar voraus.
+    - von: stadt
+      typ: historisch
+      text: Die Verwaltung der Großstadt Uruk brauchte ein Gedächtnis.
+    - von: bildkunst
+      typ: plausibel
+      text: Viele frühe Zeichen sind Bilder. Eine direkte Linie zur Höhlenkunst besteht nicht.
+  quellen: [englund-2012, nissen-1986, cdli]
+  labor: schrift
+
+- id: hieroglyphen
+  epoche: erz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: -3250
+  genauigkeit: circa
+  name: Hieroglyphen
+  auch: [Ägyptische Schrift, Abydos, Hieratisch, Rosettastein]
+  kurz: In einem Königsgrab von Abydos hingen Täfelchen an Vorratskrügen. Darauf stehen Orte in Lautzeichen.
+  materialien: [Knochen, Elfenbein, Stein, Papyrus, Rußtinte]
+  problem: >-
+    Ein Reich, das sich über tausend Kilometer Flusstal erstreckt, muss wissen, woher Abgaben kommen und
+    wem sie zustehen. Herrscher wollen zudem, dass ihr Name bleibt.
+  funktion: >-
+    Bildzeichen stehen teils für Laute, teils für Bedeutungen. Stumme Deutzeichen am Wortende zeigen,
+    ob es um einen Menschen, einen Ort oder eine Bewegung geht. Vokale schrieb man nicht.
+  herstellung: >-
+    In Stein gemeißelt wurden die Zeichen sorgfältig ausgeführt. Im Alltag schrieb man mit Binsenpinsel
+    und Tinte eine schnelle Form, das Hieratische.
+  wirkung: >-
+    Die Schrift trug eine der langlebigsten Verwaltungen der Geschichte. Aus einigen ihrer Zeichen
+    leiteten Arbeiter auf dem Sinai später das Alphabet ab.
+  besonders: >-
+    Die letzte datierte Hieroglypheninschrift stammt von 394 n. Chr. Danach konnte sie über 1400 Jahre
+    lang niemand lesen, bis der Stein von Rosette half.
+  debatte: >-
+    Ob die Idee der Schrift aus Mesopotamien angeregt wurde oder in Ägypten eigenständig entstand, wird
+    diskutiert. Die Zeichensysteme selbst sind verschieden.
+  stationen:
+    - jahr: -3250
+      art: erfindung
+      ort: Abydos, Ägypten
+      region: nordafrika
+      lat: 26.18
+      lon: 31.9
+      text: Beschriftete Anhänger aus Knochen und Elfenbein im Grab U-j.
+  links:
+    - von: keilschrift
+      typ: parallel
+      text: Beide entstehen innerhalb weniger Generationen, mit völlig verschiedenen Zeichen.
+    - von: siegel
+      typ: historisch
+      text: Siegel und Etiketten auf Vorräten gehen auch hier der Schrift voraus.
+  quellen: [regulski-2016, hoeflmayer-2021]
+  labor: schrift
+
+- id: staudamm
+  epoche: erz
+  kategorie: bauen
+  art: erfindung
+  gewicht: 1
+  jahr: -3100
+  genauigkeit: circa
+  name: Staudämme von Liangzhu
+  auch: [Damm, Wasserbau, Liangzhu, Talsperre, Hochwasserschutz]
+  kurz: Elf Erddämme schützten eine Stadt im Jangtse-Delta. China baute sie, bevor es Bronze oder Schrift besaß.
+  materialien: [Lehm, Gras, Steine, Körbe]
+  problem: >-
+    Sommerliche Monsunfluten bedrohen Reisfelder und Häuser, im Winter fehlt dasselbe Wasser für Boote
+    und Bewässerung.
+  funktion: >-
+    Ein Damm hält Wasser zurück, solange sein Gewicht größer ist als der Druck und kein Wasser
+    hindurchsickert. Dicht gepackte Lehmkörper leisten beides. Hohe Dämme im Tal und niedrige in der
+    Ebene arbeiten zusammen.
+  herstellung: >-
+    Schlammziegel wurden in Gras gewickelt und mit Schilf gebunden, dann versetzt gestapelt wie
+    Sandsäcke. Das ließ sich in Handarbeit mit Tausenden Menschen bewältigen.
+  wirkung: >-
+    Das Netz schützte rund hundert Quadratkilometer und verband Stadt und Umland mit Wasserwegen. Es
+    zeigt eine Gesellschaft mit zentraler Planung, tausend Jahre früher als für China angenommen.
+  besonders: >-
+    Eine der Sperren ist fünf Kilometer lang. Teile des Systems halten noch heute Wasser zurück.
+  stationen:
+    - jahr: -3100
+      art: erfindung
+      ort: Liangzhu, China
+      region: ostasien
+      lat: 30.4
+      lon: 119.99
+      text: Verbund aus hohen und niedrigen Dämmen nordwestlich der Stadt.
+  links:
+    - von: reis
+      typ: historisch
+      text: Die Stadt lebte vom Nassreis, der geregeltes Wasser braucht.
+    - von: bewaesserung
+      typ: parallel
+      text: Wasserbau in China und Mesopotamien entwickelte sich unabhängig.
+  quellen: [liu-bin-2017, unesco-liangzhu]
+  labor: bewaesserung
+
+- id: waage
+  epoche: erz
+  kategorie: wissen
+  art: erfindung
+  gewicht: 2
+  jahr: -3000
+  genauigkeit: circa
+  name: Waage und Gewichte
+  auch: [Balkenwaage, Gewicht, Maß, Schekel, Mine, Indus-Gewichte]
+  kurz: Ein Balken im Gleichgewicht macht Wert messbar. Fremde können handeln, ohne einander zu vertrauen.
+  materialien: [Holzbalken, Schnur, Steingewichte, Metall]
+  problem: >-
+    Was ist ein gerechter Tausch zwischen Kupfer und Wolle? Nach Augenmaß wird gestritten. Es braucht
+    ein Urteil, das beide Seiten nachprüfen können.
+  funktion: >-
+    Der Balken ruht in der Mitte. Gleiche Gewichte an gleich langen Armen halten sich die Waage. Sie
+    misst nicht Gewicht an sich, sondern vergleicht zwei Dinge. Einen Fehler deckt man auf, indem man
+    die Schalen tauscht.
+  herstellung: >-
+    Ein gerader Balken wird genau in der Mitte gelocht und aufgehängt, Schalen hängen an den Enden.
+    Gewichtssteine aus Hämatit oder Feuerstein werden geschliffen, bis sie dem Vorbild gleichen.
+  wirkung: >-
+    Mit Gewichten wird Metall zu Geld, lange vor der Münze. Messen wird zur Grundlage von Handel, Recht
+    und später der Naturwissenschaft.
+  besonders: >-
+    Die Gewichte der Indus-Kultur folgen über ein riesiges Gebiet demselben System: 1, 2, 4, 8, 16, 32,
+    64. Jede Stufe verdoppelt die vorige.
+  stationen:
+    - jahr: -3000
+      art: erfindung
+      ort: Zwischen Ägypten und Mesopotamien
+      region: westasien
+      lat: 30.5
+      lon: 38.0
+      text: Erste genormte Gewichte und Waagebalken.
+    - jahr: -2600
+      art: weiterentwicklung
+      ort: Harappa, Pakistan
+      region: suedasien
+      lat: 30.63
+      lon: 72.86
+      text: Einheitliche Würfelgewichte aus Hornstein in allen Städten.
+    - jahr: -2000
+      art: verbreitung
+      ort: Ägäis und Mitteleuropa
+      region: europa
+      lat: 37.0
+      lon: 25.5
+      text: Händler verbreiten die Waage über ganz Europa.
+  links:
+    - von: siegel
+      typ: plausibel
+      text: Beide lösen das Problem des Vertrauens unter Fremden.
+    - von: bronze
+      typ: historisch
+      text: Der Handel mit Metall verlangte genaues Wiegen.
+  quellen: [ialongo-2021, ascalone-2022]
+
+- id: auslegerkanu
+  epoche: erz
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 2
+  jahr: -3000
+  genauigkeit: circa
+  umstritten: true
+  name: Auslegerkanu
+  auch: [Doppelrumpf, Polynesien, Austronesier, Lapita, Seefahrt, Katamaran]
+  kurz: Ein Schwimmer an zwei Stangen macht ein schmales Boot kentersicher. Damit wurde der größte Ozean besiedelt.
+  materialien: [Baumstamm, Kokosfaser, Pandanusmatten, Brotfruchtharz]
+  problem: >-
+    Schmale Boote sind schnell, kippen aber. Breite sind sicher, aber träge. Wer Inseln hinter dem
+    Horizont sucht, braucht beides zugleich.
+  funktion: >-
+    Der Ausleger wirkt als langer Hebel: Kippt das Boot, muss sein Schwimmer entweder eintauchen oder
+    angehoben werden. Beides richtet den Rumpf auf. So bleibt er schlank und kann ein großes Segel
+    tragen.
+  herstellung: >-
+    Rumpfplanken werden gelocht und mit Schnur aus Kokosfasern vernäht, Fugen mit Harz gedichtet. Kein
+    einziger Nagel ist nötig, und die Verbindung bleibt elastisch.
+  wirkung: >-
+    Von Taiwan aus erreichten Seefahrer binnen vier Jahrtausenden die Philippinen, Samoa, Hawaii, die
+    Osterinsel und Madagaskar. Kein anderes Volk hatte zuvor eine vergleichbare Fläche besiedelt.
+  besonders: >-
+    Navigiert wurde ohne Instrumente: nach Sternen, Wellenmustern, Wolken und Vögeln. 1976 segelte die
+    Hōkūleʻa auf diese Weise von Hawaii nach Tahiti.
+  debatte: >-
+    Boote selbst sind kaum erhalten. Alter und Herkunft des Auslegers werden aus Sprachvergleichen,
+    Besiedlungsdaten und überlieferten Bauformen erschlossen.
+  stationen:
+    - jahr: -3000
+      art: erfindung
+      ort: Taiwan und Philippinen
+      region: suedostasien
+      lat: 21.0
+      lon: 121.2
+      umstritten: true
+      text: Beginn der austronesischen Ausbreitung.
+    - jahr: -900
+      art: verbreitung
+      ort: Tonga und Samoa
+      region: ozeanien
+      lat: -17.5
+      lon: -174.0
+      text: Lapita-Siedler erreichen Westpolynesien.
+    - jahr: 1100
+      art: verbreitung
+      ort: Gesellschaftsinseln, bald darauf Hawaii, Rapa Nui und Neuseeland
+      region: ozeanien
+      lat: -17.5
+      lon: -149.5
+      text: Innerhalb weniger Jahrhunderte wird ganz Ostpolynesien besiedelt.
+  links:
+    - von: boot
+      typ: technisch
+      text: Der Ausleger verbessert den Einbaum.
+    - von: segel
+      typ: parallel
+      text: Das austronesische Krebsscherensegel entstand wohl unabhängig vom Rahsegel des Westens.
+    - von: schnur
+      typ: technisch
+      text: Das ganze Boot wird von Schnur zusammengehalten.
+  quellen: [kirch-2017, bellwood-2006, wilmshurst-2010]
+  labor: segeln
+
+- id: papyrus
+  epoche: erz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: -2900
+  genauigkeit: circa
+  name: Papyrus
+  auch: [Schriftrolle, Papyrusrolle, Merer, Beschreibstoff]
+  kurz: Aus einer Sumpfpflanze wird eine leichte, rollbare Schreibfläche. Wissen lässt sich in die Tasche stecken.
+  materialien: [Papyrusstaude, Wasser, Rußtinte]
+  problem: >-
+    Tontafeln sind schwer, Stein ist unbeweglich. Boten, Beamte und Bauleiter brauchen etwas Leichtes,
+    das viel Text fasst.
+  funktion: >-
+    Zwei Lagen Markstreifen liegen über Kreuz. Beim Pressen verhaken sich die Fasern, der Pflanzensaft
+    hilft beim Verkleben. Die Kreuzlage macht das Blatt in beiden Richtungen reißfest, wie bei Sperrholz.
+  herstellung: >-
+    Stängel schälen, Mark in Streifen schneiden, in zwei Lagen auflegen, klopfen, pressen, trocknen und
+    glätten. Blätter werden zu Rollen verklebt, oft zwanzig Stück.
+  wirkung: >-
+    Papyrus war über drei Jahrtausende der wichtigste Beschreibstoff am Mittelmeer. Die Bibliothek von
+    Alexandria bestand aus Rollen. Unser Wort Papier stammt davon ab.
+  besonders: >-
+    Die ältesten beschriebenen Papyri sind das Logbuch eines Mannes namens Merer. Er transportierte um
+    2560 v. Chr. mit seiner Mannschaft Kalkstein für die Cheops-Pyramide.
+  stationen:
+    - jahr: -2900
+      art: erfindung
+      ort: Sakkara, Ägypten
+      region: nordafrika
+      lat: 29.87
+      lon: 31.22
+      text: Eine unbeschriebene Rolle im Grab des Beamten Hemaka.
+    - jahr: -2560
+      art: weiterentwicklung
+      ort: Wadi al-Dscharf, Ägypten
+      region: nordafrika
+      lat: 28.89
+      lon: 32.67
+      text: Das Tagebuch des Merer, gefunden in einem Hafen am Roten Meer.
+  links:
+    - von: hieroglyphen
+      typ: historisch
+      text: Papyrus entstand für eine Verwaltung, die bereits schrieb.
+  quellen: [tallet-2014, nicholson-2000, bloom-2001]
+
+- id: seide
+  epoche: erz
+  kategorie: textil
+  art: erfindung
+  gewicht: 2
+  jahr: -2700
+  genauigkeit: circa
+  name: Seide
+  auch: [Seidenraupe, Maulbeerbaum, Seidenstraße, Kokon, Qianshanyang]
+  kurz: Ein einziger Faden, bis zu einem Kilometer lang, gesponnen von einer Raupe. China hütete das Geheimnis.
+  materialien: [Kokon des Maulbeerspinners, heißes Wasser, Maulbeerblätter]
+  problem: >-
+    Alle anderen Fasern sind kurz und müssen gesponnen werden. Der Stoff bleibt dadurch rau und matt.
+    Gibt es einen Faden ohne Anfang und Ende?
+  funktion: >-
+    Die Raupe presst zwei Eiweißstränge aus, verklebt mit Seidenleim. Der dreieckige Querschnitt der
+    Faser bricht das Licht wie ein Prisma, daher der Glanz. Auf gleichem Gewicht verglichen, hält Seide
+    mehr Zug aus als viele Stähle.
+  herstellung: >-
+    Raupen mit Maulbeerblättern füttern, Kokons in heißes Wasser legen, bis sich der Leim löst, das
+    Fadenende suchen und mehrere Fäden zusammen abhaspeln.
+  wirkung: >-
+    Seide war Kleidung, Währung und Diplomatie. Über die Wege, auf denen sie gehandelt wurde, wanderten
+    Papier, Religionen, Heilkunst und Krankheiten in beide Richtungen.
+  besonders: >-
+    Auch in Harappa wurde Seide verarbeitet, etwa zeitgleich und aus den Kokons anderer, wilder
+    Nachtfalter.
+  debatte: >-
+    Eiweißspuren in Gräbern von Jiahu deuten auf Seide schon vor 8500 Jahren. Ob es Gewebe war, ist
+    nicht gesichert.
+  stationen:
+    - jahr: -6500
+      art: entdeckung
+      ort: Jiahu, China
+      region: ostasien
+      lat: 33.61
+      lon: 113.67
+      umstritten: true
+      text: Spuren von Seideneiweiß im Boden dreier Gräber.
+    - jahr: -2700
+      art: erfindung
+      ort: Qianshanyang, China
+      region: ostasien
+      lat: 30.8
+      lon: 120.1
+      text: Älteste erhaltene Seidengewebe.
+    - jahr: -2450
+      art: erfindung
+      ort: Harappa, Pakistan
+      region: suedasien
+      lat: 30.63
+      lon: 72.86
+      text: Seidenfäden einheimischer Wildfalter in Schmuckstücken.
+  links:
+    - von: webstuhl
+      typ: technisch
+      text: Seide wird erst auf dem Webstuhl zum Stoff.
+    - von: spindel
+      typ: parallel
+      text: Seide wird gehaspelt statt gesponnen, eine andere Lösung derselben Aufgabe.
+  quellen: [gong-2016, good-2009]
+
+- id: pyramide
+  epoche: erz
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: -2600
+  genauigkeit: circa
+  name: Pyramidenbau
+  auch: [Cheops, Gizeh, Rampe, Monument, Djoser, Steinbau]
+  kurz: Über zwei Millionen Blöcke in rund zwei Jahrzehnten. Die eigentliche Erfindung war die Organisation.
+  personen:
+    - name: Imhotep
+      leben: um 2650 v. Chr.
+      rolle: Gilt als Baumeister der Stufenpyramide von Sakkara, des ersten großen Bauwerks ganz aus Stein.
+    - name: Merer
+      leben: um 2560 v. Chr.
+      rolle: Schiffsführer, dessen Logbuch den Steintransport für die Cheops-Pyramide beschreibt.
+  materialien: [Kalkstein, Granit, Kupfermeißel, Holzschlitten, Seil]
+  problem: >-
+    Ein Grab soll ewig halten und schon von weitem Macht zeigen. Doch wie bewegt man Millionen Tonnen
+    Stein ohne Wagen, Kran und Flaschenzug?
+  funktion: >-
+    Schlitten gleiten auf angefeuchtetem Sand, der dann fest wird und nur etwa halb so stark bremst wie
+    trockener. Rampen tauschen Kraft gegen Weg: Der Block wird langsamer gehoben, dafür mit weniger
+    Zug. Eine breite Basis trägt jede höhere Lage.
+  herstellung: >-
+    Blöcke wurden mit Kupfermeißeln und Steinhämmern gelöst, per Boot über Kanäle gebracht, auf Rampen
+    hinaufgezogen und auf Millimeter eingepasst. Ausgerichtet wurde nach den Sternen.
+  wirkung: >-
+    Tausende mussten ernährt, untergebracht, versorgt und eingeteilt werden. An den Pyramiden wuchs der
+    ägyptische Staat mit seiner Verwaltung. Ausgeführt wurde die Arbeit von Bauern und Handwerkern, nicht
+    von Sklavenheeren.
+  besonders: >-
+    Mit 146 Metern blieb die Cheops-Pyramide rund 3800 Jahre lang das höchste Bauwerk der Welt.
+  debatte: >-
+    Wie die Rampen verliefen, ist bis heute nicht geklärt. Vorschläge reichen von geraden Außenrampen bis
+    zu Wegen entlang der Kanten.
+  stationen:
+    - jahr: -2650
+      art: erfindung
+      ort: Sakkara, Ägypten
+      region: nordafrika
+      lat: 29.87
+      lon: 31.22
+      text: Stufenpyramide des Djoser.
+    - jahr: -2560
+      art: skalierung
+      ort: Gizeh, Ägypten
+      region: nordafrika
+      lat: 29.98
+      lon: 31.13
+      text: Cheops-Pyramide mit einer Basis von 230 Metern.
+    - jahr: -2600
+      art: erfindung
+      ort: Caral, Peru
+      region: suedamerika
+      lat: -10.89
+      lon: -77.52
+      text: Stufenbauten aus Stein und Netzen voller Geröll, ohne Verbindung zu Ägypten.
+  links:
+    - von: kupferverhuettung
+      typ: technisch
+      text: Weicher Kalkstein wurde mit Kupfermeißeln bearbeitet.
+    - von: schnur
+      typ: technisch
+      text: Ohne starke Seile bewegt sich kein Schlitten.
+    - von: papyrus
+      typ: historisch
+      text: Das Logbuch des Merer zeigt, wie Schrift die Baustelle steuerte.
+    - von: goebekli
+      typ: parallel
+      text: Auch hier trug gemeinsamer Monumentalbau eine Gesellschaft, Jahrtausende zuvor.
+  quellen: [tallet-2014, unesco-memphis, stocks-2022]
+  labor: flaschenzug
+
+- id: kanalisation
+  epoche: erz
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: -2600
+  genauigkeit: circa
+  name: Kanalisation
+  auch: [Abwasser, Toilette, Mohenjo-Daro, Hygiene, Brunnen, Indus]
+  kurz: Mohenjo-Daro hatte Bäder, Toiletten und abgedeckte Abwasserkanäle, viertausend Jahre vor den meisten Städten Europas.
+  materialien: [Gebrannte Ziegel, Lehm, Gipsmörtel, Bitumen]
+  problem: >-
+    Zehntausende Menschen erzeugen täglich Tonnen an Schmutzwasser. Bleibt es stehen, verseucht es die
+    Brunnen und die ganze Stadt wird krank.
+  funktion: >-
+    Leichtes Gefälle hält das Wasser in Bewegung, Absetzbecken fangen grobe Teile ab, bevor sie
+    verstopfen. Lose aufgelegte Deckel erlauben die Reinigung. Trinkwasser und Abwasser bleiben getrennt.
+  herstellung: >-
+    Genormte Ziegel wurden zu Rinnen verlegt, mit Steinplatten gedeckt und entlang der Straßen geführt.
+    Hausanschlüsse mündeten über Tonrohre oder Schächte.
+  wirkung: >-
+    Die Planung schloss offenbar fast alle Häuser ein, nicht nur Paläste. Das deutet auf eine
+    Gesellschaft hin, die gemeinsames Wohl höher gewichtete als Prachtbauten.
+  besonders: >-
+    Die Stadt besaß schätzungsweise 700 Brunnen. Ihre keilförmigen Ziegel verkeilen sich im Kreis und
+    halten dem Erddruck bis heute stand.
+  stationen:
+    - jahr: -2600
+      art: erfindung
+      ort: Mohenjo-Daro, Pakistan
+      region: suedasien
+      lat: 27.33
+      lon: 68.14
+      text: Badeplattformen und Straßenkanäle in fast allen Wohnblöcken.
+    - jahr: -1700
+      art: erfindung
+      ort: Knossos, Kreta
+      region: europa
+      lat: 35.3
+      lon: 25.16
+      text: Tonrohre und Abflüsse im minoischen Palast.
+  links:
+    - von: lehmziegel
+      typ: technisch
+      text: Gebrannte, genormte Ziegel halten dem Wasser stand.
+    - von: stadt
+      typ: historisch
+      text: Erst die Dichte der Stadt macht Abwasser zum Problem.
+  quellen: [jansen-1989, unesco-moenjodaro]
+
+- id: kalender
+  epoche: erz
+  kategorie: wissen
+  art: erfindung
+  gewicht: 2
+  jahr: -2600
+  genauigkeit: circa
+  umstritten: true
+  name: Kalender
+  auch: [Sonnenjahr, Mondjahr, Nebra, Stonehenge, Sothis, Astronomie]
+  kurz: Mond und Sonne passen nicht zusammen. Ägypten löste das mit einem Trick, den wir noch benutzen.
+  materialien: [Beobachtung, Kerbzeichen, Schrift]
+  problem: >-
+    Zwölf Mondmonate dauern 354 Tage, ein Sonnenjahr gut 365. Wer nur dem Mond folgt, sät nach einigen
+    Jahren im falschen Monat.
+  funktion: >-
+    Man sucht wiederkehrende Zeichen am Himmel, etwa das erste Aufgehen des Sirius vor der Sonne, und
+    zählt Tage dazwischen. Ägypten legte zwölf Monate zu dreißig Tagen fest und hängte fünf
+    Zusatztage an.
+  herstellung: >-
+    Horizontmarken, Steinsetzungen oder Fluchtlinien halten fest, wo die Sonne zur Sonnenwende aufgeht.
+    Jahrzehntelange Aufzeichnung macht aus Beobachtung eine Vorhersage.
+  wirkung: >-
+    Aussaat, Abgaben und Feste lassen sich vorausplanen. Der Himmel erweist sich als berechenbar. Diese
+    Einsicht ist der Keim der Naturwissenschaft.
+  besonders: >-
+    Dem ägyptischen Jahr fehlte ein Vierteltag. Es verschob sich langsam gegen die Jahreszeiten und
+    brauchte 1460 Jahre für eine volle Runde. Caesar fügte daher 46 v. Chr. Schalttage ein.
+  debatte: >-
+    Ältere Anlagen wie Goseck oder Kerben auf Eiszeitknochen werden als Kalender gedeutet. Sie zeigen
+    Himmelsbeobachtung, aber keine sichere Jahreszählung.
+  stationen:
+    - jahr: -2600
+      art: erfindung
+      ort: Memphis, Ägypten
+      region: nordafrika
+      lat: 29.85
+      lon: 31.25
+      umstritten: true
+      text: Bürgerlicher Kalender mit 365 Tagen.
+    - jahr: -1600
+      art: erfindung
+      ort: Nebra, Deutschland
+      region: europa
+      lat: 51.28
+      lon: 11.52
+      text: Bronzescheibe mit Sonne, Mond, Sternen und Horizontbögen.
+    - jahr: -300
+      art: erfindung
+      ort: San Bartolo, Guatemala
+      region: mesoamerika
+      lat: 17.5
+      lon: -89.4
+      text: Frühes Zeugnis des 260-tägigen Ritualkalenders der Maya.
+  links:
+    - von: kerbstock
+      typ: plausibel
+      text: Tage zählt man zuerst mit Kerben.
+    - von: ackerbau
+      typ: historisch
+      text: Säen und Ernten verlangen, das Jahr vorauszusehen.
+    - von: hieroglyphen
+      typ: technisch
+      text: Nur schriftliche Aufzeichnungen reichen über Generationen.
+  quellen: [stern-2012, stuart-2022]
+
+- id: glas
+  epoche: erz
+  kategorie: material
+  art: erfindung
+  gewicht: 3
+  jahr: -2500
+  genauigkeit: circa
+  name: Glas
+  auch: [Glasperlen, Sand, Pflanzenasche, Fayence, Silikat, Qantir]
+  kurz: Sand, der vergisst, wieder Kristall zu werden. Aus Silizium und Sauerstoff, wie der Feuerstein vor ihm.
+  materialien: [Quarzsand, Pflanzenasche, Kalk, Kupferoxid]
+  problem: >-
+    Lapislazuli und Türkis sind selten und kommen von weit her. Handwerker wollten ihre Farben
+    nachahmen. So entstand ein Stoff, den es in der Natur kaum gibt.
+  funktion: >-
+    Quarz schmilzt erst über 1700 Grad. Asche von Salzpflanzen senkt das auf rund 1000 Grad, Kalk macht
+    das Ergebnis wasserfest. Beim Abkühlen finden die Atome nicht in ein geordnetes Gitter zurück. Glas
+    ist erstarrte Unordnung und deshalb durchsichtig.
+  herstellung: >-
+    Zerstoßener Quarz und Asche werden zuerst bei niedriger Hitze gefrittet, dann in Tiegeln zu Barren
+    geschmolzen. Gefäße formte man, indem man einen Sandkern mit Glasfäden umwickelte.
+  wirkung: >-
+    Zuerst war Glas Schmuck für Reiche. Später wurden daraus Fenster, Brillen, Teleskope, Mikroskope,
+    Glühlampen, Bildschirme und Glasfasern. Kaum ein Werkstoff hat die Wissenschaft stärker geprägt.
+  besonders: >-
+    In Qantir im Nildelta wurden um 1250 v. Chr. Barren aus rotem Glas in genormten Tiegeln hergestellt
+    und als königliche Ware verschickt.
+  stationen:
+    - jahr: -2500
+      art: erfindung
+      ort: Mesopotamien und Syrien
+      region: westasien
+      lat: 35.5
+      lon: 40.0
+      text: Erste Perlen aus Glas, wohl als Nebenprodukt der Fayenceherstellung.
+    - jahr: -1250
+      art: skalierung
+      ort: Qantir, Ägypten
+      region: nordafrika
+      lat: 30.8
+      lon: 31.83
+      text: Glas wird aus Rohstoffen im großen Maßstab erschmolzen.
+  links:
+    - von: toepferofen
+      typ: technisch
+      text: Glas braucht über Stunden rund 1000 Grad.
+    - von: kupferverhuettung
+      typ: plausibel
+      text: Schlacken und Kupferfarben könnten Handwerker auf glasige Stoffe gebracht haben.
+  quellen: [rehren-2005, shortland-2021, kenoyer-2021]
+  labor: ofen
+
+- id: schaduf
+  epoche: erz
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: -2300
+  genauigkeit: circa
+  name: Schaduf
+  auch: [Schöpfbaum, Ziehbrunnen, Hebel, Gegengewicht, Bewässerung]
+  kurz: Ein Balken, ein Eimer, ein Klumpen Lehm. Das Gegengewicht verwandelt Heben in Ziehen.
+  materialien: [Holzstange, Seil, Ledereimer, Lehm]
+  problem: >-
+    Das Feld liegt zwei Meter über dem Fluss. Eimer für Eimer hochzuheben, geht in den Rücken und
+    schafft kaum einen Garten.
+  funktion: >-
+    Das Gegengewicht ist so schwer wie Eimer und halbe Wasserfüllung. Der leere Eimer wird mit dem
+    eigenen Körpergewicht hinabgezogen, der volle steigt fast von selbst. Die Arbeit bleibt gleich,
+    wird aber gleichmäßig verteilt.
+  herstellung: >-
+    Zwei Lehmpfosten oder eine Astgabel tragen den Balken. An das kurze Ende kommt ein Klumpen aus Lehm
+    und Stroh, an das lange ein Seil mit Eimer.
+  wirkung: >-
+    Eine Person kann am Tag mehrere Kubikmeter Wasser heben und so auch außerhalb der Flutzeit
+    Gemüse und eine zweite Ernte ziehen.
+  besonders: >-
+    Schadufs arbeiten am Nil noch heute. Messungen zeigen, dass ihre Bauform kaum zu verbessern ist.
+  stationen:
+    - jahr: -2300
+      art: erfindung
+      ort: Mesopotamien
+      region: westasien
+      lat: 33.1
+      lon: 44.1
+      text: Darstellung auf einem Rollsiegel der Akkad-Zeit.
+    - jahr: -1350
+      art: verbreitung
+      ort: Niltal, Ägypten
+      region: nordafrika
+      lat: 27.65
+      lon: 30.9
+      text: Grabmalereien zeigen Schöpfbäume in Gärten.
+  links:
+    - von: bewaesserung
+      typ: technisch
+      text: Der Schaduf hebt Wasser dorthin, wo kein Kanal hinreicht.
+    - von: waage
+      typ: parallel
+      text: Beide nutzen den Hebel um einen festen Drehpunkt.
+  quellen: [mirti-1999, butzer-1976]
+  labor: bewaesserung
+
+- id: pferd
+  epoche: erz
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 2
+  jahr: -2200
+  genauigkeit: circa
+  name: Hauspferd
+  auch: [Pferd, Reiten, Botai, Steppe, Domestikation, Zügel]
+  kurz: Fast alle heutigen Pferde stammen von einer Zuchtlinie ab, die sich um 2200 v. Chr. rasant ausbreitete.
+  materialien: [Wildpferd, Zaumzeug, Leder]
+  problem: >-
+    Die Steppe ist riesig, Herden sind verstreut, und zu Fuß lassen sich nur wenige Tiere hüten.
+    Nachrichten wandern so langsam wie Menschen gehen.
+  funktion: >-
+    Ein Pferd trägt einen Reiter dreimal so weit am Tag, wie dieser laufen könnte. Seine Zähne lassen
+    eine Lücke, in der das Gebiss liegt. Zug am Zügel lenkt so ein Tier von einer halben Tonne.
+  herstellung: >-
+    Ausgewählt wurde offenbar auf Ruhe und einen belastbaren Rücken. Im Erbgut der neuen Linie fallen
+    genau die Abschnitte auf, die mit Verhalten und Wirbelsäule verbunden sind.
+  wirkung: >-
+    Reisezeiten schrumpfen, Reitervölker prägen von China bis Ungarn die Geschichte, Sprachen und
+    Güter reisen weiter. Bis zur Eisenbahn bleibt das Pferd das schnellste Landverkehrsmittel.
+  besonders: >-
+    Die Botai-Leute in Kasachstan molken schon um 3500 v. Chr. Stuten. Ihre Pferde sind jedoch nicht die
+    Vorfahren unserer Hauspferde.
+  debatte: >-
+    Wann Menschen zuerst ritten, wird aus Skelettspuren bei Reitern und aus Gebissspuren bei Pferden
+    erschlossen. Vorschläge reichen bis etwa 3000 v. Chr. zurück und werden diskutiert.
+  stationen:
+    - jahr: -3500
+      art: erfindung
+      ort: Botai, Kasachstan
+      region: zentralasien
+      lat: 53.3
+      lon: 67.65
+      text: Stutenmilch in Gefäßen und Gebissspuren an Zähnen.
+    - jahr: -2200
+      art: weiterentwicklung
+      ort: Untere Wolga und Don
+      region: zentralasien
+      lat: 48.5
+      lon: 45.0
+      text: Ursprung der heutigen Hauspferde nach Erbgutanalysen von 273 alten Pferden.
+  links:
+    - von: viehhaltung
+      typ: historisch
+      text: Hirten kannten Zucht und Herdenführung von Rind und Schaf.
+  quellen: [librado-2021, outram-2009, anthony-2007]
+
+- id: streitwagen
+  epoche: erz
+  kategorie: verkehr
+  art: weiterentwicklung
+  gewicht: 1
+  jahr: -2000
+  genauigkeit: circa
+  name: Speichenrad und Streitwagen
+  auch: [Speiche, Streitwagen, Sintaschta, Kriegswagen, Leichtbau]
+  kurz: Ein Rad aus Luft und Biegeholz wiegt ein Zehntel der Scheibe. Der Wagen wird zum schnellsten Gefährt der Welt.
+  materialien: [Gebogenes Eschenholz, Rohhaut, Bronze, Pferde]
+  problem: >-
+    Scheibenräder wiegen so viel wie ein Mensch. Ochsen ziehen sie im Schritt, für Pferde und Tempo sind
+    sie zu schwer.
+  funktion: >-
+    Gewicht am Radkranz muss beim Anfahren mitbeschleunigt werden und bremst doppelt. Speichen lassen
+    alles weg, was nicht trägt. Der gebogene Kranz steht unter Spannung und verteilt Stöße auf mehrere
+    Speichen.
+  herstellung: >-
+    Holzstreifen dämpfen, zum Kreis biegen, Speichen in die Nabe zapfen und alles mit nasser Rohhaut
+    umwickeln, die beim Trocknen schrumpft und spannt.
+  wirkung: >-
+    Streitwagen veränderten Kriege von Ägypten bis China und machten Stellmacher zu gefragten
+    Fachleuten. Der Gedanke, Material nur dort einzusetzen, wo Kräfte fließen, ist bis heute das
+    Prinzip des Leichtbaus.
+  besonders: >-
+    In Gräbern von Sintaschta blieben nur Abdrücke der Räder im Boden. An ihnen lassen sich zehn bis
+    zwölf Speichen zählen.
+  stationen:
+    - jahr: -2000
+      art: erfindung
+      ort: Sintaschta, Südural, Russland
+      region: zentralasien
+      lat: 52.5
+      lon: 60.2
+      text: Wagen mit Speichenrädern als Grabbeigabe.
+    - jahr: -1500
+      art: verbreitung
+      ort: Theben, Ägypten
+      region: nordafrika
+      lat: 25.72
+      lon: 32.61
+      text: Streitwagen werden zum Kern der Armee des Neuen Reichs.
+    - jahr: -1200
+      art: verbreitung
+      ort: Anyang, China
+      region: ostasien
+      lat: 36.13
+      lon: 114.32
+      text: Wagen mit Gespann in Königsgräbern der Shang.
+  links:
+    - von: rad
+      typ: technisch
+      text: Das Speichenrad ist die leichte Fortsetzung des Scheibenrads.
+    - von: pferd
+      typ: historisch
+      text: Pferde und leichte Wagen verbreiteten sich gemeinsam.
+    - von: bronze
+      typ: technisch
+      text: Präzise Zapfenlöcher und Beschläge verlangen Bronzewerkzeug.
+  quellen: [lindner-2020, librado-2021]
+
+- id: sexagesimal
+  epoche: erz
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: -2000
+  genauigkeit: circa
+  name: Stellenwertsystem zur Basis 60
+  auch: [Sexagesimalsystem, Babylon, Mathematik, Stellenwert, Wurzel zwei, 60 Minuten]
+  kurz: Mit zwei Zeichen lässt sich jede Zahl schreiben. Darum hat die Stunde noch immer 60 Minuten.
+  materialien: [Ton, Schilfgriffel, Rechentafeln]
+  problem: >-
+    Verwalter müssen Felder vermessen, Zinsen berechnen und Rationen teilen. Mit Zeichen, die für jede
+    Größe anders aussehen, wird Rechnen mühsam.
+  funktion: >-
+    Die Stelle bestimmt den Wert: Dasselbe Zeichen steht für 1, 60 oder 3600. Die 60 ist teilbar durch
+    2, 3, 4, 5, 6, 10, 12, 15, 20 und 30, deshalb gehen Brüche meist glatt auf.
+  herstellung: >-
+    Ein senkrechter Keil zählt eins, ein Winkel zehn. Schüler lernten Tafeln für Malnehmen und Kehrwerte
+    auswendig und ersetzten das Teilen durch Malnehmen.
+  wirkung: >-
+    Babylonische Rechner sagten Planetenstände voraus. Griechische und indische Astronomen übernahmen
+    ihr System. Bis heute messen wir so Winkel und Zeit.
+  besonders: >-
+    Eine handtellergroße Tafel nennt die Wurzel aus zwei auf sechs Dezimalstellen genau, über tausend
+    Jahre vor Pythagoras.
+  debatte: >-
+    Ein Zeichen für die leere Stelle fehlte lange. Ob 1, 60 oder 3600 gemeint war, musste der
+    Zusammenhang verraten.
+  stationen:
+    - jahr: -2000
+      art: erfindung
+      ort: Südmesopotamien, Irak
+      region: westasien
+      lat: 32.13
+      lon: 45.23
+      text: Rechentafeln in Schreiberschulen, etwa in Nippur.
+  links:
+    - von: keilschrift
+      typ: technisch
+      text: Das System nutzt die Keile der Schrift.
+    - von: waage
+      typ: historisch
+      text: Gewichte waren bereits in Sechzigerschritten geordnet.
+  quellen: [robson-2009, proust-2015, mactutor-babylon]
+
+- id: alphabet
+  epoche: erz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 3
+  jahr: -1850
+  genauigkeit: circa
+  name: Alphabet
+  auch: [Buchstaben, Protosinaitisch, Phönizisch, Serabit el-Chadim, Lachisch]
+  kurz: Rund dreißig Zeichen statt vieler hundert. Erfunden wohl von Leuten, die keine Hieroglyphen lesen konnten.
+  materialien: [Fels, Tonscherbe, Tinte]
+  problem: >-
+    Keilschrift und Hieroglyphen verlangen jahrelange Schulung. Händler und Bergleute, die eine andere
+    Sprache sprechen, bleiben ausgeschlossen.
+  funktion: >-
+    Ein Bild steht nur noch für den ersten Laut seines Namens. Das Haus heißt „bet“ und steht für B, das
+    Wasser „mem“ für M. Da Sprachen nur wenige Dutzend Laute kennen, genügen wenige Zeichen.
+  herstellung: >-
+    Semitisch sprechende Arbeiter in ägyptischen Türkisminen auf dem Sinai ritzten Zeichen in den Fels,
+    die Hieroglyphen ähneln, aber anders gelesen werden.
+  wirkung: >-
+    Lesen und Schreiben wird in Wochen lernbar. Phönizier trugen das System über das Mittelmeer,
+    Griechen ergänzten Vokale. Lateinisch, Arabisch, Hebräisch, Kyrillisch und wohl auch die indischen
+    Schriften gehen darauf zurück.
+  besonders: >-
+    Dreht man das große A auf den Kopf, sieht man noch den Ochsenkopf, aus dem es entstand. Er hieß
+    „alef“.
+  debatte: >-
+    Ob die Erfinder Hieroglyphen lesen konnten, ist umstritten. Die Datierung der Sinai-Inschriften
+    schwankt zwischen dem 19. und 15. Jahrhundert v. Chr.
+  stationen:
+    - jahr: -1850
+      art: erfindung
+      ort: Serabit el-Chadim, Sinai
+      region: nordafrika
+      lat: 29.04
+      lon: 33.46
+      text: Inschriften in den Türkisminen.
+    - jahr: -1450
+      art: verbreitung
+      ort: Tel Lachisch, Israel
+      region: westasien
+      lat: 31.56
+      lon: 34.85
+      text: Tonscherbe mit der ältesten sicher datierten Alphabetinschrift der Levante.
+    - jahr: -1050
+      art: weiterentwicklung
+      ort: Byblos, Libanon
+      region: westasien
+      lat: 34.12
+      lon: 35.65
+      text: Das phönizische Alphabet mit 22 Buchstaben.
+    - jahr: -800
+      art: weiterentwicklung
+      ort: Griechenland
+      region: europa
+      lat: 38.0
+      lon: 23.7
+      text: Eigene Zeichen für Vokale kommen hinzu.
+  links:
+    - von: hieroglyphen
+      typ: historisch
+      text: Die Formen mehrerer Buchstaben lassen sich auf ägyptische Zeichen zurückführen.
+  quellen: [hoeflmayer-2021, goldwasser-2012]
+  labor: schrift
+
+- id: chirurgie
+  epoche: erz
+  kategorie: medizin
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: -1600
+  genauigkeit: circa
+  name: Beobachtende Medizin
+  auch: [Papyrus Edwin Smith, Chirurgie, Amputation, Trepanation, Arzt, Wundbehandlung]
+  kurz: Untersuchen, benennen, entscheiden. Ein ägyptischer Papyrus ordnet 48 Verletzungen nach einem Schema, das Ärzte noch erkennen.
+  materialien: [Leinenbinden, Honig, Schienen, Bronzemesser]
+  problem: >-
+    Ein Sturz vom Gerüst, ein Schlag auf den Kopf: Welche Verletzung kann heilen, welche nicht? Ohne
+    Ordnung bleibt jede Behandlung Zufall.
+  funktion: >-
+    Jeder Fall beginnt mit einer Untersuchung und Diagnose. Dann folgt das Urteil: behandelbar, zu
+    versuchen oder nicht behandelbar. Honig auf Wunden wirkt tatsächlich, weil er Bakterien Wasser
+    entzieht.
+  herstellung: >-
+    Beschrieben sind Nähte, Schienen, Verbände, Einrenken und Ruhigstellen, dazu Fragen und Handgriffe,
+    um Lähmungen zu erkennen.
+  wirkung: >-
+    Erfahrung wird aufgeschrieben und damit prüfbar. Das unterscheidet Medizin von bloßer Überlieferung.
+    Griechische und arabische Ärzte bauten auf ägyptischem Wissen auf.
+  besonders: >-
+    Schon vor 31 000 Jahren überlebte ein Kind auf Borneo die Amputation des Unterschenkels um sechs bis
+    neun Jahre. Jemand kannte Blutgefäße und verhinderte die Infektion.
+  debatte: >-
+    Der Papyrus ist wohl die Abschrift eines mehrere Jahrhunderte älteren Textes. Wer ihn verfasste, ist
+    unbekannt.
+  stationen:
+    - jahr: -29000
+      art: erfindung
+      ort: Liang Tebo, Borneo
+      region: suedostasien
+      lat: 1.55
+      lon: 117.45
+      text: Skelett mit verheilter Amputation, der älteste bekannte chirurgische Eingriff.
+    - jahr: -1600
+      art: weiterentwicklung
+      ort: Theben, Ägypten
+      region: nordafrika
+      lat: 25.72
+      lon: 32.61
+      text: Papyrus Edwin Smith mit 48 Fällen vom Kopf bis zur Wirbelsäule.
+  links:
+    - von: papyrus
+      typ: technisch
+      text: Erst aufgeschriebene Fälle lassen sich vergleichen und lehren.
+    - von: nadel
+      typ: technisch
+      text: Wundnähte brauchen Nadel und Faden.
+  quellen: [middendorp-2010, maloney-2022]
+
+- id: kautschuk
+  epoche: erz
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: -1600
+  genauigkeit: circa
+  name: Kautschuk
+  auch: [Gummi, Latex, Ballspiel, Olmeken, El Manatí, Polymer]
+  kurz: Baummilch plus Prunkwindensaft ergibt einen Ball, der springt. Polymerchemie, 3400 Jahre vor Goodyear.
+  materialien: [Milchsaft von Castilla elastica, Saft der Prunkwinde]
+  problem: >-
+    Getrockneter Milchsaft ist klebrig und wird spröde. Für Bälle, Sandalensohlen und Bindungen braucht
+    man etwas, das federt und hält.
+  funktion: >-
+    Latex besteht aus sehr langen, verknäulten Molekülen. Der Pflanzensaft entfernt störende Eiweiße und
+    verknüpft die Ketten an einzelnen Stellen. Nun dehnen sie sich und schnellen zurück. Mehr Saft macht
+    elastischer, weniger macht zäher.
+  herstellung: >-
+    Baumrinde anritzen, Milch auffangen, mit ausgepresstem Saft der Prunkwinde rühren, bis sich weiße
+    Klumpen bilden, und diese rasch in Form drücken.
+  wirkung: >-
+    Das Ballspiel wurde in ganz Mesoamerika zu Sport, Ritual und Politik zugleich. Das Aztekenreich
+    erhielt jährlich Tausende Bälle als Abgabe. Europa entdeckte Gummi erst im 18. Jahrhundert als
+    Radiergummi.
+  besonders: >-
+    Für verschiedene Zwecke wurden verschiedene Mischungen benutzt: eine für Bälle, eine andere für
+    Sandalen und Stielbindungen.
+  stationen:
+    - jahr: -1600
+      art: erfindung
+      ort: El Manatí, Mexiko
+      region: mesoamerika
+      lat: 17.67
+      lon: -94.6
+      text: Zwölf Gummibälle, geopfert in einer Quelle.
+    - jahr: 1839
+      art: weiterentwicklung
+      ort: Woburn, Massachusetts, USA
+      region: nordamerika
+      lat: 42.48
+      lon: -71.15
+      text: Charles Goodyear vulkanisiert Kautschuk mit Schwefel und Hitze, unabhängig vom alten Verfahren.
+  links:
+    - von: birkenpech
+      typ: parallel
+      text: Auch hier wird ein Baumsaft durch Verarbeitung zu einem neuen Werkstoff.
+  quellen: [hosler-1999, tarkanian-2011]
+
+- id: wasseruhr
+  epoche: erz
+  kategorie: wissen
+  art: erfindung
+  gewicht: 1
+  jahr: -1400
+  genauigkeit: circa
+  name: Wasseruhr
+  auch: [Klepsydra, Zeitmessung, Karnak, Stunde, Auslaufuhr]
+  kurz: Ein Gefäß mit Loch misst die Nacht. Damit es gleichmäßig läuft, muss es schräge Wände haben.
+  materialien: [Alabaster, Wasser, Bronze]
+  problem: >-
+    Die Sonnenuhr schweigt bei Nacht. Priester müssen Rituale aber zu bestimmten Nachtstunden vollziehen,
+    auch wenn Wolken die Sterne verdecken.
+  funktion: >-
+    Wasser läuft umso langsamer aus, je niedriger es steht. In einem geraden Zylinder würden die Stunden
+    länger. Schräge Wände gleichen das aus, denn unten muss dann weniger Wasser abfließen, damit der
+    Pegel gleich weit sinkt.
+  herstellung: >-
+    Ein sich nach unten verjüngendes Steingefäß erhält am Boden ein kleines Loch. Innen sind für jeden
+    Monat eigene Skalen eingeritzt, weil Nachtstunden mit der Jahreszeit wechselten.
+  wirkung: >-
+    Zeit wird unabhängig vom Himmel messbar. Von Athen bis Song-China teilten Wasseruhren Redezeiten,
+    Wachen und Beobachtungen ein, bis mechanische Räderuhren sie ablösten.
+  besonders: >-
+    Vor Gericht in Athen maßen Wasseruhren die Redezeit. Wer unterbrochen wurde, durfte den Abfluss
+    zuhalten lassen.
+  stationen:
+    - jahr: -1400
+      art: erfindung
+      ort: Karnak, Ägypten
+      region: nordafrika
+      lat: 25.72
+      lon: 32.66
+      text: Alabastergefäß aus der Zeit Amenophis III. mit zwölf Monatsskalen.
+    - jahr: 1088
+      art: weiterentwicklung
+      ort: Kaifeng, China
+      region: ostasien
+      lat: 34.8
+      lon: 114.35
+      text: Su Songs astronomische Uhr wird von einem Wasserrad mit Hemmung angetrieben.
+  links:
+    - von: kalender
+      typ: historisch
+      text: Zwölf Nachtstunden waren aus der Beobachtung aufgehender Sterne hervorgegangen.
+  quellen: [cotterell-1986, needham-1960]
+  labor: uhr
+
+- id: orakelschrift
+  epoche: erz
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: -1250
+  genauigkeit: circa
+  name: Chinesische Schrift
+  auch: [Orakelknochen, Shang, Anyang, Hanzi, Schriftzeichen, Schildkrötenpanzer]
+  kurz: Fragen an die Ahnen, in Knochen geritzt. Es ist die einzige der ältesten Schriften, die bis heute geschrieben wird.
+  materialien: [Rinderschulterblatt, Schildkrötenpanzer, Bronzemesser, Glut]
+  problem: >-
+    Der König soll wissen, ob Ernte, Krieg oder Geburt glücken. Die Ahnen antworten, doch ihre Antwort
+    muss festgehalten und später überprüft werden können.
+  funktion: >-
+    Ein glühender Stab erzeugt Risse im Knochen, die gedeutet werden. Daneben ritzt ein Schreiber Frage,
+    Datum und manchmal das Ergebnis. Zeichen verbinden oft ein Bedeutungselement mit einem Lautelement,
+    wie noch heute.
+  herstellung: >-
+    Schulterblätter oder Bauchpanzer säubern, glätten, auf der Rückseite Mulden ausbohren, damit der
+    Riss vorhersehbar läuft, erhitzen und beschriften.
+  wirkung: >-
+    Die Schrift verband Menschen verschiedener Dialekte und später ganz Ostasien. Japan, Korea und
+    Vietnam übernahmen sie und entwickelten daraus eigene Formen.
+  besonders: >-
+    Im 19. Jahrhundert wurden solche Knochen als „Drachenknochen“ zu Medizin zermahlen. 1899 fiel
+    Gelehrten auf, dass Schrift darauf steht.
+  debatte: >-
+    Die Orakelschrift ist mit Tausenden Zeichen bereits voll entwickelt. Ältere Stufen auf vergänglichem
+    Material wie Bambus sind wahrscheinlich, aber nicht erhalten.
+  stationen:
+    - jahr: -1250
+      art: erfindung
+      ort: Anyang, China
+      region: ostasien
+      lat: 36.13
+      lon: 114.32
+      text: Weit über hunderttausend beschriftete Knochen aus der Zeit der Shang-Könige.
+  links:
+    - von: keilschrift
+      typ: parallel
+      text: Schrift entstand in Mesopotamien, China und Mesoamerika unabhängig voneinander.
+  quellen: [liu-2020, keightley-1978]
+  labor: schrift
+
+- id: gold
+  epoche: erz
+  kategorie: material
+  art: entdeckung
+  gewicht: 1
+  jahr: -4500
+  genauigkeit: circa
+  name: Goldschmiedekunst
+  auch: [Gold, Warna, Varna, Schmuck, Edelmetall]
+  kurz: Das älteste Gold der Welt lag in Gräbern am Schwarzen Meer, fast drei Kilogramm allein in den reichsten.
+  materialien: [Flussgold, Steinhammer, Tonform]
+  problem: >-
+    Wer mächtig ist, will es zeigen, auch über den Tod hinaus. Gesucht wird ein Stoff, der selten ist,
+    leuchtet und niemals vergeht.
+  funktion: >-
+    Gold reagiert kaum mit Luft, Wasser oder Säuren und bleibt deshalb ewig blank. Es ist so weich, dass
+    sich ein Gramm zu einer Folie von einem halben Quadratmeter austreiben lässt.
+  herstellung: >-
+    Goldkörner aus Flusssand waschen, im Tiegel bei 1064 Grad schmelzen, gießen und hämmern. Perlen
+    wurden in Serie hergestellt, Bleche über Formen getrieben.
+  wirkung: >-
+    Gold wird nicht gebraucht, um etwas zu schneiden oder zu kochen. Es macht Unterschiede zwischen
+    Menschen sichtbar. Später dient es als Geld, heute steckt es als Kontakt in jedem Smartphone.
+  besonders: >-
+    Einige der reichsten Gräber von Warna enthielten gar keine Toten. Es waren Scheingräber voller
+    Beigaben.
+  stationen:
+    - jahr: -4500
+      art: entdeckung
+      ort: Warna, Bulgarien
+      region: europa
+      lat: 43.21
+      lon: 27.86
+      text: Über 3000 Goldobjekte aus einem Gräberfeld der Kupferzeit.
+  links:
+    - von: kupfer
+      typ: historisch
+      text: Hämmern und Ausglühen waren vom Kupfer bekannt.
+    - von: kupferverhuettung
+      typ: technisch
+      text: Zum Gießen brauchte es Tiegel und Temperaturen wie beim Kupfer.
+    - von: schmuck
+      typ: plausibel
+      text: Gold setzt fort, was Muschelperlen begannen. Rang wird am Körper getragen.
+  quellen: [leusch-2015, higham-2018]
+
+- id: baumwolle
+  epoche: erz
+  kategorie: textil
+  art: erfindung
+  gewicht: 1
+  jahr: -5500
+  genauigkeit: circa
+  name: Baumwolle und Färben
+  auch: [Indigo, Farbstoff, Mehrgarh, Huaca Prieta, Baumwollfaser]
+  kurz: Vier Baumwollarten, auf zwei Kontinenten je zweimal domestiziert. In Peru färbte man sie schon vor 6000 Jahren blau.
+  materialien: [Baumwollkapsel, Indigopflanze, Wasser]
+  problem: >-
+    Leinen knittert und nimmt Farbe schlecht an, Wolle kratzt und ist für heiße Länder ungeeignet.
+    Gesucht ist eine weiche, färbbare Faser, die nachwächst.
+  funktion: >-
+    Baumwollfasern sind hohle, in sich verdrehte Schläuche. Die Verdrehung hält benachbarte Fasern im
+    Faden fest, der Hohlraum saugt Feuchtigkeit. Indigo dringt nur in gelöster, farbloser Form ein und
+    wird an der Luft blau und unlöslich.
+  herstellung: >-
+    Kapseln pflücken, Samen entfernen, Fasern lockern, spinnen, weben. Für Blau werden Blätter vergoren,
+    der Stoff eingetaucht und an die Luft gehängt.
+  wirkung: >-
+    Baumwolle wurde zur wichtigsten Textilfaser der Welt. Ihre Geschichte umfasst indische Meisterschaft,
+    die Sklavenplantagen Amerikas und die ersten Fabriken Englands.
+  besonders: >-
+    Der älteste Nachweis sind wenige Fasern, versteinert im Inneren einer Kupferperle aus Mehrgarh.
+  stationen:
+    - jahr: -5500
+      art: erfindung
+      ort: Mehrgarh, Pakistan
+      region: suedasien
+      lat: 29.38
+      lon: 67.62
+      text: Baumwollfasern auf einer Schnur in einer Kupferperle.
+    - jahr: -4000
+      art: erfindung
+      ort: Huaca Prieta, Peru
+      region: suedamerika
+      lat: -7.92
+      lon: -79.31
+      text: Mit Indigo gefärbte Baumwollstoffe, die ältesten der Welt.
+  links:
+    - von: webstuhl
+      typ: historisch
+      text: Baumwolle ergänzte Leinen und Bast auf bestehenden Webgeräten.
+    - von: ackerbau
+      typ: technisch
+      text: Baumwolle ist eine Kulturpflanze, die gesät und gepflegt werden muss.
+  quellen: [moulherat-2002, splitstoser-2016]

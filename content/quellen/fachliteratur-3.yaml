@@ -1,0 +1,203 @@
+- id: wagner-2020
+  typ: artikel
+  autoren: "Wagner, D. B."
+  jahr: 2020
+  titel: "Brass tacks on iron: Ferrous metallurgy in Science and Civilisation in China"
+  in: "Cultures of Science 3(1), 34-42"
+  doi: 10.1177/2096608320915074
+- id: li-shuhua-1954
+  typ: artikel
+  autoren: "Shu-hua, L."
+  jahr: 1954
+  titel: "Origine de la Boussole II. Aimant et Boussole"
+  in: "Isis 45(2), 175-196"
+  doi: 10.1086/348315
+- id: magee-2005
+  typ: artikel
+  autoren: "Magee, P."
+  jahr: 2005
+  titel: "The Chronology and Environmental Background of Iron Age Settlement in Southeastern Iran and the Question of The Origin of the Qanat Irrigation System"
+  in: "Iranica Antiqua 40(0), 217-231"
+  doi: 10.2143/ia.40.0.583210
+- id: glaser-2012
+  typ: artikel
+  autoren: "Glaser, B.; Birk, J. J."
+  jahr: 2012
+  titel: "State of the scientific knowledge on properties and genesis of Anthropogenic Dark Earths in Central Amazonia (terra preta de Índio)"
+  in: "Geochimica et Cosmochimica Acta 82, 39-51"
+  doi: 10.1016/j.gca.2010.11.029
+- id: ranganathan-2006
+  typ: artikel
+  autoren: "Ranganathan, S.; Srinivasan, S."
+  jahr: 2006
+  titel: "A tale of Wootz steel"
+  in: "Resonance 11(6), 67-77"
+  doi: 10.1007/bf02838885
+- id: juleff-1996
+  typ: artikel
+  autoren: "Juleff, G."
+  jahr: 1996
+  titel: "An ancient wind-powered iron smelting technology in Sri Lanka"
+  in: "Nature 379(6560), 60-63"
+  doi: 10.1038/379060a0
+- id: lancaster-2005
+  typ: buch
+  autoren: "Lancaster, L. C."
+  jahr: 2005
+  titel: "Concrete Vaulted Construction in Imperial Rome"
+  in: "Cambridge University Press"
+  doi: 10.1017/cbo9780511610516
+- id: hodge-2013
+  typ: artikel
+  autoren: "Hodge, A. T."
+  jahr: 2013
+  titel: "Aqueducts and Water Supply"
+  in: "A Companion to the Archaeology of the Roman Republic, 285-295"
+  doi: 10.1002/9781118557129.ch18
+- id: stern-1999
+  typ: artikel
+  autoren: "Stern, E. M."
+  jahr: 1999
+  titel: "Roman Glassblowing in a Cultural Context"
+  in: "American Journal of Archaeology 103(3), 441-484"
+  doi: 10.2307/506970
+- id: larson-2019
+  typ: artikel
+  autoren: "Larson, K. A."
+  jahr: 2019
+  titel: "Cheap, fast, good: the Roman glassblowing revolution reconsidered"
+  in: "Journal of Roman Archaeology 32, 7-22"
+  doi: 10.1017/s1047759419000035
+- id: wujastyk-2017
+  typ: artikel
+  autoren: "Wujastyk, D.; Hayashi, T.; Keller, A. u. a."
+  jahr: 2017
+  titel: "The Bakhshālī Manuscript: A Response to the Bodleian Library's Radiocarbon Dating"
+  in: "History of Science in South Asia 5(1)"
+  doi: 10.18732/h2xt07
+- id: plofker-2008
+  typ: buch
+  autoren: "Plofker, K."
+  jahr: 2008
+  titel: "Mathematics in India"
+  in: "Princeton University Press"
+  doi: 10.1515/9781400834075
+- id: matthies-1991
+  typ: artikel
+  autoren: "Matthies, A. L."
+  jahr: 1991
+  titel: "The Medieval Wheelbarrow"
+  in: "Technology and Culture 32(2), 356"
+  doi: 10.2307/3105714
+- id: dien-2017
+  typ: artikel
+  autoren: "Dien, A. Ε."
+  jahr: 2017
+  titel: "The Stirrup and its Effect on Chinese Military History"
+  in: "Warfare in China to 1600, 185-208"
+  doi: 10.4324/9781315234359-9
+- id: lucas-2006
+  typ: buch
+  autoren: "Lucas, A."
+  jahr: 2006
+  titel: "Wind, Water, Work"
+  in: "BRILL"
+  doi: 10.1163/9789047417224
+- id: buchanan-2016
+  typ: buch
+  autoren: "Buchanan, B. J."
+  jahr: 2016
+  titel: "Gunpowder, Explosives and the State"
+  in: "Routledge"
+  doi: 10.4324/9781315253725
+- id: lorge-2008
+  typ: buch
+  autoren: "Lorge, P. A."
+  jahr: 2008
+  titel: "The Asian Military Revolution"
+  in: "Cambridge University Press"
+  doi: 10.1017/cbo9780511816598
+- id: rashed-1994
+  typ: buch
+  autoren: "Rashed, R."
+  jahr: 1994
+  titel: "The Development of Arabic Mathematics: Between Arithmetic and Algebra"
+  in: "Boston Studies in the Philosophy of Science"
+  doi: 10.1007/978-94-017-3274-1
+- id: forbes-1970
+  typ: buch
+  autoren: "Forbes, R. J."
+  jahr: 1970
+  titel: "A Short History of the Art of Distillation from the Beginnings up to the Death of Cellier Blumenthal"
+  in: "BRILL"
+  doi: 10.1163/9789004674073
+- id: king-2005
+  typ: artikel
+  autoren: "King, D. A."
+  jahr: 2005
+  titel: "The Quatrefoil as Decoration on Astrolabe Retes"
+  in: "In Synchrony with the Heavens, Volume 2 Instruments of Mass Calculation, 963-991"
+  doi: 10.1163/9789047406754_025
+- id: pormann-2007
+  typ: buch
+  autoren: "Pormann, P.; Savage-Smith, E."
+  jahr: 2007
+  titel: "Medieval Islamic Medicine"
+  in: "Edinburgh University Press"
+  doi: 10.1515/9780748629244
+- id: ra-2006
+  typ: artikel
+  autoren: "Ra, K. J.; Kim, H. Y.; Won, K. S."
+  jahr: 2006
+  titel: "Restoration of “JikJi” Movable Metal Type and the Related Issues"
+  in: "The Korean Journal of History of Science 28(1), 139-160"
+  doi: 10.36092/kjhs.2006.28.1.139
+- id: von-glahn-1996
+  typ: buch
+  autoren: "Glahn, R. V."
+  jahr: 1996
+  titel: "Fountain of Fortune"
+  in: "University of California Press"
+  doi: 10.1525/9780520917453
+- id: rosen-1956
+  typ: artikel
+  autoren: "Rosen, E."
+  jahr: 1956
+  titel: "The Invention of Eyeglasses"
+  in: "Journal of the History of Medicine and Allied Sciences XI(1), 13-46"
+  doi: 10.1093/jhmas/xi.1.13
+- id: medrano-2018
+  typ: artikel
+  autoren: "Medrano, M.; Urton, G."
+  jahr: 2018
+  titel: "Toward the Decipherment of a Set of Mid-Colonial Khipus from the Santa Valley, Coastal Peru"
+  in: "Ethnohistory 65(1), 1-23"
+  doi: 10.1215/00141801-4260638
+- id: cherkinsky-2014
+  typ: artikel
+  autoren: "Cherkinsky, A.; Urton, G."
+  jahr: 2014
+  titel: "Radiocarbon chronology of Andean khipus"
+  in: "Open Journal of Archaeometry 2(1)"
+  doi: 10.4081/arc.2014.5260
+- id: morehart-2014
+  typ: artikel
+  autoren: "Morehart, C. T.; Frederick, C."
+  jahr: 2014
+  titel: "The chronology and collapse of pre-Aztec raised field ( chinampa ) agriculture in the northern Basin of Mexico"
+  in: "Antiquity 88(340), 531-548"
+  doi: 10.1017/s0003598x00101164
+- id: frederick-2007
+  typ: artikel
+  autoren: "Frederick, C. D."
+  jahr: 2007
+  titel: "Chinampa Cultivation in the Basin of Mexico"
+  in: "Studies in Human Ecology and Adaptation, 107-124"
+  doi: 10.1007/978-0-387-32762-4_5
+- id: wilmshurst-2010
+  typ: artikel
+  autoren: "Wilmshurst, J. M.; Hunt, T. L.; Lipo, C. P.; Anderson, A. J."
+  jahr: 2010
+  titel: "High-precision radiocarbon dating shows recent and rapid initial human colonization of East Polynesia"
+  in: "Proceedings of the National Academy of Sciences 108(5), 1815-1820"
+  doi: 10.1073/pnas.1015876108

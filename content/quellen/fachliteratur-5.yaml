@@ -1,0 +1,140 @@
+- id: tegel-2012
+  typ: artikel
+  autoren: "Tegel, W.; Elburg, R.; Hakelberg, D. u. a."
+  jahr: 2012
+  titel: "Early Neolithic Water Wells Reveal the World's Oldest Wood Architecture"
+  in: "PLoS ONE 7(12), e51374"
+  doi: 10.1371/journal.pone.0051374
+- id: dillehay-2005
+  typ: artikel
+  autoren: "Dillehay, T. D.; Eling, H. H.; Rossen, J."
+  jahr: 2005
+  titel: "Preceramic irrigation canals in the Peruvian Andes"
+  in: "Proceedings of the National Academy of Sciences 102(47), 17241-17244"
+  doi: 10.1073/pnas.0508583102
+- id: manning-2011
+  typ: artikel
+  autoren: "Manning, K.; Pelling, R.; Higham, T. u. a."
+  jahr: 2011
+  titel: "4500-Year old domesticated pearl millet (Pennisetum glaucum) from the Tilemsi Valley, Mali: new insights into an alternative cereal domestication pathway"
+  in: "Journal of Archaeological Science 38(2), 312-322"
+  doi: 10.1016/j.jas.2010.09.007
+- id: purugganan-2009
+  typ: artikel
+  autoren: "Purugganan, M. D.; Fuller, D. Q."
+  jahr: 2009
+  titel: "The nature of selection during plant domestication"
+  in: "Nature 457(7231), 843-848"
+  doi: 10.1038/nature07895
+- id: fuller-2009
+  typ: artikel
+  autoren: "Fuller, D. Q.; Qin, L.; Zheng, Y. u. a."
+  jahr: 2009
+  titel: "The Domestication Process and Domestication Rate in Rice: Spikelet Bases from the Lower Yangtze"
+  in: "Science 323(5921), 1607-1610"
+  doi: 10.1126/science.1166605
+- id: zheng-2016
+  typ: artikel
+  autoren: "Zheng, Y.; Crawford, G. W.; Jiang, L.; Chen, X."
+  jahr: 2016
+  titel: "Rice Domestication Revealed by Reduced Shattering of Archaeological rice from the Lower Yangtze valley"
+  in: "Scientific Reports 6(1), 28136"
+  doi: 10.1038/srep28136
+- id: matsuoka-2002
+  typ: artikel
+  autoren: "Matsuoka, Y.; Vigouroux, Y.; Goodman, M. M. u. a."
+  jahr: 2002
+  titel: "A single domestication for maize shown by multilocus microsatellite genotyping"
+  in: "Proceedings of the National Academy of Sciences 99(9), 6080-6084"
+  doi: 10.1073/pnas.052125199
+- id: rumold-2016
+  typ: artikel
+  autoren: "Rumold, C. U.; Aldenderfer, M. S."
+  jahr: 2016
+  titel: "Late Archaic–Early Formative period microbotanical evidence for potato at Jiskairumoko in the Titicaca Basin of southern Peru"
+  in: "Proceedings of the National Academy of Sciences 113(48), 13672-13677"
+  doi: 10.1073/pnas.1604265113
+- id: rast-eicher-2021
+  typ: artikel
+  autoren: "Rast-Eicher, A.; Karg, S.; Bender Jørgensen, L."
+  jahr: 2021
+  titel: "The use of local fibres for textiles at Neolithic Çatalhöyük"
+  in: "Antiquity 95(383), 1129-1144"
+  doi: 10.15184/aqy.2021.89
+- id: petrova-2012
+  typ: artikel
+  autoren: "Petrova, N. Y."
+  jahr: 2012
+  titel: "A technological study of Hassuna culture ceramics (Yarim Tepe I settlement)"
+  in: "Documenta Praehistorica 39, 75-82"
+  doi: 10.4312/dp.39.5
+- id: grissom-2000
+  typ: artikel
+  autoren: "Grissom, C. A."
+  jahr: 2000
+  titel: "Neolithic Statues from 'Ain Ghazal: Construction and Form"
+  in: "American Journal of Archaeology 104(1), 25-45"
+  doi: 10.2307/506791
+- id: akkermans-2004
+  typ: artikel
+  autoren: "Akkermans, P. M. M. G.; Duistermaat, K."
+  jahr: 2004
+  titel: "More Seals and Sealings from Neolithic Tell Sabi Abyad, Syria"
+  in: "Levant 36(1), 1-11"
+  doi: 10.1179/lev.2004.36.1.1
+- id: schmandt-besserat-1991
+  typ: artikel
+  autoren: "Schmandt-Besserat, D.; Feldbusch, E."
+  jahr: 1991
+  titel: "Clay Tokens as Forerunner of Writing: The Linguistic Significance"
+  in: "Neue Fragen der Linguistik. Akten des 25. Linguistischen Kolloquiums, Paderborn 1990. Band 1: Bestand und Entwicklung, 485-500"
+  doi: 10.1515/9783111353180.485
+- id: bar-yosef-1998
+  typ: artikel
+  autoren: "Bar-Yosef, O."
+  jahr: 1998
+  titel: "The Natufian culture in the Levant, threshold to the origins of agriculture"
+  in: "Evolutionary Anthropology: Issues, News, and Reviews 6(5), 159-177"
+  doi: 10.1002/(sici)1520-6505(1998)6:5<159::aid-evan4>3.0.co;2-7
+- id: bocquet-appel-2008
+  typ: buch
+  autoren: "Bocquet-Appel, J. P.; Bar-Yosef, O."
+  jahr: 2008
+  titel: "The Neolithic Demographic Transition and its Consequences"
+  in: "Springer Netherlands"
+  doi: 10.1007/978-1-4020-8539-0
+- id: hughes-2017
+  typ: artikel
+  autoren: "Hughes, P.; Denham, T.; Golson, J."
+  jahr: 2017
+  titel: "Kuk Swamp"
+  in: "Ten Thousand Years of Cultivation at Kuk Swamp in the Highlands of Papua New Guinea"
+  doi: 10.22459/ta46.07.2017.06
+- id: roberts-2009
+  typ: artikel
+  autoren: "Roberts, B. W.; Thornton, C. P.; Pigott, V. C."
+  jahr: 2009
+  titel: "Development of metallurgy in Eurasia"
+  in: "Antiquity 83(322), 1012-1022"
+  doi: 10.1017/s0003598x00099312
+- id: powell-2022
+  typ: artikel
+  autoren: "Powell, W.; Frachetti, M.; Pulak, C. u. a."
+  jahr: 2022
+  titel: "Tin from Uluburun shipwreck shows small-scale commodity exchange fueled continental tin supply across Late Bronze Age Eurasia"
+  in: "Science Advances 8(48), eabq3766"
+  doi: 10.1126/sciadv.abq3766
+- id: goldwasser-2012
+  typ: artikel
+  autoren: "Goldwasser, O."
+  jahr: 2012
+  titel: "The Miners Who Invented the Alphabet – A Response to Christopher Rollston"
+  in: "Journal of Ancient Egyptian Interconnections 4(3)"
+  doi: 10.2458/azu_jaei_v04i3_goldwasser
+- id: algaze-2008
+  typ: buch
+  autoren: "Algaze, G."
+  jahr: 2008
+  titel: "Ancient Mesopotamia at the Dawn of Civilization"
+  in: "University of Chicago Press"
+  doi: 10.7208/chicago/9780226013787.001.0001

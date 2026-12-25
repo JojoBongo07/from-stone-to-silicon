@@ -97,7 +97,7 @@
     Technikgeschichte.
   besonders: >-
     Vor der Veröffentlichung 2025 galten systematisch hergestellte Knochenwerkzeuge als höchstens
-    rund 500 000 Jahre alt.
+    400 000 Jahre alt und als europäische Besonderheit.
   stationen:
     - jahr: -1500000
       art: erfindung
@@ -289,8 +289,8 @@
     Rund um die Speere lagen die Reste zahlreicher Pferde. Solche Jagden gelingen nur in der
     Gruppe, mit Absprache, Ortskenntnis und Geduld.
   besonders: >-
-    Bei Nachbauten durchschlugen geübte Werfer auf 15 bis 20 Meter die Haut eines Zieltieres. Die
-    Speere sind also echte Fernwaffen.
+    In Versuchen trafen geübte Speerwerfer mit Nachbauten auf bis zu 20 Meter und mit genug Wucht, um
+    ein Tier zu töten. Es waren also echte Fernwaffen.
   debatte: >-
     Die Speere galten lange als 400 000 oder 300 000 Jahre alt. Eine Studie von 2025 datiert sie
     anhand von Schneckendeckeln auf rund 200 000 Jahre, womit Neandertaler die wahrscheinlichen
@@ -318,7 +318,7 @@
     - von: holzbau
       typ: parallel
       text: Beide belegen geplante Holzbearbeitung, unabhängig voneinander in Afrika und Europa.
-  quellen: [thieme-1997, hutson-2025, allington-jones-2015]
+  quellen: [thieme-1997, hutson-2025, allington-jones-2015, milks-2019]
 
 - id: feuer-machen
   epoche: feuer
@@ -375,5 +375,5 @@
     - von: faustkeil
       typ: plausibel
       text: Beim Behauen von Feuerstein sprühen Funken. Der Schritt zum Feuerschlagen lag nahe.
-  quellen: [davis-2025, stapert-1999]
+  quellen: [davis-2025, sorensen-2018, stapert-1999]
   labor: feuer

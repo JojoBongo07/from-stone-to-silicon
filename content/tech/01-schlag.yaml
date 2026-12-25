@@ -97,6 +97,13 @@
       lat: 11.2
       lon: 40.6
       text: Systematisch geschlagene Kerne und Abschläge aus sorgfältig gewählten Gesteinen.
+    - jahr: -2100000
+      art: verbreitung
+      ort: Shangchen, China
+      region: ostasien
+      lat: 34.22
+      lon: 109.48
+      text: Geschlagene Steine im Löss zeigen Homininen in Ostasien, lange vor den ältesten Knochenfunden außerhalb Afrikas.
     - jahr: -1850000
       art: verbreitung
       ort: Dmanissi, Georgien
@@ -108,5 +115,5 @@
     - von: lomekwi
       typ: plausibel
       text: Beide brechen Stein gezielt. Ob eine Tradition die andere fortsetzt, ist unbekannt, denn dazwischen liegen Hunderttausende Jahre ohne Funde.
-  quellen: [braun-2025, braun-2019, plummer-2023, semaw-1997]
+  quellen: [braun-2025, braun-2019, plummer-2023, semaw-1997, zhu-2018]
   labor: steinschlagen

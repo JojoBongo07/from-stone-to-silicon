@@ -1,0 +1,112 @@
+- id: brooks-2018
+  typ: artikel
+  autoren: "Brooks, A. S.; Yellen, J. E.; Potts, R. u. a."
+  jahr: 2018
+  titel: "Long-distance stone transport and pigment use in the earliest Middle Stone Age"
+  in: "Science 360(6384), 90-94"
+  doi: 10.1126/science.aao2646
+- id: bird-2019
+  typ: artikel
+  autoren: "Bird, M. I.; Condie, S. A.; O’Connor, S. u. a."
+  jahr: 2019
+  titel: "Early human settlement of Sahul was not an accident"
+  in: "Scientific Reports 9(1), 8220"
+  doi: 10.1038/s41598-019-42946-9
+- id: bradshaw-2019
+  typ: artikel
+  autoren: "Bradshaw, C. J. A.; Ulm, S.; Williams, A. N. u. a."
+  jahr: 2019
+  titel: "Minimum founding populations for the first peopling of Sahul"
+  in: "Nature Ecology & Evolution 3(7), 1057-1063"
+  doi: 10.1038/s41559-019-0902-6
+- id: jensen-2019
+  typ: artikel
+  autoren: "Jensen, T. Z. T.; Niemann, J.; Iversen, K. H. u. a."
+  jahr: 2019
+  titel: "A 5700 year-old human genome and oral microbiome from chewed birch pitch"
+  in: "Nature Communications 10(1), 5520"
+  doi: 10.1038/s41467-019-13549-9
+- id: huysecom-2009
+  typ: artikel
+  autoren: "Huysecom, E.; Rasse, M.; Lespez, L. u. a."
+  jahr: 2009
+  titel: "The emergence of pottery in Africa during the tenth millennium cal BC: new evidence from Ounjougou (Mali)"
+  in: "Antiquity 83(322), 905-917"
+  doi: 10.1017/s0003598x00099245
+- id: roosevelt-1991
+  typ: artikel
+  autoren: "Roosevelt, A. C.; Housley, R. A.; Imazio da Silveira, M. u. a."
+  jahr: 1991
+  titel: "Eighth Millennium Pottery from a Prehistoric Shell Midden in the Brazilian Amazon"
+  in: "Science 254(5038), 1621-1624"
+  doi: 10.1126/science.254.5038.1621
+- id: tsutsumi-2012
+  typ: artikel
+  autoren: "Takashi, T."
+  jahr: 2012
+  titel: "MIS3 edge-ground axes and the arrival of the first Homo sapiens in the Japanese archipelago"
+  in: "Quaternary International 248, 70-78"
+  doi: 10.1016/j.quaint.2011.01.030
+- id: brooks-1987
+  typ: artikel
+  autoren: "Brooks, A. S.; Smith, C. C."
+  jahr: 1987
+  titel: "Ishango revisited: new age determinations and cultural interpretations"
+  in: "The African Archaeological Review 5(1), 65-78"
+  doi: 10.1007/bf01117083
+- id: henshilwood-2018
+  typ: artikel
+  autoren: "Henshilwood, C. S.; d’Errico, F.; van Niekerk, K. L. u. a."
+  jahr: 2018
+  titel: "An abstract drawing from the 73,000-year-old levels at Blombos Cave, South Africa"
+  in: "Nature 562(7725), 115-118"
+  doi: 10.1038/s41586-018-0514-3
+- id: hoffmann-2018
+  typ: artikel
+  autoren: "Hoffmann, D. L.; Standish, C. D.; García-Diez, M. u. a."
+  jahr: 2018
+  titel: "U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art"
+  in: "Science 359(6378), 912-915"
+  doi: 10.1126/science.aap7778
+- id: quiles-2016
+  typ: artikel
+  autoren: "Quiles, A.; Valladas, H.; Bocherens, H. u. a."
+  jahr: 2016
+  titel: "A high-precision chronological model for the decorated Upper Paleolithic cave of Chauvet-Pont d’Arc, Ardèche, France"
+  in: "Proceedings of the National Academy of Sciences 113(17), 4670-4675"
+  doi: 10.1073/pnas.1523158113
+- id: wendt-1976
+  typ: artikel
+  autoren: "Wendt, W. E."
+  jahr: 1976
+  titel: "'Art Mobilier' from the Apollo 11 Cave, South West Africa: Africa's Oldest Dated Works of Art"
+  in: "The South African Archaeological Bulletin 31(121/122), 5"
+  doi: 10.2307/3888265
+- id: mathieu-1997
+  typ: artikel
+  autoren: "Mathieu, J. R.; Meyer, D. A."
+  jahr: 1997
+  titel: "Comparing Axe Heads of Stone, Bronze, and Steel: Studies in Experimental Archaeology"
+  in: "Journal of Field Archaeology 24(3), 333-351"
+  doi: 10.1179/009346997792208122
+- id: petrequin-2006
+  typ: artikel
+  autoren: "Pétrequin, P.; Errera, M.; Pétrequin, A. M.; Allard, P."
+  jahr: 2006
+  titel: "The Neolithic quarries of Mont Viso, Piedmont, Italy: initial radiocarbon dates"
+  in: "European Journal of Archaeology 9(1), 7-30"
+  doi: 10.1177/1461957107077703
+- id: gordon-2015
+  typ: artikel
+  autoren: "University Press of New England"
+  jahr: 2015
+  titel: "Dufuna Dugout (c. 6000 BCE)"
+  in: "A History of the World in Sixteen Shipwrecks, 1-14"
+  doi: 10.2307/j.ctv1xx9c0b.4
+- id: jiang-2005
+  typ: artikel
+  autoren: "Jiang, L.; Liu, L."
+  jahr: 2005
+  titel: "The discovery of an 8000-year-old dugout canoe at Kuahuqiao in the Lower Yangzi River, China"
+  in: "Antiquity Project Gallery, 2002–2016 79(305), 1-5"
+  doi: 10.15184/s2978855200904694

@@ -1,0 +1,150 @@
+# Museen, Universitäten und Institutionen. Alle Adressen wurden abgerufen (Status 200, passender Titel).
+- id: smithsonian-steinwerkzeuge
+  typ: museum
+  autoren: "Smithsonian National Museum of Natural History, Human Origins Program"
+  titel: "Stone Tools"
+  in: "What does it mean to be human?"
+  url: https://humanorigins.si.edu/evidence/behavior/stone-tools
+- id: smithsonian-early-stone-age
+  typ: museum
+  autoren: "Smithsonian National Museum of Natural History, Human Origins Program"
+  titel: "Early Stone Age Tools"
+  in: "What does it mean to be human?"
+  url: https://humanorigins.si.edu/evidence/behavior/stone-tools/early-stone-age-tools
+- id: smithsonian-feuer
+  typ: museum
+  autoren: "Smithsonian National Museum of Natural History, Human Origins Program"
+  titel: "Hearths & Shelters"
+  in: "What does it mean to be human?"
+  url: https://humanorigins.si.edu/evidence/behavior/hearths-shelters
+- id: mactutor-al-khwarizmi
+  typ: nachschlagewerk
+  autoren: "O'Connor, J. J.; Robertson, E. F."
+  titel: "Abu Ja'far Muhammad ibn Musa Al-Khwarizmi"
+  in: "MacTutor History of Mathematics Archive, University of St Andrews"
+  url: https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/
+- id: mactutor-al-haytham
+  typ: nachschlagewerk
+  autoren: "O'Connor, J. J.; Robertson, E. F."
+  titel: "Abu Ali al-Hasan ibn al-Haytham"
+  in: "MacTutor History of Mathematics Archive, University of St Andrews"
+  url: https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/
+- id: mactutor-null
+  typ: nachschlagewerk
+  autoren: "O'Connor, J. J.; Robertson, E. F."
+  titel: "A history of Zero"
+  in: "MacTutor History of Mathematics Archive, University of St Andrews"
+  url: https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/
+- id: mactutor-babylon
+  typ: nachschlagewerk
+  autoren: "O'Connor, J. J.; Robertson, E. F."
+  titel: "Babylonian numerals"
+  in: "MacTutor History of Mathematics Archive, University of St Andrews"
+  url: https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_numerals/
+- id: sep-turingmaschine
+  typ: nachschlagewerk
+  autoren: "De Mol, L."
+  titel: "Turing Machines"
+  in: "Stanford Encyclopedia of Philosophy"
+  url: https://plato.stanford.edu/entries/turing-machine/
+- id: sep-computergeschichte
+  typ: nachschlagewerk
+  autoren: "Copeland, B. J."
+  titel: "The Modern History of Computing"
+  in: "Stanford Encyclopedia of Philosophy"
+  url: https://plato.stanford.edu/entries/computing-history/
+- id: unesco-moenjodaro
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Archaeological Ruins at Moenjodaro"
+  url: https://whc.unesco.org/en/list/138/
+- id: unesco-qhapaq-nan
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Qhapaq Ñan, Andean Road System"
+  url: https://whc.unesco.org/en/list/1459/
+- id: unesco-qanat
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "The Persian Qanat"
+  url: https://whc.unesco.org/en/list/1506/
+- id: unesco-goebekli
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Göbekli Tepe"
+  url: https://whc.unesco.org/en/list/1572/
+- id: unesco-spiennes
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Neolithic Flint Mines at Spiennes (Mons)"
+  url: https://whc.unesco.org/en/list/1006/
+- id: unesco-catalhoeyuek
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Neolithic Site of Çatalhöyük"
+  url: https://whc.unesco.org/en/list/1405/
+- id: unesco-jericho
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Ancient Jericho/Tell es-Sultan"
+  url: https://whc.unesco.org/en/list/1687/
+- id: unesco-kuk
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Kuk Early Agricultural Site"
+  url: https://whc.unesco.org/en/list/887/
+- id: unesco-memphis
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur"
+  url: https://whc.unesco.org/en/list/86/
+- id: unesco-caral
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Sacred City of Caral-Supe"
+  url: https://whc.unesco.org/en/list/1269/
+- id: unesco-liangzhu
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Archaeological Ruins of Liangzhu City"
+  url: https://whc.unesco.org/en/list/1592/
+- id: unesco-dujiangyan
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Mount Qingcheng and the Dujiangyan Irrigation System"
+  url: https://whc.unesco.org/en/list/1001/
+- id: unesco-meroe
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Archaeological Sites of the Island of Meroe"
+  url: https://whc.unesco.org/en/list/1336/
+- id: unesco-burkina
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Ancient Ferrous Metallurgy Sites of Burkina Faso"
+  url: https://whc.unesco.org/en/list/1602/
+- id: unesco-seidenstrasse
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor"
+  url: https://whc.unesco.org/en/list/1442/
+- id: unesco-pont-du-gard
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Pont du Gard (Roman Aqueduct)"
+  url: https://whc.unesco.org/en/list/344/
+- id: unesco-ironbridge
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Ironbridge Gorge"
+  url: https://whc.unesco.org/en/list/371/
+- id: unesco-falun
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Mining Area of the Great Copper Mountain in Falun"
+  url: https://whc.unesco.org/en/list/1027/
+- id: cdli
+  typ: institution
+  autoren: "Cuneiform Digital Library Initiative (Max-Planck-Institut für Wissenschaftsgeschichte u. a.)"
+  titel: "Digitale Sammlung der Keilschrifttafeln"
+  url: https://cdli.mpiwg-berlin.mpg.de/

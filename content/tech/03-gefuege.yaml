@@ -1,0 +1,1180 @@
+- id: levallois
+  epoche: gefuege
+  kategorie: werkzeug
+  art: weiterentwicklung
+  gewicht: 2
+  jahr: -330000
+  genauigkeit: circa
+  name: Levallois-Technik
+  auch: [Schildkern, vorbereiteter Kern, Abschlagtechnik, Mousterien]
+  kurz: Erst den Kern formen, dann mit einem einzigen Schlag das fertige Werkzeug lösen. Planung wird sichtbar.
+  materialien: [Obsidian, Feuerstein, feinkörniger Basalt]
+  problem: >-
+    Einfaches Abschlagen verbraucht viel Stein und liefert zufällige Formen. Wer wandert, kann nur
+    wenig Rohmaterial tragen und braucht dennoch dünne, spitze, gleichmäßige Klingen.
+  funktion: >-
+    Die Oberseite des Kerns wird durch kleine Abschläge so gewölbt, dass sie den Umriss des
+    gewünschten Stücks bereits enthält. Der letzte Schlag folgt dieser Wölbung und löst einen
+    Abschlag, der ohne Nacharbeit als Spitze oder Messer dient.
+  herstellung: >-
+    Kanten umlaufend behauen, Oberfläche wölben, eine kleine Schlagfläche vorbereiten, dann ein
+    genauer Schlag. Jeder Schritt dient nur dem übernächsten. Der sichtbare Lohn kommt ganz am Ende.
+  wirkung: >-
+    Aus einem Kilogramm Stein entsteht ein Vielfaches an nutzbarer Schneide. Die dünnen, regelmäßigen
+    Stücke eignen sich außerdem dafür, an einen Schaft gesetzt zu werden.
+  besonders: >-
+    In Nor Geghi lagen Faustkeile und Levallois-Kerne in derselben Schicht, hergestellt aus
+    demselben Obsidian. Ein Hinweis, dass die neue Technik vor Ort aus der alten entstand.
+  debatte: >-
+    Lange galt die Technik als afrikanische Erfindung, die mit Wanderern nach Eurasien kam. Die
+    Funde aus Armenien sprechen eher dafür, dass mehrere Gruppen unabhängig auf dieselbe Lösung kamen.
+  stationen:
+    - jahr: -330000
+      art: weiterentwicklung
+      ort: Nor Geghi, Armenien
+      region: westasien
+      lat: 40.35
+      lon: 44.58
+      text: Übergang von Faustkeilen zu Levallois-Kernen an einem Ort.
+    - jahr: -300000
+      art: weiterentwicklung
+      ort: Olorgesailie, Kenia
+      region: ostafrika
+      lat: -1.58
+      lon: 36.45
+      text: Vorbereitete Kerne und Spitzen; ein Teil des Gesteins stammt aus 25 bis 50 Kilometern Entfernung.
+    - jahr: -250000
+      art: verbreitung
+      ort: Levallois-Perret bei Paris, Frankreich
+      region: europa
+      lat: 48.89
+      lon: 2.29
+      text: Namensgebender Fundort; Neandertaler nutzten die Technik über zweihunderttausend Jahre lang.
+  links:
+    - von: faustkeil
+      typ: historisch
+      text: In Nor Geghi ist der Übergang vom beidseitig behauenen Faustkeil zum vorbereiteten Kern in einer Schicht zu sehen.
+  quellen: [adler-2014, brooks-2018]
+  labor: steinschlagen
+
+- id: ocker
+  epoche: gefuege
+  kategorie: kultur
+  art: erfindung
+  gewicht: 1
+  jahr: -300000
+  genauigkeit: circa
+  name: Ockerfarbe
+  auch: [Pigment, Farbe, Hämatit, Rötel, Blombos]
+  kurz: Zerriebenes Eisenoxid färbt Haut, Leder und Stein rot. Eine Farbwerkstatt ist 100 000 Jahre alt.
+  materialien: [Eisenoxid, Knochenmark, Holzkohle, Wasser, Muschelschale]
+  problem: >-
+    Wie zeigt man anderen, wer man ist und zu wem man gehört, bevor man nahe genug zum Sprechen
+    ist? Farbe auf Haut oder Kleidung ist ein Zeichen, das auf Entfernung wirkt.
+  funktion: >-
+    Feines Eisenoxid haftet mit Fett oder Wasser als leuchtend roter Film. Ocker kann mehr: Er
+    schützt die Haut vor Sonne, hilft beim Gerben und macht Harzkleber fester.
+  herstellung: >-
+    In der Blombos-Höhle wurde Ocker auf Quarzit gerieben, mit erhitztem Knochenmark, Holzkohle und
+    Flüssigkeit in einer Abalone-Schale verrührt und mit einem Knochenspatel aufgenommen. Zwei
+    solche Sätze lagen dort nebeneinander.
+  wirkung: >-
+    Ein Rezept mit mehreren Zutaten, ein Behälter und ein Werkzeugsatz: Das ist Chemie im
+    Kleinen. Regelmäßiger Ockergebrauch gilt als eines der frühesten Zeichen für gemeinschaftliche
+    Rituale.
+  besonders: >-
+    Eine zerkratzte Linienzeichnung mit Ockerstift auf einem Steinsplitter aus derselben Höhle ist
+    rund 73 000 Jahre alt.
+  debatte: >-
+    Ob Ocker anfangs vor allem als Zeichen oder als praktischer Stoff diente, lässt sich an den
+    Funden selten entscheiden. Regelmäßig und in größeren Mengen taucht er in Afrika ab rund
+    160 000 Jahren auf.
+  stationen:
+    - jahr: -300000
+      art: erfindung
+      ort: Olorgesailie, Kenia
+      region: ostafrika
+      lat: -1.58
+      lon: 36.45
+      text: Ockerstücke mit Bearbeitungsspuren.
+    - jahr: -100000
+      art: weiterentwicklung
+      ort: Blombos-Höhle, Südafrika
+      region: suedafrika
+      lat: -34.41
+      lon: 21.22
+      text: Zwei Werkzeugsätze zum Anrühren und Aufbewahren von Farbe in Muschelschalen.
+  links:
+    - von: feuernutzung
+      typ: technisch
+      text: Für die Farbmischung von Blombos wurde Knochen erhitzt, um das Mark als Bindemittel zu gewinnen.
+  quellen: [henshilwood-2011, dapschauskas-2022, brooks-2018, henshilwood-2018]
+
+- id: schaeftung
+  epoche: gefuege
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 3
+  jahr: -200000
+  genauigkeit: circa
+  umstritten: true
+  name: Schäftung
+  auch: [Stiel, Schaft, Kompositwerkzeug, Speerspitze, geschäftete Spitze]
+  kurz: Stein, Holz und Bindung werden eins. Das erste Gerät, das aus Teilen mit verschiedenen Aufgaben besteht.
+  materialien: [Steinspitze, Holzschaft, Sehne, Pech, Pflanzenfaser]
+  problem: >-
+    Die Hand allein hat wenig Hebel und ist der Beute gefährlich nah. Ein Stiel verlängert den Arm,
+    doch Stein und Holz halten nicht von selbst zusammen.
+  funktion: >-
+    Ein Stiel verlängert den Hebelarm: Bei gleicher Drehung bewegt sich die Schneide schneller und
+    trifft mit mehr Energie. Die Verbindung muss Zug, Schub und Schlag aushalten. Kleber verteilt
+    die Kraft, Umwicklung hält ihn unter Spannung.
+  herstellung: >-
+    Schaft spalten oder kerben, Steinspitze einsetzen, mit erwärmtem Pech oder Harz verkleben, mit
+    feuchter Sehne umwickeln. Beim Trocknen zieht sich die Sehne zusammen und spannt die Verbindung.
+  wirkung: >-
+    Mit der Schäftung beginnt das Bauen aus Teilen. Geht die Spitze kaputt, wird nur sie ersetzt.
+    Alle Maschinen beruhen auf diesem Gedanken: ein Ganzes aus austauschbaren Teilen mit
+    getrennten Aufgaben.
+  besonders: >-
+    Wer eine Spitze schäftet, hält mehrere Rezepte zugleich im Kopf: Stein, Holz, Kleber und
+    Bindung. Manche Forschende sehen darin eine Parallele zum Bau von Sätzen in der Sprache.
+  debatte: >-
+    Aus Kathu Pan in Südafrika wurden rund 500 000 Jahre alte Spitzen als geschäftet gedeutet. Die
+    Bruchspuren lassen sich aber auch anders erklären. Ab etwa 200 000 Jahren sind Belege in
+    Afrika und Europa häufig.
+  stationen:
+    - jahr: -500000
+      art: erfindung
+      ort: Kathu Pan, Südafrika
+      region: suedafrika
+      lat: -27.66
+      lon: 23.0
+      umstritten: true
+      text: Steinspitzen mit Brüchen, wie sie beim Aufprall geschäfteter Speere entstehen könnten.
+    - jahr: -200000
+      art: erfindung
+      ort: Campitello, Italien
+      region: europa
+      lat: 43.5
+      lon: 11.5
+      text: Zwei Steinabschläge, noch von Birkenpech umhüllt.
+  links:
+    - von: speer
+      typ: technisch
+      text: Der Holzschaft war vorher da. Die Steinspitze macht ihn zu einer schneidenden Waffe.
+    - von: levallois
+      typ: plausibel
+      text: Dünne, gleichmäßige Spitzen lassen sich leichter einsetzen als dicke Abschläge.
+  quellen: [wilkins-2012, mazza-2006, niekus-2019]
+  labor: steinaxt
+
+- id: birkenpech
+  epoche: gefuege
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: -191000
+  genauigkeit: circa
+  name: Birkenpech
+  auch: [Birkenteer, Klebstoff, Kleber, Teer, Neandertaler]
+  kurz: Der erste künstlich hergestellte Werkstoff der Welt ist ein Klebstoff, gekocht von Neandertalern.
+  materialien: [Birkenrinde, Feuer]
+  problem: >-
+    Stein und Holz sollen dauerhaft zusammenhalten, auch bei Nässe und Stößen. Naturharze werden
+    spröde oder weich. Es braucht einen zähen Kleber, der in der Natur nicht vorkommt.
+  funktion: >-
+    Birkenrinde enthält Betulin. Wird sie bei wenig Luft auf etwa 350 bis 400 Grad erhitzt,
+    verbrennt sie nicht, sondern schwelt und gibt schwarzes Pech ab. Warm lässt es sich formen,
+    kalt wird es fest, erneut erwärmt wieder weich.
+  herstellung: >-
+    Die einfachste Methode: Rinde neben einem flachen Stein verbrennen, das Pech schlägt sich nieder
+    und wird abgekratzt. Ergiebiger, aber aufwendiger ist Schwelen in einer Grube oder unter Erde,
+    ohne Sauerstoff.
+  wirkung: >-
+    Zum ersten Mal entsteht durch gelenkte Hitze ein Stoff mit neuen Eigenschaften. Dasselbe
+    Prinzip führt später zu Keramik, Metall und Glas.
+  besonders: >-
+    In jungsteinzeitlichem Birkenpech fanden sich Zahnabdrücke. Aus einem 5700 Jahre alten
+    Stück ließ sich das gesamte Erbgut der kauenden Person gewinnen.
+  debatte: >-
+    Wie viel Planung das Pech beweist, ist umstritten. Versuche zeigen, dass kleine Mengen an der
+    Luft einfach entstehen. Chemische Spuren am Pech von Königsaue passen dagegen besser zu einem
+    Schwelverfahren unter der Erde.
+  stationen:
+    - jahr: -191000
+      art: erfindung
+      ort: Campitello, Italien
+      region: europa
+      lat: 43.5
+      lon: 11.5
+      text: Birkenpech an zwei Abschlägen, gefunden bei Knochen eines Waldelefanten.
+    - jahr: -50000
+      art: verbreitung
+      ort: Zandmotor, Niederlande
+      region: europa
+      lat: 52.05
+      lon: 4.2
+      text: Ein kleiner Abschlag mit einem großen Klumpen Pech als Griff, aus dem Nordseesand geborgen.
+    - jahr: -45000
+      art: weiterentwicklung
+      ort: Königsaue, Deutschland
+      region: europa
+      lat: 51.8
+      lon: 11.4
+      text: Zwei Pechstücke, eines mit Fingerabdruck. Chemische Spuren deuten auf ein Schwelverfahren.
+  links:
+    - von: feuer-machen
+      typ: plausibel
+      text: Ob die Hersteller Feuer selbst entzündeten oder hüteten, ist unbekannt. Beherrschen mussten sie es.
+    - von: feuernutzung
+      typ: technisch
+      text: Ohne gelenkte Hitze kein Pech.
+    - von: schaeftung
+      typ: parallel
+      text: Kleben und Schäften treten in Campitello gemeinsam auf.
+  quellen: [mazza-2006, niekus-2019, schmidt-2019, schmidt-2023, jensen-2019]
+
+- id: schmuck
+  epoche: gefuege
+  kategorie: kultur
+  art: erfindung
+  gewicht: 1
+  jahr: -142000
+  genauigkeit: circa
+  name: Schmuckperlen
+  auch: [Perlen, Muschelschmuck, Kette, Bizmoune, Schnecken]
+  kurz: Durchbohrte Schneckenhäuser, auf eine Schnur gereiht. Das älteste Zeichen, das man am Körper trug.
+  materialien: [Schneckengehäuse, Schnur, Ocker]
+  problem: >-
+    Sobald Gruppen auf Fremde treffen, zählt Zugehörigkeit. Gesucht ist eine Botschaft, die bleibt,
+    wenn niemand spricht.
+  funktion: >-
+    Perlen sind ein vereinbartes Zeichen. Ihre Bedeutung liegt nicht im Material, sondern darin,
+    dass andere sie verstehen. Damit gehören sie zur selben Familie wie Schrift und Geld.
+  herstellung: >-
+    Gleich große Gehäuse der Gattung Tritia wurden ausgewählt, gelocht und auf Schnüre gezogen.
+    Glänzende Stellen zeigen, wo sie an Faden, Haut oder Stoff rieben.
+  wirkung: >-
+    Ähnliche Perlen finden sich in Marokko, Algerien, Israel und Südafrika. Das spricht für weit
+    verbreitete Bräuche und vielleicht für Austausch über große Entfernungen.
+  besonders: >-
+    Die Schnecke Tritia gibbosula ist kaum zwei Zentimeter groß und als Nahrung wertlos. Gesammelt
+    wurde sie allein wegen ihrer Schale.
+  stationen:
+    - jahr: -142000
+      art: erfindung
+      ort: Bizmoune-Höhle, Marokko
+      region: nordafrika
+      lat: 31.66
+      lon: -9.57
+      text: 33 durchbohrte Gehäuse, viele davon mindestens 142 000 Jahre alt.
+    - jahr: -75000
+      art: verbreitung
+      ort: Blombos-Höhle, Südafrika
+      region: suedafrika
+      lat: -34.41
+      lon: 21.22
+      text: Dutzende Perlen aus Schneckengehäusen, einige mit Ockerspuren.
+  links:
+    - von: ocker
+      typ: parallel
+      text: Farbe und Perlen erfüllen denselben Zweck und kommen oft gemeinsam vor.
+  quellen: [sehasseh-2021, henshilwood-2011]
+
+- id: kleidung
+  epoche: gefuege
+  kategorie: textil
+  art: erfindung
+  gewicht: 2
+  jahr: -120000
+  genauigkeit: circa
+  umstritten: true
+  name: Kleidung
+  auch: [Fell, Leder, Laus, Kleiderlaus, Pelz]
+  kurz: Eine Laus verrät, was Archäologie nicht findet. Menschen tragen Kleidung seit mindestens 83 000 Jahren.
+  materialien: [Fell, Leder, Fett, Ocker]
+  problem: >-
+    Der menschliche Körper verlor sein Fell und kann Wärme gut abgeben, aber schlecht halten. In
+    Eiszeitwintern oder kalten Wüstennächten reicht ein Feuer allein nicht.
+  funktion: >-
+    Kleidung hält eine Schicht ruhender Luft am Körper fest, und Luft leitet Wärme schlecht. Zwei
+    dünne Lagen wärmen deshalb besser als eine dicke.
+  herstellung: >-
+    Haut abziehen, Fleischreste abschaben, mit Fett oder Hirn geschmeidig machen, über Rauch
+    haltbar machen. In der Contrebandiers-Höhle lagen spatelförmige Knochengeräte, wie sie noch
+    heute zum Enthäuten dienen.
+  wirkung: >-
+    Kleidung öffnete den Norden: Sibirien, später Beringia und Amerika. Sie wurde aber auch zum
+    Zeichen für Rang, Geschlecht und Gruppe, selbst dort, wo Wärme kein Thema ist.
+  besonders: >-
+    Kleiderläuse legen ihre Eier nur in Stoff. Ihr Erbgut trennte sich von dem der Kopfläuse vor
+    etwa 83 000 bis 170 000 Jahren. So alt muss regelmäßig getragene Kleidung mindestens sein.
+  debatte: >-
+    Leder und Fell zerfallen, deshalb gibt es nur indirekte Belege. Neandertaler in Mitteleuropa
+    dürften schon früher Felle genutzt haben, doch ob sie zugeschnitten waren, ist unbekannt.
+  stationen:
+    - jahr: -120000
+      art: erfindung
+      ort: Contrebandiers-Höhle, Marokko
+      region: nordafrika
+      lat: 33.92
+      lon: -6.96
+      text: Über 60 Knochenwerkzeuge, dazu Schnittspuren vom Abziehen von Raubtierfellen.
+    - jahr: -40000
+      art: weiterentwicklung
+      ort: Denisova-Höhle, Sibirien
+      region: zentralasien
+      lat: 51.4
+      lon: 84.68
+      text: Knochennadeln belegen genähte, eng anliegende Kleidung.
+  links:
+    - von: ocker
+      typ: plausibel
+      text: Ocker hilft beim Haltbarmachen von Leder. Ob er schon damals so genutzt wurde, ist nicht belegt.
+  quellen: [toups-2010, hallett-2021, gilligan-2024]
+
+- id: reibstein
+  epoche: gefuege
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: -65000
+  genauigkeit: circa
+  name: Reibstein
+  auch: [Mahlstein, Mehl, Mörser, Samen, Madjedbebe]
+  kurz: Zwischen zwei Steinen wird aus harten Samen Mehl. Damit wird eine neue Nahrungsquelle nutzbar.
+  materialien: [Sandstein, Samen, Wurzeln, Ocker]
+  problem: >-
+    Grassamen und Wurzelstöcke sind nahrhaft und haltbar, aber von harten Schalen umgeben. Der
+    Darm verdaut sie unzerkleinert kaum.
+  funktion: >-
+    Druck und Bewegung zerreißen die Schale und vergrößern die Oberfläche. Verdauungsenzyme und
+    kochendes Wasser erreichen die Stärke nun überall.
+  herstellung: >-
+    Ein flacher, rauer Sandstein als Unterlage, ein handgroßer Stein als Läufer. Der Abrieb raut
+    die Fläche immer wieder auf, gelegentlich wird sie neu gepickt.
+  wirkung: >-
+    Mehl lässt sich lagern, mitnehmen und zu Fladen backen. Tausende Jahre vor dem Ackerbau lernten
+    Menschen so die Pflanzen kennen, die sie später anbauten.
+  besonders: >-
+    In Bilancino in Italien blieb an 30 000 Jahre alten Reibsteinen Stärke von Rohrkolben haften,
+    einer Pflanze feuchter Ufer.
+  debatte: >-
+    Das hohe Alter der untersten Schicht von Madjedbebe ist nicht unumstritten, da es auch die
+    frühe Besiedlung Australiens betrifft.
+  stationen:
+    - jahr: -65000
+      art: erfindung
+      ort: Madjedbebe, Nordaustralien
+      region: ozeanien
+      lat: -12.5
+      lon: 132.9
+      umstritten: true
+      text: Reibsteine mit Spuren von Samen, Pflanzen und Pigment, über den gesamten Zeitraum der Nutzung.
+    - jahr: -30000
+      art: verbreitung
+      ort: Bilancino, Italien
+      region: europa
+      lat: 43.98
+      lon: 11.28
+      text: Stärkekörner von Rohrkolben an Reibsteinen.
+  links:
+    - von: ocker
+      typ: technisch
+      text: Pigment wurde lange vor Getreide auf Steinplatten zerrieben.
+    - von: kochen
+      typ: plausibel
+      text: Mehl entfaltet seinen Nährwert erst gegart.
+  quellen: [hayes-2022, clarkson-2017, revedin-2010, aranguren-2007]
+
+- id: bildkunst
+  epoche: gefuege
+  kategorie: kultur
+  art: erfindung
+  gewicht: 2
+  jahr: -67800
+  genauigkeit: circa
+  name: Höhlenbilder
+  auch: [Höhlenmalerei, Felskunst, Handabdruck, Chauvet, Lascaux, Sulawesi]
+  kurz: Eine Hand an der Wand, umsprüht mit Farbe. Das älteste datierte Bild stammt von einer Insel in Indonesien.
+  materialien: [Ocker, Holzkohle, Wasser, Fett]
+  problem: >-
+    Erfahrungen, Tiere und Geschichten leben im Kopf und in der Stimme. Wie lässt sich etwas
+    zeigen, das nicht da ist, und wie bleibt es, wenn der Erzähler geht?
+  funktion: >-
+    Ein Bild steht für etwas anderes. Der Betrachter erkennt den Büffel in ein paar Linien, weil
+    sein Gehirn Umrisse ergänzt. Damit wird Wissen zum ersten Mal außerhalb des Körpers
+    aufbewahrt.
+  herstellung: >-
+    Für das Handnegativ wird Farbe mit dem Mund oder durch ein Rohr um die Hand gesprüht. Für
+    Tierbilder kommen Pinsel aus Haar, Kohlestifte und Finger zum Einsatz, oft bei flackerndem
+    Licht weit im Berg.
+  wirkung: >-
+    Bilder sind der Anfang einer langen Reihe von Speichern außerhalb des Kopfes. Kerbholz, Schrift,
+    Buch und Festplatte führen diesen Gedanken fort.
+  besonders: >-
+    Die Handabdrücke auf Sulawesi wurden teils nachträglich verändert, sodass die Finger spitz wie
+    Krallen wirken. Warum, weiß niemand.
+  debatte: >-
+    Für eine Hand in der spanischen Höhle Maltravieso wurde ein Alter von über 64 000 Jahren und
+    damit die Urheberschaft von Neandertalern vorgeschlagen. Die Datierung ist umstritten.
+  stationen:
+    - jahr: -67800
+      art: erfindung
+      ort: Liang Metanduno, Muna, Indonesien
+      region: suedostasien
+      lat: -4.9
+      lon: 122.6
+      text: Handnegativ unter einer Kalkschicht, die mindestens 67 800 Jahre alt ist.
+    - jahr: -36000
+      art: weiterentwicklung
+      ort: Chauvet-Höhle, Frankreich
+      region: europa
+      lat: 44.39
+      lon: 4.42
+      text: Löwen, Nashörner und Pferde mit Schattierung und Bewegung.
+    - jahr: -27000
+      art: verbreitung
+      ort: Apollo-11-Höhle, Namibia
+      region: suedafrika
+      lat: -27.75
+      lon: 17.1
+      text: Bemalte Steinplatten mit Tierdarstellungen.
+  links:
+    - von: ocker
+      typ: technisch
+      text: Ohne angeriebenes und gebundenes Pigment kein Bild.
+    - von: schmuck
+      typ: parallel
+      text: Beides sind Zeichen, deren Bedeutung eine Gemeinschaft teilt.
+  quellen: [oktaviana-2026, hoffmann-2018, quiles-2016, wendt-1976]
+
+- id: bogen
+  epoche: gefuege
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 2
+  jahr: -64000
+  genauigkeit: circa
+  umstritten: true
+  name: Pfeil und Bogen
+  auch: [Bogen, Pfeil, Pfeilspitze, Giftpfeil, Mikrolith]
+  kurz: Der Bogen sammelt Muskelarbeit langsam und gibt sie auf einen Schlag ab. Die erste Energiespeicher-Maschine.
+  materialien: [Holz, Sehne, Pflanzenfaser, Quarzspitze, Pech, Pflanzengift]
+  problem: >-
+    Ein Speerwurf braucht Kraft, Anlauf und Platz und verrät den Jäger. Kleine, schnelle oder scheue
+    Tiere entkommen. Gesucht ist ein leiser Fernschuss aus der Deckung.
+  funktion: >-
+    Beim Spannen wird Arbeit im gebogenen Holz als elastische Energie gespeichert. Beim Loslassen
+    geht sie in Millisekunden auf den leichten Pfeil über. Er fliegt weit schneller, als ein Arm
+    werfen könnte.
+  herstellung: >-
+    Der Stab wird so geschnitzt, dass er sich gleichmäßig biegt: außen zugfestes, innen
+    druckfestes Holz. Die Sehne wird gedreht oder geflochten. Der Pfeil bekommt Spitze, Kleber
+    und später Federn zur Stabilisierung.
+  wirkung: >-
+    Jagd wird sicherer und gelingt auch allein. Zugleich entsteht eine Waffe, die Jahrtausende
+    lang Kriege bestimmt. Das Prinzip der gespeicherten Federkraft kehrt in Armbrust und Uhrwerk
+    wieder.
+  besonders: >-
+    An 60 000 Jahre alten Quarzspitzen aus Umhlatuzana klebten Reste eines Pflanzengifts, das
+    San-Jäger bis in die Neuzeit nutzten. Die Zwiebel dazu heißt Gifbol.
+  debatte: >-
+    Bögen aus Holz vergehen. Die ältesten erhaltenen sind nur etwa 11 000 Jahre alt; alles
+    Frühere wird aus Form, Bruch und Rückständen kleiner Spitzen erschlossen.
+  stationen:
+    - jahr: -64000
+      art: erfindung
+      ort: Sibudu, Südafrika
+      region: suedafrika
+      lat: -29.52
+      lon: 31.09
+      umstritten: true
+      text: Kleine Quarzspitzen mit Aufprallspuren, Blut- und Kleberresten.
+    - jahr: -60000
+      art: weiterentwicklung
+      ort: Umhlatuzana, Südafrika
+      region: suedafrika
+      lat: -29.8
+      lon: 30.75
+      text: Pfeilgift aus der Zwiebel Boophone disticha, chemisch nachgewiesen.
+    - jahr: -54000
+      art: verbreitung
+      ort: Grotte Mandrin, Frankreich
+      region: europa
+      lat: 44.45
+      lon: 4.77
+      text: Winzige Spitzen, nur als Pfeilbewehrung sinnvoll, aus einem frühen Aufenthalt des modernen Menschen.
+  links:
+    - von: schaeftung
+      typ: technisch
+      text: Ein Pfeil ist ein geschäftetes Gerät im Kleinformat.
+    - von: speer
+      typ: plausibel
+      text: Beide lösen dieselbe Aufgabe. Ob der Bogen aus der Speerjagd hervorging, ist nicht belegt.
+    - von: schnur
+      typ: technisch
+      text: Die Bogensehne muss dünn, zugfest und gleichmäßig sein, also eine gedrehte Schnur.
+  quellen: [lombard-2010, isaksson-2026, metz-2023, brown-2012]
+  labor: bogen
+
+- id: schnur
+  epoche: gefuege
+  kategorie: textil
+  art: erfindung
+  gewicht: 3
+  jahr: -65000
+  genauigkeit: circa
+  umstritten: true
+  name: Schnur und Seil
+  auch: [Seil, Faden, Garn, Tau, Kordel, Knoten]
+  kurz: Kurze Fasern, gegeneinander verdreht, tragen gemeinsam. Unscheinbar und doch Grundlage von Netz, Segel und Brücke.
+  materialien: [Bast, Rinde, Gras, Sehne, Haar]
+  problem: >-
+    Pflanzenfasern sind kurz und reißen einzeln. Tragen, Binden, Nähen, Fischen und Ziehen verlangen
+    etwas Langes, Biegsames und Starkes.
+  funktion: >-
+    Beim Verdrehen pressen sich die Fasern aneinander und Reibung hält sie fest. Zieht man an der
+    Schnur, wächst der Druck und sie hält noch besser. Werden mehrere Stränge gegenläufig
+    verzwirnt, wollen sie sich gegenseitig aufdrehen und blockieren sich.
+  herstellung: >-
+    Bast einweichen, Fasern lösen, auf dem Oberschenkel zu Strängen rollen und zwei oder drei
+    davon in Gegenrichtung verzwirnen. Vor dem Ende einer Faser wird die nächste eingelegt, so
+    kann die Schnur beliebig lang werden.
+  wirkung: >-
+    Netze, Taschen, Bögen, Flöße, Kleidung und später Flaschenzug, Takelage und Hängebrücke hängen
+    buchstäblich daran. Archäologen sprechen von einer „Schnur-Revolution“, die kaum Spuren
+    hinterließ.
+  besonders: >-
+    Das älteste erhaltene Stück ist nur 6 Millimeter lang und klebte unter einem Steinwerkzeug von
+    Neandertalern. Es besteht aus drei Strängen Nadelbaumbast.
+  debatte: >-
+    Indirekte Hinweise wie durchbohrte Perlen legen nahe, dass Schnüre weit über 100 000 Jahre alt
+    sind. Direkt erhalten ist erst das Stück aus dem Abri du Maras, 41 000 bis 52 000 Jahre alt.
+  stationen:
+    - jahr: -50000
+      art: erfindung
+      ort: Abri du Maras, Frankreich
+      region: europa
+      lat: 44.31
+      lon: 4.56
+      text: Rest einer dreifach gezwirnten Schnur auf einem Steinabschlag.
+    - jahr: -32000
+      art: verbreitung
+      ort: Dzudzuana-Höhle, Georgien
+      region: westasien
+      lat: 42.3
+      lon: 43.3
+      text: Gedrehte und sogar gefärbte Fasern von wildem Flachs.
+  links:
+    - von: schmuck
+      typ: parallel
+      text: Perlen setzen einen Faden voraus. Sie sind der älteste indirekte Beleg für Schnur.
+  quellen: [hardy-2020, kvavadze-2009]
+  labor: seil
+
+- id: boot
+  epoche: gefuege
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 3
+  jahr: -50000
+  genauigkeit: circa
+  umstritten: true
+  name: Wasserfahrzeug
+  auch: [Boot, Floß, Einbaum, Kanu, Seefahrt, Pesse, Dufuna]
+  kurz: Kein Boot aus dieser Zeit ist erhalten. Der Beweis ist ein Kontinent, den man nur übers Meer erreicht.
+  materialien: [Bambus, Baumstamm, Schilf, Rinde, Schnur]
+  problem: >-
+    Zwischen Asien und Australien lagen auch in der Eiszeit mehrere Meerengen, eine davon fast
+    100 Kilometer breit. Schwimmen reicht dafür nicht, und wer ankommt, muss zu mehreren sein.
+  funktion: >-
+    Ein Körper schwimmt, wenn er so viel Wasser verdrängt, wie er wiegt. Ein Floß trägt durch
+    leichtes Material, ein Boot durch seine Hohlform: Luft im Rumpf macht es im Mittel leichter
+    als Wasser.
+  herstellung: >-
+    Vermutlich wurden Bambusstämme mit Schnur zu Flößen gebunden. Einbäume entstehen, indem man
+    einen Stamm mit Feuer ausbrennt und die Kohle mit Beilen herausschabt.
+  wirkung: >-
+    Menschen erreichten Australien und Neuguinea vor mindestens 50 000 Jahren. Flüsse und Küsten
+    wurden zu Straßen, auf denen eine Person mehr bewegt als an Land zehn.
+  besonders: >-
+    Modellrechnungen zufolge mussten mindestens 1300 Menschen ankommen, damit die Gründergruppe nicht
+    wieder ausstarb. So viele treiben nicht zufällig an Land.
+  debatte: >-
+    Funde aus Madjedbebe könnten die Ankunft auf 65 000 Jahre vorverlegen; andere Forschende halten
+    rund 50 000 Jahre für gesichert. Noch ältere Überfahrten früherer Menschenarten nach Flores
+    sind möglich, aber vielleicht unbeabsichtigt.
+  stationen:
+    - jahr: -50000
+      art: erfindung
+      ort: Überfahrt nach Sahul (Australien und Neuguinea)
+      region: ozeanien
+      lat: -9.5
+      lon: 127.5
+      text: Besiedlung eines Kontinents, der nie eine Landverbindung nach Asien hatte.
+    - jahr: -8000
+      art: weiterentwicklung
+      ort: Pesse, Niederlande
+      region: europa
+      lat: 52.77
+      lon: 6.46
+      text: Ein Einbaum aus Kiefer, das älteste erhaltene Boot.
+    - jahr: -6000
+      art: weiterentwicklung
+      ort: Dufuna, Nigeria
+      region: westafrika
+      lat: 12.2
+      lon: 11.2
+      text: Über acht Meter langer Einbaum mit fein gearbeiteten Enden, das älteste Boot Afrikas.
+    - jahr: -5800
+      art: weiterentwicklung
+      ort: Kuahuqiao, China
+      region: ostasien
+      lat: 30.13
+      lon: 120.22
+      text: Einbaum aus Kiefer samt Paddeln und halbfertigen Hölzern, vermutlich eine Werft.
+  links:
+    - von: schnur
+      typ: technisch
+      text: Ein Floß hält nur, wenn seine Stämme gebunden sind.
+    - von: feuernutzung
+      typ: technisch
+      text: Einbäume wurden mit Glut ausgehöhlt.
+  quellen: [bird-2019, bradshaw-2019, clarkson-2017, gordon-2015, jiang-2005]
+
+- id: steinbeil
+  epoche: gefuege
+  kategorie: werkzeug
+  art: weiterentwicklung
+  gewicht: 3
+  jahr: -49000
+  genauigkeit: circa
+  umstritten: true
+  name: Geschliffenes Steinbeil
+  auch: [Steinaxt, Axt, Beil, Dechsel, geschliffener Stein]
+  kurz: Schleifen statt schlagen. Eine polierte Schneide splittert nicht und macht aus Wald Bauholz und Ackerland.
+  materialien: [Basalt, Jadeit, Feuerstein, Holzstiel, Schnur]
+  problem: >-
+    Eine geschlagene Schneide ist scharf, aber spröde: Beim Hacken in Holz bricht sie aus. Wer Bäume
+    fällen will, braucht eine Kante, die Tausende Schläge aushält.
+  funktion: >-
+    Schleifen entfernt die feinen Risse, an denen ein Bruch beginnen könnte, und verteilt den Druck.
+    Mit Stiel wird das Beil zum Hebel: Der längere Weg der Schneide verwandelt Schwung in einen
+    tiefen Schnitt.
+  herstellung: >-
+    Rohling zuhauen, dann stundenlang mit Wasser und Sand auf einer Steinplatte schleifen. Der
+    Stiel muss Schläge abfedern; oft sitzt die Klinge in einem Zwischenstück aus Geweih, das sich
+    ersetzen lässt.
+  wirkung: >-
+    Mit Steinbeilen entstanden Häuser, Boote und die Felder der ersten Bauern. Fällversuche zeigen:
+    Bei dünnen Stämmen ist ein Steinbeil fast so schnell wie Bronze, erst bei dicken fällt es
+    deutlich zurück.
+  besonders: >-
+    Jadeitbeile vom Monte Viso in den italienischen Alpen gelangten bis nach Schottland und auf den Balkan. Viele
+    wurden nie benutzt, sondern verwahrt und niedergelegt wie Schätze.
+  debatte: >-
+    Bruchstücke aus Madjedbebe könnten bis zu 65 000 Jahre alt sein. Unstrittig ist ein Splitter aus
+    Carpenter’s Gap, 44 000 bis 49 000 Jahre alt.
+  stationen:
+    - jahr: -49000
+      art: erfindung
+      ort: Carpenter’s Gap, Westaustralien
+      region: ozeanien
+      lat: -17.4
+      lon: 124.97
+      text: Splitter eines geschliffenen Basaltbeils, vermutlich mit Stiel.
+    - jahr: -36000
+      art: erfindung
+      ort: Honshu und Kyushu, Japan
+      region: ostasien
+      lat: 36.0
+      lon: 138.5
+      text: Kantengeschliffene Beile, unabhängig von Australien entstanden.
+    - jahr: -5500
+      art: verbreitung
+      ort: Mitteleuropa
+      region: europa
+      lat: 50.5
+      lon: 10.5
+      text: Dechsel der ersten Bauern, mit denen Brunnen und Langhäuser gebaut wurden.
+  links:
+    - von: schaeftung
+      typ: technisch
+      text: Erst der Stiel macht aus der Klinge eine Axt mit Hebelwirkung.
+    - von: reibstein
+      typ: plausibel
+      text: Schleifen und Reiben sind verwandte Techniken, in Madjedbebe am selben Ort nachgewiesen.
+  quellen: [hiscock-2016, clarkson-2017, tsutsumi-2012, mathieu-1997, petrequin-2006]
+  labor: steinaxt
+
+- id: nadel
+  epoche: gefuege
+  kategorie: textil
+  art: erfindung
+  gewicht: 2
+  jahr: -45000
+  genauigkeit: circa
+  name: Nähnadel mit Öhr
+  auch: [Nadel, Öhr, Nähen, Naht, Denisova]
+  kurz: Ein Loch im stumpfen Ende führt den Faden mit. Erst damit wird Kleidung passgenau und winddicht.
+  materialien: [Vogelknochen, Mammutelfenbein, Sehne]
+  problem: >-
+    Umgehängte Felle lassen Wind hinein. Mit einer Ahle kann man Löcher stechen, muss den Faden aber
+    jedes Mal von Hand hindurchfummeln.
+  funktion: >-
+    Die Nadel vereint Loch und Fadenführung in einer Bewegung. Enge Stiche mit Sehnenfaden schließen
+    die Naht fast luftdicht, Lagen lassen sich übereinander tragen.
+  herstellung: >-
+    Einen Span aus Knochen oder Elfenbein längs herausschneiden, rund schleifen und das Öhr mit einem
+    feinen Steinbohrer von beiden Seiten bohren. Kurz vor dem Ziel bricht die Nadel am leichtesten.
+  wirkung: >-
+    Mehrlagige, geschneiderte Kleidung erlaubt das Leben bei minus 40 Grad. Sie gilt als eine
+    Voraussetzung dafür, dass Menschen Nordsibirien und schließlich Amerika erreichten.
+  besonders: >-
+    Als der Nadelfund aus der Denisova-Höhle bekannt wurde, war klar: Dort lebten Denisova-Menschen,
+    eine Schwesterlinie der Neandertaler. Ob sie die Nadel schufen, ist nicht bewiesen.
+  debatte: >-
+    Nadeln entstanden vermutlich mehrfach: in Sibirien, im Kaukasus und in China. Ein mögliches
+    Nadelbruchstück aus Sibudu in Südafrika könnte noch älter sein.
+  stationen:
+    - jahr: -45000
+      art: erfindung
+      ort: Denisova-Höhle, Sibirien
+      region: zentralasien
+      lat: 51.4
+      lon: 84.68
+      text: Rund sieben Zentimeter lange Nadel aus Vogelknochen mit Öhr, etwa 40 000 bis 50 000 Jahre alt.
+    - jahr: -35000
+      art: erfindung
+      ort: Xiaogushan und Zhoukoudian, China
+      region: ostasien
+      lat: 39.69
+      lon: 115.92
+      text: Eigenständige Entwicklung kurzer Nadeln in Nordchina.
+  links:
+    - von: schnur
+      typ: technisch
+      text: Eine Nadel ohne dünnen, festen Faden ist nutzlos.
+    - von: kleidung
+      typ: historisch
+      text: Felle trug man lange vorher. Die Nadel macht aus Umhängen geschneiderte Kleidung.
+  quellen: [derrico-2018, gilligan-2024]
+
+- id: bergbau
+  epoche: gefuege
+  kategorie: material
+  art: erfindung
+  gewicht: 1
+  jahr: -48000
+  genauigkeit: circa
+  name: Bergbau
+  auch: [Mine, Bergwerk, Ngwenya, Lion Cavern, Feuersteinbergwerk]
+  kurz: In Eswatini gruben Menschen schon vor 48 000 Jahren in den Berg, auf der Suche nach glitzerndem Eisenglanz.
+  materialien: [Hämatit, Dolerithämmer, Geweihhacke]
+  problem: >-
+    Das beste Material liegt selten an der Oberfläche. Guter Feuerstein, Ocker oder Metallerz
+    steckt im Fels, verdeckt von taubem Gestein.
+  funktion: >-
+    Bergleute folgen der Schicht: Abraum abtragen, die Lagerstätte freilegen, das Gewünschte lösen
+    und den Hohlraum sichern. Dafür braucht es Wissen über Gesteine, das man nicht sieht, sondern
+    erschließt.
+  herstellung: >-
+    In Lion Cavern wurde mit schweren Steinhämmern gearbeitet. In Feuersteinbergwerken wie Spiennes
+    oder Grimes Graves trieben Menschen später mit Geweihhacken bis über zehn Meter tiefe Schächte
+    in die Kreide.
+  wirkung: >-
+    Rohstoffe werden planmäßig gewonnen, getauscht und über weite Strecken transportiert. Ohne
+    Bergbau keine Metallzeit, keine Kohle und kein Silizium.
+  besonders: >-
+    Der Berg über Lion Cavern wurde im 20. Jahrhundert selbst zur Eisenerzgrube. Der älteste und
+    einer der modernsten Bergbaue lagen am selben Hang.
+  stationen:
+    - jahr: -48000
+      art: erfindung
+      ort: Lion Cavern, Eswatini
+      region: suedafrika
+      lat: -26.2
+      lon: 31.02
+      text: Abbau von glitzerndem Eisenglanz als Pigment, das weit verhandelt wurde.
+    - jahr: -4000
+      art: skalierung
+      ort: Spiennes, Belgien
+      region: europa
+      lat: 50.42
+      lon: 3.98
+      text: Tausende Schächte zum Abbau von Feuerstein.
+  links:
+    - von: ocker
+      typ: historisch
+      text: Der älteste bekannte Bergbau galt dem Pigment, nicht dem Metall.
+  quellen: [macdonald-2024, unesco-spiennes]
+
+- id: kerbstock
+  epoche: gefuege
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: -42000
+  genauigkeit: circa
+  umstritten: true
+  name: Kerbstock
+  auch: [Kerbholz, Zählstab, Ishango, Lebombo, Zählen, Border Cave]
+  kurz: Eine Kerbe für jedes Ding. So lässt sich zählen und merken, ganz ohne Zahlwörter.
+  materialien: [Knochen, Holz, Steinklinge]
+  problem: >-
+    Das Gedächtnis verwechselt Mengen, sobald sie größer als vier oder fünf sind. Wie hält man fest,
+    wie viele Nächte bis Vollmond bleiben oder wie viele Tiere vorbeizogen?
+  funktion: >-
+    Jede Kerbe steht für ein Ding. Zwei Mengen lassen sich vergleichen, indem man Kerbe für Kerbe
+    abhakt. Man muss dazu nicht zählen können, nur zuordnen.
+  herstellung: >-
+    Mit einer scharfen Steinkante werden Kerben in Knochen oder Holz geritzt. Unterschiedliche
+    Schneiden oder Abstände zeigen, dass manche Stücke nach und nach entstanden.
+  wirkung: >-
+    Kerbhölzer blieben bis in die Neuzeit in Gebrauch: Englands Schatzamt führte seine Schulden
+    noch 1826 so. „Etwas auf dem Kerbholz haben“ erinnert daran.
+  besonders: >-
+    Auf dem Ishango-Knochen aus dem Kongo stehen die Kerben in Gruppen: 11, 13, 17 und 19 in einer
+    Reihe. Es sind alle Primzahlen zwischen 10 und 20. Ob das Absicht war, bleibt offen.
+  debatte: >-
+    Kerben können auch Verzierung oder Griffmuster sein. Beim Knochen aus der Border Cave zeigen
+    Mikroskopaufnahmen verschiedene Klingen, also wohl verschiedene Zeitpunkte, wie bei einer
+    Zählung. Den Ishango-Knochen datierte sein Entdecker jünger; heute gilt er als rund
+    20 000 Jahre alt.
+  stationen:
+    - jahr: -42000
+      art: erfindung
+      ort: Border Cave, Südafrika
+      region: suedafrika
+      lat: -27.02
+      lon: 31.99
+      umstritten: true
+      text: Wadenbein eines Pavians mit 29 Kerben, geschnitten mit verschiedenen Klingen.
+    - jahr: -18000
+      art: weiterentwicklung
+      ort: Ishango, Demokratische Republik Kongo
+      region: ostafrika
+      lat: -0.13
+      lon: 29.6
+      text: Knochengriff mit drei Reihen gruppierter Kerben.
+  links:
+    - von: bildkunst
+      typ: parallel
+      text: Beides lagert Wissen außerhalb des Kopfes aus, hier als Menge, dort als Bild.
+  quellen: [derrico-2012, de-heinzelin-1962, brooks-1987]
+
+- id: floete
+  epoche: gefuege
+  kategorie: kultur
+  art: erfindung
+  gewicht: 1
+  jahr: -40000
+  genauigkeit: circa
+  name: Knochenflöte
+  auch: [Flöte, Musik, Musikinstrument, Hohle Fels, Geißenklösterle, Jiahu]
+  kurz: Ein Geierflügelknochen mit fünf Löchern. In den Höhlen der Schwäbischen Alb erklang die älteste bekannte Musik.
+  materialien: [Gänsegeierknochen, Mammutelfenbein, Schwanenknochen]
+  problem: >-
+    Gemeinsamer Rhythmus und Klang binden eine Gruppe. Die Stimme allein trägt nicht weit und kennt
+    nur einen Klang.
+  funktion: >-
+    Ein Luftstrom trifft auf eine Kante und versetzt die Luftsäule im Rohr in Schwingung. Je länger
+    das schwingende Stück, desto tiefer der Ton. Die Grifflöcher verkürzen es und erzeugen so eine
+    Tonleiter.
+  herstellung: >-
+    Der hohle Flügelknochen des Geiers braucht nur Löcher. Weit schwieriger ist die Flöte aus
+    Mammutelfenbein: Sie wurde gespalten, ausgehöhlt und luftdicht wieder verklebt.
+  wirkung: >-
+    Musik dient keinem unmittelbaren Überleben und findet sich doch in jeder bekannten Kultur. Hier
+    beginnt zugleich die Beherrschung von Schwingung, die zu Orgel, Telefon und Funk führt.
+  besonders: >-
+    Eine Flöte aus dem chinesischen Jiahu ist 7 000 bis 8 000 Jahre alt, aus Kranichknochen und
+    heute noch spielbar.
+  stationen:
+    - jahr: -40000
+      art: erfindung
+      ort: Hohle Fels, Schwäbische Alb, Deutschland
+      region: europa
+      lat: 48.38
+      lon: 9.75
+      text: Fast vollständige Flöte aus dem Flügelknochen eines Gänsegeiers, 21,8 Zentimeter lang.
+    - jahr: -7000
+      art: erfindung
+      ort: Jiahu, China
+      region: ostasien
+      lat: 33.61
+      lon: 113.67
+      text: Mehrere Flöten aus Kranichknochen, eine davon noch spielbar.
+  links:
+    - von: birkenpech
+      typ: plausibel
+      text: Die Elfenbeinflöten wurden luftdicht verklebt. Womit, ist nicht sicher bestimmt.
+  quellen: [conard-2009, zhang-1999]
+
+- id: keramik
+  epoche: gefuege
+  kategorie: material
+  art: erfindung
+  gewicht: 3
+  jahr: -28000
+  genauigkeit: circa
+  name: Keramik
+  auch: [Gebrannter Ton, Töpferei, Gefäß, Topf, Venus von Dolní Věstonice, Jōmon]
+  kurz: Feuer macht aus weichem Ton künstlichen Stein. Zuerst entstanden Figuren, erst viel später Töpfe.
+  materialien: [Ton, Wasser, Sand, Feuer]
+  problem: >-
+    Behälter aus Leder, Rinde oder Korb sind nicht feuerfest. Wer Brühe kochen, Fett auslassen oder
+    Körner vor Mäusen schützen will, braucht ein Gefäß, das Flammen und Zähnen standhält.
+  funktion: >-
+    Zwischen den winzigen Plättchen des Tons sitzt Wasser. Ab etwa 550 Grad verlieren sie auch das
+    chemisch gebundene Wasser und verwachsen miteinander. Dieser Schritt ist unumkehrbar: Der
+    gebrannte Ton wird im Regen nie wieder weich.
+  herstellung: >-
+    Ton mit Sand oder zerstoßener Schale mischen, damit er beim Brennen nicht reißt, aus Wülsten
+    aufbauen, trocknen lassen und im offenen Feuer bei 600 bis 900 Grad brennen.
+  wirkung: >-
+    Kochen in Töpfen erschloss Nüsse, Schalentiere und Getreidebrei und lieferte weiche Kost für
+    Kleinkinder und Alte. Zugleich lernten Menschen, Hitze zu steuern: die Schule für Metall und Glas.
+  besonders: >-
+    Die Töpfe aus der chinesischen Xianrendong-Höhle sind 19 000 bis 20 000 Jahre alt, zehntausend
+    Jahre älter als der Ackerbau. Töpferei gehört also nicht erst zu Bauern.
+  debatte: >-
+    Viele Figuren aus Dolní Věstonice zersprangen im Feuer. Ob das misslang oder gewollt war, etwa
+    für ein Ritual, wird diskutiert.
+  stationen:
+    - jahr: -28000
+      art: erfindung
+      ort: Dolní Věstonice, Tschechien
+      region: europa
+      lat: 48.88
+      lon: 16.65
+      text: Tausende gebrannte Tonfiguren und Bruchstücke.
+    - jahr: -18000
+      art: erfindung
+      ort: Xianrendong-Höhle, China
+      region: ostasien
+      lat: 28.74
+      lon: 117.17
+      text: Die ältesten bekannten Gefäße, wohl zum Kochen genutzt.
+    - jahr: -9400
+      art: erfindung
+      ort: Ounjougou, Mali
+      region: westafrika
+      lat: 14.4
+      lon: -3.5
+      text: Eigenständige Erfindung der Töpferei in Westafrika, vor dem Ackerbau.
+    - jahr: -5500
+      art: erfindung
+      ort: Taperinha, Brasilien
+      region: suedamerika
+      lat: -2.5
+      lon: -54.3
+      text: Gefäße in einem Muschelhügel am Amazonas, die ältesten Amerikas.
+  links:
+    - von: feuernutzung
+      typ: technisch
+      text: Keramik entsteht erst oberhalb von etwa 550 Grad in einem gut geführten Feuer.
+    - von: bildkunst
+      typ: parallel
+      text: Die ersten Tonobjekte sind Figuren, keine Töpfe.
+  quellen: [vandiver-1989, wu-2012, craig-2013, huysecom-2009, roosevelt-1991]
+  labor: feuer
+
+- id: angelhaken
+  epoche: gefuege
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: -21000
+  genauigkeit: circa
+  name: Angelhaken
+  auch: [Fischfang, Haken, Sakitari, Jerimalai, Fischen]
+  kurz: Ein gebogenes Stück Schneckenhaus, das leicht hineingeht und schwer wieder heraus.
+  materialien: [Schneckengehäuse, Knochen, Schnur]
+  problem: >-
+    Fische sind reich an Eiweiß, aber schnell und in tiefem Wasser unerreichbar. Speere und Hände
+    enden am Ufer.
+  funktion: >-
+    Der Fisch verschluckt den Köder samt Haken. Zieht man an der Schnur, dreht sich der Haken und
+    dringt mit der Spitze ein. Die Form arbeitet, nicht die Kraft.
+  herstellung: >-
+    Aus dem Boden eines Schneckengehäuses wird ein Ring gelöst und zu einem Halbmond mit Spitze
+    geschliffen.
+  wirkung: >-
+    Auf kleinen Inseln ohne große Landtiere konnten Menschen dauerhaft leben. Fische aus der
+    Tiefsee in Jerimalai auf Timor deuten auf Fang von Booten aus schon vor 42 000 Jahren.
+  besonders: >-
+    Die Haken von Okinawa sind so klein wie ein Fingernagel.
+  stationen:
+    - jahr: -42000
+      art: erfindung
+      ort: Jerimalai, Osttimor
+      region: suedostasien
+      lat: -8.41
+      lon: 127.29
+      umstritten: true
+      text: Reste von Thunfischen. Ein Hakenbruchstück ist mit 16 000 bis 23 000 Jahren jünger.
+    - jahr: -21000
+      art: erfindung
+      ort: Sakitari-Höhle, Okinawa, Japan
+      region: ostasien
+      lat: 26.14
+      lon: 127.75
+      text: Die ältesten sicher datierten Angelhaken, aus Schneckengehäuse geschliffen.
+  links:
+    - von: schnur
+      typ: technisch
+      text: Ein Haken ohne reißfeste Leine fängt nichts.
+    - von: boot
+      typ: plausibel
+      text: Fische des offenen Meeres legen Fang vom Boot aus nahe.
+  quellen: [fujita-2016, oconnor-2011]
+
+- id: lampe
+  epoche: gefuege
+  kategorie: energie
+  art: erfindung
+  gewicht: 1
+  jahr: -20000
+  genauigkeit: circa
+  name: Fettlampe
+  auch: [Öllampe, Lampe, Licht, Lascaux, Docht]
+  kurz: Eine Mulde im Stein, Tierfett, ein Docht aus Wacholder. Tragbares Licht, das nicht raucht wie eine Fackel.
+  materialien: [Sandstein, Tierfett, Wacholderdocht]
+  problem: >-
+    Lagerfeuer sind ortsfest und Fackeln brennen rasch ab. Wer tief in einer Höhle malen will, braucht
+    ruhiges Licht, das stundenlang mitkommt.
+  funktion: >-
+    Der Docht saugt geschmolzenes Fett nach oben. An der Spitze verdampft es und verbrennt als
+    Gas. Die Flamme schmilzt neues Fett und versorgt sich damit selbst.
+  herstellung: >-
+    Eine flache Mulde in Kalk- oder Sandstein picken, manche mit Griff. Tierfett hineinlegen, einen
+    Docht aus Pflanzenfaser oder Wacholder anzünden.
+  wirkung: >-
+    Künstliches Licht macht Orte und Stunden nutzbar, die vorher verschlossen waren. Das Prinzip aus
+    Vorrat, Docht und Flamme bleibt bis zur Petroleumlampe unverändert.
+  besonders: >-
+    Eine Lampe leuchtet schwächer als eine Kerze. Bei diesem Licht wirken gemalte Tiere, als
+    bewegten sie sich.
+  stationen:
+    - jahr: -20000
+      art: erfindung
+      ort: Lascaux, Frankreich
+      region: europa
+      lat: 45.05
+      lon: 1.17
+      text: Fein gearbeitete Lampe aus rotem Sandstein mit Griff und eingeritzten Zeichen.
+  links:
+    - von: feuer-machen
+      typ: technisch
+      text: Verlischt die Lampe tief im Berg, muss man sie neu entzünden können.
+    - von: bildkunst
+      typ: historisch
+      text: In Lascaux lagen zahlreiche Lampen im Bereich der Malereien.
+  quellen: [debeaune-1987, cattelain-1989]
+
+- id: speerschleuder
+  epoche: gefuege
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 1
+  jahr: -20000
+  genauigkeit: circa
+  name: Speerschleuder
+  auch: [Atlatl, Woomera, Wurfbrett, Combe-Saunière]
+  kurz: Ein Stab mit Haken verlängert den Arm und macht den Speer deutlich schneller.
+  materialien: [Rentiergeweih, Holz, Speer]
+  problem: >-
+    Die Wurfgeschwindigkeit des Arms ist begrenzt. Steppenwild lässt Jäger nicht nahe genug heran.
+  funktion: >-
+    Der Haken greift ins Ende des Speers und schiebt ihn länger an, als die Hand es könnte. Längerer
+    Hebel und längerer Beschleunigungsweg ergeben mehr Geschwindigkeit. Der Speer biegt sich dabei
+    und schwingt sich gerade.
+  herstellung: >-
+    Ein Stab aus Holz oder Geweih, am Ende ein geschnitzter Haken. Erhalten sind vor allem die
+    verzierten Haken aus Geweih, etwa mit Pferde- oder Steinbockköpfen.
+  wirkung: >-
+    Jagd aus größerer Entfernung bedeutet weniger Verletzungen und mehr Erfolg. In Australien und
+    Amerika blieb die Speerschleuder bis in die Neuzeit in Gebrauch.
+  besonders: >-
+    Unser Fachwort Atlatl stammt aus dem Nahuatl, der Sprache der Azteken. In Australien heißt das
+    Gerät Woomera und dient nebenbei als Schale und Feuerbohrer.
+  debatte: >-
+    Schleudern aus Holz sind vermutlich viel älter als die erhaltenen Geweihhaken.
+  stationen:
+    - jahr: -20000
+      art: erfindung
+      ort: Combe-Saunière, Frankreich
+      region: europa
+      lat: 45.25
+      lon: 0.9
+      text: Der älteste bekannte Haken einer Speerschleuder.
+  links:
+    - von: speer
+      typ: technisch
+      text: Die Schleuder verstärkt ein vorhandenes Wurfgeschoss.
+    - von: bogen
+      typ: parallel
+      text: Zwei verschiedene Antworten auf dieselbe Frage nach mehr Reichweite.
+  quellen: [cattelain-1989, milks-2019]
+
+- id: hund
+  epoche: gefuege
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: -14000
+  genauigkeit: circa
+  umstritten: true
+  name: Der Hund
+  auch: [Haushund, Wolf, Domestikation, Bonn-Oberkassel, Jagdhund]
+  kurz: Das erste Haustier war kein Nutzvieh, sondern ein Gefährte, Jahrtausende vor Schaf und Weizen.
+  materialien: [Wolf]
+  problem: >-
+    Menschen hören und riechen schlecht und schlafen nachts tief. Wölfe können beides besser, und
+    beide jagen dieselbe Beute im Rudel.
+  funktion: >-
+    Zutrauliche Wölfe hatten nahe am Menschen Vorteile. Über Generationen wählten Umstände und
+    Menschen die sanfteren aus. So veränderten sich Verhalten, Schädel und Gebiss.
+  herstellung: >-
+    Domestikation ist keine Zähmung eines einzelnen Tieres, sondern Auslese über viele Generationen.
+    Wahrscheinlich begann sie ungeplant.
+  wirkung: >-
+    Hunde wachen, jagen, ziehen Schlitten und wärmen. Vor allem zeigten sie, dass sich ein Lebewesen
+    dauerhaft an den Menschen binden lässt, ein Gedanke, der beim Vieh wiederkehrt.
+  besonders: >-
+    Der Hund von Bonn-Oberkassel überlebte als Welpe eine Staupe-Erkrankung wochenlang. Das gelang
+    nur, weil ihn jemand pflegte, obwohl er keinen Nutzen brachte.
+  debatte: >-
+    Wo und wann Hunde entstanden, ist offen. Erbgut aus Pınarbaşı in der Türkei (rund 15 800 Jahre)
+    und Gough’s Cave in England (rund 14 300 Jahre) zeigt, dass sie damals schon weit verbreitet
+    waren. Der Ursprung liegt also früher.
+  stationen:
+    - jahr: -13800
+      art: erfindung
+      ort: Pınarbaşı, Türkei
+      region: westasien
+      lat: 37.49
+      lon: 33.03
+      text: Ältester durch Erbgut gesicherter Hund.
+    - jahr: -12200
+      art: verbreitung
+      ort: Bonn-Oberkassel, Deutschland
+      region: europa
+      lat: 50.71
+      lon: 7.17
+      text: Hund, gemeinsam mit zwei Menschen bestattet.
+    - jahr: -8000
+      art: verbreitung
+      ort: Koster, Illinois, USA
+      region: nordamerika
+      lat: 39.21
+      lon: -90.55
+      text: Einzeln bestattete Hunde. Ihre Vorfahren kamen mit den ersten Menschen aus Sibirien.
+  links:
+    - von: speer
+      typ: plausibel
+      text: Gemeinsame Jagd ist eine naheliegende, aber nicht bewiesene Triebfeder der Annäherung.
+  quellen: [marsh-2026, janssens-2018, perri-2021]

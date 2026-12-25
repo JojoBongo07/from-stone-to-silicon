@@ -1,0 +1,1077 @@
+- id: brot
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: -12400
+  genauigkeit: circa
+  name: Brot
+  auch: [Fladenbrot, Backen, Natufien, Shubayqa, Getreide]
+  kurz: Verkohlte Krümel aus Jordanien beweisen, dass Menschen Brot buken, viertausend Jahre bevor sie Felder bestellten.
+  materialien: [Wildweizen, Wildgerste, Wurzelknollen, Wasser, heißer Stein]
+  problem: >-
+    Wilde Körner sind klein, hart und schwer verdaulich. Als Brei muss man sie sofort essen. Gesucht
+    ist eine Form, die satt macht, sich tragen lässt und einige Tage hält.
+  funktion: >-
+    Wasser quillt die Stärke auf, Hitze macht sie verdaulich und lässt die Oberfläche trocken und
+    haltbar werden. Klebereiweiß im Weizen verbindet den Teig, sodass ein dünner Fladen nicht
+    zerfällt.
+  herstellung: >-
+    Körner entspelzen, mehrfach mahlen und sieben, mit Wasser kneten, dünn ausformen und in der Asche
+    oder auf heißem Stein backen. Der Aufwand übertraf vermutlich den Nährwert.
+  wirkung: >-
+    Vielleicht war Brot anfangs ein Festessen. Der Wunsch nach mehr davon könnte ein Grund gewesen
+    sein, wildes Getreide auszusäen, statt es nur zu sammeln.
+  besonders: >-
+    Gefunden wurden 24 Krümel, kaum größer als Kiesel. Unter dem Elektronenmikroskop zeigten sie die
+    Poren von gebackenem Teig.
+  stationen:
+    - jahr: -12400
+      art: erfindung
+      ort: Shubayqa 1, Jordanien
+      region: westasien
+      lat: 32.4
+      lon: 37.23
+      text: Verkohlte Fladenreste an zwei Feuerstellen des Natufien.
+  links:
+    - von: reibstein
+      typ: technisch
+      text: Mehl setzt das Zerreiben von Körnern voraus.
+    - von: kochen
+      typ: technisch
+      text: Backen ist trockenes Garen in Asche oder auf heißem Stein.
+  quellen: [arranz-2018, revedin-2010]
+
+- id: fermentation
+  epoche: saat
+  kategorie: nahrung
+  art: entdeckung
+  gewicht: 2
+  jahr: -11000
+  genauigkeit: circa
+  name: Gärung
+  auch: [Fermentation, Bier, Wein, Sauerteig, Alkohol, Jiahu, Raqefet]
+  kurz: Unsichtbare Pilze verwandeln Zucker in Alkohol und Kohlensäure. Genutzt wurden sie, ehe jemand von ihnen wusste.
+  materialien: [Getreide, Früchte, Honig, Wasser, wilde Hefe]
+  problem: >-
+    Vorräte verderben, Wasser kann krank machen, und Feste verlangen nach etwas Besonderem. Warum
+    ein Brei nach Tagen zu schäumen beginnt und dabei nicht verfault, war ein Rätsel.
+  funktion: >-
+    Hefen bauen Zucker ohne Sauerstoff zu Alkohol und Kohlendioxid ab. Alkohol und Säure hemmen
+    schädliche Keime. Bei Getreide muss die Stärke zuerst durch Keimen, also Mälzen, in Zucker
+    gespalten werden.
+  herstellung: >-
+    Körner keimen lassen, trocknen, zerstoßen, mit warmem Wasser ansetzen und stehen lassen. Wilde
+    Hefe aus der Luft erledigt den Rest. Ein Rest des alten Ansatzes startet den nächsten.
+  wirkung: >-
+    Gärung liefert Bier, Wein, Sauerteig, Sojasoße, Käse und Sauerkraut. Im 19. Jahrhundert führte
+    die Frage nach ihrer Ursache Louis Pasteur zur Keimtheorie.
+  besonders: >-
+    Die Raqefet-Höhle war ein Friedhof. Das bierähnliche Getränk wurde vermutlich bei Totenfeiern
+    getrunken.
+  debatte: >-
+    Der Nachweis in Raqefet beruht auf Stärkekörnern und Pflanzenresten in Steinmörsern. Einige
+    Fachleute halten andere Erklärungen für möglich, etwa Brei oder Brotteig.
+  stationen:
+    - jahr: -11000
+      art: entdeckung
+      ort: Raqefet-Höhle, Israel
+      region: westasien
+      lat: 32.65
+      lon: 35.07
+      umstritten: true
+      text: Spuren eines gebrauten Getränks aus Weizen und Gerste in Steinmörsern.
+    - jahr: -7000
+      art: entdeckung
+      ort: Jiahu, China
+      region: ostasien
+      lat: 33.61
+      lon: 113.67
+      text: Getränk aus Reis, Honig und Früchten, nachgewiesen in Keramikgefäßen.
+  links:
+    - von: brot
+      typ: plausibel
+      text: Beide beginnen mit gemahlenem Getreide und Wasser. Was zuerst da war, ist ungeklärt.
+  quellen: [liu-2018, mcgovern-2004]
+
+- id: spindel
+  epoche: saat
+  kategorie: textil
+  art: erfindung
+  gewicht: 2
+  jahr: -10000
+  genauigkeit: circa
+  name: Handspindel
+  auch: [Spinnwirtel, Spinnen, Garn, Schwungrad, Nahal Ein Gev]
+  kurz: Ein durchbohrter Stein auf einem Stab dreht sich von selbst weiter. Es ist die Mechanik des Rades, Jahrtausende vor dem Wagen.
+  materialien: [Kalkstein, Holzstab, Flachs, Wolle]
+  problem: >-
+    Auf dem Oberschenkel gerollter Faden wächst langsam. Für Tücher braucht man Kilometer davon, und
+    zwar gleichmäßig dünn.
+  funktion: >-
+    Der Wirtel ist ein Schwungrad: Einmal angestoßen, hält seine Masse die Drehung aufrecht. Die
+    Hände werden frei, um Fasern nachzulegen. Je schwerer der Wirtel, desto dicker der Faden, der
+    ihn trägt.
+  herstellung: >-
+    Einen flachen Kiesel oder Tonrest genau in der Mitte durchbohren und auf einen Stab stecken.
+    Liegt das Loch nicht im Schwerpunkt, eiert die Spindel und bleibt stehen.
+  wirkung: >-
+    Spinnen wurde für Jahrtausende zur häufigsten Handarbeit der Welt, meist von Frauen geleistet.
+    Erst Spinnrad und Spinnmaschine lösten die Handspindel ab.
+  besonders: >-
+    Eine Studie von 2024 deutet über hundert durchbohrte Kiesel aus Israel als Spinnwirtel. Sie wären
+    die ältesten Belege für die Verbindung von Rad und Achse in einem drehenden Werkzeug.
+  debatte: >-
+    Durchbohrte Steine können auch Netzgewichte oder Perlen sein. Für Spindeln sprechen Form,
+    Gewicht und Versuche mit Nachbildungen.
+  stationen:
+    - jahr: -10000
+      art: erfindung
+      ort: Nahal Ein Gev II, Israel
+      region: westasien
+      lat: 32.78
+      lon: 35.65
+      text: Mehr als hundert durchbohrte Kalkkiesel, als Spinnwirtel gedeutet.
+  links:
+    - von: schnur
+      typ: historisch
+      text: Gesponnen wurde lange von Hand. Die Spindel beschleunigt eine bekannte Arbeit.
+  quellen: [yashuv-2024, barber-1991]
+  labor: weben
+
+- id: ackerbau
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 3
+  jahr: -9500
+  genauigkeit: circa
+  name: Ackerbau
+  auch: [Landwirtschaft, Weizen, Gerste, Einkorn, Emmer, Neolithische Revolution, Domestikation]
+  kurz: Säen statt nur sammeln. In mindestens zehn Weltregionen erfanden Menschen das unabhängig voneinander.
+  materialien: [Einkorn, Emmer, Gerste, Linsen, Erbsen, Sichelklingen]
+  problem: >-
+    Wildes Getreide reift in wenigen Tagen und fällt dann vom Halm. In trockenen Jahren fehlt es
+    ganz. Wer an einem guten Ort bleiben will, muss seinen Nachschub sichern.
+  funktion: >-
+    Beim Ernten bleiben vor allem Ähren in der Hand, deren Körner fest sitzen. Sät man davon wieder
+    aus, werden solche Pflanzen Jahr für Jahr häufiger. So entsteht ohne Plan eine Pflanze, die sich
+    ohne Menschen kaum noch vermehren kann.
+  herstellung: >-
+    Boden lockern, säen, Unkraut jäten, Tiere fernhalten, ernten, dreschen, einen Teil als Saatgut
+    zurückhalten. Der letzte Schritt ist der schwerste, denn er verlangt, hungrig nicht alles zu
+    essen.
+  wirkung: >-
+    Ein Feld ernährt weit mehr Menschen als dieselbe Fläche Wildnis. Dörfer, Vorräte, Besitz und
+    Ungleichheit wuchsen mit. Zugleich wurde die Kost einseitiger, und Skelette zeigen mehr Karies
+    und Mangelkrankheiten.
+  besonders: >-
+    Vom ersten Aussäen bis zur vollständig domestizierten Pflanze vergingen über tausend Jahre. Eine
+    „Revolution“ war das nur im Rückblick.
+  debatte: >-
+    Warum Menschen begannen, ist offen: Klimawandel, wachsende Gruppen, Feste oder allmähliche
+    Gewöhnung. Im Fruchtbaren Halbmond geschah es wohl an mehreren Orten zugleich.
+  stationen:
+    - jahr: -9500
+      art: erfindung
+      ort: Chogha Golan, Iran, und Levante
+      region: westasien
+      lat: 33.38
+      lon: 46.27
+      text: Wilde Gerste und Weizen werden über Jahrhunderte gehegt; um 7800 v. Chr. erscheint domestizierter Emmer.
+    - jahr: -7000
+      art: verbreitung
+      ort: Mehrgarh, Pakistan
+      region: suedasien
+      lat: 29.38
+      lon: 67.62
+      text: Gerste und Weizen am Rand der Indus-Ebene.
+    - jahr: -5500
+      art: verbreitung
+      ort: Mitteleuropa
+      region: europa
+      lat: 50.0
+      lon: 12.0
+      text: Bauern aus Anatolien bringen Saatgut und Vieh entlang der Donau.
+    - jahr: -2500
+      art: erfindung
+      ort: Tilemsi-Tal, Mali
+      region: westafrika
+      lat: 17.0
+      lon: 0.2
+      text: Perlhirse wird südlich der Sahara eigenständig domestiziert.
+  links:
+    - von: brot
+      typ: plausibel
+      text: Vorliebe für Brot und Brei könnte zum Aussäen angeregt haben.
+    - von: reibstein
+      typ: technisch
+      text: Getreide wird erst durch Mahlen zu einer lohnenden Nahrung.
+    - von: schaeftung
+      typ: technisch
+      text: Sicheln bestehen aus kleinen Klingen, die in einen Griff geklebt sind.
+  quellen: [riehl-2013, zeder-2008, larson-2014, purugganan-2009, manning-2011]
+  labor: bewaesserung
+
+- id: goebekli
+  epoche: saat
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: -9500
+  genauigkeit: circa
+  name: Göbekli Tepe
+  auch: [Tempel, Megalith, T-Pfeiler, Karahan Tepe, Monument]
+  kurz: Tonnenschwere Pfeiler mit Füchsen und Kranichen, aufgerichtet von Menschen, die noch jagten und sammelten.
+  materialien: [Kalkstein, Feuersteinwerkzeuge, Seile, Hebel]
+  problem: >-
+    Verstreute Gruppen brauchen Orte, an denen sie sich treffen, Partner finden, Streit schlichten
+    und Geschichten teilen. Was bindet Menschen aneinander, die einander kaum kennen?
+  funktion: >-
+    Ein großes Bauwerk lässt sich nur gemeinsam errichten. Die Arbeit selbst schafft Zusammenhalt,
+    und das Ergebnis erinnert dauerhaft daran.
+  herstellung: >-
+    Pfeiler von bis zu 5,5 Metern Höhe wurden mit Feuersteinwerkzeugen aus dem Fels gelöst, mit
+    Seilen, Hebeln und vielen Händen bewegt und in Sockel gestellt. Metall und Zugtiere gab es nicht.
+  wirkung: >-
+    Die Anlage stellt eine alte Reihenfolge auf den Kopf. Nicht erst Ackerbau, dann Überschuss, dann
+    Monumente: Hier baute eine Gesellschaft im Großen, bevor sie Felder bestellte.
+  besonders: >-
+    Große Mengen Gazellenknochen und steinerne Tröge deuten auf Feste hin, vielleicht als Lohn für
+    die Arbeit.
+  debatte: >-
+    Lange galt der Ort als reines Heiligtum ohne Bewohner. Neuere Grabungen fanden Wohnbauten und
+    Anlagen zum Sammeln von Regenwasser. Vermutlich war er beides.
+  stationen:
+    - jahr: -9500
+      art: erfindung
+      ort: Göbekli Tepe, Türkei
+      region: westasien
+      lat: 37.22
+      lon: 38.92
+      text: Kreisförmige Anlagen mit T-förmigen, reliefverzierten Pfeilern.
+  links:
+    - von: schnur
+      typ: technisch
+      text: Tonnenschwere Pfeiler bewegt man nur mit Seilen und Hebeln.
+    - von: fermentation
+      typ: plausibel
+      text: Steinerne Tröge könnten zum Brauen für gemeinsame Feste gedient haben.
+  quellen: [dietrich-2012, unesco-goebekli]
+
+- id: speicher
+  epoche: saat
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: -9300
+  genauigkeit: circa
+  name: Kornspeicher
+  auch: [Vorrat, Silo, Dhra, Getreidespeicher, Lager]
+  kurz: Ein erhöhter Boden hält Mäuse und Nässe fern. Ernte wird zu Zukunft, und Zukunft zu Besitz.
+  materialien: [Lehm, Holz, Stein, Getreide]
+  problem: >-
+    Eine Ernte kommt auf einmal, der Hunger verteilt sich über das ganze Jahr. Feuchtigkeit, Schimmel
+    und Nager vernichten Vorräte schnell.
+  funktion: >-
+    Ein Zwischenboden auf Steinen lässt Luft unter dem Korn zirkulieren und hält es trocken. Unter
+    etwa 14 Prozent Feuchte können Schimmelpilze kaum wachsen, und Körner bleiben jahrelang keimfähig.
+  herstellung: >-
+    In Dhra’ standen runde Bauten von drei Metern Durchmesser aus Stampflehm, innen mit eingekerbten
+    Steinen, auf denen Holzbalken einen schrägen Boden trugen.
+  wirkung: >-
+    Vorrat überbrückt schlechte Jahre und macht sesshaft, denn man lässt ihn nicht zurück. Er muss
+    verteilt, gezählt und verteidigt werden. Daraus wachsen Verwaltung, Steuern und Schrift.
+  besonders: >-
+    Die Speicher von Dhra’ enthielten noch wildes Getreide. Vorratshaltung ging der Domestikation
+    also etwa tausend Jahre voraus.
+  stationen:
+    - jahr: -9300
+      art: erfindung
+      ort: Dhra’, Jordanien
+      region: westasien
+      lat: 31.25
+      lon: 35.55
+      text: Mindestens vier Speicherbauten zwischen Wohnhäusern.
+  links:
+    - von: holzbau
+      typ: technisch
+      text: Der erhöhte Boden ruht auf eingepassten Balken.
+    - von: ackerbau
+      typ: parallel
+      text: Speichern und Aussäen entwickelten sich gemeinsam und verstärkten einander.
+  quellen: [kuijt-2009, zeder-2008]
+
+- id: kupfer
+  epoche: saat
+  kategorie: material
+  art: entdeckung
+  gewicht: 2
+  jahr: -8700
+  genauigkeit: circa
+  umstritten: true
+  name: Gediegenes Kupfer
+  auch: [Kupfer, Kupferperlen, Hämmern, Old Copper Culture, Metall]
+  kurz: Rote Klumpen, die unter dem Hammer nicht zerspringen, sondern nachgeben. Ein Stein, der sich benimmt wie keiner.
+  materialien: [Gediegenes Kupfer, Malachit]
+  problem: >-
+    Stein bricht, Knochen splittert, Holz fault. Alles, was man bearbeitet, kann nur kleiner werden.
+    Gäbe es ein Material, das sich formen lässt, ohne Substanz zu verlieren?
+  funktion: >-
+    In Metall gleiten Schichten von Atomen aneinander vorbei, ohne dass der Zusammenhalt verloren
+    geht. Hämmern verhakt sie und macht das Kupfer härter, aber auch spröde. Erwärmen löst die
+    Spannung wieder.
+  herstellung: >-
+    Fundstücke mit Steinen flach hämmern, im Feuer ausglühen, weiterhämmern, schleifen. Geschmolzen
+    wurde anfangs nicht.
+  wirkung: >-
+    Zunächst entstanden nur Perlen und Ahlen. Doch wer Kupfer ausglühte, lernte, dass Hitze Metall
+    verändert. Von dort war es zum Schmelzen und Gießen nicht mehr weit.
+  besonders: >-
+    An den Großen Seen Nordamerikas schmiedeten Menschen über Jahrtausende Speerspitzen, Messer und
+    Angelhaken aus gediegenem Kupfer, ohne je Erz zu verhütten.
+  debatte: >-
+    Ein grüner Anhänger aus Shanidar im Irak, rund 10 700 Jahre alt, besteht aus Kupfermineral und
+    zeigt, wie früh das Interesse begann. Ob er zu Metall zählt, ist strittig.
+  stationen:
+    - jahr: -8700
+      art: entdeckung
+      ort: Shanidar, Irak
+      region: westasien
+      lat: 36.83
+      lon: 44.22
+      umstritten: true
+      text: Anhänger aus Kupfermineral.
+    - jahr: -8200
+      art: erfindung
+      ort: Çayönü, Türkei
+      region: westasien
+      lat: 38.22
+      lon: 39.73
+      text: Perlen und Ahlen aus gehämmertem, teils ausgeglühtem Kupfer.
+    - jahr: -7500
+      art: erfindung
+      ort: Große Seen, Nordamerika
+      region: nordamerika
+      lat: 47.2
+      lon: -88.5
+      text: Unabhängige Metallbearbeitung der Old-Copper-Kulturen.
+  links:
+    - von: bergbau
+      typ: plausibel
+      text: Wer nach Pigment und Feuerstein grub, stieß auch auf auffällig farbige Steine.
+    - von: feuernutzung
+      typ: technisch
+      text: Ausglühen im Feuer macht gehämmertes Kupfer wieder formbar.
+  quellen: [solecki-1969, pompeani-2021, radivojevic-2010]
+
+- id: viehhaltung
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 3
+  jahr: -8500
+  genauigkeit: circa
+  name: Viehhaltung
+  auch: [Schaf, Ziege, Rind, Schwein, Haustier, Hirten, Domestikation, Lama]
+  kurz: Ein lebender Vorrat, der sich vermehrt, selbst läuft und Gras in Milch, Wolle und Kraft verwandelt.
+  materialien: [Schaf, Ziege, Rind, Schwein]
+  problem: >-
+    Jagdwild wird selten, wo viele Menschen dauerhaft leben. Fleisch verdirbt rasch, und Gras kann
+    der menschliche Magen nicht verdauen.
+  funktion: >-
+    Wiederkäuer tragen Mikroben im Pansen, die Zellulose aufschließen. So machen sie aus Steppe
+    Nahrung. Hält man junge Böcke knapp und lässt Muttertiere leben, wächst die Herde trotz
+    Schlachtung.
+  herstellung: >-
+    Zuerst wurde wohl nur gezielter gejagt, dann wurden Herden gelenkt, schließlich Tiere im Dorf
+    gehalten. Über Generationen wurden sie zahmer und kleiner.
+  wirkung: >-
+    Tiere liefern bald mehr als Fleisch: Milch, Wolle, Dung, Zugkraft. Doch die Nähe zu ihnen brachte
+    auch Krankheiten, und Herden veränderten ganze Landschaften.
+  besonders: >-
+    Auf Zypern gab es keine wilden Rinder oder Ziegen. Siedler brachten sie vor über 10 000 Jahren
+    mit dem Boot dorthin.
+  debatte: >-
+    Ob Rinder in Nordafrika eigenständig domestiziert wurden, ist umstritten. Das Erbgut spricht
+    eher für eine Ankunft aus Westasien mit späterer Kreuzung.
+  stationen:
+    - jahr: -8500
+      art: erfindung
+      ort: Zagros und Südostanatolien
+      region: westasien
+      lat: 37.5
+      lon: 41.0
+      text: Ziegen, Schafe, Schweine und Rinder werden innerhalb weniger Jahrhunderte zu Haustieren.
+    - jahr: -5000
+      art: erfindung
+      ort: Hochanden, Peru
+      region: suedamerika
+      lat: -11.2
+      lon: -75.9
+      text: Aus Guanako und Vikunja werden Lama und Alpaka.
+  links:
+    - von: hund
+      typ: plausibel
+      text: Der Hund zeigte, dass Tiere mit Menschen leben können, und half später beim Hüten.
+    - von: ackerbau
+      typ: historisch
+      text: Felder liefern Stroh und Dung schließt den Kreislauf. Beide wuchsen im selben Raum zusammen.
+  quellen: [zeder-2008, larson-2014, evershed-2008]
+
+- id: lehmziegel
+  epoche: saat
+  kategorie: bauen
+  art: erfindung
+  gewicht: 2
+  jahr: -8300
+  genauigkeit: circa
+  name: Lehmziegel
+  auch: [Adobe, Ziegel, Haus, Jericho, Çatalhöyük, Backstein]
+  kurz: Erde, Wasser, Stroh und Sonne. Gleich große Steine zum Selbermachen, und Häuser bekommen Ecken.
+  materialien: [Lehm, Sand, Stroh, Wasser]
+  problem: >-
+    In den Ebenen großer Flüsse fehlen Holz und Stein. Trotzdem sollen Häuser entstehen, die Hitze
+    und Kälte abhalten und länger stehen als ein Zelt.
+  funktion: >-
+    Lehm klebt, reißt aber beim Trocknen. Stroh hält ihn zusammen wie Stahl den Beton. Dicke Wände
+    speichern die Wärme des Tages und geben sie nachts ab.
+  herstellung: >-
+    Lehm mit Stroh und Wasser stampfen, in Form streichen, stürzen und einige Tage in der Sonne
+    trocknen. Frühe Ziegel wurden von Hand geformt, der Holzrahmen kam später.
+  wirkung: >-
+    Gleiche Bausteine machen Bauen planbar. Rechteckige Räume lassen sich anbauen, teilen und
+    vererben. Aus Dörfern werden Städte.
+  besonders: >-
+    In Çatalhöyük standen die Häuser Wand an Wand ohne Straßen. Man ging über die Dächer und stieg
+    durch eine Luke hinunter.
+  stationen:
+    - jahr: -8300
+      art: erfindung
+      ort: Jericho, Westjordanland
+      region: westasien
+      lat: 31.87
+      lon: 35.44
+      text: Handgeformte, an der Sonne getrocknete Ziegel in einer der ältesten Siedlungen der Welt.
+    - jahr: -7100
+      art: verbreitung
+      ort: Çatalhöyük, Türkei
+      region: westasien
+      lat: 37.67
+      lon: 32.83
+      text: Tausende Menschen in dicht aneinandergebauten Ziegelhäusern.
+    - jahr: -2600
+      art: weiterentwicklung
+      ort: Harappa und Mohenjo-Daro, Pakistan
+      region: suedasien
+      lat: 27.33
+      lon: 68.14
+      text: Gebrannte Ziegel im festen Seitenverhältnis 1 zu 2 zu 4 für ganze Städte.
+  links:
+    - von: speicher
+      typ: historisch
+      text: Stampflehmwände in Dhra’ sind älter als geformte Ziegel in derselben Region.
+    - von: ackerbau
+      typ: technisch
+      text: Stroh fällt als Abfall der Getreideernte an und verhindert Risse.
+  quellen: [love-2012, unesco-jericho, unesco-catalhoeyuek]
+
+- id: kalkputz
+  epoche: saat
+  kategorie: material
+  art: erfindung
+  gewicht: 1
+  jahr: -8200
+  genauigkeit: circa
+  name: Kalkputz
+  auch: [Gebrannter Kalk, Mörtel, Estrich, Gipsputz, Ain Ghazal]
+  kurz: Stein, der im Feuer zu Pulver zerfällt und an der Luft wieder zu Stein wird.
+  materialien: [Kalkstein, Wasser, Brennholz, Schilf]
+  problem: >-
+    Lehmböden stauben und weichen auf. Ein heller, harter, abwaschbarer Boden hält Ungeziefer und
+    Feuchtigkeit fern.
+  funktion: >-
+    Ab etwa 850 Grad gibt Kalkstein Kohlendioxid ab und wird zu Branntkalk. Mit Wasser entsteht
+    Kalkbrei. An der Luft nimmt er Kohlendioxid wieder auf und erhärtet erneut zu Kalkstein.
+  herstellung: >-
+    Kalkbrocken in einer Grube tagelang mit viel Holz glühen, mit Wasser löschen, den heißen Brei
+    ruhen lassen, auftragen und mit einem Stein polieren.
+  wirkung: >-
+    Kalkbrennen ist die erste chemische Umwandlung in großem Maßstab, lange vor dem Metall. Aus
+    diesem Wissen entstehen später Mörtel, römischer Beton und Zement.
+  besonders: >-
+    Für einen einzigen Hausboden waren Hunderte Kilogramm Kalk und ein Vielfaches an Holz nötig.
+    Manche Forschende sehen darin eine Ursache für die Abholzung um frühe Dörfer.
+  stationen:
+    - jahr: -8200
+      art: erfindung
+      ort: Levante und Anatolien
+      region: westasien
+      lat: 31.99
+      lon: 35.98
+      text: Polierte Kalkböden und lebensgroße Figuren, etwa in Ain Ghazal in Jordanien.
+  links:
+    - von: keramik
+      typ: parallel
+      text: Beide verlangen gelenktes, langes Brennen. In der Levante kam der Kalk vor dem Topf.
+    - von: feuer-machen
+      typ: technisch
+      text: Das Brennen von Kalk braucht tagelang Temperaturen über 800 Grad.
+  quellen: [kingery-1988, grissom-2000]
+
+- id: reis
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: -7400
+  genauigkeit: circa
+  name: Reisanbau
+  auch: [Reis, Nassreis, Shangshan, Jangtse, Paddy]
+  kurz: Am unteren Jangtse wurde aus einem Sumpfgras die Nahrung, von der heute die halbe Menschheit lebt.
+  materialien: [Wildreis, Wasser, Schlamm, Holzspaten]
+  problem: >-
+    Wildreis wächst in Sümpfen, reift ungleichmäßig und verliert seine Körner beim Berühren. Doch er
+    wächst dort, wo kein anderes Getreide steht.
+  funktion: >-
+    Reis verträgt nasse Füße: Er leitet Luft durch Halm und Wurzel. Steht das Feld unter Wasser,
+    ersticken Unkräuter, und Mikroben liefern Stickstoff. Darum bringt dieselbe Fläche jedes Jahr
+    Ernte.
+  herstellung: >-
+    Kleine Felder mit Dämmen umgeben, fluten, Setzlinge pflanzen, vor der Reife trockenlegen. Das
+    gelingt nur, wenn sich Nachbarn über das Wasser einigen.
+  wirkung: >-
+    Reisfelder ernähren sehr viele Menschen auf wenig Land und verlangen gemeinsame Wasserwirtschaft.
+    Afrikanische Bauern am Niger domestizierten später eine eigene Reisart.
+  besonders: >-
+    Datiert wurde nicht der Reis selbst, sondern winzige Glaskörper in seinen Blättern, sogenannte
+    Phytolithen. Sie enthalten eingeschlossenen Kohlenstoff.
+  debatte: >-
+    Ab wann der Reis als domestiziert gilt, hängt vom Merkmal ab. Um 7400 v. Chr. wurde er genutzt und
+    veränderte sich bereits. Nicht ausfallende Körner überwiegen erst Jahrtausende später.
+  stationen:
+    - jahr: -7400
+      art: erfindung
+      ort: Shangshan, unterer Jangtse, China
+      region: ostasien
+      lat: 29.46
+      lon: 119.97
+      text: Reisreste mit ersten Domestikationsmerkmalen, direkt datiert auf ein Alter von rund 9400 Jahren.
+    - jahr: -4600
+      art: weiterentwicklung
+      ort: Tianluoshan, China
+      region: ostasien
+      lat: 30.02
+      lon: 121.38
+      text: Der Anteil nicht ausfallender Ähren steigt über Jahrhunderte an.
+  links:
+    - von: ackerbau
+      typ: parallel
+      text: Reis und Weizen wurden unabhängig voneinander domestiziert, Tausende Kilometer entfernt.
+  quellen: [zuo-2017, zheng-2016, fuller-2009]
+
+- id: mais
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: -6700
+  genauigkeit: circa
+  name: Mais
+  auch: [Teosinte, Milpa, Mexiko, Bohnen, Kürbis]
+  kurz: Aus einem Gras mit einem Dutzend steinharter Körner formten Menschen in Mexiko den Kolben.
+  materialien: [Teosinte, Kalkwasser, Reibstein]
+  problem: >-
+    Das Wildgras Teosinte trägt nur fünf bis zwölf Körner, jedes in einer Hülle, die Zähne ausbeißt.
+    Dass jemand darin Nahrung sah, gehört zu den großen Leistungen der Pflanzenzucht.
+  funktion: >-
+    Wenige Veränderungen im Erbgut genügten für große Wirkung: Eine legt das Korn frei, eine andere
+    lässt statt vieler Seitentriebe einen kräftigen Stängel wachsen. Wer immer die besten Körner
+    wieder aussät, verstärkt das.
+  herstellung: >-
+    Angebaut wird Mais traditionell in der Milpa, gemeinsam mit Bohnen und Kürbis. Der Mais stützt
+    die Bohne, die Bohne liefert Stickstoff, der Kürbis beschattet den Boden.
+  wirkung: >-
+    Mais trug die Kulturen Mittel- und Nordamerikas und erreichte Südamerika früh. Heute wird weltweit
+    mehr Mais geerntet als jede andere Getreideart.
+  besonders: >-
+    Kocht man Mais mit Kalk oder Asche, wird das Vitamin Niacin verfügbar. In Europa übernahm man das
+    Korn ohne das Rezept, und die Mangelkrankheit Pellagra breitete sich aus.
+  stationen:
+    - jahr: -6700
+      art: erfindung
+      ort: Xihuatoxtla, Balsas-Tal, Mexiko
+      region: mesoamerika
+      lat: 18.35
+      lon: -99.75
+      text: Stärkekörner und Pflanzensteinchen von Mais an Reibsteinen, rund 8700 Jahre alt.
+  links:
+    - von: ackerbau
+      typ: parallel
+      text: Unabhängig entstanden, ohne jeden Kontakt zu Asien.
+    - von: reibstein
+      typ: technisch
+      text: Der älteste Mais wurde auf Reibsteinen nachgewiesen.
+  quellen: [piperno-2009, matsuoka-2002]
+
+- id: kartoffel
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: -6000
+  genauigkeit: circa
+  umstritten: true
+  name: Kartoffel
+  auch: [Chuño, Anden, Titicaca, Knolle, Gefriertrocknung]
+  kurz: In den Anden wurde aus einer bitteren, giftigen Knolle ein Grundnahrungsmittel, samt Gefriertrocknung.
+  materialien: [Wildkartoffel, Grabstock, Frost]
+  problem: >-
+    Auf 4000 Metern Höhe wächst kaum Getreide, Nachtfröste sind häufig. Die wilden Knollen dort
+    enthalten giftige Bitterstoffe.
+  funktion: >-
+    Die Nahrung liegt geschützt unter der Erde und übersteht Frost. Für Chuño gefrieren Kartoffeln
+    nachts, werden tags in der Sonne zertreten und getrocknet. Das entzieht Wasser und Gift und
+    macht sie jahrelang haltbar.
+  herstellung: >-
+    Man pflanzt Knollen statt Samen, also Klone der Mutterpflanze. Andenbauern hielten Tausende Sorten
+    für verschiedene Höhenlagen nebeneinander.
+  wirkung: >-
+    Kartoffeln trugen die Andenreiche. Nach 1550 kamen sie nach Europa, wo sie Hungersnöte milderten.
+    Der Anbau weniger Sorten führte in Irland 1845 aber selbst in eine Katastrophe.
+  besonders: >-
+    Eine Erbgutstudie führt alle Kultursorten auf einen einzigen Ursprung im heutigen Südperu zurück.
+  debatte: >-
+    Aus genetischen Daten wird eine Domestikation vor etwa 7000 bis 10 000 Jahren geschlossen. Direkte
+    Funde bearbeiteter Knollen vom Titicacasee sind rund 5000 Jahre alt.
+  stationen:
+    - jahr: -6000
+      art: erfindung
+      ort: Südliches Peru
+      region: suedamerika
+      lat: -15.0
+      lon: -71.0
+      umstritten: true
+      text: Genetisch erschlossener Ursprung der Kulturkartoffel.
+    - jahr: -3400
+      art: verbreitung
+      ort: Jiskairumoko, Titicacasee, Peru
+      region: suedamerika
+      lat: -16.1
+      lon: -69.6
+      text: Kartoffelstärke an Mahlsteinen.
+  links:
+    - von: ackerbau
+      typ: parallel
+      text: Eigenständige Domestikation in den Anden.
+  quellen: [spooner-2005, rumold-2016]
+
+- id: kuk
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: -5000
+  genauigkeit: circa
+  name: Gartenbau von Kuk
+  auch: [Neuguinea, Banane, Taro, Papua-Neuguinea, Drainage]
+  kurz: Im Hochland Neuguineas legten Menschen Beete und Entwässerungsgräben an und züchteten Bananen und Taro.
+  materialien: [Taro, Banane, Yams, Grabstock]
+  problem: >-
+    Sumpfiger Boden im Hochland ist fruchtbar, aber zu nass. Knollen verfaulen, wenn das Wasser nicht
+    abfließt.
+  funktion: >-
+    Kleine Hügel heben die Pflanzen über das Grundwasser, Gräben leiten es ab. So lassen sich auf
+    engem Raum Pflanzen mit unterschiedlichem Wasserbedarf nebeneinander ziehen.
+  herstellung: >-
+    Mit Holzspaten wurden Hügel aufgeworfen und später gerade Gräben gezogen. Bananen vermehrt man
+    durch Schösslinge, Taro durch Stecklinge, nicht durch Samen.
+  wirkung: >-
+    Kuk gehört zu den unabhängigen Ursprüngen der Landwirtschaft. Banane und vermutlich auch
+    Zuckerrohr stammen aus dieser Weltregion und eroberten später den Globus.
+  besonders: >-
+    Obwohl die Menschen hier sehr früh Pflanzen anbauten, entstanden weder Städte noch Könige.
+    Ackerbau führt nicht zwangsläufig zu Staaten.
+  debatte: >-
+    Spuren aus der Zeit um 8000 v. Chr. könnten Anbau oder auch nur Sammeln bedeuten. Sicher ist
+    der Anbau auf Hügelbeeten ab etwa 5000 bis 4500 v. Chr.
+  stationen:
+    - jahr: -5000
+      art: erfindung
+      ort: Kuk, Papua-Neuguinea
+      region: ozeanien
+      lat: -5.78
+      lon: 144.33
+      text: Hügelbeete, später Entwässerungsgräben für Taro, Yams und Banane.
+  links:
+    - von: ackerbau
+      typ: parallel
+      text: Eigenständig entstanden, ohne Getreide und ohne Vieh.
+  quellen: [denham-2003, unesco-kuk]
+
+- id: bohrer
+  epoche: saat
+  kategorie: werkzeug
+  art: erfindung
+  gewicht: 1
+  jahr: -7000
+  genauigkeit: circa
+  name: Bogenbohrer
+  auch: [Drillbohrer, Zahnbohrer, Mehrgarh, Zahnmedizin, Perlenbohren]
+  kurz: Eine Schnur verwandelt Hin und Her in Drehung. In Mehrgarh bohrte man damit Perlen und sogar Zähne.
+  materialien: [Feuersteinspitze, Holzstab, Bogen, Schnur]
+  problem: >-
+    Harte Steine wie Karneol lassen sich mit der Hand kaum durchbohren. Drehen zwischen den
+    Handflächen ist langsam und ermüdend.
+  funktion: >-
+    Die Bogensehne umschlingt den Stab. Zieht man den Bogen vor und zurück, dreht sich der Bohrer
+    schnell in wechselnder Richtung, während die andere Hand Druck gibt. Feiner Sand kann das
+    Schleifen übernehmen.
+  herstellung: >-
+    Eine winzige Feuersteinspitze wird in einen Holzstab gesetzt, oben dreht er sich in einem
+    Handstück. Bogen und Schnur sind dieselben wie bei der Jagd, nur kleiner.
+  wirkung: >-
+    Der Bogenbohrer ist eine der frühesten Maschinen, die eine Bewegungsart in eine andere umwandelt.
+    Er diente zum Feuermachen, Schmuckmachen und Tischlern und blieb bis ins 20. Jahrhundert üblich.
+  besonders: >-
+    Elf Backenzähne aus Mehrgarh wurden am lebenden Menschen angebohrt. Abgekaute Ränder zeigen, dass
+    die Patienten danach noch lange damit kauten.
+  stationen:
+    - jahr: -7000
+      art: erfindung
+      ort: Mehrgarh, Pakistan
+      region: suedasien
+      lat: 29.38
+      lon: 67.62
+      text: Bohrlöcher in Zähnen von neun Erwachsenen, 7500 bis 9000 Jahre alt.
+  links:
+    - von: bogen
+      typ: plausibel
+      text: Das Gerät nutzt Bogen und Sehne für einen neuen Zweck.
+    - von: schnur
+      typ: technisch
+      text: Die umschlungene Schnur überträgt die Bewegung.
+  quellen: [coppa-2006, stocks-2022]
+
+- id: siegel
+  epoche: saat
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: -6200
+  genauigkeit: circa
+  name: Siegel und Zählmarken
+  auch: [Stempelsiegel, Token, Tonmarken, Verwaltung, Sabi Abyad]
+  kurz: Ein Abdruck in feuchtem Ton sagt, wem etwas gehört, auch wenn der Besitzer fort ist.
+  materialien: [Stein, Ton, Schnur]
+  problem: >-
+    Wenn viele Familien Vorräte im selben Speicher lagern, wird Vertrauen allein zu wenig. Wer hat
+    das Gefäß zuletzt geöffnet?
+  funktion: >-
+    Ein Klumpen Ton über dem Knoten wird mit einem geschnitzten Stein gestempelt. Wer öffnet, muss
+    das Siegel zerbrechen. Kleine Tonmarken stehen daneben für Mengen: eine Kugel für ein Maß Korn.
+  herstellung: >-
+    Muster in weichen Stein ritzen, Siegel an einer Schnur um den Hals tragen, bei Bedarf in feuchten
+    Ton drücken. Jedes Muster kennt die Gemeinschaft.
+  wirkung: >-
+    Eigentum und Schulden werden überprüfbar, ohne dass man sich kennt. Aus Tonmarken, Hüllen und
+    Abdrücken entsteht Jahrtausende später in Uruk die Schrift.
+  besonders: >-
+    Das „verbrannte Dorf“ von Sabi Abyad in Syrien ging um 6000 v. Chr. in Flammen auf. Das Feuer
+    brannte den Ton und bewahrte so Hunderte Siegelabdrücke.
+  debatte: >-
+    Dass Tonmarken der direkte Ursprung der Keilschrift sind, gilt in dieser Einfachheit als
+    überholt. Als Teil der Vorgeschichte sind sie anerkannt.
+  stationen:
+    - jahr: -6200
+      art: erfindung
+      ort: Tell Sabi Abyad, Syrien
+      region: westasien
+      lat: 36.5
+      lon: 39.09
+      text: Etwa 300 Tonverschlüsse mit Siegelabdrücken aus Vorratsräumen.
+    - jahr: -2600
+      art: weiterentwicklung
+      ort: Mohenjo-Daro, Pakistan
+      region: suedasien
+      lat: 27.33
+      lon: 68.14
+      text: Quadratische Stempelsiegel mit Tieren und bis heute unentzifferten Zeichen.
+  links:
+    - von: speicher
+      typ: historisch
+      text: Die frühesten Siegelungen verschlossen Vorratsräume und Gefäße.
+    - von: kerbstock
+      typ: plausibel
+      text: Beide halten Mengen fest. Eine direkte Linie ist nicht nachgewiesen.
+    - von: keramik
+      typ: technisch
+      text: Das Formen von Ton war Voraussetzung für Verschlüsse und Marken.
+  quellen: [akkermans-1996, akkermans-2004, schmandt-besserat-1991]
+
+- id: webstuhl
+  epoche: saat
+  kategorie: textil
+  art: erfindung
+  gewicht: 3
+  jahr: -6500
+  genauigkeit: circa
+  umstritten: true
+  name: Webstuhl
+  auch: [Weben, Stoff, Leinen, Kette, Schuss, Gewichtswebstuhl]
+  kurz: Zwei Fadenscharen kreuzen sich nach einer Regel. Ein Webstuhl ist die erste Maschine, die ein Muster ausführt.
+  materialien: [Holzrahmen, Webgewichte, Leinen, Wolle, Baumwolle]
+  problem: >-
+    Flechten und Knüpfen ergeben Netze und Matten, aber keine großen, weichen, dichten Tücher. Dafür
+    müssen Tausende Fäden gleichmäßig verkreuzt werden.
+  funktion: >-
+    Die Kettfäden sind gespannt. Ein Stab mit Schlaufen, der Litzenstab, hebt jeden zweiten Faden auf
+    einmal an. Durch die Öffnung läuft der Schussfaden. Dann wechselt das Fach, und der nächste
+    Schuss kreuzt andersherum.
+  herstellung: >-
+    Beim Gewichtswebstuhl hängt die Kette senkrecht an einem Balken, Tongewichte spannen sie. Beim
+    liegenden Webstuhl wird sie zwischen zwei Balken am Boden gestreckt. Andine Weberinnen spannen
+    sie mit einem Gurt am eigenen Rücken.
+  wirkung: >-
+    Stoff wird Kleidung, Segel, Sack und Währung. Der Gedanke, jeden Faden gesteuert zu heben oder zu
+    senken, führt 1804 zum Lochkartenwebstuhl und von dort zur Rechenmaschine.
+  besonders: >-
+    Ein einfaches Gewebe kennt nur zwei Zustände: Faden oben oder Faden unten. Jede Weberin arbeitet
+    also binär.
+  debatte: >-
+    Holzrahmen vergehen. Abdrücke von Geweben sind über 8000 Jahre alt, Webgewichte ab dem
+    6. Jahrtausend v. Chr. gesichert. Noch ältere Abdrücke aus Pavlov in Tschechien stammen von
+    geflochtenen oder zwirngebundenen Stoffen.
+  stationen:
+    - jahr: -6500
+      art: erfindung
+      ort: Çatalhöyük, Türkei
+      region: westasien
+      lat: 37.67
+      lon: 32.83
+      text: Fein gewebte Stoffe aus Pflanzenbast, verkohlt erhalten.
+    - jahr: -5500
+      art: weiterentwicklung
+      ort: Theißebene, Ungarn
+      region: europa
+      lat: 47.0
+      lon: 20.3
+      text: Reihen von Webgewichten in Häusern belegen senkrechte Webstühle.
+    - jahr: -2500
+      art: erfindung
+      ort: Huaca Prieta, Peru
+      region: suedamerika
+      lat: -7.92
+      lon: -79.31
+      text: Baumwolltextilien mit eingearbeiteten Tierbildern, zunächst ohne Litzenstab gefertigt.
+  links:
+    - von: spindel
+      typ: technisch
+      text: Ein Tuch verschlingt Kilometer gleichmäßig gesponnenen Garns.
+    - von: schnur
+      typ: technisch
+      text: Kettfäden müssen Spannung aushalten, ohne zu reißen.
+  quellen: [barber-1991, adovasio-1996, rast-eicher-2021]
+  labor: weben
+
+- id: toepferofen
+  epoche: saat
+  kategorie: energie
+  art: erfindung
+  gewicht: 2
+  jahr: -6200
+  genauigkeit: circa
+  name: Zweikammerofen
+  auch: [Töpferofen, Brennofen, Ofen, Yarim Tepe, Hassuna]
+  kurz: Feuer unten, Ware oben. Die getrennte Kammer hebt die Temperatur über tausend Grad und ebnet den Weg zum Metall.
+  materialien: [Lehm, Holz, gelochte Tenne]
+  problem: >-
+    Im offenen Feuer schwankt die Hitze, Flammen schwärzen die Töpfe und viele zerspringen. Mehr als
+    etwa 900 Grad sind kaum zu halten.
+  funktion: >-
+    Ein gelochter Boden trennt Feuerraum und Brennraum. Heiße Gase steigen durch die Löcher, die
+    Wände strahlen Wärme zurück. Weniger Verlust bedeutet höhere Temperatur mit weniger Holz. Über
+    die Luftzufuhr bestimmt man, ob Oxide entstehen oder verschwinden.
+  herstellung: >-
+    Kuppel und Tenne aus Lehm aufbauen, die Ware stapeln, langsam aufheizen, viele Stunden halten und
+    ebenso langsam abkühlen lassen.
+  wirkung: >-
+    Mit dem Ofen wird Hitze zum Werkzeug, das sich einstellen lässt. Wer die Luft drosseln und die
+    Temperatur steigern kann, besitzt fast alles, was die Kupferverhüttung verlangt.
+  besonders: >-
+    In Yarim Tepe im Nordirak standen Dutzende solcher Öfen. Töpfern war hier bereits ein
+    spezialisiertes Handwerk.
+  stationen:
+    - jahr: -6200
+      art: erfindung
+      ort: Yarim Tepe, Irak
+      region: westasien
+      lat: 36.32
+      lon: 42.37
+      text: Frühe zweistöckige Brennöfen der Hassuna-Kultur.
+    - jahr: -5000
+      art: erfindung
+      ort: Nordchina
+      region: ostasien
+      lat: 34.27
+      lon: 109.05
+      text: Liegende und stehende Öfen der Yangshao-Kultur, etwa in Banpo.
+  links:
+    - von: keramik
+      typ: historisch
+      text: Der Ofen löst das offene Feuer ab, in dem zuvor jahrtausendelang gebrannt wurde.
+    - von: kalkputz
+      typ: plausibel
+      text: Kalkbrennen gab Erfahrung mit langen, heißen Bränden.
+  quellen: [merpert-1987, petrova-2012]
+  labor: ofen
+
+- id: bewaesserung
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 3
+  jahr: -6000
+  genauigkeit: circa
+  name: Bewässerung
+  auch: [Kanal, Irrigation, Choga Mami, Mesopotamien, Versalzung, Graben]
+  kurz: Ein Graben vom Fluss zum Feld macht aus Wüste Garten. Er verlangt Gefälle, Absprache und Entwässerung.
+  materialien: [Erde, Schilf, Holzspaten, Wasser]
+  problem: >-
+    Im Süden Mesopotamiens fallen kaum 200 Millimeter Regen im Jahr. Die Flüsse führen genug Wasser,
+    aber sie steigen im Frühjahr, wenn das Korn reift, und fehlen im Herbst zur Aussaat.
+  funktion: >-
+    Wasser fließt von selbst, sobald der Kanal sanft fällt. Zu wenig Gefälle lässt Schlamm absinken,
+    zu viel reißt die Ufer fort. Auf dem Feld verdunstet Wasser und lässt Salz zurück, wenn es nicht
+    ausgespült wird.
+  herstellung: >-
+    Entlang der Höhenlinie graben, Aushub als Damm nutzen, Durchlässe mit Schilf und Lehm öffnen und
+    schließen, jedes Jahr Schlamm ausheben.
+  wirkung: >-
+    Erträge stiegen und wurden verlässlich, Städte wurden möglich. Kanäle zwingen zur Zusammenarbeit
+    und geben denen Macht, die über das Wasser bestimmen. Versalzung senkte über Jahrhunderte die
+    Ernten.
+  besonders: >-
+    Auch im Tal von Zaña in Peru gruben Menschen vor über 5000 Jahren Bewässerungskanäle, ohne jeden
+    Kontakt zu Mesopotamien.
+  debatte: >-
+    Dass große Kanäle mächtige Staaten erst hervorbrachten, wurde lange vermutet. Heute sieht man oft
+    die umgekehrte Reihenfolge: Dörfer verwalteten ihr Wasser lange selbst.
+  stationen:
+    - jahr: -6000
+      art: erfindung
+      ort: Choga Mami, Irak
+      region: westasien
+      lat: 33.88
+      lon: 45.45
+      text: Gräben am Rand der Ebene, unter den ältesten bekannten Bewässerungskanälen.
+    - jahr: -3400
+      art: erfindung
+      ort: Zaña-Tal, Peru
+      region: suedamerika
+      lat: -6.95
+      lon: -79.35
+      text: Kleine Kanäle auf den Andenausläufern, unabhängig entstanden.
+  links:
+    - von: ackerbau
+      typ: technisch
+      text: Bewässerung erweitert den Feldbau auf Gebiete ohne ausreichenden Regen.
+  quellen: [oates-1972, dillehay-2005]
+  labor: bewaesserung
+
+- id: kaese
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 1
+  jahr: -5500
+  genauigkeit: circa
+  name: Käse
+  auch: [Milch, Joghurt, Laktose, Sieb, Käserei]
+  kurz: Durchlöcherte Tonscherben aus Polen entpuppten sich als Käsesiebe. Haltbare Milch für Menschen, die keine Milch vertrugen.
+  materialien: [Milch, Lab, Tonsieb, Salz]
+  problem: >-
+    Milch ist nahrhaft, verdirbt aber in Stunden. Zudem konnten Erwachsene der Jungsteinzeit
+    Milchzucker kaum verdauen.
+  funktion: >-
+    Säure oder Lab lässt Milcheiweiß gerinnen. Die Molke läuft ab und nimmt den größten Teil des
+    Milchzuckers mit. Zurück bleibt eine feste, haltbare, gut verträgliche Masse.
+  herstellung: >-
+    Milch säuern oder mit Lab aus dem Kälbermagen versetzen, den Bruch in ein Sieb schöpfen, pressen
+    und trocknen oder salzen.
+  wirkung: >-
+    Käse machte aus täglicher Milch einen Vorrat für den Winter. In milchtrinkenden Gruppen verbreitete
+    sich später eine Genvariante, die Milchzucker lebenslang verdaulich macht: Kultur verändert
+    Biologie.
+  besonders: >-
+    Der Nachweis gelang 2012 über Milchfette, die in den Poren der Siebscherben steckten. Gefunden
+    waren sie schon Jahrzehnte vorher.
+  stationen:
+    - jahr: -6500
+      art: entdeckung
+      ort: Nordwestanatolien, Türkei
+      region: westasien
+      lat: 40.3
+      lon: 28.3
+      text: Milchfette in Kochtöpfen, der älteste chemische Nachweis verarbeiteter Milch.
+    - jahr: -5500
+      art: erfindung
+      ort: Kujawien, Polen
+      region: europa
+      lat: 52.6
+      lon: 18.8
+      text: Siebgefäße mit Resten von Milchfett.
+  links:
+    - von: viehhaltung
+      typ: technisch
+      text: Käse setzt gemolkene Tiere voraus.
+    - von: keramik
+      typ: technisch
+      text: Sieb und Topf bestehen aus gebranntem Ton.
+    - von: fermentation
+      typ: technisch
+      text: Milchsäurebakterien säuern die Milch.
+  quellen: [salque-2012, evershed-2008]
+
+- id: brunnen
+  epoche: saat
+  kategorie: bauen
+  art: erfindung
+  gewicht: 1
+  jahr: -5200
+  genauigkeit: circa
+  name: Blockbau-Brunnen
+  auch: [Brunnen, Zimmermann, Eiche, Altscherbitz, Zapfenverbindung, Holzbau]
+  kurz: Die ersten Bauern Mitteleuropas zimmerten Eichenkästen sieben Meter tief in die Erde, mit Steinbeilen und Verzapfungen.
+  materialien: [Eichenholz, Steindechsel, Bastseil]
+  problem: >-
+    Flusswasser ist weit, trüb und im Sommer knapp. Grundwasser ist sauber, doch ein tiefer Schacht
+    stürzt ohne Verschalung ein.
+  funktion: >-
+    Ein Kasten aus waagerechten Balken hält dem Erddruck stand, weil sich die Seiten an den Ecken
+    gegenseitig stützen. Grundwasser dringt durch die Fugen und bleibt im Schacht kühl.
+  herstellung: >-
+    Dicke Eichen fällen, mit Keilen spalten, Bohlen glätten, an den Ecken verkämmen. Am Boden saßen
+    Balken mit verkeilten Zapfen, eine Verbindung, die man früher Metallwerkzeugen zuschrieb.
+  wirkung: >-
+    Sauberes Wasser im Dorf macht unabhängig vom Fluss. Zugleich belegen die Brunnen, dass die
+    Jungsteinzeit eine hoch entwickelte Zimmermannskunst besaß.
+  besonders: >-
+    Anhand der Jahresringe ließen sich 151 Eichenhölzer datieren, der jüngste Ring wuchs 5098 v. Chr.
+    Es sind die ältesten bekannten Holzbauten mit gezimmerten Verbindungen.
+  stationen:
+    - jahr: -5200
+      art: erfindung
+      ort: Altscherbitz und Umgebung, Sachsen
+      region: europa
+      lat: 51.42
+      lon: 12.2
+      text: Vier Brunnen der Bandkeramik mit verzapften und verkämmten Eichenbalken.
+  links:
+    - von: steinbeil
+      typ: technisch
+      text: Jeder Balken wurde mit geschliffenen Steindechseln zugerichtet.
+    - von: holzbau
+      typ: plausibel
+      text: Kerbverbindungen sind sehr alt, eine durchgehende Überlieferung ist nicht belegt.
+  quellen: [tegel-2012, mathieu-1997]
