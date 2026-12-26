@@ -99,8 +99,12 @@
   border: 1px solid var(--linie);
   background: var(--bg);
   color: var(--fg);
-  font: inherit;
   font-size: var(--g-1);
+}
+@media (pointer: coarse) {
+  .legende select {
+    font-size: max(1rem, 16px);
+  }
 }
 
 /* Zeitstreifen ---------------------------------------------------------------------------------------- */

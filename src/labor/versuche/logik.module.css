@@ -57,6 +57,5 @@
   border-radius: 0;
   background: var(--feld);
   color: var(--fg);
-  font: inherit;
   font-size: var(--g0);
 }

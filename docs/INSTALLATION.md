@@ -6,6 +6,8 @@
   können das nicht.
 - Für die Browsertests zusätzlich ein Chromium, das Playwright selbst lädt (siehe unten).
 - Keine Zugangsdaten, keine Umgebungsvariablen, kein Dienst im Hintergrund.
+- Zum Benutzen ein Browser mit WebGL 2: Chrome oder Edge ab 111, Firefox ab 121, Safari ab 16.4. Die Untergrenze folgt
+  aus den verwendeten Funktionen; tatsächlich getestet ist nur Chromium ([Einschränkungen](EINSCHRAENKUNGEN.md)).
 
 ## Einrichten
 

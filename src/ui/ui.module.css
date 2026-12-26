@@ -223,6 +223,7 @@
   background: var(--feld);
   border: 1px solid var(--linie);
   border-radius: 0;
+  appearance: none;
 }
 .feld::placeholder {
   color: var(--fg-2);

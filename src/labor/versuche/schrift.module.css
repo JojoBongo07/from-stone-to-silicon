@@ -64,7 +64,6 @@
   border-radius: 0;
   background: var(--feld);
   color: var(--fg);
-  font: inherit;
   font-size: var(--g2);
   font-variant-numeric: tabular-nums;
 }

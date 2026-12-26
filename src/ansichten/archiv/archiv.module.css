@@ -21,7 +21,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--a2) var(--a3);
+  gap: var(--a2);
   padding: var(--a3) clamp(var(--a4), 2.2vw, var(--a6));
   border-block: 1px solid var(--linie);
 }
@@ -54,6 +54,9 @@
   min-height: 3rem;
   padding: var(--a2) clamp(var(--a4), 2.2vw, var(--a6)) 0;
   color: var(--fg-2);
+}
+.stand > :last-child {
+  margin-left: auto;
 }
 .leer {
   padding: var(--a7) clamp(var(--a4), 2.2vw, var(--a6));
@@ -197,15 +200,10 @@
   }
   .leiste {
     position: static;
-    gap: var(--a2);
   }
-  /* Liste oder Schubladen neben die Suche, damit die Auswahlfelder ihre Zeile für sich haben */
   .suchfeld {
-    flex: 1 1 9rem;
+    flex: 1 1 100%;
     max-width: none;
-  }
-  .leiste > :not(.suchfeld, :last-child) {
-    order: 1;
   }
   .epochenwahl {
     flex: 1 1 100%;
@@ -221,6 +219,8 @@
   }
   .leiste label:not(.suchfeld) select {
     width: 100%;
+    max-width: none;
+    padding-left: var(--a2);
   }
   .liste a {
     grid-template-columns: 5rem minmax(0, 1fr);

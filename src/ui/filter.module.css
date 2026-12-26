@@ -34,7 +34,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--a2);
-  width: 2.5rem;
+  width: 2.25rem;
   height: 2.75rem;
   color: var(--fg-2);
 }
@@ -60,11 +60,10 @@
 .auswahl select {
   height: 2.75rem;
   max-width: 10.5rem;
-  padding-inline: var(--a3) var(--a6);
+  padding-inline: var(--a3) var(--a1);
   border: 1px solid var(--linie);
   border-radius: 0;
   background-color: var(--feld);
   color: var(--fg);
-  font: inherit;
   text-overflow: ellipsis;
 }

@@ -66,19 +66,10 @@ export function Bestand() {
             placeholder={t.suche}
           />
         </label>
-        <Epochenwahl filter={filter} onFilter={setze} className={s.epochenwahl} />
-        <Kategorienwahl filter={filter} onFilter={setze} className={s.kategorienwahl} />
         <Regionenwahl filter={filter} onFilter={setze} />
         <Artenwahl filter={filter} onFilter={setze} />
-        <Segmente
-          label={t.ansicht}
-          wert={modus}
-          onWahl={(m) => setze(filter, m)}
-          optionen={[
-            { wert: 'liste', name: <Icon name="liste" title={t.liste} /> },
-            { wert: 'schubladen', name: <Icon name="raster" title={t.schubladen} /> },
-          ]}
-        />
+        <Epochenwahl filter={filter} onFilter={setze} className={s.epochenwahl} />
+        <Kategorienwahl filter={filter} onFilter={setze} className={s.kategorienwahl} />
       </div>
       <div className={s.stand}>
         <p role="status">{t.ergebnis(treffer.length, alleTech().length)}</p>
@@ -100,6 +91,15 @@ export function Bestand() {
             </KnopfVerweis>
           </>
         )}
+        <Segmente
+          label={t.ansicht}
+          wert={modus}
+          onWahl={(m) => setze(filter, m)}
+          optionen={[
+            { wert: 'liste', name: <Icon name="liste" title={t.liste} /> },
+            { wert: 'schubladen', name: <Icon name="raster" title={t.schubladen} /> },
+          ]}
+        />
       </div>
       {treffer.length === 0 && (
         <div className={s.leer}>

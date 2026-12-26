@@ -81,7 +81,6 @@
   border: 1px solid var(--fg-2);
   background: var(--feld);
   color: var(--fg);
-  font: inherit;
 }
 .auftrag p {
   grid-column: 1 / -1;

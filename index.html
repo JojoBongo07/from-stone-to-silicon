@@ -21,16 +21,47 @@
         position: fixed;
         inset: 0;
         display: grid;
-        place-items: center;
+        place-content: center;
+        justify-items: center;
+        gap: 0.75rem;
+        padding: 2rem;
+        text-align: center;
         font:
           400 1rem system-ui,
           sans-serif;
         color: #a9b4b1;
       }
+      /* Ohne Skript: erscheint auch dann, wenn das Programm gar nicht erst lädt */
+      #start small {
+        max-width: 24rem;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        visibility: hidden;
+        animation: spaet 0s 12s forwards;
+      }
+      @keyframes spaet {
+        to {
+          visibility: visible;
+        }
+      }
     </style>
+    <noscript>
+      <style>
+        #start {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body class="flint">
-    <div id="root"><p id="start">Die Schichten werden freigelegt …</p></div>
+    <div id="root">
+      <p id="start">
+        Die Schichten werden freigelegt …
+        <small>
+          Das dauert ungewöhnlich lange. Lade die Seite neu oder öffne sie in einem aktuellen Browser.
+        </small>
+      </p>
+    </div>
     <noscript>
       <p style="padding: 2rem; max-width: 40rem">
         Diese Anwendung ist ein interaktives Museum und braucht JavaScript. Bitte aktiviere es in den

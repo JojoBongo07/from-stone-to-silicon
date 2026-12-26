@@ -526,7 +526,7 @@ export class Baumbild {
     const l: string[] = [];
     let z = '';
     // Weiche Trennstellen (U+00AD) zeigen nur dann einen Strich, wenn dort umbrochen wird
-    for (const w of text.split(/(?<=[ \-\u00AD])/)) {
+    for (const w of text.match(/[^ \-\u00AD]*[ \-\u00AD]|[^ \-\u00AD]+/g) ?? []) {
       if (
         z &&
         c.measureText((z + w).trimEnd().replaceAll('\u00AD', '') + (w.endsWith('\u00AD') ? '-' : '')).width >

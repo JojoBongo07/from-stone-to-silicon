@@ -114,3 +114,22 @@ test('kein Experiment wird breiter als das Gerät, die Leiste unten bleibt im Bi
     ).toBeInViewport();
   }
 });
+
+test('Eingabefelder sind so groß, dass Safari beim Antippen nicht hineinzoomt', async ({ page }) => {
+  for (const ziel of [
+    'archiv',
+    'baum',
+    'karte',
+    'quellen',
+    'werkstatt/prozessor',
+    'werkstatt/sprachmodell',
+  ]) {
+    await gehe(page, ziel);
+    const felder = page.locator('main :is(input:not([type="range"], [type="checkbox"]), select, textarea)');
+    await expect(felder.first()).toBeAttached();
+    const klein = await felder.evaluateAll((l) =>
+      l.filter((f) => parseFloat(getComputedStyle(f).fontSize) < 16).map((f) => f.outerHTML.slice(0, 80)),
+    );
+    expect(klein, ziel).toEqual([]);
+  }
+});

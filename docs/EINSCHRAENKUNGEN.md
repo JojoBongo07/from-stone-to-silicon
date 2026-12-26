@@ -39,9 +39,9 @@ Was die Anwendung nicht kann, vereinfacht oder offenlässt. Stand: Fassung 1.0.
 
 ## Technik
 
-- **Browser.** Geprüft wurde ausschließlich mit Chromium 159 (Playwright), auf Rechnergröße und mit
-  nachgebildetem Telefon. Die Anwendung nutzt nur Funktionen, die Firefox und Safari in aktuellen Fassungen
-  ebenfalls haben; dort und auf echten Geräten steht ein Test aus.
+- **Browser.** Geprüft wurde ausschließlich mit Chromium 159 (Playwright), auf Rechnergröße und mit nachgebildetem
+  Telefon. Für Firefox ab 121 und Safari ab 16.4 ist der Code auf fehlende Funktionen und bekannte Eigenheiten
+  durchgesehen; dort und auf echten Geräten steht ein Test aus.
 - **Grafikkarte.** Alle Messungen liefen ohne Grafikkarte über Software-Rendering. Dort friert die Seite beim ersten
   Bild einer 3D-Szene rund eine Sekunde ein. Wie flüssig sie auf bestimmten Geräten läuft, ist nicht gemessen; die
   Auflösung passt sich der Bildzeit an.
