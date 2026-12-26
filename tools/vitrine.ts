@@ -49,7 +49,9 @@ const f: Fenster = {
     const ziel = document.getElementById('b')!;
     ziel.replaceChildren();
     for (const id of ids) {
-      const u = await bild(id, w, h).catch((e: unknown) => (console.error(id, e), null));
+      // „name@0.3“ stellt den Regler auf 0,3
+      const [name, stelle] = id.split('@') as [string, string?];
+      const u = await bild(name, w, h, 'image/png', stelle ? Number(stelle) : undefined).catch((e: unknown) => (console.error(id, e), null));
       if (!u) {
         fehlt.push(id);
         continue;
