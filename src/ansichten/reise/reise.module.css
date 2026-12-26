@@ -20,6 +20,11 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
+  transition: opacity 600ms var(--bremse);
+}
+.buehne canvas[data-bereit] {
+  opacity: 1;
 }
 .laedt,
 .ohne {
@@ -303,9 +308,11 @@
   background: var(--fg);
 }
 
-@media (max-width: 47.99rem) {
+/* Hochkant: Szene und Zeitachse bleiben oben stehen, der Text läuft darunter durch */
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-width: 63.99rem) and (orientation: portrait) {
   .reise {
-    display: block;
+    display: flex;
+    flex-direction: column;
     height: auto;
     overflow: visible;
   }
@@ -320,23 +327,77 @@
     top: calc(var(--kopf-h) + 42dvh);
     order: 1;
   }
-  .reise {
-    display: flex;
-    flex-direction: column;
-  }
   .tafel {
     position: static;
     order: 2;
     width: auto;
     overflow: visible;
+    container-type: inline-size;
   }
+  /* Der Text bleibt in Lesebreite, die Fußzeile reicht von Rand zu Rand */
   .inhalt {
-    padding-inline: var(--a4);
+    --rand: max(var(--a5), 50cqw - 21rem);
+    padding-inline: var(--rand);
   }
   .blaettern {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-inline: calc(var(--rand) * -1);
+  }
+}
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem) {
+  .inhalt {
+    --rand: var(--a4);
+  }
+  .blaettern {
     bottom: var(--fuss-h);
-    margin-inline: calc(var(--a4) * -1);
+  }
+  .fund {
+    left: var(--a2);
+    bottom: var(--a2);
+    width: calc(100% - var(--a4));
+    grid-template-columns: 1fr auto;
+  }
+  .fund > :first-child {
+    display: none;
+  }
+}
+/* Quer auf dem Telefon: links Szene und Zeitachse, rechts der Text über die ganze Höhe */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  .reise {
+    grid-template-columns: minmax(0, 1fr) min(28rem, 50%);
+  }
+  .tafel {
+    position: static;
+    grid-area: 1 / 2 / span 2 / auto;
+    width: auto;
+  }
+  .inhalt {
+    --rand: var(--a4);
+    gap: var(--a4);
+    padding: var(--a4) var(--rand) 0;
+  }
+  .blaettern {
+    margin-inline: calc(var(--rand) * -1);
+  }
+  .inhalt h1 {
+    font-size: 1.625rem;
+  }
+  .ort {
+    margin-top: var(--a2);
+  }
+  .fund {
+    left: var(--a2);
+    bottom: var(--a2);
+    width: calc(100% - var(--a4));
+    grid-template-columns: 1fr auto;
+  }
+  .fund > :first-child {
+    display: none;
+  }
+}
+/* Wenig Platz: Zurück und Weiter in einer Zeile */
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
+  .blaettern {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .blaettern a {
     display: flex;
@@ -347,10 +408,8 @@
     padding: 0 var(--a3);
   }
   .blaettern a span {
-    font-size: 0;
-  }
-  .blaettern a span {
     flex: none;
+    font-size: 0;
   }
   .blaettern a strong {
     min-width: 0;
@@ -375,14 +434,5 @@
     white-space: nowrap;
     padding-inline: var(--a2);
     font-size: var(--g-1);
-  }
-  .fund {
-    left: var(--a2);
-    bottom: var(--a2);
-    width: calc(100% - var(--a4));
-    grid-template-columns: 1fr auto;
-  }
-  .fund > :first-child {
-    display: none;
   }
 }

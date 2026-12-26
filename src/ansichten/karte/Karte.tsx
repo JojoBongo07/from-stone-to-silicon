@@ -208,6 +208,7 @@ function Welt({ stationen, an, onWahl }: { stationen: Station[]; an: Ansicht; on
     b.beiSchau = () => setGross(b.vergroessert);
     const messen = (): void => {
       const e = c.parentElement!, r = e.getBoundingClientRect(), hoch = (q: string): number => (e.parentElement!.querySelector(q) as HTMLElement | null)?.offsetHeight ?? 0;
+      b.ecken = [...e.parentElement!.querySelectorAll<HTMLElement>(`.${s.jahr}, .${s.zoom}`)];
       if (r.width > 0 && r.height > 0) b.masse(r.width, r.height, { oben: hoch(`.${s.jahr}`) * 0.72, unten: hoch(`.${s.legende}`) + hoch(`.${s.streifen}`) });
     };
     const o = new ResizeObserver(messen);

@@ -336,7 +336,7 @@
 }
 .gerade button {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: baseline;
   gap: var(--a2);
   width: 100%;
@@ -364,6 +364,7 @@
 }
 .gerade span {
   color: var(--fg-2);
+  hyphens: auto;
 }
 .gerade strong {
   color: var(--fg);

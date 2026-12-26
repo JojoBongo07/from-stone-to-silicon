@@ -1202,11 +1202,8 @@
     overflow-y: auto;
   }
 }
-/* Telefon: Szene oben, ein Blatt darunter, Zeitlauf unten */
-@media (max-width: 47.99rem) {
-  .spiel {
-    grid-template: minmax(10.5rem, 34%) minmax(0, 1fr) / minmax(0, 1fr);
-  }
+/* Telefon: Die Arbeit wird zum ersten Blatt, der Zeitlauf steht darunter */
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
   .kopfleiste {
     gap: var(--a1);
     padding: var(--a2) var(--a1) var(--a3) var(--a4);
@@ -1274,16 +1271,6 @@
   .vorschau {
     font-size: var(--g-1);
   }
-  .ereignis {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: var(--fuss-h);
-    max-width: none;
-    max-height: calc(100dvh - var(--kopf-h) - var(--fuss-h) - 6.5rem);
-    z-index: calc(var(--ebene-kopf) - 1);
-    border-top: 2px solid var(--fg);
-  }
   .ereignis > header {
     padding: var(--a2) var(--a5) var(--a1) var(--a4);
   }
@@ -1295,6 +1282,22 @@
   }
   .steigRechts li small {
     display: none;
+  }
+}
+/* Hochkant: Szene oben, ein Blatt darunter */
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem) {
+  .spiel {
+    grid-template: minmax(10.5rem, 34%) minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .ereignis {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--fuss-h);
+    max-width: none;
+    max-height: calc(100dvh - var(--kopf-h) - var(--fuss-h) - 6.5rem);
+    z-index: calc(var(--ebene-kopf) - 1);
+    border-top: 2px solid var(--fg);
   }
   .auswahl {
     display: block;
@@ -1315,9 +1318,56 @@
     bottom: var(--fuss-h);
   }
 }
-/* Kurze Querformate: die Szene weicht der Bedienung */
-@media (max-height: 30rem) and (max-width: 47.99rem) {
+/* Quer: Szene links, ein Blatt rechts; ein Ereignis deckt nur das Blatt zu */
+@media (max-height: 30rem) and (min-width: 35rem) {
   .spiel {
-    grid-template-rows: 7rem minmax(0, 1fr);
+    grid-template: minmax(0, 1fr) / 41% minmax(0, 1fr);
+  }
+  .mitte {
+    grid-area: 1 / 1;
+  }
+  .rechts {
+    grid-area: 1 / 2;
+  }
+  .kopfleiste {
+    padding-left: var(--a4);
+  }
+  .handkopf {
+    padding-top: var(--a3);
+  }
+  .wand {
+    margin-top: var(--a2);
+  }
+  .wand .hand {
+    flex-basis: 1.625rem;
+    height: 1.875rem;
+  }
+  .vorschau {
+    min-height: 0;
+  }
+  .ereignis {
+    position: fixed;
+    inset: var(--kopf-h) 0 0 41%;
+    max-width: none;
+    max-height: none;
+    z-index: calc(var(--ebene-kopf) - 1);
+  }
+  .auswahl {
+    grid-template: none / 41% minmax(0, 1fr);
+    height: calc(100dvh - var(--kopf-h));
+  }
+  .auswahl .mitte {
+    grid-area: auto;
+  }
+  .wahltafel {
+    gap: var(--a5);
+    padding-top: var(--a5);
+    overflow-y: auto;
+  }
+  .wahltafel h1 {
+    font-size: var(--g4);
+  }
+  .wahltafel footer {
+    padding: var(--a2) 0;
   }
 }

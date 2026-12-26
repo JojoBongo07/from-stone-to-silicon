@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { alleTech, epochen, graph, ladeExtra, tech, useLaden, vokabular } from '../../content/data.ts';
 import type { Edge, Path } from '../../content/types.ts';
-import { SCHMAL, useMedien, useRuhe } from '../../app/umwelt.ts';
+import { GESTAPELT, useMedien, useRuhe } from '../../app/umwelt.ts';
 import { OHNE, filterAus, filterParams, filtere, istLeer, type Filter } from '../../core/filter.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
 import { href, navigate, useRoute } from '../../core/router.ts';
@@ -44,7 +44,7 @@ export default function Baum() {
   const [kante, setKante] = useState<Edge | null>(null);
   const [, woerterDa] = useState(false);
   const { daten: extra } = useLaden('extra', ladeExtra);
-  const schmal = useMedien(SCHMAL);
+  const gestapelt = useMedien(GESTAPELT);
   const ruhig = useRuhe();
   const gelesen = useFeldbuch((z) => z.gelesen);
 
@@ -94,8 +94,9 @@ export default function Baum() {
   const setzeFilter = (f: Filter): void => navigate(href('baum', aktiv ?? undefined, filterParams(f)), { replace: true });
 
   /* ---- Platz, den Tafeln verdecken ---- */
-  const seite = !schmal && (aktiv || pfadId || wegAn || tafel) ? 400 : 0;
-  const unten = schmal && (aktiv || pfadId || wegAn || tafel) ? Math.round(window.innerHeight * 0.42) : 0;
+  const offen = !!(aktiv || pfadId || wegAn || tafel);
+  const seite = offen && !gestapelt ? Math.min(400, Math.round(window.innerWidth * 0.48)) : 0;
+  const unten = offen && gestapelt ? Math.round(window.innerHeight * 0.42) : 0;
 
   /* ---- Leinwand ---- */
   useEffect(() => {

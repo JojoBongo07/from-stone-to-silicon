@@ -1,10 +1,12 @@
 .werkstatt {
+  container: tischplatte / size;
   position: absolute;
   inset: 0;
   display: grid;
-  align-content: center;
-  gap: clamp(var(--a4), 5vh, var(--a8));
-  padding: clamp(var(--a3), 2.4vw, var(--a6));
+  grid-template-columns: minmax(0, 1fr);
+  align-content: safe center;
+  gap: clamp(var(--a2), 5vh, var(--a8));
+  padding: clamp(var(--a2), 2.4vw, var(--a6));
   overflow: auto;
   background: #1b2025;
   color: #e4e8e5;
@@ -90,7 +92,8 @@
   box-shadow: 0 1px 0 var(--linie);
 }
 
-@media (min-width: 48rem) and (min-height: 44rem) {
+/* Gemessen wird der Tisch, nicht das Fenster: Große Schrift und schmale Tafeln zählen so mit */
+@container tischplatte (min-width: 36.5rem) and (min-height: 34rem) {
   .letter {
     min-width: 2.75rem;
     height: 3.75rem;
@@ -110,11 +113,7 @@
   }
 }
 
-@media (max-width: 47.99rem) {
-  .werkstatt {
-    padding: var(--a2);
-    gap: var(--a2);
-  }
+@container tischplatte (max-width: 30rem) {
   .form {
     gap: 0.25rem;
     padding: 0.5rem;
@@ -132,5 +131,6 @@
   }
   .kasten .letter {
     width: 100%;
+    min-width: 0;
   }
 }

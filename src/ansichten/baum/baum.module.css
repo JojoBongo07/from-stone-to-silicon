@@ -142,7 +142,7 @@
   right: 0;
   top: 0;
   bottom: 0;
-  width: 400px;
+  width: min(400px, 48vw);
   display: flex;
   flex-direction: column;
 }
@@ -271,8 +271,9 @@
 }
 .schritte button {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--a2);
+  gap: 0 var(--a2);
   width: 100%;
   text-align: left;
 }
@@ -357,7 +358,19 @@
   font-family: var(--schrift-anzeige);
 }
 
-@media (max-width: 47.99rem) {
+/* Hochkant liegt die Tafel unten, der Baum behält die ganze Breite */
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-width: 63.99rem) and (orientation: portrait) {
+  .tafel {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 42dvh;
+  }
+  .steuerung[data-verdeckt] {
+    display: none;
+  }
+}
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
   .leiste {
     left: var(--a2);
     right: var(--a2);
@@ -367,31 +380,8 @@
   .leiste > button span {
     display: none;
   }
-  .suche {
-    width: auto;
-    flex: 1 1 9rem;
-    min-width: 0;
-  }
   .uebersicht {
     display: none;
-  }
-  .steuerung {
-    left: auto;
-    right: var(--a2);
-    bottom: var(--a2);
-  }
-  .steuerung[data-verdeckt] {
-    display: none;
-  }
-  .legende {
-    left: auto;
-    right: 0;
-  }
-  .tafel {
-    top: auto;
-    left: 0;
-    width: auto;
-    height: 42dvh;
   }
   .tafel > header {
     padding: var(--a3) var(--a2) var(--a2) var(--a4);
@@ -406,5 +396,31 @@
   }
   .blaettern {
     margin-inline: calc(var(--a4) * -1);
+  }
+}
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem) {
+  .suche {
+    width: auto;
+    flex: 1 1 9rem;
+    min-width: 0;
+  }
+  .steuerung {
+    left: auto;
+    right: var(--a2);
+    bottom: var(--a2);
+  }
+  .legende {
+    left: auto;
+    right: 0;
+  }
+}
+/* Quer auf dem Telefon: Suche und drei Zeichen in einer Zeile neben der Tafel */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  .suche {
+    width: min(15rem, 52vw - 11rem);
+  }
+  .steuerung {
+    left: var(--a2);
+    bottom: var(--a2);
   }
 }

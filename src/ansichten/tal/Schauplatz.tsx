@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SCHMAL, useMedien } from '../../app/umwelt.ts';
+import { KNAPP, useMedien } from '../../app/umwelt.ts';
 import { zahl } from '../../core/time.ts';
 import { talTexte } from '../../tal/texte/index.ts';
 import type { Zustand } from '../../tal/typen.ts';
@@ -17,7 +17,7 @@ export function Schauplatz({ z, probe }: { z: Zustand; probe?: boolean }) {
   const programm = useRef<Tal | null>(null);
   const [ohne, setOhne] = useState(false);
   const [da, setDa] = useState(false);
-  const schmal = useMedien(SCHMAL);
+  const schmal = useMedien(KNAPP);
 
   useEffect(() => {
     let weg = (): void => undefined, tot = false;

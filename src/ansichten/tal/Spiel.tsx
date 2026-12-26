@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SCHMAL, useMedien } from '../../app/umwelt.ts';
+import { KNAPP, useMedien } from '../../app/umwelt.ts';
 import { tech } from '../../content/data.ts';
 import { speichereDatei } from '../../core/datei.ts';
 import { href } from '../../core/router.ts';
@@ -38,7 +38,7 @@ export function Spiel({ id }: { id: string }) {
 
 function Tafel({ sp }: { sp: Partie }) {
   const t = talTexte.use(), { ui } = t, { z, a } = sp;
-  const schmal = useMedien(SCHMAL);
+  const schmal = useMedien(KNAPP);
   const [blatt, setBlatt] = useState<Blatt>(schmal ? 'arbeit' : 'ideen');
   const [ziel, setZiel] = useState<number | null>(null);
   const [rueck, setRueck] = useState(false);

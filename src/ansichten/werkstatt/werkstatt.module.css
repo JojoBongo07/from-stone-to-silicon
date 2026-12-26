@@ -83,6 +83,7 @@
   overflow: hidden;
 }
 .tafel {
+  container-type: inline-size;
   overflow-y: auto;
   overscroll-behavior: contain;
   outline: none;
@@ -95,7 +96,7 @@
 }
 .inhalt h1 {
   margin: var(--a1) 0 var(--a2);
-  font-size: clamp(2rem, 1.3rem + 1.7vw, 3rem);
+  font-size: min(clamp(2rem, 1.3rem + 1.7vw, 3rem), 10.5cqi);
   line-height: 1;
   letter-spacing: -0.026em;
   font-weight: 740;
@@ -217,10 +218,6 @@
   }
 }
 @media (max-width: 47.99rem) {
-  /* Tisch und Fußleiste stehen fest; angesprungene Elemente sollen dazwischen landen */
-  :global(html):has(.arbeitsplatz) {
-    scroll-padding: calc(var(--kopf-h) + 36dvh + 8.5rem) 0 5rem;
-  }
   .uebersicht section {
     grid-template-columns: 1fr;
   }
@@ -230,6 +227,12 @@
   }
   .stand {
     grid-column: 2;
+  }
+}
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem) {
+  /* Tisch und Fußleiste stehen fest; angesprungene Elemente sollen dazwischen landen */
+  :global(html):has(.arbeitsplatz) {
+    scroll-padding: calc(var(--kopf-h) + 36dvh + 8.5rem) 0 5rem;
   }
   .versuch {
     display: block;
@@ -252,5 +255,10 @@
   }
   .naechstes {
     margin-inline: calc(var(--a4) * -1);
+  }
+}
+@media (max-height: 30rem) and (min-width: 35rem) {
+  .inhalt {
+    padding-inline: var(--a4);
   }
 }

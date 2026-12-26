@@ -53,6 +53,7 @@
 }
 
 .schliff {
+  container-type: inline-size;
   position: relative;
   min-width: 0;
   overflow: hidden;
@@ -126,6 +127,23 @@
   padding: 0.4375rem 0 0 0.4375rem;
   border-left: 1px solid rgb(228 232 229 / 0.55);
   white-space: nowrap;
+}
+
+/* Die alten Schichten liegen eng: Wo die Jahreszahlen zusammenstoßen, weicht eine */
+@container (max-width: 53.5rem) {
+  .achse span:nth-child(3) {
+    display: none;
+  }
+}
+@container (max-width: 46.5rem) {
+  .achse span:nth-child(2) {
+    display: none;
+  }
+}
+@container (max-width: 41rem) {
+  .achse span:nth-child(6) {
+    display: none;
+  }
 }
 
 /* Hochkant: Das Etikett steht oben, der Bohrkern reicht in die Tiefe */

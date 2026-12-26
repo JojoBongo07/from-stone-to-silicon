@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { epochen } from '../../content/data.ts';
 import { HEUTE, TAG_BEGINN } from '../../core/time.ts';
 import { href } from '../../core/router.ts';
-import { SCHMAL, useMedien } from '../../app/umwelt.ts';
+import { KNAPP, useMedien } from '../../app/umwelt.ts';
 import { Duennschliff } from '../../duennschliff/Duennschliff.tsx';
 import { Segmente, cx, zeitStil } from '../../ui/index.tsx';
 import { txt } from './texte.ts';
@@ -13,7 +13,7 @@ export function Bohrkern({ aktiv }: { aktiv: number }) {
   const t = txt.use();
   const l = epochen();
   const [wahr, setWahr] = useState(false);
-  const schmal = useMedien(SCHMAL);
+  const knapp = useMedien(KNAPP);
   const ref = useRef<HTMLOListElement>(null);
   const [breite, setBreite] = useState(1000);
   useEffect(() => {
@@ -47,7 +47,7 @@ export function Bohrkern({ aktiv }: { aktiv: number }) {
         </ol>
         <i className={s.zeiger} style={{ left: `${((kanten[aktiv]! + kanten[aktiv + 1]!) / 2) * 100}%` }} aria-hidden="true" />
       </div>
-      {!schmal && (
+      {!knapp && (
         <div className={s.fuss}>
           {wahr ? (
             <p>

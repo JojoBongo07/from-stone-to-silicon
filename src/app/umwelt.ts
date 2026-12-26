@@ -14,7 +14,14 @@ export function useMedien(query: string): boolean {
   );
 }
 
-export const SCHMAL = '(max-width: 47.99rem)';
+/** Telefon hochkant: eine Spalte, Navigation unten. Dieselben Grenzen stehen in den Stilen. */
+export const SCHMAL = '(max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem)';
+/** Telefon quer oder ein niedriges Fenster: Die Höhe ist knapp, Bühne und Text stehen nebeneinander. */
+export const FLACH = '(max-height: 30rem) and (min-width: 35rem)';
+/** Wenig Platz in einer der beiden Richtungen */
+export const KNAPP = `${SCHMAL}, ${FLACH}`;
+/** Bühne oben, Text darunter: Telefon oder Tablet hochkant */
+export const GESTAPELT = `${SCHMAL}, (max-width: 63.99rem) and (orientation: portrait)`;
 export const HOCHKANT = '(max-aspect-ratio: 1/1)';
 
 /** Wahr, wenn Bewegung vermieden werden soll (System oder Einstellung). */

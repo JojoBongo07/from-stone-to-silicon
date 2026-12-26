@@ -59,3 +59,33 @@ export async function keinUeberlauf(page: Page): Promise<void> {
   });
   expect(zuviel, 'kein seitlicher Überlauf').toEqual([]);
 }
+
+/**
+ * Kein Text läuft über den Rand seines Kastens hinaus. `keinUeberlauf` sieht das nicht, weil ein Rollkasten
+ * den Überstand still verschluckt. Ausgenommen sind Kästen, die seitlich rollen sollen (Tabellen, Auswahlleisten),
+ * gekürzte Zeilen mit Auslassungspunkten und die Schilder, die der 3D-Szene folgen.
+ */
+export async function keinTextAbgeschnitten(page: Page, ziel: string): Promise<void> {
+  const suche = (): Promise<string[]> =>
+    page.evaluate(() => {
+      const raus: string[] = [], lauf = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = lauf.nextNode(); n; n = lauf.nextNode()) {
+        const e = n.parentElement!, text = n.textContent!.trim();
+        if (!text || e.closest('[data-da], [data-schild], .nur-vorlesen, .sr, option, svg, script, [aria-hidden="true"]')) continue;
+        let k: HTMLElement | null = e;
+        while (k && k !== document.body && getComputedStyle(k).overflowX === 'visible') k = k.parentElement;
+        const kasten = k && k !== document.body ? k : null, bereich = document.createRange();
+        bereich.selectNodeContents(n);
+        const t = bereich.getBoundingClientRect(), r = kasten?.getBoundingClientRect() ?? { left: 0, right: window.innerWidth };
+        if (!t.width) continue;
+        if (kasten) {
+          const stil = getComputedStyle(kasten), rollt = /auto|scroll/.test(stil.overflowX) && kasten.scrollWidth > kasten.clientWidth;
+          if (kasten.clientWidth < 3 || stil.textOverflow === 'ellipsis' || (rollt && (kasten.clientHeight < 90 || kasten.querySelector('table')))) continue;
+        }
+        if (t.right > r.right + 1.5 || t.left < r.left - 1.5) raus.push(`${e.tagName} „${text.slice(0, 40)}“ ${Math.round(t.left)}–${Math.round(t.right)} in ${Math.round(r.left)}–${Math.round(r.right)}`);
+      }
+      return [...new Set(raus)].slice(0, 5);
+    });
+  // Direkt nach einem Größenwechsel rechnet der Browser noch um
+  await expect.poll(suche, { message: `${ziel}: Text ragt aus seinem Kasten`, timeout: 6000 }).toEqual([]);
+}

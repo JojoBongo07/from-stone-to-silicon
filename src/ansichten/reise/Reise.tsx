@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type Keyboard
 import { epochen, epochenIndex, ladeExtra, ladePunkte, tech, useLaden } from '../../content/data.ts';
 import { EPOCHS, type EpochId } from '../../content/vocab.ts';
 import type { Comparison, Epoch, MapPoint } from '../../content/types.ts';
-import { SCHMAL, useMedien, useTaste } from '../../app/umwelt.ts';
+import { FLACH, GESTAPELT, useMedien, useTaste } from '../../app/umwelt.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
 import { href, navigate, useRoute } from '../../core/router.ts';
 import { datierung, jahrText, tageszeit, uhrzeit } from '../../core/time.ts';
@@ -121,7 +121,7 @@ function Buehnenbild({ i, e, offen, onOffen, onSchritt }: { i: number; e: Epoch;
   const welt = useRef<Welt | null>(null);
   const [ohne, setOhne] = useState(false);
   const [bereit, setBereit] = useState(false);
-  const schmal = useMedien(SCHMAL);
+  const daneben = useMedien(`${GESTAPELT}, ${FLACH}`);
 
   const [da, setDa] = useState(false);
   useEffect(() => {
@@ -154,11 +154,11 @@ function Buehnenbild({ i, e, offen, onOffen, onSchritt }: { i: number; e: Epoch;
   useEffect(() => welt.current?.gehe(i), [i, da]);
   useEffect(() => {
     // Auf breiten Schirmen liegt die Tafel über der Szene
-    const m = (): void => welt.current?.verdeckt(schmal ? 0 : Math.min(448, window.innerWidth * 0.42), 0);
+    const m = (): void => welt.current?.verdeckt(daneben ? 0 : Math.min(448, window.innerWidth * 0.42), 0);
     m();
     window.addEventListener('resize', m);
     return () => window.removeEventListener('resize', m);
-  }, [schmal, da]);
+  }, [daneben, da]);
 
   // Ziehen dreht die Szene, das Mausrad reist weiter; senkrechtes Wischen rollt die Seite
   const schritt = useRef(onSchritt);
@@ -217,7 +217,7 @@ function Buehnenbild({ i, e, offen, onOffen, onSchritt }: { i: number; e: Epoch;
   const stueck = e.fundstuecke.find((f) => f.tech === offen);
   return (
     <div ref={halter} className={cx('flint', s.buehne)} onKeyDown={taste} style={zeitStil(e.id)}>
-      <canvas ref={canvas} role="img" aria-label={t.szene(e.titel)} />
+      <canvas ref={canvas} role="img" aria-label={t.szene(e.titel)} data-bereit={bereit || undefined} />
       {!bereit && !ohne && <p className={s.laedt}>{t.laedtSzene}</p>}
       {ohne && <p className={s.ohne}>{t.ohne3d}</p>}
       {!ohne &&

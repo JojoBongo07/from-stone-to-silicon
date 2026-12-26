@@ -126,8 +126,10 @@ export default function Prozessor() {
         c.lineWidth = 2;
         c.strokeRect(kx + 1, y + 1, kb - 2, kh - 2);
       }
-      schreib(c, name, kx + 12, y + (hoch ? 13 : 17), { g: hoch ? 10.5 : 12, basis: 'middle', farbe: TISCH.leise });
-      schreib(c, wert, kx + 12, y + kh * 0.68, { g: hoch ? 14 : 20, fett: 680, basis: 'middle', farbe: TISCH.kreide });
+      // Auf einem flachen Tisch stehen Name und Wert in einer Zeile
+      const flach = kh < 40, mitte = y + kh / 2;
+      schreib(c, name, kx + 12, flach ? mitte : y + (hoch ? 13 : 17), { g: hoch ? 10.5 : 12, basis: 'middle', farbe: TISCH.leise });
+      schreib(c, wert, flach ? kx + kb - 10 : kx + 12, flach ? mitte : y + kh * 0.68, { g: hoch ? 14 : 20, fett: 680, basis: 'middle', rechts: flach, farbe: TISCH.kreide });
     });
     if (L && L.von !== L.nach && weg.current < 1) {
       const p = pfad(), len = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i]![0], q[1] - p[i]![1]));

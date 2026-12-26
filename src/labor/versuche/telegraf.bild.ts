@@ -57,6 +57,8 @@ export function zeichneBaum(c: C, k: Feld, w: { zeichen: string; druck: number |
     // `m` schrumpft Kreise und Schrift, wenn die Zeilen enger stehen
     const h = HAEUFIG[q.b] ?? 0, r = Math.max(eng ? 2.4 : 4 * m, Math.sqrt(h) * (eng ? 2.75 : 5.7 * m)), x = X(q.bis), y = Y(q.y), an = hell(q.z), voll = w.fertig === q.z || (w.druck === null && ziel === q.z), innen = r > (eng ? 6.5 : 10 * m);
     scheibe(c, x, y, r, voll ? farbe : an ? TISCH.leise : TISCH.feld2, TISCH.grund, 1.5);
+    // Stehen die Zeilen zu eng, zeigt sich ein langes Zeichen erst, wenn es als Nächstes kommen kann
+    if (hoch < 150 && q.z.length > 3 && q.z.slice(0, -1) !== ziel && !an) continue;
     // Von mittleren Knoten gehen Äste ab, dort steht der Buchstabe darüber
     const drueber = !innen && q.z.length < 4;
     schreib(c, q.b === 'CH' ? 'Ch' : q.b, innen || drueber ? x : x + r + (eng ? 2.5 : 5), drueber ? y - r - (eng ? 5 : 9 * m) : y + 0.5, { g: innen ? Math.max(eng ? 0 : 10.5, Math.min(r * 1.15, eng ? 13 : 24)) : eng ? 9.5 : Math.max(10.5, 13.5 * m), mitte: innen || drueber, fett: 620, farbe: innen && (voll || an) ? TISCH.grund : an ? farbe : TISCH.kreide });

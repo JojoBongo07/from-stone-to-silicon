@@ -47,10 +47,17 @@
   --ebene-meldung: 70;
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem) {
   :root {
     --kopf-h: 3.25rem;
     --fuss-h: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+    --abschlag: 1.125rem;
+  }
+}
+/* Telefon quer: Die Navigation steht im Kopf, jede Zeile Höhe zählt */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  :root {
+    --kopf-h: 3rem;
     --abschlag: 1.125rem;
   }
 }

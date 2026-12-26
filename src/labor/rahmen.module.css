@@ -103,9 +103,10 @@
   width: auto;
 }
 
-@media (max-width: 47.99rem) {
+/* Wenig Platz: Auswahlleisten laufen seitlich statt umzubrechen, damit dem Tisch die Höhe bleibt */
+@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
   .griffe {
-    gap: var(--a2) var(--a3);
+    gap: var(--a2) var(--a4);
     padding: var(--a2) var(--a4);
   }
   .griffe .reihe {
@@ -113,14 +114,6 @@
   }
   .griffe button {
     padding-inline: var(--a3);
-  }
-}
-
-/* Schmale Bildschirme: Auswahlleisten laufen seitlich statt umzubrechen, damit der Tisch flach bleibt */
-@media (max-width: 47.99rem) {
-  .griffe {
-    gap: var(--a2) var(--a4);
-    padding-block: var(--a2);
   }
   .griffe > [role='radiogroup'] {
     flex: 0 1 auto;
@@ -133,6 +126,14 @@
   .griffe > [role='radiogroup'] button {
     flex: none;
     scroll-snap-align: center;
+  }
+}
+/* Telefon quer: zwei Regler teilen sich eine Zeile, der Tisch behält die Höhe */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  .griffe > div:has(> input[type="range"]),
+  .griffe > label,
+  .griffe > .breit {
+    flex-basis: 8.5rem;
   }
 }
 /* Sehr schmal oder sehr große Schrift: Knöpfe dürfen in eine zweite Zeile */

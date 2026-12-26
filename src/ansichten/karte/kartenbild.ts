@@ -358,6 +358,8 @@ export class Kartenbild {
     this.beschrifte(hell);
   }
   /** Namen an die wichtigsten Orte; wer schon beschriftet ist, behält Platz und Seite, solange es passt */
+  /** Was über der Karte liegt: Jahreszahl und Lupe */
+  ecken: HTMLElement[] = [];
   private beschrifte(hell: { p: Station; x: number; y: number; r: number; a: number }[]): void {
     const { c, an } = this, w = an!.weg, viele = w ? 12 : this.b < 620 ? 5 : 11;
     c.font = '560 13px "Geologica Variable", sans-serif';
@@ -365,6 +367,7 @@ export class Kartenbild {
     c.textAlign = 'left';
     const rang = (q: (typeof hell)[number]): number => (q.p.i === an!.wahl || q.p.i === this.unter ? 100 : 0) + q.p.gewicht + q.a * 1.4 + (this.zeigt.has(q.p.i) ? 0.9 : 0);
     const l = [...hell].sort((a, b) => rang(b) - rang(a)), belegt: number[][] = hell.map((q) => [q.x - q.r * 1.25 - 1, q.y - q.r - 1, q.x + q.r * 1.25 + 1, q.y + q.r + 1]);
+    for (const e of this.ecken) belegt.push([e.offsetLeft - 4, e.offsetTop - 4, e.offsetLeft + e.offsetWidth + 4, e.offsetTop + e.offsetHeight + 4]);
     const neu = new Map<number, 0 | 1 | 2 | 3>(), namen = new Set<string>(), texte: (Beschriftung & { t: string; b: number })[] = [];
     for (const q of l) {
       if (neu.size >= viele) break;
