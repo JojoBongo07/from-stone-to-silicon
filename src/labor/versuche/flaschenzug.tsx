@@ -87,7 +87,7 @@ export default function Flaschenzug() {
         <Leinwand r={r} label={`Hebegerüst mit Flaschenzug. ${LASTEN[last].name}, ${kg} Kilogramm, an ${n} Seilsträngen, ${zahl(hub, 2)} Meter über dem Boden.`} />
       </Tisch>
       <Griffe>
-        <Regler label="Seil einholen" wert={weg} min={0} max={max} schritt={max / 120} text={`${zahl(weg, 2)} m`} onWert={ziehe} />
+        <Regler label="Seil einholen" wert={weg} min={0} max={Math.round(max * 100) / 100} schritt={n / 100} text={`${zahl(weg, 2)} m`} onWert={ziehe} />
         <Regler
           label="Tragende Stränge"
           wert={n}

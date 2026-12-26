@@ -114,7 +114,7 @@ export default function Verbrennungsmotor() {
         <Leinwand r={r} label={`Aufgeschnittener Viertaktmotor. Kurbel bei ${gg} Grad, Takt: ${TAKTE[t]}.`} />
       </Tisch>
       <Griffe>
-        <Regler label={TAKTE[t]} wert={gg} min={0} max={719} schritt={1} text={`${gg}°`} onWert={kurbel} />
+        <Regler label="Kurbel" wert={gg} min={0} max={719} schritt={1} text={`${TAKTE[t]}, ${gg}°`} onWert={kurbel} />
         <Schalter
           an={laeuft}
           onWechsel={(v) => {

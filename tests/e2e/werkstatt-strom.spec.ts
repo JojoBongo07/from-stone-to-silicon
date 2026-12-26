@@ -1,27 +1,11 @@
-import type { Page } from '@playwright/test';
-import { VORLAGE } from '../../src/labor/modelle/druck.ts';
 import { REZEPT, type Maske, type Schritt } from '../../src/labor/modelle/lithografie.ts';
 import { WEG_CHIP } from '../../src/labor/modelle/rohstoffe.ts';
 import { TEILE, WERKZEUGNAMEN, offen, type TeilId } from '../../src/labor/modelle/smartphone.ts';
 import { expect, feldbuch, gehe, gespeichert, test } from './hilfe.ts';
+import { ausBild, befund, bisFertig, buehne, erwarte, geloest, knopf, regler, schalter, stelle, wahl } from './labor.ts';
 
-/**
- * Löst Aufgaben der Werkstatt so, wie es ein Besucher täte: mit den sichtbaren Reglern, Schaltern
- * und Knöpfen, mit Maus oder Tastatur. Die Modelle dahinter prüfen die Tests in tests/unit.
- */
+/** Spielproben: Strom, Zeichen und Rechnen */
 test.beforeEach(({ page }) => feldbuch(page));
-
-const erwarte = (page: Page, labor: string, aufgabe: string, zeit = 20_000): Promise<void> =>
-  expect
-    .poll(async () => ((await gespeichert(page)).labore as Record<string, string[]> | undefined)?.[labor] ?? [], { message: `${labor}: ${aufgabe}`, timeout: zeit })
-    .toContain(aufgabe);
-const regler = (page: Page, name: string, wert: number): Promise<void> => page.getByRole('slider', { name, exact: true }).fill(String(wert));
-const knopf = (page: Page, name: string): Promise<void> => page.getByRole('button', { name, exact: true }).click();
-const wahl = (page: Page, name: string): Promise<void> => page.getByRole('radio', { name, exact: true }).click();
-const schalter = (page: Page, name: string): Promise<void> => page.getByRole('switch', { name }).click();
-/** Eine Zahl aus der Beschreibung der Bühne, zum Beispiel die Stellung des Kolbens */
-const ausBild = async (page: Page, muster: RegExp): Promise<number> =>
-  Number((muster.exec((await page.locator('[data-tisch] [role=img]').first().getAttribute('aria-label')) ?? '')?.[1] ?? 'NaN').replace(',', '.'));
 
 test('Generator: Licht, Last und Windungen', async ({ page }) => {
   test.setTimeout(120_000);
@@ -64,62 +48,6 @@ test('Elektromotor: von Hand umpolen, Stromwender, Last', async ({ page }) => {
   await erwarte(page, 'elektromotor', 'wender', 40_000);
   await regler(page, 'Bremse', 0.1);
   await erwarte(page, 'elektromotor', 'last', 40_000);
-});
-
-test('Dampfmaschine: Hähne von Hand, Steuerstange, Watts Kondensator', async ({ page }) => {
-  test.setTimeout(240_000);
-  await gehe(page, 'werkstatt/dampfmaschine');
-  const kolben = (): Promise<number> => ausBild(page, /Kolben bei (\d+) Prozent/);
-  for (let i = 0; i < 3; i++) {
-    await knopf(page, 'Dampf öffnen');
-    await expect.poll(kolben, { timeout: 40_000 }).toBeGreaterThan(95);
-    await knopf(page, 'Dampf schließen');
-    await knopf(page, 'Kaltwasser öffnen');
-    await expect.poll(kolben, { timeout: 40_000 }).toBeLessThan(5);
-    await knopf(page, 'Kaltwasser schließen');
-  }
-  await erwarte(page, 'dampfmaschine', 'hand');
-  await schalter(page, 'Steuerstange');
-  await erwarte(page, 'dampfmaschine', 'steuerung', 100_000);
-  await wahl(page, 'Watt 1776');
-  if ((await page.getByRole('switch', { name: 'Steuerstange' }).getAttribute('aria-checked')) !== 'true') await schalter(page, 'Steuerstange');
-  await erwarte(page, 'dampfmaschine', 'watt', 80_000);
-});
-
-test('Druckpresse: Wort setzen, Fehler finden, Auflage', async ({ page }) => {
-  test.setTimeout(120_000);
-  await gehe(page, 'werkstatt/druckpresse');
-  const drucke = async (): Promise<void> => {
-    await knopf(page, 'In die Presse legen');
-    await knopf(page, 'Einfärben');
-    await expect(page.getByRole('button', { name: 'Einfärben' })).toBeEnabled({ timeout: 30_000 });
-    await regler(page, 'Zug am Bengel', 1.3);
-    await regler(page, 'Zug am Bengel', 1.2);
-    await knopf(page, 'Einfärben');
-    await expect(page.getByRole('button', { name: 'Drucken' })).toBeEnabled({ timeout: 30_000 });
-    await knopf(page, 'Drucken');
-  };
-  for (const c of 'buchdruck') await knopf(page, `Letter ${c}`);
-  await drucke();
-  await erwarte(page, 'druckpresse', 'satz', 40_000);
-  await wahl(page, 'Fehler suchen');
-  await knopf(page, 'Zurück zum Satz');
-  // Die falsche Letter finden, wie man es auch mit dem Auge täte: Zeile für Zeile mit der Vorlage
-  let gefunden = 0;
-  for (const [i, z] of VORLAGE.entries())
-    for (const [k, soll] of [...z].entries()) {
-      const l = page.getByRole('button', { name: new RegExp(`^Zeile ${i + 1}, ${k + 1}\\. Letter `) });
-      const ist = (await l.getAttribute('aria-label'))!.replace(/^.*Letter /, '');
-      if (ist === soll || (soll === ' ' && ist === 'Zwischenraum')) continue;
-      gefunden++;
-      await l.click();
-      await knopf(page, `Letter ${soll}`);
-    }
-  expect(gefunden).toBe(1);
-  await drucke();
-  await erwarte(page, 'druckpresse', 'korrektur', 40_000);
-  await regler(page, 'Auflage', 60);
-  await erwarte(page, 'druckpresse', 'auflage');
 });
 
 test('Stromkreis: Reihe, nebeneinander, Schalter', async ({ page }) => {
@@ -271,70 +199,6 @@ test('Rohstoffe: Ausfall, Goldring, Weg zum Chip', async ({ page }) => {
   await erwarte(page, 'rohstoffe', 'weg');
 });
 
-test('Uhr: das Sekundenpendel reist nach Cayenne', async ({ page }) => {
-  test.setTimeout(150_000);
-  await gehe(page, 'werkstatt/uhr');
-  const warte = async (): Promise<void> => {
-    const k = page.getByRole('button', { name: 'Einen Tag warten' });
-    await k.click();
-    await expect(k).toBeEnabled({ timeout: 40_000 });
-  };
-  await wahl(page, 'Pendel, ab 1656');
-  await regler(page, 'Pendellänge', 993.8);
-  await warte();
-  await erwarte(page, 'uhr', 'sekunde');
-  await wahl(page, 'Cayenne');
-  await warte();
-  await regler(page, 'Pendellänge', 990.8);
-  await warte();
-  await erwarte(page, 'uhr', 'cayenne');
-});
-
-test('Steinaxt: der Stiel verdreifacht die Wucht, der Schliff hält fünfzig Schläge', async ({ page }) => {
-  test.setTimeout(150_000);
-  await gehe(page, 'werkstatt/steinaxt');
-  await regler(page, 'Stiel', 60);
-  await regler(page, 'Schneidenwinkel', 66);
-  await wahl(page, '20 cm');
-  await knopf(page, 'Weiterschlagen');
-  await erwarte(page, 'steinaxt', 'stiel', 60_000);
-  await erwarte(page, 'steinaxt', 'schneide', 80_000);
-});
-
-test('Neuron und Webstuhl mit der Tastatur', async ({ page }) => {
-  test.setTimeout(90_000);
-  await gehe(page, 'werkstatt/neuron');
-  await regler(page, 'Drehen', 110);
-  await regler(page, 'Verschieben', 0.05);
-  await erwarte(page, 'neuron', 'hand');
-  const feld = page.locator('[data-tisch] [role=img]').first();
-  await feld.focus();
-  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('Enter');
-  await expect(feld).toHaveAttribute('aria-label', /41 Beispielen/);
-
-  await gehe(page, 'werkstatt/weben');
-  await wahl(page, '4');
-  await knopf(page, 'Leeren');
-  const karten = page.locator('[data-tisch] [role=img]').first();
-  await karten.focus();
-  // Schachbrett: Karte für Karte, jede zweite Stelle
-  await page.keyboard.press('ArrowRight');
-  for (let y = 0; y < 4; y++) {
-    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowLeft');
-    if (y % 2) await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('Enter');
-    await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('Enter');
-    await page.keyboard.press('ArrowDown');
-  }
-  await knopf(page, 'Weben');
-  await expect(page.getByText('Das ist Leinwand.')).toBeVisible({ timeout: 40_000 });
-  await knopf(page, 'Am Stoff ziehen');
-  await erwarte(page, 'weben', 'leinwand');
-});
-
 test('GPS: der Globus folgt Maus und Pfeiltasten, ein Klick schaltet einen Satelliten', async ({ page }) => {
   await gehe(page, 'werkstatt/gps');
   const globus = page.locator('[data-tisch] canvas').first();
@@ -351,4 +215,168 @@ test('GPS: der Globus folgt Maus und Pfeiltasten, ein Klick schaltet einen Satel
   await globus.focus();
   await page.keyboard.press('ArrowLeft');
   await expect.poll(bild).not.toBe(gedreht);
+});
+
+test('GPS: zwei Kreise, drei Kreise, Schlucht', async ({ page }) => {
+  test.setTimeout(120_000);
+  await gehe(page, 'werkstatt/gps');
+  const sat = (n: number): Promise<void> => page.getByRole('button', { name: new RegExp(`^Satellit ${n} `) }).click();
+  await sat(1);
+  await sat(3);
+  for (const v of [-1, -2, -1, 0]) await regler(page, 'Empfängeruhr', v);
+  await erwarte(page, 'gps', 'zwei');
+  await sat(5);
+  // Die Uhr in kleinen Schritten verstellen, bis sich alle Kreise in einem Punkt treffen
+  suche: for (const s of [1, -1])
+    for (let v = 0; Math.abs(v) <= 6; v += s * 0.08) {
+      await regler(page, 'Empfängeruhr', Number(v.toFixed(2)) || 0);
+      if ((await befund(page)).startsWith('Alle Kreise')) break suche;
+    }
+  await erwarte(page, 'gps', 'finden');
+  // Wie genau drei genügen, hängt davon ab, wie weit sie am Himmel auseinanderstehen: Dreiergruppen durchgehen
+  const alle = page.getByRole('button', { name: /^Satellit \d/ }), n = await alle.count();
+  const nurDiese = async (gruppe: number[]): Promise<void> => {
+    for (let i = 0; i < n; i++) if (((await alle.nth(i).getAttribute('aria-pressed')) === 'true') !== gruppe.includes(i)) await alle.nth(i).click();
+  };
+  gruppen: for (let a = 0; a < n; a++)
+    for (let b = a + 1; b < n; b++)
+      for (let c = b + 1; c < n; c++) {
+        await nurDiese([a, b, c]);
+        await page.waitForTimeout(350);
+        if ((await geloest(page, 'gps')).includes('guete')) break gruppen;
+      }
+  await erwarte(page, 'gps', 'guete', 2000);
+  await schalter(page, 'Zwischen hohen Häusern');
+  for (let i = 0; i < (await alle.count()); i++) if ((await alle.nth(i).getAttribute('aria-pressed')) !== 'true') await alle.nth(i).click();
+  await erwarte(page, 'gps', 'schlucht');
+});
+
+test('Pakete: vier Wege, zwei Ausfälle, feste Leitung, beste Größe', async ({ page }) => {
+  test.setTimeout(150_000);
+  await gehe(page, 'werkstatt/pakete');
+  await regler(page, 'Paketgröße', 5);
+  await knopf(page, 'Senden');
+  await erwarte(page, 'pakete', 'wege', 40_000);
+  await expect(page.getByRole('button', { name: 'Senden', exact: true })).toBeEnabled({ timeout: 40_000 });
+  await knopf(page, 'Senden');
+  await page.waitForTimeout(2500);
+  await page.getByRole('button', { name: /^SRI–Utah/ }).click();
+  await page.waitForTimeout(700);
+  await page.getByRole('button', { name: /^RAND–BBN/ }).click();
+  await erwarte(page, 'pakete', 'ausfall', 60_000);
+  await page.getByRole('button', { name: /^SRI–Utah/ }).click();
+  await page.getByRole('button', { name: /^RAND–BBN/ }).click();
+  await regler(page, 'Rauschen', 4);
+  for (const g of [2, 12, 24, 5, 4, 6, 3]) {
+    await regler(page, 'Paketgröße', g);
+    await bisFertig(page, 'Vierzig Sendungen messen');
+    if ((await geloest(page, 'pakete')).includes('groesse')) break;
+  }
+  await erwarte(page, 'pakete', 'groesse');
+  await regler(page, 'Rauschen', 0);
+  await wahl(page, 'Feste Leitung');
+  await knopf(page, 'Anrufen');
+  await page.waitForTimeout(6000);
+  // Eine der Leitungen, über die gerade gesprochen wird
+  for (const l of await page.getByRole('button', { name: /^[A-Z][A-Za-z]+–[A-Za-z]+ heil/ }).all()) {
+    if ((await geloest(page, 'pakete')).includes('gespraech')) break;
+    await l.click();
+  }
+  await erwarte(page, 'pakete', 'gespraech');
+});
+
+test('Telegraf: morsen, lesen, Relais, Atlantikkabel', async ({ page }) => {
+  test.setTimeout(150_000);
+  await gehe(page, 'werkstatt/telegraf');
+  const taste = page.getByRole('button', { name: 'Taste halten' });
+  await taste.focus();
+  for (const ms of [420, 110, 110]) {
+    await page.keyboard.down(' ');
+    await page.waitForTimeout(ms);
+    await page.keyboard.up(' ');
+    await page.waitForTimeout(1050);
+  }
+  await erwarte(page, 'telegraf', 'taste');
+  await regler(page, 'Entfernung', 600);
+  await stelle(page, 'Regen', true);
+  await regler(page, 'Zellen je Station', 60);
+  await regler(page, 'Relais unterwegs', 1);
+  await knopf(page, 'Strich');
+  await erwarte(page, 'telegraf', 'weit');
+  await knopf(page, 'Wort empfangen');
+  const feld = page.getByLabel('Was steht auf dem Streifen?');
+  await expect(feld).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(9000);
+  for (const w of ['GOLD', 'POST', 'ZUG', 'EIS', 'UHR', 'RAD', 'OFEN', 'GLAS', 'STAHL', 'DRAHT', 'NEBEL', 'HAFEN']) {
+    await feld.fill(w);
+    await knopf(page, 'Prüfen');
+    if ((await geloest(page, 'telegraf')).includes('lesen') || (await befund(page)).includes('richtig')) break;
+  }
+  await erwarte(page, 'telegraf', 'lesen');
+  await wahl(page, 'Durchs Meer');
+  const tempo = (w: number): Promise<void> => regler(page, 'Tempo', Math.round((200 * Math.log(w / 0.5)) / Math.log(120)) / 2);
+  await wahl(page, 'Lichtfleck am Spiegel');
+  await tempo(6);
+  await bisFertig(page, 'Senden');
+  await erwarte(page, 'telegraf', 'spiegel');
+  await knopf(page, 'Halbes Kabel');
+  await tempo(22);
+  await bisFertig(page, 'Senden');
+  await erwarte(page, 'telegraf', 'quadrat');
+});
+
+test('Neuron: von Hand, lernend, am Kreuz gescheitert, mit Zwischenneuronen', async ({ page }) => {
+  test.setTimeout(150_000);
+  await gehe(page, 'werkstatt/neuron');
+  await regler(page, 'Drehen', 110);
+  await regler(page, 'Verschieben', 0.05);
+  await erwarte(page, 'neuron', 'hand');
+  const lerne = async (aufgabe: string, versuche: number): Promise<void> => {
+    for (let i = 0; i < versuche; i++) {
+      await knopf(page, 'Vergessen');
+      await knopf(page, 'Lernen');
+      await page.waitForTimeout(400);
+      await expect(page.getByRole('button', { name: 'Lernen', exact: true })).toBeVisible({ timeout: 40_000 });
+      if ((await geloest(page, 'neuron')).includes(aufgabe)) return;
+    }
+    await erwarte(page, 'neuron', aufgabe);
+  };
+  await lerne('regel', 3);
+  await wahl(page, 'Über Kreuz');
+  await lerne('kreuz', 1);
+  await regler(page, 'Zwischenneuronen', 3);
+  await lerne('schicht', 8);
+  await wahl(page, 'Ring');
+  await lerne('sparsam', 12);
+  // Eigenes Beispiel mit der Tastatur
+  await wahl(page, 'Zwei Haufen');
+  await buehne(page).focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await expect(buehne(page)).toHaveAttribute('aria-label', /41 Beispielen/);
+});
+
+test('Sprachmodell: Salat, Schleife, Abschrift, neuer Satz', async ({ page }) => {
+  test.setTimeout(120_000);
+  await gehe(page, 'werkstatt/sprachmodell');
+  const bis = async (aufgabe: string, hoechstens = 6): Promise<void> => {
+    for (let i = 0; i < hoechstens; i++) {
+      await bisFertig(page, 'Zwanzig Wörter');
+      if ((await geloest(page, 'sprachmodell')).includes(aufgabe)) return;
+    }
+    await erwarte(page, 'sprachmodell', aufgabe);
+  };
+  await regler(page, 'Gedächtnis', 0);
+  await bis('salat');
+  await knopf(page, 'Die Menschen');
+  await regler(page, 'Gedächtnis', 1);
+  await regler(page, 'Wagemut', 0);
+  await bis('schleife');
+  await knopf(page, 'Das Rad');
+  await regler(page, 'Gedächtnis', 4);
+  await regler(page, 'Wagemut', 1);
+  await bis('abschrift');
+  await knopf(page, 'Um 1900');
+  await regler(page, 'Gedächtnis', 2);
+  await bis('satz');
 });

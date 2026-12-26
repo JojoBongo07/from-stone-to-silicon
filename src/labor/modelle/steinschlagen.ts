@@ -11,6 +11,10 @@ import { Flachkoerper, MAX_FLAECHEN, narbeVon, type Flaeche } from '../../three/
 export const CM = 7;
 export const GRENZWINKEL = 92;
 export const ZU_WEIT = 0.3;
+/** Spitzer als so ist die Kante schon Schneide. Der Hammer zerdrückt sie, statt etwas abzulösen */
+export const SCHON_SCHARF = 30;
+/** Unter diesem Rest lässt sich der Stein nicht mehr halten: Gramm und Dicke in der Mitte */
+export const REST_GRAMM = 90, REST_DICKE = 1.2 / CM;
 
 /**
  * Rohling: ein flaches Geröll. Rundum steile, stumpfe Ränder; nur an einer Seite laufen die
@@ -72,12 +76,13 @@ export function vorhersage(k: Flachkoerper, w: number, tiefe: number, kraft: num
   const laenge = Math.min(r * 1.2, tiefe * (2.8 + 8.1 * Math.min(1, winkel / 90) ** 2));
   const noetig = Math.max(0.12, (tiefe / 0.2) ** 0.9 * (0.5 + 0.5 * Math.min(1.2, winkel / 90))) * (1 - riss);
   const v = { winkel, tiefe, laenge, noetig, w };
-  if (k.flaechen.length >= MAX_FLAECHEN) return { ...v, ausgang: 'voll' };
+  if (k.flaechen.length >= MAX_FLAECHEN || aufgebraucht(k)) return { ...v, ausgang: 'voll' };
   if (tiefe > ZU_WEIT) return { ...v, ausgang: 'innen' };
   if (winkel > GRENZWINKEL) return { ...v, ausgang: 'stumpf' };
   if (kraft < noetig) return { ...v, ausgang: 'schwach' };
-  if (tiefe < 0.022) return { ...v, ausgang: 'splitter', laenge: 0.06 };
-  if (kraft > noetig * 1.9 && k.dicke(0, 0) < 0.42 && tiefe > 0.1) return { ...v, ausgang: 'bruch' };
+  if (tiefe < 0.022 || winkel < SCHON_SCHARF) return { ...v, ausgang: 'splitter', laenge: 0.06 };
+  const mitte = k.dicke(0, 0);
+  if ((mitte < 0.42 && tiefe > 0.1 && kraft > noetig * 1.9) || (mitte < 0.26 && kraft > noetig * 1.45)) return { ...v, ausgang: 'bruch' };
   return { ...v, ausgang: 'abschlag' };
 }
 
@@ -163,5 +168,6 @@ export function schneide(k: Flachkoerper): Schneide {
 }
 /** Masse in Gramm bei der Dichte von Feuerstein */
 export const masse = (k: Flachkoerper): number => k.volumen() * CM ** 3 * 2.6;
+export const aufgebraucht = (k: Flachkoerper): boolean => k.dicke(0, 0) < REST_DICKE || masse(k) < REST_GRAMM;
 /** Ungefähre Schneidenlänge eines Abschlags in cm: Umfang ohne die Schlagfläche */
 export const abschlagSchneide = (laenge: number): number => laenge * CM * 2.3;

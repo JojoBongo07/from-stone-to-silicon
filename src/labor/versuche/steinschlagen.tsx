@@ -3,11 +3,11 @@ import * as THREE from 'three';
 import { useTaste } from '../../app/umwelt.ts';
 import { klang } from '../../core/klang.ts';
 import { zahl } from '../../core/time.ts';
-import { sanft } from '../../three/buehne.ts';
+import { raeumeAb, sanft } from '../../three/buehne.ts';
 import { MAX_FLAECHEN, STEINE, abschlagNetz, geroell, steinErneuern, steinNetz, type Flachkoerper } from '../../three/stein.ts';
 import { werkbank, type Werkbank } from '../../three/werkbank.ts';
 import { Knopf, Regler } from '../../ui/index.tsx';
-import { CM, ZU_WEIT, abschlagSchneide, masse, narbe, narbenrand, rohling, schlage, schneide, vorhersage, type Ausgang, type Vorhersage } from '../modelle/steinschlagen.ts';
+import { CM, GRENZWINKEL, SCHON_SCHARF, ZU_WEIT, abschlagSchneide, masse, narbe, narbenrand, rohling, schlage, schneide, vorhersage, type Ausgang, type Vorhersage } from '../modelle/steinschlagen.ts';
 import { Befund, Griffe, Gruppe, Leinwand, Messwert, Messwerte, Reihe, Steuerung, Tisch, useLabor, useProgramm } from '../rahmen.tsx';
 import type { VersuchsText } from '../typen.ts';
 
@@ -23,6 +23,7 @@ export const text: VersuchsText = {
     'Über Erfolg entscheidet zuerst der Winkel zwischen Schlagfläche und Außenseite. Unter etwa 90° findet der Riss nach draußen. Ist die Kante stumpfer, läuft er in den Stein und verliert sich.',
     'Die Größe des Abschlags hängt am Abstand von der Kante. Mehr Kraft macht ihn nicht länger. Sie muss nur reichen, damit der Riss überhaupt durchläuft.',
     'Jede Narbe macht den Rand spitzer. Wer den Stein wendet und in die Narbe schlägt, gewinnt die nächste brauchbare Schlagfläche. So arbeitet man sich um den ganzen Stein, und aus dem Geröll wird ein beidseitig bearbeitetes Gerät.',
+    'Ein Faustkeil verlangt einen Plan. Wer nur auf einer Seite rundum schlägt, hat den Stein verbraucht, bevor er fertig ist. Wende ihn nach wenigen Schlägen, und schlage leichter, je dünner er wird.',
     'Achte auf die Abschläge am Boden. Zusammen tragen sie viel mehr Schneide als der Stein. Wahrscheinlich waren sie in der Oldowan-Zeit oft das eigentliche Ziel.',
   ],
   vereinfacht:
@@ -61,7 +62,10 @@ export default function Steinschlagen() {
   const [kraft, setKraft] = useState(60);
   const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' }>({ text: 'Wähle auf dem Stein einen Treffpunkt nahe am Rand. Die weiße Linie zeigt, was sich lösen würde.' });
   const riss = useRef<{ w: number; seite: number; n: number } | null>(null);
+  /** Was während eines Schlags verlangt wird, folgt gleich danach */
+  const danach = useRef<'schlag' | 'wende' | null>(null);
   const beschaeftigt = useRef(false);
+  const anfang = useRef(masse(z.k)), fertig = useRef(false), gewarnt = useRef(false);
 
   const r = useProgramm<Bank>((u) => baue(u));
   const nah = riss.current && riss.current.seite === z.seite && Math.abs(Math.atan2(Math.sin(riss.current.w - w), Math.cos(riss.current.w - w))) < 0.12 ? riss.current.n * 0.28 : 0;
@@ -72,7 +76,7 @@ export default function Steinschlagen() {
   useEffect(() => r.p.current?.wende(z.seite), [z.seite, r.da, r.p]);
   useEffect(() => {
     if (!r.p.current || beschaeftigt.current) return;
-    const moeglich = v.ausgang !== 'innen' && v.ausgang !== 'stumpf';
+    const moeglich = v.ausgang === 'abschlag' || v.ausgang === 'schwach' || v.ausgang === 'bruch';
     r.p.current.ziel(z.k, v, z.seite, moeglich && v.tiefe > 0.022 ? narbenrand(z.k, narbe(z.k, v, z.seite)) : []);
   });
 
@@ -83,7 +87,11 @@ export default function Steinschlagen() {
     setTiefe(Math.max(0.01, Math.min(0.42, z.k.rand(o.w) - o.r)));
   };
   const schlag = (): void => {
-    if (beschaeftigt.current || z.kaputt || !r.p.current) return;
+    if (z.kaputt || !r.p.current) return;
+    if (beschaeftigt.current) {
+      danach.current = 'schlag';
+      return;
+    }
     const winkelText = `${Math.round(v.winkel)}°`;
     const frisch = !!z.k.flaechen[z.k.hoehe(Math.cos(w) * (z.k.rand(w) - tiefe), Math.sin(w) * (z.k.rand(w) - tiefe), -z.seite as 1 | -1).i]?.narbe;
     let i: number | null = null;
@@ -98,13 +106,18 @@ export default function Steinschlagen() {
     });
     const cm = v.laenge * CM;
     const texte: Record<Ausgang, [string, ('gut' | 'schlecht')?]> = {
-      abschlag: [`Sauber: ein Abschlag von etwa ${zahl(cm, 1)} cm. Die Kante maß ${winkelText}, der Riss fand den Weg nach draußen.`, 'gut'],
-      splitter: ['Nur Splitter. Der Treffpunkt lag fast auf der Kante, sie ist zerbröselt.', 'schlecht'],
+      abschlag: [`${cm < 1.5 ? 'Nur ein kleiner' : 'Sauber: ein'} Abschlag von etwa ${zahl(cm, 1)} cm. Die Kante maß ${winkelText}, der Riss fand den Weg nach draußen.`, 'gut'],
+      splitter: [
+        v.winkel < SCHON_SCHARF
+          ? `Nur Splitter. Mit ${winkelText} ist die Kante hier schon messerscharf, der Hammer zerdrückt sie bloß. Lass sie stehen und such eine stumpfere Stelle.`
+          : 'Nur Splitter. Der Treffpunkt lag fast auf der Kante, sie ist zerbröselt.',
+        'schlecht',
+      ],
       stumpf: [`Nichts löst sich. Die Kante misst hier ${winkelText}; ab etwa 90° läuft der Riss in den Stein hinein. Suche eine spitzere Stelle oder nutze den Rand einer Narbe.`, 'schlecht'],
       schwach: ['Zu schwach. Der Riss ist angelegt, aber stecken geblieben. Ein zweiter Schlag an derselben Stelle braucht weniger Kraft.', 'schlecht'],
       innen: ['Zu weit von der Kante. Der Stein schluckt den Schlag, ohne dass sich etwas löst.', 'schlecht'],
       bruch: ['Quer durchgebrochen. Das Stück war schon dünn und der Schlag zu hart. Das passierte auch geübten Leuten.', 'schlecht'],
-      voll: ['Der Stein ist aufgebraucht. Nimm einen neuen.', 'schlecht'],
+      voll: ['Von dem Stein ist zu wenig übrig, er lässt sich nicht mehr halten. Nimm einen neuen und wende ihn früher.', 'schlecht'],
     };
     const [t, art] = texte[v.ausgang];
     setBefund({ text: t, art });
@@ -118,19 +131,40 @@ export default function Steinschlagen() {
       const e = schneide(z.k);
       if (e.scharf >= 20) loese('schneide');
       if (e.beidseitig >= 0.8) loese('faustkeil');
+      const m = masse(z.k);
+      if (e.beidseitig >= 0.8 && !fertig.current) {
+        fertig.current = true;
+        setBefund({ text: `Vier Fünftel des Randes sind von beiden Seiten bearbeitet. Du hältst einen Faustkeil von ${zahl(Math.round(m / 10) * 10)} Gramm in der Hand.`, art: 'gut' });
+      } else if (e.beidseitig < 0.3 && m < 0.45 * anfang.current && !gewarnt.current) {
+        gewarnt.current = true;
+        setBefund({ text: `${t} Vom Stein ist aber schon mehr als die Hälfte fort. Wende ihn, sonst reicht er nicht für einen Faustkeil.` });
+      }
     }
   };
   const wende = (): void => {
-    if (beschaeftigt.current) return;
+    if (beschaeftigt.current) {
+      danach.current = 'wende';
+      return;
+    }
     setZ({ ...z, seite: -z.seite as 1 | -1 });
     setW(Math.atan2(-Math.sin(w), Math.cos(w)));
     klang('klick');
   };
   const frei = (): void => {
-    setZ(neu(z.seed + 1));
-    riss.current = null;
+    const n = neu(z.seed + 1);
+    setZ(n);
+    anfang.current = masse(n.k);
+    fertig.current = gewarnt.current = false;
+    riss.current = danach.current = null;
     setBefund({ text: 'Ein neues Geröll. Suche zuerst die Stelle, an der die Kante von Natur aus spitz ist.' });
   };
+  useEffect(() => {
+    const d = danach.current;
+    if (!d || beschaeftigt.current) return;
+    danach.current = null;
+    if (d === 'wende') wende();
+    else schlag();
+  });
   useTaste((e) => {
     const t = e.target as HTMLElement;
     if (e.ctrlKey || e.metaKey || e.altKey || t.closest('input,textarea,select,dialog,[role=radiogroup]')) return;
@@ -163,7 +197,7 @@ export default function Steinschlagen() {
           onClick={(e) => {
             const g = gedrueckt.current;
             // Maus: Klick schlägt. Berührung setzt nur den Treffpunkt; geschlagen wird mit dem Knopf
-            if ((e.nativeEvent as PointerEvent).pointerType === 'mouse' && g && Math.hypot(g.x - e.clientX, g.y - e.clientY) < 6) schlag();
+            if ((e.nativeEvent as PointerEvent).pointerType === 'mouse' && !beschaeftigt.current && g && Math.hypot(g.x - e.clientX, g.y - e.clientY) < 6) schlag();
           }}
         >
           <Leinwand r={r} label="Geröll aus Feuerstein, von der Seite gesehen, von der sich der Abschlag löst. Pfeiltasten verschieben den Treffpunkt, Leertaste schlägt, W wendet." />
@@ -186,7 +220,7 @@ export default function Steinschlagen() {
       <Steuerung>
         <Schnittbild z={z} v={v} />
         <Messwerte>
-          <Messwert name="Kantenwinkel" wert={`${Math.round(v.winkel)}°`} warnung={v.winkel > 92} />
+          <Messwert name="Kantenwinkel" wert={`${Math.round(v.winkel)}°`} warnung={v.winkel > GRENZWINKEL || v.winkel < SCHON_SCHARF} />
           <Messwert name="Abstand zur Kante" wert={zahl(v.tiefe * CM * 10, 0)} einheit="mm" warnung={v.tiefe > ZU_WEIT} />
         </Messwerte>
         <Befund art={befund.art ?? null}>{befund.text}</Befund>
@@ -210,26 +244,31 @@ export default function Steinschlagen() {
 function Schnittbild({ z, v }: { z: Zustand; v: Vorhersage }) {
   const { k, seite } = z;
   const c = Math.cos(v.w), s = Math.sin(v.w), r = k.rand(v.w);
-  const B = 400, M = 250, X = (q: number): number => 46 + q * M, Y = (h: number): number => 92 - h * M;
-  const n = 60, tief = 1.3;
-  const hinten: string[] = [], vorn: string[] = [];
+  const B = 400, M = 230, tief = 1.4, n = 70;
+  // Vom Rand nach innen, bis der Stein auf der anderen Seite zu Ende ist
+  const quer: [q: number, hinten: number, vorn: number][] = [];
   for (let i = 0; i <= n; i++) {
     const q = (i / n) ** 1.6 * tief;
     const h1 = k.hoehe(c * (r - q), s * (r - q), -seite as 1 | -1).z, h2 = k.hoehe(c * (r - q), s * (r - q), seite).z;
-    hinten.push(`${X(q).toFixed(1)} ${Y(h1).toFixed(1)}`);
-    vorn.unshift(`${X(q).toFixed(1)} ${Y(-h2).toFixed(1)}`);
+    if (!Number.isFinite(h1 + h2) || (i > 2 && h1 + h2 <= 0)) break;
+    quer.push([q, h1, h2]);
   }
-  const oben = k.hoehe(c * (r - v.tiefe), s * (r - v.tiefe), -seite as 1 | -1).z;
+  // Die dickste Stelle liegt in der Bildmitte, damit auch schmale Reste im Bild bleiben
+  const dick = quer.reduce((x, y) => (y[1] + y[2] > x[1] + x[2] ? y : x), quer[0] ?? [0, 0, 0]);
+  const X = (q: number): number => 46 + q * M, Y = (h: number): number => 98 - (h - (dick[1] - dick[2]) / 2) * M;
+  const hinten = quer.map(([q, h]) => `${X(q).toFixed(1)} ${Y(h).toFixed(1)}`), vorn = quer.map(([q, , h]) => `${X(q).toFixed(1)} ${Y(-h).toFixed(1)}`).reverse();
+  const h0 = k.hoehe(c * (r - v.tiefe), s * (r - v.tiefe), -seite as 1 | -1).z, oben = Number.isFinite(h0) ? h0 : 0;
   // Rissverlauf aus dem Modell
   let pfad = '';
-  if (v.ausgang !== 'innen' && v.ausgang !== 'stumpf' && v.tiefe > 0.022) {
+  const loestSich = v.ausgang === 'abschlag' || v.ausgang === 'schwach' || v.ausgang === 'bruch';
+  if (loestSich) {
     const f = narbe(k, v, seite);
     for (let i = 0; i <= 24; i++) {
       const q = v.tiefe * 0.9 + (i / 24) * (v.laenge - v.tiefe * 0.9);
       const x = c * (r - q), y = s * (r - q), g = f.R * f.R - (x - f.c.x) ** 2 - (y - f.c.y) ** 2;
       if (g < 0) continue;
       const h = seite * f.c.z - Math.sqrt(g);
-      if (h > k.hoehe(x, y, seite).z) break;
+      if (!(h <= k.hoehe(x, y, seite).z)) break;
       pfad += `${pfad ? 'L' : 'M'}${X(q).toFixed(1)} ${Y(-h).toFixed(1)}`;
     }
   } else if (v.ausgang === 'stumpf' || v.ausgang === 'innen') pfad = `M${X(v.tiefe)} ${Y(oben)}q8 22 34 34`;
@@ -242,7 +281,7 @@ function Schnittbild({ z, v }: { z: Zustand; v: Vorhersage }) {
       <text x={px + 16} y={Math.max(14, py - 34)} fontSize={14} fill="var(--fg)">
         Schlag
       </text>
-      {v.ausgang !== 'innen' && v.ausgang !== 'stumpf' && (
+      {loestSich && (
         <text x={X(0) - 26} y={184} fontSize={14} fill="var(--fg)">
           Abschlag, {zahl(v.laenge * CM, 1)} cm
         </text>
@@ -280,14 +319,17 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
   const fliegt: { m: THREE.Object3D; v: THREE.Vector3; d: THREE.Vector3; ruht: boolean }[] = [];
   const v3 = new THREE.Vector3();
 
+  const raeume = (o: THREE.Object3D): void => {
+    boden.remove(o);
+    raeumeAb(o);
+  };
   b.neuerStein = (k) => {
     if (stein) {
       dreher.remove(stein);
       stein.geometry.dispose();
       (stein.material as THREE.Material).dispose();
     }
-    boden.clear();
-    fliegt.length = 0;
+    fliegt.splice(0).forEach((f) => raeume(f.m));
     k0 = k;
     stein = steinNetz(k, STEINE.grau, DETAIL);
     dreher.add(stein);
@@ -355,7 +397,7 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     boden.add(o);
     const aussen = o.position.clone().setZ(0).normalize();
     fliegt.push({ m: o, v: new THREE.Vector3(aussen.x * 0.9 + (Math.random() - 0.5) * 0.4, 0.5 + aussen.y * 0.3, 1.1 + Math.random() * 0.6), d: new THREE.Vector3(3 + Math.random() * 4, Math.random() * 4 - 2, Math.random() * 4 - 2), ruht: false });
-    if (fliegt.length > 26) boden.remove(fliegt.shift()!.m);
+    if (fliegt.length > 26) raeume(fliegt.shift()!.m);
   };
   b.bewege = (dt) => {
     let an = false;

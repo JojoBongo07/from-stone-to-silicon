@@ -24,7 +24,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'rechner', testIgnore: /telefon/, use: { viewport: { width: 1280, height: 800 } } },
-    { name: 'telefon', testMatch: /(telefon|ansichten|barrierefrei|aufgaben)\.spec/, use: { ...devices['Pixel 7'] } },
+    { name: 'telefon', testMatch: /(telefon|ansichten|barrierefrei|werkstatt-hand|werkstatt-strom)\.spec/, use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort --host 127.0.0.1',
