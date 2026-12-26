@@ -272,6 +272,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['waag', 'masse', 'sekunde', 'cayenne'],
     laden: () => import('./versuche/uhr.tsx'),
   },
+  {
+    id: 'gps',
+    titel: 'Wo bin ich?',
+    frage: 'Wie findet dein Telefon seinen Ort, ohne jemanden zu fragen?',
+    gruppe: 'strom',
+    epoche: 'orbit',
+    tech: ['gps', 'relativitaet'],
+    aufgaben: ['zwei', 'finden', 'guete', 'schlucht'],
+    laden: () => import('./versuche/gps.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

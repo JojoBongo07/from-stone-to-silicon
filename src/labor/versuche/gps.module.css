@@ -1,0 +1,53 @@
+.liste {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.liste button {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.5rem;
+  border: 0;
+  background: var(--feld);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--g-1);
+  text-align: left;
+  cursor: pointer;
+}
+.liste button:hover {
+  background: var(--feld-2);
+}
+.liste i {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid var(--fg-2);
+  border-radius: 50%;
+}
+.liste button[aria-pressed='true'] {
+  font-weight: 620;
+}
+.liste button[aria-pressed='true'] i {
+  border-color: var(--fg);
+  background: var(--fg);
+}
+.liste small {
+  font-size: inherit;
+  font-weight: 440;
+  color: var(--fg-2);
+}
+.liste b {
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 47.99rem) {
+  .liste button {
+    min-height: 2.9rem;
+  }
+}

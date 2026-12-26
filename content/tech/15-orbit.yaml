@@ -321,7 +321,7 @@
     - { jahr: 2020, art: verbreitung, ort: "Xichang, China", region: ostasien, lat: 28.25, lon: 102.03, text: "BeiDou deckt die ganze Erde ab." }
   links:
     - { von: satellit, typ: historisch, text: "Aus dem Piepsen des Sputnik errechneten Physiker seine Bahn. Umgekehrt ging es auch." }
-    - { von: relativitaet, typ: technisch, text: "Ohne sie läge man nach einem Tag zehn Kilometer daneben." }
+    - { von: relativitaet, typ: technisch, text: "Ohne ihre Korrektur würde jede gemessene Entfernung Tag für Tag um elf Kilometer falscher." }
     - { von: chronometer, typ: historisch, text: "Harrison brachte die Heimatzeit mit aufs Schiff, GPS funkt sie." }
     - { von: kompass, typ: parallel, text: "Auch er zeigte den Weg, wenn kein Stern zu sehen war." }
     - { von: weltkarte, typ: technisch, text: "Ein Ort braucht ein Netz aus Koordinaten." }
