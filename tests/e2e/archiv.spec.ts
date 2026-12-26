@@ -44,6 +44,42 @@ test('Artikel: Modell, Regler, Merken, Notiz, Nachbarn, Quellen', async ({ page 
   await expect(page.getByText('Oersteds Nadel zuckt')).toBeVisible();
 });
 
+test('Modell: ziehen, Pfeiltasten, Lupe und zurück zur Ausgangslage', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await feldbuch(page);
+  await gehe(page, 'archiv/faustkeil');
+  const flaeche = page.locator('canvas[data-lage="da"]');
+  await expect(flaeche).toBeVisible();
+  /** Bild der Fläche, sobald sich nichts mehr bewegt */
+  const ruhig = async (): Promise<string> => {
+    let vorher = '', jetzt = (await flaeche.screenshot()).toString('base64');
+    for (let i = 0; i < 40 && jetzt !== vorher; i++) {
+      await page.waitForTimeout(150);
+      vorher = jetzt;
+      jetzt = (await flaeche.screenshot()).toString('base64');
+    }
+    expect(jetzt, 'das Modell kommt zur Ruhe').toBe(vorher);
+    return jetzt;
+  };
+  const anfang = await ruhig(), k = (await flaeche.boundingBox())!;
+  await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(k.x + k.width / 2 + 160, k.y + k.height / 2 - 40, { steps: 8 });
+  await page.mouse.up();
+  const gedreht = await ruhig();
+  expect(gedreht).not.toBe(anfang);
+  await page.getByRole('button', { name: 'Vergrößern' }).click();
+  const nah = await ruhig();
+  expect(nah).not.toBe(gedreht);
+  await page.getByRole('img', { name: /^3D-Modell: Faustkeil/ }).focus();
+  await page.keyboard.press('ArrowLeft');
+  expect(await ruhig()).not.toBe(nah);
+  await page.getByRole('button', { name: 'Ansicht zurücksetzen' }).click();
+  await page.mouse.move(5, 5);
+  await page.getByRole('button', { name: 'Ansicht zurücksetzen' }).blur();
+  expect(await ruhig()).toBe(anfang);
+});
+
 test('jeder Eintrag des Bestands öffnet einen vollständigen Artikel', async ({ page }) => {
   test.setTimeout(150_000);
   await feldbuch(page);
