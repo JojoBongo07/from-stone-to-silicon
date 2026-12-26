@@ -191,15 +191,13 @@ function kurzVor(halt: (z: Zustand) => boolean, plan: (z: Zustand) => Plan, saat
 }
 async function einlesen(page: Page, z: Zustand): Promise<void> {
   await gehe(page, 'tal');
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'tal.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(
-        JSON.stringify({ art: 'tal', version: 1, id: 'aue-probe', zeit: 1, z, hinweise: [] }),
-      ),
-    });
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'tal.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({ art: 'tal', version: 1, id: 'aue-probe', zeit: 1, z, hinweise: [] }),
+    ),
+  });
   await expect(page.getByRole('button', { name: 'Eine Generation weiter' })).toBeVisible();
 }
 

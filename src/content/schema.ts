@@ -71,7 +71,10 @@ export const sourceSchema = z.strictObject({
   jahr: z.union([z.number().int(), text]).optional(),
   titel: text,
   in: text.optional(),
-  doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(),
+  doi: z
+    .string()
+    .regex(/^10\.\d{4,9}\/\S+$/)
+    .optional(),
   isbn: text.optional(),
   url: z.url().optional(),
 });

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "From Stone to Silicon – Die Geschichte menschlicher Innovation als interaktives 3D-Museum, Technologiebaum, Enzyklopädie, Werkstatt und Simulationsspiel.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "engines": {
     "node": ">=22.18"
   },
@@ -20,6 +20,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test --trace off",
     "sources:verify": "node scripts/verify-sources.ts",
+    "sources:list": "npm run content && node scripts/quellenverzeichnis.ts",
     "thumbs": "node scripts/render-thumbs.ts",
     "check": "npm run lint && npm run typecheck && npm test"
   },

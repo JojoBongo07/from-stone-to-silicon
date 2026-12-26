@@ -956,7 +956,8 @@ export class Tal implements Programm {
     this.h = h;
     this.messe();
   }
-  enge(_schmal: boolean): void {
+  /** Nach einem Wechsel des Layouts: Die Kopfleiste hat dann eine andere Höhe */
+  neuVermessen(): void {
     this.messe();
     this.u.anstoss();
   }

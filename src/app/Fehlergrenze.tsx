@@ -27,14 +27,18 @@ export class Fehlergrenze extends Component<Props, { fehler: Error | null; schlu
   override render(): ReactNode {
     const { fehler } = this.state;
     if (!fehler) return this.props.children;
-    const t = T().fehler;
+    const t = T().fehler,
+      ladefehler = /import|fetch|laden|load/i.test(fehler.message);
+    // Ein Programmstück, das einmal fehlte, gibt React nicht mehr her. Neu laden holt auch die neuen Dateinamen,
+    // falls inzwischen eine neue Fassung ausgeliefert wurde.
+    const nochmal = (): void => (ladefehler ? window.location.reload() : this.setState({ fehler: null }));
     return (
       <div className={s.fehler}>
         <Schild className={s.fehlerSchild}>
           <h1>{t.titel}</h1>
-          <p className="lese">{/import|fetch|laden|load/i.test(fehler.message) ? t.laden : t.text}</p>
+          <p className="lese">{ladefehler ? t.laden : t.text}</p>
           <div className={s.reihe}>
-            <Knopf art="haupt" onClick={() => this.setState({ fehler: null })}>
+            <Knopf art="haupt" onClick={nochmal}>
               {t.nochmal}
             </Knopf>
             <KnopfVerweis href="#/">{t.start}</KnopfVerweis>

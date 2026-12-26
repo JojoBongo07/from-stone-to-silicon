@@ -45,7 +45,8 @@ export const alleTech = (): TechCore[] => k().tech;
 export const tech = (id: string): TechCore | undefined => g?.get(id);
 export const graph = (): TechGraph => g!;
 export const vokabular = (): Vocab => k().vokabular;
-export const epochenfarbe = (id: EpochId): Zeitfarbe => farben.get(id) ?? { roh: '#888888', flint: '#aaaaaa', kreide: '#555555' };
+export const epochenfarbe = (id: EpochId): Zeitfarbe =>
+  farben.get(id) ?? { roh: '#888888', flint: '#aaaaaa', kreide: '#555555' };
 
 export const kategorieName = (id: CategoryId): string => k().vokabular.kategorien[id].name;
 export const regionName = (id: RegionId): string => k().vokabular.regionen[id].name;
@@ -77,11 +78,14 @@ export async function ladeArtikel(id: string): Promise<Article> {
   if (!a) throw new Error(`Artikel fehlt: ${id}`);
   return a;
 }
-export const ladePunkte = (): Promise<MapPoint[]> => einmal('punkte', () => aus(punkteDateien, 'punkte.json'));
-export const ladeQuellen = (): Promise<Beleg[]> => einmal('quellen', () => aus(quellenDateien, 'quellen.json'));
+export const ladePunkte = (): Promise<MapPoint[]> =>
+  einmal('punkte', () => aus(punkteDateien, 'punkte.json'));
+export const ladeQuellen = (): Promise<Beleg[]> =>
+  einmal('quellen', () => aus(quellenDateien, 'quellen.json'));
 export const ladeExtra = (): Promise<ExtraData> => einmal('extra', () => aus(extraDateien, 'extra.json'));
 
-export const ladeSuchwoerter = (): Promise<Record<string, string>> => einmal('suche', () => aus(sucheDateien, 'suche.json'));
+export const ladeSuchwoerter = (): Promise<Record<string, string>> =>
+  einmal('suche', () => aus(sucheDateien, 'suche.json'));
 
 export type Zustand<T> = { daten?: T; fehler?: Error; laedt: boolean };
 

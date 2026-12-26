@@ -188,7 +188,7 @@ export const HINWEISE: readonly { id: string; wenn: (z: Zustand, a: Auskunft) =>
   { id: 'mangel', wenn: (_z, a) => a.p.versorgt < 0.6 },
   {
     id: 'knapp',
-    wenn: (z, a) => z.runde > 8 && z.menschen < 90 && a.p.wachstum < 0.02 && !z.wissen.ackerbau,
+    wenn: (z, a) => z.runde > 8 && z.menschen < 160 && a.p.wachstum < 0.02 && !z.wissen.ackerbau,
   },
   {
     id: 'stoff',

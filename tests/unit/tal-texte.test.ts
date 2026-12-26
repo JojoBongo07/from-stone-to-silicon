@@ -1,18 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { HINWEISE, auskunft } from '../../src/tal/auskunft.ts';
 import { EREIGNISSE, MARKEN } from '../../src/tal/ereignisse.ts';
 import { BAUTEN, KOENNEN } from '../../src/tal/koennen.ts';
 import {
   VERMAECHTNISSE,
   entscheide,
   freieHaende,
+  leererPlan,
   moeglichkeiten,
   neu,
   runde,
 } from '../../src/tal/maschine.ts';
 import { rateBau, rateFokus, ratePlan, rateWahl } from '../../src/tal/rat.ts';
 import { holeTal, liesDatei, neuesTal, pruefe, sichere, taeler, vergiss } from '../../src/tal/speicher.ts';
-import { ARBEITEN, STOFFE, type WeltId, type Zustand } from '../../src/tal/typen.ts';
+import { ARBEITEN, STOFFE, type Plan, type WeltId, type Zustand } from '../../src/tal/typen.ts';
 import { WELTEN, WELT_REIHE } from '../../src/tal/welten.ts';
 import { talTexte } from '../../src/tal/texte/index.ts';
 
@@ -111,6 +113,38 @@ describe('Texte des Tals', () => {
       'menschen',
     ])
       expect(arten.has(a), a).toBe(true);
+  });
+});
+
+describe('Hinweise des Tals', () => {
+  /** Runde, in der ein Hinweis zum ersten Mal zutrifft */
+  const wann = (id: string, zuege: (z: Zustand) => Plan, runden: number, welt: WeltId): number | null => {
+    const h = HINWEISE.find((x) => x.id === id)!;
+    let z = neu(welt, 4711);
+    while (!z.zuEnde && z.runde <= runden) {
+      if (z.ereignis) {
+        z = entscheide(z, rateWahl(z));
+        continue;
+      }
+      z = { ...z, plan: zuege(z) };
+      if (h.wenn(z, auskunft(z))) return z.runde;
+      z = runde(z, z.plan);
+    }
+    return null;
+  };
+  it('sagt einer Gruppe, die nur sammelt und jagt, woran sie nicht wächst', () => {
+    const plan: Plan = { ...leererPlan(), sammeln: 7, jagen: 3, rohstoffe: 1, lehren: 1 };
+    for (const welt of WELT_REIHE) {
+      const r = wann('knapp', () => plan, 40, welt);
+      expect(r, welt).not.toBeNull();
+      expect(r, welt).toBeGreaterThan(8);
+    }
+  });
+  it('erklärt die Hände sofort und die Ideen, sobald es welche gibt', () => {
+    for (const welt of WELT_REIHE) {
+      expect(wann('haende', ratePlan, 5, welt), welt).toBe(1);
+      expect(wann('idee', ratePlan, 10, welt), welt).toBeLessThanOrEqual(5);
+    }
   });
 });
 

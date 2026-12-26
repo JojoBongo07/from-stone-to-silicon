@@ -55,6 +55,16 @@
   "weg": "crossref",
   "ok": true
  },
+ "aldenderfer-2008": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "alder-2002": {
+  "am": "2026-12-26",
+  "weg": "openlibrary",
+  "ok": true
+ },
  "algaze-2008": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -151,6 +161,16 @@
   "weg": "crossref",
   "ok": true
  },
+ "babinsky-2003": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "babrauskas-2002": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "backus-1978": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -211,6 +231,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "bard-2018": {
+  "am": "2026-12-26",
+  "weg": "openlibrary",
+  "ok": true
+ },
  "bardeen-1948": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -234,6 +259,11 @@
  "bauchmueller-2014": {
   "am": "2026-12-25",
   "weg": "url",
+  "ok": true
+ },
+ "bebber-2023": {
+  "am": "2026-12-26",
+  "weg": "crossref",
   "ok": true
  },
  "beckert-2014": {
@@ -307,6 +337,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "biggerstaff-2014": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "bird-2019": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -334,6 +369,16 @@
  },
  "bocquet-appel-2011": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "bogdandy-1971": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "bohr-2011": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -422,6 +467,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "brownrigg-2022": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "broz-2006": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -442,6 +492,11 @@
   "weg": "openlibrary",
   "ok": true,
   "hinweis": "Auflage 1998"
+ },
+ "buolamwini-2018": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
  },
  "buringh-2009": {
   "am": "2026-12-25",
@@ -592,6 +647,16 @@
   "weg": "url",
   "ok": true
  },
+ "chrisomalis-2010": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "clapham-1980": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "clarkson-2017": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -599,6 +664,11 @@
  },
  "cline-2014": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "closs-1996": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -614,6 +684,11 @@
  },
  "cohen-1973": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "collina-1993": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -698,6 +773,11 @@
   "ok": true,
   "hinweis": "Auflage 2003"
  },
+ "cross-2004": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "crouch-1989": {
   "am": "2026-12-25",
   "weg": "openlibrary",
@@ -705,6 +785,11 @@
  },
  "crow-1997": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "culick-2003": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -722,6 +807,11 @@
  "dapschauskas-2022": {
   "am": "2026-12-25",
   "weg": "crossref",
+  "ok": true
+ },
+ "davey-2015": {
+  "am": "2026-12-26",
+  "weg": "url",
   "ok": true
  },
  "davis-2025": {
@@ -764,8 +854,18 @@
   "weg": "crossref",
   "ok": true
  },
+ "denham-2011": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "dennard-1974": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "denny-2010": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -819,6 +919,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "dipiazza-2014": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "dohrn-1996": {
   "am": "2026-12-25",
   "weg": "openlibrary",
@@ -854,13 +959,33 @@
   "weg": "openlibrary",
   "ok": true
  },
+ "drysdale-2011": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "durumeric-2014": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "easton-2013": {
   "am": "2026-12-25",
   "weg": "openlibrary",
   "ok": true
  },
+ "eb-1911-telegraph": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "edgerton-1975": {
   "am": "2026-12-25",
+  "weg": "openlibrary",
+  "ok": true
+ },
+ "eghbal-2020": {
+  "am": "2026-12-26",
   "weg": "openlibrary",
   "ok": true
  },
@@ -940,6 +1065,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "fall-2014": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "faraday-1832": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -950,13 +1080,33 @@
   "weg": "crossref",
   "ok": true
  },
+ "fas-r7": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "febvre-1976": {
   "am": "2026-12-25",
   "weg": "openlibrary",
   "ok": true
  },
+ "fine-1993": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "finestone-2025": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "finney-1977": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "flad-2005": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -978,6 +1128,11 @@
  "flink-1988": {
   "am": "2026-12-25",
   "weg": "openlibrary",
+  "ok": true
+ },
+ "foege-1971": {
+  "am": "2026-12-26",
+  "weg": "crossref",
   "ok": true
  },
  "forbes-1970": {
@@ -1037,6 +1192,21 @@
  },
  "fyfe-2018": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "galileo-projekt-fernrohr": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
+ "galloway-1989": {
+  "am": "2026-12-26",
+  "weg": "openlibrary",
+  "ok": true
+ },
+ "gani-2001": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -1161,6 +1331,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "greco-1993": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "grissom-2000": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -1168,6 +1343,16 @@
  },
  "groo-2013": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "gruenbaum-1980": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "guerra-2017": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -1222,6 +1407,11 @@
   "weg": "openlibrary",
   "ok": true
  },
+ "harlizius-2017": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "harmand-2015": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -1251,6 +1441,16 @@
  "headrick-1991": {
   "am": "2026-12-25",
   "weg": "crossref",
+  "ok": true
+ },
+ "hearle-1965": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "heart-1978": {
+  "am": "2026-12-26",
+  "weg": "url",
   "ok": true
  },
  "hecht-1999": {
@@ -1354,6 +1554,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "hofstetter-1944": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "holl-2009": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -1394,6 +1599,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "hough-1928": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "hounshell-1984": {
   "am": "2026-12-25",
   "weg": "openlibrary",
@@ -1416,6 +1626,11 @@
  },
  "humphris-2017": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "hunt-2021": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -1457,6 +1672,16 @@
  },
  "ilardi-2007": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "imhausen-2016": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "irwin-2022": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -1660,6 +1885,11 @@
   "weg": "openlibrary",
   "ok": true
  },
+ "klopsteg-1943": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "koch-2019": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -1675,9 +1905,19 @@
   "weg": "crossref",
   "ok": true
  },
+ "kooi-1983": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "kragh-1999": {
   "am": "2026-12-25",
   "weg": "openlibrary",
+  "ok": true
+ },
+ "krebs-wostok": {
+  "am": "2026-12-26",
+  "weg": "url",
   "ok": true
  },
  "krizhevsky-2017": {
@@ -1690,6 +1930,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "kula-1986": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "kvavadze-2009": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -1697,6 +1942,11 @@
  },
  "laithwaite-1987": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "lam-2016": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -1719,6 +1969,11 @@
  "lane-2015": {
   "am": "2026-12-25",
   "weg": "crossref",
+  "ok": true
+ },
+ "langdon-1986": {
+  "am": "2026-12-26",
+  "weg": "openlibrary",
   "ok": true
  },
  "larson-2014": {
@@ -1772,6 +2027,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "lerner-2002": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "leusch-2015": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -1806,6 +2066,11 @@
  },
  "librado-2021": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "lilienthal-1889": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -1851,6 +2116,11 @@
  },
  "liu-eisen-2025": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "locke-1912": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -1940,6 +2210,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "maixner-2021": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "maloney-2022": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -2016,8 +2291,18 @@
   "weg": "crossref",
   "ok": true
  },
+ "mckillop-2005": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "mcpherron-2010": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "mcquillan-1980": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -2098,6 +2383,17 @@
   "ok": true,
   "hinweis": "Auflage 2011"
  },
+ "minsky-1969": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true,
+  "hinweis": "Auflage 2017/2017/2017"
+ },
+ "mintz-1985": {
+  "am": "2026-12-26",
+  "weg": "openlibrary",
+  "ok": true
+ },
  "mirti-1999": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -2138,6 +2434,16 @@
   "weg": "crossref",
   "ok": true
  },
+ "moritz-2000": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "morton-2008": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "morus-1998": {
   "am": "2026-12-25",
   "weg": "openlibrary",
@@ -2157,6 +2463,11 @@
  "moxham-2022": {
   "am": "2026-12-25",
   "weg": "crossref",
+  "ok": true
+ },
+ "murphy-2021": {
+  "am": "2026-12-26",
+  "weg": "url",
   "ok": true
  },
  "murray-2022": {
@@ -2260,9 +2571,19 @@
   "weg": "crossref",
   "ok": true
  },
+ "nihf-rillieux": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "nissen-1986": {
   "am": "2026-12-25",
   "weg": "crossref",
+  "ok": true
+ },
+ "nist-meter": {
+  "am": "2026-12-26",
+  "weg": "url",
   "ok": true
  },
  "noaa-co2": {
@@ -2346,6 +2667,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "nyblom-2023": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "nye-2013": {
   "am": "2026-12-25",
   "weg": "openlibrary",
@@ -2369,6 +2695,11 @@
  },
  "oleson-2009": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "olmsted-1942": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -2406,6 +2737,21 @@
  "pacey-1990": {
   "am": "2026-12-25",
   "weg": "openlibrary",
+  "ok": true
+ },
+ "palmer-2009": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "pan-1993": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "pancanal-schleusen": {
+  "am": "2026-12-26",
+  "weg": "url",
   "ok": true
  },
  "parsons-1934": {
@@ -2529,6 +2875,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "puig-2007": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "purugganan-2009": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -2556,6 +2907,16 @@
  },
  "radivojevic-2013": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "raepsaet-2009": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "raffel-2022": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -2725,6 +3086,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "russell-1865": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "saiki-1988": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -2737,6 +3103,11 @@
  },
  "sanger-1977": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "santoso-2019": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },
@@ -2830,6 +3201,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "shannon-1951": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "shapin-2011": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -2917,6 +3293,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "sordoillet-2018": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "sorensen-2018": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -2935,6 +3316,11 @@
  "spooner-2005": {
   "am": "2026-12-25",
   "weg": "crossref",
+  "ok": true
+ },
+ "stallman-gnu": {
+  "am": "2026-12-26",
+  "weg": "url",
   "ok": true
  },
  "standage-1998": {
@@ -3022,6 +3408,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "tadman-2000": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "tallet-2014": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -3058,6 +3449,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "thomson-1855": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
  "thomson-1897": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -3073,10 +3469,21 @@
   "weg": "crossref",
   "ok": true
  },
+ "top500-betriebssysteme": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "torre-2025": {
   "am": "2026-12-25",
   "weg": "crossref",
   "ok": true
+ },
+ "torvalds-1991": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true,
+  "hinweis": "Seitentitel: LINUX's History by Linus Torvalds"
  },
  "toth-1985": {
   "am": "2026-12-25",
@@ -3113,6 +3520,11 @@
   "weg": "url",
   "ok": true
  },
+ "unesco-canal-du-midi": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "unesco-caral": {
   "am": "2026-12-25",
   "weg": "url",
@@ -3128,11 +3540,6 @@
   "weg": "url",
   "ok": true
  },
- "unesco-falun": {
-  "am": "2026-12-25",
-  "weg": "url",
-  "ok": true
- },
  "unesco-fes": {
   "am": "2026-12-25",
   "weg": "url",
@@ -3140,6 +3547,11 @@
  },
  "unesco-goebekli": {
   "am": "2026-12-25",
+  "weg": "url",
+  "ok": true
+ },
+ "unesco-hallstatt": {
+  "am": "2026-12-26",
   "weg": "url",
   "ok": true
  },
@@ -3155,6 +3567,11 @@
  },
  "unesco-jikji": {
   "am": "2026-12-25",
+  "weg": "url",
+  "ok": true
+ },
+ "unesco-kaiserkanal": {
+  "am": "2026-12-26",
   "weg": "url",
   "ok": true
  },
@@ -3274,6 +3691,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "virginia-newtons-berg": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "volta-1800": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -3314,6 +3736,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "ward-2012": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "warde-2006": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -3344,6 +3771,11 @@
   "weg": "crossref",
   "ok": true
  },
+ "weller-1999": {
+  "am": "2026-12-26",
+  "weg": "url",
+  "ok": true
+ },
  "weller-2005": {
   "am": "2026-12-25",
   "weg": "crossref",
@@ -3369,6 +3801,16 @@
   "weg": "openlibrary",
   "ok": true,
   "hinweis": "Auflage 1966"
+ },
+ "whitewright-2011": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
+ },
+ "whittaker-2017": {
+  "am": "2026-12-26",
+  "weg": "crossref",
+  "ok": true
  },
  "whittingham-1976": {
   "am": "2026-12-25",
@@ -3457,6 +3899,11 @@
  },
  "zhang-1999": {
   "am": "2026-12-25",
+  "weg": "crossref",
+  "ok": true
+ },
+ "zhao-2017": {
+  "am": "2026-12-26",
   "weg": "crossref",
   "ok": true
  },

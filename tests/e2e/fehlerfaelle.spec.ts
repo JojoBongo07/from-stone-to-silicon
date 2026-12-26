@@ -45,3 +45,20 @@ roh('fällt beim Nachladen das Netz aus, lässt sich die Seite neu versuchen', a
   await nochmal.click();
   await expect(page.getByRole('heading', { name: 'Das Problem' })).toBeVisible();
 });
+
+roh('fehlt das Programmstück einer Ansicht, hilft der angebotene Knopf', async ({ page }) => {
+  let kaputt = true;
+  await page.route(/assets\/Karte-.*\.js/, (r) => (kaputt ? r.abort() : r.continue()));
+  await page.goto('./#/archiv');
+  await expect(page.locator('main h1')).toHaveText('Archiv');
+  await page.evaluate(() => (location.hash = '#/karte'));
+  await expect(page.getByRole('heading', { name: 'Hier ist etwas gebrochen' })).toBeVisible();
+  // Die übrige Anwendung bleibt benutzbar, auch ohne diese Ansicht
+  await page.getByRole('link', { name: 'Zur Startseite' }).click();
+  await expect(page.locator('main h1')).toContainText('Vom Stein');
+  await page.evaluate(() => (location.hash = '#/karte'));
+  await expect(page.getByRole('heading', { name: 'Hier ist etwas gebrochen' })).toBeVisible();
+  kaputt = false;
+  await page.getByRole('button', { name: 'Erneut versuchen' }).click();
+  await expect(page.locator('main h1')).toHaveText('Karte');
+});

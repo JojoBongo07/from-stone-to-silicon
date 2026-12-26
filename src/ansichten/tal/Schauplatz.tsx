@@ -51,7 +51,7 @@ export function Schauplatz({ z, probe }: { z: Zustand; probe?: boolean }) {
       nachbar: (n) => t.nachbar[n]!.n,
     });
   }, [z, probe, t, da]);
-  useEffect(() => programm.current?.enge(schmal), [schmal, da]);
+  useEffect(() => programm.current?.neuVermessen(), [schmal, da]);
 
   // Ziehen dreht, Mausrad und zwei Finger holen heran
   useEffect(() => {

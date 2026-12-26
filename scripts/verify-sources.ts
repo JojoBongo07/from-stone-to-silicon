@@ -101,8 +101,8 @@ interface Crossref {
     title?: string[];
     subtitle?: string[];
     'original-title'?: string[];
-    author?: { family?: string; name?: string }[];
-    editor?: { family?: string }[];
+    author?: { family?: string; given?: string; name?: string }[];
+    editor?: { family?: string; given?: string }[];
     issued?: { 'date-parts': number[][] };
     published?: { 'date-parts': number[][] };
     'published-print'?: { 'date-parts': number[][] };
@@ -123,9 +123,11 @@ async function doi(q: Source): Promise<Befund> {
       'crossref',
       [...(m.title ?? []), ...voll, ...(m['original-title'] ?? [])],
       jahre,
+      // Mit Vornamen: Bei „Lam Lay Yong“ hält Crossref den letzten Teil für den Familiennamen
       [...(m.author ?? []), ...(m.editor ?? [])]
-        .map((a) => ('name' in a && a.name) || a.family || '')
+        .map((a) => ('name' in a && a.name) || [a.given, a.family].filter(Boolean).join(' '))
         .join('; '),
+      q.typ === 'buch',
     );
   }
   const d = await hole(`https://api.datacite.org/dois/${id}`);
