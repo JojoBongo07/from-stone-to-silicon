@@ -244,17 +244,23 @@
     Strecken mit schwerer Ladung lohnen sich kaum.
   funktion: >-
     Vor dem Wind drückt die Luft das Segel wie eine Hand. Schräg gestellt, lenkt das gewölbte Tuch die
-    Strömung um und erzeugt Auftrieb wie ein Flügel. Der Rumpf verhindert das Abtreiben. So kann ein
-    Schiff sogar schräg gegen den Wind fahren.
+    Strömung um und erzeugt Auftrieb wie ein Flügel. Gibt der Rumpf seitlich genug Halt, kommt ein Schiff
+    sogar schräg gegen den Wind voran.
   herstellung: >-
     Ein Mast, eine Rah, dazwischen gewebtes Leinen oder geflochtene Matten, gehalten und gestellt mit
-    Tauen. Ein ägyptisches Schiff brauchte viele hundert Quadratmeter Stoff und Kilometer an Seil.
+    Tauen. Der Nachbau eines ägyptischen Seeschiffs trug rund achtzig Quadratmeter Tuch und lief damit
+    sieben Knoten.
   wirkung: >-
     Auf dem Nil bläst der Wind stromauf, das Wasser fließt stromab: eine ideale Verkehrsader. Getreide,
     Holz und Kupfer reisten über Meere. Städte konnten von weit her versorgt werden.
   besonders: >-
-    In As-Sabiyah in Kuwait fanden Forschende Reste eines mit Bitumen gedichteten Schilfboots und eine
-    bemalte Scheibe, die ein Boot mit zweibeinigem Mast zeigt.
+    In einer Höhle am Roten Meer liegen noch rund 26 aufgerollte Schiffstaue. Ägyptische Seeleute legten
+    sie dort vor etwa 3800 Jahren ab.
+  debatte: >-
+    In As-Sabiyah in Kuwait lagen Reste eines mit Bitumen gedichteten Schilfboots und eine bemalte Scheibe
+    von sieben Zentimetern. Ob ihre Striche einen zweibeinigen Mast zeigen, ist eine Deutung. Eindeutig sind
+    erst die Segelschiffe auf ägyptischer Keramik. Lange galt auch, Rahsegel taugten nur für Wind von hinten.
+    Nachbauten antiker Schiffe lagen jedoch 60 bis 70 Grad am Wind.
   stationen:
     - jahr: -5000
       art: erfindung
@@ -281,7 +287,7 @@
     - von: schnur
       typ: technisch
       text: Ohne Tauwerk lässt sich kein Mast halten und kein Segel stellen.
-  quellen: [carter-2006, bard-2012, casson-1971]
+  quellen: [carter-2006, bard-2012, bard-2018, ward-2012, whitewright-2011, casson-1971]
   labor: segeln
 
 - id: rad
@@ -358,7 +364,7 @@
       typ: plausibel
       text: Ochsen im Joch zogen vermutlich zuerst Pflug oder Schlitten, dann den Wagen.
   quellen: [bakker-1999, milisauskas-2019, anthony-2007, littauer-1987]
-  labor: rad
+  labor: flaschenzug
 
 - id: stadt
   epoche: erz
@@ -732,7 +738,8 @@
     Osterinsel und Madagaskar. Kein anderes Volk hatte zuvor eine vergleichbare Fläche besiedelt.
   besonders: >-
     Navigiert wurde ohne Instrumente: nach Sternen, Wellenmustern, Wolken und Vögeln. 1976 segelte die
-    Hōkūleʻa auf diese Weise von Hawaii nach Tahiti.
+    Hōkūleʻa auf diese Weise von Hawaii nach Tahiti. Nachgebaute Doppelkanus kommen bis auf etwa 75 Grad an
+    den Wind heran. Wer zuerst dem Passat entgegen suchte, fand mit ihm im Rücken leicht wieder heim.
   debatte: >-
     Boote selbst sind kaum erhalten. Alter und Herkunft des Auslegers werden aus Sprachvergleichen,
     Besiedlungsdaten und überlieferten Bauformen erschlossen.
@@ -769,7 +776,7 @@
     - von: schnur
       typ: technisch
       text: Das ganze Boot wird von Schnur zusammengehalten.
-  quellen: [kirch-2017, bellwood-2006, wilmshurst-2010]
+  quellen: [kirch-2017, bellwood-2006, wilmshurst-2010, finney-1977, irwin-2022]
   labor: segeln
 
 - id: papyrus
@@ -954,7 +961,6 @@
       typ: parallel
       text: Auch hier trug gemeinsamer Monumentalbau eine Gesellschaft, Jahrtausende zuvor.
   quellen: [tallet-2014, unesco-memphis, stocks-2022]
-  labor: flaschenzug
 
 - id: kanalisation
   epoche: erz
@@ -1549,7 +1555,6 @@
       typ: historisch
       text: Zwölf Nachtstunden waren aus der Beobachtung aufgehender Sterne hervorgegangen.
   quellen: [cotterell-1986, needham-1960]
-  labor: uhr
 
 - id: orakelschrift
   epoche: erz

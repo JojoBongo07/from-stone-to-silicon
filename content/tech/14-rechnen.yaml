@@ -35,7 +35,7 @@
     - { von: analytical-engine, typ: plausibel, text: "Babbages Maschine hätte dasselbe gekonnt. Turing kannte sie wohl erst später genauer." }
     - { von: algebra, typ: historisch, text: "Al-Chwarizmi gab dem Algorithmus seinen Namen." }
   quellen: [turing-1937, sep-turingmaschine, copeland-2004, mactutor-turing]
-  labor: turing
+  labor: prozessor
 
 - id: schaltalgebra
   epoche: rechnen
@@ -214,7 +214,7 @@
     - { von: radar, typ: historisch, text: "Aus der Radarforschung kam reines Germanium." }
     - { von: periodensystem, typ: technisch, text: "Es verrät, welche Fremdatome ein Elektron mehr oder weniger haben." }
   quellen: [bardeen-1948, riordan-1997, chm-transistor, nobel-physik-1956, chm-lizenz]
-  labor: transistor
+  labor: logik
 
 - id: informationstheorie
   epoche: rechnen
@@ -251,7 +251,7 @@
     - { von: thermodynamik, typ: technisch, text: "Die Formel gleicht der für Entropie." }
     - { von: binaer, typ: technisch, text: "Das Bit ist eine Binärziffer." }
   quellen: [shannon-1948, haigh-2021]
-  labor: fehler
+  labor: sprachmodell
 
 - id: programmiersprache
   epoche: rechnen
@@ -381,7 +381,6 @@
     - { von: mikroskop, typ: historisch, text: "Man hatte Chromosomen gesehen, aber nicht verstanden." }
     - { von: informationstheorie, typ: plausibel, text: "Biologen sprachen bald von Code, Kopie und Abschrift." }
   quellen: [watson-1953, judson-1979, lander-2001, nurk-2022]
-  labor: dna
 
 - id: solarzelle
   epoche: rechnen
@@ -421,7 +420,6 @@
     - { von: quantenmechanik, typ: technisch, text: "Licht kommt in Portionen, jede befreit höchstens ein Elektron." }
     - { von: batterie, typ: historisch, text: "Sie sollte die Batterie im Dschungel ablösen." }
   quellen: [chapin-1954, perlin-2013]
-  labor: solarzelle
 
 - id: kernkraftwerk
   epoche: rechnen
@@ -695,7 +693,7 @@
     - { von: transistor, typ: technisch, text: "Die Idee des Feldeffekts war sogar älter, sie scheiterte an der Oberfläche." }
     - { von: fotolithografie, typ: technisch, text: "Dieselbe Oxidschicht, nun als Bauteil." }
   quellen: [kahng-1991, bassett-2002, dennard-1974, chm-mosfet]
-  labor: transistor
+  labor: lithografie
 
 - id: laser
   epoche: rechnen
@@ -735,7 +733,6 @@
     - { von: radar, typ: historisch, text: "Townes kam von der Mikrowellentechnik." }
     - { von: optik, typ: historisch, text: "Tausend Jahre nach Ibn al-Haitham lässt sich Licht ordnen." }
   quellen: [maiman-1960, hecht-2005]
-  labor: laser
 
 - id: roboter
   epoche: rechnen
@@ -809,6 +806,7 @@
     - { von: fernsehen, typ: technisch, text: "Der Bildschirm bekommt einen Tastsinn." }
     - { von: radar, typ: historisch, text: "Entwickelt am britischen Radarinstitut." }
   quellen: [johnson-1965, merchant-2017]
+  labor: smartphone
 
 - id: glasfaser
   epoche: rechnen
@@ -851,7 +849,7 @@
     - { von: seekabel, typ: historisch, text: "Dieselben Routen, millionenfach mehr Nachrichten." }
     - { von: optik, typ: historisch, text: "Gebrochenes und gespiegeltes Licht, seit Ibn al-Haitham vermessen." }
   quellen: [kao-1966, hecht-1999, nobel-physik-2009]
-  labor: glasfaser
+  labor: pakete
 
 - id: gruene-revolution
   epoche: rechnen

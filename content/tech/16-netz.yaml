@@ -128,7 +128,6 @@
     - { von: optik, typ: technisch, text: "Polarisiertes Licht kannte man seit zweihundert Jahren." }
     - { von: ic, typ: technisch, text: "Dünne Transistoren steuern jeden Punkt." }
   quellen: [kawamoto-2002, schadt-1971, heilmeier-1968]
-  labor: bildschirm
 
 - id: artemisinin
   epoche: netz
@@ -209,7 +208,6 @@
     - { von: mikroprozessor, typ: technisch, text: "Er sucht Zellen, wechselt Kanäle und spart Strom." }
     - { von: informationstheorie, typ: technisch, text: "Sprache wird zu Bits, Fehler werden berichtigt." }
   quellen: [agar-2003, garcia-swartz-2022, itu-2025]
-  labor: funkzellen
 
 - id: gui
   epoche: netz
@@ -288,7 +286,6 @@
     - { von: fermentation, typ: technisch, text: "Mikroben im Tank, wie beim Bier, nur mit neuem Rezept." }
     - { von: viehhaltung, typ: historisch, text: "Zucht verändert Gene seit zehntausend Jahren, langsam und blind." }
   quellen: [cohen-1973, chang-1974, sanger-1977, saiki-1988]
-  labor: dna
 
 - id: mrt
   epoche: netz
@@ -408,7 +405,6 @@
     - { von: informationstheorie, typ: historisch, text: "Shannon hatte Geheimschriften mathematisch behandelt." }
     - { von: siegel, typ: parallel, text: "Auch ein Siegel beweist, von wem etwas stammt." }
   quellen: [diffie-1976, levy-2001]
-  labor: schluessel
 
 - id: lithium-ionen
   epoche: netz
@@ -453,7 +449,7 @@
     - { von: periodensystem, typ: technisch, text: "Lithium steht oben links, leichter geht es nicht." }
     - { von: quantenmechanik, typ: technisch, text: "Goodenough las aus den Bändern ab, welches Oxid mehr Spannung liefert." }
   quellen: [mizushima-1980, yoshino-2012, whittingham-1976, ziegler-2021, deberdt-2021, nobel-chemie-2019]
-  labor: akku
+  labor: smartphone
 
 - id: 3d-druck
   epoche: netz
@@ -602,6 +598,7 @@
     - { von: pendeluhr, typ: technisch, text: "Ein Gewicht an einer Feder verrät die Bewegung." }
     - { von: seismoskop, typ: parallel, text: "Zhang Hengs Gefäß tat dasselbe mit einem Pendel." }
   quellen: [petersen-1982, nathanson-1967, shaeffer-2013]
+  labor: smartphone
 
 - id: blaue-led
   epoche: netz
@@ -716,7 +713,6 @@
     - { von: zeitschrift, typ: historisch, text: "Zitate als Maß für Bedeutung kommen aus der Wissenschaft." }
     - { von: festplatte, typ: technisch, text: "Tausende billige Platten speichern eine Kopie des Webs." }
   quellen: [brin-1998, haigh-2021, masanet-2020]
-  labor: rangliste
 
 - id: wikipedia
   epoche: netz

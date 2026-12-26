@@ -166,6 +166,7 @@
       typ: technisch
       text: Erst wer Steine gezielt zerschlägt, merkt, dass nicht jeder taugt.
   quellen: [finestone-2025, brooks-2018]
+  labor: materialvergleich
 
 - id: zerlegen
   epoche: schlag

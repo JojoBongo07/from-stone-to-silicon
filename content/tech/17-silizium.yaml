@@ -252,7 +252,6 @@
     - { von: fliessband, typ: historisch, text: "Menge senkt den Preis, das hatte Ford gezeigt." }
     - { von: klimaforschung, typ: historisch, text: "Ohne sie hätte niemand den Markt bezahlt." }
   quellen: [nemet-2019, owid-solar, creutzig-2017]
-  labor: solarzelle
 
 - id: deep-learning
   epoche: silizium
@@ -344,7 +343,6 @@
     - { von: dna, typ: technisch, text: "Buchstaben erkennen einander paarweise." }
     - { von: fermentation, typ: historisch, text: "Joghurthersteller wiesen 2007 nach, dass sich Bakterien damit gegen Viren wehren." }
   quellen: [jinek-2012, doudna-2017, frangoul-2021, nobel-chemie-2020, doudna-2014]
-  labor: dna
 
 - id: sprachmodell
   epoche: silizium

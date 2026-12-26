@@ -382,3 +382,87 @@
   titel: "Telegraph"
   in: "Encyclopædia Britannica, 11. Auflage, Band 26; Wikisource"
   url: https://en.wikisource.org/wiki/1911_Encyclopædia_Britannica/Telegraph
+- id: hearle-1965
+  typ: artikel
+  autoren: "Hearle, J. W. S."
+  jahr: 1965
+  titel: "Theoretical Analysis of the Mechanics of Twisted Staple Fiber Yarns"
+  in: "Textile Research Journal 35, 1060–1071"
+  doi: 10.1177/004051756503501202
+- id: morton-2008
+  typ: buch
+  autoren: "Morton, W. E.; Hearle, J. W. S."
+  jahr: 2008
+  titel: "Physical Properties of Textile Fibres, Kapitel Tensile Properties"
+  in: "Woodhead Publishing, Cambridge, 274–321"
+  doi: 10.1533/9781845694425.274
+- id: pan-1993
+  typ: artikel
+  autoren: "Pan, Ning"
+  jahr: 1993
+  titel: "Development of a Constitutive Theory for Short Fiber Yarns, Part II: Mechanics of Staple Yarn With Slippage Effect"
+  in: "Textile Research Journal 63, 504–514"
+  doi: 10.1177/004051759306300902
+- id: bohr-2011
+  typ: artikel
+  autoren: "Bohr, J.; Olsen, K."
+  jahr: 2011
+  titel: "The ancient art of laying rope"
+  in: "Europhysics Letters 93, 60004"
+  doi: 10.1209/0295-5075/93/60004
+- id: whitewright-2011
+  typ: artikel
+  autoren: "Whitewright, J."
+  jahr: 2011
+  titel: "The Potential Performance of Ancient Mediterranean Sailing Rigs"
+  in: "International Journal of Nautical Archaeology 40, 2–17"
+  doi: 10.1111/j.1095-9270.2010.00276.x
+- id: palmer-2009
+  typ: artikel
+  autoren: "Palmer, C."
+  jahr: 2009
+  titel: "Windward Sailing Capabilities of Ancient Vessels"
+  in: "International Journal of Nautical Archaeology 38, 314–330"
+  doi: 10.1111/j.1095-9270.2008.00208.x
+- id: davey-2015
+  typ: artikel
+  autoren: "Davey, C. J."
+  jahr: 2015
+  titel: "Sailing to windward in Roman times: the spritsail legacy"
+  in: "Buried History 51, 31–44"
+  url: https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Davey2015-SpritsailArtemon.pdf
+- id: finney-1977
+  typ: artikel
+  autoren: "Finney, B. R."
+  jahr: 1977
+  titel: "Voyaging Canoes and the Settlement of Polynesia"
+  in: "Science 196, 1277–1285"
+  doi: 10.1126/science.196.4296.1277
+- id: irwin-2022
+  typ: artikel
+  autoren: "Irwin, G.; Flay, R. G. J.; Dudley, L.; Johns, D."
+  jahr: 2022
+  titel: "The sailing performance of ancient Polynesian canoes and the early settlement of East Polynesia"
+  in: "Archaeology in Oceania 58, 74–90"
+  doi: 10.1002/arco.5277
+- id: dipiazza-2014
+  typ: artikel
+  autoren: "Di Piazza, A.; Pearthree, E.; Paillé, F."
+  jahr: 2014
+  titel: "Wind tunnel measurements of the performance of canoe sails from Oceania"
+  in: "Journal of the Polynesian Society 123, 9–28"
+  doi: 10.15286/jps.123.1.9-28
+- id: ward-2012
+  typ: artikel
+  autoren: "Ward, C.; Couser, P.; Vann, D.; Vosmer, T.; Abd el-Maguid, M. M."
+  jahr: 2012
+  titel: "Reconstruction and Sailing Performance of an Ancient Egyptian Ship"
+  in: "Between Continents. Proceedings of the Twelfth Symposium on Boat and Ship Archaeology, Istanbul 2009"
+  url: https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Min%20of%20the%20Desert/Min-Ward2012.pdf
+- id: bard-2018
+  typ: buch
+  autoren: "Bard, K. A.; Fattovich, R."
+  jahr: 2018
+  titel: "Seafaring Expeditions to Punt in the Middle Kingdom: Excavations at Mersa/Wadi Gawasis, Egypt"
+  in: "Brill"
+  isbn: "9789004368507"

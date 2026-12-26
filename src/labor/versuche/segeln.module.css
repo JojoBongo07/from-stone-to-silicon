@@ -1,0 +1,64 @@
+.notiz {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+  max-width: 46ch;
+}
+.log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--g-1);
+  font-variant-numeric: tabular-nums;
+}
+.log th,
+.log td {
+  padding: 0.35rem 0.5rem 0.35rem 0;
+  border-bottom: 1px solid var(--linie);
+  text-align: left;
+}
+.log th {
+  font-weight: 500;
+  color: var(--fg-2);
+}
+.log :is(th, td):not(:first-child) {
+  text-align: right;
+}
+.rose {
+  width: 100%;
+  background: var(--feld);
+  font-family: var(--schrift-anzeige);
+}
+.ring {
+  fill: none;
+  stroke: var(--linie);
+}
+.klein {
+  font-size: 12px;
+  fill: var(--fg-2);
+  stroke: var(--feld);
+  stroke-width: 4;
+  paint-order: stroke;
+}
+.wind {
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-width: 1.6;
+}
+.form {
+  fill: color-mix(in srgb, var(--fg) 9%, transparent);
+  stroke: var(--fg);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.andere {
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 5;
+}
+.start {
+  fill: var(--fg);
+}
+.punkt {
+  stroke: var(--fg);
+  stroke-width: 2;
+}

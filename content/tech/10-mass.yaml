@@ -76,7 +76,6 @@
     - { von: algebra, typ: historisch, text: "Rechnen mit Hochzahlen war gerade erst üblich geworden." }
     - { von: buchdruck, typ: technisch, text: "Tafeln nützen nur, wenn alle dieselben haben." }
   quellen: [havil-2014, campbell-kelly-2003]
-  labor: rechenschieber
 
 - id: rechenmaschine
   epoche: mass
@@ -118,7 +117,6 @@
     - { von: antikythera, typ: parallel, text: "Auch dort rechneten Zahnräder, aber nur für den Himmel." }
     - { von: logarithmen, typ: parallel, text: "Zwei Antworten auf dieselbe Rechenlast." }
   quellen: [campbell-kelly-2003, moxham-2022, sep-computergeschichte]
-  labor: rechenmaschine
 
 - id: vakuum
   epoche: mass
@@ -160,7 +158,7 @@
     - { von: kurbelwelle, typ: technisch, text: "Kolbenpumpen waren aus dem Bergbau bekannt." }
     - { von: bergbau, typ: historisch, text: "Die Frage kam aus der Grube." }
   quellen: [shapin-2011, middleton-1964]
-  labor: vakuum
+  labor: dampfmaschine
 
 - id: thermometer
   epoche: mass
@@ -398,7 +396,7 @@
     - { von: infinitesimal, typ: technisch, text: "Bewegung im Augenblick braucht neue Mathematik." }
     - { von: pendeluhr, typ: technisch, text: "Pendel maßen die Schwerkraft genauer als jeder Fallversuch." }
   quellen: [westfall-1980, shapin-2011]
-  labor: umlaufbahn
+  labor: rakete
 
 - id: binaer
   epoche: mass

@@ -116,6 +116,8 @@ interface TextWahl {
   basis?: CanvasTextBaseline;
   /** dunkler Grund hinter der Schrift */
   grund?: string;
+  /** Farbe eines schmalen Hofs um die Buchstaben, für Schrift über Zeichnungen */
+  hof?: string;
 }
 export function schreib(c: CanvasRenderingContext2D, text: string, x: number, y: number, w: TextWahl = {}): number {
   const { g = 13, farbe = TISCH.kreide, fett = 440 } = w;
@@ -126,6 +128,13 @@ export function schreib(c: CanvasRenderingContext2D, text: string, x: number, y:
   if (w.grund) {
     c.fillStyle = w.grund;
     c.fillRect(x - (w.mitte ? b / 2 : w.rechts ? b : 0) - 5, y - g * 0.72, b + 10, g * 1.44);
+  }
+  if (w.hof) {
+    c.strokeStyle = w.hof;
+    c.lineWidth = 4;
+    c.lineJoin = 'round';
+    c.setLineDash([]);
+    c.strokeText(text, x, y);
   }
   c.fillStyle = farbe;
   c.fillText(text, x, y);

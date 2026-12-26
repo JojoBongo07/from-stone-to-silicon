@@ -355,7 +355,7 @@
     - { von: wassermuehle, typ: technisch, text: "Mahlwerk und Getriebe wurden übernommen." }
     - { von: segel, typ: plausibel, text: "Flügel sind Segel, die im Kreis fahren." }
   quellen: [lucas-2006, hill-1984, hassan-1986]
-  labor: segeln
+  labor: fluegel
 
 - id: universitaet
   epoche: wege

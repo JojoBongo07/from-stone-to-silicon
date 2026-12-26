@@ -256,7 +256,6 @@
     - { von: stromnetz, typ: technisch, text: "Mit eigenen Motoren stehen Maschinen dort, wo der Ablauf sie braucht." }
     - { von: toepferscheibe, typ: parallel, text: "Schon Töpfer arbeiteten in Serie und in Teilschritten." }
   quellen: [hounshell-1984, nye-2013, flink-1988]
-  labor: fliessband
 
 - id: czochralski
   epoche: band
@@ -294,7 +293,7 @@
     - { von: thermodynamik, typ: technisch, text: "Man hält die Schmelze genau am Erstarrungspunkt." }
     - { von: stahl, typ: historisch, text: "Metallforscher wussten, dass das Gefüge über die Eigenschaften entscheidet." }
   quellen: [tomaszewski-2002, riordan-1997, chm-zonenreinigung]
-  labor: kristall
+  labor: rohstoffe
 
 - id: quantenmechanik
   epoche: band
@@ -427,7 +426,6 @@
     - { von: elektron, typ: technisch, text: "Thomsons Versuchsröhre, mit Leuchtschirm am Ende." }
     - { von: funk, typ: technisch, text: "Dieselben Wellen, tausendmal mehr Information." }
   quellen: [abramson-1981, nebeker-2009]
-  labor: bildschirm
 
 - id: penicillin
   epoche: band
@@ -506,6 +504,7 @@
     - { von: bakelit, typ: technisch, text: "Baekeland hatte gezeigt, dass man Riesenmoleküle bauen kann." }
     - { von: haber-bosch, typ: technisch, text: "Hochdruckchemie und Ammoniak lieferten die Bausteine." }
   quellen: [hermes-1996, hounshell-1988]
+  labor: materialvergleich
 
 - id: radar
   epoche: band

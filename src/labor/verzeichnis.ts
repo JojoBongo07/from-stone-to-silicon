@@ -322,6 +322,26 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['taste', 'lesen', 'weit', 'spiegel', 'quadrat'],
     laden: () => import('./versuche/telegraf.tsx'),
   },
+  {
+    id: 'seil',
+    titel: 'Vom Faden zum Seil',
+    frage: 'Warum halten kurze Fasern in einem langen Seil?',
+    gruppe: 'hand',
+    epoche: 'gefuege',
+    tech: ['schnur', 'spindel', 'spinnmaschine'],
+    aufgaben: ['lose', 'beste', 'halbe', 'auf', 'seil'],
+    laden: () => import('./versuche/seil.tsx'),
+  },
+  {
+    id: 'segeln',
+    titel: 'Gegen den Wind',
+    frage: 'Wie kommt ein Segelschiff dorthin, woher der Wind weht?',
+    gruppe: 'kraft',
+    epoche: 'erz',
+    tech: ['segel', 'auslegerkanu', 'karavelle', 'dschunke'],
+    aufgaben: ['schnell', 'hafen', 'drift', 'hand', 'vergleich'],
+    laden: () => import('./versuche/segeln.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

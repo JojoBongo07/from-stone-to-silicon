@@ -62,6 +62,10 @@
   besonders: >-
     Zurück fuhr man bald in weitem Bogen aufs offene Meer hinaus. Dort drehen die Winde. Diese Volta do mar war so wichtig
     wie das Schiff selbst.
+  debatte: >-
+    Oft heißt es, erst das Dreieckssegel habe Europas Schiffe gegen den Wind segeln lassen. Überlieferte Fahrten im
+    Mittelmeer sprechen dagegen: Mit Rahsegel kamen Schiffe dort im Schnitt 1,8 Knoten nach Luv voran, mit Lateinersegel
+    1,4. Wie viel die Karavelle ihrem schlanken Rumpf verdankte und wie viel ihrem Segel, bleibt offen.
   stationen:
     - { jahr: 1440, art: weiterentwicklung, ort: "Lagos, Portugal", region: europa, lat: 37.1, lon: -8.67, text: "Fischerboote werden zu Entdeckungsschiffen mit zwei bis drei Masten." }
     - { jahr: 1488, art: verbreitung, ort: "Kap der Guten Hoffnung", region: suedafrika, lat: -34.36, lon: 18.47, text: "Bartolomeu Dias umsegelt die Südspitze Afrikas." }
@@ -72,7 +76,7 @@
     - { von: astrolab, typ: historisch, text: "Ein vereinfachtes Astrolab maß an Bord die Sonnenhöhe." }
     - { von: auslegerkanu, typ: parallel, text: "Im Pazifik kreuzte man seit Jahrtausenden gegen den Wind." }
     - { von: dschunke, typ: parallel, text: "Chinas Antwort auf dieselbe Aufgabe sah ganz anders aus." }
-  quellen: [smith-1993, pacey-1990]
+  quellen: [smith-1993, pacey-1990, whitewright-2011, davey-2015]
   labor: segeln
 
 - id: inka-strasse

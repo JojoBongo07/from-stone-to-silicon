@@ -429,7 +429,6 @@
     - { von: bronze, typ: technisch, text: "Feine, haltbare Zähne brauchen Metall." }
     - { von: wassermuehle, typ: parallel, text: "Zahnräder übertragen dort Kraft, hier Zahlen." }
   quellen: [freeth-2006, freeth-2021]
-  labor: uhr
 
 - id: glasblasen
   epoche: antike
@@ -653,6 +652,7 @@
     - { von: papyrus, typ: parallel, text: "Auch Papyrus nutzt Pflanzenfasern, aber in ganzen Streifen." }
     - { von: orakelschrift, typ: historisch, text: "Eine schreibende Verwaltung verlangte nach billigem Material." }
   quellen: [bloom-2001, deng-2011, hassan-1986]
+  labor: druckpresse
 
 - id: seismoskop
   epoche: antike

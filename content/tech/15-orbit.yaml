@@ -35,7 +35,7 @@
     - { von: gravitation, typ: technisch, text: "Newton malte sich das schon aus, mit einer Kanonenkugel auf einem sehr hohen Berg." }
     - { von: funk, typ: technisch, text: "Ohne Sender wüsste niemand, dass er da ist." }
   quellen: [siddiqi-2010, nasa-sputnik]
-  labor: umlaufbahn
+  labor: rakete
 
 - id: klimaforschung
   epoche: orbit
@@ -79,7 +79,6 @@
     - { von: computer, typ: technisch, text: "Klimamodelle liefen von Anfang an auf den schnellsten Rechnern." }
     - { von: thermometer, typ: technisch, text: "Ohne alte Messreihen kein Vergleich." }
   quellen: [keeling-1960, manabe-1967, arrhenius-1896, jackson-2019, weart-2003, noaa-co2, nobel-physik-2021]
-  labor: treibhaus
 
 - id: raumflug
   epoche: orbit
@@ -118,7 +117,7 @@
     - { von: satellit, typ: technisch, text: "Dieselbe Rakete mit einer Stufe mehr." }
     - { von: ballon, typ: historisch, text: "Schon 1783 schickte man zuerst Tiere hinauf." }
   quellen: [siddiqi-2010, harland-2005]
-  labor: umlaufbahn
+  labor: rakete
 
 - id: mondlandung
   epoche: orbit
@@ -203,6 +202,7 @@
     - { von: mosfet, typ: technisch, text: "Jeder Bildpunkt ist mit einem solchen Bauteil gebaut." }
     - { von: solarzelle, typ: technisch, text: "Derselbe Effekt, zum Messen statt zum Heizen genutzt." }
   quellen: [boyle-1970, fossum-1997, nobel-physik-2009]
+  labor: smartphone
 
 - id: raumstation
   epoche: orbit
@@ -279,7 +279,7 @@
     - { von: informationstheorie, typ: technisch, text: "Ohne Fehlerkorrektur wäre ihr Signal nur Rauschen." }
     - { von: phonograph, typ: historisch, text: "Die haltbarste Tonaufnahme der Menschheit." }
   quellen: [kohlhase-1977, nasa-voyager]
-  labor: umlaufbahn
+  labor: rakete
 
 - id: gps
   epoche: orbit

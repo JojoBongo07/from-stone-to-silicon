@@ -1,0 +1,37 @@
+.notiz {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+  max-width: 44ch;
+}
+.ende {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  pointer-events: none;
+}
+.ende svg {
+  width: clamp(5.2rem, 17cqi, 10.5rem);
+}
+.ende figcaption {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--g-1);
+  line-height: 1.45;
+  color: var(--kreide-farbe);
+}
+.strang {
+  fill: none;
+  stroke: var(--rinde);
+  stroke-width: 1;
+}
+.pfeil {
+  fill: none;
+  stroke: var(--kreide-farbe);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

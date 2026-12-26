@@ -810,6 +810,7 @@
       typ: historisch
       text: Der älteste bekannte Bergbau galt dem Pigment, nicht dem Metall.
   quellen: [macdonald-2024, unesco-spiennes]
+  labor: rohstoffe
 
 - id: kerbstock
   epoche: gefuege
@@ -980,7 +981,7 @@
       typ: parallel
       text: Die ersten Tonobjekte sind Figuren, keine Töpfe.
   quellen: [vandiver-1989, wu-2012, craig-2013, huysecom-2009, roosevelt-1991]
-  labor: feuer
+  labor: ofen
 
 - id: angelhaken
   epoche: gefuege

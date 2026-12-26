@@ -200,7 +200,6 @@
     - { von: infinitesimal, typ: technisch, text: "Felder beschreibt man mit Ableitungen." }
     - { von: optik, typ: historisch, text: "Das Licht bekommt eine neue Erklärung." }
   quellen: [maxwell-1865, aitken-1985]
-  labor: funk
 
 - id: seekabel
   epoche: strom
@@ -369,7 +368,7 @@
     - { von: telegraf, typ: technisch, text: "Bell suchte eigentlich einen Weg, mehrere Telegramme über einen Draht zu senden." }
     - { von: generator, typ: technisch, text: "Die Sprechkapsel ist ein winziger Generator." }
   quellen: [brown-2020, smil-2005]
-  labor: telefon
+  labor: pakete
 
 - id: kuehlung
   epoche: strom
@@ -408,7 +407,6 @@
     - { von: thermodynamik, typ: technisch, text: "Ein Kühlschrank ist eine rückwärts laufende Wärmekraftmaschine." }
     - { von: fermentation, typ: historisch, text: "Untergäriges Bier braucht Kälte, Brauer zahlten die Entwicklung." }
   quellen: [rees-2016, molina-1974, smil-2005, farman-1985]
-  labor: dampfmaschine
 
 - id: phonograph
   epoche: strom
@@ -530,7 +528,7 @@
     - { von: watt, typ: technisch, text: "Kolbendampfmaschinen trieben die ersten Generatoren." }
     - { von: aquaedukt, typ: parallel, text: "Auch Wasser kam aus der Ferne ins Haus, samt Zähler und Gebühren." }
   quellen: [hughes-1983, friedel-1986]
-  labor: stromnetz
+  labor: generator
 
 - id: dampfturbine
   epoche: strom
@@ -655,6 +653,7 @@
     - { von: rad, typ: technisch, text: "Der alte Wagen, ohne Zugtier." }
     - { von: lokomotive, typ: historisch, text: "Sie hatte gezeigt, wie sehr Menschen reisen wollen." }
   quellen: [flink-1988, cummins-1976]
+  labor: verbrennungsmotor
 
 - id: aluminium
   epoche: strom
@@ -692,6 +691,7 @@
     - { von: generator, typ: technisch, text: "Ohne billigen Strom wäre es beim Labor geblieben." }
     - { von: periodensystem, typ: historisch, text: "Chemiker wussten nun, wonach sie suchen." }
   quellen: [ratvik-2022, smil-2005]
+  labor: rohstoffe
 
 - id: drehstrom
   epoche: strom
@@ -771,7 +771,7 @@
     - { von: elektromagnet, typ: technisch, text: "Er bewegt Zähler und Sortierklappen." }
     - { von: siegel, typ: parallel, text: "Verwaltung sucht seit jeher Wege, Daten eindeutig zu machen." }
   quellen: [hollerith-1890, hollerith-1982, heide-2009]
-  labor: lochkarte
+  labor: weben
 
 - id: roentgen
   epoche: strom
@@ -853,7 +853,6 @@
     - { von: telegraf, typ: historisch, text: "Zuerst übertrug man Morsezeichen." }
     - { von: telefon, typ: technisch, text: "Mikrofon und Hörer waren vorhanden." }
   quellen: [hong-2001, aitken-1985, bose-2017]
-  labor: funk
 
 - id: film
   epoche: strom
