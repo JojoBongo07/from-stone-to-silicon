@@ -228,3 +228,24 @@
   titel: "The earliest evidence of pattern looms: Han Dynasty tomb models from Chengdu, China"
   in: "Antiquity 91(356), 360-374"
   doi: 10.15184/aqy.2016.267
+- id: olmsted-1942
+  typ: artikel
+  autoren: "Olmsted, J. W."
+  jahr: 1942
+  titel: "The Scientific Expedition of Jean Richer to Cayenne (1672-1673)"
+  in: "Isis 34(2), 117-128"
+  doi: 10.1086/347762
+- id: moritz-2000
+  typ: artikel
+  autoren: "Moritz, H."
+  jahr: 2000
+  titel: "Geodetic Reference System 1980"
+  in: "Journal of Geodesy 74, 128-133"
+  doi: 10.1007/s001900050278
+- id: denny-2010
+  typ: artikel
+  autoren: "Denny, M."
+  jahr: 2010
+  titel: "Verge and Foliot Clock Escapement: A Simple Dynamical System"
+  in: "The Physics Teacher 48(6), 374-376"
+  doi: 10.1119/1.3479712

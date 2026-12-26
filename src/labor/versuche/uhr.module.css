@@ -1,0 +1,28 @@
+.gang {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--g-1);
+  font-variant-numeric: tabular-nums;
+}
+.gang th {
+  font-weight: 440;
+  text-align: left;
+  color: var(--fg-2);
+}
+.gang th,
+.gang td {
+  padding: 0.35rem 0.6rem 0.35rem 0;
+  border-bottom: 1px solid var(--linie);
+  vertical-align: baseline;
+}
+.gang td:last-child,
+.gang th:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+.gang td:last-child {
+  font-weight: 620;
+}
+.leer {
+  color: var(--fg-2);
+}

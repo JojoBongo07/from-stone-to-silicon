@@ -262,6 +262,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['leinwand', 'koeper', 'atlas', 'bild'],
     laden: () => import('./versuche/weben.tsx'),
   },
+  {
+    id: 'uhr',
+    titel: 'Der Takt der Uhr',
+    frage: 'Woher weiß eine Uhr, wie lang eine Sekunde ist?',
+    gruppe: 'kraft',
+    epoche: 'mass',
+    tech: ['raederuhr', 'pendeluhr', 'chronometer'],
+    aufgaben: ['waag', 'masse', 'sekunde', 'cayenne'],
+    laden: () => import('./versuche/uhr.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);
