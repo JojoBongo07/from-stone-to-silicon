@@ -1,6 +1,7 @@
 import { VORLAGE } from '../../src/labor/modelle/druck.ts';
 import { expect, feldbuch, gehe, test } from './hilfe.ts';
-import { ausBild, befund, beschreibung, bisFertig, erwarte, geloest, knopf, messwert, regler, schalter, stelle, wahl } from './labor.ts';
+import type { Page } from '@playwright/test';
+import { ausBild, befund, beschreibung, bisFertig, buehne, erwarte, geloest, knopf, messwert, regler, schalter, stelle, wahl } from './labor.ts';
 
 /** Spielproben: Hand, Stoff und Kraft */
 test.beforeEach(({ page }) => feldbuch(page));
@@ -61,7 +62,7 @@ test('Druckpresse: Wort setzen, Fehler finden, Auflage', async ({ page }) => {
   await erwarte(page, 'druckpresse', 'auflage');
 });
 
-test('Uhr: das Sekundenpendel reist nach Cayenne', async ({ page }) => {
+test('Uhr: Antrieb, Masse, und das Sekundenpendel reist nach Cayenne', async ({ page }) => {
   test.setTimeout(150_000);
   await gehe(page, 'werkstatt/uhr');
   const warte = async (): Promise<void> => {
@@ -69,7 +70,17 @@ test('Uhr: das Sekundenpendel reist nach Cayenne', async ({ page }) => {
     await k.click();
     await expect(k).toBeEnabled({ timeout: 40_000 });
   };
+  await regler(page, 'Antriebsgewicht', 10);
+  await warte();
+  await erwarte(page, 'uhr', 'waag');
   await wahl(page, 'Pendel, ab 1656');
+  await regler(page, 'Antriebsgewicht', 9);
+  await regler(page, 'Linse am Pendel', 8);
+  await warte();
+  await erwarte(page, 'uhr', 'masse');
+  // Mehr Antrieb heißt weiterer Ausschlag, und der verlängert den Takt ein wenig: zurück auf Anfang
+  await regler(page, 'Antriebsgewicht', 3);
+  await regler(page, 'Linse am Pendel', 2);
   await regler(page, 'Pendellänge', 993.8);
   await warte();
   await erwarte(page, 'uhr', 'sekunde');
@@ -91,28 +102,56 @@ test('Steinaxt: der Stiel verdreifacht die Wucht, der Schliff hält fünfzig Sch
   await erwarte(page, 'steinaxt', 'schneide', 80_000);
 });
 
+/** Locht n Karten zu n Stellen allein mit der Tastatur */
+async function lochen(page: Page, n: number, loch: (x: number, y: number) => boolean): Promise<void> {
+  await wahl(page, String(n));
+  await knopf(page, 'Leeren');
+  await buehne(page).focus();
+  // Der erste Pfeil setzt die Marke auf die erste Stelle
+  await page.keyboard.press('ArrowRight');
+  for (let i = 0; i < n; i++) await page.keyboard.press('ArrowUp');
+  for (let y = 0; y < n; y++) {
+    for (let i = 0; i < n; i++) await page.keyboard.press('ArrowLeft');
+    for (let x = 0; x < n; x++) {
+      if (loch(x, y)) await page.keyboard.press('Enter');
+      await page.keyboard.press('ArrowRight');
+    }
+    await page.keyboard.press('ArrowDown');
+  }
+}
+
 test('Webstuhl: Leinwand, allein mit der Tastatur gelocht', async ({ page }) => {
   test.setTimeout(90_000);
   await gehe(page, 'werkstatt/weben');
-  await wahl(page, '4');
-  await knopf(page, 'Leeren');
-  const karten = page.locator('[data-tisch] [role=img]').first();
-  await karten.focus();
-  // Schachbrett: Karte für Karte, jede zweite Stelle
-  await page.keyboard.press('ArrowRight');
-  for (let y = 0; y < 4; y++) {
-    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowLeft');
-    if (y % 2) await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('Enter');
-    await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('Enter');
-    await page.keyboard.press('ArrowDown');
-  }
+  await lochen(page, 4, (x, y) => (x + y) % 2 === 0);
   await knopf(page, 'Weben');
   await expect(page.getByText('Das ist Leinwand.')).toBeVisible({ timeout: 40_000 });
   await knopf(page, 'Am Stoff ziehen');
   await erwarte(page, 'weben', 'leinwand');
+});
+
+test('Webstuhl: Köper, Atlas und ein Bild, ohne Bewegung', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await gehe(page, 'werkstatt/weben');
+  await lochen(page, 4, (x, y) => (x + 4 - y) % 4 < 2);
+  await knopf(page, 'Weben');
+  await knopf(page, 'Am Stoff ziehen');
+  await erwarte(page, 'weben', 'koeper');
+  await lochen(page, 5, (x, y) => x !== (2 * y) % 5);
+  await knopf(page, 'Weben');
+  await knopf(page, 'Am Stoff ziehen');
+  await erwarte(page, 'weben', 'atlas');
+  await wahl(page, '16');
+  await knopf(page, 'Vogel');
+  await knopf(page, 'Weben');
+  await knopf(page, 'Am Stoff ziehen');
+  // Ungebunden fällt das Bild auseinander
+  await expect.poll(() => befund(page)).toMatch(/^Zerfallen/);
+  await knopf(page, 'Lange Fäden abbinden');
+  await knopf(page, 'Weben');
+  await knopf(page, 'Am Stoff ziehen');
+  await erwarte(page, 'weben', 'bild');
 });
 
 test('Steinschlagen: vom ersten Abschlag bis zum Faustkeil', async ({ page }) => {
@@ -237,8 +276,8 @@ test('Bewässerung: Jahresplan, Gefälle, Salz', async ({ page }) => {
   await erwarte(page, 'bewaesserung', 'salz');
 });
 
-test('Feuer: Funken, Reiben, Nest, Scheite', async ({ page }) => {
-  test.setTimeout(280_000);
+test('Feuer: Funken, feuchtes Holz, Reiben, Nest, Scheite', async ({ page }) => {
+  test.setTimeout(340_000);
   await gehe(page, 'werkstatt/feuer');
   const schlagen = page.getByRole('button', { name: 'Schlagen', exact: true });
   await expect(schlagen).toBeVisible({ timeout: 40_000 });
@@ -249,6 +288,13 @@ test('Feuer: Funken, Reiben, Nest, Scheite', async ({ page }) => {
   }
   await erwarte(page, 'feuer', 'funke');
   await wahl(page, 'Reiben');
+  // Feuchtes Holz bleibt bei hundert Grad hängen
+  await wahl(page, 'Weich, feucht');
+  await regler(page, 'Druck', 50);
+  await regler(page, 'Tempo', 1.2);
+  await knopf(page, 'Bohren');
+  await erwarte(page, 'feuer', 'nass', 60_000);
+  await wahl(page, 'Weich, trocken');
   await regler(page, 'Druck', 45);
   await regler(page, 'Tempo', 1);
   await knopf(page, 'Bohren');

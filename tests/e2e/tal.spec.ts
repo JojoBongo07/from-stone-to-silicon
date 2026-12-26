@@ -64,6 +64,17 @@ async function blatt(page: Page, name: RegExp): Promise<void> {
   if (await r.count()) await r.first().click();
 }
 
+/** Beantwortet ein offenes Ereignis mit der ersten freien Antwort und liest, was daraus folgt */
+async function entscheideEreignis(page: Page): Promise<boolean> {
+  const wahl = ereignis(page).locator('ul button:enabled');
+  if (!(await wahl.count())) return false;
+  await wahl.first().click();
+  const gelesen = ereignis(page).getByRole('button', { name: 'Weiter', exact: true });
+  await expect(gelesen).toBeVisible();
+  await gelesen.click();
+  return true;
+}
+
 test('eine Partie: Rat, Ideen, Bauten und Ereignisse über viele Generationen', async ({ page }) => {
   test.setTimeout(150_000);
   await beginne(page);
@@ -73,12 +84,8 @@ test('eine Partie: Rat, Ideen, Bauten und Ereignisse über viele Generationen', 
   while ((await zahl()) < 26) {
     // Erst wenn das Spiel wieder bereit ist: Ereignisse erscheinen einen Augenblick nach der neuen Generation
     await expect(wahl.first().or(weiter.and(page.locator(':enabled')))).toBeVisible();
-    if (await wahl.count()) {
-      await wahl.first().click();
+    if (await entscheideEreignis(page)) {
       ereignisse++;
-      const gelesen = ereignis(page).getByRole('button', { name: 'Weiter', exact: true });
-      await expect(gelesen).toBeVisible();
-      await gelesen.click();
       continue;
     }
     await blatt(page, /^Ideen/);
@@ -103,6 +110,9 @@ test('eine Partie: Rat, Ideen, Bauten und Ereignisse über viele Generationen', 
   });
   expect(z.menschen).toBeGreaterThan(30);
   expect(Object.keys(z.wissen).length).toBeGreaterThan(8);
+  // Ein offenes Ereignis liegt auf dem Telefon über den Reitern
+  await expect(wahl.first().or(weiter.and(page.locator(':enabled')))).toBeVisible();
+  await entscheideEreignis(page);
   for (const b of [/^Können/, /^Land/, /^Chronik/]) {
     await blatt(page, b);
     await keinUeberlauf(page);
