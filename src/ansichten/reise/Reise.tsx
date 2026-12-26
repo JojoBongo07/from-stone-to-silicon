@@ -76,7 +76,7 @@ export default function Reise() {
           {blatt === 'erzaehlung' && <Erzaehlung e={e} onOffen={setOffen} offen={offen} />}
           {blatt === 'zeitgleich' && <Zeitgleich e={e} />}
           {blatt === 'vergleich' && e.vergleich && <Vergleich id={e.vergleich} />}
-          {i === 16 && <p className={cx('lese', s.schluss)}>{t.ende}</p>}
+          {i === 16 && <p className="lese">{t.ende}</p>}
           <nav className={s.blaettern}>
             {i > 0 ? (
               <a href={href('reise', EPOCHS[i - 1])} rel="prev">
@@ -157,7 +157,7 @@ function Buehnenbild({ i, e, offen, onOffen, onSchritt }: { i: number; e: Epoch;
     return () => window.removeEventListener('resize', m);
   }, [schmal, da]);
 
-  // Ziehen dreht, Mausrad und senkrechtes Wischen reisen weiter
+  // Ziehen dreht die Szene, das Mausrad reist weiter; senkrechtes Wischen rollt die Seite
   const schritt = useRef(onSchritt);
   schritt.current = onSchritt;
   useEffect(() => {

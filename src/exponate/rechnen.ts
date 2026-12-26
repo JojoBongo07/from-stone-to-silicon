@@ -129,7 +129,7 @@ const exponate: Record<string, Exponatbau> = {
     const lampen = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0235, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' }), 100), o = new THREE.Object3D(), hell = new THREE.Color('#ffab5a'), dunkel = new THREE.Color('#3a2418');
     for (let i = 0; i < 100; i++) { o.position.set(-0.63 + (i % 10) * 0.14, 1.22 + Math.floor(i / 10) * 0.087, 0.06); o.updateMatrix(); lampen.setMatrixAt(i, o.matrix); }
     g.add(lampen);
-    const schilder = ([[-1.75, 'Z3, Berlin'], [0, 'ENIAC, Philadelphia'], [RX, 'Colossus, Bletchley Park']] as const).map(([x, n], i) => { const s = schirm(i === 1 ? 1.5 : 1.06, 0.4, 480, { grund: '#efe8d6', rau: 0.9 }); s.mesh.position.set(x, i === 1 ? 2.42 : 2.08, 0.05); g.add(s.mesh); teil(g, (q) => void q.nimm(kasten((i === 1 ? 1.5 : 1.06) + 0.06, 0.46, 0.04, 0.01), holz('#6b4c34', '#432e1e'), [0, 0, -0.025]).nimm(kasten(0.06, 0.25, 0.04, 0.005), holz('#6b4c34', '#432e1e'), [0, -0.2, -0.06]), [x, i === 1 ? 2.42 : 2.08, 0.05]); return { n, male: s.male }; });
+    const schilder = ([[-1.75, 'Z3, Berlin'], [0, 'ENIAC, Philadelphia'], [RX, 'Colossus, Bletchley Park']] as const).map(([x, n], i) => { const br = [1.06, 1.5, 1.36][i]!, s = schirm(br, 0.4, 480, { grund: '#efe8d6', rau: 0.9 }); s.mesh.position.set(x, i === 1 ? 2.42 : 2.08, 0.05); g.add(s.mesh); teil(g, (q) => void q.nimm(kasten(br + 0.06, 0.46, 0.04, 0.01), holz('#6b4c34', '#432e1e'), [0, 0, -0.025]).nimm(kasten(0.06, 0.25, 0.04, 0.005), holz('#6b4c34', '#432e1e'), [0, -0.2, -0.06]), [x, i === 1 ? 2.42 : 2.08, 0.05]); return { n, male: s.male }; });
     let sek = 1;
     const laufe = (t: number): void => {
       for (const { s, u, i } of lb) for (const [q, v] of [[s, 1], [u, -1]] as const) q.male((c, B, H) => { c.fillStyle = '#e9dfc4'; c.fillRect(0, 0, B, H); c.fillStyle = '#4a4030'; const w = B / 26, d = ((t * 5 * v) % 1 + 1) % 1; for (let k = -1; k < 27; k++) { const n = Math.floor(t * 5 * v) - k; for (let r = 0; r < 5; r++) if (((n * 7919 + r * 104729 + i * 31) >>> 2) & 1) { c.beginPath(); c.arc((k + d) * w, H * (0.15 + r * 0.175), H * 0.06, 0, 7); c.fill(); } } });
@@ -269,7 +269,7 @@ const exponate: Record<string, Exponatbau> = {
       const tag = 1 + Math.round(s * 27);
       pillen.forEach((o, i) => (o.visible = i >= tag));
       zeiger.rotation.z = -((tag - 1) / 28) * 2 * Math.PI;
-      tagschild.mesh.position.set(-0.3 * Math.cos(WT(tag - 1)), -0.3 * Math.sin(WT(tag - 1)), 0.056);
+      tagschild.mesh.position.set(-0.4 * Math.cos(WT(tag - 1)), -0.34 * Math.sin(WT(tag - 1)), 0.056);
       tagschild.male((c, B, H) => { c.clearRect(0, 0, B, H); c.fillStyle = TINTE; c.textAlign = 'center'; c.textBaseline = 'middle'; schrift(c, H * 0.62, 600); c.fillText(`Tag ${tag}`, B / 2, H * 0.55); });
       male((c, B, H) => {
         const XT = (d: number): number => B * (0.07 + (0.88 * (d - 1)) / 27);

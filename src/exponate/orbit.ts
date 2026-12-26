@@ -41,7 +41,7 @@ const satellit: Exponatbau = () => {
     zuletzt = n;
     male((c, B, H) => { (['20 MHz', '40 MHz'] as const).forEach((q, r) => { const y = H * (0.42 + r * 0.44), h = H * 0.24; c.fillStyle = TINTE; c.textBaseline = 'middle'; schrift(c, H * 0.13, 600); c.fillText(q, B * 0.035, y - h / 2); c.strokeStyle = ROT; c.lineWidth = H * 0.022; c.beginPath(); for (let i = 0; i <= 260; i++) { const zeit = t - 2.4 * (1 - i / 260), an = Math.floor(zeit / 0.3 + 1000) % 2 === r; c.lineTo(B * (0.27 + 0.7 * (i / 260)), y - (an ? h : 0)); } c.stroke(); }); });
   };
-  const stelle = (s: number): void => { const o = weich(s); vorn.position.x = 1.0 * o; hinten.position.x = -0.85 * o; text(s < 0.06 ? 'Zwei Sender piepsen im Wechsel' : s < 0.5 ? 'Zwei Halbkugeln, verschraubt und mit Stickstoff gefüllt' : 'Fast alles darin ist Batterie, der Sender sitzt in der Mitte'); };
+  const stelle = (s: number): void => { const o = weich(s); vorn.position.x = 1.0 * o; hinten.position.x = -0.85 * o; text(s < 0.06 ? 'Zwei Sender piepsen im Wechsel' : s < 0.5 ? 'Zwei Halbkugeln, verschraubt und mit Stickstoff gefüllt' : 'Das meiste darin ist Batterie, der Sender sitzt in der Mitte'); };
   stelle(0.75);
   laufe(1);
   return { gruppe: g, blick: [0.34, 0.27, 1], laeuft: true, takt: (_d, t) => (laufe(t), true), regler: { name: 'Öffnen', wert: 0.75, stelle }, hinweis: 'Links die Signale der beiden Sender, je drei Zehntelsekunden lang. Die Antennen sind gekürzt, in Wirklichkeit waren sie gut vier Kugeldurchmesser lang.' };

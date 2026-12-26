@@ -137,9 +137,9 @@ const bau: Szenenbau = (u) => {
   mensch(K.welt([-2.4, E2 + 0.1, 0.1]), 180, { haltung: 'zeigen', gewand: 'lang', gewandfarbe: '#2c3440', hut: null });
   // Schornsteine
   for (const x of [-4.4, 4.4]) {
-    K.nimm(dreh([[0.62, 0], [0.56, 6.4], [0.68, 6.45], [0.68, 6.8], [0.46, 6.8], [0.46, 6.2]], 22), 'guss', [x, E3, -2.9]);
+    K.nimm(dreh([[0.62, 0], [0.57, 4.7], [0.69, 4.75], [0.69, 5.1], [0.46, 5.1], [0.46, 4.5]], 22), 'guss', [x, E3, -2.9]);
     const q = rauch({ h: 7, r: 0.7, n: u.stufe === 'niedrig' ? 20 : 44, farbe: '#5f6675', deck: 0.24, tempo: 0.06, wind: 1.7, seed: 8 + x });
-    q.position.set(...K.welt([x, E3 + 6.8, -2.9]));
+    q.position.set(...K.welt([x, E3 + 5.1, -2.9]));
     g.add(q);
   }
 
@@ -343,7 +343,7 @@ const bau: Szenenbau = (u) => {
     umgebung: 0.85,
     belichtung: 1.12,
     sterne: sterne(300, 380),
-    kamera: { azimut: 0.06, hoehe: 0.33, abstand: 23.5, ziel: [0.6, 5.0, 0.4] },
+    kamera: { azimut: 0.06, hoehe: 0.33, abstand: 24, ziel: [0.6, 5.7, 0.4] },
     punkte: { gluehlampe: K.welt([3.1, E2 + 2.1, -0.7]), stromnetz: [-4.6, -0.2, 8.35], telefon: H.welt([TE[0], TE[1] + 0.5, TE[2] + 0.3]), automobil: auto, roentgen: H.welt([RX - 1.75, y3 + 1.9, -HT / 2 + 0.4]) },
     takt: (_dt, t) => {
       // Alle vierzig Sekunden gehen die Lampen aus und wieder an, wie am ersten Abend

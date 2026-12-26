@@ -8,7 +8,7 @@ import { flamme } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { deck, rumpf, segel, wasserrad } from '../reise/szenen/teile.ts';
 import { holz } from './stoffe.ts';
-import { Faeden, HAN, Schwarm, altern, bildflaeche, bildtext, bogen, buch, han, haufen, linie, relief, schirm, teil, wickel, zeilen, type Maler } from './teile.ts';
+import { Faeden, HAN, Schwarm, altern, aufschrift, bildflaeche, bildtext, bogen, buch, han, haufen, linie, relief, schirm, teil, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 const messing = () => stoff('metall', { farbe: '#d2a75a', farbe2: '#94703a', p: [0.12, 0, 0, 0], rau: 0.34, metall: 0.72 });
@@ -177,17 +177,14 @@ const exponate: Record<string, Exponatbau> = {
     const b = new Bau();
     b.nimm(kasten(5.2, 0.08, 3.3, 0.03), stoff('glatt', { farbe: '#3b444a', rau: 0.85 }), [0.4, -0.04, 0]);
     g.add(b.fertig());
-    const zeile = schirm(4.9, 0.42, 1500, { durchsichtig: true });
-    zeile.mesh.rotation.x = -Math.PI / 2;
-    zeile.mesh.position.set(0.4, 0.004, 1.38);
-    g.add(zeile.mesh);
+    const zeile = aufschrift(g, 4.9, 0.42, [0.4, 0.004, 1.38]);
     const d = (x + s) / 2, weich = (q: number): number => { const t = klemme(q, 0, 1); return t * t * (3 - 2 * t); };
     const stelle = (r: number): void => {
       const a = weich(r / 0.5), e = weich((r - 0.5) / 0.5);
       mitte.position.set(-0.8, H / 2, -0.25);
       streifen.forEach((o, i) => { const w = i * 90 * G, zx = -0.8 + Math.sin(w) * d, zz = -0.25 - Math.cos(w) * d; o.position.set(1.15 + (i % 2 ? 0.95 + (i > 1 ? 0.62 : 0) : 0) * (1 - a) + (zx - 1.15) * a, H / 2 + 0.5 * Math.sin(Math.PI * a), (i % 2 ? -0.65 : i ? -0.1 : -0.75) * (1 - a) + zz * a); });
       ecken.forEach((o, i) => { const sx = i % 2 ? 1 : -1, sz = i > 1 ? 1 : -1; o.position.set((0.92 + i * 0.585) * (1 - e) + (-0.8 + sx * d) * e, H / 2 + 0.6 * Math.sin(Math.PI * e), 0.75 * (1 - e) + (-0.25 + sz * d) * e); });
-      zeile.male((c, B, Hh) => { c.fillStyle = '#e4e8e5'; c.font = `500 ${Hh * 0.62}px 'Geologica Variable', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e > 0.98 ? '39 + 25 = 64, die Seite misst 8, also x = 3' : a > 0.98 ? 'Zusammen 39, es fehlen vier Ecken' : 'x² + 10 x = 39', B / 2, Hh / 2); });
+      zeile(e > 0.98 ? '39 + 25 = 64, die Seite misst 8, also x = 3' : a > 0.98 ? 'Zusammen 39, es fehlen vier Ecken' : 'x² + 10 x = 39');
     };
     stelle(0.5);
     return { gruppe: g, blick: [0.05, 1, 0.7], regler: { name: 'Quadrat ergänzen', wert: 0.5, stelle } };
