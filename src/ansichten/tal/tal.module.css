@@ -874,8 +874,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.ereignisInhalt > button {
-  justify-self: start;
+.ereignis > footer {
+  padding: var(--a3) var(--a5) var(--a4);
+  border-top: 1px solid var(--linie);
 }
 .wahlen {
   display: grid;
@@ -1164,6 +1165,12 @@
     grid-template-columns: 23rem minmax(0, 1fr) 27rem;
   }
 }
+/* Zwischen den Tafeln ist es eng, die Zahlen im Kopf brauchen zwei Zeilen */
+@media (min-width: 68.75rem) and (max-width: 82rem) {
+  .ereignis {
+    max-height: calc(100% - 14.25rem);
+  }
+}
 /* Tablet: Szene oben, zwei Spalten darunter */
 @media (max-width: 68.74rem) and (min-width: 48rem) {
   .spiel {
@@ -1179,8 +1186,24 @@
   .rechts {
     grid-area: 2 / 2;
   }
+  /* Die Karte hängt unter den Zahlen und darf über die Blätter reichen */
   .ereignis {
-    max-height: calc(100% - 4.5rem);
+    position: fixed;
+    z-index: calc(var(--ebene-kopf) - 1);
+    top: calc(var(--kopf-h) + 8.25rem);
+    bottom: auto;
+    max-height: calc(100dvh - var(--kopf-h) - 8.25rem - 8.5rem);
+    /* Rahmen mit abgeschlagener Ecke, damit sie sich von den Blättern dahinter löst */
+    border: 2px solid var(--fg);
+    background: var(--bg)
+      linear-gradient(
+        to bottom left,
+        transparent 50%,
+        var(--fg) 50%,
+        var(--fg) calc(50% + 2px),
+        transparent 0
+      )
+      top right / var(--abschlag) var(--abschlag) no-repeat border-box;
   }
   .auswahl {
     grid-template: 38vh auto / minmax(0, 1fr);
@@ -1203,6 +1226,10 @@
   }
   .rechts {
     grid-area: 2 / 2;
+  }
+  .ereignis {
+    left: calc(19.5rem + var(--a5));
+    max-height: calc(100dvh - var(--kopf-h) - 8.25rem - var(--a5));
   }
   .auswahl {
     grid-template: none / minmax(0, 1fr) 27rem;
@@ -1291,6 +1318,9 @@
   }
   .ereignisInhalt {
     padding: 0 var(--a4) var(--a4);
+  }
+  .ereignis > footer {
+    padding: var(--a2) var(--a4);
   }
   .steigbild {
     grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr);

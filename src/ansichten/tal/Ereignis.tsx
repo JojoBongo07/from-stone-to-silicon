@@ -51,11 +51,14 @@ export function Ereignis({ sp }: { sp: Spiel }) {
     { ui } = t,
     { z, nachklang: n } = sp;
   const [klein, setKlein] = useState(false);
-  const kopf = useRef<HTMLHeadingElement>(null);
+  const kopf = useRef<HTMLHeadingElement>(null),
+    inhalt = useRef<HTMLDivElement>(null);
   const schluessel = n ? `n-${n.id}` : z.ereignis ? `e-${z.ereignis.id}` : '';
   useEffect(() => {
     setKlein(false);
     if (schluessel) kopf.current?.focus({ preventScroll: true });
+    // Wer für seine Antwort nach unten gerollt ist, liest die Folgen trotzdem von vorn
+    inhalt.current?.scrollTo({ top: 0 });
   }, [schluessel]);
   if (!z.ereignis && !n) return null;
   const id = n?.id ?? z.ereignis!.id,
@@ -82,7 +85,7 @@ export function Ereignis({ sp }: { sp: Spiel }) {
         />
       </header>
       {!klein && (
-        <div className={s.ereignisInhalt}>
+        <div className={s.ereignisInhalt} ref={inhalt}>
           {!n ? (
             <>
               <p className="lese">{x.text(f)}</p>
@@ -122,12 +125,16 @@ export function Ereignis({ sp }: { sp: Spiel }) {
                 )}
                 {echo.quellen && <Quellenzeile ids={echo.quellen} />}
               </div>
-              <Knopf art="haupt" onClick={sp.verklungen}>
-                {ui.verstanden}
-              </Knopf>
             </>
           )}
         </div>
+      )}
+      {!klein && n && (
+        <footer>
+          <Knopf art="haupt" onClick={sp.verklungen}>
+            {ui.verstanden}
+          </Knopf>
+        </footer>
       )}
     </section>
   );
