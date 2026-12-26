@@ -1,3 +1,4 @@
+import { weich } from '../../core/zahlen.ts';
 import * as THREE from 'three';
 import { figur, type FigurWahl } from '../../three/figuren.ts';
 import { Bau, GRAD, blatt, dreh, extr, kasten, kreis, kugel, lege, quader, rechteck, ring, rohr, rundum, zyl, type Geo, type P2, type V3 } from '../../three/kit.ts';
@@ -7,7 +8,6 @@ import type { Szenenbau } from '../welt.ts';
 import { gpsForm, mast, mondfaehreOben, mondfaehreUnten, sputnikForm, voyagerForm } from './raumfahrzeuge.ts';
 import { Platz, Werk, fenster, nachtglas, spanne } from './teile.ts';
 
-const weich = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const zwischen = (p: number, a: number, b: number): number => weich((p - a) / (b - a));
 
 /** Nacht in der kasachischen Steppe: Eine Wostok rollt aus der Halle, steht auf und fliegt. Darüber, was oben blieb. */

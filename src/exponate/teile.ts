@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { klemme } from '../core/zahlen.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
 import { Bau, GRAD, dreh, extr, kasten, rohr, rundeck, tuch, weg, type Geo, type P2, type V3 } from '../three/kit.ts';
 import { streu } from '../three/landschaft.ts';
@@ -368,7 +367,7 @@ export const bildtext = (g: THREE.Object3D): ((t: string) => void) => (t) => {
 };
 
 /** Weicher Übergang von 0 nach 1 */
-export const weich = (t: number): number => { const k = klemme(t, 0, 1); return k * k * (3 - 2 * k); };
+export { weich } from '../core/zahlen.ts';
 /** Kleine Kugeln, deren Orte jede Aufnahme neu gesetzt werden; r = 0 blendet eine aus */
 export class Schwarm {
   readonly netz: THREE.InstancedMesh;

@@ -1,3 +1,4 @@
+import { weich } from '../../core/zahlen.ts';
 import * as THREE from 'three';
 import { figur, type FigurWahl } from '../../three/figuren.ts';
 import { Bau, GRAD, blatt, dreh, extr, huelse, kasten, kugel, lege, quader, ring, rohr, rundum, tuch, verbinde, zyl, type P2, type V3 } from '../../three/kit.ts';
@@ -7,7 +8,6 @@ import type { Szenenbau } from '../welt.ts';
 import { MODELL_T, RAD } from './modellt.ts';
 import { Platz, gelaender, kiste, sack, spanne, speichenrad, streifen, tisch } from './teile.ts';
 
-const weich = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 /** Vormittag in Highland Park: Aus einem Rahmen wird in sechs Schritten ein Auto. Davor Kitty Hawk und Oppau. */
 const bau: Szenenbau = (u) => {

@@ -1,3 +1,4 @@
+import { weich } from '../../core/zahlen.ts';
 import * as THREE from 'three';
 import { zufall } from '../../core/zufall.ts';
 import { figur, type FigurWahl } from '../../three/figuren.ts';
@@ -9,7 +10,6 @@ import type { Szenenbau } from '../welt.ts';
 import { Platz, hocker, tisch } from './teile.ts';
 import { telefonSchichten } from './telefon.ts';
 
-const weich = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 /** Morgendämmerung in Hsinchu. Die Scheibe ist jetzt selbst ein Wafer, und vorn liegt der Stein vom Anfang. */
 const bau: Szenenbau = () => {

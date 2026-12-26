@@ -11,7 +11,7 @@ import { rauch, stab } from '../three/landschaft.ts';
 import { flamme, glut } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { guss, holz, klar, kupfer, lack, messing, nord, offen, stahl, sued } from './stoffe.ts';
-import { Faeden, altern, aufschrift, bildflaeche, bildtext, bogen, buch, liegend, schirm, schrift, teil, wickel, zeilen, type Maler } from './teile.ts';
+import { Faeden, altern, aufschrift, bildflaeche, bildtext, bogen, buch, liegend, schirm, schrift, teil, type Maler, weich, wickel, zeilen } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 let land: GeoPermissibleObjects | null = null;
@@ -178,7 +178,6 @@ const exponate: Record<string, Exponatbau> = {
     const feuer = flamme(0.26, 0.2, 4, 7);
     feuer.position.set(ZX, 0.04, 0.1);
     g.add(ketten.netz, dampf, tropfen, wasser, lauf, feuer);
-    const weich = (x: number): number => { const q = klemme(x, 0, 1); return q * q * (3 - 2 * q); };
     const setze = (t: number): void => {
       const p = (t / 5) % 1, x = p < 0.5 ? weich(p / 0.46) : 1 - weich((p - 0.56) / 0.2), nass = p > 0.47 && p < 0.75 ? 1 : 0;
       const ky = y0 + 0.08 + x * (H - 0.06), mitte = y0 + 0.05 + H / 2 + 0.03, w = Math.asin(klemme((ky - mitte) / ARM, -0.5, 0.5));

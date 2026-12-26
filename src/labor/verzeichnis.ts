@@ -252,6 +252,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['welle', 'schwelle', 'masern', 'ring'],
     laden: () => import('./versuche/impfung.tsx'),
   },
+  {
+    id: 'weben',
+    titel: 'Faden hoch, Faden tief',
+    frage: 'Was hat ein Stück Stoff mit einem Computer gemeinsam?',
+    gruppe: 'hand',
+    epoche: 'dampf',
+    tech: ['webstuhl', 'jacquard'],
+    aufgaben: ['leinwand', 'koeper', 'atlas', 'bild'],
+    laden: () => import('./versuche/weben.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);
