@@ -20,7 +20,7 @@ export interface Werkbank extends Programm {
   /** Weltpunkt → Bildpunkt */
   bildpunkt(p: THREE.Vector3): { x: number; y: number };
   /** Beschriftung an einem Ort der Szene setzen oder mit `null` entfernen */
-  schild(id: string, text: string | null, p?: V3 | THREE.Vector3, stark?: boolean): void;
+  schild(id: string, text: string | null, p?: V3 | THREE.Vector3, stark?: boolean, links?: boolean): void;
   /** Kamera sanft auf einen anderen Ausschnitt richten, wahlweise mit neuer Blickrichtung */
   fasse(ziel: V3, rahmen: [number, number], blick?: V3): void;
   /** wird je Bild gerufen; `true` hält die Animation am Laufen */
@@ -127,17 +127,23 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
   }
   const ray = new THREE.Raycaster();
   const v = new THREE.Vector3();
-  const schilder = new Map<string, { el: HTMLSpanElement; p: THREE.Vector3 }>();
+  const schilder = new Map<string, { el: HTMLSpanElement; p: THREE.Vector3; links: boolean }>();
   const legeSchilder = (): void => {
     if (!schilder.size) return;
     kamera.updateMatrixWorld();
-    for (const { el, p } of schilder.values()) {
+    // Erst alles messen, dann setzen: So rechnet der Browser den Umbruch nur einmal je Bild
+    const l = [...schilder.values()].map(({ el, p, links }) => {
       v.copy(p).project(kamera);
-      const x = ((v.x + 1) / 2) * b, y = ((1 - v.y) / 2) * h;
-      const w = el.offsetWidth, hh = el.offsetHeight;
-      el.style.transform = `translate(${Math.round(Math.min(b - w - 6, Math.max(6, x - w / 2)))}px, ${Math.round(Math.min(h - hh - 6, Math.max(6, y - hh / 2)))}px)`;
-      el.style.visibility = v.z > 1 ? 'hidden' : 'visible';
-    }
+      const w = el.offsetWidth, hh = el.offsetHeight, x = ((v.x + 1) / 2) * b - (links ? w : w / 2), y = ((1 - v.y) / 2) * h - hh / 2;
+      return { el, w, hh, x: Math.min(b - w - 6, Math.max(6, x)), y: Math.min(h - hh - 6, Math.max(6, y)), sichtbar: v.z <= 1 };
+    });
+    // Von unten nach oben: Ein Schild, das ein tieferes überdecken würde, rückt höher
+    l.sort((q, r) => r.y - q.y);
+    l.forEach((q, i) => {
+      for (const r of l.slice(0, i)) if (r.sichtbar && q.x < r.x + r.w && r.x < q.x + q.w && q.y + q.hh + 2 > r.y && r.y + r.hh > q.y) q.y = Math.max(6, r.y - q.hh - 2);
+      q.el.style.transform = `translate(${Math.round(q.x)}px, ${Math.round(q.y)}px)`;
+      q.el.style.visibility = q.sichtbar ? 'visible' : 'hidden';
+    });
   };
   const bank: Werkbank = {
     szene,
@@ -155,7 +161,7 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
       v.copy(p).project(kamera);
       return { x: ((v.x + 1) / 2) * b, y: ((1 - v.y) / 2) * h };
     },
-    schild(id, text, p, stark) {
+    schild(id, text, p, stark, links = false) {
       let q = schilder.get(id);
       if (text === null) {
         q?.el.remove();
@@ -167,7 +173,7 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
         el.className = 'tischmarke';
         el.setAttribute('aria-hidden', 'true');
         u.canvas.parentElement?.append(el);
-        schilder.set(id, (q = { el, p: new THREE.Vector3() }));
+        schilder.set(id, (q = { el, p: new THREE.Vector3(), links }));
       }
       if (q.el.textContent !== text) q.el.textContent = text;
       q.el.toggleAttribute('data-stark', !!stark);

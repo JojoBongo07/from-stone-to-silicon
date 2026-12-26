@@ -368,8 +368,9 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     winkelK = daempfe(winkelK, l.kalt ? 0 : -70 * GRAD, 16, dt);
     hd.rotation.z = winkelD;
     hk.rotation.z = winkelK;
-    b.schild('druck', `${zahl(dichte, 1)} bar`, [0.05, yu + 0.32, 0.45], dichte < 0.5);
-    b.schild('luft', 'Luft drückt, 1 bar', [0.02, y + 0.42, 0.45]);
+    // links neben dem Zylinder, damit der Kolben frei bleibt
+    b.schild('druck', `innen ${zahl(dichte, 1)} bar`, [-0.46, yu + 0.32, 0.45], dichte < 0.5, true);
+    b.schild('luft', 'Luft drückt, 1 bar', [-0.46, y + 0.42, 0.45], false, true);
     schein.intensity = 4.4 + Math.sin(t * 9) * 0.5 + Math.sin(t * 23) * 0.4;
     if (t - zuletztGemeldet > 0.08 || t < zuletztGemeldet) {
       zuletztGemeldet = t;
