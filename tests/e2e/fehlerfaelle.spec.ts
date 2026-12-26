@@ -60,5 +60,5 @@ roh('fehlt das Programmstück einer Ansicht, hilft der angebotene Knopf', async 
   await expect(page.getByRole('heading', { name: 'Hier ist etwas gebrochen' })).toBeVisible();
   kaputt = false;
   await page.getByRole('button', { name: 'Erneut versuchen' }).click();
-  await expect(page.locator('main h1')).toHaveText('Karte');
+  await expect(page.locator('main h1')).toHaveText('Weltkarte');
 });
