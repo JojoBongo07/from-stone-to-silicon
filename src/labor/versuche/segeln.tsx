@@ -269,8 +269,9 @@ function Rose({ id, farbe, kurs, winkel, v }: { id: BootId; farbe: string; kurs:
   const S = 19, X = 200, Y = 124;
   const p = (w: number, r: number, s: number): string => `${(X + Math.sin(w * G) * r * S * s).toFixed(1)},${(Y - Math.cos(w * G) * r * S).toFixed(1)}`;
   const form = (b: BootId): string => {
-    const q = polare(b).filter((x) => x.kurs >= 36);
-    return [...q.map((x) => p(x.winkel, x.fahrt, 1)), ...[...q].reverse().map((x) => p(x.winkel, x.fahrt, -1))].join(' ');
+    // nur Kurse, auf denen das Boot wirklich Fahrt voraus macht; darunter treibt es rückwärts
+    const q = polare(b).filter((x) => x.fahrt * Math.cos((x.winkel - x.kurs) * G) > 0.4);
+    return [`${X},${Y}`, ...q.map((x) => p(x.winkel, x.fahrt, 1)), ...[...q].reverse().map((x) => p(x.winkel, x.fahrt, -1))].join(' ');
   };
   const [px, py] = p(winkel, v, kurs < 0 ? -1 : 1).split(',').map(Number) as [number, number];
   return (

@@ -42,11 +42,15 @@ export function Kurve({ label, reihen, x, y, xName, yName, xMarken = [], yMarken
           </text>
         </g>
       ))}
-      {xMarken.map(([v, t]) => (
-        <text key={`x${v}`} x={X(v)} y={hoehe - U + 15} fontSize={12} textAnchor="middle" fill="var(--fg-2)">
-          {t}
-        </text>
-      ))}
+      {xMarken.map(([v, t]) => {
+        // am rechten Rand bündig setzen, sonst wird eine lange Zahl abgeschnitten
+        const rand = X(v) + t.length * 3.6 > B - 3;
+        return (
+          <text key={`x${v}`} x={rand ? B - 4 : X(v)} y={hoehe - U + 15} fontSize={12} textAnchor={rand ? 'end' : 'middle'} fill="var(--fg-2)">
+            {t}
+          </text>
+        );
+      })}
       <line x1={L} x2={B - R} y1={hoehe - U} y2={hoehe - U} stroke="var(--fg-2)" />
       <text x={B - R} y={hoehe - 5} fontSize={12} textAnchor="end" fill="var(--fg-2)">
         {xName}

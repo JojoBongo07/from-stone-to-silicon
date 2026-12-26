@@ -157,7 +157,7 @@ export default function Impfung() {
         <Messwerte>
           <Messwert name="Bisher krank" wert={zahl(stand.je)} einheit={`von ${LEUTE}`} anteil={stand.je / LEUTE} />
           <Messwert name="Geimpft" wert={zahl(stand.impfungen)} einheit={`von ${LEUTE}`} anteil={stand.impfungen / LEUTE} />
-          <Messwert name="Ein Kranker steckt an" wert={zahl(krankheit.r0, krankheit.r0 % 1 ? 1 : 0)} einheit="wenn niemand geschützt ist" />
+          <Messwert name="Ein Kranker steckt an" wert={zahl(krankheit.r0, krankheit.r0 % 1 ? 1 : 0)} einheit="ohne Schutz" />
           <Messwert name="Bei dieser Impfquote noch" wert={zahl(krankheit.r0 * (1 - geimpft), 1)} />
         </Messwerte>
         <Gruppe titel="Wer krank wird, je nach Impfquote">

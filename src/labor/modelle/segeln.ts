@@ -42,8 +42,9 @@ export interface Beiwerte {
 /** Beiwerte des Segels über dem Anstellwinkel. Unter null flattert es, quer gestellt fängt es den Wind wie ein Sack */
 export function beiwerte(b: Boot, a: number): Beiwerte {
   if (a <= 0) return { cl: 0, cd: b.cd + 0.09 };
-  const w = Math.min(a, 90), cl = b.cl * (w < b.abriss ? Math.sin((Math.PI / 2) * (w / b.abriss)) : Math.cos((Math.PI / 2) * ((w - b.abriss) / (90 - b.abriss))) ** 1.15);
-  return { cl, cd: b.cd + b.k * cl * cl + (1.22 - b.cd) * Math.sin(w * G) ** 3 };
+  // Über 90 Grad fällt der Wind von der anderen Seite ins Tuch: dieselben Werte, der Auftrieb zeigt umgekehrt
+  const w = a > 90 ? Math.max(0, 180 - a) : a, cl = b.cl * (w < b.abriss ? Math.sin((Math.PI / 2) * (w / b.abriss)) : Math.cos((Math.PI / 2) * ((w - b.abriss) / (90 - b.abriss))) ** 1.15);
+  return { cl: a > 90 ? -cl : cl, cd: b.cd + b.k * cl * cl + (1.22 - b.cd) * Math.sin(w * G) ** 3 };
 }
 export interface Lage {
   /** Fahrt voraus und Abdrift nach Lee */
@@ -76,7 +77,9 @@ export function besteStellung(b: Boot, wa: number): number {
 }
 export const wind = (kurs: number, { v, u }: Lage): { va: number; wa: number } => {
   const k = Math.abs(kurs) * G, x = WIND * Math.cos(k) + v, y = WIND * Math.sin(k) - u;
-  return { va: Math.hypot(x, y), wa: Math.atan2(y, x) / G };
+  // Fast genau vor dem Wind dreht schon eine winzige Abdrift den scheinbaren Wind auf die andere Seite.
+  // Für das Segel ist das dieselbe Lage, nur gespiegelt.
+  return { va: Math.hypot(x, y), wa: Math.atan2(k > Math.PI / 2 ? Math.abs(y) : y, x) / G };
 };
 /** `stellung` null = die Mannschaft stellt das Segel selbst */
 export function kraefte(b: Boot, kurs: number, l: Lage, stellung: number | null): Kraefte {

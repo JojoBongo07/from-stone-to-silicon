@@ -74,4 +74,14 @@ describe('Bucht', () => {
       expect(y).toBeCloseTo(-1.2, 6);
     }
   });
+
+  it('vor dem Wind bleibt die Fahrt stetig, und ein dicht geholtes Segel zieht dort schlechter', () => {
+    for (const id of Object.keys(BOOTE) as BootId[]) {
+      // Knick statt Steigung prüfen: Die Kurve darf fallen, aber nicht springen
+      const f = polare(id).filter((x) => x.kurs >= 165).map((x) => x.fahrt);
+      for (let i = 2; i < f.length; i++) expect(Math.abs(f[i]! - 2 * f[i - 1]! + f[i - 2]!), `${id} bei ${165 + 3 * i}`).toBeLessThan(0.08);
+    }
+    const quer = gleichgewicht(BOOTE.kauf, 180, 90).v, dicht = gleichgewicht(BOOTE.kauf, 180, 40).v;
+    expect(dicht).toBeLessThan(quer - 0.8);
+  });
 });

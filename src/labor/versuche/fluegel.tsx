@@ -316,8 +316,8 @@ function zeichne(c: CanvasRenderingContext2D, b: number, h: number, t: number, l
       if (z >= halt) schreib(c, n === 'oben' ? 'oben am Ziel' : 'unten erst jetzt', X(p) + 14, y + (n === 'oben' ? -3 : 5), { g, grund: 'rgba(27,32,37,.85)', fett: 560 });
     }
   }
-  schreib(c, 'Wind', eng ? 10 : 20, eng ? 14 : 22, { g, farbe: TISCH.leise });
-  pfeil(c, eng ? 40 : 58, eng ? 14 : 22, eng ? 66 : 96, eng ? 14 : 22, TISCH.leise, 2);
+  const wx = eng ? 10 : 20, wy = eng ? 14 : 22, wb = schreib(c, 'Wind', wx, wy, { g, farbe: TISCH.leise, grund: TISCH.grund });
+  pfeil(c, wx + wb + 8, wy, wx + wb + (eng ? 34 : 46), wy, TISCH.leise, 2);
   c.restore();
   flugbild(c, b, h, boden, l, eng, g);
 }
