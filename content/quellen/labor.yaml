@@ -284,3 +284,38 @@
   titel: "An Introduction to Fire Dynamics"
   in: "Wiley, Chichester"
   doi: 10.1002/9781119975465
+- id: chrisomalis-2010
+  typ: buch
+  autoren: "Chrisomalis, S."
+  jahr: 2010
+  titel: "Numerical Notation: A Comparative History"
+  in: "Cambridge University Press"
+  doi: 10.1017/cbo9780511676062
+- id: imhausen-2016
+  typ: buch
+  autoren: "Imhausen, A."
+  jahr: 2016
+  titel: "Mathematics in Ancient Egypt: A Contextual History"
+  in: "Princeton University Press"
+  doi: 10.23943/princeton/9780691117133.001.0001
+- id: lam-2016
+  typ: nachschlagewerk
+  autoren: "Lam, L. Y."
+  jahr: 2016
+  titel: "Computation: Chinese Counting Rods"
+  in: "Encyclopaedia of the History of Science, Technology, and Medicine in Non-Western Cultures, 1396-1398, Springer"
+  doi: 10.1007/978-94-007-7747-7_8528
+- id: closs-1996
+  typ: buch
+  autoren: "Closs, M. P. (Hrsg.)"
+  jahr: 1996
+  titel: "Native American Mathematics"
+  in: "University of Texas Press"
+  doi: 10.7560/755314
+- id: locke-1912
+  typ: artikel
+  autoren: "Locke, L. L."
+  jahr: 1912
+  titel: "The Ancient Quipu, a Peruvian Knot Record"
+  in: "American Anthropologist 14(2), 325-332"
+  doi: 10.1525/aa.1912.14.2.02a00070

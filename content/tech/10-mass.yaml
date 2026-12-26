@@ -439,4 +439,4 @@
     - { von: zahl-null, typ: technisch, text: "Ein Stellenwertsystem mit der kleinsten möglichen Zahl von Ziffern." }
     - { von: rechenmaschine, typ: historisch, text: "Leibniz dachte beides zusammen." }
   quellen: [strickland-2022, plofker-2008]
-  labor: logik
+  labor: schrift

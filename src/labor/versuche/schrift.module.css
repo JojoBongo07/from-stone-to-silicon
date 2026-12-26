@@ -1,0 +1,102 @@
+.leiste {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: var(--a2);
+  padding: 0 var(--a4) var(--a4);
+}
+.leiste button {
+  position: relative;
+  display: grid;
+  flex: 0 1 7.5rem;
+  gap: var(--a1);
+  min-width: 0;
+  padding: var(--a2) var(--a2) var(--a1);
+  border: 0;
+  background: var(--feld);
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--g-1);
+  cursor: pointer;
+}
+.leiste button:hover {
+  background: var(--feld-2);
+  color: var(--fg);
+}
+.leiste button[aria-pressed='true'] {
+  background: var(--feld-2);
+  color: var(--fg);
+  font-weight: 620;
+}
+.leiste button[aria-pressed='true']::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--marke);
+  content: '';
+}
+.leiste canvas {
+  width: 100%;
+  height: auto;
+}
+.leiste span {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+.frage {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a3);
+}
+.frage input {
+  width: 6.5rem;
+  min-height: 2.75rem;
+  padding: 0 var(--a3);
+  border: 1px solid var(--linie);
+  border-radius: 0;
+  background: var(--feld);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--g2);
+  font-variant-numeric: tabular-nums;
+}
+.wie {
+  max-width: 34rem;
+}
+.tipp {
+  color: var(--fg-2);
+  font-size: var(--g-1);
+}
+.vergleich {
+  display: grid;
+  gap: var(--a2);
+  margin: 0;
+}
+.vergleich canvas {
+  width: min(100%, 15rem);
+  height: auto;
+}
+.vergleich figcaption {
+  color: var(--fg-2);
+  font-size: var(--g-1);
+}
+@media (max-width: 47.99rem) {
+  .leiste {
+    gap: 4px;
+    padding: 0 6px 6px;
+  }
+  .leiste button {
+    padding: 5px 3px;
+  }
+  .leiste span {
+    display: none;
+  }
+}

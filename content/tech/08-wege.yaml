@@ -79,6 +79,7 @@
     - { von: maya-schrift, typ: parallel, text: "Die Maya hatten unabhängig ein Nullzeichen." }
     - { von: kerbstock, typ: technisch, text: "Am Anfang steht das Zählen mit Zeichen." }
   quellen: [mactutor-null, plofker-2008, wujastyk-2017]
+  labor: schrift
 
 - id: blockdruck
   epoche: wege
@@ -435,6 +436,7 @@
     - { von: keilschrift, typ: parallel, text: "Auch dort begann alles mit der Buchführung." }
     - { von: zahl-null, typ: parallel, text: "Eine leere Stelle als Null, unabhängig gefunden." }
   quellen: [ascher-1981, urton-2003, medrano-2018, cherkinsky-2014]
+  labor: schrift
 
 - id: optik
   epoche: wege

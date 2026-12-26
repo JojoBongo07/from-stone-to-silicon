@@ -292,6 +292,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['funke', 'bohren', 'nass', 'flamme', 'scheit'],
     laden: () => import('./versuche/feuer.tsx'),
   },
+  {
+    id: 'schrift',
+    titel: 'Eine Zahl, sieben Schriften',
+    frage: 'Warum schreiben wir Zahlen mit zehn Ziffern und einer Null?',
+    gruppe: 'zeichen',
+    epoche: 'erz',
+    tech: ['sexagesimal', 'zahl-null', 'quipu', 'binaer', 'keilschrift', 'hieroglyphen', 'maya-schrift'],
+    aufgaben: ['kurz', 'gleich', 'knuepfen', 'schieben', 'lesen'],
+    laden: () => import('./versuche/schrift.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

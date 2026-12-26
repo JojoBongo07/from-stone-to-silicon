@@ -1332,6 +1332,7 @@
       typ: historisch
       text: Gewichte waren bereits in Sechzigerschritten geordnet.
   quellen: [robson-2009, proust-2015, mactutor-babylon]
+  labor: schrift
 
 - id: alphabet
   epoche: erz
@@ -1397,7 +1398,6 @@
       typ: historisch
       text: Die Formen mehrerer Buchstaben lassen sich auf ägyptische Zeichen zurückführen.
   quellen: [hoeflmayer-2021, goldwasser-2012]
-  labor: schrift
 
 - id: chirurgie
   epoche: erz
@@ -1594,7 +1594,6 @@
       typ: parallel
       text: Schrift entstand in Mesopotamien, China und Mesoamerika unabhängig voneinander.
   quellen: [liu-2020, keightley-1978]
-  labor: schrift
 
 - id: gold
   epoche: erz
