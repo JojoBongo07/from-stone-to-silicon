@@ -40,6 +40,8 @@ export class Baumbild {
   sicht: Sicht = { x: 0, y: 0, k: 0.2 };
   b = 1;
   h = 1;
+  /** Unterkante der Werkzeugleiste, die links oben über der Leinwand liegt */
+  leisteUnten = RAND_OBEN;
   private dpr = 1;
   private raf = 0;
   private c: CanvasRenderingContext2D;
@@ -384,7 +386,7 @@ export class Baumbild {
     // Die Namen der Bahnen am linken Rand sind schon vergeben
     c.font = BAHNSCHRIFT;
     const belegt = this.a.bahnen.map((b): [number, number, number, number] => {
-      const y = Math.max((b.y - sy) * k + RAND_OBEN, RAND_OBEN) + 11;
+      const y = this.bahnnameY(b.y, b.h, sy, k) ?? -99;
       return [0, y - 9, c.measureText(kategorieName(b.kategorie)).width + 18, y + 9];
     });
     c.font = `560 12px ${SCHRIFT}`;
@@ -538,15 +540,20 @@ export class Baumbild {
     return s.length > 3 ? s.trimEnd() + '…' : '';
   }
 
+  /** Höhe des Bahnnamens: oben in der Bahn, aber nie unter der Werkzeugleiste. `null`, wenn kein Platz ist */
+  private bahnnameY(oben: number, hoch: number, sy: number, k: number): number | null {
+    const y0 = (oben - sy) * k + RAND_OBEN, y1 = y0 + hoch * k;
+    if (y1 < RAND_OBEN + 12 || y0 > this.h || hoch * k < 15) return null;
+    const y = Math.max(y0, RAND_OBEN) + 11, frei = this.leisteUnten + 13;
+    return y >= frei ? y : y1 > frei + 9 ? frei : null;
+  }
   private maleBahnnamen(sy: number, k: number): void {
     const c = this.c;
     c.font = BAHNSCHRIFT;
     c.textBaseline = 'middle';
     for (const b of this.a.bahnen) {
-      const y0 = (b.y - sy) * k + RAND_OBEN, y1 = y0 + b.h * k;
-      if (y1 < RAND_OBEN + 12 || y0 > this.h) continue;
-      if (b.h * k < 15) continue;
-      const y = Math.max(y0, RAND_OBEN) + 11;
+      const y = this.bahnnameY(b.y, b.h, sy, k);
+      if (y === null) continue;
       const name = kategorieName(b.kategorie);
       const w = c.measureText(name).width;
       c.globalAlpha = 0.86;

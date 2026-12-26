@@ -21,13 +21,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--a2) var(--a4);
+  gap: var(--a2) var(--a3);
   padding: var(--a3) clamp(var(--a4), 2.2vw, var(--a6));
   border-block: 1px solid var(--linie);
 }
 .suchfeld {
   position: relative;
-  flex: 1 1 11rem;
+  flex: 1 1 12rem;
   max-width: 19rem;
 }
 .suchfeld svg {
@@ -43,7 +43,7 @@
   padding-left: 2.375rem;
 }
 .epochenwahl {
-  flex: 1 1 13rem;
+  flex: 1 1 11rem;
   max-width: 22rem;
 }
 .stand {
@@ -93,7 +93,7 @@
 }
 .liste a {
   display: grid;
-  grid-template-columns: 6.25rem minmax(0, 1fr) 11rem 13rem 1.5rem;
+  grid-template-columns: 6.25rem minmax(0, 1fr) 12.5rem 12rem 1.5rem;
   align-items: center;
   gap: var(--a4) var(--a5);
   padding: var(--a2) var(--a3) var(--a2) 0;
@@ -180,7 +180,7 @@
 
 @media (max-width: 75rem) {
   .liste a {
-    grid-template-columns: 6.25rem minmax(0, 1fr) 10rem 1.5rem;
+    grid-template-columns: 6.25rem minmax(0, 1fr) 12.5rem 1.5rem;
   }
   .region {
     display: none;
@@ -194,7 +194,14 @@
     position: static;
     gap: var(--a2);
   }
-  .suchfeld,
+  /* Liste oder Schubladen neben die Suche, damit die Auswahlfelder ihre Zeile für sich haben */
+  .suchfeld {
+    flex: 1 1 9rem;
+    max-width: none;
+  }
+  .leiste > :not(.suchfeld, :last-child) {
+    order: 1;
+  }
   .epochenwahl {
     flex: 1 1 100%;
     max-width: none;

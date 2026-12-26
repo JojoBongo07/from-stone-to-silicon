@@ -10,6 +10,7 @@
   line-height: 1.2;
   text-decoration: none;
   text-align: center;
+  text-wrap: balance;
   border: 1px solid var(--linie);
   background: transparent;
   color: var(--fg);

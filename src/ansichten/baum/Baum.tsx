@@ -50,6 +50,7 @@ export default function Baum() {
 
   const leinwand = useRef<HTMLCanvasElement>(null);
   const halter = useRef<HTMLDivElement>(null);
+  const leiste = useRef<HTMLDivElement>(null);
   const uebersicht = useRef<HTMLCanvasElement>(null);
   const zettel = useRef<HTMLDivElement>(null);
   const bild = useRef<Baumbild | null>(null);
@@ -103,9 +104,10 @@ export default function Baum() {
     bild.current = b;
     b.setze(lage, alleTech(), g.edges);
     // Das Element festhalten: Beim Verlassen der Ansicht kann der Beobachter noch einmal melden
-    const h = halter.current!;
+    const h = halter.current!, l = leiste.current!;
     const mass = (): void => {
       const r = h.getBoundingClientRect();
+      b.leisteUnten = l.getBoundingClientRect().bottom - r.top;
       if (r.width && r.height) b.groesse(r.width, r.height);
     };
     mass();
@@ -117,6 +119,7 @@ export default function Baum() {
     else b.zeigeAlles(0, 0, true);
     const ro = new ResizeObserver(mass);
     ro.observe(h);
+    ro.observe(l);
     return () => {
       ro.disconnect();
       b.gibFrei();
@@ -176,7 +179,10 @@ export default function Baum() {
       x.drawImage(grund, 0, 0);
       x.strokeStyle = '#ffffff';
       x.lineWidth = 2;
-      x.strokeRect(b.sicht.x * mx, b.sicht.y * my, (b.b / b.sicht.k) * mx, ((b.h - RAND_OBEN) / b.sicht.k) * my);
+      const w = b.b / b.sicht.k, h = (b.h - RAND_OBEN) / b.sicht.k, luft = 100;
+      x.strokeRect(b.sicht.x * mx, b.sicht.y * my, w * mx, h * my);
+      // Steht der ganze Baum im Bild, sagt die kleine Karte nichts Neues und verdeckt nur Namen
+      c.toggleAttribute('data-ganz', b.sicht.x < luft && b.sicht.y < luft && b.sicht.x + w > lage.breite - luft && b.sicht.y + h > lage.hoehe - luft);
       if (zettel.current && kanteRef.current) {
         const p = b.kantenmitte(kanteRef.current);
         if (p) zettel.current.style.translate = `${Math.max(12, Math.min(b.b - 320, p[0] - 150))}px ${Math.max(RAND_OBEN + 8, Math.min(b.h - 160, p[1] + 14))}px`;
@@ -285,7 +291,7 @@ export default function Baum() {
         )}
       </div>
 
-      <div className={s.leiste}>
+      <div ref={leiste} className={s.leiste}>
         <TechWahl label={t.sucheLabel} platzhalter={t.suche} leeren onWahl={(id) => id && gehe(id)} className={s.suche} />
         <Knopf klein icon="filter" aria-expanded={tafel === 'filter'} aria-label={t.filter} onClick={() => oeffne('filter')}>
           <span>{t.filter}</span>

@@ -72,6 +72,9 @@
   cursor: crosshair;
   touch-action: none;
 }
+.uebersicht[data-ganz] {
+  visibility: hidden;
+}
 .knoepfe {
   display: flex;
   background: var(--feuerstein);
