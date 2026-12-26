@@ -13,7 +13,7 @@ import { stoff } from '../three/stoff.ts';
 import { MAUNA_LOA, MAUNA_LOA_START } from './daten/mauna-loa.ts';
 import type { Exponatbau } from './index.ts';
 import { alu, guss, holz, lack, matt, messing, schwarz, stahl } from './stoffe.ts';
-import { Faeden, Schwarm, anzeige, aufschrift, schirm, schrift, teil, weich } from './teile.ts';
+import { Faeden, Schwarm, anzeige, bildtext, schirm, schrift, teil, weich } from './teile.ts';
 
 const TINTE = '#2a2219', ROT = '#a8321f';
 let land: GeoPermissibleObjects | null = null;
@@ -50,7 +50,7 @@ const satellit: Exponatbau = () => {
   const halb = (s: number): P2[] => Array.from({ length: 25 }, (_, i): P2 => [R * Math.sin((i / 24) * Math.PI / 2 + (s < 0 ? 0 : Math.PI / 2)), -R * Math.cos((i / 24) * Math.PI / 2 + (s < 0 ? 0 : Math.PI / 2))]);
   const schale = (q: Bau, s: number): void => { const a = halb(s); q.nimm(dreh(a, 72), blank, [0, 0, 0], [0, 0, -90]).nimm(dreh([...a].reverse().map(([x, y]): P2 => [x * 0.965, y * 0.965]), 72), innen, [0, 0, 0], [0, 0, -90]).nimm(ring(R + 0.012, 0.028, 80, 10), blank, [s * 0.015, 0, 0], [0, 90, 0]); for (let i = 0; i < 36; i++) { const w = (i / 36) * 6.2832; q.nimm(kugel(0.013, [1, 1, 1], 8), stahl(), [s * 0.045, (R + 0.02) * Math.cos(w), (R + 0.02) * Math.sin(w)]); } };
   const vorn = teil(g, (q) => { schale(q, 1); rundum(4, (w) => { const p = (k: number): V3 => [0.46 - k * 0.51, (0.36 + k * 0.345) * Math.cos(w * GRAD + 0.785), (0.36 + k * 0.345) * Math.sin(w * GRAD + 0.785)]; q.nimm(stab(p(0), p(w % 180 ? 5.6 : 4.7), 0.02, 10), blank).nimm(stab(p(-0.05), p(0.8), 0.06, 12), blank); }); }, [0, Y, 0]), hinten = teil(g, (q) => schale(q, -1), [0, Y, 0]);
-  const male = anzeige(g, 1.55, 0.66, 640, [-1.55, 0.98, 1.0], 12), text = aufschrift(g, 3.1, 0.24, [0.85, 0.006, 1.75]);
+  const male = anzeige(g, 1.55, 0.66, 640, [-1.55, 0.98, 1.0], 12), text = bildtext(g);
   let zuletzt = -1;
   const laufe = (t: number): void => {
     luefter.rotation.x = t * 9;
@@ -76,7 +76,7 @@ const klimaforschung: Exponatbau = () => {
   const z = zufall(58), perlen = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 14, 10), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.45 }), N), o = new THREE.Object3D(), alt = new THREE.Color('#aab4b8'), neu = new THREE.Color('#e08a3a'), ort = Array.from({ length: N }, () => [X + zwischen(z, -0.48, 0.48) * K, Y0 + zwischen(z, 0.02, 0.98) * K, zwischen(z, -0.48, 0.48) * K] as const);
   perlen.castShadow = true;
   g.add(perlen);
-  const text = aufschrift(g, 4.4, 0.26, [0.1, 0.006, 1.2]), ENDE = MAUNA_LOA_START + (MAUNA_LOA.length - 1) / 12;
+  const text = bildtext(g), ENDE = MAUNA_LOA_START + (MAUNA_LOA.length - 1) / 12;
   const stelle = (s: number): void => {
     const i = Math.round(s * (MAUNA_LOA.length - 1)), jahr = MAUNA_LOA_START + i / 12, ppm = MAUNA_LOA[i]! / 10, n = Math.round(ppm);
     for (let k = 0; k < N; k++) { o.position.set(...ort[k]!); o.scale.setScalar(k < n ? 1 : 0); o.updateMatrix(); perlen.setMatrixAt(k, o.matrix); perlen.setColorAt(k, k < 316 ? alt : neu); }
@@ -131,7 +131,7 @@ const raumflug: Exponatbau = () => {
   glut.position.y = Y;
   glut.userData.unberuecksichtigt = true;
   g.add(glut);
-  const funken = new Faeden(26, 0.008, new THREE.MeshBasicMaterial({ color: '#ffb060' })), z = zufall(61), los = Array.from({ length: 26 }, () => ({ a: z() * 6.283, p: z(), v: zwischen(z, 0.8, 1.3) })), text = aufschrift(g, 3.0, 0.22, [0, 0.006, 0.95]);
+  const funken = new Faeden(26, 0.008, new THREE.MeshBasicMaterial({ color: '#ffb060' })), z = zufall(61), los = Array.from({ length: 26 }, () => ({ a: z() * 6.283, p: z(), v: zwischen(z, 0.8, 1.3) })), text = bildtext(g);
   funken.netz.userData.unberuecksichtigt = true;
   g.add(funken.netz);
   let hitze = 0;
@@ -151,7 +151,7 @@ const raumflug: Exponatbau = () => {
     laufe(1.3);
   };
   stelle(0.66);
-  return { gruppe: g, blick: [0.12, 0.12, 1], laeuft: true, takt: (_d, t) => (laufe(t), hitze > 0.1), regler: { name: 'Rückkehr', wert: 0.66, stelle }, hinweis: 'Die Kapsel ist vorn aufgeschnitten. Niemand steuert sie: Der Schwerpunkt liegt tief, deshalb pendelt sie von allein in die richtige Lage.' };
+  return { gruppe: g, blick: [0.12, 0.15, 1], laeuft: true, takt: (_d, t) => (laufe(t), hitze > 0.1), regler: { name: 'Rückkehr', wert: 0.66, stelle }, hinweis: 'Die Kapsel ist vorn aufgeschnitten. Niemand steuert sie: Der Schwerpunkt liegt tief, deshalb pendelt sie von allein in die richtige Lage.' };
 };
 
 const mondlandung: Exponatbau = () => {
@@ -162,9 +162,9 @@ const mondlandung: Exponatbau = () => {
   const unten = ub.fertig(), oben = ob.fertig();
   for (const o of [unten, oben]) { o.scale.setScalar(M); o.rotation.y = 24 * GRAD; g.add(o); }
   const b = new Bau();
-  b.nimm(dreh([[0, 0], [1.42, 0], [1.5, 0.06], [1.47, 0.11], [0, 0.13]], 70, { knick: 0.2 }), stoff('erde', { farbe: '#8d8b86', farbe2: '#9d9b95', farbe3: '#72706b', skala: 1.6 }), [XL, 0, 0]);
+  b.nimm(dreh([[0, 0], [1.42, 0], [1.5, 0.06], [1.47, 0.11], [0, 0.13]], 70, { knick: 0.2 }), matt('#8b8984', 0.95), [XL, 0, 0]);
   const z = zufall(69);
-  for (let i = 0; i < 16; i++) { const a = z() * 6.283, r = 0.55 + 0.85 * z(); b.nimm(kugel(0.03 + 0.04 * z(), [1, 0.6, 1], 8), matt('#7d7b76'), [XL + r * Math.cos(a), 0.12, r * Math.sin(a)]); }
+  for (let i = 0; i < 16; i++) { const a = z() * 6.283, r = 0.55 + 0.85 * z(); b.nimm(kugel(0.025 + 0.035 * z(), [1, 0.6, 1], 8), matt('#7a7873'), [XL + r * Math.cos(a), 0.12, r * Math.sin(a)]); }
   b.nimm(kasten(1.0, 0.1, 1.0, 0.02), holz('#3b3a3c', '#29282a'), [1.55, 0.05, -0.1]);
   g.add(b.fertig());
   const mb = new Bau();
@@ -182,7 +182,7 @@ const mondlandung: Exponatbau = () => {
   stufe((q, _w, s, h) => { trommel(q, 1.95, 1.95, 93.8, 101, h); trommel(q, 1.98, 1.98, 94.2, 95.4, s); });
   stufe((q, _w, _s, h) => { q.nimm(dreh([[1.95 * S, 101.2 * S], [0.35 * S, 104.6 * S], [0, 104.7 * S]], 34), h); });
   stufe((q, _w, _s, h) => { for (const w of [45, 135, 225, 315]) q.nimm(stab([0.8 * S * Math.cos(w * GRAD), 103.6 * S, 0.8 * S * Math.sin(w * GRAD)], [0.2 * S * Math.cos(w * GRAD), 107.6 * S, 0.2 * S * Math.sin(w * GRAD)], 0.12 * S, 5), h); q.nimm(dreh([[0.45 * S, 107.4 * S], [0.45 * S, 113 * S], [0, 115.4 * S]], 16), h); });
-  const TEXT = ['Beim Start wiegt die Rakete fast 3000 Tonnen', 'Die erste Stufe ist leer und fällt ins Meer', 'Auch die zweite Stufe bleibt zurück', 'Die dritte stößt sie zum Mond, dann ist auch sie leer', 'Zwei landen, einer kreist oben mit dem Mutterschiff', 'Nur das Oberteil steigt wieder auf', 'Zurück zur Erde kommt allein der kleine Kegel'], DA = [[1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 0], [0, 0, 0, 1, 1, 0], [0, 0, 0, 1, 1, 0], [0, 0, 0, 1, 1, 0], [0, 0, 0, 0, 1, 0]], text = aufschrift(g, 4.6, 0.28, [0.1, 0.006, 1.68]);
+  const TEXT = ['Beim Start wiegt die Rakete fast 3000 Tonnen', 'Die erste Stufe ist leer und fällt ins Meer', 'Auch die zweite Stufe bleibt zurück', 'Die dritte stößt sie zum Mond, dann ist auch sie leer', 'Zwei landen, einer kreist oben mit dem Mutterschiff', 'Nur das Oberteil steigt wieder auf', 'Zurück zur Erde kommt allein der kleine Kegel'], DA = [[1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 0], [0, 0, 0, 1, 1, 0], [0, 0, 0, 1, 1, 0], [0, 0, 0, 1, 1, 0], [0, 0, 0, 0, 1, 0]], text = bildtext(g);
   const stelle = (s: number): void => {
     const p = s * 6, k = Math.round(p), auf = weich((p - 4.45) / 0.6);
     stuecke.forEach((m, i) => m.forEach((q) => { const da = DA[k]![i]; q.opacity = da ? 1 : 0.07; q.depthWrite = !!da; }));
@@ -192,7 +192,7 @@ const mondlandung: Exponatbau = () => {
     text(TEXT[k]!);
   };
   stelle(5 / 6);
-  return { gruppe: g, blick: [0.08, 0.2, 1], regler: { name: 'Reise', wert: 5 / 6, stelle }, hinweis: 'Rechts die Saturn V, rund siebzigmal kleiner als die Fähre links gezeigt wäre. Was blass wird, hat die Reise schon hinter sich gelassen.' };
+  return { gruppe: g, blick: [0.08, 0.2, 1], regler: { name: 'Reise', wert: 5 / 6, stelle }, hinweis: 'Die Saturn V rechts ist gegenüber der Fähre zehnmal kleiner dargestellt. Was blass wird, hat die Reise schon hinter sich gelassen.' };
 };
 
 const ccd: Exponatbau = () => {
@@ -204,7 +204,7 @@ const ccd: Exponatbau = () => {
   g.add(b.fertig());
   // Das Bild auf dem Sensor: ein Faustkeil, hell auf dunkel
   const bild = Array.from({ length: N }, (_, r) => Array.from({ length: N }, (_, c) => { const x = (c + 0.5) / N * 2 - 1, y = 1 - ((r + 0.5) / N) * 2, w = 0.68 * Math.sqrt(klemme(1 - ((y + 0.2) / (y > -0.2 ? 1.12 : 0.72)) ** 2, 0, 1)) * (y > -0.2 ? 1 - 0.35 * Math.max(0, y) : 1), d = w - Math.abs(x); return klemme(d > 0 ? 0.42 + 0.5 * (0.5 - 0.5 * x + 0.2 * Math.sin(x * 9 + y * 7)) : 0.06, 0.04, 1); }));
-  const M = N * N + N + 1, becher = new THREE.InstancedMesh(dreh([[0.05, 0], [0.066, H], [0.074, H], [0.056, -0.008], [0, -0.008]].reverse() as P2[], 20), stoff('glatt', { farbe: '#b9c4c8', rau: 0.3, deckkraft: 0.5 }), M), fuell = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.062, 0.05, 1, 18).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35 }), M), o = new THREE.Object3D(), farbe = new THREE.Color(), text = aufschrift(g, 4.2, 0.27, [0, 0.006, 1.75]);
+  const M = N * N + N + 1, becher = new THREE.InstancedMesh(dreh([[0.05, 0], [0.066, H], [0.074, H], [0.056, -0.008], [0, -0.008]].reverse() as P2[], 20), stoff('glatt', { farbe: '#b9c4c8', rau: 0.3, deckkraft: 0.5 }), M), fuell = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.062, 0.05, 1, 18).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35 }), M), o = new THREE.Object3D(), farbe = new THREE.Color(), text = bildtext(g);
   becher.castShadow = fuell.castShadow = true;
   g.add(becher, fuell);
   const setze = (i: number, p: V3 | null, w: number): void => { o.position.set(...(p ?? [X, 0.22, Z])); o.scale.setScalar(p ? 1 : 0); o.updateMatrix(); becher.setMatrixAt(i, o.matrix); o.scale.set(p ? 1 : 0, p ? Math.max(0.001, w * H * 0.94) : 0, p ? 1 : 0); o.updateMatrix(); fuell.setMatrixAt(i, o.matrix); fuell.setColorAt(i, farbe.set('#5a4a2a').lerp(new THREE.Color('#ffd98a'), w)); };
@@ -250,10 +250,10 @@ const raumstation: Exponatbau = () => {
   ganz.position.y = Y;
   ganz.rotation.set(0.42, 0.5, 0.1);
   g.add(ganz);
-  const stuecke = TEILE.map(([, , f]) => teil(ganz, f)), text = aufschrift(g, 4.0, 0.27, [0.95, 0.006, 2.3]);
+  const stuecke = TEILE.map(([, , f]) => teil(ganz, f)), text = bildtext(g);
   const stelle = (s: number): void => { const k = Math.round(s * (TEILE.length - 1)); stuecke.forEach((o, i) => { o.visible = i <= k; }); text(`${TEILE[k]![0]}: ${TEILE[k]![1]}`); };
   stelle(1);
-  return { gruppe: g, blick: [0.1, 0.3, 1], naehe: 0.94, regler: { name: 'Aufbauen', wert: 1, stelle }, hinweis: 'Vereinfachtes Modell im Maßstab eins zu zweihundert. Gezeigt sind die großen Abschnitte, nicht jedes der gut vierzig Montageflüge.' };
+  return { gruppe: g, blick: [0.1, 0.3, 1], naehe: 0.94, regler: { name: 'Aufbauen', wert: 1, stelle }, hinweis: 'Vereinfachtes Modell. Von Flügelspitze zu Flügelspitze misst die Station 109 Meter. Gezeigt sind die großen Abschnitte, nicht jeder der gut vierzig Montageflüge.' };
 };
 
 const raumsonde: Exponatbau = () => {
@@ -278,7 +278,7 @@ const raumsonde: Exponatbau = () => {
   // Vorbeiflug: Hyperbel im ruhenden Planeten, dann mit dem Planeten mitbewegt
   const U = 1.3, GM = 0.7, ein: P2 = [-0.75, 0.85], v = Math.hypot(...ein), rp = 0.35, B0 = rp * Math.sqrt(1 + (2 * GM) / (rp * v * v)), ex = ein[0] / v, ey = ein[1] / v, DT = 0.004, spur: { x: number; y: number; px: number; v: number; vx: number; vy: number }[] = [];
   { let x = -ex * 3.6 - ey * B0, y = -ey * 3.6 + ex * B0, vx = ein[0], vy = ein[1]; const a = (X: number, Y: number): P2 => { const r = Math.hypot(X, Y) ** 3; return [(-GM * X) / r, (-GM * Y) / r]; }, T = 6.6; for (let t = 0; t < T; t += DT) { const [ax, ay] = a(x, y); vx += (ax * DT) / 2; vy += (ay * DT) / 2; x += vx * DT; y += vy * DT; const [cx, cy] = a(x, y); vx += (cx * DT) / 2; vy += (cy * DT) / 2; if (Math.round(t / DT) % 12 === 0) { const px = U * (t - T / 2); spur.push({ x: x + px, y, px, v: Math.hypot(vx + U, vy), vx: vx + U, vy }); } } }
-  const v0 = spur[0]!.v, text = aufschrift(g, 4.2, 0.26, [0.1, 0.006, 1.55]);
+  const v0 = spur[0]!.v, text = bildtext(g);
   const stelle = (s: number): void => {
     const i = Math.round(s * (spur.length - 1)), q = spur[i]!;
     male((c, B, H) => {
@@ -310,7 +310,7 @@ const gps: Exponatbau = () => {
   gpsForm(sb);
   const vorlage = sb.fertig(), sats = SAT.map((d) => { const o = vorlage.clone(); o.scale.setScalar(0.075); o.position.copy(d).multiplyScalar(RS).add(C); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); g.add(o); return o; });
   const kreise = SAT.map((_, i) => { const f = new Faeden(90, 0.011, new THREE.MeshStandardMaterial({ color: FARBE[i]!, emissive: FARBE[i]!, emissiveIntensity: 0.25, roughness: 0.5 })); f.netz.userData.unberuecksichtigt = true; g.add(f.netz); return f; }), strahl = SAT.map((_, i) => { const f = new Faeden(1, 0.006, new THREE.MeshBasicMaterial({ color: FARBE[i]!, transparent: true, opacity: 0.55 })); f.netz.userData.unberuecksichtigt = true; g.add(f.netz); return f; }), funk = SAT.map((_, i) => new Schwarm(g, 5, 0.022, new THREE.MeshBasicMaterial({ color: FARBE[i]! }), [0, Y, 0]));
-  const du = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 16), lack('#c43a24', 0.35)), text = aufschrift(g, 3.9, 0.24, [0, 0.006, 1.15]);
+  const du = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 16), lack('#c43a24', 0.35)), text = bildtext(g);
   g.add(du);
   const ziel = P.clone().multiplyScalar(R).add(C);
   let n = 4;
@@ -353,7 +353,7 @@ const weltraumteleskop: Exponatbau = () => {
   teil(ganz, (q) => void q.nimm(kasten(0.22, 0.42, 0.22, 0.01), st, [0, -0.17, -0.12]).nimm(kasten(0.62, 0.2, 0.62, 0.02), stoff('glatt', { farbe: '#c9a24a', rau: 0.4, metall: 0.5 }), [0, -0.52, 0]).nimm(kasten(0.4, 0.015, 1.1, 0.002), stoff('raster', { farbe: '#33406a', farbe2: '#8f9ab8', skala: 10 }), [0, -0.6, -0.95], [16, 0, 0]));
   // Sonnenschild: fünf hauchdünne Lagen, rautenförmig
   const raute: P2[] = kurve2([[0, 1.75], [0.55, 1.35], [1.12, 0.35], [1.15, -0.1], [0.6, -1.25], [0, -1.6], [-0.6, -1.25], [-1.15, -0.1], [-1.12, 0.35], [-0.55, 1.35]]), lagen = Array.from({ length: 5 }, (_, i) => teil(ganz, (q) => void q.nimm(extr(raute, 0.004), stoff('glatt', { farbe: ['#c79aa8', '#cdb0b8', '#d3c3c8', '#d6d0d2', '#dcdcde'][i]!, rau: 0.22, metall: 0.45, doppelseitig: true }), [0, 0, 0], [90, 0, 0])));
-  const text = aufschrift(g, 3.0, 0.21, [0.25, 0.006, 1.5]);
+  const text = bildtext(g);
   const stelle = (s: number): void => {
     const schirmA = weich(s / 0.3), quer = weich((s - 0.1) / 0.3), spann = weich((s - 0.4) / 0.2), bein = weich((s - 0.6) / 0.18), fl = weich((s - 0.78) / 0.22);
     lagen.forEach((o, i) => { o.scale.set((0.2 + 0.8 * quer) * (1 - 0.02 * i), 1, (0.34 + 0.66 * schirmA) * (1 - 0.02 * i)); o.position.set(0, -0.4 + i * (0.008 + 0.042 * spann), 0); });
@@ -395,7 +395,7 @@ const wiederverwendbareRakete: Exponatbau = () => {
   feuer.userData.unberuecksichtigt = feuerA.userData.unberuecksichtigt = true;
   licht.position.y = -5 * S;
   rakete.add(feuer, feuerA, licht);
-  const rauch = new Schwarm(g, 34, 0.1, new THREE.MeshStandardMaterial({ color: '#cfd0cc', transparent: true, opacity: 0.32, depthWrite: false, roughness: 1 }), [X, 0.2, 0]), text = aufschrift(g, 4.2, 0.26, [0.05, 0.006, 1.4]);
+  const rauch = new Schwarm(g, 34, 0.1, new THREE.MeshStandardMaterial({ color: '#cfd0cc', transparent: true, opacity: 0.32, depthWrite: false, roughness: 1 }), [X, 0.2, 0]), text = bildtext(g);
   let hi = 1500;
   const bahn = (t: number): { h: number; v: number; brennt: boolean; ende: boolean; schlag: number } => {
     const t0 = (HMAX - hi) / V0;

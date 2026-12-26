@@ -12,7 +12,7 @@ import { stoff } from '../three/stoff.ts';
 import { tier } from '../three/tiere.ts';
 import type { Exponatbau } from './index.ts';
 import { HALB, guss, holz, klar, kupfer, lack, matt, messing, seide, stahl } from './stoffe.ts';
-import { Faeden, altern, aufschrift, bildnetz, handform, haufen, schirm, schrift, teil, wickel } from './teile.ts';
+import { Faeden, altern, aufschrift, bildnetz, bildtext, handform, haufen, schirm, schrift, teil, wickel } from './teile.ts';
 
 const spiegelx = (p: P2[]): P2[] => p.map(([x, y]): P2 => [-x, y]).reverse();
 /** Schneidet ein Vieleck waagerecht ab: alles unterhalb von y bleibt */
@@ -66,7 +66,7 @@ const exponate: Record<string, Exponatbau> = {
     ding(-1.78, 0.96, false, false, (q, m) => void q.nimm(gefaess(kurve([[0, 0.02], [0.09, 0], [0.17, 0.12], [0.15, 0.22], [0.07, 0.29], [0.09, 0.36]], 40), 0.012, 40), m));
     aufschrift(g, 0.7, 0.16, [-0.72, H + 0.006, 0.9])('weiß');
     aufschrift(g, 0.7, 0.16, [0.74, H + 0.006, 0.9])('Schafe');
-    const text = aufschrift(g, 3.4, 0.23, [0, H / 2, 1.304], { steht: true });
+    const text = bildtext(g);
     const REGEL: [string, (w: boolean, s: boolean) => boolean][] = [['x: weiße Dinge', (w) => w], ['y: Schafe', (_w, s) => s], ['x · y: weiß und Schaf', (w, s) => w && s], ['x + y − x · y: weiß oder Schaf', (w, s) => w || s], ['1 − x: nicht weiß', (w) => !w]];
     const stelle = (s: number): void => {
       const k = Math.min(REGEL.length - 1, s * REGEL.length), i = Math.floor(k), f = klemme((k - i) / 0.22, 0, 1), q = f * f * (3 - 2 * f);
@@ -111,7 +111,7 @@ const exponate: Record<string, Exponatbau> = {
     g.add(feuer, licht);
     const NB = 46, blasen = new THREE.InstancedMesh(new THREE.SphereGeometry(0.026, 8, 6), new THREE.MeshStandardMaterial({ color: '#3a2008', emissive: '#ffd890', emissiveIntensity: 0.9 }), NB), NF = 40, funken = new THREE.InstancedMesh(new THREE.SphereGeometry(0.014, 6, 5), blasen.material, NF), o = new THREE.Object3D(), z = zufall(8), los = Array.from({ length: NB }, () => [z(), Math.floor(z() * 5), zwischen(z, 0.7, 1.3)] as const);
     for (const q of [blasen, funken]) { q.frustumCulled = false; q.userData.unberuecksichtigt = true; g.add(q); }
-    const text = aufschrift(g, 3, 0.19, [0.05, 0.006, 0.85]), heiss = new THREE.Color('#ffc46a'), kalt = new THREE.Color('#ff6a14');
+    const text = bildtext(g), heiss = new THREE.Color('#ffc46a'), kalt = new THREE.Color('#ff6a14');
     let min = 0, kipp = 0, wucht = 0;
     const stelle = (s: number): void => {
       min = klemme(s / 0.78, 0, 1) * 20;
@@ -200,7 +200,7 @@ const exponate: Record<string, Exponatbau> = {
     });
     skala.mesh.position.set(-0.5, OBEN / 2, 0.004);
     g.add(skala.mesh);
-    const text = aufschrift(g, 2.9, 0.24, [0.1, 0.006, 0.42]);
+    const text = bildtext(g);
     let tief = 14;
     const setze = (t: number): void => {
       const hub = 0.035 * Math.sin(t * 5), unten = T(tief), y = unten + 0.02 + Math.max(0, hub);
@@ -248,7 +248,7 @@ const exponate: Record<string, Exponatbau> = {
     for (let i = 0; i < 130; i++) { const t = i / 130, x = -0.32 + 0.64 * (0.5 + 0.5 * Math.sin(t * 34)) * (1 - 0.2 * t), y = -0.32 + t * 0.66, r = zwischen(zz, 0.006, 0.012) * (1 + t * t * 2.6), f = i % 9 === 0 ? '#c8503a' : i % 7 === 0 ? '#e8d25e' : '#f0ead6'; if (t > 0.5 && i % 3) continue; b.nimm(kugel(r, [1, 0.5, 1], 12), matt(f, 0.35), [S[0] + x + zwischen(zz, -0.02, 0.02), 0.083, S[2] + y]); }
     b.nimm(rohr([[-0.55, 0.03, 1.05], [0.05, 0.05, 0.98], [0.28, 0.09, 0.9]], 0.008), stahl()).nimm(rohr([[-0.95, 0.035, 1.1], [-0.55, 0.03, 1.05]], 0.024), holz()).nimm(ring(0.03, 0.005, 20, 6), stahl(), [0.31, 0.095, 0.89], [70, 0, 0]);
     g.add(b.fertig());
-    const strom = new THREE.Mesh(rohr([[0.02, 0.5, 0], ...hals.slice(1, 6)], (t) => 0.1 - 0.075 * Math.min(1, t * 2.2), { seg: 14 }), suppe.material), text = aufschrift(g, 2.6, 0.17, [-0.35, 0.006, 1.45]);
+    const strom = new THREE.Mesh(rohr([[0.02, 0.5, 0], ...hals.slice(1, 6)], (t) => 0.1 - 0.075 * Math.min(1, t * 2.2), { seg: 14 }), suppe.material), text = bildtext(g);
     dreh_.add(strom);
     const sm = suppe.material as THREE.MeshStandardMaterial, hell = new THREE.Color('#c9801c'), trueb = new THREE.Color('#b3a37c');
     const stelle = (s: number): void => {
@@ -276,7 +276,7 @@ const exponate: Record<string, Exponatbau> = {
     for (const q of [es, hs]) { q.frustumCulled = false; q.castShadow = true; g.add(q); }
     g.add(e.netz, h.netz, ek.netz, hk.netz);
     const funke = (x: number, y: number, l: number, quer: boolean): THREE.Mesh => { const f = new THREE.Mesh(rohr(Array.from({ length: 7 }, (_, i): V3 => { const q = (i / 6 - 0.5) * l, a = i % 6 ? (i % 2 ? 0.014 : -0.014) : 0; return quer ? [x + q, y + a, 0] : [x + a, y + q, 0]; }), 0.007, { spannung: 0 }), new THREE.MeshStandardMaterial({ color: '#223', emissive: '#cfe4ff', emissiveIntensity: 1.6 })); g.add(f); return f; }, f1 = funke(-1.85, Y, 0.07, false), f2 = funke(2.12, Y + 0.36, 0.045, true);
-    const text = aufschrift(g, 3.6, 0.17, [0.15, 0.006, 0.95]);
+    const text = bildtext(g);
     let lam = 1.2;
     const setze = (t: number): void => {
       const k = (Math.PI * 2) / (lam * 1.25), w = 3.2, A = 0.66, feld = (x: number): number => A * Math.sin(k * (x - X0) - w * t) * klemme((x - X0) / 0.4, 0.25, 1);
@@ -393,7 +393,7 @@ const exponate: Record<string, Exponatbau> = {
     for (const s of [-1, 1]) f.nimm(stab([s * 1.7, 0, 0.55], [s * 1.7, 2.62, -0.52], 0.035, 10), h).nimm(stab([s * 1.7, 0, -1.0], [s * 1.7, 2.1, -0.36], 0.03, 10), h);
     f.nimm(kasten(3.6, 0.06, 0.16, 0.01), h, [0, 0.17, 0.56]);
     g.add(f.fertig());
-    const text = aufschrift(g, 3.8, 0.2, [0, 0.006, 1.05]);
+    const text = bildtext(g);
     const stelle = (s: number): void => {
       const jahr = 1871 + s * 16;
       let t = '1871: Mendelejew lässt Lücken frei';
@@ -423,7 +423,7 @@ const exponate: Record<string, Exponatbau> = {
     const halb: P2[] = Array.from({ length: 31 }, (_, i): P2 => [GAS * Math.cos((i / 30) * Math.PI), GAS * Math.sin((i / 30) * Math.PI)]), gas = new THREE.Mesh(extr(halb, 1).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.5, roughness: 0.6, depthWrite: false })), gm = gas.material as THREE.MeshStandardMaterial, blitz = new THREE.PointLight('#ffb45a', 0, 3, 2);
     blitz.position.set(0, KOPF - 0.2, 0.3);
     g.add(gas, blitz);
-    const text = aufschrift(g, 2.2, 0.2, [0, 0.006, 0.62]), NAME = ['1. Takt: Ansaugen', '2. Takt: Verdichten', '3. Takt: Arbeiten', '4. Takt: Ausstoßen'], FARBE = ['#8fb9c6', '#5f7fb0', '#d9822e', '#6a635e'].map((f) => new THREE.Color(f)), aus = new THREE.Color('#000000'), an = new THREE.Color('#ff8a28');
+    const text = bildtext(g), NAME = ['1. Takt: Ansaugen', '2. Takt: Verdichten', '3. Takt: Arbeiten', '4. Takt: Ausstoßen'], FARBE = ['#8fb9c6', '#5f7fb0', '#d9822e', '#6a635e'].map((f) => new THREE.Color(f)), aus = new THREE.Color('#000000'), an = new THREE.Color('#ff8a28');
     let w = 58 * GRAD, tempo = 3, takt_ = -1;
     const setze = (): void => {
       const a = w % (Math.PI * 4), k = Math.floor(a / Math.PI), q = a / Math.PI - k, x = KR * Math.sin(a), y = KY + KR * Math.cos(a) + Math.sqrt(PL * PL - x * x);
@@ -486,7 +486,7 @@ const exponate: Record<string, Exponatbau> = {
       for (let i = 0; i <= N; i++) { const q = i / N, p: V3 = [-AB + q * 2 * AB, Y + 0.05 + 0.2 * Math.sin(ph - q * f * 7) * Math.min(1, q * 6, (1 - q) * 6), 0]; if (v) linie.setze(i - 1, v, p); v = p; }
       wellen.forEach((m, i) => { const links = i < 5, q = (((ph / (Math.PI * 2)) * 0.5 + (i % 5) / 5) % 1), d = links ? 1 - q : q; m.position.set((links ? -1 : 1) * (1.5 + d * 0.85), Y, 0); m.scale.setScalar(0.22 + d * 0.32); (m.material as THREE.MeshStandardMaterial).opacity = 0.75 * Math.sin(Math.PI * (0.08 + 0.92 * (1 - d))) * (d > 0.96 ? 0 : 1); });
     };
-    const text = aufschrift(g, 2.6, 0.18, [0, 0.006, 0.72]), stelle = (s: number): void => { f = 0.8 + s * 2; text(`${zahl(Math.round(110 * 2 ** (s * 3)), 0)} Schwingungen in der Sekunde`); };
+    const text = bildtext(g), stelle = (s: number): void => { f = 0.8 + s * 2; text(`${zahl(Math.round(110 * 2 ** (s * 3)), 0)} Schwingungen in der Sekunde`); };
     stelle(0.4);
     setze(0.3);
     return { gruppe: g, blick: [0.16, 0.26, 1], laeuft: true, takt: (dt) => { setze(dt); return true; }, regler: { name: 'Höherer Ton', wert: 0.4, stelle }, hinweis: 'Links wird gesprochen, rechts gehört. Beide Kapseln sind gleich gebaut, Bewegung in Zeitlupe.' };
@@ -531,7 +531,7 @@ const exponate: Record<string, Exponatbau> = {
     perl.frustumCulled = false;
     g.add(perl);
     let s0 = 0.6, lauf = 0;
-    const text = aufschrift(g, 3.2, 0.19, [0.1, 0.006, 0.95]);
+    const text = bildtext(g);
     const setze = (dt: number): void => {
       lauf += dt * s0;
       for (let i = 0; i < NK; i++) {
@@ -624,7 +624,7 @@ const exponate: Record<string, Exponatbau> = {
     hof.position.copy(licht.position);
     hof.scale.setScalar(1.5);
     g.add(faden, licht, hof);
-    const text = aufschrift(g, 2.6, 0.19, [0.1, 0.006, 1.25]), stufen = ['#000000', '#5a0c00', '#c8340a', '#ff8126', '#ffc676', '#ffe2b0'].map((f) => new THREE.Color(f)), em = (faden.material as THREE.MeshStandardMaterial);
+    const text = bildtext(g), stufen = ['#000000', '#5a0c00', '#c8340a', '#ff8126', '#ffc676', '#ffe2b0'].map((f) => new THREE.Color(f)), em = (faden.material as THREE.MeshStandardMaterial);
     const stelle = (s: number): void => {
       const k = klemme(s * 5.4 - 0.4, 0, 4.999), i = Math.floor(k);
       em.emissive.copy(stufen[i]!).lerp(stufen[i + 1]!, k - i);
@@ -674,7 +674,7 @@ const exponate: Record<string, Exponatbau> = {
     const uhr = schirm(0.52, 0.52, 300, { rau: 0.5 });
     uhr.mesh.position.set(-1.78, 0.86, 0.02);
     g.add(uhr.mesh);
-    const text = aufschrift(g, 4, 0.21, [0, -0.3, 1.5]);
+    const text = bildtext(g);
     let n = 0, w = 0;
     const stelle = (s: number): void => {
       n = Math.round(s * N);
@@ -751,7 +751,7 @@ const exponate: Record<string, Exponatbau> = {
     // Aufzug mit Seil; oben Kran und zwei Monteure
     const AX = X(NX - 2) + B / 2, AZ = Z(NZ - 2) + B / 2, kabine = teil(g, (q) => { q.nimm(kasten(0.27, 0.02, 0.27, 0.004), messing(), [0, 0.0, 0]).nimm(kasten(0.27, 0.02, 0.27, 0.004), messing(), [0, 0.225, 0]); for (const x of [-0.125, 0.125]) for (const zz of [-0.125, 0.125]) q.nimm(kasten(0.014, 0.22, 0.014, 0.002), messing(), [x, 0.11, zz]); for (let i = 0; i < 7; i++) q.nimm(kasten(0.005, 0.2, 0.005, 0.001), messing(), [-0.1 + i * 0.033, 0.11, -0.125]); figur(q, [0, 0.01, 0], -90, { groesse: 0.17, gewand: 'hose', gewandfarbe: '#2f3439', hut: 'krempe', hutfarbe: '#2a2320' }); }, [AX, 0, AZ]), seil = new Faeden(1, 0.006, stahl()), dach = teil(g, (q) => { q.nimm(stab([-0.35, 0, 0], [-0.35, 0.62, 0], 0.02, 10), holz()).nimm(stab([-0.35, 0.08, 0], [0.42, 0.66, 0.1], 0.018, 10), holz()).nimm(stab([-0.35, 0.62, 0], [0.42, 0.66, 0.1], 0.006, 6), stahl()).nimm(stab([-0.35, 0.62, 0], [-0.75, 0.0, -0.1], 0.006, 6), stahl()).nimm(stab([0.42, 0.66, 0.1], [0.42, 0.3, 0.1], 0.005, 6), stahl()).nimm(kasten(0.4, 0.045, 0.03, 0.002), traeger, [0.42, 0.28, 0.1], [0, 20, 0]); figur(q, [0.1, 0.0, 0.3], 60, { groesse: 0.17, gewand: 'hose', gewandfarbe: '#5a4a35', hut: 'krempe', hutfarbe: '#3a2c22', haltung: 'zeigen' }); figur(q, [-0.6, 0.0, 0.28], -20, { groesse: 0.17, gewand: 'hose', gewandfarbe: '#4d5a40', hut: 'krempe', hutfarbe: '#3a2c22', haltung: 'arbeiten' }); });
     g.add(seil.netz);
-    const text = aufschrift(g, 2.7, 0.22, [0, -0.07, 1.42]);
+    const text = bildtext(g);
     let n = 10;
     const stelle = (s: number): void => { n = 2 + Math.round(s * (MAX - 2)); st.count = n * jeS; tr.count = n * jeT; dk.count = n; const f = platten.filter((p) => p.e < n - 3).length; fa.count = gl.count = si.count = f; dach.position.y = n * H + 0.02; text(`${n} Stockwerke, die Wand trägt nur sich selbst`); setze(0.8); };
     const setze = (t: number): void => { const q = 0.5 - 0.5 * Math.cos(t * 0.7), y = 0.03 + q * (n - 1) * H; kabine.position.y = y; seil.setze(0, [AX, y + 0.23, AZ], [AX, n * H + 0.02, AZ]); };
@@ -809,7 +809,7 @@ const exponate: Record<string, Exponatbau> = {
     const bad = new THREE.Mesh(kasten(2 * LI, 1, T - 0.06, 0.004), new THREE.MeshStandardMaterial({ color: '#b8641a', emissive: '#ff7a10', emissiveIntensity: 0.22, transparent: true, opacity: 0.78, roughness: 0.4, depthWrite: false })), metall = new THREE.Mesh(kasten(2 * LI, 1, T - 0.05, 0.004), new THREE.MeshStandardMaterial({ color: '#d6d3cd', emissive: '#ff6a18', emissiveIntensity: 0.04, metalness: 0.7, roughness: 0.25 })), licht = new THREE.PointLight('#ff9a4a', 0.5, 2.6, 2);
     licht.position.set(0, 0.55, 1.15);
     g.add(bad, metall, licht);
-    const NB = 90, bl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshStandardMaterial({ color: '#ffe0b0', emissive: '#ffb060', emissiveIntensity: 0.5 }), NB), o = new THREE.Object3D(), los = Array.from({ length: NB }, () => [z(), z(), zwischen(z, 0.6, 1.4)] as const), text = aufschrift(g, 3.8, 0.2, [-0.1, 0.006, 1.35]);
+    const NB = 90, bl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshStandardMaterial({ color: '#ffe0b0', emissive: '#ffb060', emissiveIntensity: 0.5 }), NB), o = new THREE.Object3D(), los = Array.from({ length: NB }, () => [z(), z(), zwischen(z, 0.6, 1.4)] as const), text = bildtext(g);
     bl.frustumCulled = false;
     g.add(bl);
     let kA = 0;
@@ -853,7 +853,7 @@ const exponate: Record<string, Exponatbau> = {
     ra.rotation.y = -0.42;
     ra.translateZ(-0.012);
     g.add(ra);
-    const text = aufschrift(g, 3.6, 0.2, [0.6, 0.006, 1.2]), grau = new THREE.Color('#5a5e60'), rot = new THREE.Color('#b23c28'), gruen = new THREE.Color('#3f8a62'), farbe = F.map((f) => new THREE.Color(f)), dunkel = new THREE.Color('#2a2622');
+    const text = bildtext(g), grau = new THREE.Color('#5a5e60'), rot = new THREE.Color('#b23c28'), gruen = new THREE.Color('#3f8a62'), farbe = F.map((f) => new THREE.Color(f)), dunkel = new THREE.Color('#2a2622');
     let w = 0.4, wl = 0, hz = 50, seit = 1;
     const setze = (dt: number): void => {
       w += dt * hz * 0.05;
@@ -967,7 +967,7 @@ const exponate: Record<string, Exponatbau> = {
     strahl.userData.unberuecksichtigt = true;
     schein.position.set(-0.75, Y, 0.1);
     g.add(strahl, schein);
-    const text = aufschrift(g, 3.4, 0.2, [0.1, 0.006, 0.95]);
+    const text = bildtext(g);
     const stelle = (s: number): void => { const kv = 20 + Math.round(s * 10) * 10; platte.male((c, B, H) => roentgenhand(c, B, H, klemme(0.82 - s * 1.15, 0.03, 0.82), klemme(1.02 - s * 0.62, 0.2, 0.95))); text(`${kv} Kilovolt: ${s < 0.25 ? 'weiche Strahlen bleiben schon im Fleisch stecken' : s < 0.7 ? 'nur die Knochen halten die Strahlen auf' : 'harte Strahlen gehen auch durch Knochen'}`); };
     stelle(0.4);
     return { gruppe: g, blick: [-0.62, 0.3, 1], laeuft: true, takt: (_d, t) => { schein.intensity = 0.7 + 0.25 * Math.sin(t * 31) * Math.sin(t * 7); return true; }, regler: { name: 'Spannung erhöhen', wert: 0.4, stelle }, hinweis: 'Die Aufnahme ist nachgezeichnet: So wie im Dezember 1895 bei Anna Bertha Röntgen erscheint der Ring ganz schwarz.' };
@@ -1000,7 +1000,7 @@ const exponate: Record<string, Exponatbau> = {
     const tafel = schirm(1.8, 0.9, 760, { grund: '#efe8d6', rau: 0.9 });
     tafel.mesh.position.set(0.1, 1.78, -0.855);
     g.add(tafel.mesh);
-    const SENDER: [number, string][] = [[620, 'Sender A'], [900, 'Sender B'], [1240, 'Sender C']], text = aufschrift(g, 3.4, 0.2, [0.2, 0.006, 1.15]);
+    const SENDER: [number, string][] = [[620, 'Sender A'], [900, 'Sender B'], [1240, 'Sender C']], text = bildtext(g);
     const stelle = (s: number): void => {
       const f = 500 + s * 900, antwort = (x: number): number => 1 / (1 + ((x - f) / 26) ** 2), best = SENDER.reduce((a, q) => (antwort(q[0]) > antwort(a[0]) ? q : a)), laut = antwort(best[0]);
       schieber.position.x = 1.76 - s * 1.02;
@@ -1075,7 +1075,7 @@ const exponate: Record<string, Exponatbau> = {
     strahl.position.set(0.1, 1.5, -0.14);
     strahl.rotation.z = -90 * GRAD;
     g.add(strahl);
-    const DAUER = 4.2, text = aufschrift(g, 3.6, 0.2, [0, 0.006, 1.25]);
+    const DAUER = 4.2, text = bildtext(g);
     let bps = 16, letztes = -1;
     const setze = (t: number): void => {
       const n = Math.floor(t * bps), phase = (k: number): number => ((((k / bps) % DAUER) + DAUER) % DAUER) / DAUER;
@@ -1108,7 +1108,7 @@ const exponate: Record<string, Exponatbau> = {
     skala.male((c, B, H) => { c.fillStyle = c.strokeStyle = '#e4e8e5'; c.lineWidth = 3; for (let i = -10; i <= 10; i++) { const y = H / 2 - (i / 11) * H * 0.48; c.beginPath(); c.moveTo(B * (i % 5 ? 0.5 : 0.1), y); c.lineTo(B * 0.95, y); c.stroke(); } });
     skala.mesh.position.set(1.72, Y, 0.38);
     g.add(skala.mesh);
-    const zeichen = [1, -1].map((s) => { const t = aufschrift(g, 0.3, 0.2, [-0.52, Y + s * 0.13, 0.05], { steht: true }); return t; }), strahlstoff = new THREE.MeshBasicMaterial({ color: '#8df0a8', transparent: true, opacity: 0.85 }), strahl = new THREE.Mesh(new THREE.BufferGeometry(), strahlstoff), fleck = new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), new THREE.MeshBasicMaterial({ color: '#d2ffdc' })), schein = new THREE.PointLight('#8df0a8', 0.5, 1.3, 2), text = aufschrift(g, 3.4, 0.2, [0, 0.006, 1.55]);
+    const zeichen = [1, -1].map((s) => { const t = aufschrift(g, 0.3, 0.2, [-0.52, Y + s * 0.13, 0.05], { steht: true }); return t; }), strahlstoff = new THREE.MeshBasicMaterial({ color: '#8df0a8', transparent: true, opacity: 0.85 }), strahl = new THREE.Mesh(new THREE.BufferGeometry(), strahlstoff), fleck = new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), new THREE.MeshBasicMaterial({ color: '#d2ffdc' })), schein = new THREE.PointLight('#8df0a8', 0.5, 1.3, 2), text = bildtext(g);
     g.add(strahl, fleck, schein);
     const stelle = (s: number): void => {
       const u = Math.round((s * 2 - 1) * 20) * 10, a = (u / 200) * 0.1, k = a / (X2 - X1) ** 2, pkt: V3[] = [[-1.8, Y, 0], [X1, Y, 0]];
@@ -1159,7 +1159,7 @@ const exponate: Record<string, Exponatbau> = {
     for (const q of [ringe, ro, br]) { q.castShadow = true; q.frustumCulled = false; g.add(q); }
     g.add(st.netz);
     let hitze = 1;
-    const text = aufschrift(g, 3.6, 0.2, [0.1, 0.006, 1.55]), setze = (t: number): void => {
+    const text = bildtext(g), setze = (t: number): void => {
       const los_ = (1 - klemme((hitze - 0.15) / 0.75, 0, 1)) ** 1.4;
       plaetze.forEach((p, i) => {
         const [a, c, d, f] = los[i]!;

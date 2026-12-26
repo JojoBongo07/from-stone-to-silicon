@@ -17,11 +17,7 @@
   padding: var(--a4) clamp(var(--a4), 3.4vw, var(--a7)) var(--a8);
 }
 .pfad {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--a1) var(--a4);
+  margin-bottom: calc(var(--a4) * -1);
 }
 .pfad > a {
   display: inline-flex;
@@ -36,7 +32,7 @@
 .werkzeuge {
   display: flex;
   flex-wrap: wrap;
-  margin-right: calc(var(--a3) * -1);
+  margin: var(--a4) calc(var(--a3) * -1) 0;
 }
 .notiz {
   display: grid;
@@ -249,7 +245,8 @@
   .vitrine {
     position: relative;
     top: 0;
-    height: min(62dvh, 34rem);
+    grid-template-rows: min(52dvh, 30rem) auto;
+    height: auto;
   }
   .spalte {
     margin-inline: auto;
@@ -257,7 +254,7 @@
 }
 @media (max-width: 47.99rem) {
   .vitrine {
-    height: 52dvh;
+    grid-template-rows: 40dvh auto;
   }
   .fakten > div {
     grid-template-columns: 1fr;

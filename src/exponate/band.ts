@@ -9,7 +9,7 @@ import { figur } from '../three/figuren.ts';
 import { stoff } from '../three/stoff.ts';
 import type { Exponatbau } from './index.ts';
 import { HALB, alu, guss, holz, klar, kupfer, lack, matt, messing, offen, schwarz, stahl } from './stoffe.ts';
-import { Faeden, Schwarm, anzeige, aufschrift, bildnetz, schirm, schrift, teil, weich, wickel } from './teile.ts';
+import { Faeden, Schwarm, anzeige, aufschrift, bildnetz, bildtext, schirm, schrift, teil, weich, wickel } from './teile.ts';
 
 const exponate: Record<string, Exponatbau> = {
   flugzeug: () => {
@@ -42,7 +42,7 @@ const exponate: Record<string, Exponatbau> = {
     fl.scale.setScalar(1 / 3.2);
     fl.position.set(0, 1.12, 0);
     fl.rotation.order = 'YXZ';
-    const text = aufschrift(g, 2.7, 0.19, [0, 0.006, 1.24]);
+    const text = bildtext(g);
     const stelle = (s: number): void => {
       T = (s - 0.5) * 2;
       for (const { m, y0 } of flaechen) { const p = m.geometry.getAttribute('position'), n = tuch(1, 1, (u, w) => pkt((u - 0.5) * SP, y0, w), 44, 8), q = n.getAttribute('position'); for (let i = 0; i < p.count; i++) p.setXYZ(i, q.getX(i), q.getY(i), q.getZ(i)); p.needsUpdate = true; m.geometry.computeVertexNormals(); n.dispose(); }
@@ -74,7 +74,7 @@ const exponate: Record<string, Exponatbau> = {
     const el = new Schwarm(g, N, 0.021, new THREE.MeshStandardMaterial({ color: '#a8d4ec', emissive: '#6fb4dc', emissiveIntensity: 0.55 }), [X, 1.5, 0]), los = Array.from({ length: N }, (_, i) => [zwischen(z, 12, 168) * GRAD * (i % 3 === 0 ? -1 : 1), zwischen(z, 1.12, 1.98), z(), zwischen(z, 0.8, 1.3)] as const);
     const strom = (u: number): number => 0.3795 * Math.max(0, u + 10) ** 1.5;
     // Zeigerinstrument und Schrieb: ein kleines Zittern am Gitter, ein großes am Ausgang
-    const male = anzeige(g, 1.85, 1.62, 760, [1.35, 1.2, -0.25], -18), text = aufschrift(g, 3.7, 0.2, [0.1, 0.006, 1.05]);
+    const male = anzeige(g, 1.85, 1.62, 760, [1.35, 1.2, -0.25], -18), text = bildtext(g);
     let ug = -4, uhr = 0;
     const setze = (t: number): void => {
       const durch = strom(ug) / 12;
@@ -115,7 +115,7 @@ const exponate: Record<string, Exponatbau> = {
     const hell = new THREE.MeshBasicMaterial({ color: '#ffd98a' }), spur = new Faeden(40, 0.012, new THREE.MeshBasicMaterial({ color: '#d9a441' })), blitz = [0, 1].map(() => { const q = new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), hell); g.add(q); return q; });
     g.add(spur.netz);
     const zaehler = [0, 1].map((i) => { const s = schirm(0.62, 0.34, 220, { grund: '#efe8d6' }), q = new THREE.Group(); s.mesh.position.z = 0.03; q.add(s.mesh); teil(q, (w) => void w.nimm(kasten(0.68, 0.4, 0.05, 0.012), hz)); (i ? wagen : ruh).add(q); q.position.set(0, H + 0.33, 0); return { male: s.male, q, n: -1 }; });
-    const text = aufschrift(g, 3.9, 0.21, [-0.2, 0.006, 0.95]);
+    const text = bildtext(g);
     let v = 0.87, zeit = 0, k = 2;
     const setze = (dt: number): void => {
       zeit += dt;
@@ -159,7 +159,7 @@ const exponate: Record<string, Exponatbau> = {
     const spiegel = new THREE.Mesh(zyl(0.4, 0.38, 1, 40), stoff('glas', { farbe: '#9fc4b4', deckkraft: 0.55 }));
     g.add(spiegel);
     const NM = 64, nn = new Schwarm(g, NM * 2, 0.034, lack('#4a78a8', 0.35), [X, 1.5, 0]), hh = new Schwarm(g, NM * 3, 0.022, lack('#eceeea', 0.35), [X, 1.5, 0]), z = zufall(8), los = Array.from({ length: NM }, () => [zwischen(z, -0.24, 0.24), z(), z() * 6] as const);
-    const unten = new THREE.CatmullRomCurve3(UNTEN.map((p) => new THREE.Vector3(...p)), false, 'catmullrom', 0.35), oben = new THREE.CatmullRomCurve3(OBEN.map((p) => new THREE.Vector3(...p)), false, 'catmullrom', 0.35), text = aufschrift(g, 3.9, 0.21, [0.15, 0.006, 1.25]);
+    const unten = new THREE.CatmullRomCurve3(UNTEN.map((p) => new THREE.Vector3(...p)), false, 'catmullrom', 0.35), oben = new THREE.CatmullRomCurve3(OBEN.map((p) => new THREE.Vector3(...p)), false, 'catmullrom', 0.35), text = bildtext(g);
     let anteil = 0.2, fuell = 0.3;
     const setze = (t: number): void => {
       for (let i = 0; i < NM; i++) {
@@ -210,7 +210,7 @@ const exponate: Record<string, Exponatbau> = {
     // Trommel mit Löchern und Rippen
     const trommel = teil(g, (q) => { q.nimm(dreh([[0, 0], [R - 0.02, 0], [R, 0.02], [R, 0.95]], 80), stoff('metall', { farbe: '#b9bec1', farbe2: '#94999c', p: [0.2, 0, 0, 0], rau: 0.35, metall: 0.6, doppelseitig: true }), [0, 0, -0.45], [90, 0, 0]); for (let i = 0; i < 3; i++) q.nimm(kasten(0.09, 0.14, 0.86, 0.03), stahl(), [0.53 * Math.cos(i * 2.094), 0.53 * Math.sin(i * 2.094), 0.03], [0, 0, i * 120 + 90]); for (let i = 0; i < 26; i++) for (let k = 0; k < 7; k++) q.nimm(zyl(0.012, 0.012, 0.006, 8), matt('#17191a'), [(R - 0.004) * Math.cos(i * 0.2417 + k * 0.12), (R - 0.004) * Math.sin(i * 0.2417 + k * 0.12), -0.33 + k * 0.125], [0, 0, (i * 0.2417 + k * 0.12) / GRAD + 90]); }, [X, Y, 0]);
     const FARBE = ['#e9e5da', '#7d9bb0', '#e2ddd0', '#a4574a', '#d6c491', '#e6e2d8', '#5f7f74', '#dcd6c8', '#8a6f8a', '#ece8de', '#5a6a7c', '#d9cfae', '#e4e0d6'], RW = 0.44, SK = R / 0.25, waesche = FARBE.map((f, i) => { const o = new THREE.Mesh(unruhe(unruhe(kugel(0.125, [1.35, 0.6, 1.4], 40), 0.12, 5.5, i * 7 + 1), 0.03, 16, i), stoff('gewebe', { farbe: f, farbe2: f, skala: 5, relief: 0.4 })); o.castShadow = true; g.add(o); return { o, phi: (i / FARBE.length) * 6.28, x: 0, y: 0, vx: 0, vy: 0, fest: true, dr: z() * 6, z: -0.26 + ((i * 5) % 4) * 0.2 }; });
-    const text = aufschrift(g, 3.8, 0.21, [0.05, 0.006, 1.15]);
+    const text = bildtext(g);
     let upm = 45;
     // Echte Bewegungsgleichung: Ein Stück bleibt liegen, solange die Fliehkraft es an die Wand drückt
     const setze = (dt: number): void => {
@@ -254,7 +254,7 @@ const exponate: Record<string, Exponatbau> = {
     const mann = (x: number, z: number, d: number): THREE.Group => teil(g, (q) => { nr++; figur(q, [0, 0, 0], d, { groesse: 0.8, farbe: HAUT[nr % 5]!, gewand: 'hose', gewandfarbe: KLEID[nr % 5]!, hosenfarbe: '#3c3f42', haltung: nr % 2 ? 'arbeiten' : 'buecken', haar: 'kurz' }); }, [x, 0, z]);
     const x0 = (i: number): number => -L / 2 + AB * (i + 0.5), leute = NAME.map((_, i) => [mann(x0(i), 0.72, 180), mann(x0(i) + 0.45, -0.7, 0), mann(x0(i) - 0.45, -0.7, 0)]);
     const schilder = NAME.map((n, i) => { const s = schirm(1.06, 0.42, 360, { grund: '#efe8d6', rau: 0.9 }); s.mesh.position.set(x0(i), 1.62, -1.12); g.add(s.mesh); teil(g, (q) => void q.nimm(kasten(1.14, 0.5, 0.04, 0.01), st, [0, 0, -0.03]).nimm(stab([0, -1.62, -0.04], [0, -0.2, -0.04], 0.025, 8), st), [x0(i), 1.62, -1.12]); return { n, male: s.male }; });
-    const text = aufschrift(g, 4.6, 0.26, [0, 0.006, 1.42]);
+    const text = bildtext(g);
     let takt = 9, weg = 0.35;
     const setze = (dt: number): void => {
       weg = (weg + dt * (1.1 / takt)) % 1;
@@ -299,7 +299,7 @@ const exponate: Record<string, Exponatbau> = {
     // Umriss des Kristalls von oben nach unten: Keim, Hals, Schulter, Körper, Kegel
     const PROFIL: P2[] = [[0.02, 0], [0.014, 0.05], [0.014, 0.17], [0.05, 0.2], [0.16, 0.25], [0.27, 0.32], [0.325, 0.4], [0.33, 0.46], [0.33, 1.42], [0.28, 1.52], [0.17, 1.64], [0.05, 1.76], [0.005, 1.8]], GES = 1.8, INNEN = RT - 0.05;
     const radius = (l: number): number => { for (let i = 1; i < PROFIL.length; i++) { const [r1, l1] = PROFIL[i]!, [r0, l0] = PROFIL[i - 1]!; if (l <= l1) return r0 + ((r1 - r0) * (l - l0)) / (l1 - l0); } return 0.005; }, volumen = (l: number): number => { let v = 0; for (let i = 0; i < 60; i++) v += radius(((i + 0.5) / 60) * l) ** 2 * (l / 60); return v; };
-    const text = aufschrift(g, 3.9, 0.21, [0.25, 0.006, 1.25]);
+    const text = bildtext(g);
     const stelle = (s: number): void => {
       const l = 0.02 + s * (GES - 0.02), hoehe = 0.62 - volumen(l) / INNEN ** 2, y = 0.42 + hoehe, r = radius(l), pr: P2[] = [];
       const n = 70; for (let i = 0; i <= n; i++) pr.push([radius(l * (1 - i / n)), (l * i) / n]);
@@ -345,7 +345,7 @@ const exponate: Record<string, Exponatbau> = {
     welle.geometry.setIndex(ix);
     welle.frustumCulled = false;
     let n = 3;
-    const UM = 9, text = aufschrift(g, 3.1, 0.2, [0.1, 0.006, 1.02]), farbe = welle.material as THREE.MeshStandardMaterial, hell = new THREE.Color('#e0a83c'), blass = new THREE.Color('#5c6062');
+    const UM = 9, text = bildtext(g), farbe = welle.material as THREE.MeshStandardMaterial, hell = new THREE.Color('#e0a83c'), blass = new THREE.Color('#5c6062');
     const setze = (t: number): void => {
       const f = (w: number): number => { let s = 0; for (let k = 0; k < UM; k++) s += Math.cos(n * (w + k * 2 * Math.PI) - t * 1.6); return s / UM; };
       let max = 0;
@@ -396,7 +396,7 @@ const exponate: Record<string, Exponatbau> = {
     ra.add(strahl);
     const pf = (f: string, x: number): THREE.Group => teil(g, (q) => void q.nimm(zyl(0.03, 0.03, 1, 16).translate(0, 0.5, 0), lack(f)).nimm(zyl(0.085, 0, 0.17, 24).translate(0, 1.08, 0), lack(f)), [X + x, 1.35, 0.15]), schub = pf('#d9a441', 0.42), last = pf('#8fa3ad', 0.62);
     last.rotation.z = Math.PI;
-    const text = aufschrift(g, 3.9, 0.21, [0.05, 0.006, 1.2]);
+    const text = bildtext(g);
     let flug = 0;
     const setze = (t: number): void => { const f = 1 + 0.09 * Math.sin(t * 47) * Math.sin(t * 13); strahl.scale.set(1, f, 1); brand.scale.set(1, 1, 1); kernf.scale.set(f, 1, f); ra.position.y = 0.5 + flug + (flug > 0 ? 0.012 * Math.sin(t * 5) : 0.003 * Math.sin(t * 60)); schub.position.y = last.position.y = 1.35 + flug; };
     const stelle = (s: number): void => { const gew = 1.32 - 0.62 * s; flug = klemme((s - 0.55) / 0.45, 0, 1) ** 1.6 * 0.95; schub.scale.set(1, 0.6, 1); last.scale.set(1, gew * 0.6, 1); text(s < 0.5 ? 'Noch zu schwer: Der Motor brüllt, die Rakete steht' : s < 0.6 ? 'Schub und Gewicht halten sich die Waage' : 'Leicht genug: Sie hebt ab'); setze(1); };
@@ -432,7 +432,7 @@ const exponate: Record<string, Exponatbau> = {
     bild.mesh.geometry = bildnetz((u, w) => { const x = u * 2 - 1, y = w * 2 - 1; return [x * 0.78, y * 0.58, 0.075 * (1 - 0.6 * x * x - 0.5 * y * y)]; }, 24, 20);
     bild.mesh.position.set(X, 1.3, 0.02);
     g.add(bild.mesh);
-    const text = aufschrift(g, 3.8, 0.21, [0.05, 0.006, 1.1]);
+    const text = bildtext(g);
     let n = 30, uhr = -1;
     const zeichne = (t: number): void => {
       if (Math.abs(t - uhr) < 0.045) return;
@@ -478,7 +478,7 @@ const exponate: Record<string, Exponatbau> = {
     const dna = new THREE.Mesh(rohr(Array.from({ length: 60 }, (_, i): V3 => { const a = i * 0.9; return [XB - 0.42 + (i / 59) * 0.84, YB + 0.16 * Math.sin(a) + 0.06 * Math.sin(i * 0.37), 0.16 * Math.cos(a * 1.1)]; }), 0.014, { stuecke: 260 }), lack('#4a78a8', 0.35));
     g.add(dna);
     const ort = (u: number, w: number, f: number): V3 => { const l = LB + RB, x = -Math.cos(u * Math.PI) * l * f, k = Math.abs(x) - LB * f, r = k > 0 ? Math.sqrt(Math.max(0, (RB * f) ** 2 - k * k)) : RB * f; return [XB + x, YB + r * Math.sin(w), r * Math.cos(w)]; };
-    const text = aufschrift(g, 3.9, 0.21, [0, 0.006, 1.15]);
+    const text = bildtext(g);
     let dosis = 0;
     const setze = (t: number): void => {
       const platzt = weich((dosis - 0.72) / 0.28), blaeh = 1 + 0.16 * weich((dosis - 0.25) / 0.5) * (1 - platzt) + 0.012 * Math.sin(t * 2);
@@ -532,7 +532,7 @@ const exponate: Record<string, Exponatbau> = {
     // Lupe auf den Faden: wirre Ketten, die sich beim Strecken ausrichten und Brücken bilden
     const XF = 0.85, YF = 1.0, NK = 13, SEG = 26, ket = new Faeden(NK * SEG, 0.0145, lack('#c9a25a', 0.4)), brue = new Faeden(60, 0.007, matt('#7fa0a8', 0.6)), huelle = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 60, 1, true), klar('#eef0e8', 0.12)), enden = [0, 1].map(() => teil(g, (q) => void q.nimm(zyl(1, 1, 0.05, 50), stahl(), [0, 0, 0], [0, 0, 90]))), los = Array.from({ length: NK }, (_, i) => { const a = i === 0 ? 0 : i * 2.399, r = i === 0 ? 0 : Math.sqrt(i / NK) * 0.84; return { y: r * Math.sin(a), z: r * Math.cos(a), f: Array.from({ length: 6 }, () => z() * 2 - 1) }; }), punkt = new Schwarm(g, 60 * 2, 0.021, lack('#7fa0a8', 0.35), [XF, YF, 0]);
     g.add(ket.netz, brue.netz, huelle);
-    const text = aufschrift(g, 3.9, 0.21, [0, 0.006, 1.2]), stuetze = teil(g, (q) => void q.nimm(kasten(2.7, 0.08, 0.7, 0.02), hz, [XF, 0.04, 0]).nimm(quader(0.05, 1, 0.05, 'y').translate(0, 0.5, 0), hz, [XF - 1.24, 0.05, -0.02], [0, 0, 0], [1, 0.92, 1]).nimm(quader(0.05, 1, 0.05, 'y').translate(0, 0.5, 0), hz, [XF + 1.24, 0.05, -0.02], [0, 0, 0], [1, 0.92, 1]));
+    const text = bildtext(g), stuetze = teil(g, (q) => void q.nimm(kasten(2.7, 0.08, 0.7, 0.02), hz, [XF, 0.04, 0]).nimm(quader(0.05, 1, 0.05, 'y').translate(0, 0.5, 0), hz, [XF - 1.24, 0.05, -0.02], [0, 0, 0], [1, 0.92, 1]).nimm(quader(0.05, 1, 0.05, 'y').translate(0, 0.5, 0), hz, [XF + 1.24, 0.05, -0.02], [0, 0, 0], [1, 0.92, 1]));
     void stuetze;
     const stelle = (s: number): void => {
       const st = 1 + 3 * s, L = 0.62 + 0.62 * s, RD = 0.56 / Math.sqrt(1 + 1.1 * s), wirr = (1 - s) ** 1.3;
@@ -570,7 +570,7 @@ const exponate: Record<string, Exponatbau> = {
     const X2 = 1.05, sg = teil(g, (q) => void q.nimm(kasten(1.75, 0.98, 0.42, 0.03), stoff('glatt', { farbe: '#3a4244', rau: 0.55 }), [0, 0.49, -0.24]).nimm(extr(rundeck(1.46, 0.68, 0.08), 0.04, { loecher: [rundeck(1.32, 0.54, 0.05)], fase: 0.01 }), schwarz(), [0, 0.56, -0.02]).nimm(zyl(0.035, 0.035, 0.05, 20), schwarz(), [-0.5, 0.12, -0.02], [90, 0, 0]).nimm(zyl(0.035, 0.035, 0.05, 20), schwarz(), [-0.35, 0.12, -0.02], [90, 0, 0]), [X2, 0, 0.98]), schirmA = schirm(1.34, 0.56, 520, { grund: '#06120c', rau: 0.3, leuchtet: 0.85 });
     schirmA.mesh.position.set(0, 0.56, -0.018);
     sg.add(schirmA.mesh);
-    const text = aufschrift(g, 3.9, 0.21, [0, 0.006, 1.45]), z = zufall(5), rausch = Array.from({ length: 160 }, () => z());
+    const text = bildtext(g), z = zufall(5), rausch = Array.from({ length: 160 }, () => z());
     let km = 90, uhr = -1;
     const XS = XA + 0.34, XF = (d: number): number => XS + 0.55 + (d / 150) * 2.75, P = 3.0, setze = (t: number): void => {
       const xf = XF(km), weg = xf - XS, v = (2 * (XF(150) - XS)) / (P * 0.92), s = ((t + 0.55) % P) * v, hin = s < weg, zur = s >= weg && s < 2 * weg;
@@ -616,7 +616,7 @@ const exponate: Record<string, Exponatbau> = {
     g.add(haube, feuer, licht);
     b.nimm(kasten(1.7, 0.09, 0.9, 0.02), guss('#3a3f43'), [0.05, 0.045, -0.2]).nimm(stab([0.05, 0.05, -0.3], [0.05, Y - 0.2, -0.3], 0.05, 14), guss());
     g.add(b.fertig());
-    const NL = 170, kalt = new Schwarm(g, NL, 0.022, lack('#8fb6c8', 0.4), [0, Y, 0]), heiss = new Schwarm(g, 70, 0.022, new THREE.MeshStandardMaterial({ color: '#ff9a4a', emissive: '#ff7a20', emissiveIntensity: 0.4 }), [0, Y, 0]), z = zufall(23), los = Array.from({ length: NL + 70 }, () => [z(), z(), zwischen(z, -1.5, 1.5), z()] as const), text = aufschrift(g, 3.0, 0.19, [-0.05, 0.006, 0.85]);
+    const NL = 170, kalt = new Schwarm(g, NL, 0.022, lack('#8fb6c8', 0.4), [0, Y, 0]), heiss = new Schwarm(g, 70, 0.022, new THREE.MeshStandardMaterial({ color: '#ff9a4a', emissive: '#ff7a20', emissiveIntensity: 0.4 }), [0, Y, 0]), z = zufall(23), los = Array.from({ length: NL + 70 }, () => [z(), z(), zwischen(z, -1.5, 1.5), z()] as const), text = bildtext(g);
     let bv = 5, ra = 0.8;
     const setze = (t: number): void => {
       laeufer.rotation.x = -t * 5;
@@ -660,7 +660,7 @@ const exponate: Record<string, Exponatbau> = {
     // Rechts sechs Runden der Kettenreaktion hinter Steuerstäben
     const NK = 90, kerne = new Schwarm(g, NK, 0.052, lack('#e0a83c', 0.35), [X0 + DX, 1.2, 0]), aus = new Schwarm(g, NK, 0.03, lack('#9aa3a8', 0.4), [X0 + DX, 1.2, 0]), wege = new Faeden(NK, 0.007, matt('#8d9aa0', 0.6)), flug = new Schwarm(g, NK, 0.024, new THREE.MeshStandardMaterial({ color: '#f4f6f4', emissive: '#c9d6da', emissiveIntensity: 0.5 }), [X0 + DX, 1.2, 0]), staebe = teil(g, (q) => { for (let i = 0; i < GEN - 1; i++) q.nimm(zyl(0.06, 0.06, 1.8, 22), stoff('glatt', { farbe: '#56646c', rau: 0.35, metall: 0.4 }), [X0 + DX * (i + 0.5), 1.05, -0.3]).nimm(zyl(0.018, 0.018, 0.5, 10), stahl(), [X0 + DX * (i + 0.5), 2.18, -0.3]); }, [0, 0.12, 0]);
     g.add(wege.netz);
-    const text = aufschrift(g, 3.9, 0.21, [0.05, 0.006, 1.0]);
+    const text = bildtext(g);
     let baum: { x: number; y: number; z: number; gen: number; eltern: number }[] = [], k = 1;
     const setze = (t: number): void => {
       const u = ((t + 0.95) % 6) / 6, an = weich((u - 0.2) / 0.28), auf = weich((u - 0.46) / 0.12), weg = klemme((u - 0.52) / 0.48, 0, 1), wab = u > 0.18 && u < 0.5 ? 0.16 * Math.sin((u - 0.18) * 46) * (u - 0.1) * 2.2 : 0;

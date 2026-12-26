@@ -8,7 +8,7 @@ import { stoff } from '../three/stoff.ts';
 import type { Exponatbau } from './index.ts';
 import { aehre } from './saat.ts';
 import { HALB, alu, guss, holz, klar, kupfer, lack, matt, messing, schwarz, seide, stahl } from './stoffe.ts';
-import { Faeden, Schwarm, anzeige, aufschrift, schirm, schrift, teil, weich } from './teile.ts';
+import { Faeden, Schwarm, anzeige, aufschrift, bildtext, schirm, schrift, teil, weich } from './teile.ts';
 
 const gold = (): THREE.Material => stoff('metall', { farbe: '#d9b25a', farbe2: '#a8823a', p: [0.1, 0, 0, 0], rau: 0.28, metall: 0.75 });
 const TINTE = '#2a2219', ROT = '#a8321f';
@@ -36,7 +36,7 @@ const exponate: Record<string, Exponatbau> = {
     const REGELN: Zeile[] = [['Suchen', '0', '0', 'rechts', 'Suchen'], ['Suchen', '1', '1', 'rechts', 'Suchen'], ['Suchen', ' ', ' ', 'links', 'Addieren'], ['Addieren', '1', '0', 'links', 'Addieren'], ['Addieren', '0', '1', 'halt', 'Fertig'], ['Addieren', ' ', '1', 'halt', 'Fertig']];
     const start: Record<number, string> = { 0: '1', 1: '0', 2: '1', 3: '1' }, lauf: { band: Record<number, string>; ort: number; zustand: string; regel: number }[] = [];
     { let bd = { ...start }, ort = 0, zu = 'Suchen'; for (let i = 0; i < 30; i++) { const r = REGELN.findIndex((q) => q[0] === zu && q[1] === (bd[ort] ?? ' ')); lauf.push({ band: bd, ort, zustand: zu, regel: r }); if (r < 0) break; const q = REGELN[r]!; bd = { ...bd, [ort]: q[2] }; ort += q[3] === 'rechts' ? 1 : q[3] === 'links' ? -1 : 0; zu = q[4]; } }
-    const text = aufschrift(g, 3.9, 0.22, [0, 0.006, 1.0]);
+    const text = bildtext(g);
     const stelle = (s: number): void => {
       const p = s * (lauf.length - 1), i = Math.min(lauf.length - 1, Math.floor(p + 0.02)), f = weich((p - i) * 1.6 - 0.5), z = lauf[i]!, n = lauf[Math.min(lauf.length - 1, i + 1)]!, mitte = z.ort + (n.ort - z.ort) * f, bd = f > 0.02 ? n.band : z.band;
       band.male((c, B, H) => { const w = B / NZ; c.fillStyle = '#efe8d6'; c.fillRect(0, 0, B, H); c.textAlign = 'center'; c.textBaseline = 'middle'; for (let k = Math.floor(mitte) - 7; k <= mitte + 7; k++) { const x = B / 2 + (k - mitte) * w; c.strokeStyle = 'rgba(42,34,25,.55)'; c.lineWidth = 3; c.strokeRect(x - w / 2, 3, w, H - 6); const t = bd[k] ?? ''; c.fillStyle = t === '1' ? TINTE : '#8a7a62'; schrift(c, H * 0.68, 600); c.fillText(t, x, H * 0.54); } });
@@ -91,7 +91,7 @@ const exponate: Record<string, Exponatbau> = {
     relais(1.24, 0.98, 1, 0.42, -0.14);
     for (const y of [1.62, 0.98]) { kreisl([[0.33, 1.2, 0.1], [0.6, 1.2, 0.1], [0.72, y + 0.075, 0.12], [1.04, y + 0.075, 0.16]], draht); kreisl([[1.36, y + 0.075, 0.16], [1.75, y + 0.075, 0.12], [1.95, 1.3, 0.1], [2.14, 1.26, 0.12]], draht); }
     g.add(b.fertig());
-    const text = aufschrift(g, 4.4, 0.24, [0, 0.006, 1.0]), titel = [[-1.28, 'UND'], [1.28, 'ODER']] as const;
+    const text = bildtext(g), titel = [[-1.28, 'UND'], [1.28, 'ODER']] as const;
     titel.forEach(([x, t]) => aufschrift(g, 0.9, 0.26, [x, 0.21, 0.36], { steht: true })(t));
     const stelle = (s: number): void => {
       const k = Math.round(s * 3), A = k === 1 || k === 3, B = k >= 2, W = ['aus', 'an'], und = A && B, oder = A || B;
@@ -106,7 +106,7 @@ const exponate: Record<string, Exponatbau> = {
   },
 
   computer: () => {
-    const g = new THREE.Group(), b = new Bau(), sch = stoff('glatt', { farbe: '#22282b', rau: 0.55 }), text = aufschrift(g, 4.6, 0.25, [0, 0.006, 1.25]);
+    const g = new THREE.Group(), b = new Bau(), sch = stoff('glatt', { farbe: '#22282b', rau: 0.55 }), text = bildtext(g);
     // ENIAC in der Mitte: ein Akkumulator, zehn Stellen zu je zehn Lampen, darunter Schalter und Kabel
     b.nimm(kasten(1.7, 2.1, 0.5, 0.02), sch, [0, 1.1, -0.2]).nimm(kasten(1.72, 0.09, 0.56, 0.01), schwarz(), [0, 0.045, -0.2]);
     for (let q = 0; q < 2; q++) for (let i = 0; i < 9; i++) b.nimm(zyl(0.035, 0.04, 0.03, 18), schwarz(), [-0.66 + i * 0.165, 0.98 - q * 0.14, 0.065], [90, 0, 0]).nimm(kasten(0.008, 0.045, 0.012, 0.001), matt('#e8e4d6'), [-0.66 + i * 0.165, 0.98 - q * 0.14, 0.083], [0, 0, (i * 53 + q * 31) % 140 - 70]);
@@ -160,7 +160,7 @@ const exponate: Record<string, Exponatbau> = {
     b.nimm(stab([X - 1.62, 0.1, 0.1], [X - 1.62, 2.98, 0.1], 0.02, 10), m).nimm(kasten(0.4, 0.05, 0.4, 0.01), hz, [X - 1.62, 0.08, 0.1]);
     g.add(b.fertig());
     const lade = Array.from({ length: NF }, (_, i) => { const o = teil(g, (q) => void q.nimm(kasten(2.62, H - 0.06, 0.5, 0.012), i > 5 ? hell : holz('#8c6a45', '#67492d'), [0, 0, -0.16]), [X, Y(i), 0]), s = schirm(2.5, H - 0.1, 1100, { grund: '#efe8d6', rau: 0.9 }); s.mesh.position.set(0, 0, 0.096); o.add(s.mesh); return { o, male: s.male }; });
-    const zeiger = teil(g, (q) => void q.nimm(extr([[0, -0.05], [0.16, -0.05], [0.16, -0.11], [0.3, 0], [0.16, 0.11], [0.16, 0.05], [0, 0.05]], 0.05, { fase: 0.01 }), lack('#d9a441', 0.35)).nimm(zyl(0.05, 0.05, 0.12, 20), m, [0, 0, 0]), [X - 1.62, Y(0), 0.1]), reg = schirm(1.0, 0.72, 420, { grund: '#efe8d6', rau: 0.9 }), text = aufschrift(g, 4.4, 0.24, [0, 0.006, 1.05]);
+    const zeiger = teil(g, (q) => void q.nimm(extr([[0, -0.05], [0.16, -0.05], [0.16, -0.11], [0.3, 0], [0.16, 0.11], [0.16, 0.05], [0, 0.05]], 0.05, { fase: 0.01 }), lack('#d9a441', 0.35)).nimm(zyl(0.05, 0.05, 0.12, 20), m, [0, 0, 0]), [X - 1.62, Y(0), 0.1]), reg = schirm(1.0, 0.72, 420, { grund: '#efe8d6', rau: 0.9 }), text = bildtext(g);
     reg.mesh.position.set(1.72, 1.36, 0.256);
     g.add(reg.mesh);
     // Kleiner Rechner mit vier Befehlen: 1 hole, 2 addiere, 3 speichere, 4 springe; zweite Ziffer ist die Zelle
@@ -193,7 +193,7 @@ const exponate: Record<string, Exponatbau> = {
     g.add(b.fertig());
     // Zwei Zeigerinstrumente: ein schwacher Strom hinein, ein starker hinaus
     const uhr = (x: number, t: string): THREE.Group => { const s = schirm(0.74, 0.5, 300, { grund: '#efe8d6', rau: 0.8 }), q = new THREE.Group(); teil(q, (w) => void w.nimm(kasten(0.9, 0.78, 0.34, 0.03), schwarz(), [0, 0.39, -0.18])); s.mesh.position.set(0, 0.45, 0.0); s.mesh.position.z = -0.006; s.male((c, B, H) => { c.fillStyle = TINTE; c.strokeStyle = TINTE; c.lineWidth = 4; c.beginPath(); c.arc(B / 2, H * 0.92, H * 0.66, -2.5, -0.64); c.stroke(); for (let i = 0; i <= 10; i++) { const a = -2.5 + i * 0.186; c.beginPath(); c.moveTo(B / 2 + Math.cos(a) * H * 0.66, H * 0.92 + Math.sin(a) * H * 0.66); c.lineTo(B / 2 + Math.cos(a) * H * (i % 5 ? 0.6 : 0.55), H * 0.92 + Math.sin(a) * H * (i % 5 ? 0.6 : 0.55)); c.stroke(); } c.textAlign = 'center'; schrift(c, H * 0.19, 600); c.fillText(t, B / 2, H * 0.62); }); q.add(s.mesh); q.position.set(x, 0, 0.62); q.rotation.y = -x * 0.12; g.add(q); return teil(q, (w) => void w.nimm(kasten(0.014, 0.32, 0.008, 0.001).translate(0, 0.17, 0), lack(ROT)), [0, 0.235, 0.012]); };
-    const zeiger = [uhr(-1.75, 'hinein'), uhr(1.75, 'heraus')], text = aufschrift(g, 3.9, 0.22, [0, 0.006, 1.35]);
+    const zeiger = [uhr(-1.75, 'hinein'), uhr(1.75, 'heraus')], text = bildtext(g);
     const N = 70, hin = new Schwarm(g, N, 0.026, leuchte('#f0c060', 0.35), [0, 0.4, 0]), z = zufall(47), los = Array.from({ length: N }, () => [z(), z(), z() - 0.5, zwischen(z, 0.8, 1.2)] as const);
     let i1 = 0.5;
     const setze = (t: number): void => los.forEach(([p, q, w, v], i) => { const u = (t * 0.32 * v + p) % 1, an = i / N < i1; hin.setze(i, an ? [-0.05 + 0.1 * u + 0.18 * Math.sin(Math.PI * u) * (q - 0.5) * 2, 0.55 - Math.sin(Math.PI * u) * (0.06 + 0.24 * q), w * 0.3] : null, 0.8); });
@@ -213,7 +213,7 @@ const exponate: Record<string, Exponatbau> = {
     perle.castShadow = true;
     g.add(perle, lot);
     // Vierundzwanzig Antworten, wie sie bei dieser Wahrscheinlichkeit fallen könnten
-    const NA = 24, z = zufall(48), los = Array.from({ length: NA }, (_, i) => ({ v: (i + 0.5) / NA, r: z() })).sort((a, c) => a.r - c.r).map((q) => q.v), plaetchen = los.map((_, i) => { const o = new THREE.Group(); teil(o, (q) => void q.nimm(zyl(0.105, 0.105, 0.025, 40).translate(0, 0.0125, 0), lack('#e4e8e5', 0.4)).nimm(zyl(0.105, 0.105, 0.025, 40).translate(0, -0.0125, 0), lack('#1b2025', 0.4))); o.position.set(-1.43 + (i % 12) * 0.26, 0.126, 0.42 + Math.floor(i / 12) * 0.28); g.add(o); return o; }), text = aufschrift(g, 3.9, 0.22, [0, 0.006, 1.35]);
+    const NA = 24, z = zufall(48), los = Array.from({ length: NA }, (_, i) => ({ v: (i + 0.5) / NA, r: z() })).sort((a, c) => a.r - c.r).map((q) => q.v), plaetchen = los.map((_, i) => { const o = new THREE.Group(); teil(o, (q) => void q.nimm(zyl(0.105, 0.105, 0.025, 40).translate(0, 0.0125, 0), lack('#e4e8e5', 0.4)).nimm(zyl(0.105, 0.105, 0.025, 40).translate(0, -0.0125, 0), lack('#1b2025', 0.4))); o.position.set(-1.43 + (i % 12) * 0.26, 0.126, 0.42 + Math.floor(i / 12) * 0.28); g.add(o); return o; }), text = bildtext(g);
     const stelle = (s: number): void => {
       const p = klemme(Math.round(s * 100) / 100, 0, 1), h = Hf(p);
       perle.position.set(X(p), Y0 + HO * h, -0.2);
@@ -236,7 +236,7 @@ const exponate: Record<string, Exponatbau> = {
     const faeden = new Faeden(4, 0.018, m), knoten = KN.map(({ t, p }) => { const o = new THREE.Group(), s = schirm(0.4, 0.4, 170, { durchsichtig: true }); teil(o, (q) => void q.nimm(zyl(0.23, 0.23, 0.06, 44), lack('#e4e8e5', 0.5), [0, 0, 0], [90, 0, 0])); s.male((c, B, H) => { c.fillStyle = TINTE; c.textAlign = 'center'; c.textBaseline = 'middle'; schrift(c, H * 0.72, 600); c.fillText(t, B / 2, H * 0.55); }); s.mesh.position.z = 0.033; o.add(s.mesh); const r = new THREE.Mesh(ring(0.235, 0.022, 50, 8), lack('#d9a441', 0.35)); o.add(r); o.position.set(...p); g.add(o); return { o, r }; });
     g.add(faeden.netz);
     // Vier Lochkarten fallen heraus, eine je Maschinenbefehl
-    const BEFEHL: [string, string, number][] = [['Hole A', '0001 1010', 3], ['Hole B', '0001 1011', 4], ['Addiere', '0010 0000', 2], ['Speichere in C', '0011 1100', 1]], karten = BEFEHL.map(([t, bits]) => { const s = schirm(1.24, 0.5, 460, { grund: '#e9dcb8', rau: 0.9 }), o = new THREE.Group(); s.male((c, B, H) => { c.fillStyle = TINTE; c.textBaseline = 'middle'; schrift(c, H * 0.26, 600); c.fillText(t, B * 0.06, H * 0.26); schrift(c, H * 0.16, 500); c.textAlign = 'right'; c.fillStyle = '#7a6a4a'; c.fillText(bits, B * 0.95, H * 0.27); bits.replace(' ', '').split('').forEach((q, i) => { c.fillStyle = q === '1' ? '#17130f' : 'rgba(23,19,15,.16)'; c.fillRect(B * (0.07 + i * 0.11), H * 0.5, B * 0.05, H * 0.34); }); }); s.mesh.position.z = 0.008; o.add(s.mesh); teil(o, (q) => void q.nimm(kasten(1.26, 0.52, 0.012, 0.002), stoff('papier', { farbe: '#e9dcb8', farbe2: '#d0bf92' }))); g.add(o); return o; }), text = aufschrift(g, 4.2, 0.23, [0.1, 0.006, 1.25]);
+    const BEFEHL: [string, string, number][] = [['Hole A', '0001 1010', 3], ['Hole B', '0001 1011', 4], ['Addiere', '0010 0000', 2], ['Speichere in C', '0011 1100', 1]], karten = BEFEHL.map(([t, bits]) => { const s = schirm(1.24, 0.5, 460, { grund: '#e9dcb8', rau: 0.9 }), o = new THREE.Group(); s.male((c, B, H) => { c.fillStyle = TINTE; c.textBaseline = 'middle'; schrift(c, H * 0.26, 600); c.fillText(t, B * 0.06, H * 0.26); schrift(c, H * 0.16, 500); c.textAlign = 'right'; c.fillStyle = '#7a6a4a'; c.fillText(bits, B * 0.95, H * 0.27); bits.replace(' ', '').split('').forEach((q, i) => { c.fillStyle = q === '1' ? '#17130f' : 'rgba(23,19,15,.16)'; c.fillRect(B * (0.07 + i * 0.11), H * 0.5, B * 0.05, H * 0.34); }); }); s.mesh.position.z = 0.008; o.add(s.mesh); teil(o, (q) => void q.nimm(kasten(1.26, 0.52, 0.012, 0.002), stoff('papier', { farbe: '#e9dcb8', farbe2: '#d0bf92' }))); g.add(o); return o; }), text = bildtext(g);
     const stelle = (s: number): void => {
       const k = Math.round(s * 8), TEXT = ['Ein Mensch schreibt eine Zeile', 'Der Compiler sucht das Gleichheitszeichen', 'Links steht das Ziel, rechts eine Rechnung', 'Die Rechnung zerfällt in A plus B', 'Der Baum steht, nun wird übersetzt', 'A liegt ganz unten, also zuerst holen', 'Dann B dazuholen', 'Beide addieren', 'Das Ergebnis in C ablegen: fertig'];
       const da = [1, 2, 2, 3, 3], jetzt = k >= 5 ? BEFEHL[k - 5]![2] : -1;
@@ -262,7 +262,7 @@ const exponate: Record<string, Exponatbau> = {
     teil(scheibe, (q) => { for (let i = 0; i < 28; i++) q.nimm(ring(0.066, 0.008, 28, 6), stoff('kunststoff', { farbe: '#cfcabd' }), [0.76 * Math.cos(WT(i)), 0.76 * Math.sin(WT(i)), 0.052]); });
     const pillen = Array.from({ length: 21 }, (_, i) => teil(scheibe, (q) => void q.nimm(kugel(0.05, [1, 1, 0.5], 18), rosa), [0.76 * Math.cos(WT(i)), 0.76 * Math.sin(WT(i)), 0.07])), zeiger = teil(scheibe, (q) => void q.nimm(extr([[-0.03, -0.05], [0.03, -0.05], [0.012, 0.6], [-0.012, 0.6]], 0.02, { fase: 0.004 }), lack(ROT)).nimm(zyl(0.06, 0.06, 0.05, 26), messing(), [0, 0, 0.01], [90, 0, 0]), [0, 0, 0.07]), tagschild = schirm(0.62, 0.3, 220, { durchsichtig: true });
         scheibe.add(tagschild.mesh);
-    const text = aufschrift(g, 4.0, 0.22, [0, 0.006, 1.1]), gl = (x: number, m0: number, w: number): number => Math.exp(-(((x - m0) / w) ** 2));
+    const text = bildtext(g), gl = (x: number, m0: number, w: number): number => Math.exp(-(((x - m0) / w) ** 2));
     // Schematisch: Die Hirnanhangdrüse löst den Eisprung mit einem Hormonstoß um Tag 14 aus
     const lh = (d: number): number => 0.14 + 0.82 * gl(d, 13.4, 1.0), flach = (d: number): number => 0.13 + 0.015 * Math.sin(d * 1.4);
     const stelle = (s: number): void => {
@@ -294,7 +294,7 @@ const exponate: Record<string, Exponatbau> = {
     for (let k = 0; k < 4; k++) for (let i = 0; i < N; i++) { const b = k === 0 || k === 3 ? folge[i]! : PAAR[folge[i]!]!; sprosse.netz.setColorAt(k * N + i, farbe.set(FARBE[b]!)); perlen.netz.setColorAt(k * N + i, farbe.set(k < 2 ? '#d9ddda' : '#e0b660')); if (i) holm.netz.setColorAt(k * (N - 1) + i - 1, farbe.set(k < 2 ? '#d9ddda' : '#e0b660')); }
     g.add(holm.netz, sprosse.netz);
     teil(g, (q) => { q.nimm(zyl(0.75, 0.8, 0.1, 60), holz('#3b3a3c', '#29282a'), [0, 0.05, 0]).nimm(ring(0.36, 0.02, 50, 8), messing(), [0, 0.11, 0], [90, 0, 0]); for (const s of [0, 146]) q.nimm(stab([R * Math.cos(s * GRAD), 0.1, R * Math.sin(s * GRAD)], [R * Math.cos(s * GRAD), Y0, R * Math.sin(s * GRAD)], 0.018, 8), messing()); });
-    const text = aufschrift(g, 3.4, 0.21, [0, 0.006, 1.15]), ort = (i: number, k: number, cx: number, w: number): V3 => { const a = i * W + (k ? 146 * GRAD : 0) + w; return [cx + R * Math.cos(a), Y0 + i * DY, R * Math.sin(a)]; }, mitte = (a: V3, c: V3): V3 => [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2];
+    const text = bildtext(g), ort = (i: number, k: number, cx: number, w: number): V3 => { const a = i * W + (k ? 146 * GRAD : 0) + w; return [cx + R * Math.cos(a), Y0 + i * DY, R * Math.sin(a)]; }, mitte = (a: V3, c: V3): V3 => [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2];
     const stelle = (s: number): void => {
       const F = N + 1 - s * (N + 12);
       for (let i = 0; i < N; i++) {
@@ -324,7 +324,7 @@ const exponate: Record<string, Exponatbau> = {
     b.nimm(kasten(0.7, 0.08, 0.7, 0.02), hz, [MX, 0.04, 0]).nimm(kasten(0.1, 0.9, 0.16, 0.012), hz, [MX, 0.5, -0.12]).nimm(zyl(0.2, 0.2, 0.42, 34), guss('#3f4a4f'), [MX, 1.0, -0.02], [90, 0, 0]).nimm(zyl(0.03, 0.03, 0.3, 14), stahl(), [MX, 1.0, 0.3], [90, 0, 0]);
     g.add(b.fertig());
     const rad = teil(g, (q) => { q.nimm(zyl(0.06, 0.06, 0.08, 20), messing(), [0, 0, 0], [90, 0, 0]); for (let i = 0; i < 4; i++) q.nimm(extr(kurve([[0.05, 0], [0.12, 0.3], [0.16, 0.6], [0.04, 0.66], [-0.06, 0.3], [-0.05, 0]], 24), 0.014), lack(['#d9a441', '#e4e8e5'][i % 2]!, 0.45), [0, 0, 0], [0, 18, i * 90]); }, [MX, 1.0, 0.43]);
-    const kurveW = new THREE.CatmullRomCurve3(weg.map((q) => new THREE.Vector3(...q)), false, 'centripetal'), NE = 26, el = new Schwarm(g, NE, 0.036, lack('#f2f4f2', 0.3), [X, 1, 0]), loch = new Schwarm(g, NE, 0.03, schwarz(), [X, 1, 0]), licht = new Faeden(NE, 0.012, new THREE.MeshBasicMaterial({ color: '#ffdf8a' })), z = zufall(54), los = Array.from({ length: NE }, (_, i) => ({ p: (i + 0.5) / NE, x: X + zwischen(z, -1.1, 1.1), y: Y0 + zwischen(z, 0.2, 0.6), q: zwischen(z, -0.3, 0.5) })), text = aufschrift(g, 3.9, 0.22, [0, 0.006, 1.2]), v = new THREE.Vector3();
+    const kurveW = new THREE.CatmullRomCurve3(weg.map((q) => new THREE.Vector3(...q)), false, 'centripetal'), NE = 26, el = new Schwarm(g, NE, 0.036, lack('#f2f4f2', 0.3), [X, 1, 0]), loch = new Schwarm(g, NE, 0.03, schwarz(), [X, 1, 0]), licht = new Faeden(NE, 0.012, new THREE.MeshBasicMaterial({ color: '#ffdf8a' })), z = zufall(54), los = Array.from({ length: NE }, (_, i) => ({ p: (i + 0.5) / NE, x: X + zwischen(z, -1.1, 1.1), y: Y0 + zwischen(z, 0.2, 0.6), q: zwischen(z, -0.3, 0.5) })), text = bildtext(g), v = new THREE.Vector3();
     licht.netz.userData.unberuecksichtigt = true;
     g.add(licht.netz);
     let hell = 0.8, winkel = 0;
@@ -369,7 +369,7 @@ const exponate: Record<string, Exponatbau> = {
     b.nimm(rohr([[XT + 0.35, 0.5, 0.2], [XT + 0.7, 0.42, 0.45], [XT + 1.35, 0.3, 0.55]], 0.045, { seg: 12 }), kuehl);
     g.add(b.fertig());
     const laeufer = teil(g, (q) => { q.nimm(zyl(0.035, 0.035, 1.5, 18), stahl(), [0.25, 0, 0], [0, 0, 90]); [0.17, 0.21, 0.26, 0.31, 0.36].forEach((r, i) => { for (let k = 0; k < 14; k++) q.nimm(kasten(0.02, r - 0.03, 0.05, 0.002).translate(0, r / 2 + 0.02, 0), stahl(), [-0.32 + i * 0.16, 0, 0], [k * (360 / 14), 0, 0]); }); }, [XT, YT, 0]), staebe = teil(g, (q) => { q.nimm(kasten(0.48, 0.03, 0.1, 0.006), st, [0, 0.62, 0]); for (let i = 0; i < 5; i++) q.nimm(zyl(0.017, 0.017, 1.24, 10), schwarz(), [-0.16 + i * 0.08, 0, 0]); }, [XR, 1.2, -0.02]);
-    const bahn = (p: V3[]): THREE.CatmullRomCurve3 => new THREE.CatmullRomCurve3(p.map((q) => new THREE.Vector3(...q)), false, 'centripetal'), wege = [[bahn(heissW), '#f0b48a'], [bahn(kaltW), '#a9c9d8'], [bahn(dampfW), '#ffffff'], [bahn(wasserW), '#a9c9d8']] as const, tropfen = wege.map(([w, f]) => ({ w, s: new Schwarm(g, 9, 0.03, leuchte(f, 0.25), [0, 1, 0]) })), v = new THREE.Vector3(), text = aufschrift(g, 4.6, 0.3, [0.1, 0.006, 1.12]);
+    const bahn = (p: V3[]): THREE.CatmullRomCurve3 => new THREE.CatmullRomCurve3(p.map((q) => new THREE.Vector3(...q)), false, 'centripetal'), wege = [[bahn(heissW), '#f0b48a'], [bahn(kaltW), '#a9c9d8'], [bahn(dampfW), '#ffffff'], [bahn(wasserW), '#a9c9d8']] as const, tropfen = wege.map(([w, f]) => ({ w, s: new Schwarm(g, 9, 0.03, leuchte(f, 0.25), [0, 1, 0]) })), v = new THREE.Vector3(), text = bildtext(g);
     let P = 0.7, winkel = 0, lauf = 0;
     const setze = (): void => { laeufer.rotation.x = winkel; tropfen.forEach(({ w, s }, k) => { for (let i = 0; i < 9; i++) { w.getPointAt((lauf * (k === 2 ? 1.6 : 1) + i / 9) % 1, v); s.setze(i, [v.x, v.y, v.z + 0.045]); } }); };
     const stelle = (s: number): void => { P = 1 - s; staebe.position.y = 1.78 - s * 0.34; glut.emissiveIntensity = 0.04 + 0.42 * P; glut.color.set(P < 0.05 ? '#6a5a4c' : '#c8622a'); text(P < 0.03 ? 'Stäbe unten: abgeschaltet, doch der Kern bleibt warm' : `${Math.round(P * 100)} Prozent Leistung, das Reaktorwasser bleibt in der Hülle`); setze(); };
@@ -390,7 +390,7 @@ const exponate: Record<string, Exponatbau> = {
     for (const [x0, x1, o] of FELD) if (o) { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, YM - YO - HO - HL, T), lichtM); m.position.set((x0 + x1) / 2, (YM + YO + HO + HL) / 2, 0); strahl.add(m); }
     { const m = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.42, T), new THREE.MeshBasicMaterial({ color: '#e8d8ff', transparent: true, opacity: 0.07, depthWrite: false })); m.position.set(0, YM + 0.27, 0); strahl.add(m); }
     g.add(strahl);
-    const regen = new Schwarm(g, 26, 0.026, lack('#d9a441', 0.35), [0, 1.5, 0]), z = zufall(57), los = Array.from({ length: 26 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * 0.5 + zwischen(z, -0.2, 0.2), q: zwischen(z, -0.6, 0.6), p: z() })), namen = ([['Silizium', Y0 + HS * 0.42], ['Glas', YO + HO / 2], ['Lack', YO + HO + HL / 2]] as const).map(([n, y]) => { const a = aufschrift(g, 0.62, 0.155, [1.6, y, T / 2], { steht: true, links: true }); return (an: boolean) => a(an ? n : ''); }), text = aufschrift(g, 3.9, 0.22, [0, 0.006, 1.3]);
+    const regen = new Schwarm(g, 26, 0.026, lack('#d9a441', 0.35), [0, 1.5, 0]), z = zufall(57), los = Array.from({ length: 26 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * 0.5 + zwischen(z, -0.2, 0.2), q: zwischen(z, -0.6, 0.6), p: z() })), namen = ([['Silizium', Y0 + HS * 0.42], ['Glas', YO + HO / 2], ['Lack', YO + HO + HL / 2]] as const).map(([n, y]) => { const a = aufschrift(g, 0.62, 0.155, [1.6, y, T / 2], { steht: true, links: true }); return (an: boolean) => a(an ? n : ''); }), text = bildtext(g);
     let schritt = 2;
     const setze = (t: number): void => los.forEach(({ x, q, p }, i) => { const u = (t * 0.5 + p) % 1; regen.setze(i, schritt === 5 ? [x, YO + 1.3 * (1 - u), q] : null); });
     const TEXT = ['In feuchter Hitze wächst Glas auf dem Silizium', 'Darüber kommt ein lichtempfindlicher Lack', 'Licht fällt durch die Maske und macht den Lack weich', 'Die weichen Stellen wäscht man weg', 'Säure frisst das Glas, aber nur in den Fenstern', 'Lack ab: Fremdatome dringen in die Fenster ein', 'Metall hinein, und alles beginnt von vorn'];
@@ -442,7 +442,7 @@ const exponate: Record<string, Exponatbau> = {
       for (const x of [-1, 1]) q.nimm(kasten(0.14, 0.09, B - 0.02, 0.01), lack('#d9a441', 0.45), [x * (L / 2 - 0.06), 0.09, 0]);
       q.nimm(kasten(0.7, 0.2, 0.62, 0.02), lack('#d9a441', 0.45), [0, 0.17, 0]);
       for (const x of [-1, 1]) for (const s of [-1, 1]) q.nimm(stab([x * 0.28, 0.25, s * 0.24], [x * 0.2, 2.2, s * 0.2], 0.011, 6), stahl());
-    }, [X, 2.2, 0]), kleine = [-1, 1].flatMap((x) => [-1, 1].map((s) => teil(greifer, (q) => zapfenForm(q, 0.13), [x * (L / 2 - 0.06), 0.045, s * (B / 2 - 0.055)]))), gross = teil(g, (q) => { zapfenForm(q, 1); q.nimm(kasten(0.72, 0.12, 0.4, 0.02), lack('#d9a441', 0.45), [0, 0.18, 0]).nimm(stab([0, 0.2, 0], [0, 0.42, 0], 0.05, 16), stahl()); }, [EX, 1.4, 0]), text = aufschrift(g, 4.4, 0.24, [0, 0.006, 1.2]);
+    }, [X, 2.2, 0]), kleine = [-1, 1].flatMap((x) => [-1, 1].map((s) => teil(greifer, (q) => zapfenForm(q, 0.13), [x * (L / 2 - 0.06), 0.045, s * (B / 2 - 0.055)]))), gross = teil(g, (q) => { zapfenForm(q, 1); q.nimm(kasten(0.72, 0.12, 0.4, 0.02), lack('#d9a441', 0.45), [0, 0.18, 0]).nimm(stab([0, 0.2, 0], [0, 0.42, 0], 0.05, 16), stahl()); }, [EX, 1.4, 0]), text = bildtext(g);
     greifer.children.forEach((o) => o.traverse((q) => { if (q instanceof THREE.Mesh && q.material === stahl()) q.userData.unberuecksichtigt = true; }));
     const stelle = (s: number): void => {
       const ab = weich(s / 0.35), zu = weich((s - 0.38) / 0.2), auf = weich((s - 0.62) / 0.38);
@@ -461,7 +461,7 @@ const exponate: Record<string, Exponatbau> = {
     const g = new THREE.Group(), b = new Bau(), N = 50, R = 1.05, X = -0.45, Y0 = 0.32, DY = 0.026, st = stahl(), XA = 1.12;
     b.nimm(kasten(3.4, 0.12, 2.3, 0.02), guss('#3a4247'), [0.1, 0.06, -0.05]).nimm(zyl(0.2, 0.24, 0.16, 34), guss('#4b4f53'), [X, 0.2, 0]).nimm(zyl(0.07, 0.07, 2.25, 26), st, [X, 1.2, 0]).nimm(kasten(0.16, 2.2, 0.1, 0.012), st, [XA + 0.32, 1.2, -0.12]).nimm(kasten(0.16, 2.2, 0.1, 0.012), st, [XA + 0.32, 1.2, 0.12]).nimm(kasten(0.36, 0.08, 0.5, 0.012), guss('#4b4f53'), [XA + 0.32, 2.3, 0]);
     g.add(b.fertig());
-    const platten = new THREE.InstancedMesh(zyl(R, R, 0.009, 90), stoff('glatt', { farbe: '#8a5a3c', rau: 0.3, metall: 0.25 }), N), o = new THREE.Object3D(), spur = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 100).rotateX(Math.PI / 2), leuchte('#ffd27a', 0.6)), bits = new Schwarm(g, 40, 0.017, lack('#fff3d6', 0.4), [X, 1, 0]), arm = teil(g, (q) => { q.nimm(kasten(0.34, 0.2, 0.4, 0.015), guss('#5d6f74'), [0.32, 0, 0]); }), gabel = teil(arm, (q) => { for (const y of [-1, 1]) q.nimm(kasten(1.15, 0.016, 0.07, 0.003), alu(), [-0.42, y * 0.045, 0]).nimm(kasten(0.09, 0.022, 0.06, 0.003), messing(), [-0.95, y * 0.026, 0]); q.nimm(kasten(0.2, 0.13, 0.09, 0.01), alu(), [0.2, 0, 0]); }), text = aufschrift(g, 3.9, 0.22, [0.1, 0.006, 1.6]);
+    const platten = new THREE.InstancedMesh(zyl(R, R, 0.009, 90), stoff('glatt', { farbe: '#8a5a3c', rau: 0.3, metall: 0.25 }), N), o = new THREE.Object3D(), spur = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 100).rotateX(Math.PI / 2), leuchte('#ffd27a', 0.6)), bits = new Schwarm(g, 40, 0.017, lack('#fff3d6', 0.4), [X, 1, 0]), arm = teil(g, (q) => { q.nimm(kasten(0.34, 0.2, 0.4, 0.015), guss('#5d6f74'), [0.32, 0, 0]); }), gabel = teil(arm, (q) => { for (const y of [-1, 1]) q.nimm(kasten(1.15, 0.016, 0.07, 0.003), alu(), [-0.42, y * 0.045, 0]).nimm(kasten(0.09, 0.022, 0.06, 0.003), messing(), [-0.95, y * 0.026, 0]); q.nimm(kasten(0.2, 0.13, 0.09, 0.01), alu(), [0.2, 0, 0]); }), text = bildtext(g);
     platten.castShadow = true;
     platten.receiveShadow = true;
     g.add(platten, spur);
@@ -497,7 +497,7 @@ const exponate: Record<string, Exponatbau> = {
     // Drei Drehregler sind die Gewichte
     b.nimm(kasten(1.0, 2.2, 0.35, 0.02), stoff('glatt', { farbe: '#39444a', rau: 0.6 }), [1.45, 1.16, -0.15]).nimm(kasten(1.1, 0.08, 0.5, 0.02), schwarz(), [1.45, 0.04, -0.15]);
     g.add(b.fertig());
-    const regler = ['quer', 'hoch', 'Schwelle'].map((n, i) => { const y = 1.92 - i * 0.66, s = schirm(0.9, 0.62, 300, { grund: '#efe8d6' }); s.mesh.position.set(1.45, y, 0.027); s.male((c, B, H) => { c.fillStyle = '#efe8d6'; c.fillRect(0, 0, B, H); c.strokeStyle = TINTE; c.lineWidth = 3; for (let k = 0; k <= 12; k++) { const a = (k / 12 - 0.5) * 4.7 - Math.PI / 2; c.beginPath(); c.moveTo(B * 0.36 + Math.cos(a) * H * 0.36, H * 0.5 + Math.sin(a) * H * 0.36); c.lineTo(B * 0.36 + Math.cos(a) * H * 0.43, H * 0.5 + Math.sin(a) * H * 0.43); c.stroke(); } c.fillStyle = TINTE; c.textAlign = 'center'; schrift(c, H * 0.125, 500); c.fillText(n, B * 0.805, H * 0.545); }); g.add(s.mesh); return teil(g, (q) => void q.nimm(zyl(0.17, 0.18, 0.1, 40), schwarz(), [0, 0, 0.04], [90, 0, 0]).nimm(kasten(0.02, 0.15, 0.012, 0.002), matt('#f2f4f2'), [0, 0.085, 0.092]), [1.45 - 0.126, y, 0.03]); }), text = aufschrift(g, 3.9, 0.22, [0, 0.006, 1.1]);
+    const regler = ['quer', 'hoch', 'Schwelle'].map((n, i) => { const y = 1.92 - i * 0.66, s = schirm(0.9, 0.62, 300, { grund: '#efe8d6' }); s.mesh.position.set(1.45, y, 0.027); s.male((c, B, H) => { c.fillStyle = '#efe8d6'; c.fillRect(0, 0, B, H); c.strokeStyle = TINTE; c.lineWidth = 3; for (let k = 0; k <= 12; k++) { const a = (k / 12 - 0.5) * 4.7 - Math.PI / 2; c.beginPath(); c.moveTo(B * 0.36 + Math.cos(a) * H * 0.36, H * 0.5 + Math.sin(a) * H * 0.36); c.lineTo(B * 0.36 + Math.cos(a) * H * 0.43, H * 0.5 + Math.sin(a) * H * 0.43); c.stroke(); } c.fillStyle = TINTE; c.textAlign = 'center'; schrift(c, H * 0.125, 500); c.fillText(n, B * 0.805, H * 0.545); }); g.add(s.mesh); return teil(g, (q) => void q.nimm(zyl(0.17, 0.18, 0.1, 40), schwarz(), [0, 0, 0.04], [90, 0, 0]).nimm(kasten(0.02, 0.15, 0.012, 0.002), matt('#f2f4f2'), [0, 0.085, 0.092]), [1.45 - 0.126, y, 0.03]); }), text = bildtext(g);
     const stelle = (s: number): void => {
       const n = Math.round(s * (lauf.length - 1)), { w, i: jetzt, falsch } = lauf[n]!;
       regler.forEach((o, i) => (o.rotation.z = -klemme(w[i]! / 1.1, -1, 1) * 2.3));
@@ -542,7 +542,7 @@ const exponate: Record<string, Exponatbau> = {
     for (const [x, z, w, t] of [[-0.3, -0.05, 0.05, 0.16], [0.3, -0.05, 0.05, 0.16], [0, 0.42, 0.95, 0.05], [0, -0.22, 0.42, 0.045], [-0.3, 0.395, 0.05, 0.06], [0.3, 0.395, 0.05, 0.06], [0, 0.345, 0.05, 0.14], [-0.3, -0.38, 0.05, 0.12], [0.3, -0.38, 0.05, 0.12], [-0.21, -0.42, 0.18, 0.045], [0.21, -0.42, 0.18, 0.045], [-0.47, -0.22, 0.1, 0.1], [0.47, -0.22, 0.1, 0.1], [-0.47, 0.42, 0.1, 0.1], [0.47, 0.42, 0.1, 0.1]] as const) fleck(x, z, w, t, al, 0.014, 0.02);
     g.add(b.fertig());
     (['Gelötet', 'Kilby 1958', 'Noyce 1959'] as const).forEach((t, i) => aufschrift(g, 1.3, 0.2, [X[i]!, 0.18, 0.66], { steht: true })(t));
-    const text = aufschrift(g, 5.0, 0.3, [0, 0.006, 1.12]), TEXT = ['Transistor: Dose, Kristallstück, Fleck im Silizium', 'Widerstand: Röllchen, schmaler Steg, schmale Bahn', 'Kondensator: Tropfen, Grenzschicht, dünne Fläche', 'Leitung: gelöteter Draht, loser Golddraht, Aufdruck'];
+    const text = bildtext(g), TEXT = ['Transistor: Dose, Kristallstück, Fleck im Silizium', 'Widerstand: Röllchen, schmaler Steg, schmale Bahn', 'Kondensator: Tropfen, Grenzschicht, dünne Fläche', 'Leitung: gelöteter Draht, loser Golddraht, Aufdruck'];
     const stelle = (s: number): void => {
       const k = Math.round(s * 3);
       GRUPPE.forEach((q, i) => q.forEach((m, j) => { m.color.copy(GRUND[i]![j]!); if (i === k) m.color.set('#f0b04a'); m.emissive.set('#e08a2a'); m.emissiveIntensity = i === k ? 0.3 : 0; }));
@@ -572,7 +572,7 @@ const exponate: Record<string, Exponatbau> = {
     void gate;
     schild.mesh.position.set(X + 0.58, YO + 0.8, 0);
     g.add(schild.mesh);
-    const NW = 44, NK = 46, el = new Schwarm(g, NW + NK, 0.026, lack('#f2f4f2', 0.3), [X, 1, 0]), plus = new Schwarm(g, 12, 0.032, lack(ROT, 0.4), [X, YO + HG + 0.08, 0]), wol = Array.from({ length: NW }, (_, i) => ({ x: (i % 2 ? 1 : -1) * zwischen(z, 0.55, 1.08), y: -zwischen(z, 0.05, 0.3), q: zwischen(z, -0.44, 0.46), p: z() * 6 })), kan = Array.from({ length: NK }, () => ({ u: z(), y: -zwischen(z, 0.3, 0.8), q: zwischen(z, -0.42, 0.47) })), text = aufschrift(g, 4.2, 0.24, [0.2, 0.006, 1.1]);
+    const NW = 44, NK = 46, el = new Schwarm(g, NW + NK, 0.026, lack('#f2f4f2', 0.3), [X, 1, 0]), plus = new Schwarm(g, 12, 0.032, lack(ROT, 0.4), [X, YO + HG + 0.08, 0]), wol = Array.from({ length: NW }, (_, i) => ({ x: (i % 2 ? 1 : -1) * zwischen(z, 0.55, 1.08), y: -zwischen(z, 0.05, 0.3), q: zwischen(z, -0.44, 0.46), p: z() * 6 })), kan = Array.from({ length: NK }, () => ({ u: z(), y: -zwischen(z, 0.3, 0.8), q: zwischen(z, -0.42, 0.47) })), text = bildtext(g);
     let U = 0.8;
     const setze = (t: number): void => {
       wol.forEach((w, i) => el.setze(i, [X + w.x + 0.02 * Math.sin(t * 3 + w.p), YO + w.y + 0.02 * Math.cos(t * 2.6 + w.p), w.q]));
@@ -616,7 +616,7 @@ const exponate: Record<string, Exponatbau> = {
     punkt.position.set(SX - 0.03, Y, 0);
     punkt.rotation.y = -Math.PI / 2;
     g.add(strahl, punkt);
-    const NA = 46, NP = 26, z = zufall(60), atome = new Schwarm(g, NA, 0.024, leuchte('#ffe0c0', 0.5), [X, Y, 0]), los = Array.from({ length: NA }, () => { const a = z() * 6.283, r = Math.sqrt(z()) * (RR - 0.03); return { x: zwischen(z, -0.94, 0.94), y: r * Math.cos(a), q: r * Math.sin(a), p: z() }; }), photonen = new Faeden(NP, 0.011, new THREE.MeshBasicMaterial({ color: '#ff9a9a' })), pl = Array.from({ length: NP }, () => ({ x: zwischen(z, -0.9, 0.9), p: z(), a: z() * 6.283, h: zwischen(z, -0.9, 0.9) })), text = aufschrift(g, 4.2, 0.24, [0.2, 0.006, 1.05]);
+    const NA = 46, NP = 26, z = zufall(60), atome = new Schwarm(g, NA, 0.024, leuchte('#ffe0c0', 0.5), [X, Y, 0]), los = Array.from({ length: NA }, () => { const a = z() * 6.283, r = Math.sqrt(z()) * (RR - 0.03); return { x: zwischen(z, -0.94, 0.94), y: r * Math.cos(a), q: r * Math.sin(a), p: z() }; }), photonen = new Faeden(NP, 0.011, new THREE.MeshBasicMaterial({ color: '#ff9a9a' })), pl = Array.from({ length: NP }, () => ({ x: zwischen(z, -0.9, 0.9), p: z(), a: z() * 6.283, h: zwischen(z, -0.9, 0.9) })), text = bildtext(g);
     photonen.netz.userData.unberuecksichtigt = true;
     g.add(photonen.netz);
     let E = 0.8;
@@ -658,7 +658,7 @@ const exponate: Record<string, Exponatbau> = {
     // Aufgezeichnetes Programm: Zeit, Drehung, Neigung, Auszug, Greifer (1 = zu)
     const PROG: [number, number, number, number, number][] = [[0, 90, 6, 0.05, 0], [0.12, 180, -4, 0.05, 0], [0.22, 180, -5, 0.36, 0], [0.28, 180, -5, 0.36, 1], [0.38, 180, -4, 0.02, 1], [0.56, -15, 2, 0.05, 1], [0.64, -15, -21, 0.3, 1], [0.74, -15, -21, 0.3, 1], [0.82, -15, 4, 0.12, 1], [0.9, 40, 0, 0.12, 1], [0.93, 40, 0, 0.12, 0], [1, 90, 6, 0.05, 0]];
     const lage = (u: number): number[] => { let i = 0; while (i < PROG.length - 2 && PROG[i + 1]![0] < u) i++; const a = PROG[i]!, c = PROG[i + 1]!, f = weich((u - a[0]) / (c[0] - a[0])); return [1, 2, 3, 4].map((k) => a[k]! + (c[k]! - a[k]!) * f); };
-    const NAME = ['Drehung', 'Neigung', 'Auszug', 'Greifer'], norm = [(v: number) => (v + 15) / 195, (v: number) => (v + 21) / 27, (v: number) => v / 0.36, (v: number) => v], ofen: V3 = [-1.72, 0.98, Z], text = aufschrift(g, 4.4, 0.25, [0, 0.006, 1.25]), v = new THREE.Vector3();
+    const NAME = ['Drehung', 'Neigung', 'Auszug', 'Greifer'], norm = [(v: number) => (v + 15) / 195, (v: number) => (v + 21) / 27, (v: number) => v / 0.36, (v: number) => v], ofen: V3 = [-1.72, 0.98, Z], text = bildtext(g), v = new THREE.Vector3();
     const dampf = new Schwarm(g, 14, 0.07, new THREE.MeshStandardMaterial({ color: '#e8eef0', transparent: true, opacity: 0.28, depthWrite: false }), [1.5, 0.6, 0.35]);
     let phase = 0.62, zuletzt = -1;
     const setze = (t: number): void => {
@@ -695,7 +695,7 @@ const exponate: Record<string, Exponatbau> = {
     const saeulen = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 1, 0.15).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 }), NX * NZ), o = new THREE.Object3D(), f = new THREE.Color(), kalt = new THREE.Color('#4a555c'), warm = new THREE.Color('#f0b04a');
     saeulen.castShadow = saeulen.receiveShadow = true;
     g.add(saeulen);
-    const haut = stoff('glatt', { farbe: '#a8704f', rau: 0.6 }), finger = [0, 1].map(() => teil(g, (q) => { q.nimm(dreh(kurve([[0, 0], [0.09, 0.012], [0.155, 0.08], [0.175, 0.24], [0.165, 0.5], [0.18, 0.75], [0.17, 1.15], [0.16, 1.3]], 40), 34), haut).nimm(kugel(0.115, [1, 1.35, 0.25], 20), stoff('glatt', { farbe: '#d9a78a', rau: 0.3 }), [0, 0.24, -0.142]); }, [0, YG + 0.026, 0])), kreise = [0, 1].map(() => { const r = new THREE.Mesh(ring(0.13, 0.016, 44, 8), lack(ROT, 0.4)); r.rotation.x = Math.PI / 2; g.add(r); return r; }), text = aufschrift(g, 4.0, 0.24, [0, 0.006, 1.32]);
+    const haut = stoff('glatt', { farbe: '#a8704f', rau: 0.6 }), finger = [0, 1].map(() => teil(g, (q) => { q.nimm(dreh(kurve([[0, 0], [0.09, 0.012], [0.155, 0.08], [0.175, 0.24], [0.165, 0.5], [0.18, 0.75], [0.17, 1.15], [0.16, 1.3]], 40), 34), haut).nimm(kugel(0.115, [1, 1.35, 0.25], 20), stoff('glatt', { farbe: '#d9a78a', rau: 0.3 }), [0, 0.24, -0.142]); }, [0, YG + 0.026, 0])), kreise = [0, 1].map(() => { const r = new THREE.Mesh(ring(0.13, 0.016, 44, 8), lack(ROT, 0.4)); r.rotation.x = Math.PI / 2; g.add(r); return r; }), text = bildtext(g);
     finger.forEach((q, i) => q.rotation.set(-0.35, 0, i ? -0.3 : 0.3));
     const stelle = (s: number): void => {
       const a = 0.28 + 1.7 * s, P: [number, number][] = [[-a / 2, 0.12 - 0.12 * s], [a / 2, -0.06 + 0.02 * s]];
@@ -741,7 +741,7 @@ const exponate: Record<string, Exponatbau> = {
       }
       return { p, aus, heil };
     };
-    const rotM = new THREE.MeshBasicMaterial({ color: '#ff7a5a' }), blassM = new THREE.MeshBasicMaterial({ color: '#c9604a', transparent: true, opacity: 0.7 }), weg = new Faeden(42, 0.013, rotM), raus = new Faeden(3, 0.011, blassM), pulse = new Schwarm(g, 24, 0.036, new THREE.MeshBasicMaterial({ color: '#ffd9c4' }), [-R, Y0, 0]), lampe = leuchte('#8f8a76'), li = new THREE.PointLight('#ff9a70', 0, 1.6, 2), text = aufschrift(g, 4.0, 0.24, [0, 0.006, 0.98]), sender = teil(g, (q) => void q.nimm(zyl(0.11, 0.11, 0.3, 26), messing(), [0, -0.17, 0]).nimm(zyl(0.05, 0.05, 0.06, 18), schwarz(), [0, 0, 0]), [-R, Y0 - 0.02, 0]);
+    const rotM = new THREE.MeshBasicMaterial({ color: '#ff7a5a' }), blassM = new THREE.MeshBasicMaterial({ color: '#c9604a', transparent: true, opacity: 0.7 }), weg = new Faeden(42, 0.013, rotM), raus = new Faeden(3, 0.011, blassM), pulse = new Schwarm(g, 24, 0.036, new THREE.MeshBasicMaterial({ color: '#ffd9c4' }), [-R, Y0, 0]), lampe = leuchte('#8f8a76'), li = new THREE.PointLight('#ff9a70', 0, 1.6, 2), text = bildtext(g), sender = teil(g, (q) => void q.nimm(zyl(0.11, 0.11, 0.3, 26), messing(), [0, -0.17, 0]).nimm(zyl(0.05, 0.05, 0.06, 18), schwarz(), [0, 0, 0]), [-R, Y0 - 0.02, 0]);
     raus.netz.userData.unberuecksichtigt = true;
     teil(g, (q) => void q.nimm(kugel(0.1, [1, 1, 1], 24), lampe, [R + 0.02, 0.4, 0.3]).nimm(zyl(0.12, 0.12, 0.05, 26), messing(), [R + 0.02, 0.4, 0.275], [90, 0, 0]));
     li.position.set(R, 0.5, 0.7);
@@ -765,7 +765,7 @@ const exponate: Record<string, Exponatbau> = {
   },
 
   'gruene-revolution': () => {
-    const g = new THREE.Group(), b = new Bau(), z = zufall(66), halm = lack('#c2a258', 0.7), gruen = lack('#8f9a4a', 0.7), text = aufschrift(g, 4.2, 0.26, [0, 0.006, 1.5]);
+    const g = new THREE.Group(), b = new Bau(), z = zufall(66), halm = lack('#c2a258', 0.7), gruen = lack('#8f9a4a', 0.7), text = bildtext(g);
     for (const x of [-1.2, 1.2]) b.nimm(unruhe(kasten(2.1, 0.22, 1.3, 0.05), 0.025, 6, x > 0 ? 3 : 5), stoff('erde', { farbe: '#5f4a37', farbe2: '#4a3929' }), [x, 0.11, 0]);
     g.add(b.fertig());
     interface Halm { o: THREE.Group; ae: THREE.Group; fall: number; dreh: number; hoch: boolean }

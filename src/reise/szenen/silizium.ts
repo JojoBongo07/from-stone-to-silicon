@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { zufall } from '../../core/zufall.ts';
 import { figur, type FigurWahl } from '../../three/figuren.ts';
-import { Bau, blatt, dreh, extr, huelse, kasten, kugel, lege, quader, ring, rohr, rundeck, unruhe, verbinde, zyl, type Geo, type P2, type V3 } from '../../three/kit.ts';
+import { Bau, blatt, dreh, huelse, kasten, kugel, lege, quader, rohr, unruhe, verbinde, zyl, type P2, type V3 } from '../../three/kit.ts';
 import { stab, sterne } from '../../three/landschaft.ts';
 import { STEINE, steinNetz, zweiseitig } from '../../three/stein.ts';
 import { neuerStoff, stoff } from '../../three/stoff.ts';
 import type { Szenenbau } from '../welt.ts';
 import { Platz, hocker, tisch } from './teile.ts';
+import { telefonSchichten } from './telefon.ts';
 
 const weich = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
@@ -236,93 +237,11 @@ const bau: Szenenbau = () => {
 
   /* ---------------------------------------------------------------- Smartphone in Schichten, dreißigfach vergrößert */
   const T = new THREE.Group();
-  const PB = 2.35, PH = 4.9, PR = 0.4;
   T.position.set(9.4, 4.0, 8.2);
   T.rotation.set(-0.1, -0.52, 0.0);
   g.add(T);
-  const lagen: { o: THREE.Object3D; z: number }[] = [];
-  const lageN = (z: number, f: (o: Bau) => void): THREE.Group => {
-    const o = new Bau();
-    f(o);
-    const q = o.fertig();
-    T.add(q);
-    lagen.push({ o: q, z });
-    return q;
-  };
-  const platte = (d: number, e = 0): Geo => extr(rundeck(PB - e, PH - e, PR - e / 2), d, { fase: Math.min(0.012, d / 4), achse: 'z' });
-  lageN(3.2, (o) => void o.nimm(platte(0.04), stoff('glas', { farbe: '#cfe4ec', deckkraft: 0.28 })));
-  const schirm = lageN(2.35, (o) => void o.nimm(platte(0.05, 0.1), dunkel));
-  // Bildschirm: eine Karte, ein Weg, eine Lage – die Reise in der Hand
-  const bild = blatt(PB - 0.2, PH - 0.2, 384, (c, w, h) => {
-    const q = zufall(4);
-    c.fillStyle = '#dfe5df';
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = '#a9c8cf';
-    c.beginPath();
-    c.moveTo(0, h * 0.56);
-    c.bezierCurveTo(w * 0.3, h * 0.5, w * 0.5, h * 0.72, w, h * 0.6);
-    c.lineTo(w, h * 0.74);
-    c.bezierCurveTo(w * 0.6, h * 0.84, w * 0.3, h * 0.62, 0, h * 0.69);
-    c.fill();
-    c.strokeStyle = '#ffffff';
-    for (let i = 0; i < 15; i++) {
-      c.lineWidth = i % 4 ? 5 : 12;
-      c.beginPath();
-      if (i % 2) {
-        c.moveTo(0, h * (0.08 + q() * 0.84));
-        c.lineTo(w, h * (0.08 + q() * 0.84));
-      } else {
-        c.moveTo(w * q(), 0);
-        c.lineTo(w * q(), h);
-      }
-      c.stroke();
-    }
-    c.strokeStyle = '#1d5fd0';
-    c.lineWidth = 15;
-    c.lineJoin = c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(w * 0.24, h * 0.84);
-    c.lineTo(w * 0.3, h * 0.6);
-    c.lineTo(w * 0.62, h * 0.5);
-    c.lineTo(w * 0.56, h * 0.3);
-    c.lineTo(w * 0.76, h * 0.2);
-    c.stroke();
-    c.fillStyle = '#1d5fd0';
-    c.beginPath();
-    c.arc(w * 0.24, h * 0.84, 22, 0, 7);
-    c.fill();
-    c.fillStyle = '#c8402e';
-    c.beginPath();
-    c.arc(w * 0.76, h * 0.165, 24, 0, 7);
-    c.moveTo(w * 0.76 - 22, h * 0.172);
-    c.lineTo(w * 0.76, h * 0.215);
-    c.lineTo(w * 0.76 + 22, h * 0.172);
-    c.fill();
-    c.fillStyle = 'rgba(20,26,30,.9)';
-    c.fillRect(0, 0, w, h * 0.045);
-    c.fillStyle = '#fff';
-    c.font = "600 24px 'Geologica Variable', Arial, sans-serif";
-    c.fillText('06:12', w * 0.08, h * 0.033);
-  }, { leuchtend: 0.75, rau: 0.25 });
-  bild.position.z = 0.03;
-  bild.castShadow = false;
-  schirm.add(bild);
-  lageN(1.45, (o) => {
-    o.nimm(extr(rundeck(PB, PH, PR), 0.17, { fase: 0.03, loecher: [rundeck(PB - 0.18, PH - 0.18, PR - 0.08)], achse: 'z' }), 'aluminium').nimm(kasten(0.05, 0.6, 0.09, 0.02), 'aluminium', [PB / 2 + 0.02, 0.9, 0]).nimm(quader(PB - 0.2, PH - 0.3, 0.02, 'y'), stoff('metall', { farbe: '#8b9196', farbe2: '#777d82', rau: 0.5, metall: 0.4 }), [0, 0, 0.05]);
-    for (const [x, y] of [[-0.7, -1.9], [0.7, -1.9], [-0.7, 2.0], [0.7, 0.4]] as const) o.nimm(lege(zyl(0.05, 0.05, 0.04, 10), [0, 0, 0], [90, 0, 0]), 'messing', [x, y, 0.07]);
-  });
-  lageN(0.55, (o) => {
-    o.nimm(kasten(1.25, 2.75, 0.13, 0.05), stoff('glatt', { farbe: '#1f2326', rau: 0.5 }), [-0.42, -0.55, 0]).nimm(quader(1.0, 0.5, 0.01, 'y'), stoff('glatt', { farbe: '#d9d9d2', rau: 0.7 }), [-0.42, -1.0, 0.072]).nimm(kasten(1.25, 0.12, 0.14, 0.02), stoff('glatt', { farbe: '#c98a3a', rau: 0.5 }), [-0.42, 0.88, 0]);
-    o.nimm(kasten(0.72, 4.2, 0.05, 0.01), stoff('schalttafel', { p: [9, 0, 0, 0] }), [0.72, 0.15, 0]).nimm(kasten(1.3, 0.95, 0.05, 0.01), stoff('schalttafel', { p: [9, 0, 0, 0] }), [-0.38, 1.78, 0]);
-    o.nimm(kasten(0.5, 0.5, 0.08, 0.01), dunkel, [0.72, 0.95, 0.06]).nimm(quader(0.32, 0.32, 0.02, 'y'), stoff('chip', { p: [24, 0, 0, 0] }), [0.72, 0.95, 0.11]);
-    for (const [x, y, bb, hh] of [[0.72, 0.2, 0.44, 0.6], [0.72, -0.6, 0.4, 0.36], [0.72, -1.25, 0.3, 0.42], [-0.6, 1.8, 0.4, 0.4], [-0.05, 1.8, 0.32, 0.5], [0.72, 1.7, 0.36, 0.3]] as const) o.nimm(kasten(bb, hh, 0.07, 0.01), dunkel, [x, y, 0.05]);
-  });
-  lageN(-0.4, (o) => {
-    o.nimm(kasten(1.05, 1.05, 0.09, 0.08), stoff('metall', { farbe: '#3a3f44', farbe2: '#2d3236', rau: 0.4, metall: 0.4 }), [-0.5, 1.7, 0]);
-    for (const [x, y] of [[-0.74, 1.94], [-0.74, 1.46], [-0.24, 1.7]] as const) o.nimm(lege(zyl(0.2, 0.2, 0.24, 26), [0, 0, 0], [90, 0, 0]), dunkel, [x, y, 0]).nimm(lege(kugel(0.14, [1, 1, 0.45], 18), [0, 0, 0]), stoff('glatt', { farbe: '#2a2f55', rau: 0.05, metall: 0.5 }), [x, y, 0.11]);
-    for (let i = 0; i < 6; i++) o.nimm(ring(0.42 + i * 0.075, 0.022, 50, 5), 'kupferNeu', [0, -0.35, 0]);
-  });
-  lageN(-1.2, (o) => void o.nimm(platte(0.05), stoff('glatt', { farbe: '#3d4a52', rau: 0.2, klarlack: 0.6 })));
+  const lagen = telefonSchichten();
+  for (const l of lagen) T.add(l.o);
   W.nimm(dreh([[0, 0], [1.25, 0], [1.25, 0.12], [1.1, 0.2], [0, 0.2]], 48), dunkel, [9.4, 0, 8.2]).nimm(stab([9.4, 0.1, 8.2], [9.4, 1.35, 8.2], 0.05, 8), grau);
   mensch([6.6, 0, 10.6], 145, { haltung: { huefte: [0, 0.92, 0], schulter: [0, 1.42, 0], kopf: [0, 0.22, 0.07], haende: [[0.1, 1.2, 0.34], [-0.1, 1.18, 0.34]], fuesse: [[0.1, 0, 0.1], [-0.1, 0, -0.1]] }, gewandfarbe: '#7a4a5a', haar: 'lang' });
 

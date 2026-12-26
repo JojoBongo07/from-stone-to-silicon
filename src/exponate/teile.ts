@@ -29,11 +29,12 @@ export class Faeden {
     // Noch nicht gesetzte Fäden bleiben unsichtbar
     for (let i = 0; i < n; i++) this.netz.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0));
   }
-  setze(i: number, a: V3, b: V3): void {
+  /** dick: Vielfaches des Halbmessers */
+  setze(i: number, a: V3, b: V3, dick = 1): void {
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), l = d.length();
     this.o.position.copy(A).add(B).multiplyScalar(0.5);
     this.o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.divideScalar(l || 1));
-    this.o.scale.set(1, l, 1);
+    this.o.scale.set(dick, l, dick);
     this.o.updateMatrix();
     this.netz.setMatrixAt(i, this.o.matrix);
     this.netz.instanceMatrix.needsUpdate = true;
@@ -355,6 +356,16 @@ export function aufschrift(g: THREE.Object3D, b: number, h: number, pos: V3, w: 
     c.fillText(t, w.links ? 0 : B / 2, H * 0.54);
   });
 }
+
+/**
+ * Text zum Modell, der sich mit dem Regler ändert („Takt 2: Verdichten“). Er steht als lesbare Schrift
+ * unter dem Modell und nicht im Raum: Auf dem Telefon wäre er dort zu klein, und Vorleseprogramme sähen ihn nicht.
+ */
+export const bildtext = (g: THREE.Object3D): ((t: string) => void) => (t) => {
+  if (g.userData.bildtext === t) return;
+  g.userData.bildtext = t;
+  (g.userData.melde as ((t: string) => void) | undefined)?.(t);
+};
 
 /** Weicher Übergang von 0 nach 1 */
 export const weich = (t: number): number => { const k = klemme(t, 0, 1); return k * k * (3 - 2 * k); };

@@ -19,16 +19,21 @@ document.body.append(canvas);
 useFeldbuch.setState((s) => ({ einstellungen: { ...s.einstellungen, qualitaet: 'hoch' } }));
 const buehne = Buehne.erstelle(canvas)!;
 
+/** Beschriftung des zuletzt gezeichneten Exponats */
+let unterschrift = '';
+
 async function bild(id: string, w: number, h: number, typ = 'image/png', s?: number): Promise<string | null> {
   const bau = await ladeExponat(id);
   if (!bau) return null;
   canvas.style.width = `${w}px`;
   canvas.style.height = `${h}px`;
-  const v = vitrine(buehne.umfeld, bau(), { steuerung: false });
+  const ex = bau();
+  const v = vitrine(buehne.umfeld, ex, { steuerung: false });
   if (s !== undefined) v.regler(s);
   buehne.setze(v);
   for (let i = 0; i < 40; i++) v.takt?.(0.05, 1 + i * 0.05);
   buehne.renderer.render(v.szene, v.kamera);
+  unterschrift = (ex.gruppe.userData.bildtext as string | undefined) ?? '';
   return canvas.toDataURL(typ, 0.86);
 }
 const f: Fenster = {
@@ -60,7 +65,7 @@ const f: Fenster = {
       const img = new Image(w, h);
       img.src = u;
       const cap = document.createElement('figcaption');
-      cap.textContent = id;
+      cap.textContent = unterschrift ? `${id}: ${unterschrift}` : id;
       fig.append(img, cap);
       ziel.append(fig);
     }

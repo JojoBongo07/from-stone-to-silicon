@@ -49,6 +49,30 @@
   color: var(--fg-2);
   font-size: var(--g-1);
 }
+/* Zwei Zeilen Platz: Beim Ziehen am Regler darf die Bühne nicht springen */
+.bildtext {
+  flex: 1 1 100%;
+  padding: var(--a2) var(--a2) 0;
+  font-size: var(--g1);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.modell {
+  flex: 1 1 100%;
+  max-width: 46rem;
+  margin-right: auto;
+  padding: 0 var(--a2) var(--a2);
+  color: var(--fg-2);
+  font-size: var(--g-1);
+  line-height: 1.5;
+}
+.info {
+  display: none;
+}
+.knoepfe {
+  display: flex;
+}
 .regler {
   display: flex;
   align-items: center;
@@ -62,4 +86,20 @@
 .meldung {
   padding: var(--a4);
   color: var(--fg-2);
+}
+@media (max-width: 47.99rem) {
+  .bildtext {
+    min-height: calc(2lh + var(--a2));
+    font-size: var(--g0);
+  }
+  .modell:not([data-offen]) {
+    display: none;
+  }
+  .info {
+    display: inline-grid;
+  }
+  /* Bei fünf Knöpfen reicht der Platz nur für das Zeichen */
+  .hinweis:has(+ .knoepfe > :nth-child(5)) > span {
+    display: none;
+  }
 }

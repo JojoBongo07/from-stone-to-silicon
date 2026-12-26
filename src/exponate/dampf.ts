@@ -11,7 +11,7 @@ import { rauch, stab } from '../three/landschaft.ts';
 import { flamme, glut } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { guss, holz, klar, kupfer, lack, messing, nord, offen, stahl, sued } from './stoffe.ts';
-import { Faeden, altern, aufschrift, bildflaeche, bogen, buch, liegend, schirm, schrift, teil, wickel, zeilen, type Maler } from './teile.ts';
+import { Faeden, altern, aufschrift, bildflaeche, bildtext, bogen, buch, liegend, schirm, schrift, teil, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 let land: GeoPermissibleObjects | null = null;
@@ -85,7 +85,7 @@ const chronometer: Exponatbau = () => {
   kugel_.position.set(GX, GY, 0);
   kugel_.rotation.order = 'XYZ';
   g.add(kugel_);
-  const text = aufschrift(g, 3.3, 0.17, [0.1, 0.006, 0.86]);
+  const text = bildtext(g);
   let zeit = 0;
   const stelle = (s: number): void => {
     const p = pkt[Math.round(s * (pkt.length - 1))]!, lo = -Math.atan2(p[2], p[0]) / GRAD, h = 12 - lo / 15;
@@ -320,7 +320,7 @@ const exponate: Record<string, Exponatbau> = {
     boden.nimm(kasten(1.7, 0.07, 1.7, 0.02), stoff('dielen', { farbe: '#a07a4d', farbe2: '#6b4c2b' }), [0, 0.035, 0]);
     for (const s of [-1, 1]) for (const q of [-1, 1]) boden.nimm(stab([s * 0.78, 0.05, q * 0.78], [s * 0.78, 0.55, q * 0.78], 0.025, 8), holz());
     g.add(boden.fertig());
-    const text = aufschrift(g, 2.9, 0.24, [0, 0.006, 1.16]);
+    const text = bildtext(g);
     let y = 0;
     const stelle = (s: number): void => { const grad = 20 + s * 80, traegt = 1204 * (1 - 293.15 / (273.15 + grad)); y = 0.28 + 0.75 * klemme((s - 0.45) / 0.55, 0, 1); text(`${Math.round(grad)} °C: ${Math.round(traegt)} Gramm Auftrieb je Kubikmeter`); auf.position.y = y; };
     stelle(0.8);
@@ -417,7 +417,7 @@ const exponate: Record<string, Exponatbau> = {
     const NB = 70, blasen = new THREE.InstancedMesh(kugel(0.014, [1, 1, 1], 8), stoff('glatt', { farbe: '#eef6f8', rau: 0.1 }), NB), o = new THREE.Object3D(), z = zufall(6), bp = Array.from({ length: NB }, (_, i) => ({ s: i % 3 ? 0 : 1, a: z(), q: z() - 0.5, v: zwischen(z, 0.35, 0.6) }));
     blasen.frustumCulled = false;
     g.add(draht, unten, blasen);
-    const text = aufschrift(g, 2.4, 0.18, [0.1, 0.006, 0.95]);
+    const text = bildtext(g);
     let n = 0, spannung = 0;
     const stelle = (s: number): void => {
       n = 1 + Math.round(s * (N - 1));
@@ -774,7 +774,7 @@ const exponate: Record<string, Exponatbau> = {
     // Drei Bänder: zugeführte Wärme, Arbeit, Abwärme – ihre Breite ist die Energiemenge
     const band = (farbe: string): THREE.Mesh => { const m = new THREE.Mesh(new THREE.BufferGeometry(), stoff('glatt', { farbe, rau: 0.55 })); m.castShadow = true; g.add(m); return m; };
     const zu = band('#d9772f'), arbeit = band('#ecdcb4'), ab = band('#7d97a1'), BR = 1.1, X0 = -0.6 - BR / 2;
-    const text = aufschrift(g, 3.4, 0.2, [0.3, 0.006, 1.2]);
+    const text = bildtext(g);
     const stelle = (s: number): void => {
       const heiss = 60 + Math.round(s * 54) * 10, eta = 1 - 298.15 / (heiss + 273.15), w = BR * eta, xa = X0 + BR - w, form = (f: (p: THREE.Shape) => void, m: THREE.Mesh, t: number): void => { const p = new THREE.Shape(); f(p); m.geometry.dispose(); m.geometry = extr(p, t, { fase: 0.008, rund: 30 }); };
       form((p) => { p.moveTo(X0, 2.5); p.lineTo(X0 + BR, 2.5); p.lineTo(X0 + BR, 1.98); p.lineTo(X0, 1.98); p.closePath(); }, zu, 0.22);

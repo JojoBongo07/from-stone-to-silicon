@@ -85,6 +85,7 @@ export const de = {
     zurueck: 'Ansicht zurücksetzen',
     bewegen: 'Bewegung starten',
     anhalten: 'Bewegung anhalten',
+    modell: 'Was das Modell zeigt und vereinfacht',
   },
 } as const satisfies Baum;
 

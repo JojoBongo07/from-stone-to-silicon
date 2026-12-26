@@ -49,7 +49,6 @@ function Inhalt({ t }: { t: TechCore }) {
             <a href="#/archiv">
               <Icon name="zurueck" size={18} /> {tx.zurueck}
             </a>
-            <Werkzeuge t={t} />
           </nav>
           <header>
             <h1 lang="de">{t.name}</h1>
@@ -59,6 +58,7 @@ function Inhalt({ t }: { t: TechCore }) {
               {t.umstritten && <em>{tx.umstritten}</em>}
             </p>
             <p className={cx('lese', s.kurz)}>{t.kurz}</p>
+            <Werkzeuge t={t} />
           </header>
           {!a ? (
             <Laedt />

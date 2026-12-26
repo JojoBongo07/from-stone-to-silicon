@@ -8,7 +8,7 @@ import { stoff } from '../three/stoff.ts';
 import { ATOME, BINDUNGEN, BRUECKE } from './daten/artemisinin.ts';
 import type { Exponatbau } from './index.ts';
 import { alu, guss, holz, klar, kupfer, lack, matt, messing, nord, schwarz, stahl } from './stoffe.ts';
-import { Faeden, Schwarm, anzeige, aufschrift, linie, schirm, schrift, teil, weich } from './teile.ts';
+import { Faeden, Schwarm, anzeige, bildtext, linie, schirm, schrift, teil, weich } from './teile.ts';
 
 const gold = (): THREE.Material => stoff('metall', { farbe: '#d9b25a', farbe2: '#a8823a', p: [0.1, 0, 0, 0], rau: 0.28, metall: 0.75 });
 const dunkelholz = (): THREE.Material => holz('#3b3a3c', '#29282a');
@@ -37,7 +37,7 @@ const internet: Exponatbau = () => {
     bild(0); bild(Math.PI / 2);
     return o;
   });
-  const text = aufschrift(g, 4.4, 0.26, [0, 0.006, 1.68]), z = zufall(41), los = W.split('').map(() => z()), warte = W.split('').map(() => z());
+  const text = bildtext(g), z = zufall(41), los = W.split('').map(() => z()), warte = W.split('').map(() => z());
   let wege: number[][] = [], aus = 0;
   const suche = (weg: number[], raus: Set<number>, alle: number[][]): void => { const e = weg[weg.length - 1]!; if (e === 8) { alle.push([...weg]); return; } for (const [i, k] of KA) { const n = i === e ? k : k === e ? i : -1; if (n > e && !raus.has(n) && !weg.includes(n)) suche([...weg, n], raus, alle); } };
   const P = 7.2, setze = (t: number): void => {
@@ -80,7 +80,7 @@ const mikroprozessor: Exponatbau = () => {
   g.add(b.fertig());
   // Das Siliziumplättchen mit seinen Arbeitsbereichen
   const FELD: [string, number, number, number, number][] = [['Adresse', 0.06, 0.06, 0.4, 0.3], ['Befehl', 0.5, 0.06, 0.44, 0.3], ['Rechnen', 0.06, 0.41, 0.52, 0.32], ['Register', 0.62, 0.41, 0.32, 0.53], ['Takt', 0.06, 0.78, 0.52, 0.16]];
-  const chip = schirm(1.14, 1.14, 1100, { rau: 0.35, metall: 0.15 }), male = anzeige(g, 1.75, 1.5, 900, [1.65, 1.25, -0.75], -10), text = aufschrift(g, 4.2, 0.27, [0.1, 0.006, 1.6]), z = zufall(9);
+  const chip = schirm(1.14, 1.14, 1100, { rau: 0.35, metall: 0.15 }), male = anzeige(g, 1.75, 1.5, 900, [1.65, 1.25, -0.75], -10), text = bildtext(g), z = zufall(9);
   chip.mesh.rotation.x = -Math.PI / 2;
   chip.mesh.position.set(X, Y + 0.0685, 0);
   g.add(chip.mesh);
@@ -138,7 +138,7 @@ const lcd: Exponatbau = () => {
   // Moleküle: neun Lagen zu je zwölf Stäbchen
   const ORTE: P2[] = [];
   for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) if (!((i === 0 || i === 3) && (k === 0 || k === 3))) ORTE.push([(i - 1.5) * 0.3, (k - 1.5) * 0.3]);
-  const mol = new THREE.InstancedMesh(kugel(0.1, [0.32, 1.25, 0.32], 20), lack('#8fb8b4', 0.35), N * ORTE.length), pfeil = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.024, 0.024, 1, 12), leuchte('#f0c85a', 0.35), N + 4), spitze = new THREE.InstancedMesh(new THREE.ConeGeometry(0.066, 0.14, 18), leuchte('#f0c85a', 0.35), 2 * (N + 4)), o = new THREE.Object3D(), text = aufschrift(g, 3.6, 0.24, [-0.2, 0.006, 1.05]);
+  const mol = new THREE.InstancedMesh(kugel(0.1, [0.32, 1.25, 0.32], 20), lack('#8fb8b4', 0.35), N * ORTE.length), pfeil = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.024, 0.024, 1, 12), leuchte('#f0c85a', 0.35), N + 4), spitze = new THREE.InstancedMesh(new THREE.ConeGeometry(0.066, 0.14, 18), leuchte('#f0c85a', 0.35), 2 * (N + 4)), o = new THREE.Object3D(), text = bildtext(g);
   mol.castShadow = true;
   g.add(mol, pfeil, spitze);
   const dreh2 = new THREE.Quaternion(), kipp = new THREE.Quaternion(), XA = new THREE.Vector3(1, 0, 0), ZA = new THREE.Vector3(0, 0, 1);
@@ -189,7 +189,7 @@ const mobiltelefon: Exponatbau = () => {
   const wellen = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 60).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#f2e2b0', transparent: true, opacity: 0.6, depthWrite: false })); m.userData.unberuecksichtigt = true; g.add(m); return m; }), strahl = new Faeden(1, 0.008, new THREE.MeshBasicMaterial({ color: '#f2e2b0' }));
   strahl.netz.userData.unberuecksichtigt = true;
   g.add(strahl.netz);
-  const text = aufschrift(g, 4.6, 0.27, [0.1, 0.006, 1.62]);
+  const text = bildtext(g);
   let sieger = 0;
   const male = (zelle: number): void => feld.male((c, B, H) => { c.fillStyle = '#26292b'; c.fillRect(0, 0, B, H); c.fillStyle = '#ff6a4a'; c.textAlign = 'center'; c.textBaseline = 'middle'; schrift(c, H * 0.1, 700); c.fillText(`Zelle ${zelle}`, B / 2, H * 0.09); 'ABC1 2 3 4 5 6 7 8 9 * 0 # '.slice(3).trim().split(' ').forEach((t, i) => { const x = B * (0.2 + (i % 3) * 0.3), y = H * (0.27 + Math.floor(i / 3) * 0.155); c.fillStyle = '#e6e0cf'; c.fillRect(x - B * 0.12, y - H * 0.055, B * 0.24, H * 0.11); c.fillStyle = '#26292b'; schrift(c, H * 0.075, 700); c.fillText(t, x, y + H * 0.004); }); for (let i = 0; i < 3; i++) { c.fillStyle = '#a9a392'; c.fillRect(B * (0.08 + i * 0.3), H * 0.9, B * 0.24, H * 0.06); } });
   const laufe = (t: number): void => wellen.forEach((m, i) => { const u = (t * 0.55 + i / 3) % 1, q = zellen[sieger]!; m.position.set(q.x, 0.7, q.z - 0.1); m.scale.setScalar(0.05 + u * 0.42); m.material.opacity = 0.65 * (1 - u); });
@@ -222,7 +222,7 @@ const gui: Exponatbau = () => {
   // Die Maus: Holzklotz, roter Knopf, zwei Metallräder über Kreuz
   const maus = teil(g, (q) => { q.nimm(kasten(0.62, 0.36, 0.86, 0.02), hz, [0, 0.26, 0]).nimm(zyl(0.075, 0.08, 0.05, 30), nord(), [0.17, 0.46, -0.28]).nimm(zyl(0.13, 0.13, 0.022, 40), stahl(), [0.31, 0.13, 0.05], [0, 0, 90]).nimm(zyl(0.13, 0.13, 0.022, 40), stahl(), [-0.05, 0.13, 0.43], [90, 0, 0]); }), schnur = new Faeden(26, 0.02, schwarz());
   g.add(schnur.netz);
-  const text = aufschrift(g, 4.2, 0.27, [0, 0.006, 1.6]), W: THREE.CatmullRomCurve3 = new THREE.CatmullRomCurve3([[0.52, 0.52], [0.2, 0.26], [0.17, 0.12], [0.46, 0.2], [0.74, 0.5], [0.6, 0.72], [0.82, 0.87]].map(([x, y]) => new THREE.Vector3(x!, y!, 0)));
+  const text = bildtext(g), W: THREE.CatmullRomCurve3 = new THREE.CatmullRomCurve3([[0.52, 0.52], [0.2, 0.26], [0.17, 0.12], [0.46, 0.2], [0.74, 0.5], [0.6, 0.72], [0.82, 0.87]].map(([x, y]) => new THREE.Vector3(x!, y!, 0)));
   const DINGE: { n: string; x: number; y: number; w: number; h: number }[] = [{ n: 'Ordner', x: 0.08, y: 0.06, w: 0.2, h: 0.13 }, { n: 'Papierkorb', x: 0.74, y: 0.8, w: 0.18, h: 0.14 }, { n: 'Fenster', x: 0.34, y: 0.12, w: 0.58, h: 0.3 }, { n: 'Brief', x: 0.1, y: 0.42, w: 0.54, h: 0.4 }];
   const stelle = (s: number): void => {
     const p = W.getPoint(klemme(s, 0, 1)), mx = -1.32 + (p.x - 0.5) * 1.15, mz = 0.36 + (p.y - 0.5) * 1.05, tr = DINGE.find((d) => p.x > d.x && p.x < d.x + d.w && p.y > d.y && p.y < d.y + d.h)?.n;
@@ -258,7 +258,7 @@ const gentechnik: Exponatbau = () => {
   g.add(at.netz, gc.netz);
   // Schnittstelle GAATTC: außen G und C, innen vier A und T
   for (const m of [0, V]) { folge[m] = folge[m + 1] = folge[m + 2] = folge[m + 3] = true; }
-  const masse = (f: string, s: number, seed: number): THREE.Mesh => { const m = new THREE.Mesh(unruhe(kugel(s, [1.1, 0.95, 0.8], 40), 0.07, 5, seed), stoff('glatt', { farbe: f, rau: 0.55, deckkraft: 0.72 })); m.userData.unberuecksichtigt = true; g.add(m); return m; }, schere = masse('#8d9aa0', 0.3, 3), kleber = [masse('#7f9a72', 0.21, 5), masse('#7f9a72', 0.21, 8)], text = aufschrift(g, 3.2, 0.21, [0, 0.006, 0.88]);
+  const masse = (f: string, s: number, seed: number): THREE.Mesh => { const m = new THREE.Mesh(unruhe(kugel(s, [1.1, 0.95, 0.8], 40), 0.07, 5, seed), stoff('glatt', { farbe: f, rau: 0.55, deckkraft: 0.72 })); m.userData.unberuecksichtigt = true; g.add(m); return m; }, schere = masse('#8d9aa0', 0.3, 3), kleber = [masse('#7f9a72', 0.21, 5), masse('#7f9a72', 0.21, 8)], text = bildtext(g);
   const stelle = (s: number): void => {
     const auf = weich((s - 0.12) / 0.3), r = R1 + (R2 - R1) * auf, da = weich((s - 0.42) / 0.36), y0 = Y - (r - R1), weg = (1 - da);
     const ort = (k: number, strang: number, gen: boolean): [V3, V3] => {
@@ -296,7 +296,7 @@ const mrt: Exponatbau = () => {
   g.add(schaft, kopf);
   // Balken vorn zeigen die Stärke des Feldes an jeder Stelle
   const balken = Array.from({ length: 9 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1, 0.07).translate(0, 0.5, 0), lack('#d8a441', 0.4)); m.position.set(X - 0.48 + i * 0.12, 0.3, 0.33); g.add(m); return m; });
-  const male = anzeige(g, 1.95, 1.7, 940, [1.45, 1.34, -0.5], -10), text = aufschrift(g, 4.3, 0.26, [0.1, 0.006, 1.25]);
+  const male = anzeige(g, 1.95, 1.7, 940, [1.45, 1.34, -0.5], -10), text = bildtext(g);
   let G0 = 0.8;
   const setze = (t: number): void => {
     for (let i = 0; i < NP; i++) {
@@ -354,7 +354,7 @@ const pc: Exponatbau = () => {
   const lampe = Array.from({ length: 24 }, (_, i) => { const m = leuchte('#5a1b16', 0), o = new THREE.Mesh(kugel(0.022, [1, 1, 0.7], 14), m); const y = i < 16 ? 0.375 : 0.155, x = i < 16 ? 0.205 + i * 0.05 : 0.605 + (i - 16) * 0.05; o.position.set(X - (B - 0.06) / 2 + x * (B - 0.06), 0.09 + H / 2 + (0.5 - y) * (H - 0.05), T / 2 + 0.036); g.add(o); return m; });
   teil(g, (q) => { for (let i = 0; i < 16; i++) { const hoch = (i * 5) % 3 !== 0; q.nimm(stab([0, 0, 0], [0, hoch ? 0.045 : -0.045, 0.06], 0.011, 10), stahl(), [X - (B - 0.06) / 2 + (0.205 + i * 0.05) * (B - 0.06), 0.09 + H / 2 + (0.5 - 0.6) * (H - 0.05), T / 2 + 0.034]); } });
   const karten = Array.from({ length: 4 }, (_, i) => teil(g, (q) => { q.nimm(kasten(0.025, 0.66, 1.25, 0.004), lack(['#3d6a4a', '#3a5f78', '#3d6a4a', '#7a5a34'][i]!, 0.45), [0, 0.33, 0]).nimm(kasten(0.028, 0.05, 1.05, 0.002), gold(), [0, -0.01, 0]); const nk = [3, 4, 4, 3][i]!; for (let r = 0; r < 3; r++) for (let k = 0; k < nk; k++) if (!(i === 0 && r === 1)) q.nimm(kasten(0.045, 0.075, i === 0 ? 0.2 : 0.17, 0.004), schwarz(), [-0.03, 0.16 + r * 0.19, -0.45 + (k * 0.9) / (nk - 1)]); if (i === 0) q.nimm(kasten(0.05, 0.13, 0.52, 0.004), lack('#d9d6cc', 0.6), [-0.032, 0.35, 0]); }, [X - 0.95 + i * 0.35, 0.2, -0.1]));
-  const text = aufschrift(g, 4.7, 0.27, [0.15, 0.006, 1.65]), LAGE = ['Nur der Prozessor steckt: Eingabe über Schalter', 'Speicher für 256 Zeichen, Antworten mit Lämpchen', 'Speicher für 4096 Zeichen: Eine Sprache passt hinein', 'Der Anschluss steckt: Tastatur und Schirm arbeiten mit'];
+  const text = bildtext(g), LAGE = ['Nur der Prozessor steckt: Eingabe über Schalter', 'Speicher für 256 Zeichen, Antworten mit Lämpchen', 'Speicher für 4096 Zeichen: Eine Sprache passt hinein', 'Der Anschluss steckt: Tastatur und Schirm arbeiten mit'];
   let k = 1, zuletzt = -1;
   const laufe = (t: number): void => {
     const n = Math.floor(t * 5);
@@ -383,7 +383,7 @@ const publicKey: Exponatbau = () => {
   const brief = schirm(0.62, 0.42, 420, { grund: PAPIER, rau: 0.9 }), schluessel = teil(g, (q) => { q.nimm(ring(0.12, 0.028, 34, 12), stahl(), [0, 0, 0.42], [0, 0, 0]).nimm(stab([0, 0, 0.3], [0, 0, -0.12], 0.024, 12), stahl()).nimm(kasten(0.022, 0.09, 0.05, 0.004), stahl(), [0, -0.05, -0.08]).nimm(kasten(0.022, 0.07, 0.04, 0.004), stahl(), [0, -0.04, 0.0]); });
   g.add(brief.mesh);
   brief.male((c, w, h) => { c.fillStyle = PAPIER; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(42,34,25,.35)'; c.lineWidth = 4; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = TINTE; c.textAlign = 'center'; c.textBaseline = 'middle'; schrift(c, h * 0.62, 700); c.fillText('72', w / 2, h * 0.54); });
-  const male = anzeige(g, 2.0, 1.62, 1000, [1.4, 1.3, -0.4], -9), text = aufschrift(g, 4.5, 0.27, [0.1, 0.006, 1.5]);
+  const male = anzeige(g, 2.0, 1.62, 1000, [1.4, 1.3, -0.4], -9), text = bildtext(g);
   // Echte Rechnung mit winzigen Zahlen: n = 61 · 53, e = 17, d = 2753
   const hoch = (a: number, e: number, n: number): number => { let r = 1, x = a % n; while (e) { if (e & 1) r = (r * x) % n; x = (x * x) % n; e >>= 1; } return r; }, N = 61 * 53, E = 17, D = 2753, M = 72, C = hoch(M, E, N), zurueck = hoch(C, D, N);
   const SAGE = ['Anna verteilt offene Schlösser und behält den Schlüssel', 'Ben legt seine Zahl hinein und drückt das Schloss zu', 'Jeder sieht die Kiste, auch Ben bekommt sie nicht mehr auf', 'Annas Schlüssel ist der einzige, der passt'];
@@ -426,7 +426,7 @@ const lithiumIonen: Exponatbau = () => {
   b.nimm(dreh(kurve([[0.07, 0], [0.1, 0.06], [0.2, 0.25], [0.15, 0.42], [0, 0.48]], 24), 34), gl, [0, 2.27, 0]);
   li.position.set(0, 2.5, 0.4);
   g.add(b.fertig(), li);
-  const ionen = new Schwarm(g, NI, 0.062, lack('#8fc46a', 0.35), [0, 1, 0]), el = new Schwarm(g, 14, 0.036, lack('#f2f4f2', 0.3), [0, 2, 0]), z = zufall(17), text = aufschrift(g, 4.3, 0.26, [0, 0.006, 1.2]);
+  const ionen = new Schwarm(g, NI, 0.062, lack('#8fc46a', 0.35), [0, 1, 0]), el = new Schwarm(g, 14, 0.036, lack('#f2f4f2', 0.3), [0, 2, 0]), z = zufall(17), text = bildtext(g);
   // Fachböden: jedes Ion hat links und rechts einen festen Platz
   const platz = Array.from({ length: NI }, (_, i) => { const f = i % 4, s = Math.floor(i / 4), y = (yb(f) + yb(f + 1)) / 2; return { l: [-1.45 + s * 0.15, y, -0.3 + ((i * 7) % 5) * 0.15] as V3, r: [1.45 - s * 0.15, (yb((f + 1) % 4) + yb(((f + 1) % 4) + 1)) / 2, -0.3 + ((i * 3) % 5) * 0.15] as V3, p: z() * 6 }; });
   let ladung = 0.75, laden = false, sagt = '', eF = 0;
@@ -462,7 +462,7 @@ const druck3d: Exponatbau = () => {
   const werk = new THREE.Group(), mat = stoff('glatt', { farbe: '#e8c48a', rau: 0.3 }), lagen = Array.from({ length: N }, (_, i) => { const u = (i + 0.5) / N, ra = aussen(u), ri = Math.min(innen(u), ra - 0.04), m = new THREE.Mesh(ri > 0.01 ? new THREE.LatheGeometry([[ri, 0], [ra, 0], [ra + 0.004, D / 2], [ra, D * 0.92], [ri, D * 0.92], [ri, 0]].map(([x, y]) => new THREE.Vector2(x, y)), 60) : zyl(ra, ra, D * 0.92, 60, 0.002).translate(0, D * 0.46, 0), mat); m.position.y = i * D; m.castShadow = m.receiveShadow = true; werk.add(m); return m; });
   g.add(werk);
   teil(werk, (q) => { q.nimm(extr(rundeck(1.25, 1.25, 0.04), 0.03, { loecher: Array.from({ length: 36 }, (_, i) => kreis(0.045, 12, -0.5 + (i % 6) * 0.2, -0.5 + Math.floor(i / 6) * 0.2)) }), st, [0, -0.016, 0], [-90, 0, 0]).nimm(kasten(0.4, 0.03, 0.08, 0.004), st, [0.8, -0.016, -0.6]).nimm(kasten(0.06, 0.03, 0.2, 0.004), st, [0.98, -0.016, -0.68]); });
-  const strahl = new Faeden(2, 0.011, new THREE.MeshBasicMaterial({ color: '#c9b8ff' })), punkt = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshBasicMaterial({ color: '#efe8ff' })), licht = new THREE.PointLight('#a48cff', 0.5, 0.9, 2), text = aufschrift(g, 4.2, 0.27, [0, 0.006, 1.5]);
+  const strahl = new Faeden(2, 0.011, new THREE.MeshBasicMaterial({ color: '#c9b8ff' })), punkt = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshBasicMaterial({ color: '#efe8ff' })), licht = new THREE.PointLight('#a48cff', 0.5, 0.9, 2), text = bildtext(g);
   strahl.netz.userData.unberuecksichtigt = true;
   g.add(strahl.netz, punkt, licht);
   let k = 30;
@@ -498,7 +498,7 @@ const flash: Exponatbau = () => {
   schild.mesh.position.set(X + 0.64, yk + 0.38, 0); bit.mesh.position.set(LX + 0.05, 1.75, -0.2);
   g.add(schild.mesh, bit.mesh);
   teil(g, (q) => void q.nimm(stab([LX + 0.05, 0.1, -0.22], [LX + 0.05, 1.95, -0.22], 0.016, 10), m));
-  const NI = 24, NW = 36, NK = 22, el = new Schwarm(g, NI + NW + NK, 0.03, lack('#f2f4f2', 0.3), [X, 1, 0]), z = zufall(23), insel = Array.from({ length: NI }, (_, i) => [X - 0.42 + (i % 8) * 0.12, yi - 0.07 + Math.floor(i / 8) * 0.07, 0.42 - Math.floor(i / 8) * 0.05 - z() * 0.03] as V3), wol = Array.from({ length: NW }, (_, i) => ({ x: (i % 2 ? 1 : -1) * zwischen(z, 0.62, 1.08), y: -zwischen(z, 0.05, 0.24), q: zwischen(z, -0.44, 0.46), p: z() * 6 })), text = aufschrift(g, 4.3, 0.26, [0.2, 0.006, 1.15]);
+  const NI = 24, NW = 36, NK = 22, el = new Schwarm(g, NI + NW + NK, 0.03, lack('#f2f4f2', 0.3), [X, 1, 0]), z = zufall(23), insel = Array.from({ length: NI }, (_, i) => [X - 0.42 + (i % 8) * 0.12, yi - 0.07 + Math.floor(i / 8) * 0.07, 0.42 - Math.floor(i / 8) * 0.05 - z() * 0.03] as V3), wol = Array.from({ length: NW }, (_, i) => ({ x: (i % 2 ? 1 : -1) * zwischen(z, 0.62, 1.08), y: -zwischen(z, 0.05, 0.24), q: zwischen(z, -0.44, 0.46), p: z() * 6 })), text = bildtext(g);
   let q = 1, V = 0;
   const setze = (t: number): void => {
     const voll = Math.round(q * NI);
@@ -556,7 +556,7 @@ const www: Exponatbau = () => {
   });
   const faden = (i: number, k: number): THREE.CatmullRomCurve3 => { const a = new THREE.Vector3(...S[i]!.p), e = new THREE.Vector3(...S[k]!.p), m = a.clone().lerp(e, 0.5); m.z += 0.34; m.y += 0.12; a.z += 0.05; a.y -= 0.22; e.z += 0.05; e.y += 0.28; return new THREE.CatmullRomCurve3([a, m, e]); }, WEGE = [0, 1, 2, 3].map((i) => faden(i, i + 1));
   teil(g, (w) => { for (const k of WEGE) w.nimm(rohr(k.getPoints(24).map((v): V3 => [v.x, v.y, v.z]), 0.008, { seg: 7 }), lack('#a8321f', 0.5)); for (const [i, k] of QUER) w.nimm(rohr(faden(i, k).getPoints(24).map((v): V3 => [v.x, v.y - 0.06, v.z - 0.1]), 0.006, { seg: 6 }), lack('#97a29f', 0.6)); });
-  const perle = new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), lack('#e0b04a', 0.3)), text = aufschrift(g, 4.2, 0.28, [0.1, 0.006, 1.2]);
+  const perle = new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), lack('#e0b04a', 0.3)), text = bildtext(g);
   g.add(perle);
   let k = 2;
   const laufe = (t: number): void => { const w = WEGE[Math.max(0, k - 1)]!, u = weich(((t * 0.55) % 1.5) / 1); perle.visible = k > 0; perle.position.copy(w.getPointAt(u)); };
@@ -599,7 +599,7 @@ const mems: Exponatbau = () => {
   schirmT.mesh.position.z = 0.0365;
   tel.add(schirmT.mesh);
   g.add(tel);
-  const text = aufschrift(g, 4.3, 0.26, [0.1, 0.006, 1.4]);
+  const text = bildtext(g);
   const stelle = (s: number): void => {
     const w = (s - 0.5) * 2 * 50, r = -w * GRAD, a = Math.sin(w * GRAD), dx = 0.05 * (a / Math.sin(50 * GRAD));
     chip.rotation.z = tel.rotation.z = r;
@@ -639,7 +639,7 @@ const blaueLed: Exponatbau = () => {
   const wuerfel = leuchte('#ffffff', 0.6), chip = new THREE.Mesh(kasten(0.13, 0.08, 0.13, 0.004), wuerfel), licht = new THREE.PointLight('#ffffff', 2, 4, 2), stoffG = new THREE.Mesh(zyl(0.17, 0.27, 0.15, 40), new THREE.MeshStandardMaterial({ color: '#f0d23a', emissive: '#f0d23a', emissiveIntensity: 0.25, transparent: true, opacity: 0.75 })), hof = new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 28), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.2, depthWrite: false }));
   chip.position.set(X - 0.18, Y + 0.86, 0); stoffG.position.set(X - 0.18, Y + 0.9, 0); licht.position.set(X - 0.1, Y + 1.15, 0.5); hof.position.set(X - 0.14, Y + 1.0, 0);
   g.add(chip, stoffG, licht, hof);
-  const male = anzeige(g, 2.2, 1.62, 1040, [1.35, 1.3, -0.35], -8), text = aufschrift(g, 4.3, 0.27, [0.1, 0.006, 1.35]);
+  const male = anzeige(g, 2.2, 1.62, 1040, [1.35, 1.3, -0.35], -8), text = bildtext(g);
   let E = 2.76, weiss = false, zuletzt = -1;
   const zeichne = (t: number): void => {
     const n = Math.floor(t * 14);
@@ -683,7 +683,7 @@ const wlan: Exponatbau = () => {
   const ND = 44, NEC = 62, punkte = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 14, 10), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4, emissive: '#ffffff', emissiveIntensity: 0.12 }), ND + NEC), o = new THREE.Object3D(), f1 = new THREE.Color('#f0c85a'), f2 = new THREE.Color('#3f6f86'), v = (p: V3): THREE.Vector3 => new THREE.Vector3(...p), dDir = v(R).distanceTo(v(L)), dA = v(R).distanceTo(v(W)), dEcho = dA + v(W).distanceTo(v(L));
   punkte.userData.unberuecksichtigt = true;
   g.add(punkte);
-  const male = anzeige(g, 2.2, 1.65, 1040, [1.6, 1.3, -0.45], -9), text = aufschrift(g, 4.6, 0.27, [0.15, 0.006, 1.5]), KAN = [1, 2, 4, 8, 16], ECHO = 1.4, z = zufall(77), bits = Array.from({ length: 16 }, () => z() < 0.5 ? 0 : 1);
+  const male = anzeige(g, 2.2, 1.65, 1040, [1.6, 1.3, -0.45], -9), text = bildtext(g), KAN = [1, 2, 4, 8, 16], ECHO = 1.4, z = zufall(77), bits = Array.from({ length: 16 }, () => z() < 0.5 ? 0 : 1);
   let n = 1;
   const setze = (t: number): void => {
     // Ein Zeichen dauert bei n Kanälen n-mal so lange; unterwegs ist es entsprechend länger
@@ -718,7 +718,7 @@ const suchmaschine: Exponatbau = () => {
   }
   g.add(b.fertig());
   const farbe = [lack('#d8a441', 0.4), lack('#8f7a4c', 0.5)], saeulen = ORT.map(([x, z]) => { const m = new THREE.Mesh(zyl(0.2, 0.2, 1, 44, 0.002).translate(0, 0.5, 0), farbe[1]); m.position.set(x, 0.1, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; }), deckel = ORT.map(([x, z], i) => { const f = schirm(0.36, 0.36, 160, { durchsichtig: true }); f.mesh.rotation.x = -Math.PI / 2; f.mesh.position.set(x, 1, z); g.add(f.mesh); f.male((c, B) => { c.clearRect(0, 0, B, B); c.fillStyle = '#1b2025'; c.textAlign = 'center'; c.textBaseline = 'middle'; schrift(c, B * 0.8, 700); c.fillText(NAMEN[i]!, B / 2, B * 0.54); }); return f.mesh; }), werte = ORT.map(() => { const f = schirm(0.62, 0.22, 240, { durchsichtig: true }); g.add(f.mesh); return f; });
-  const kugelM = new THREE.Mesh(new THREE.SphereGeometry(0.085, 30, 20), lack('#c43a24', 0.3)), text = aufschrift(g, 4.7, 0.27, [0, 0.006, 1.72]);
+  const kugelM = new THREE.Mesh(new THREE.SphereGeometry(0.085, 30, 20), lack('#c43a24', 0.3)), text = bildtext(g);
   kugelM.castShadow = true;
   g.add(kugelM);
   const RUNDE: number[][] = [Array.from({ length: 8 }, () => 1 / 8)];
@@ -740,7 +740,7 @@ const suchmaschine: Exponatbau = () => {
 };
 
 const wikipedia: Exponatbau = () => {
-  const g = new THREE.Group(), male = anzeige(g, 2.3, 1.95, 1150, [0.75, 1.45, -0.2], -4), N = 6, text = aufschrift(g, 4.2, 0.27, [0, 0.006, 1.25]);
+  const g = new THREE.Group(), male = anzeige(g, 2.3, 1.95, 1150, [0.75, 1.45, -0.2], -4), N = 6, text = bildtext(g);
   // Seiteninhalt je Fassung: 0 Stummel, 1 mehr Text, 2 Bild, 3 Unsinn, 4 zurückgesetzt, 5 Belege
   const seite = (c: CanvasRenderingContext2D, B: number, H: number, v: number): void => {
     const w = v === 4 ? 2 : v, zl = (y: number, b: number, x = 0.06): void => { c.fillStyle = 'rgba(42,34,25,.42)'; c.fillRect(B * x, H * y, B * b, H * 0.017); };
@@ -781,7 +781,7 @@ const artemisinin: Exponatbau = () => {
   mol.position.set(...C); mol.rotation.set(-0.35, -0.55, 0.1);
   mol.add(bindung.netz, bruecke.netz);
   g.add(mol);
-  const eisen = new THREE.Mesh(new THREE.SphereGeometry(0.17, 36, 24), stoff('glatt', { farbe: '#9a5a34', rau: 0.3, metall: 0.45 })), funken = new Schwarm(mol, 22, 0.022, leuchte('#ffc46a', 0.6), [0, 0, 0]), text = aufschrift(g, 4.2, 0.26, [0, 0.006, 1.25]), M = new THREE.Vector3(...([0, 1, 2].map((k) => ((ATOME[16]![(k + 1) as 1 | 2 | 3] + ATOME[17]![(k + 1) as 1 | 2 | 3]) / 2) * S) as V3)), HER = new THREE.Vector3(0.25, -0.4, 1).normalize();
+  const eisen = new THREE.Mesh(new THREE.SphereGeometry(0.17, 36, 24), stoff('glatt', { farbe: '#9a5a34', rau: 0.3, metall: 0.45 })), funken = new Schwarm(mol, 22, 0.022, leuchte('#ffc46a', 0.6), [0, 0, 0]), text = bildtext(g), M = new THREE.Vector3(...([0, 1, 2].map((k) => ((ATOME[16]![(k + 1) as 1 | 2 | 3] + ATOME[17]![(k + 1) as 1 | 2 | 3]) / 2) * S) as V3)), HER = new THREE.Vector3(0.25, -0.4, 1).normalize();
   eisen.castShadow = true;
   mol.add(eisen);
   let br = 0;
@@ -797,7 +797,7 @@ const artemisinin: Exponatbau = () => {
     laufe(1);
   };
   stelle(0.3);
-  return { gruppe: g, blick: [0.02, 0.16, 1], laeuft: true, takt: (_d, t) => (laufe(t), true), regler: { name: 'Eisen nähert sich', wert: 0.3, stelle }, hinweis: 'Links ein Zweig des Einjährigen Beifußes, rechts das Molekül aus ihm, rund 300-millionenfach vergrößert. Rot ist Sauerstoff, dunkel Kohlenstoff, weiß Wasserstoff, braun das Eisen.' };
+  return { gruppe: g, blick: [0.02, 0.16, 1], laeuft: true, takt: (_d, t) => (laufe(t), true), regler: { name: 'Eisen nähert sich', wert: 0.3, stelle }, hinweis: 'Links ein Zweig des Einjährigen Beifußes, rechts das Molekül aus ihm. In Wirklichkeit ist es etwa einen Millionstel Millimeter groß. Rot ist Sauerstoff, dunkel Kohlenstoff, weiß Wasserstoff, braun das Eisen.' };
 };
 /** Messingstab mit Holzfuß, der ein schwebendes Modell trägt */
 function staenderF(b: Bau, x: number, z: number, h: number): void { b.nimm(zyl(0.42, 0.45, 0.06, 50), dunkelholz(), [x, 0.03, z]).nimm(stab([x, 0.05, z], [x, h, z], 0.022, 12), messing()); }
