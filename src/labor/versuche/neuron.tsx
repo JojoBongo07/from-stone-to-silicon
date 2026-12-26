@@ -270,7 +270,7 @@ export default function Neuron() {
           {!mitte && <Messwert name="Korrekturen" wert={zahl(stand.rucke)} />}
         </Messwerte>
         {mitte > 0 && stand.kurve.length > 1 && (
-          <Kurve label="Falsch zugeordnete Beispiele im Lauf der Runden" reihen={[{ p: stand.kurve }]} x={[0, kurveX]} y={[0, Math.max(20, ...stand.kurve.map((p) => p[1]))]} xName="Runden" yName="falsch zugeordnet" xMarken={[[0, '0'], [Math.round(kurveX / 2), zahl(Math.round(kurveX / 2))]]} yMarken={[[0, '0'], [10, '10'], [20, '20']]} punkt={stand.kurve[stand.kurve.length - 1]} />
+          <Kurve label="Falsch zugeordnete Beispiele im Lauf der Runden" reihen={[{ p: stand.kurve }]} x={[0, kurveX]} y={[0, 1.18 * Math.max(20, ...stand.kurve.map((p) => p[1]))]} xName="Runden" yName="falsch zugeordnet" xMarken={[[0, '0'], [Math.round(kurveX / 2), zahl(Math.round(kurveX / 2))]]} yMarken={[[0, '0'], [10, '10'], [20, '20']]} punkt={stand.kurve[stand.kurve.length - 1]} />
         )}
         <Gruppe titel="Eigene Beispiele">
           <Segmente label="Neues Beispiel" wert={art} optionen={[{ wert: 'kreis', name: 'Kreis' }, { wert: 'quadrat', name: 'Quadrat' }]} onWahl={setArt} />

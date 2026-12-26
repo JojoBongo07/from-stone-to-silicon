@@ -110,12 +110,13 @@ export default function Fluegel() {
     [loese],
   );
 
+  const hinterkante = bild.umriss[0]![0];
   const male = useCallback<Male>(
     (c, b, h, dt, t) => {
       const r = rennen.current, f = flug.current;
       if (r && !r.fertig) {
         r.uhr += ruhe ? 99 : dt * 1.5;
-        if (r.uhr > beginn(r) + Math.max(r.zeitOben, r.zeitUnten) + 0.25) {
+        if (r.uhr > Math.max(ankunft(r.oben, hinterkante), ankunft(r.unten, hinterkante)) - beginn(r) + 0.3) {
           r.fertig = true;
           queueMicrotask(() => ziel(r));
         }
@@ -130,7 +131,7 @@ export default function Fluegel() {
       f.weg += dt * (tempo / geraet.tempo[1]);
       zeichne(c, b, h, t, { geraet, winkel, riss, bild, k, pfeile, farbe, rennen: r, flug: f });
     },
-    [bild, farbe, geraet, k, pfeile, riss, ruhe, tempo, winkel, ziel],
+    [bild, farbe, geraet, hinterkante, k, pfeile, riss, ruhe, tempo, winkel, ziel],
   );
   const zeiger = (z: Zeiger): void => {
     if (z.art === 'ab') griff.current = { y: z.y, w: winkel };
@@ -221,6 +222,8 @@ interface Lage {
 }
 /** Zeitpunkt, zu dem beide Pakete kurz vor dem Flügel stehen */
 const beginn = (r: Rennen): number => r.oben.t[r.oben.p.findIndex((q) => q[0] > -3.4)]!;
+/** Zeitpunkt, zu dem ein Paket knapp hinter der Hinterkante ankommt */
+const ankunft = (l: Stromlinie, hinten: number): number => l.t[l.p.findIndex((q) => q[0] >= hinten + 0.12)]!;
 const amOrt = (l: Stromlinie, t: number): Punkt => {
   const i = klemme(t / (l.t[1]! - l.t[0]!), 0, l.p.length - 1.001), a = l.p[Math.floor(i)]!, b = l.p[Math.floor(i) + 1]!, q = i % 1;
   return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q];
@@ -307,7 +310,7 @@ function zeichne(c: CanvasRenderingContext2D, b: number, h: number, t: number, l
     const z = beginn(r) + r.uhr, hinten = l.bild.umriss[0]![0];
     for (const [f, n] of [[r.oben, 'oben'], [r.unten, 'unten']] as const) {
       // Am Ziel stehen bleiben: Wer zuerst da ist, wartet
-      const halt = f.t[f.p.findIndex((q) => q[0] >= hinten + 0.12)]!, p = amOrt(f, Math.min(z, halt));
+      const halt = ankunft(f, hinten), p = amOrt(f, Math.min(z, halt));
       const y = Y(p) + (n === 'oben' ? -7 : 7);
       scheibe(c, X(p), y, eng ? 6 : 8, n === 'oben' ? l.farbe : TISCH.kreide, TISCH.grund, 2);
       if (z >= halt) schreib(c, n === 'oben' ? 'oben am Ziel' : 'unten erst jetzt', X(p) + 14, y + (n === 'oben' ? -3 : 5), { g, grund: 'rgba(27,32,37,.85)', fett: 560 });

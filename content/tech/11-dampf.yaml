@@ -963,7 +963,7 @@
     - { von: batterie, typ: technisch, text: "Strom für jede Station." }
     - { von: alphabet, typ: technisch, text: "Wenige Buchstaben lassen sich leicht codieren." }
     - { von: lokomotive, typ: historisch, text: "Züge brauchten Nachrichten, die schneller sind als sie." }
-  quellen: [bowers-2001, standage-1998, morus-1998]
+  quellen: [bowers-2001, standage-1998, morus-1998, eb-1911-telegraph]
   labor: telegraf
 
 - id: narkose

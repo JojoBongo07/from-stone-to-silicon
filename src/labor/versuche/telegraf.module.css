@@ -1,0 +1,37 @@
+.taste {
+  flex: 1 1 9rem;
+  min-height: 3.5rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.taste[data-unten='true'] {
+  translate: 0 2px;
+  background: var(--fg-2);
+}
+.frage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--a2);
+}
+.frage label {
+  flex: 1 1 9rem;
+  display: grid;
+  gap: var(--a1);
+  color: var(--fg-2);
+  font-size: var(--g0);
+}
+.frage input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--a3);
+  border: 1px solid var(--linie);
+  border-radius: 0;
+  background: var(--feld);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--g2);
+  font-weight: 560;
+  letter-spacing: 0.04em;
+}

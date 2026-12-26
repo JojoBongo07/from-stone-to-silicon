@@ -240,7 +240,7 @@
     - { von: telegraf, typ: technisch, text: "Dieselben Zeichen, viertausend Kilometer weiter." }
     - { von: dampfschiff, typ: technisch, text: "Nur ein Dampfer hält beim Verlegen Kurs und Tempo." }
     - { von: kautschuk, typ: plausibel, text: "Guttapercha ist ein naher Verwandter des Kautschuks." }
-  quellen: [headrick-1991, standage-1998]
+  quellen: [headrick-1991, standage-1998, hunt-2021, thomson-1855, russell-1865]
   labor: telegraf
 
 - id: periodensystem

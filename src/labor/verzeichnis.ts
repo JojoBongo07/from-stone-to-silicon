@@ -312,6 +312,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['hand', 'hebel', 'weit', 'flach', 'pfeil'],
     laden: () => import('./versuche/bogen.tsx'),
   },
+  {
+    id: 'telegraf',
+    titel: 'Punkt, Strich, Ozean',
+    frage: 'Wie kommt ein Buchstabe durch 3400 Kilometer Kabel?',
+    gruppe: 'strom',
+    epoche: 'strom',
+    tech: ['telegraf', 'seekabel'],
+    aufgaben: ['taste', 'lesen', 'weit', 'spiegel', 'quadrat'],
+    laden: () => import('./versuche/telegraf.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);
