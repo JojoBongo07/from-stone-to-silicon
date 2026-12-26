@@ -537,6 +537,7 @@
     - { von: brunnen, typ: technisch, text: "Aus dem gegrabenen Brunnen wird ein gebohrter." }
     - { von: gusseisen, typ: technisch, text: "Schwere Meißel und große Siedepfannen aus Eisen." }
     - { von: schnur, typ: technisch, text: "Am Bambusseil hängt das ganze Bohrgewicht." }
+    - { von: salz, typ: technisch, text: "Gesucht wurde Sole für die Siedepfannen." }
   quellen: [flad-2011, deng-2011, temple-1986]
 
 - id: kodex
@@ -729,3 +730,104 @@
     - { von: pferd, typ: historisch, text: "Geritten wurde lange vorher." }
     - { von: eisen, typ: technisch, text: "Geschmiedete Bügel halten auch einen gepanzerten Reiter." }
   quellen: [dien-2017, white-1962]
+
+- id: zucker
+  epoche: antike
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: -300
+  bis: 350
+  genauigkeit: spanne
+  umstritten: true
+  name: Zucker
+  auch: [Rohrzucker, Rübenzucker, Saccharose, Kandis, Zuckerhut, Zuckerrohr, Zuckerrübe]
+  kurz: Der Saft eines Grases wird zu Kristallen, die nie verderben. Kaum ein Genuss hat so viel Leid gekostet.
+  personen:
+    - { name: Andreas Sigismund Marggraf, leben: "1709–1782", rolle: "wies 1747 Zucker in Rüben nach" }
+    - { name: Franz Carl Achard, leben: "1753–1821", rolle: "gründete die erste Fabrik für Rübenzucker" }
+    - { name: Norbert Rillieux, leben: "1806–1894", rolle: "erfand die mehrstufige Verdampfung" }
+  materialien: [Zuckerrohr, Zuckerrübe, Kalk, Ton, Brennholz]
+  problem: >-
+    Süßes gab es als Honig und Obst, knapp und an die Jahreszeit gebunden. Zuckerrohr ist süß, aber nicht zu lagern.
+    Sein Saft beginnt innerhalb eines Tages zu gären.
+  funktion: >-
+    Rund ein Siebtel des Rohrs ist Zucker. Kocht man den Saft ein, wird er übersättigt. Beim Abkühlen ordnet sich die
+    Saccharose zu Kristallen, alles andere bleibt als dunkle Melasse flüssig und kann ablaufen. Wo kaum Wasser ist, wächst
+    auch kein Keim.
+  herstellung: >-
+    Das Rohr muss frisch in die Mühle. Den Saft klärt man mit Kalk, kocht ihn ein und gießt ihn in Tonkegel mit einem Loch
+    an der Spitze. Obenauf kommt nasser Ton, dessen Wasser langsam durchsickert und die Melasse auswäscht. Heraus kommt
+    der Zuckerhut, am breiten Ende weiß, an der Spitze noch braun.
+  wirkung: >-
+    In Europa war Zucker zuerst Arznei und Luxus. Zur Massenware machten ihn die Plantagen Brasiliens und der Karibik. Dort
+    arbeiteten Menschen, die man aus Afrika verschleppt und versklavt hatte: Von allen, die die Überfahrt überlebten, kamen
+    rund 60 bis 70 Prozent auf Zuckerplantagen, und viele überlebten die ersten Jahre nicht. In Großbritannien stieg der
+    Verbrauch je Kopf von knapp zwei Kilogramm im Jahr 1704 auf über vierzig um 1900.
+  besonders: >-
+    Norbert Rillieux aus New Orleans, Sohn einer Frau, die selbst versklavt gewesen war, ließ den Dampf aus einem Kessel den
+    nächsten heizen. Das spart so viel Brennstoff, dass man Zucker, Kondensmilch und Leim bis heute so eindampft.
+  debatte: >-
+    Wann zum ersten Mal feste Kristalle gelangen, ist unklar. Das Arthashastra, ein indisches Staatslehrbuch, nennt schon
+    mehrere Zuckersorten. Seine Datierung schwankt aber um Jahrhunderte. Sicher ist, dass Zuckerrohr spätestens in der
+    Gupta-Zeit in der Gangesebene für den Markt angebaut wurde.
+  stationen:
+    - { jahr: -4000, art: entdeckung, ort: "Neuguinea", region: ozeanien, lat: -6.0, lon: 144.0, umstritten: true, text: "Zuckerrohr wird Kulturpflanze. Man kaut es frisch." }
+    - { jahr: 350, art: erfindung, ort: "Gangesebene, Indien", region: suedasien, lat: 25.6, lon: 85.1, text: "Aus Saft werden haltbare Kristalle, auf Sanskrit khanda. Daher kommt das Wort Kandis." }
+    - { jahr: 645, art: verbreitung, ort: "Chang'an, China", region: ostasien, lat: 34.34, lon: 108.94, text: "Gesandte Kaiser Taizongs bringen das Verfahren aus Indien mit." }
+    - { jahr: 1100, art: weiterentwicklung, ort: "Jordantal bei Jericho", region: westasien, lat: 31.87, lon: 35.43, text: "Bewässerte Felder, Wassermühlen und Siedereien machen die Levante zum Zuckerland." }
+    - { jahr: 1650, art: skalierung, ort: "Barbados", region: mesoamerika, lat: 13.18, lon: -59.55, text: "Eine Insel wird zur Zuckerfabrik, betrieben mit der Arbeit versklavter Menschen." }
+    - { jahr: 1801, art: erfindung, ort: "Cunern, Schlesien", region: europa, lat: 51.36, lon: 16.6, text: "Achards Fabrik gewinnt Zucker aus Rüben." }
+    - { jahr: 1843, art: weiterentwicklung, ort: "New Orleans, USA", region: nordamerika, lat: 29.95, lon: -90.07, text: "Rillieux' Verdampfer nutzt dieselbe Wärme mehrmals." }
+  links:
+    - { von: kuk, typ: historisch, text: "Zuckerrohr stammt aus Neuguinea." }
+    - { von: salz, typ: parallel, text: "Auch Sole wird eingekocht, bis Kristalle bleiben." }
+    - { von: keramik, typ: technisch, text: "Kegel aus Ton trennen Kristalle und Melasse." }
+    - { von: bewaesserung, typ: historisch, text: "Am Mittelmeer wächst Zuckerrohr nur, wenn man es das ganze Jahr wässert." }
+  quellen: [galloway-1989, mintz-1985, tadman-2000, denham-2011, nihf-rillieux]
+
+- id: kummet
+  epoche: antike
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 2
+  jahr: 480
+  genauigkeit: circa
+  umstritten: true
+  name: Kummet
+  auch: [Pferdegeschirr, Kumt, Zugpferd, Joch]
+  kurz: Ein gepolsterter Ring auf den Schultern. Mit ihm stemmt sich das Pferd mit ganzem Gewicht in die Last.
+  materialien: [Leder, Stroh, Holz, Eisen]
+  problem: >-
+    Das Joch des Ochsen liegt vor seinem hohen Widerrist und kann nicht verrutschen. Ein Pferd ist anders gebaut. Sein
+    Hals steigt steil an, und ein Riemen rutscht unter schwerem Zug nach oben, gegen die Luftröhre.
+  funktion: >-
+    Das Kummet liegt auf den Muskeln vor den Schulterblättern. Zwei Hölzer an seinen Seiten halten die Zugstränge und
+    leiten die Kraft tief an der Schulter ein. So verteilt sich die Last auf eine große, weiche Fläche, und der Atem bleibt
+    frei. Genau genommen zieht das Pferd nicht, es schiebt.
+  herstellung: >-
+    Ein Schlauch aus Leder wird mit Stroh ausgestopft und zum Oval geformt. Er muss zu Hals und Schulter des einzelnen
+    Tieres passen. Ist er zu weit, scheuert er Wunden, ist er zu eng, drückt er die Luft ab.
+  wirkung: >-
+    Pferde sind schneller als Ochsen und halten länger durch. In England zogen sie ab dem 12. Jahrhundert immer öfter
+    Karren, Eggen und schließlich Pflüge. Ochsen blieben trotzdem jahrhundertelang im Dienst: Sie fressen Gras statt Hafer,
+    und am Ende isst man sie.
+  besonders: >-
+    1910 spannte der französische Offizier Lefebvre des Noëttes Pferde in ein nachgebautes antikes Geschirr. Es würgte sie,
+    und er schloss, die Antike habe Pferde nie richtig nutzen können. Sein Nachbau hatte jedoch zwei verschiedene Geschirre
+    zu einem vermischt, das es nie gab.
+  debatte: >-
+    Lange hieß es, das Kummet habe die Landwirtschaft des Mittelalters umgewälzt. Heute sieht man es nüchterner: Auch
+    römische Geschirre zogen ordentliche Lasten, und der Wechsel vom Ochsen zum Pferd dauerte Jahrhunderte. Ob das älteste
+    Bild in Dunhuang wirklich ein Kummet zeigt oder noch ein Joch mit Polster, ist umstritten.
+  stationen:
+    - { jahr: 480, art: erfindung, ort: "Mogao-Grotten, Dunhuang, China", region: ostasien, lat: 40.04, lon: 94.8, umstritten: true, text: "Ein Wandbild zeigt das wohl älteste Kummet." }
+    - { jahr: 800, art: verbreitung, ort: "Fränkisches Reich", region: europa, lat: 49.75, lon: 6.64, umstritten: true, text: "Eine Handschrift, heute in Trier, zeigt Wagenpferde mit Kummet." }
+    - { jahr: 851, art: weiterentwicklung, ort: "Dunhuang, China", region: ostasien, lat: 40.04, lon: 94.8, text: "Ein gemalter Festzug zeigt Polster und Hölzer in allen Einzelheiten." }
+    - { jahr: 1200, art: skalierung, ort: "England", region: europa, lat: 52.2, lon: -1.0, text: "Pferde übernehmen nach und nach Fuhren und Feldarbeit." }
+  links:
+    - { von: pferd, typ: technisch, text: "Das Tier war da, das passende Geschirr fehlte." }
+    - { von: pflug, typ: historisch, text: "Vor dem Pflug zeigte sich, wer ziehen kann." }
+    - { von: rad, typ: historisch, text: "Schwere Wagen verlangen nach mehr Zugkraft." }
+    - { von: steigbuegel, typ: parallel, text: "Etwa zur selben Zeit bekam auch der Reiter besseren Halt." }
+  quellen: [brownrigg-2022, raepsaet-2009, weller-1999, langdon-1986, temple-1986, white-1962]

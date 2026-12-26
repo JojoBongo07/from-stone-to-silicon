@@ -908,3 +908,52 @@
     - { von: bronze, typ: technisch, text: "Zähes Metall hält dem Druck stand." }
     - { von: wachsguss, typ: technisch, text: "Glocken- und Bronzegießer hatten das nötige Können." }
   quellen: [andrade-2016, lorge-2008]
+
+- id: schleuse
+  epoche: wege
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 2
+  jahr: 984
+  genauigkeit: genau
+  name: Kammerschleuse
+  auch: [Schleuse, Kaiserkanal, Kanal, Stemmtor, Canal du Midi, Panamakanal]
+  kurz: Zwei Tore und dazwischen ein Becken. So steigen Schiffe über Hügel, gehoben von nichts als fließendem Wasser.
+  personen:
+    - { name: Qiao Weiyue, leben: "926–1001", rolle: "Transportbeamter der Song-Dynastie, ließ die erste belegte Kammerschleuse bauen" }
+    - { name: Leonardo da Vinci, leben: "1452–1519", rolle: "zeichnete Schleusen mit Stemmtoren für Mailand" }
+  materialien: [Holz, Stein, Eisen]
+  problem: >-
+    Ein Kanal ist waagerecht, die Landschaft ist es nicht. An den Stufen zog man die Schiffe über Rampen. Viele beladene
+    Kähne zerbrachen dabei. Am Kaiserkanal hatten sich Wachsoldaten mit Räubern verabredet, um dann das Getreide
+    einzusammeln.
+  funktion: >-
+    Das Schiff fährt in die Kammer, und das Tor hinter ihm schließt sich. Öffnet man oben einen Schieber, läuft die Kammer
+    voll, bis das Wasser so hoch steht wie im oberen Kanal. Das Schiff steigt mit, dann geht das obere Tor auf. Eine Pumpe
+    braucht es nicht. Dafür fließt mit jedem Durchgang eine Kammer voll Wasser bergab.
+  herstellung: >-
+    Qiao Weiyues Tore standen rund 75 Meter auseinander und waren überdacht. Sie hingen in Führungen und wurden
+    hochgezogen. Später setzte sich das Stemmtor durch, zwei Flügel, die sich im flachen Winkel gegen das obere Wasser
+    stemmen. Je höher es steht, desto fester drückt es sie zu.
+  wirkung: >-
+    Der Kaiserkanal verband im 13. Jahrhundert auf über 2000 Kilometern fünf Stromgebiete und versorgte Chinas Hauptstädte
+    mit Reis. In Europa bekamen Orte weitab von Meer und Fluss Anschluss an schwere, billige Fracht. Vor der Eisenbahn war
+    der Kanal der beste Weg für Kohle, Erz und Steine.
+  besonders: >-
+    Das Prinzip ist seit tausend Jahren dasselbe. Auch der Panamakanal hebt Frachter ohne eine einzige Pumpe 26 Meter über das
+    Meer. Das Wasser dafür liefert der Regen über dem Gatúnsee.
+  debatte: >-
+    In Europa ist die erste Kammerschleuse nicht sicher zu benennen. Meist gilt Vreeswijk bei Utrecht aus dem späten 14. Jahrhundert. Ob
+    die Idee aus China kam oder ein zweites Mal gefunden wurde, weiß niemand.
+  stationen:
+    - { jahr: -214, art: erfindung, ort: "Lingqu, Guangxi, China", region: ostasien, lat: 25.6, lon: 110.7, text: "Ein Kanal folgt den Höhenlinien und verbindet zwei Flüsse über eine Wasserscheide." }
+    - { jahr: 984, art: erfindung, ort: "Huai'an, China", region: ostasien, lat: 33.6, lon: 119.0, text: "Qiao Weiyue setzt zwei Tore so dicht hintereinander, dass eine Kammer entsteht." }
+    - { jahr: 1373, art: erfindung, ort: "Vreeswijk, Niederlande", region: europa, lat: 52.0, lon: 5.09, umstritten: true, text: "Ein Becken mit zwei Toren am Lek, groß genug für viele Schiffe." }
+    - { jahr: 1497, art: weiterentwicklung, ort: "Mailand, Italien", region: europa, lat: 45.47, lon: 9.19, umstritten: true, text: "Schleusen mit Stemmtoren, wie Leonardo sie zeichnete." }
+    - { jahr: 1681, art: skalierung, ort: "Canal du Midi, Frankreich", region: europa, lat: 43.3, lon: 2.2, text: "Schleusentreppen verbinden Atlantik und Mittelmeer." }
+    - { jahr: 1914, art: skalierung, ort: "Panama", region: mesoamerika, lat: 9.27, lon: -79.92, text: "Seeschiffe steigen über einen Kontinent." }
+  links:
+    - { von: bewaesserung, typ: technisch, text: "Schieber, die Wasser zuteilen, kannte man von den Feldern." }
+    - { von: staudamm, typ: technisch, text: "Eine Wand hält höheres Wasser zurück." }
+    - { von: aquaedukt, typ: parallel, text: "Auch dort entscheidet das Gefälle auf den Zentimeter." }
+  quellen: [temple-1986, deng-2011, unesco-kaiserkanal, unesco-canal-du-midi, pancanal-schleusen]

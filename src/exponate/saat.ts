@@ -1,11 +1,13 @@
 import * as THREE from 'three';
+import { zahl } from '../core/time.ts';
+import { klemme } from '../core/zahlen.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
 import { Bau, dreh, extr, gefaess, kasten, kreis, kugel, kurve, quader, ring, rohr, strang, tuch, unruhe, verforme, zyl, type Geo, type P2, type V3 } from '../three/kit.ts';
-import { gras } from '../three/landschaft.ts';
+import { gras, rauch } from '../three/landschaft.ts';
 import { feldstein, flamme } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { tier } from '../three/tiere.ts';
-import { Faeden, haufen, linie, wickel } from './teile.ts';
+import { Faeden, bildtext, haufen, linie, wickel } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 const lehm = (f = '#b08a5e', f2 = '#8a6843') => stoff('lehm', { farbe: f, farbe2: f2 });
@@ -304,7 +306,7 @@ const exponate: Record<string, Exponatbau> = {
       return [x, 0.42 + 0.3 * h + 0.05 * h * Math.cos(x * 5) * Math.cos(y * 4.4), -y];
     }, 120, 90), 0.02, 6), erde);
     b.nimm(quader(3.6, 0.42, 2.8), erde, [0, 0.21, 0]);
-    b.nimm(quader(3.56, 0.02, 2.76), stoff('wasser', { farbe: '#3f5a5a', farbe2: '#24383a' }), [0, 0.5, 0]);
+    b.nimm(quader(3.56, 0.02, 2.76, 'y'), stoff('wasser', { farbe: '#3f5a5a', farbe2: '#24383a' }), [0, 0.5, 0]);
     const blatt = stoff('laub', { farbe: '#5f8a3f', farbe2: '#3b5f2a', doppelseitig: true });
     const taro = (x: number, zz: number, m: number): void => {
       for (let i = 0; i < 6; i++) {
@@ -436,9 +438,9 @@ const exponate: Record<string, Exponatbau> = {
       b.nimm(tuch(4.6, 0.6, (u, v) => { const x = (u - 0.5) * 4.6 * s; return [x, (0.6 + h(x, -1.5 * s)) * v, 1.5 * s]; }, 120, 2), erde);
       b.nimm(tuch(3, 0.6, (u, v) => { const y = (u - 0.5) * 3 * s; return [2.3 * s, (0.6 + h(2.3 * s, y)) * v, -y]; }, 90, 2), erde);
     }
-    b.nimm(quader(0.72, 0.02, 3), wasser, [-1.95, 0.44, 0]);
-    b.nimm(quader(3.75, 0.02, 0.17), wasser, [0.42, 0.485, -0.1]);
-    for (let i = 0; i < 3; i++) b.nimm(quader(0.11, 0.02, 2.62), wasser, [-0.2 + i, 0.51, 0]);
+    b.nimm(quader(0.72, 0.02, 3, 'y'), wasser, [-1.95, 0.44, 0]);
+    b.nimm(quader(3.75, 0.02, 0.17, 'y'), wasser, [0.42, 0.485, -0.1]);
+    for (let i = 0; i < 3; i++) b.nimm(quader(0.11, 0.02, 2.62, 'y'), wasser, [-0.2 + i, 0.51, 0]);
     // Schieber am Einlass
     b.nimm(kasten(0.05, 0.42, 0.34, 0.01), holz(), [-1.33, 0.82, -0.1]);
     for (const s of [-1, 1]) b.nimm(quader(0.09, 0.56, 0.07), holz(), [-1.33, 0.75, -0.1 + s * 0.2]);
@@ -486,7 +488,7 @@ const exponate: Record<string, Exponatbau> = {
         b.nimm(unruhe(kasten(0.13, hh * 0.96, B + 0.42, 0.012), 0.008, 6, i + 40), eiche, [s * B * 0.5, y + hh * 0.5, 0], [zwischen(z, -0.5, 0.5), 0, 0]);
       }
     }
-    b.nimm(quader(B - 0.12, 0.02, B - 0.12), stoff('wasser', { farbe: '#38545a', farbe2: '#1c3034' }), [0, 0.75, 0]);
+    b.nimm(quader(B - 0.12, 0.02, B - 0.12, 'y'), stoff('wasser', { farbe: '#38545a', farbe2: '#1c3034' }), [0, 0.75, 0]);
     // Boden, vorn aufgeschnitten
     b.nimm(unruhe(quaderMitLoch(3, 2.1, 0.72), 0.02, 4), tief, [0, 1.0, 0]);
     b.nimm(unruhe(quaderMitLoch(3, 0.62, 0.74), 0.03, 4), erde, [0, 2.4, 0]);
@@ -500,6 +502,51 @@ const exponate: Record<string, Exponatbau> = {
     const o: V3[] = Array.from({ length: 170 }, () => { let x = 0, y = 0; do { x = zwischen(z, -1.45, 1.45); y = zwischen(z, -1.45, 0.05); } while (Math.hypot(x, y) < 0.95); return [x, 2.71, y]; });
     g.add(gras(o, 0.16, '#5d7038', '#93994c', { halme: 5, breite: 0.02 }));
     return { gruppe: g, blick: [0.55, 0.4, 1] };
+  },
+  salz: () => {
+    const g = new THREE.Group(), b = new Bau(), z = zufall(17), ton = stoff('ton', { farbe: '#a8654a', farbe2: '#77432f', relief: 1.1 }), innen = stoff('ton', { farbe: '#8e5340', farbe2: '#5f3527', relief: 0.8 });
+    const L = 2.1, T = 0.95, H = 0.46, Y = 0.62;
+    // Trog aus Ton auf Stützen, die vordere Wand ist abgenommen
+    b.nimm(unruhe(kasten(L, 0.09, T, 0.03), 0.012, 5), ton, [0, Y, 0]);
+    b.nimm(unruhe(kasten(L, H, 0.09, 0.03), 0.014, 5, 2), innen, [0, Y + H / 2, -T / 2 + 0.045]);
+    for (const s of [-1, 1]) b.nimm(unruhe(extr([[-T / 2, 0], [T / 2, 0], [T / 2, 0.1], [T * 0.36, 0.2], [T * 0.22, H * 0.94], [-T / 2, H]], 0.09, { fase: 0.015 }), 0.01, 6, s), ton, [s * (L / 2 - 0.045), Y, 0], [0, -90, 0]);
+    for (const x of [-0.8, 0, 0.8]) for (const zz of [-0.26, 0.26]) b.nimm(unruhe(dreh([[0, 0], [0.15, 0], [0.09, 0.12], [0.075, 0.42], [0.13, Y - 0.04], [0, Y - 0.04]], 20), 0.012, 6, x), ton, [x, 0, zz]);
+    // Glut und Scheite
+    b.nimm(unruhe(kugel(1, [1.15, 0.09, 0.62], 30), 0.05, 5), stoff('glut', { p: [0.5, 1.7, 0, 0] }), [0, 0.02, 0]);
+    for (let i = 0; i < 9; i++) { const a = zwischen(z, -0.5, 0.5), x = zwischen(z, -0.95, 0.95); b.nimm(rohr([[x - Math.cos(a) * 0.3, 0.09, 0.62 + zwischen(z, -0.1, 0.1)], [x + Math.cos(a) * 0.3, 0.12, Math.sin(a) * 0.4]], 0.05, { seg: 9 }), stoff('holz', { farbe: '#3a2c22', farbe2: '#1d1511' })); }
+    // Holzstoß: ohne ihn kein Salz
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 5 - r; i++) b.nimm(zyl(0.105, 0.1, 0.95, 14), holz(), [1.72 + i * 0.215 + r * 0.108, 0.105 + r * 0.185, -0.45 + zwischen(z, -0.04, 0.04)], [90, 0, 0]);
+    // Fertige Salzkuchen, einer noch in der zerschlagenen Form
+    const salzstoff = stoff('stein', { farbe: '#e9e6dc', farbe2: '#d3cfc3', farbe3: '#f6f4ee', relief: 0.5, rau: 0.6 }), kuchen = (): Geo => unruhe(dreh([[0, 0], [0.2, 0], [0.225, 0.03], [0.165, 0.5], [0.13, 0.53], [0, 0.535]], 40), 0.012, 9);
+    b.nimm(kuchen(), salzstoff, [-1.62, 0, 0.35]).nimm(kuchen(), salzstoff, [-2.08, 0, 0.02]).nimm(kuchen(), salzstoff, [-1.55, 0.18, -0.42], [0, 40, 78]);
+    b.nimm(kuchen(), salzstoff, [-2.05, 0, 0.72]);
+    b.nimm(unruhe(dreh([[0.215, 0], [0.26, 0.0], [0.21, 0.56], [0.18, 0.56]], 40, { von: 2.4, bis: 5.6, knick: 0.7 }), 0.012, 8), ton, [-2.05, 0, 0.72]);
+    for (let i = 0; i < 7; i++) b.nimm(unruhe(kasten(zwischen(z, 0.1, 0.2), 0.035, zwischen(z, 0.08, 0.16), 0.01), 0.012, 9, i), ton, [-1.75 + zwischen(z, -0.35, 0.4), 0.02, 0.98 + zwischen(z, -0.08, 0.14)], [zwischen(z, -8, 8), z() * 180, zwischen(z, -8, 8)]);
+    g.add(b.fertig());
+    // Sole und Kristalle
+    const B0 = Y + 0.045, sole = new THREE.Mesh(new THREE.BoxGeometry(L - 0.19, 1, T - 0.13).translate(0, 0.5, 0), stoff('glas', { farbe: '#5f9a9a', deckkraft: 0.55 })), spiegel = new THREE.Mesh(quader(L - 0.19, 0.008, T - 0.13, 'y'), stoff('wasser', { farbe: '#7fb0ab', farbe2: '#4c7f7d', relief: 1.4 }));
+    sole.position.set(0, B0, 0.03); spiegel.position.set(0, B0, 0.03);
+    const n = 1500, korn = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#f1efe8', roughness: 0.4 }), n), o = new THREE.Object3D();
+    const orte = Array.from({ length: n }, () => ({ x: zwischen(z, -1, 1) * (L / 2 - 0.13), z: zwischen(z, -1, 1) * (T / 2 - 0.1) + 0.03, y: z(), g: zwischen(z, 0.028, 0.062), a: z() * 6.28, b: z() * 0.8 }));
+    korn.castShadow = korn.receiveShadow = true;
+    const dampf = rauch({ h: 1.5, r: 0.34, n: 40, farbe: '#dfe3df', deck: 0.17, tempo: 0.22, wind: 0.22 }), licht = new THREE.PointLight('#ff8238', 0.4, 1.8, 1.4);
+    dampf.position.set(0, Y + 0.4, 0); licht.position.set(0, 0.3, 0.72);
+    g.add(sole, spiegel, korn, dampf, licht);
+    const text = bildtext(g), SALZ = 350, stelle = (s: number): void => {
+      // Gesättigt sind 36 Gramm Kochsalz auf 100 Gramm Wasser
+      const w = 10 * (1 - s), fest = Math.max(0, SALZ - 360 * w), k = fest / SALZ, h = 0.36 * (w / 10);
+      sole.visible = spiegel.visible = w > 0.02;
+      sole.scale.y = Math.max(0.001, h); spiegel.position.y = B0 + h;
+      dampf.visible = w > 0.02;
+      orte.forEach((q, i) => {
+        const da = klemme(k * 1.25 - (i / n) * 0.25, 0, 1), m = q.g * da;
+        o.position.set(q.x, B0 + m * 0.4 + q.y * 0.1 * k, q.z); o.rotation.set(q.b, q.a, 0); o.scale.setScalar(m); o.updateMatrix(); korn.setMatrixAt(i, o.matrix);
+      });
+      korn.instanceMatrix.needsUpdate = true;
+      text(w >= 9.95 ? 'Zehn Liter Meerwasser. Darin sind 350 Gramm Salz gelöst' : w <= 0.02 ? 'Trocken. Übrig bleiben 350 Gramm Salz' : fest <= 0 ? `Noch ${zahl(w, 1)} Liter, und kein Korn zu sehen` : `Noch ${zahl(w, 1)} Liter. ${zahl(Math.round(fest), 0)} Gramm Salz sind ausgefallen`);
+    };
+    stelle(0.95);
+    return { gruppe: g, blick: [0.12, 0.42, 1], naehe: 0.9, laeuft: true, takt: () => true, regler: { name: 'Eindampfen', wert: 0.95, stelle }, hinweis: 'Gerechnet mit reinem Kochsalz. Echtes Meerwasser enthält auch Gips, der früher ausfällt, und bittere Magnesiumsalze, die bis zuletzt gelöst bleiben.' };
   },
 };
 function rundeLoecher(n: number, r: number): P2[][] {

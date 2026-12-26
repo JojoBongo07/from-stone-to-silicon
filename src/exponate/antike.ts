@@ -2,12 +2,14 @@ import * as THREE from 'three';
 import { klemme } from '../core/zahlen.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
 import { figur } from '../three/figuren.ts';
-import { Bau, dreh, extr, gefaess, kasten, kreis, kugel, kurve, quader, ring, rohr, rundeck, tuch, unruhe, verforme, zahnrad, zyl, type Geo, type P2, type V3 } from '../three/kit.ts';
+import { Bau, GRAD, dreh, extr, gefaess, kasten, kreis, kugel, kurve, quader, ring, rohr, rundeck, strang, tuch, unruhe, verforme, zahnrad, zyl, type Geo, type P2, type V3 } from '../three/kit.ts';
 import { flamme } from '../three/natur.ts';
+import { Pfeil } from '../three/pfeil.ts';
 import { neuerStoff, stoff } from '../three/stoff.ts';
 import { arkade, wasserrad } from '../reise/szenen/teile.ts';
-import { holz } from './stoffe.ts';
-import { Faeden, altern, bildflaeche, buch, linie, relief, wickel, zeilen, type Maler } from './teile.ts';
+import { pferdekoerper } from './pferd.ts';
+import { holz, matt, offen } from './stoffe.ts';
+import { Faeden, altern, bildflaeche, bildtext, buch, linie, relief, teil, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 const bronze = () => stoff('metall', { farbe: '#c0934f', farbe2: '#4f7a66', p: [0.22, 0, 0, 0], rau: 0.36, metall: 0.85 });
@@ -147,17 +149,17 @@ const exponate: Record<string, Exponatbau> = {
     const b = new Bau(), st = stoff('mauer', { farbe: '#d2b783', farbe2: '#ab8d5a', farbe3: '#8f7750', skala: 0.75, relief: 0.6 }), fels = stoff('stein', { farbe: '#a89670', farbe2: '#7f6e4d', relief: 1.5 }), z = zufall(4);
     // Drei Bogenreihen; oben der gedeckte Kanal
     b.nimm(arkade({ n: 4, weite: 0.82, pfeiler: 0.22, h: 1.05, kaempfer: 0.5, tief: 0.62 }), st, [0, 0.28, 0]);
-    b.nimm(quader(4.45, 0.05, 0.7), st, [0, 1.35, 0]);
+    b.nimm(quader(4.45, 0.05, 0.7, 'y'), st, [0, 1.35, 0]);
     b.nimm(arkade({ n: 4, weite: 0.82, pfeiler: 0.22, h: 1.0, kaempfer: 0.5, tief: 0.46 }), st, [0, 1.37, 0]);
-    b.nimm(quader(4.45, 0.05, 0.54), st, [0, 2.39, 0]);
+    b.nimm(quader(4.45, 0.05, 0.54, 'y'), st, [0, 2.39, 0]);
     b.nimm(arkade({ n: 12, weite: 0.235, pfeiler: 0.125, h: 0.42, kaempfer: 0.18, tief: 0.32 }), st, [0, 2.41, 0]);
-    b.nimm(quader(4.4, 0.04, 0.38), st, [0, 2.85, 0]);
-    for (const s of [-1, 1]) b.nimm(quader(4.4, 0.2, 0.08), st, [0, 2.96, s * 0.14]);
-    b.nimm(quader(4.4, 0.02, 0.2), wasser(), [0, 2.96, 0]);
+    b.nimm(quader(4.4, 0.04, 0.38, 'y'), st, [0, 2.85, 0]);
+    for (const s of [-1, 1]) b.nimm(quader(4.4, 0.2, 0.08, 'y'), st, [0, 2.96, s * 0.14]);
+    b.nimm(quader(4.4, 0.02, 0.2, 'y'), wasser(), [0, 2.96, 0]);
     for (let i = 0; i < 8; i++) b.nimm(kasten(0.36, 0.06, 0.4, 0.01), kalk('#cbb384', '#a78d5c'), [-2.02 + i * 0.37, 3.09, 0], [0, zwischen(z, -0.8, 0.8), 0]);
     // Tal mit Fluss
     b.nimm(unruhe(extr([[-2.6, 0], [2.6, 0], [2.6, 0.75], [2.1, 0.42], [1.2, 0.3], [0.62, 0.12], [-0.72, 0.12], [-1.2, 0.3], [-2.1, 0.42], [-2.6, 0.8]], 2.2, { fase: 0.02 }), 0.04, 3), fels);
-    b.nimm(quader(1.42, 0.02, 2.22), wasser(), [-0.05, 0.2, 0]);
+    b.nimm(quader(1.42, 0.02, 2.22, 'y'), wasser(), [-0.05, 0.2, 0]);
     return { gruppe: b.fertig(), blick: [0.45, 0.35, 1] };
   },
 
@@ -234,7 +236,7 @@ const exponate: Record<string, Exponatbau> = {
   'archimedische-schraube': () => {
     const g = new THREE.Group(), b = new Bau(), h = holz(), W = 32, L = 3.3, R = 0.36, gaenge = 6.5;
     b.nimm(kasten(1.5, 0.5, 1.2, 0.03), kalk('#a59777', '#81744f'), [-1.65, 0.25, 0]);
-    b.nimm(quader(1.36, 0.02, 1.06), wasser(), [-1.65, 0.505, 0]);
+    b.nimm(quader(1.36, 0.02, 1.06, 'y'), wasser(), [-1.65, 0.505, 0]);
     b.nimm(gefaess([[0, 0], [0.42, 0], [0.48, 0.42]], 0.05, 40), holz('#7a5a3a', '#4b3420'), [1.72, 1.2, 0]);
     b.nimm(zyl(0.4, 0.4, 0.02, 34), wasser(), [1.72, 1.5, 0]);
     for (const s of [-1, 1]) for (const [x, y] of [[1.45, 1.2], [1.98, 1.2]] as const) b.nimm(rohr([[x, 0, s * 0.3], [x, y, s * 0.3]], 0.045), h);
@@ -302,11 +304,11 @@ const exponate: Record<string, Exponatbau> = {
     // Gerinne: Wasser fällt von oben auf das Rad
     b.nimm(quader(0.56, 0.05, 1.5), h, [-1.35, Y + R + 0.14, -1.0]);
     for (const s of [-1, 1]) b.nimm(quader(0.05, 0.22, 1.5), h, [-1.35 + s * 0.28, Y + R + 0.22, -1.0]);
-    b.nimm(quader(0.5, 0.02, 1.5), wasser(), [-1.35, Y + R + 0.26, -1.0]);
+    b.nimm(quader(0.5, 0.02, 1.5, 'y'), wasser(), [-1.35, Y + R + 0.26, -1.0]);
     b.nimm(tuch(1, 1, (u, q) => { const t = 1 - q; return [-1.35 + (u - 0.5) * 0.48, Y + R + 0.265 - 0.75 * t * t, -0.26 + 0.72 * t]; }, 6, 16), stoff('glatt', { farbe: '#a7cdd2', rau: 0.1, doppelseitig: true }));
     for (const s of [-1, 1]) b.nimm(rohr([[-1.35 + s * 0.32, 0, -1.55], [-1.35 + s * 0.32, Y + R + 0.12, -1.55]], 0.05), h);
     b.nimm(quader(0.95, 0.06, 3.3), stoff('erde', { farbe: '#6d5a40', farbe2: '#4c3e2b' }), [-1.35, 0.03, 0]);
-    b.nimm(quader(0.7, 0.02, 3.3), wasser(), [-1.35, 0.08, 0]);
+    b.nimm(quader(0.7, 0.02, 3.3, 'y'), wasser(), [-1.35, 0.08, 0]);
     b.nimm(unruhe(dreh([[0, 0], [0.24, 0], [0.29, 0.16], [0.24, 0.42], [0.1, 0.52], [0.14, 0.6], [0, 0.58]], 24), 0.02, 6), stoff('gewebe', { farbe: '#d2c09a', farbe2: '#b5a076' }), [1.95, 0, 0.55]);
     g.add(b.fertig());
     const setze = (t: number): void => { welle.rotation.x = t * 0.8; laterne.rotation.y = t * 0.8 * 4; };
@@ -428,7 +430,7 @@ const exponate: Record<string, Exponatbau> = {
       b.nimm(unruhe(quader(2.6, o - u, 0.7), 0.014, 5, u * 7), stoff('erde', { farbe: f, farbe2: f2 }), [0, (u + o) / 2, -0.38]);
       for (const s of [-1, 1]) b.nimm(unruhe(quader(1.23, o - u, 0.35), 0.014, 5, u * 7 + s), stoff('erde', { farbe: f, farbe2: f2 }), [s * 0.685, (u + o) / 2, 0.14]);
     }
-    b.nimm(quader(0.13, 0.2, 0.3), stoff('wasser', { farbe: '#5a8f97', farbe2: '#305a62' }), [0, 0.1, 0.13]);
+    b.nimm(quader(0.13, 0.2, 0.3, 'y'), stoff('wasser', { farbe: '#5a8f97', farbe2: '#305a62' }), [0, 0.1, 0.13]);
     b.nimm(quader(0.15, 0.55, 0.05), bam, [0, T - 0.2, -0.0]);
     // Wippe auf Gerüst
     for (const s of [-1, 1]) { b.nimm(rohr([[-0.75, T, s * 0.4 - 0.1], [-0.6, T + 0.62, s * 0.12 - 0.1]], 0.035), h); b.nimm(rohr([[-0.42, T, s * 0.4 - 0.1], [-0.6, T + 0.62, s * 0.12 - 0.1]], 0.035), h); }
@@ -578,6 +580,120 @@ const exponate: Record<string, Exponatbau> = {
     b.nimm(rohr([[0.55, 1.28, 0], [0.86, 1.0, 0], [0.92, 0.6, 0], [0.86, 0.46, 0]], (t) => 0.038 + 0.02 * t, { flach: 0.75 }), fe);
     b.nimm(extr(rundeck(0.72, 0.34, 0.15), 0.045, { fase: 0.012, loecher: [kreis(0.06, 20, -0.18, 0), kreis(0.06, 20, 0, 0), kreis(0.06, 20, 0.18, 0)] }), fe, [0.55, 0.45, 0], [90, 0, 0]);
     return { gruppe: b.fertig(), blick: [0.4, 0.15, 1] };
+  },
+  zucker: () => {
+    const g = new THREE.Group(), b = new Bau(), z = zufall(23), ton = stoff('ton', { farbe: '#b0714c', farbe2: '#7e4c33', relief: 0.8 });
+    const H = 1.5, R = (y: number): number => 0.05 + 0.44 * Math.pow(Math.max(0, y) / H, 0.82), Y = 0.74;
+    const profil = (d: number): P2[] => Array.from({ length: 31 }, (_, i): P2 => [R((i / 30) * H) + d, (i / 30) * H]);
+    // Form und Melassetopf, vorn aufgeschnitten
+    b.nimm(dreh([...profil(0.055), [R(H) + 0.075, H + 0.02], [R(H) + 0.075, H + 0.1], [R(H) + 0.012, H + 0.1], ...profil(0.008).reverse(), [0.105, 0]], 70, { ...offen(118), knick: 0.7 }), ton, [0, Y, 0]);
+    const bauch: P2[] = kurve([[0.3, 0], [0.4, 0.05], [0.47, 0.3], [0.4, 0.6], [0.24, 0.76], [0.25, 0.84]], 30);
+    b.nimm(dreh([[0, 0], ...bauch, ...bauch.map(([r, y]): P2 => [r - 0.045, y + 0.02]).reverse(), [0, 0.045]], 70, { ...offen(118), knick: 0.7 }), ton);
+    // Zuckerrohr mit Knoten und Blättern
+    const rohrstoff = [stoff('holz', { farbe: '#a7a352', farbe2: '#7c7a35', p: [0.2, 0, 0, 0], rau: 0.5 }), stoff('holz', { farbe: '#8c5a4d', farbe2: '#63423a', p: [0.2, 0, 0, 0], rau: 0.5 })], knoten = matt('#5d5130'), blattgruen = stoff('stroh', { farbe: '#7d9049', farbe2: '#5b6e33', doppelseitig: true });
+    const halm = (x: number, zz: number, h: number, neig: number, i: number): void => {
+      const n = Math.round(h / 0.27), p = (t: number): V3 => [x + neig * t * t * 0.7, t * h, zz - 0.12 * t];
+      b.nimm(rohr(Array.from({ length: 6 }, (_, k) => p(k / 5)), 0.062, { seg: 14, stuecke: 30 }), rohrstoff[i % 2]!);
+      for (let k = 1; k < n; k++) { const q = p(k / n); b.nimm(ring(0.063, 0.011, 24, 8), knoten, q, [90, 0, 0]); }
+      for (let k = 0; k < 6; k++) { const q = p(0.72 + k * 0.055), a = k * 2.5 + i, l = zwischen(z, 0.9, 1.25); b.nimm(tuch(0.09, l, (u, v) => { const r = v * l * 0.8, w = 0.045 * Math.sin(Math.PI * Math.min(1, v * 0.96 + 0.04)) ** 0.6; return [q[0] + Math.cos(a) * r - Math.sin(a) * (u - 0.5) * 2 * w, q[1] + 0.62 * v * l - 0.75 * v * v * l + Math.abs(u - 0.5) * 0.03, q[2] + Math.sin(a) * r + Math.cos(a) * (u - 0.5) * 2 * w]; }, 2, 16), blattgruen); }
+    };
+    halm(-1.35, -0.45, 2.25, -0.35, 0); halm(-1.62, -0.2, 2.0, -0.5, 1); halm(-1.12, -0.6, 2.45, -0.1, 1); halm(-1.8, -0.55, 2.15, -0.75, 0);
+    for (const [x, zz, a, l] of [[-1.35, 0.55, 12, 0.85], [-1.2, 0.74, -8, 0.7]] as const) { b.nimm(zyl(0.066, 0.066, l, 22), rohrstoff[1]!, [x, 0.066, zz], [0, a, 90]); for (const s of [-1, 1]) b.nimm(zyl(0.057, 0.057, 0.008, 22), stoff('holz', { farbe: '#e6dfb4', farbe2: '#cfc58c' }), [x + s * Math.cos(a * GRAD) * (l / 2 + 0.002), 0.066, zz - s * Math.sin(a * GRAD) * (l / 2 + 0.002)], [0, a, 90]); }
+    // Fertiger Hut in blauem Papier, dazu Zange und Brocken
+    const weiss = matt('#f3efe4', 0.7), papier = stoff('papier', { farbe: '#4d5f80', farbe2: '#3d4c69' }), X = 1.35, h2 = 1.32, r2 = (y: number): number => 0.44 * Math.pow(1 - y / h2, 0.82) + 0.02;
+    b.nimm(dreh([[0, 0], ...Array.from({ length: 26 }, (_, i): P2 => [r2((i / 26) * h2), (i / 26) * h2]), [0, h2 + 0.01]], 60), weiss, [X, 0, -0.25]);
+    b.nimm(unruhe(dreh(Array.from({ length: 16 }, (_, i): P2 => [r2((i / 15) * 0.72) + 0.012 + (i > 12 ? (i - 12) * 0.008 : 0), (i / 15) * 0.72]), 46, { knick: 0.9 }), 0.014, 8), papier, [X, 0, -0.25]);
+    for (const y of [0.16, 0.46]) b.nimm(ring(r2(y) + 0.024, 0.009, 60, 8), 'seil', [X, y, -0.25], [90, 0, 0]);
+    for (let i = 0; i < 9; i++) b.nimm(unruhe(kasten(zwischen(z, 0.07, 0.14), zwischen(z, 0.06, 0.11), zwischen(z, 0.07, 0.13), 0.012), 0.016, 9, i), weiss, [X - 0.35 + zwischen(z, -0.28, 0.5), 0.045, 0.5 + zwischen(z, -0.12, 0.22)], [0, z() * 180, zwischen(z, -12, 12)]);
+    for (const s of [-1, 1]) b.nimm(rohr([[X + 0.12, 0.05, 0.86 + s * 0.01], [X + 0.3, 0.05, 0.84 + s * 0.13], [X + 0.62, 0.05, 0.74 + s * 0.12], [X + 0.95, 0.05, 0.64 + s * 0.05]], (t) => 0.024 - 0.008 * t, { seg: 10 }), 'schmiedeeisen');
+    b.nimm(zyl(0.034, 0.034, 0.05, 20), 'schmiedeeisen', [X + 0.95, 0.05, 0.64]);
+    g.add(b.fertig());
+    // Der Hut in der Form: Die Farbe wandert mit dem Wasser
+    const hut = dreh([...profil(0), [0, H]], 64, { knick: 0.9 }), pos = hut.getAttribute('position'), farben = new Float32Array(pos.count * 3), attr = new THREE.BufferAttribute(farben, 3);
+    hut.setAttribute('color', attr);
+    const koerper = new THREE.Mesh(hut, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72 }));
+    koerper.position.y = Y; koerper.castShadow = koerper.receiveShadow = true;
+    const melasse = new THREE.Mesh(zyl(0.4, 0.4, 1, 50, 0).translate(0, 0.5, 0), stoff('glatt', { farbe: '#2e1608', rau: 0.08 })), kappe = new THREE.Mesh(unruhe(zyl(0.475, 0.485, 0.085, 60), 0.018, 6), stoff('lehm', { farbe: '#7a6a58', farbe2: '#594c3f', rau: 0.35 }));
+    melasse.position.y = 0.045; kappe.position.y = Y + H + 0.045;
+    const tropfen = Array.from({ length: 3 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8), stoff('glatt', { farbe: '#3a1c0a', rau: 0.1 })); m.userData.t = i / 3; m.userData.unberuecksichtigt = true; return m; });
+    g.add(koerper, melasse, kappe, ...tropfen);
+    const dunkel = new THREE.Color('#6e3d1a'), mittel = new THREE.Color('#c08a4a'), hell = new THREE.Color('#f5f1e6'), c = new THREE.Color(), text = bildtext(g);
+    let s0 = 0, pegel = 0.1;
+    const stelle = (s: number): void => {
+      s0 = s;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), zz = pos.getZ(i), d = 1 - y / H + 0.03 * Math.sin(x * 17 + zz * 11) + 0.02 * Math.sin(y * 31 + x * 23), f = klemme((s * 0.94 - d) / 0.3 + 0.5, 0, 1);
+        if (f < 0.5) c.lerpColors(dunkel, mittel, f * 2); else c.lerpColors(mittel, hell, f * 2 - 1);
+        farben.set([c.r, c.g, c.b], i * 3);
+      }
+      attr.needsUpdate = true;
+      pegel = 0.07 + 0.42 * s; melasse.scale.y = pegel;
+      // Der Topf ist bauchig: Der Spiegel folgt seiner Wand
+      const r = bauch.reduce((a, [q, y]) => (Math.abs(y - pegel) < Math.abs(a[1] - pegel) ? [q, y] : a), bauch[0]!)[0] - 0.05;
+      melasse.scale.x = melasse.scale.z = Math.max(0.5, r / 0.4);
+      kappe.visible = s > 0.04;
+      text(s <= 0.04 ? 'Frisch gegossen: Kristalle und Melasse sind noch gemischt' : s < 0.9 ? 'Nasser Ton obenauf. Sein Wasser sickert durch und nimmt die Melasse mit' : 'Nach Wochen: oben weiß, an der Spitze noch braun');
+    };
+    stelle(0.55);
+    return { gruppe: g, blick: [0.1, 0.3, 1], naehe: 0.92, laeuft: true, takt: (_d, t) => { for (const m of tropfen) { const q = (t * 0.55 + (m.userData.t as number)) % 1; m.visible = s0 > 0.04 && s0 < 0.97; m.position.set(0, Y - 0.01 - (Y - pegel - 0.05) * q * q, 0); } return true; }, regler: { name: 'Auswaschen', wert: 0.55, stelle }, hinweis: 'Form und Topf sind aufgeschnitten. In der Siederei dauerte das Auswaschen mehrere Wochen, der Ton wurde dabei erneuert.' };
+  },
+  kummet: () => {
+    const g = new THREE.Group(), b = new Bau(), dunkel = stoff('leder', { farbe: '#6b4227', farbe2: '#3f2615' }), hell = stoff('leder', { farbe: '#b07a45', farbe2: '#7a5029' }), h = holz('#a07a4e', '#6a4c2e');
+    pferdekoerper(b);
+    const halfter = (q: V3, r: number, w: number, fl: number): void => void b.nimm(ring(r, 0.012, 30, 8), dunkel, q, [90, 0, w], [1, fl, 1]);
+    halfter([1.27, 1.65, 0], 0.108, -44, 0.86); halfter([1.03, 1.88, 0], 0.15, -14, 0.76);
+    for (const s of [-1, 1]) b.nimm(rohr([[1.03, 1.95, s * 0.1], [1.17, 1.76, s * 0.105], [1.3, 1.6, s * 0.09]], 0.01), dunkel);
+    g.add(b.fertig());
+    /** Geschlossener Riemen um den Körper: Mitte, erste Halbachse, Breite nach z */
+    const oval = (m: V3, a: V3, bz: number, n = 40, ei = 0): V3[] => Array.from({ length: n }, (_, i): V3 => { const t = (i / n) * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t) * bz * (1 + ei * c); return [m[0] + a[0] * c, m[1] + a[1] * c, m[2] + a[2] * c + s]; });
+    const riemen = (q: Bau, m: V3, a: V3, bz: number, breit = 3.4): void => void q.nimm(rohr(oval(m, a, bz), 0.013, { zu: true, stuecke: 80, seg: 10, flach: breit }), hell);
+    /** Joch über dem Tier; links hängt es an der Deichsel */
+    const joch = (q: Bau, x: number, y: number): void => void q.nimm(rohr(linie([[x, y + 0.02, -0.8], [x, y + 0.05, -0.55], [x, y + 0.045, -0.28], [x, y, 0], [x, y + 0.045, 0.24], [x, y + 0.12, 0.38]], 40), (t) => 0.036 - 0.01 * Math.abs(t - 0.5), { stuecke: 60, seg: 14 }), h);
+    const pfeile: Pfeil[][] = [[], [], []], arten: THREE.Group[] = [];
+    const zeig = (i: number, ort: V3, richtung: V3, lang = 0.34): void => { const p = new Pfeil('#f3f5f3', 0.017); p.setze(ort, richtung, lang); p.traverse((x) => (x.userData.unberuecksichtigt = true)); g.add(p); pfeile[i]!.push(p); };
+    // 1910: Riemen um den Hals, am Joch über dem Widerrist befestigt
+    arten.push(teil(g, (q) => {
+      riemen(q, [0.63, 1.385, 0], [0.172, -0.17, 0], 0.158, 2.6);
+      riemen(q, [0.3, 1.12, 0], [-0.06, -0.375, 0], 0.315);
+      joch(q, 0.44, 1.585);
+      q.nimm(rohr([[0.62, 1.6, -0.62], [-0.4, 1.35, -0.62], [-1.9, 0.86, -0.62]], 0.036), h);
+    }));
+    zeig(0, [1.1, 0.92, 0], [-0.7, 0.71, 0]);
+    // Rom: Joch auf dem Rücken, Band vor der Brust
+    arten.push(teil(g, (q) => {
+      riemen(q, [0.06, 1.1, 0], [0, -0.355, 0], 0.325);
+      joch(q, 0.06, 1.49);
+      q.nimm(rohr([[0.06, 1.25, -0.335], [0.4, 1.17, -0.335], [0.66, 1.12, -0.25], [0.775, 1.1, 0], [0.66, 1.12, 0.25], [0.4, 1.17, 0.335], [0.06, 1.25, 0.335]], 0.014, { stuecke: 80, seg: 10, flach: 4 }), hell);
+      for (const s of [-1, 1]) q.nimm(rohr([[0.42, 1.18, s * 0.335], [0.38, 1.36, s * 0.24], [0.34, 1.5, 0]], 0.012, { flach: 2.4 }), hell);
+      q.nimm(rohr([[0.2, 1.52, -0.62], [-0.6, 1.3, -0.62], [-1.9, 0.86, -0.62]], 0.036), h);
+    }));
+    zeig(1, [1.2, 1.1, 0], [-1, 0, 0]);
+    // Kummet: gepolsterter Ring, zwei Hölzer, Zugstränge, Ortscheit
+    arten.push(teil(g, (q) => {
+      const m: V3 = [0.55, 1.2, 0], a: V3 = [0.232, -0.375, 0], ringort = oval(m, a, 0.262, 60, 0.2);
+      q.nimm(rohr(ringort, (t) => 0.052 + 0.036 * (0.5 + 0.5 * Math.cos(2 * Math.PI * t)), { zu: true, stuecke: 120, seg: 20 }), dunkel);
+      for (const s of [-1, 1]) {
+        const p = (t: number, aus: number): V3 => { const w = t * 2 * Math.PI, c = Math.cos(w), si = Math.sin(w) * (0.262 + aus) * (1 + 0.2 * c); return [m[0] + a[0] * c * (1 + aus * 1.6) + 0.035, m[1] + a[1] * c * (1 + aus * 1.6) + 0.022, s * si]; };
+        const holzform = [p(0.03, 0.055), p(0.12, 0.06), p(0.2, 0.06), p(0.3, 0.052), p(0.4, 0.045), p(0.47, 0.05)], ende = holzform[5]!;
+        q.nimm(rohr([...holzform, [ende[0] - 0.09, ende[1] + 0.13, ende[2] + s * 0.035]], (t) => 0.03 - 0.008 * Math.abs(t - 0.4), { seg: 12, stuecke: 60 }), h);
+        q.nimm(kugel(0.035), 'messing', [ende[0] - 0.1, ende[1] + 0.155, ende[2] + s * 0.04]);
+        const haken = p(0.17, 0.095);
+        q.nimm(ring(0.04, 0.012, 24, 8), 'eisen', haken, [0, 90, 0]);
+        q.nimm(strang([haken, [0.05, 1.0, s * 0.385], [-0.6, 0.9, s * 0.37], [-1.32, 0.76, s * 0.34]], 0.02, { gang: 0.13 }), 'seil');
+        q.nimm(rohr([[-0.02, 0.985, s * 0.385], [-0.02, 1.2, s * 0.335], [-0.02, 1.37, s * 0.2], [-0.02, 1.435, 0]], 0.012, { flach: 3 }), hell);
+      }
+      q.nimm(rohr([[-1.34, 0.76, -0.44], [-1.38, 0.76, 0], [-1.34, 0.76, 0.44]], (t) => 0.026 + 0.014 * Math.sin(Math.PI * t)), h);
+      for (let i = 0; i < 5; i++) q.nimm(ring(0.045, 0.012, 20, 8), 'eisen', [-1.45 - i * 0.068, 0.755 - i * 0.012, 0], [i % 2 ? 0 : 90, 0, 0], [1.25, 1, 1]);
+    }));
+    for (const s of [-1, 1]) zeig(2, [1.08, 0.98, s * 0.3], [-1, 0.12, 0], 0.3);
+    const text = bildtext(g), T = ['Nachbau von 1910: Der Riemen liegt am Hals und drückt auf die Luftröhre', 'Rom: Das Band liegt tief auf der Brust, das Joch auf dem Rücken', 'Kummet: Die Last verteilt sich auf beide Schultern'], stelle = (s: number): void => {
+      const k = Math.round(s * 2);
+      arten.forEach((o, i) => (o.visible = i === k));
+      pfeile.forEach((l, i) => l.forEach((p) => (p.visible = i === k)));
+      text(T[k]!);
+    };
+    stelle(1);
+    return { gruppe: g, blick: [0.62, 0.2, 1], regler: { name: 'Geschirr', wert: 1, stelle }, hinweis: 'Die Pfeile zeigen, wo das Geschirr drückt. Ein Joch lag über zwei Pferden, das zweite ist hier weggelassen.' };
   },
 };
 export default exponate;

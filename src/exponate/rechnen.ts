@@ -644,7 +644,7 @@ const exponate: Record<string, Exponatbau> = {
     b.nimm(kasten(0.34, 1.25, 0.95, 0.02), gr, [-2.15, 0.625, Z]).nimm(kasten(0.3, 0.95, 0.85, 0.02), gr, [-1.5, 0.475, Z - 0.62]).nimm(kasten(0.9, 0.16, 1.2, 0.02), gr, [-1.85, 0.08, Z - 0.1]).nimm(kasten(0.12, 0.62, 0.62, 0.015), st, [-1.92, 0.95, Z]);
     for (const s of [-1, 1]) b.nimm(zyl(0.04, 0.04, 0.55, 16), st, [-1.75, 0.95 + s * 0.24, Z - 0.26], [0, 0, 90]);
     for (const [x, z, w, t] of [[0, 0.41, 0.9, 0.06], [0, -0.41, 0.9, 0.06], [0.42, 0, 0.06, 0.86], [-0.42, 0, 0.06, 0.86]] as const) b.nimm(kasten(w, 0.6, t, 0.01), stoff('glatt', { farbe: '#5f7f8c', rau: 0.5 }), [1.55 + x, 0.3, 0.35 + z]);
-    b.nimm(kasten(0.8, 0.02, 0.78, 0.003), stoff('wasser', { farbe: '#5a8494', deckkraft: 0.75 }), [1.55, 0.47, 0.35]);
+    b.nimm(kasten(0.8, 0.02, 0.78, 0.003, 'y'), stoff('wasser', { farbe: '#5a8494', deckkraft: 0.75 }), [1.55, 0.47, 0.35]);
     g.add(b.fertig());
     const male = anzeige(g, 1.55, 0.98, 700, [1.35, 1.72, -0.95], -8);
     const dreher = new THREE.Group(), arm = new THREE.Group(), auszug = new THREE.Group();

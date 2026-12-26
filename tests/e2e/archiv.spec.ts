@@ -1,18 +1,18 @@
-import { expect, feldbuch, gehe, gespeichert, test } from './hilfe.ts';
+import { ANZAHL, anzahlIn, expect, feldbuch, gehe, gespeichert, test } from './hilfe.ts';
 
 test('Suche und Filter grenzen den Bestand ein', async ({ page }) => {
   await gehe(page, 'archiv');
   const stand = page.getByRole('status').filter({ hasText: 'Einträge' }).first();
-  await expect(stand).toHaveText(/278 Einträge/);
+  await expect(stand).toHaveText(new RegExp(`${ANZAHL} Einträge`));
   await page.getByRole('searchbox', { name: 'Im Archiv suchen' }).fill('eisen');
-  await expect(stand).toHaveText(/^\d+ von 278/);
+  await expect(stand).toHaveText(new RegExp(`^\\d+ von ${ANZAHL}`));
   await expect(page.getByRole('link', { name: /^Eisen in Afrika/ })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Im Archiv suchen' }).fill('');
   await page.getByRole('button', { name: /^Antike/ }).click();
-  await expect(stand).toHaveText(/19 von 278/);
+  await expect(stand).toHaveText(new RegExp(`${anzahlIn('antike')} von ${ANZAHL}`));
   await expect(page).toHaveURL(/e=antike/);
   await page.getByRole('button', { name: 'Filter aufheben' }).first().click();
-  await expect(stand).toHaveText(/278 Einträge/);
+  await expect(stand).toHaveText(new RegExp(`${ANZAHL} Einträge`));
 });
 
 test('eine Suche ohne Treffer erklärt, was zu tun ist', async ({ page }) => {
@@ -50,7 +50,7 @@ test('jeder Eintrag des Bestands öffnet einen vollständigen Artikel', async ({
   await gehe(page, 'archiv');
   // Alle Adressen aus der Liste, dann je Epoche zwei Stichproben
   const ziele = await page.locator('main a[href^="#/archiv/"]').evaluateAll((l) => [...new Set(l.map((a) => a.getAttribute('href')!))]);
-  expect(ziele.length).toBe(278);
+  expect(ziele.length).toBe(ANZAHL);
   for (const z of ziele.filter((_, i) => i % 13 === 0)) {
     await page.goto(`./${z}`);
     for (const t of ['Das Problem', 'So funktioniert es', 'So wird es gemacht', 'Was sich dadurch änderte', 'Orte und Zeiten', 'Quellen']) await expect(page.getByRole('heading', { name: t, exact: true })).toBeAttached();

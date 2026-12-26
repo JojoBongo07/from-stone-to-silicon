@@ -1,9 +1,7 @@
 import * as THREE from 'three';
-import { geoEquirectangular, geoGraticule, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import { zahl } from '../core/time.ts';
 import { klemme } from '../core/zahlen.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
-import { ladeLand } from '../karte/projektion.ts';
 import { gpsForm, mondfaehreOben, mondfaehreUnten, voyagerForm } from '../reise/szenen/raumfahrzeuge.ts';
 import { Platz } from '../reise/szenen/teile.ts';
 import { figur } from '../three/figuren.ts';
@@ -11,29 +9,13 @@ import { Bau, GRAD, dreh, extr, kasten, kugel, kurve, ring, rohr, rundum, zyl, t
 import { stab } from '../three/landschaft.ts';
 import { stoff } from '../three/stoff.ts';
 import { MAUNA_LOA, MAUNA_LOA_START } from './daten/mauna-loa.ts';
+import { erdkugel, holeLand } from './erdkugel.ts';
 import type { Exponatbau } from './index.ts';
 import { alu, guss, holz, lack, matt, messing, schwarz, stahl } from './stoffe.ts';
 import { Faeden, Schwarm, anzeige, bildtext, schirm, schrift, teil, weich } from './teile.ts';
 
 const TINTE = '#2a2219', ROT = '#a8321f';
-let land: GeoPermissibleObjects | null = null;
-const holeLand = async (): Promise<void> => { land ??= await ladeLand(); };
 
-/** Erdkugel mit echten Küsten; dreht so, dass die Länge `lon` nach vorn zeigt */
-function erdkugel(r: number, lon: number, meer = '#3c5a66', erde = '#a89a72'): THREE.Mesh {
-  const bild = document.createElement('canvas');
-  bild.width = 2048; bild.height = 1024;
-  const c = bild.getContext('2d')!, pfad = geoPath(geoEquirectangular().scale(2048 / (2 * Math.PI)).translate([1024, 512]), c);
-  c.fillStyle = meer; c.fillRect(0, 0, 2048, 1024);
-  c.strokeStyle = 'rgba(228,232,229,.16)'; c.lineWidth = 1.5; c.beginPath(); pfad(geoGraticule().step([15, 15])()); c.stroke();
-  if (land) { c.beginPath(); pfad(land); c.fillStyle = erde; c.fill(); c.strokeStyle = 'rgba(30,26,18,.5)'; c.lineWidth = 2; c.stroke(); }
-  const t = new THREE.CanvasTexture(bild);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 96, 64), new THREE.MeshStandardMaterial({ map: t, roughness: 0.75 }));
-  m.castShadow = m.receiveShadow = true;
-  m.rotation.y = -Math.PI / 2 - lon * GRAD;
-  return m;
-}
 /** Halterung: runde Platte und dünner Stab */
 const staender = (b: Bau, x: number, z: number, h: number, r = 0.45): void => void b.nimm(zyl(r, r + 0.04, 0.08, 60), holz('#3b3a3c', '#29282a'), [x, 0.04, z]).nimm(stab([x, 0.08, z], [x, h, z], 0.022, 12), messing());
 

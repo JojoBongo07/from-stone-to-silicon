@@ -84,11 +84,11 @@ const bau: Szenenbau = (u) => {
   T.nimm(quader(0.12, 0.6, 0.12, 'y'), rot, [RAD[0] + 0.1, RAD[1] + 2.0, RAD[2] - 0.36]);
   // Wasserkästen links, Auffangbecken unten
   for (const [x, yy, w] of [[-2.78, 4.55, 0.62], [-2.62, 3.62, 0.5]] as const) {
-    T.nimm(kasten(w, 0.66, 1.0, 0.03), 'bronze', [x, yy, 0.55]).nimm(quader(w - 0.1, 0.03, 0.9), stoff('wasser', { farbe: '#4f7f80', farbe2: '#b7d0c8' }), [x, yy + 0.33, 0.55]);
+    T.nimm(kasten(w, 0.66, 1.0, 0.03), 'bronze', [x, yy, 0.55]).nimm(quader(w - 0.1, 0.03, 0.9, 'y'), stoff('wasser', { farbe: '#4f7f80', farbe2: '#b7d0c8' }), [x, yy + 0.33, 0.55]);
     T.nimm(quader(0.12, yy - 0.9, 0.12, 'y'), rot, [x, (yy - 0.3) / 2 + 0.3, 1.15]);
   }
   T.nimm(rohr([[-2.44, 3.5, 0.55], [-2.2, 3.46, 0.55], [-2.12, 3.1, 0.55]], 0.03, { seg: 7 }), stoff('wasser', { farbe: '#a9cfcb', farbe2: '#eef7f3', skala: 3 }));
-  T.nimm(kasten(3.6, 0.5, 1.5, 0.04), 'holzDunkel', [RAD[0], 0.78, 0.55]).nimm(quader(3.4, 0.03, 1.3), stoff('wasser', { farbe: '#4f7f80', farbe2: '#b7d0c8' }), [RAD[0], 1.04, 0.55]);
+  T.nimm(kasten(3.6, 0.5, 1.5, 0.04), 'holzDunkel', [RAD[0], 0.78, 0.55]).nimm(quader(3.4, 0.03, 1.3, 'y'), stoff('wasser', { farbe: '#4f7f80', farbe2: '#b7d0c8' }), [RAD[0], 1.04, 0.55]);
   // Fünfstöckige Schauseite mit Türchen; auf Scheiben dahinter drehen sich die Figuren
   const P = new Platz(b, T.welt([1.72, 0.58, 1.75]), T.dreh);
   const puppen: THREE.Group[] = [];
@@ -185,7 +185,7 @@ const bau: Szenenbau = (u) => {
   // Ladung in den Kammern, eine läuft voll und das Schiff schwimmt weiter
   for (const [q, was] of [[0.35, 'krug'], [0.457, 'wasser'], [0.562, 'krug'], [0.667, 'sack']] as const) {
     const x = (q - 0.5) * jm.lang;
-    if (was === 'wasser') J.nimm(quader(1.22, 0.5, 2.9), stoff('wasser', { farbe: '#4f7f78', farbe2: '#b9d2c6' }), [x, 1.02, 0]);
+    if (was === 'wasser') J.nimm(quader(1.22, 0.5, 2.9, 'y'), stoff('wasser', { farbe: '#4f7f78', farbe2: '#b9d2c6' }), [x, 1.02, 0]);
     else
       for (let i = 0; i < 6; i++) {
         if (was === 'krug') J.nimm(krug(0.5), stoff('glatt', { farbe: '#c8d8cc', rau: 0.2 }), [x - 0.36 + (i % 3) * 0.36, 0.84, -0.75 + (i > 2 ? 0.55 : 0)]);

@@ -8,7 +8,7 @@ import { flamme } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { deck, rumpf, segel, wasserrad } from '../reise/szenen/teile.ts';
 import { holz } from './stoffe.ts';
-import { Faeden, HAN, altern, bildflaeche, bogen, buch, han, haufen, linie, relief, schirm, wickel, zeilen, type Maler } from './teile.ts';
+import { Faeden, HAN, Schwarm, altern, bildflaeche, bildtext, bogen, buch, han, haufen, linie, relief, schirm, teil, wickel, zeilen, type Maler } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 const messing = () => stoff('metall', { farbe: '#d2a75a', farbe2: '#94703a', p: [0.12, 0, 0, 0], rau: 0.34, metall: 0.72 });
@@ -137,8 +137,8 @@ const exponate: Record<string, Exponatbau> = {
       if (!vorn) q.nimm(extr(rechteck(1.96, 1.25, 0, 0.625), 0.09, { loecher: [spitz(0.42, 0, 0.55), spitz(0.14, -0.72, 0.4), spitz(0.14, 0.72, 0.4)] }), putz, [0, 0, -0.98]);
       else q.nimm(extr([[-0.98, 0], [-0.86, 0], [-0.86, 0.2], [-0.98, 0.2]], 0.09), putz, [0, 0, -0.98]);
       const hoch = vorn ? 0.24 : i === 2 ? 1.05 : 0.7;
-      q.nimm(quader(4.6, hoch, 0.1), w, [0, hoch / 2, -2.25]);
-      for (const s of [-1, 1]) q.nimm(quader(0.09, vorn ? 0.24 : 0.7, 1.26), w, [s * 0.55, (vorn ? 0.24 : 0.7) / 2, -1.6]);
+      q.nimm(quader(4.6, hoch, 0.1, 'y'), w, [0, hoch / 2, -2.25]);
+      for (const s of [-1, 1]) q.nimm(quader(0.09, vorn ? 0.24 : 0.7, 1.26, 'y'), w, [s * 0.55, (vorn ? 0.24 : 0.7) / 2, -1.6]);
       // Betten im Saal und in der Eckkammer
       for (const [x, z] of [[-1.55, -1.95], [-1.02, -1.95], [-2.02, -1.45], [1.02, -1.95]] as const) {
         q.nimm(kasten(0.3, 0.09, 0.58, 0.015), holz(), [x, 0.09, z], [0, x < -1.8 ? 90 : 0, 0]);
@@ -806,6 +806,75 @@ const exponate: Record<string, Exponatbau> = {
     };
     stelle(0.62);
     return { gruppe: g, blick: [0.25, 0.3, 1], laeuft: true, takt: () => true, regler: { name: 'Zünden', wert: 0.62, stelle } };
+  },
+  schleuse: () => {
+    const g = new THREE.Group(), b = new Bau(), mauer = stoff('mauer', { farbe: '#b9a583', farbe2: '#8d7a5c', farbe3: '#756549', skala: 0.8, relief: 0.6 }), erde = stoff('erde', { farbe: '#8a7350', farbe2: '#6a5639' }), eiche = holz('#7d5a3a', '#4b3320');
+    const W = 0.72, X = 1.75, UNTEN = 0.5, OBEN = 1.3, KANTE = 1.62;
+    // Kammer mit Rückwand; vorn bleibt nur der Sockel stehen
+    b.nimm(quader(2 * X + 3.0, 0.14, 2 * W + 0.5, 'y'), mauer, [0, 0.07, 0]);
+    b.nimm(quader(2 * X + 0.5, KANTE, 0.26, 'y'), mauer, [0, KANTE / 2, -W - 0.13]);
+    for (const s of [-1, 1]) b.nimm(quader(1.35, s < 0 ? UNTEN + 0.32 : KANTE, 0.26, 'y'), mauer, [s * (X + 0.92), (s < 0 ? UNTEN + 0.32 : KANTE) / 2, -W - 0.13]);
+    b.nimm(quader(1.55, OBEN - 0.42, 2 * W, 'y'), mauer, [X + 0.85, (OBEN - 0.42) / 2 + 0.05, 0]);
+    b.nimm(quader(2 * X + 0.6, 0.05, 0.4), stoff('stein', { farbe: '#c9b893', farbe2: '#a8966f' }), [0, KANTE + 0.025, -W - 0.16]);
+    b.nimm(unruhe(quader(2 * X + 3.0, 0.5, 0.9), 0.03, 4), erde, [0, 0.25, -W - 0.7]).nimm(unruhe(quader(2 * X + 0.4, KANTE - 0.1, 0.7), 0.03, 4), erde, [0.3, (KANTE - 0.1) / 2, -W - 0.6]);
+    g.add(b.fertig());
+    // Wasser: zwei feste Haltungen und die Kammer dazwischen
+    const spiegelstoff = stoff('wasser', { farbe: '#4f8a94', farbe2: '#2b5963' }), koerper = stoff('glas', { farbe: '#4d8790', deckkraft: 0.5 });
+    const becken = (x0: number, x1: number, y0: number): { setze: (y: number) => void } => {
+      const v = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 1, 2 * W).translate(0, 0.5, 0), koerper), o = new THREE.Mesh(quader(x1 - x0, 0.006, 2 * W, 'y'), spiegelstoff);
+      v.position.set((x0 + x1) / 2, y0, 0); o.position.set((x0 + x1) / 2, y0, 0);
+      g.add(v, o);
+      return { setze: (y) => { v.scale.y = y - y0; o.position.y = y; } };
+    };
+    const TOR = 0.22;
+    becken(-X - 1.5, -X + TOR, 0.14).setze(UNTEN);
+    becken(X + TOR, X + 1.5, OBEN - 0.32).setze(OBEN);
+    const kammer = becken(-X + TOR, X + TOR, 0.14);
+    // Stemmtore mit Drehbäumen; geschlossen zeigen sie als flacher Winkel gegen das obere Wasser
+    const fluegel = (x: number, y0: number, h: number, s: number): THREE.Group => {
+      const L = Math.hypot(W, TOR), o = teil(g, (q) => {
+        for (let i = 0; i < 5; i++) q.nimm(kasten(L / 5 - 0.006, h, 0.05, 0.006), eiche, [(i + 0.5) * (L / 5), y0 + h / 2, 0]);
+        for (const y of [0.1, 0.5, 0.92]) q.nimm(kasten(L, 0.075, 0.09, 0.01), holz('#6b4a2e', '#3f2a19'), [L / 2, y0 + h * y, 0]);
+        q.nimm(zyl(0.045, 0.045, h + 0.24, 16), eiche, [0, y0 + h / 2 + 0.08, 0]);
+        if (s < 0) q.nimm(kasten(1.5, 0.1, 0.1, 0.012), 'holzHell', [-0.2, y0 + h + 0.17, 0]);
+      }, [x, 0, s * W]);
+      return o;
+    };
+    const ZU = Math.atan2(TOR, W), tore = [[-X, 0.14, KANTE - 0.2], [X, OBEN - 0.34, KANTE - OBEN + 0.3]].map(([x, y0, h]) => [1, -1].map((s) => ({ o: fluegel(x!, y0!, h!, s), s })));
+    /** auf = 0: Flügel stehen quer im Winkel, auf = 1: sie liegen an der Wand */
+    const tor = (i: number, auf: number): void => { for (const { o, s } of tore[i]!) o.rotation.y = s * THREE.MathUtils.lerp(Math.PI / 2 - ZU, 0.03, auf); };
+    // Reiskahn mit Mattendach
+    const m = { lang: 1.75, breit: 0.66, hoch: 0.3, bug: 0.14, heck: 0.12, spiegel: 0.6, flach: 0.6 }, r = rumpf(m), kahn = teil(g, (q) => {
+      q.nimm(r.schale, stoff('holz', { farbe: '#8f6540', farbe2: '#573a23', doppelseitig: true }));
+      q.nimm(deck(m, 0.17, 0.08, 0.92), 'holzHell');
+      q.nimm(tuch(0.62, 0.7, (u, v) => [-0.52 + u * 0.62, 0.27 + 0.3 * Math.sin(Math.PI * v), (0.5 - v) * 0.56], 4, 16), stoff('stroh', { farbe: '#c2a062', farbe2: '#8f7040', doppelseitig: true }));
+      for (let i = 0; i < 8; i++) q.nimm(unruhe(kugel(0.1, [1.15, 0.75, 0.85], 14), 0.015, 9, i), stoff('gewebe', { farbe: '#cdbb94', farbe2: '#a8956d' }), [0.24 + (i % 3) * 0.17, 0.235 + (i > 5 ? 0.12 : 0), (i > 5 ? -0.06 + (i - 6) * 0.13 : -0.12 + Math.floor(i / 3) * 0.2)]);
+      figur(q, [-0.68, 0.17, 0], 90, { groesse: 0.42, gewand: 'kurz', gewandfarbe: '#5b6b66', farbe: '#a87a55', hut: 'krempe', hutfarbe: '#b89a5e' });
+    });
+    // Strahl aus dem Schieber im oberen Tor
+    const zz = zufall(31), N = 130, tropfen = new Schwarm(g, N, 0.026, stoff('glatt', { farbe: '#e3efee', rau: 0.25 }), [X, 0.9, 0]), los = Array.from({ length: N }, (): V3 => [zz(), zz(), zz()]);
+    let voll = 0;
+    const spritze = (t: number): void => {
+      const pegel = UNTEN + (OBEN - UNTEN) * voll, AUS = 1.02, fall = Math.max(0, AUS - pegel), tf = Math.sqrt(fall / 1.6), druck = (OBEN - Math.max(pegel, AUS)) / (OBEN - AUS), an = voll > 0.01 && voll < 0.985;
+      los.forEach(([a, c, d], i) => {
+        if (!an) { tropfen.setze(i, null); return; }
+        // Erst Fall in einem Bogen, dann treibt der Schaum auf dem Spiegel davon
+        const q = ((t * 0.8 + a) % 1) * (tf + 0.55), v = (0.45 + 0.35 * d) * Math.sqrt(druck), nach = Math.max(0, q - tf), breit = (c - 0.5) * (0.2 + 1.1 * nach);
+        tropfen.setze(i, [X - 0.05 - v * q, q < tf ? AUS - 1.6 * q * q + (d - 0.5) * 0.05 : pegel + 0.004, breit], (q < tf ? 0.7 + 0.5 * d : 1.1 - 1.7 * nach) * (0.55 + 0.45 * druck));
+      });
+    };
+    const text = bildtext(g), zwischenwert = (s: number, a: number, c: number): number => { const q = klemme((s - a) / (c - a), 0, 1); return q * q * (3 - 2 * q); }, stelle = (s: number): void => {
+      const rein = zwischenwert(s, 0, 0.2), zu = zwischenwert(s, 0.2, 0.32), auf = zwischenwert(s, 0.7, 0.8), raus = zwischenwert(s, 0.8, 1);
+      voll = klemme((s - 0.34) / 0.34, 0, 1);
+      const pegel = UNTEN + (OBEN - UNTEN) * voll;
+      kammer.setze(pegel - 0.002);
+      tor(0, 1 - zu); tor(1, auf);
+      kahn.position.set(-X - 0.78 + (X + 0.78) * rein + (X + 0.8) * raus, pegel - 0.11, 0);
+      spritze(1.7);
+      text(s < 0.02 ? 'Der Kahn wartet im unteren Kanal' : s < 0.2 ? 'Der Kahn fährt in die Kammer' : s < 0.34 ? 'Das untere Tor schließt sich' : s < 0.69 ? 'Ein Schieber geht auf. Oberes Wasser läuft herein und hebt den Kahn' : s < 0.8 ? 'Gleich hoch: Jetzt lässt sich das obere Tor öffnen' : s < 0.99 ? 'Der Kahn fährt weiter' : 'Oben. Gekostet hat es eine Kammer voll Wasser');
+    };
+    stelle(0.5);
+    return { gruppe: g, blick: [-0.22, 0.42, 1], naehe: 0.86, laeuft: true, takt: (_d, t) => { kahn.rotation.x = 0.012 * Math.sin(t * 1.3); spritze(t); return true; }, regler: { name: 'Durchfahrt', wert: 0.5, stelle }, hinweis: 'Die vordere Kammerwand fehlt, damit du hineinsehen kannst. Gezeigt sind Stemmtore, wie sie sich in Europa durchsetzten. Qiao Weiyues Tore hingen in Führungen.' };
   },
 };
 export default exponate;

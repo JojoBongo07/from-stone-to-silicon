@@ -10,8 +10,9 @@ import { Bau, GRAD, dreh, extr, gefaess, huelse, kasten, kreis, kugel, kurve, qu
 import { rauch, stab } from '../three/landschaft.ts';
 import { flamme, glut } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
-import { guss, holz, klar, kupfer, lack, messing, nord, offen, stahl, sued } from './stoffe.ts';
-import { Faeden, altern, aufschrift, bildflaeche, bildtext, bogen, buch, liegend, schirm, schrift, teil, type Maler, weich, wickel, zeilen } from './teile.ts';
+import { erdkugel, holeLand, kugelort } from './erdkugel.ts';
+import { guss, holz, klar, kupfer, lack, matt, messing, nord, offen, schwarz, stahl, sued } from './stoffe.ts';
+import { Faeden, Schwarm, altern, anzeige, aufschrift, bildflaeche, bildtext, bogen, buch, liegend, schirm, schrift, teil, type Maler, weich, wickel, zeilen } from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 let land: GeoPermissibleObjects | null = null;
@@ -172,7 +173,7 @@ const exponate: Record<string, Exponatbau> = {
     const pumpe = teil(g, (q) => void q.nimm(zyl(0.19, 0.19, 0.07, 30), 'leder').nimm(zyl(0.022, 0.022, 1.5, 12), stahl(), [0, 0.76, 0]).nimm(kasten(0.3, 0.24, 0.26, 0.02), guss(), [0, 1.35, 0]), [ARM, 0, 0]);
     const ketten = new Faeden(2, 0.016, guss()), dampf = new THREE.Mesh(zyl(ri - 0.012, ri - 0.012, 1, 40), new THREE.MeshStandardMaterial({ color: '#eef2f4', transparent: true, opacity: 0.4, roughness: 1, depthWrite: false, emissive: '#8d979c', emissiveIntensity: 0.3 }));
     const tropfen = new THREE.InstancedMesh(kugel(0.013, [1, 1, 1], 6), stoff('glas', { farbe: '#a8d4e4', deckkraft: 0.9 }), 60), o = new THREE.Object3D(), z = zufall(3), tp = Array.from({ length: 60 }, () => [z(), z() * 6.28, z()] as const);
-    const wasser = new THREE.Mesh(zyl(0.195, 0.195, 1, 32), stoff('wasser', { farbe: '#4f8a94', farbe2: '#2b5963' })), lauf = new THREE.Mesh(quader(0.6, 0.07, 0.22), stoff('wasser', { farbe: '#4f8a94', farbe2: '#2b5963' }));
+    const wasser = new THREE.Mesh(zyl(0.195, 0.195, 1, 32), stoff('wasser', { farbe: '#4f8a94', farbe2: '#2b5963' })), lauf = new THREE.Mesh(quader(0.6, 0.07, 0.22, 'y'), stoff('wasser', { farbe: '#4f8a94', farbe2: '#2b5963' }));
     lauf.position.set(ARM + 0.45, 1.1, 0);
     tropfen.frustumCulled = false;
     const feuer = flamme(0.26, 0.2, 4, 7);
@@ -1103,5 +1104,53 @@ const exponate: Record<string, Exponatbau> = {
     setze(1);
     return { gruppe: g, blick: [-0.12, 0.36, 1], laeuft: true, takt: (_d, t) => (setze(t), true), hinweis: 'Vorn die Naht im Schnitt, stark vergrößert: Der rote Oberfaden und der blaue Unterfaden verschlingen sich mitten im Stoff.' };
   },
+  meter: () => {
+    const g = new THREE.Group(), b = new Bau(), L = 3, H = 0.115, YB = 0.36, Z = 0.62, platin = stoff('glatt', { farbe: '#d3d5d3', rau: 0.27, metall: 0.62 }), dunkel = holz('#3b3a3c', '#29282a');
+    b.nimm(kasten(4.1, 0.1, 2.5, 0.02), dunkel, [0, 0.05, 0]);
+    // Stab mit x-förmigem Querschnitt auf zwei Rollen; die Striche sitzen auf dem Steg in der Mitte
+    const k = 0.034, f = 0.026, viertel: P2[] = [[f, 0], [H - k, H], [H, H], [H, H - k], [k * 1.5, 0]], form: P2[] = [...viertel, ...viertel.map(([x, y]): P2 => [x, -y]).reverse(), ...viertel.map(([x, y]): P2 => [-x, -y]), ...viertel.map(([x, y]): P2 => [-x, y]).reverse()].filter(([x, y], i, l) => { const v = l[(i + l.length - 1) % l.length]!; return Math.hypot(x - v[0], y - v[1]) > 1e-4; });
+    for (const x of [-0.571, 0.571]) b.nimm(zyl(0.04, 0.04, 0.36, 24), messing(), [(x * L) / 2, YB - H - 0.04, Z], [90, 0, 0]).nimm(kasten(0.14, 0.105, 0.42, 0.012), guss('#4a4f52'), [(x * L) / 2, 0.152, Z]);
+    // 1799 war der Meter ein flacher Stab von genau dieser Länge, 1889 der Abstand zweier Striche auf einem längeren
+    const flach = teil(g, (q) => void q.nimm(kasten(L, 0.016, 0.1, 0.003), platin, [0, YB - H + 0.008, Z])), xstab = teil(g, (q) => { q.nimm(extr(form, L * 1.03, { fase: 0.004 }), platin, [0, YB, Z], [0, 90, 0]); for (const s of [-1, 1]) q.nimm(kasten(0.012, 0.012, 0.075, 0), matt('#1d1f21'), [(s * L) / 2, YB + 0.002, Z]); });
+    // Lampe mit Krypton und die Halterung der Erdkugel
+    b.nimm(zyl(0.24, 0.26, 0.07, 40), guss('#4a4f52'), [1.05, 0.135, -0.5]).nimm(stab([1.05, 0.15, -0.5], [1.05, 0.62, -0.5], 0.02, 12), messing());
+    for (const y of [0.62, 1.32]) b.nimm(zyl(0.085, 0.085, 0.1, 30), messing(), [1.05, y, -0.5]);
+    b.nimm(zyl(0.3, 0.33, 0.07, 50), dunkel, [-1.0, 0.135, -0.5]).nimm(stab([-1.0, 0.15, -0.5], [-1.0, 0.5, -0.5], 0.03, 14), messing());
+    g.add(b.fertig());
+    const R = 0.72, LON = 24, kugelE = erdkugel(R, LON), ort = new THREE.Group();
+    ort.position.set(-1.0, 0.45 + R, -0.5); ort.add(kugelE); g.add(ort);
+    // Der Weg vom Pol zum Äquator durch Paris; dicker das Stück, das wirklich vermessen wurde
+    const bogenstueck = (von: number, bis: number, r: number, m: THREE.Material): THREE.Mesh => { const o = new THREE.Mesh(rohr(Array.from({ length: 25 }, (_, i) => kugelort(R * 1.008, von + ((bis - von) * i) / 24, 2.34, LON)), r, { seg: 10, stuecke: 60 }), m); ort.add(o); return o; };
+    const viertelbogen = bogenstueck(90, 0, 0.011, lack('#efe8d6', 0.4)), gemessen = bogenstueck(51.03, 41.38, 0.021, lack('#c0452f', 0.4));
+    const roehre = new THREE.Mesh(zyl(0.055, 0.055, 0.6, 30), new THREE.MeshStandardMaterial({ color: '#8f8a84', emissive: '#ff6a24', emissiveIntensity: 0, transparent: true, opacity: 0.72, roughness: 0.15 }));
+    roehre.position.set(1.05, 0.97, -0.5); g.add(roehre);
+    // Zwei Messmikroskope über den Strichen
+    const mikroskope = teil(g, (q) => { for (const s of [-1, 1]) q.nimm(zyl(0.045, 0.045, 0.34, 26), messing(), [(s * L) / 2, YB + 0.42, Z]).nimm(zyl(0.022, 0.035, 0.12, 22), messing(), [(s * L) / 2, YB + 0.2, Z]).nimm(zyl(0.055, 0.045, 0.05, 26), schwarz(), [(s * L) / 2, YB + 0.61, Z]).nimm(rohr([[(s * L) / 2, YB + 0.42, Z - 0.04], [(s * L) / 2, YB + 0.42, Z - 0.34], [(s * L) / 2, YB + 0.2, Z - 0.4], [(s * L) / 2, 0.1, Z - 0.4]], 0.02, { seg: 10 }), guss('#4a4f52')); });
+    // Welle und Lichtblitz laufen von Strich zu Strich
+    const N = 760, licht = new THREE.MeshBasicMaterial({ color: '#ff8a3a' }), perlen = new Schwarm(g, N, 0.0135, licht, [0, YB, Z]), text = bildtext(g), tafel_ = anzeige(g, 1.28, 0.62, 900, [1.18, 1.95, -0.95], -8);
+    const TAFEL: [string, string][] = [['1 : 10 000 000', 'des Weges vom Pol zum Äquator'], ['zwei Striche', 'auf Platin und Iridium'], ['1 650 763,73', 'Wellen aus Krypton 86'], ['1 / 299 792 458', 'Sekunde Lichtweg']];
+    const T = ['1799: ein Zehnmillionstel des Weges vom Pol zum Äquator, übertragen auf Platin', '1889: Der Meter liegt in Paris, als Abstand zweier Striche', '1960: Der Meter ist eine Zahl von Lichtwellen', '1983: Der Meter ist die Strecke, die Licht in 3,3 Milliardstelsekunden schafft'];
+    let nr = 0;
+    const laufe = (t: number): void => {
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1);
+        if (nr === 2) perlen.setze(i, [(u - 0.5) * L, YB + 0.33 + 0.1 * Math.sin(u * 2 * Math.PI * 26 - t * 5), Z]);
+        else if (nr === 3) { const kopf = ((t * 0.55) % 1.25) * 1.02, w = kopf - i * 0.0009; perlen.setze(i, i < 160 && w > 0 && w < 1 ? [(w - 0.5) * L, YB + 0.3, Z] : null, 1.9 * (1 - i / 160) ** 1.4); }
+        else perlen.setze(i, null);
+      }
+    };
+    const stelle = (s: number): void => {
+      nr = Math.round(s * 3);
+      viertelbogen.visible = gemessen.visible = nr === 0;
+      mikroskope.visible = nr === 1; flach.visible = nr === 0; xstab.visible = nr > 0;
+      const rm = roehre.material as THREE.MeshStandardMaterial; rm.emissiveIntensity = nr === 2 ? 0.5 : 0; rm.color.set(nr === 2 ? '#ff9a5c' : '#8f8a84');
+      licht.color.set(nr === 2 ? '#ff8a3a' : '#f3f5f3');
+      tafel_((c, B, h) => { c.fillStyle = '#efe8d6'; c.fillRect(0, 0, B, h); c.fillStyle = '#2a2219'; c.textAlign = 'center'; c.textBaseline = 'middle'; schrift(c, h * 0.25, 700); c.fillText(TAFEL[nr]![0], B / 2, h * 0.4); schrift(c, h * 0.108, 600); c.fillText(TAFEL[nr]![1], B / 2, h * 0.7); });
+      text(T[nr]!); laufe(1.5);
+    };
+    stelle(0);
+    return { gruppe: g, blick: [0.06, 0.36, 1], naehe: 0.92, laeuft: true, takt: (_d, t) => (laufe(t), nr > 1), regler: { name: 'Woher der Meter kommt', wert: 0, stelle }, hinweis: 'Gezeichnet sind 26 Wellen. In Wirklichkeit passen über anderthalb Millionen auf den Stab. Der Lichtblitz ist rund eine Milliarde Mal verlangsamt.' };
+  },
 };
+exponate['meter']!.vorher = holeLand;
 export default exponate;

@@ -138,11 +138,6 @@
   autoren: "UNESCO World Heritage Centre"
   titel: "Ironbridge Gorge"
   url: https://whc.unesco.org/en/list/371/
-- id: unesco-falun
-  typ: institution
-  autoren: "UNESCO World Heritage Centre"
-  titel: "Mining Area of the Great Copper Mountain in Falun"
-  url: https://whc.unesco.org/en/list/1027/
 - id: cdli
   typ: institution
   autoren: "Cuneiform Digital Library Initiative (Max-Planck-Institut für Wissenschaftsgeschichte u. a.)"

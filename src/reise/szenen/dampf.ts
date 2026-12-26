@@ -90,7 +90,7 @@ const bau: Szenenbau = (u) => {
 
   /* ---------------------------------------------------------------- Newcomen: Kessel, Zylinder, Balken, Pumpe */
   const N = new Platz(b, [-0.6, y(-0.6, -6) - 0.05, -6.4], 8), AX = -3, AY = 6.7, ARM = 4.1;
-  N.nimm(quader(6.6, 0.24, 5.0), bruch, [0, 0.06, 0]);
+  N.nimm(quader(6.6, 0.24, 5.0, 'y'), bruch, [0, 0.06, 0]);
   N.nimm(quader(0.75, 6.2, 4.6, 'y'), bruch, [AX, 3.1, 0]);
   for (const q of [-1.65, 1.65]) N.nimm(quader(0.5, 2.6, 1.3, 'y'), back, [AX, 7.5, q]);
   N.nimm(quader(6.0, 8.8, 0.36, 'y'), back, [0.1, 4.4, -2.3]).nimm(quader(0.36, 8.8, 4.6, 'y'), back, [3.0, 4.4, 0]);
@@ -131,7 +131,7 @@ const bau: Szenenbau = (u) => {
   const RADW: V3 = F.welt([4.6, 1.85, 1.0]), QUELL = SCH.welt([-1.1, 3.3, -0.2]), ZIEL: V3 = [RADW[0] + 0.1, 3.38, RADW[2]];
   const rinne = (a: V3, c: V3): void => {
     const L = Math.hypot(c[0] - a[0], c[2] - a[2]), w = -Math.atan2(c[2] - a[2], c[0] - a[0]) / GRAD, n = (Math.atan2(c[1] - a[1], L) / GRAD), P = new Platz(b, [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2], w);
-    P.nimm(verbinde([lege(quader(L, 0.05, 0.46, 'x'), [0, -0.12, 0]), lege(quader(L, 0.3, 0.05, 'x'), [0, 0, 0.23]), lege(quader(L, 0.3, 0.05, 'x'), [0, 0, -0.23])]), planke, [0, 0, 0], [0, 0, n]).nimm(quader(L, 0.03, 0.4), wasser, [0, 0.03, 0], [0, 0, n]);
+    P.nimm(verbinde([lege(quader(L, 0.05, 0.46, 'x'), [0, -0.12, 0]), lege(quader(L, 0.3, 0.05, 'x'), [0, 0, 0.23]), lege(quader(L, 0.3, 0.05, 'x'), [0, 0, -0.23])]), planke, [0, 0, 0], [0, 0, n]).nimm(quader(L, 0.03, 0.4, 'y'), wasser, [0, 0.03, 0], [0, 0, n]);
     for (const t of [-0.35, 0.3]) P.nimm(stab([t * L, -0.1, 0.2], [t * L + 0.05, -a[1] + 0.2, 0.4], 0.06, 6), balken).nimm(stab([t * L, -0.1, -0.2], [t * L - 0.05, -a[1] + 0.2, -0.4], 0.06, 6), balken);
   };
   rinne(QUELL, ZIEL);
@@ -166,7 +166,7 @@ const bau: Szenenbau = (u) => {
   const zx = BX - HL;
   A.nimm(zyl(0.36, 0.36, 1.5, 28), stoff('dielen', { farbe: '#8d5a33', farbe2: '#6f4425', p: [0.1, 0, 0.012, 0] }), [zx, 1.25, MZ]);
   for (const yy of [0.52, 0.95, 1.55, 1.98]) A.nimm(huelse(0.36, 0.4, 0.07), 'messing', [zx, yy, MZ]);
-  A.nimm(zyl(0.42, 0.42, 0.1, 28), 'guss', [zx, 2.04, MZ]).nimm(quader(1.15, 0.75, 1.0, 'x'), planke, [zx + 0.05, 0.55, MZ + 1.25]).nimm(quader(1.0, 0.02, 0.86), wasser, [zx + 0.05, 0.9, MZ + 1.25]);
+  A.nimm(zyl(0.42, 0.42, 0.1, 28), 'guss', [zx, 2.04, MZ]).nimm(quader(1.15, 0.75, 1.0, 'x'), planke, [zx + 0.05, 0.55, MZ + 1.25]).nimm(quader(1.0, 0.02, 0.86, 'y'), wasser, [zx + 0.05, 0.9, MZ + 1.25]);
   A.nimm(zyl(0.2, 0.2, 0.62, 20), 'kupfer', [zx - 0.15, 1.02, MZ + 1.25]).nimm(rohr([[zx - 0.34, 0.75, MZ + 0.2], [zx - 0.42, 0.75, MZ + 0.8], [zx - 0.2, 1.3, MZ + 1.2]], 0.07, { seg: 10 }), 'kupfer');
   A.nimm(rohr([[zx, 1.9, MZ - 0.36], [zx, 2.3, MZ - 1.0], [zx, 2.3, -2.9]], 0.09, { seg: 10 }), 'kupfer').nimm(quader(0.34, QY, 0.3, 'y'), 'kalkstein', [QX, QY / 2, MZ + 0.62]).nimm(quader(0.34, QY, 0.3, 'y'), 'kalkstein', [QX, QY / 2, MZ - 0.7]);
   const AW = new Werk(A);

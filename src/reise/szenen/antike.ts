@@ -87,11 +87,11 @@ const bau: Szenenbau = (u) => {
       M.nimm(quader(0.3, 0.55, LANG, 'y'), kalk, [s * 5.62, boden + 0.25, q]);
       M.nimm(quader(0.42, 1.25, 0.42, 'y'), kalk, [s * 5.62, boden + 0.55, q]);
       M.nimm(quader(0.5, 0.12, 0.5), 'kalkstein', [s * 5.62, boden + 1.2, q]);
-      M.nimm(quader(0.9, 0.03, LANG), wasser, [s * 4.86, boden + 0.0, q]);
+      M.nimm(quader(0.9, 0.03, LANG, 'y'), wasser, [s * 4.86, boden + 0.0, q]);
       // Gerinne über dem Rad
       M.nimm(quader(0.98, 0.1, LANG * 0.62), 'holz', [s * 4.86, boden + STUFE - 0.02, q - LANG * 0.3]);
       for (const k of [-1, 1]) M.nimm(quader(0.06, 0.26, LANG * 0.62), 'holz', [s * 4.86 + k * 0.46, boden + STUFE + 0.1, q - LANG * 0.3]);
-      M.nimm(quader(0.86, 0.05, LANG * 0.62), wasser, [s * 4.86, boden + STUFE + 0.08, q - LANG * 0.3]);
+      M.nimm(quader(0.86, 0.05, LANG * 0.62, 'y'), wasser, [s * 4.86, boden + STUFE + 0.08, q - LANG * 0.3]);
       M.nimm(tuch(0.7, 2, (v, w) => {
         const k = w * 1.62;
         return [s * 4.86 + (v - 0.5) * 0.66, boden + STUFE + 0.09 - 0.12 * k - 0.52 * k * k, q + 0.02 + k * 0.56];
@@ -132,9 +132,9 @@ const bau: Szenenbau = (u) => {
   figur(b, M.welt([2.0, bod + 0.02, zq + 0.3]), WINKEL + 75, { haltung: 'heben', gewand: 'kurz', gewandfarbe: '#c8b58d', farbe: '#a57a56' });
   // Verteiler oben und Zulauf der Leitung
   M.nimm(quader(11.6, 2.4, 2.6, 'y'), kalk, [0, HOCH - 0.6, -HALB - 1.3]);
-  M.nimm(quader(10.7, 0.05, 1.5), wasser, [0, HOCH + 0.62, -HALB - 1.35]);
+  M.nimm(quader(10.7, 0.05, 1.5, 'y'), wasser, [0, HOCH + 0.62, -HALB - 1.35]);
   for (const k of [-0.62, 2.0]) M.nimm(quader(11.6, 0.5, 0.3, 'y'), 'kalkstein', [0, HOCH + 0.7, -HALB - k - 0.4]);
-  for (const s of [-1, 1]) M.nimm(quader(0.3, 0.5, 2.9, 'y'), 'kalkstein', [s * 5.65, HOCH + 0.7, -HALB - 1.1]).nimm(quader(0.86, 0.05, 1.3), wasser, [s * 4.86, HOCH + 0.16, -HALB - 0.3]);
+  for (const s of [-1, 1]) M.nimm(quader(0.3, 0.5, 2.9, 'y'), 'kalkstein', [s * 5.65, HOCH + 0.7, -HALB - 1.1]).nimm(quader(0.86, 0.05, 1.3, 'y'), wasser, [s * 4.86, HOCH + 0.16, -HALB - 0.3]);
   for (const s of [-1, 1]) M.nimm(tuch(0.8, 1, (v, w) => [s * 4.86 + (v - 0.5) * 0.8, HOCH + 0.62 - 0.46 * w * w, -HALB - 0.62 + w * 0.5], 4, 6), gischt);
 
   /* Bogenbrücke der Wasserleitung über das Tal */
@@ -144,7 +144,7 @@ const bau: Szenenbau = (u) => {
   A.nimm(arkade({ n: 5, weite: 3.35, pfeiler: 1.1, h: oben, kaempfer: oben - 2.9, tief: 1.7, rand: 1.4 }), kalk, [0, 0, 0]);
   A.nimm(quader(laenge, 0.24, 2.0, 'x'), 'kalkstein', [0, oben - 0.02, 0]);
   for (const s of [-1, 1]) A.nimm(quader(laenge, 0.62, 0.34, 'x'), klein, [0, oben + 0.38, s * 0.72]);
-  A.nimm(quader(laenge, 0.05, 1.1), wasser, [0, oben + 0.44, 0]);
+  A.nimm(quader(laenge, 0.05, 1.1, 'y'), wasser, [0, oben + 0.44, 0]);
   // Ein Stück der Leitung ist noch abgedeckt
   for (let i = 0; i < 9; i++) A.nimm(quader(1.14, 0.16, 1.9, 'x'), 'kalkstein', [-laenge / 2 + 0.7 + i * 1.2, oben + 0.78, 0]);
   for (let i = 0; i < 6; i++) A.nimm(quader(1.5, 0.3, 2.0, 'x'), 'kalkstein', [-laenge / 2 + 0.72 + i * 4.45, oben - 3.05, 0]);

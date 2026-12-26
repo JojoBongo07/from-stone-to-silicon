@@ -47,6 +47,7 @@
     - { von: lcd, typ: technisch, text: "Ein flacher Bildschirm in Farbe." }
     - { von: gui, typ: historisch, text: "Zeigen statt tippen, nun mit dem Finger." }
     - { von: www, typ: historisch, text: "Das Web war der erste Grund, ständig online zu sein." }
+    - { von: freie-software, typ: technisch, text: "In jedem Android-Telefon arbeitet der Linux-Kern." }
   quellen: [merchant-2017, agar-2003, graedel-2015]
   labor: smartphone
 
@@ -299,6 +300,7 @@
     - { von: infinitesimal, typ: technisch, text: "Lernen heißt hier, einer Ableitung bergab zu folgen." }
     - { von: www, typ: technisch, text: "Das Netz lieferte Milliarden Bilder und Texte." }
     - { von: ccd, typ: technisch, text: "Digitalkameras lieferten die Bilder." }
+    - { von: freie-software, typ: historisch, text: "Forschende stellen ihre Werkzeuge samt Quelltext ins Netz." }
   quellen: [rumelhart-1986, krizhevsky-2017, lecun-2015, silver-2016, jumper-2021, werbos-1990, nobel-physik-2024, buolamwini-2018]
   labor: neuron
 

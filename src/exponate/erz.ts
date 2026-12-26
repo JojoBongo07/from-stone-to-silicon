@@ -7,6 +7,7 @@ import { stoff } from '../three/stoff.ts';
 import { deck, rumpf, segel, segelpunkt, speichenrad } from '../reise/szenen/teile.ts';
 import { holz } from './stoffe.ts';
 import { Faeden, altern, bildflaeche, bogen, haufen, keil, keilzahl, lehne, linie, relief, scheibenrelief, tafel, wickel, zeilen, type Maler } from './teile.ts';
+import { pferdekoerper } from './pferd.ts';
 import type { Exponatbau } from './index.ts';
 
 const ton = (f = '#b98f64', f2 = '#94694a', relief = 0.6) => stoff('ton', { farbe: f, farbe2: f2, relief });
@@ -330,7 +331,7 @@ const exponate: Record<string, Exponatbau> = {
     // Erdabdeckung hinten und oben
     b.nimm(unruhe(extr([[-1.62, 0], [1.62, 0], [0.42, 1.52], [-0.42, 1.52]], 1.1, { fase: 0.03 }), 0.03, 4), erde('#8a7547', '#6a5a37'), [0, 0.3, -0.62]);
     b.nimm(extr([[-2.5, 0], [-1.38, 0], [-0.58, 1.02], [-2.5, 1.02]], 2.16), stoff('glas', { farbe: '#4f8a94', deckkraft: 0.6 }), [0, 0.31, 0]);
-    b.nimm(quader(1.9, 0.02, 2.17), stoff('wasser', { farbe: '#4f828a', farbe2: '#2c555d' }), [-1.55, 1.335, 0]);
+    b.nimm(quader(1.9, 0.02, 2.17, 'y'), stoff('wasser', { farbe: '#4f828a', farbe2: '#2c555d' }), [-1.55, 1.335, 0]);
     g.add(b.fertig());
     return { gruppe: g, blick: [0.3, 0.35, 1] };
   },
@@ -506,7 +507,7 @@ const exponate: Record<string, Exponatbau> = {
       for (let j = 0; j < 10; j++) { Z(0.03, 0.27 + j * 0.068, q + (j % 2) * 0.13, true); Z(0.47, 0.27 + j * 0.068, q + (j % 2) * 0.13, true); }
       for (let i = 0; i < 3; i++) Z(0.12 + i * 0.13, 0.225, q, true);
     }
-    b.nimm(quader(0.31, 0.015, 3.36), stoff('wasser', { farbe: '#5c6a55', farbe2: '#3b463a' }), [0.25, 0.31, 0]);
+    b.nimm(quader(0.31, 0.015, 3.36, 'y'), stoff('wasser', { farbe: '#5c6a55', farbe2: '#3b463a' }), [0.25, 0.31, 0]);
     // Deckplatten, vorn abgenommen
     for (let k = 0; k < 6; k++) b.nimm(unruhe(kasten(0.72, 0.09, 0.3, 0.015), 0.012, 6, k), kalk(), [0.25, 0.97, -1.52 + k * 0.32], [0, zwischen(z, -2, 2), 0]);
     b.nimm(unruhe(kasten(0.72, 0.09, 0.3, 0.015), 0.012, 6, 9), kalk(), [1.05, 1.0, 0.95], [0, 34, 5]);
@@ -585,8 +586,8 @@ const exponate: Record<string, Exponatbau> = {
     const g = new THREE.Group(), b = new Bau(), h = holz(), lehm = stoff('lehm', { farbe: '#a88455', farbe2: '#80613c' });
     const profil: P2[] = [[-2.3, 0], [2.3, 0], [2.3, 0.4], [1.35, 0.42], [1.05, 0.85], [-0.4, 1.0], [-2.3, 1.02]];
     b.nimm(unruhe(extr(profil, 1.8, { fase: 0.02 }), 0.02, 4), erde('#a08150', '#7b623c'));
-    b.nimm(quader(1.05, 0.02, 1.76), stoff('wasser', { farbe: '#4f8088', farbe2: '#2c535b' }), [1.8, 0.47, 0]);
-    b.nimm(quader(1.6, 0.02, 0.2), stoff('wasser', { farbe: '#4f8088', farbe2: '#2c535b' }), [-1.4, 1.03, 0.45]);
+    b.nimm(quader(1.05, 0.02, 1.76, 'y'), stoff('wasser', { farbe: '#4f8088', farbe2: '#2c535b' }), [1.8, 0.47, 0]);
+    b.nimm(quader(1.6, 0.02, 0.2, 'y'), stoff('wasser', { farbe: '#4f8088', farbe2: '#2c535b' }), [-1.4, 1.03, 0.45]);
     for (const s of [-1, 1]) b.nimm(unruhe(dreh([[0, 0], [0.16, 0], [0.12, 1.2], [0.09, 1.4], [0, 1.42]], 18), 0.012, 6), lehm, [-0.15, 0.95, s * 0.42]);
     b.nimm(rohr([[-0.15, 2.28, -0.5], [-0.15, 2.28, 0.5]], 0.045), h);
     g.add(b.fertig());
@@ -612,32 +613,8 @@ const exponate: Record<string, Exponatbau> = {
   },
 
   pferd: () => {
-    const b = new Bau(), f = stoff('fell', { farbe: '#8a5a35', farbe2: '#6a4226', skala: 1.5, relief: 0.22 }), d = stoff('fell', { farbe: '#3a2a20', farbe2: '#1f1611', skala: 1.6, relief: 0.6 }), hell = stoff('fell', { farbe: '#b08a63', farbe2: '#8a5a35', skala: 1.5, relief: 0.2 }), huf = stoff('glatt', { farbe: '#2b231d', rau: 0.5 });
-    // Rumpf, Kruppe, Schulter
-    b.nimm(unruhe(rohr([[-0.78, 1.16, 0], [-0.45, 1.17, 0], [0, 1.09, 0], [0.35, 1.1, 0], [0.62, 1.1, 0]], (t) => 0.2 + 0.12 * Math.sin(Math.PI * (0.18 + t * 0.7)) ** 0.7 + 0.015 * Math.cos(t * 9), { seg: 30, stuecke: 60 }), 0.008, 5), f);
-    for (const s of [-1, 1]) {
-      b.nimm(kugel(0.29, [1.0, 1.12, 0.68], 26), f, [-0.56, 1.12, s * 0.09], [0, 0, 18]);
-      b.nimm(kugel(0.27, [0.78, 1.18, 0.6], 26), f, [0.45, 1.08, s * 0.11], [0, 0, -16]);
-      // Vorderbein und Hinterbein mit Gelenken
-      const vor = s > 0 ? 0.1 : -0.04, rueck = s > 0 ? -0.06 : 0.07;
-      b.nimm(rohr([[0.45, 0.98, s * 0.15], [0.47 + vor * 0.5, 0.56, s * 0.145], [0.47 + vor, 0.17, s * 0.14], [0.5 + vor * 1.1, 0.09, s * 0.14]], (t) => 0.115 - 0.075 * Math.min(1, t * 1.35) + 0.014 * Math.exp(-(((t - 0.47) / 0.06) ** 2)) + 0.012 * Math.exp(-(((t - 0.9) / 0.05) ** 2)), { seg: 16, stuecke: 40 }), f);
-      b.nimm(dreh([[0, 0], [0.074, 0], [0.056, 0.1], [0, 0.11]], 20), huf, [0.52 + vor * 1.1, 0, s * 0.14]);
-      b.nimm(rohr([[-0.58, 1.0, s * 0.14], [-0.47 + rueck * 0.4, 0.78, s * 0.15], [-0.72 + rueck, 0.52, s * 0.145], [-0.66 + rueck, 0.18, s * 0.14], [-0.61 + rueck, 0.09, s * 0.14]], (t) => 0.16 - 0.118 * Math.min(1, t * 1.6) + 0.018 * Math.exp(-(((t - 0.56) / 0.05) ** 2)) + 0.012 * Math.exp(-(((t - 0.92) / 0.04) ** 2)), { seg: 16, stuecke: 50 }), f);
-      b.nimm(dreh([[0, 0], [0.074, 0], [0.056, 0.1], [0, 0.11]], 20), huf, [-0.59 + rueck, 0, s * 0.14]);
-      b.nimm(dreh([[0.036, 0], [0.03, 0.07], [0, 0.15]], 12), f, [0.98, 1.98, s * 0.062], [s * 14, 0, -6], [1, 1, 0.55]);
-      b.nimm(kugel(0.022), huf, [1.12, 1.87, s * 0.092]);
-      b.nimm(kugel(0.014), huf, [1.39, 1.545, s * 0.045]);
-    }
-    // Hals und Kopf
-    b.nimm(rohr([[0.4, 1.17, 0], [0.7, 1.45, 0], [0.88, 1.72, 0], [1.0, 1.93, 0]], (t) => 0.265 - 0.15 * t, { seg: 24, stuecke: 40, flach: 0.62 }), f);
-    b.nimm(rohr([[0.96, 1.93, 0], [1.1, 1.82, 0], [1.26, 1.66, 0], [1.4, 1.5, 0]], (t) => 0.128 - 0.062 * t + 0.02 * Math.sin(t * 3), { seg: 22, stuecke: 40, flach: 0.8 }), f);
-    b.nimm(kugel(0.115, [1.15, 0.85, 0.72]), f, [1.07, 1.77, 0], [0, 0, -44]);
-    b.nimm(kugel(0.078, [1.05, 0.95, 0.9]), hell, [1.39, 1.51, 0], [0, 0, -40]);
-    // Stehmähne und Schweif
-    const kamm = linie([[0.5, 1.45, 0], [0.68, 1.66, 0], [0.84, 1.88, 0], [0.96, 2.04, 0], [1.05, 2.0, 0]], 60);
-    const z = zufall(3);
-    for (let i = 0; i < 59; i++) for (const s of [-1, 1]) { const p = kamm[i]!; b.nimm(rohr([[p[0] + 0.05, p[1] - 0.08, s * 0.012], [p[0] - 0.02, p[1] + 0.05, s * 0.018], [p[0] - 0.07 + zwischen(z, -0.02, 0.02), p[1] + 0.12, s * zwischen(z, 0.005, 0.04)]], (t) => 0.02 * (1 - 0.7 * t), { seg: 5, stuecke: 5 }), d); }
-    for (let i = 0; i < 26; i++) { const a = zwischen(z, -0.05, 0.05), c = zwischen(z, -0.05, 0.05); b.nimm(rohr([[-0.93, 1.26, a * 0.3], [-1.05 + c * 0.5, 1.08, a], [-1.06 + c, 0.75, a * 1.4], [-1.02 + c * 1.3, 0.42 + z() * 0.12, a]], (t) => 0.022 * (1 - 0.6 * t), { seg: 5, stuecke: 12 }), d); }
+    const b = new Bau();
+    pferdekoerper(b);
     // Zaum mit Geweihknebeln
     const leder = stoff('leder', { farbe: '#c08a50', farbe2: '#8a5c30' });
     const um = (x: number, y: number, r: number, w: number, fl: number): void => void b.nimm(ring(r, 0.011, 30, 8), leder, [x, y, 0], [90, 0, w], [1, fl, 1]);

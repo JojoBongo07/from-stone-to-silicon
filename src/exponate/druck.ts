@@ -148,7 +148,7 @@ const exponate: Record<string, Exponatbau> = {
     // Zwei Felswände, dazwischen die Brücke aus Gras
     b.nimm(unruhe(extr([[-3.0, 0], [-0.95, 0], [-1.1, 0.7], [-1.02, 1.3], [-1.15, 1.6], [-3.0, 1.6]], 1.9, { fase: 0.04 }), 0.07, 2.4), fels);
     b.nimm(unruhe(extr([[0.95, 0], [2.7, 0], [2.7, 2.35], [2.2, 2.35], [1.85, 1.95], [1.5, 1.6], [1.15, 1.6], [1.0, 1.1], [1.12, 0.6]], 1.9, { fase: 0.04 }), 0.07, 2.4, 3), fels);
-    b.nimm(quader(2.1, 0.06, 1.9), stoff('wasser', { farbe: '#5d9290', farbe2: '#2f5d5f' }), [0, 0.03, 0]);
+    b.nimm(quader(2.1, 0.06, 1.9, 'y'), stoff('wasser', { farbe: '#5d9290', farbe2: '#2f5d5f' }), [0, 0.03, 0]);
     // Pflaster, Brüstung, Treppe
     for (let i = 0; i < 8; i++) for (let k = 0; k < 4; k++) b.nimm(unruhe(kasten(0.225, 0.07, 0.17, 0.02), 0.012, 7, i * 5 + k), mauer, [-2.85 + i * 0.235, 1.63, -0.27 + k * 0.18], [0, zwischen(z, -5, 5), 0]);
     for (let i = 0; i < 7; i++) for (const s of [-1, 1]) for (let y = 0; y < 2; y++) b.nimm(unruhe(kasten(0.25, 0.13, 0.16, 0.025), 0.014, 7, i * 3 + y), mauer, [-2.85 + i * 0.26 + y * 0.08, 1.67 + y * 0.13, s * 0.48]);

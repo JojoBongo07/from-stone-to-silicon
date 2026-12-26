@@ -752,4 +752,53 @@
     - { von: www, typ: technisch, text: "Eine Webseite, die zurückschreibt." }
     - { von: buchdruck, typ: historisch, text: "Lexika entstanden mit dem Druck." }
     - { von: zeitschrift, typ: historisch, text: "Gegenseitige Kontrolle, nun ohne Zulassung." }
+    - { von: freie-software, typ: historisch, text: "Lesen, ändern, weitergeben: Die Lizenz stammte zuerst aus dem GNU-Projekt." }
   quellen: [giles-2005, reagle-2010]
+
+- id: freie-software
+  epoche: netz
+  kategorie: rechnen
+  art: erfindung
+  gewicht: 2
+  jahr: 1983
+  genauigkeit: genau
+  name: Freie Software und Linux
+  auch: [Open Source, Linux, GNU, Copyleft, GPL, Quelltext]
+  kurz: Jeder darf das Programm lesen, ändern und weitergeben. Auf dieser Abmachung steht heute fast das ganze Netz.
+  personen:
+    - { name: Richard Stallman, leben: "geb. 1953", rolle: "begann das GNU-Projekt und schrieb die Lizenz GPL" }
+    - { name: Linus Torvalds, leben: "geb. 1969", rolle: "schrieb als Student den Kern von Linux" }
+  materialien: [Quelltext, Lizenz]
+  problem: >-
+    Lange lag der Quelltext eines Programms einfach bei. Um 1980 gaben Firmen zunehmend nur noch fertige Maschinenbefehle
+    heraus. Am MIT wollte Richard Stallman die Steuerung eines Druckers verbessern. Wer den Quelltext besaß, hatte aber
+    unterschrieben, ihn niemandem zu zeigen.
+  funktion: >-
+    Die Lizenz GPL dreht das Urheberrecht um. Jeder darf das Programm benutzen, untersuchen, verändern und weitergeben. Wer
+    eine veränderte Fassung verbreitet, muss dieselben Rechte weiterreichen und den Quelltext dazulegen. So kann niemand das
+    gemeinsame Werk hinter sich abschließen.
+  herstellung: >-
+    Das GNU-Projekt schrieb Übersetzer, Editor und Werkzeuge. Linus Torvalds fügte 1991 den Kern hinzu, also den Teil, der
+    Speicher, Geräte und Programme verwaltet. Andere schickten ihm Verbesserungen über das Netz. Bis heute prüfen Betreuer jede
+    Änderung, bevor sie aufgenommen wird. Viele der Beteiligten arbeiten inzwischen im Auftrag von Firmen.
+  wirkung: >-
+    Linux läuft auf Servern, in Routern, in jedem Android-Telefon und seit 2017 auf allen 500 schnellsten Rechnern der Welt. Wer
+    heute ein Programm schreibt, setzt es zum größten Teil aus Bausteinen zusammen, die andere verschenkt haben. Auch diese
+    Anwendung.
+  besonders: >-
+    Torvalds stellte sein System im August 1991 mit den Worten vor, es sei nur ein Hobby und werde nicht so groß und
+    professionell wie GNU.
+  debatte: >-
+    Frei bedeutet hier Freiheit, nicht kostenlos. Und das Modell hat eine Schwachstelle: Manchen Baustein, den alle benutzen,
+    pflegen nur wenige Menschen nebenbei. 2014 fand man in OpenSSL, das einen großen Teil des Webs verschlüsselte, einen Fehler,
+    der zwei Jahre lang niemandem aufgefallen war. Er bekam den Namen Heartbleed.
+  stationen:
+    - { jahr: 1983, art: erfindung, ort: "Cambridge, Massachusetts, USA", region: nordamerika, lat: 42.36, lon: -71.09, text: "Stallman kündigt ein freies Betriebssystem an." }
+    - { jahr: 1991, art: weiterentwicklung, ort: "Helsinki, Finnland", region: europa, lat: 60.17, lon: 24.94, text: "Torvalds stellt den Linux-Kern ins Netz." }
+    - { jahr: 2008, art: skalierung, ort: "Mountain View, USA", region: nordamerika, lat: 37.42, lon: -122.08, text: "Android bringt den Linux-Kern in die Hosentasche." }
+  links:
+    - { von: programmiersprache, typ: technisch, text: "Quelltext können Menschen lesen und verbessern, Maschinencode kaum." }
+    - { von: internet, typ: technisch, text: "Zusammenarbeit von Leuten, die sich nie begegnet sind." }
+    - { von: pc, typ: technisch, text: "Ein gewöhnlicher Rechner auf dem Schreibtisch eines Studenten genügte." }
+    - { von: zeitschrift, typ: parallel, text: "Auch die Wissenschaft lebt davon, dass andere nachprüfen und weiterbauen." }
+  quellen: [stallman-gnu, torvalds-1991, lerner-2002, eghbal-2020, durumeric-2014, top500-betriebssysteme]

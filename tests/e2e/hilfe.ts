@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test as basis, type Page } from '@playwright/test';
 
 /** Jeder Test schlägt fehl, wenn die Seite einen Fehler wirft oder in die Konsole schreibt. */
@@ -14,6 +15,11 @@ export const test = basis.extend<{ sauber: string[] }>({
   ],
 });
 export { expect };
+
+/** Der Bestand, wie ihn `npm run content` gebaut hat; die Tests zählen nicht von Hand mit */
+const bestand = (JSON.parse(readFileSync(new URL('../../src/generated/de/core.json', import.meta.url), 'utf8')) as { tech: { id: string; epoche: string }[] }).tech;
+export const ANZAHL = bestand.length;
+export const anzahlIn = (epoche: string): number => bestand.filter((t) => t.epoche === epoche).length;
 
 export const ANSICHTEN = [
   '', 'reise', 'reise/schlag', 'reise/silizium', 'baum', 'baum/dampfmaschine', 'archiv', 'archiv/rad', 'archiv?m=schubladen',

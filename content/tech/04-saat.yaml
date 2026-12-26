@@ -1031,6 +1031,9 @@
     - von: fermentation
       typ: technisch
       text: Milchsäurebakterien säuern die Milch.
+    - von: salz
+      typ: plausibel
+      text: "Eingesalzen hält Käse länger."
   quellen: [salque-2012, evershed-2008]
 
 - id: brunnen
@@ -1075,3 +1078,48 @@
       typ: plausibel
       text: Kerbverbindungen sind sehr alt, eine durchgehende Überlieferung ist nicht belegt.
   quellen: [tegel-2012, mathieu-1997]
+
+- id: salz
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: -6000
+  genauigkeit: circa
+  name: Salzgewinnung
+  auch: [Kochsalz, Natriumchlorid, Sole, Saline, Briquetage, Salzbergwerk]
+  kurz: Eine Quelle, die niemand trinken mag, wird zum Schatz. Salz braucht jeder, und kaum ein Ort hat genug davon.
+  materialien: [Sole, Brennholz, Ton]
+  problem: >-
+    Wer viel Fleisch isst, nimmt genug Salz auf. Getreide enthält fast keines. Mit dem Ackerbau wuchs der Bedarf
+    deshalb vermutlich, für Menschen wie für ihre Herden. Doch Salz liegt selten offen da. Meist steckt es gelöst im
+    Meer oder in einzelnen Quellen.
+  funktion: >-
+    Wasser verdampft, Salz nicht. Kristalle fallen aber erst aus, wenn die Lösung gesättigt ist, bei rund 36 Gramm auf
+    100 Gramm Wasser. Von Meerwasser müssen dafür neun Zehntel verschwinden. Streut man Salz auf Fleisch oder Fisch,
+    entzieht es den Keimen das Wasser, das sie zum Leben brauchen.
+  herstellung: >-
+    In Lunca goss man die Sole wohl über brennendes Holz und kratzte die Kruste aus der Asche. Später kochte man sie in
+    Tonformen ein, bis ein harter Kuchen blieb, den man tragen und tauschen konnte. An heißen Küsten übernimmt die Sonne
+    das Verdampfen, im Gebirge folgten Bergleute dem Steinsalz unter Tage.
+  wirkung: >-
+    Salz machte Fisch, Fleisch und Käse haltbar und damit handelbar. Es verband Küsten mit dem Binnenland: Siedereien in
+    Belize versorgten die Städte der Maya im Inneren Yucatáns. Und weil niemand darauf verzichten kann, ließ es sich
+    besteuern. Chinas Han-Kaiser taten das ebenso wie Frankreichs Könige und die Briten in Indien.
+  besonders: >-
+    Bergleute in Hallstatt aßen vor etwa 2700 Jahren Blauschimmelkäse und tranken Bier. Man weiß es, weil das Salz im
+    Berg sogar ihren Kot erhalten hat, samt dem Erbgut der Schimmelpilze und Hefen.
+  debatte: >-
+    Lunca gilt als älteste nachgewiesene Saline Europas und vielleicht der Welt. Wer Meerwasser in der Sonne trocknen
+    ließ, hinterließ allerdings kaum Spuren. Gut möglich, dass es Ältere gab.
+  stationen:
+    - { jahr: -6000, art: erfindung, ort: "Lunca, Rumänien", region: europa, lat: 47.2, lon: 26.3, text: "Neben einer Salzquelle wächst ein Hügel aus Asche und Holzkohle, fast drei Meter hoch." }
+    - { jahr: -1100, art: weiterentwicklung, ort: "Hallstatt, Österreich", region: europa, lat: 47.56, lon: 13.64, text: "Bergleute holen Salz aus dem Fels." }
+    - { jahr: -900, art: skalierung, ort: "Zhongba am Jangtse, China", region: ostasien, lat: 30.35, lon: 108.0, text: "Siedereien, chemisch nachgewiesen an Rückständen in den Töpfen." }
+    - { jahr: 600, art: skalierung, ort: "Paynes Creek, Belize", region: mesoamerika, lat: 16.35, lon: -88.6, text: "Einundvierzig Salzwerke an einer Lagune arbeiten für die Maya-Städte im Landesinneren." }
+  links:
+    - { von: keramik, typ: technisch, text: "In Tonformen kocht die Sole zu festen Kuchen ein." }
+    - { von: feuernutzung, typ: technisch, text: "Verdampfen kostet vor allem Holz." }
+    - { von: ackerbau, typ: plausibel, text: "Wer von Getreide lebt, muss zusalzen." }
+    - { von: bergbau, typ: historisch, text: "In Hallstatt führte der Weg zum Salz in den Berg." }
+  quellen: [weller-2005, sordoillet-2018, harding-2013, flad-2005, mckillop-2005, maixner-2021, unesco-hallstatt]

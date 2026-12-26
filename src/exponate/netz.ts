@@ -8,7 +8,7 @@ import { stoff } from '../three/stoff.ts';
 import { ATOME, BINDUNGEN, BRUECKE } from './daten/artemisinin.ts';
 import type { Exponatbau } from './index.ts';
 import { alu, guss, holz, klar, kupfer, lack, matt, messing, nord, schwarz, stahl } from './stoffe.ts';
-import { Faeden, Schwarm, anzeige, bildtext, linie, schirm, schrift, teil, weich } from './teile.ts';
+import { Faeden, Schwarm, anzeige, bildtext, liegend, linie, schirm, schrift, teil, weich } from './teile.ts';
 
 const gold = (): THREE.Material => stoff('metall', { farbe: '#d9b25a', farbe2: '#a8823a', p: [0.1, 0, 0, 0], rau: 0.28, metall: 0.75 });
 const dunkelholz = (): THREE.Material => holz('#3b3a3c', '#29282a');
@@ -800,7 +800,84 @@ const artemisinin: Exponatbau = () => {
   return { gruppe: g, blick: [0.02, 0.16, 1], laeuft: true, takt: (_d, t) => (laufe(t), true), regler: { name: 'Eisen nähert sich', wert: 0.3, stelle }, hinweis: 'Links ein Zweig des Einjährigen Beifußes, rechts das Molekül aus ihm. In Wirklichkeit ist es etwa einen Millionstel Millimeter groß. Rot ist Sauerstoff, dunkel Kohlenstoff, weiß Wasserstoff, braun das Eisen.' };
 };
 /** Messingstab mit Holzfuß, der ein schwebendes Modell trägt */
+/** Dieselbe Funktion als Quelltext und als Maschinencode (gcc für den 80386, mit dem Fehler) */
+const summe = (neu: boolean): string[] => ['int summe(int *w, int n) {', '  int i, s = 0;', `  for (i = 0; i ${neu ? '<' : '<='} n; i++)`, '    s += w[i];', '  return s;', '}'];
+const SUMME_MASCHINE = '8b 4c 24 04 8b 54 24 08 85 d2 78 17 89 c8 8d 4c 91 04 ba 00 00 00 00 03 10 83 c0 04 39 c8 75 f7 89 d0 c3 ba 00 00 00 00 eb f6'.split(' ');
+const freieSoftware: Exponatbau = () => {
+  const g = new THREE.Group(), b = new Bau(), beige = lack('#d5cdb8', 0.55), tief = lack('#b3aa93', 0.6), X = -0.25, Z = 0.1;
+  b.nimm(kasten(5.2, 0.08, 3.0, 0.02), dunkelholz(), [0, 0.04, -0.15]);
+  // Rechner mit 386er unter dem Bildschirm, Tastatur davor
+  b.nimm(kasten(1.75, 0.32, 1.25, 0.03), beige, [X, 0.25, Z]).nimm(kasten(0.5, 0.05, 0.02, 0.006), tief, [X + 0.48, 0.32, Z + 0.63]).nimm(kasten(0.44, 0.012, 0.02, 0.002), schwarz(), [X + 0.48, 0.32, Z + 0.638]).nimm(kasten(0.13, 0.05, 0.03, 0.008), tief, [X - 0.7, 0.2, Z + 0.635]);
+  for (let i = 0; i < 9; i++) b.nimm(kasten(0.03, 0.14, 0.012, 0.003), tief, [X - 0.5 + i * 0.06, 0.29, Z + 0.63]);
+  b.nimm(kasten(1.5, 0.07, 0.52, 0.02), beige, [X, 0.115, Z + 1.02], [4, 0, 0]);
+  for (let r = 0; r < 5; r++) for (let k = 0; k < 15; k++) b.nimm(kasten(r === 4 && k > 3 && k < 11 ? 0.09 : 0.078, 0.034, 0.072, 0.01), (k + r) % 13 < 2 ? tief : lack('#e6e0d0', 0.55), [X - 0.655 + k * 0.0935, 0.165 - r * 0.0063, Z + 0.84 + r * 0.088], [4, 0, 0]);
+  g.add(b.fertig());
+  type Schirm = { male: ReturnType<typeof schirm>['male'] };
+  /** Röhrenbildschirm: tiefes Gehäuse, eingelassene Scheibe */
+  const roehre = (pos: V3, m: number, dreh_: number, px: number): Schirm => {
+    const o = teil(g, (q) => {
+      q.nimm(kasten(1.36, 1.1, 0.3, 0.06), beige, [0, 0.72, 0]).nimm(kasten(1.16, 0.92, 0.42, 0.1), beige, [0, 0.72, -0.3]).nimm(kasten(0.8, 0.64, 0.34, 0.1), beige, [0, 0.7, -0.6]).nimm(kasten(1.12, 0.87, 0.02, 0.008), schwarz(), [0, 0.75, 0.145]).nimm(zyl(0.3, 0.38, 0.14, 40), tief, [0, 0.09, -0.12]).nimm(kugel(0.018, [1, 1, 0.5], 12), leuchte('#7fbf6a', 0.35), [0.55, 0.23, 0.15]);
+    }, pos), s_ = schirm(1.04, 0.79, px, { leuchtet: 0.6, rau: 0.18 });
+    o.scale.setScalar(m); o.rotation.y = dreh_ * GRAD; s_.mesh.position.set(0, 0.75, 0.1575); o.add(s_.mesh);
+    return { male: s_.male };
+  };
+  const haupt = roehre([X, 0.41, Z - 0.05], 1, 0, 820), ANDERE: { pos: V3; w: number }[] = [{ pos: [-2.0, 0.08, -0.05], w: 26 }, { pos: [-1.4, 0.08, -1.05], w: 12 }, { pos: [0.95, 0.08, -1.05], w: -12 }, { pos: [1.65, 0.08, -0.1], w: -26 }];
+  const klein = ANDERE.map((a) => roehre(a.pos, 0.72, a.w, 420));
+  // Leitungen vom großen Rechner zu den anderen
+  const wege = ANDERE.map(({ pos: [x, , z] }) => { const s0 = Math.sign(x - X); return new THREE.CatmullRomCurve3([[X + s0 * 0.88, 0.12, Z - 0.35], [X + s0 * 1.1, 0.1, Z - 0.45], [(X + x) / 2 + s0 * 0.2, 0.1, (Z + z) / 2 - 0.28], [x - s0 * 0.1, 0.1, z - 0.12]].map((p) => new THREE.Vector3(...(p as V3)))); });
+  teil(g, (q) => { for (const w of wege) q.nimm(rohr(w.getPoints(24).map((v): V3 => [v.x, v.y, v.z]), 0.016, { seg: 8 }), lack('#8d9698', 0.5)); });
+  const perlen = new Schwarm(g, 24, 0.045, leuchte('#f3f5f3', 0.35), [X, 0.2, Z]);
+  // Davor: Band des GNU-Projekts, Disketten, der Ausdruck von 1991
+  teil(g, (q) => {
+    q.nimm(zyl(0.36, 0.36, 0.055, 60), stoff('glatt', { farbe: '#33261f', rau: 0.32 }), [0, 0.05, 0]).nimm(zyl(0.17, 0.17, 0.075, 40), lack('#cfd3d2', 0.5), [0, 0.05, 0]);
+    for (const y of [0.012, 0.088]) q.nimm(zyl(0.46, 0.46, 0.01, 60), klar('#dfe8e6', 0.22), [0, y, 0]);
+  }, [1.78, 0.08, 0.92]);
+  const etikett = schirm(0.32, 0.32, 300, { grund: '#d8d0ba', rau: 0.9 });
+  etikett.mesh.geometry = new THREE.CircleGeometry(0.16, 48);
+  liegend(etikett.mesh, [1.78, 0.176, 0.92], 0); g.add(etikett.mesh);
+  etikett.male((c, B, H) => { c.fillStyle = '#d8d0ba'; c.fillRect(0, 0, B, H); c.fillStyle = TINTE; c.textAlign = 'center'; c.textBaseline = 'middle'; schrift(c, H * 0.17, 700); c.fillText('GNU', B / 2, H * 0.3); c.fillText('Emacs', B / 2, H * 0.5); c.fillStyle = ROT; schrift(c, H * 0.14, 700); c.fillText('150 $', B / 2, H * 0.72); });
+  for (const [x, z, w, f] of [[0.86, 1.02, 8, '#2f4a63'], [1.08, 0.98, -14, '#30312f']] as const) teil(g, (q) => void q.nimm(kasten(0.32, 0.022, 0.33, 0.006), lack(f, 0.5), [0, 0.011, 0]).nimm(kasten(0.17, 0.005, 0.1, 0.001), alu(), [0.02, 0.024, -0.11]).nimm(kasten(0.25, 0.003, 0.15, 0.001), matt('#ece7d9'), [0, 0.0235, 0.08]), [x, x > 1 ? 0.106 : 0.08, z]).rotation.set(x > 1 ? 0.03 : 0, w * GRAD, 0);
+  const blatt_ = schirm(1.2, 0.8, 1000, { grund: '#cfc9b8', rau: 0.95 });
+  liegend(blatt_.mesh, [-1.82, 0.084, 0.86], 9); g.add(blatt_.mesh);
+  blatt_.male((c, B, H) => {
+    c.fillStyle = '#cfc9b8'; c.fillRect(0, 0, B, H); c.fillStyle = '#b9c4b2'; for (let i = 0; i < 4; i++) c.fillRect(0, H * (0.12 + i * 0.25), B, H * 0.125);
+    c.fillStyle = '#8f897a'; for (let i = 0; i < 9; i++) for (const x of [0.028, 0.972]) { c.beginPath(); c.arc(B * x, H * (0.06 + i * 0.11), H * 0.016, 0, 7); c.fill(); }
+    c.fillStyle = TINTE; c.textBaseline = 'middle'; c.textAlign = 'left';
+    ['comp.os.minix, 25 Aug 91', '', 'Hello everybody out there using minix -', "I'm doing a (free) operating system (just", "a hobby, won't be big and professional", 'like gnu) for 386(486) AT clones.'].forEach((t, i) => { c.font = `${i ? 600 : 700} ${H * 0.074}px ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace`; c.fillText(t, B * 0.07, H * (0.14 + i * 0.145), B * 0.87); });
+  });
+  const text = bildtext(g), T = ['Nur Maschinenbefehle: Das Programm läuft, aber niemand kann hineinsehen', 'Der Quelltext liegt bei. Jeder kann ihn lesen', 'Jemand bemerkt: Die Schleife läuft einmal zu weit', '… und ändert ein Zeichen', 'Wer die Änderung weitergibt, muss sie offen lassen. So bekommen sie alle'], MONO = "ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace", GRUND = '#10181a', HELL = '#dfe6e2', FINDER = 3;
+  let nr = 2;
+  const zeichneHaupt = (neu: boolean): void => haupt.male((c, B, H) => {
+    c.fillStyle = GRUND; c.fillRect(0, 0, B, H); c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillStyle = HELL;
+    if (nr === 0) { c.font = `600 ${H * 0.088}px ${MONO}`; SUMME_MASCHINE.forEach((z, i) => c.fillText(z, B * (0.07 + (i % 7) * 0.128), H * (0.16 + Math.floor(i / 7) * 0.138))); return; }
+    c.font = `600 ${H * 0.078}px ${MONO}`;
+    summe(neu).forEach((z, i) => { const y = H * (0.16 + i * 0.138); if (i === 2 && neu) { c.fillStyle = 'rgba(127,191,106,.3)'; c.fillRect(B * 0.03, y - H * 0.062, B * 0.94, H * 0.124); c.fillStyle = HELL; } c.fillText(z, B * 0.055, y); });
+  });
+  const zeichneKlein = (i: number, stand: 'maschine' | 'alt' | 'fehler' | 'neu'): void => klein[i]!.male((c, B, H) => {
+    c.fillStyle = GRUND; c.fillRect(0, 0, B, H); c.textBaseline = 'middle'; c.textAlign = 'left';
+    if (stand === 'maschine') { c.fillStyle = HELL; c.font = `600 ${H * 0.13}px ${MONO}`; for (let k = 0; k < 20; k++) c.fillText(SUMME_MASCHINE[k + i * 4]!, B * (0.07 + (k % 4) * 0.225), H * (0.15 + Math.floor(k / 4) * 0.175)); return; }
+    c.fillStyle = 'rgba(223,230,226,.4)'; [[0.06, 0.62, 0.13], [0.12, 0.34, 0.25], [0.18, 0.3, 0.73], [0.12, 0.32, 0.85]].forEach(([x, l, y]) => c.fillRect(B * x!, H * y!, B * l!, H * 0.035));
+    if (stand !== 'alt') { c.fillStyle = stand === 'fehler' ? '#a8321f' : '#3f7a4c'; c.fillRect(0, H * 0.35, B, H * 0.31); }
+    c.fillStyle = '#f3f5f3'; c.font = `700 ${H * 0.23}px ${MONO}`; c.textAlign = 'center'; c.fillText(stand === 'neu' ? 'i < n' : 'i <= n', B / 2, H * 0.515);
+  });
+  const laufe = (t: number): void => {
+    // Quelltext geht hinaus (1), die Änderung kommt zurück und geht dann an alle (4)
+    for (let i = 0; i < 4; i++) for (let k = 0; k < 6; k++) {
+      const u = (t * 0.45 + k / 6) % 1, an = nr === 1 || nr === 4, w = wege[i]!, q = nr === 4 && i === FINDER ? 1 - u : u;
+      const v = an ? w.getPointAt(q) : null;
+      perlen.setze(i * 6 + k, v ? [v.x, v.y + 0.035, v.z] : null, k % 2 ? 0.75 : 1);
+    }
+  };
+  const stelle = (s: number): void => {
+    nr = Math.round(s * 4);
+    zeichneHaupt(nr === 4);
+    klein.forEach((_, i) => zeichneKlein(i, nr === 0 ? 'maschine' : nr === 4 ? 'neu' : i === FINDER && nr > 1 ? (nr === 2 ? 'fehler' : 'neu') : 'alt'));
+    text(T[nr]!); laufe(1.4);
+  };
+  stelle(0.5);
+  return { gruppe: g, blick: [-0.02, 0.42, 1], naehe: 0.86, laeuft: true, takt: (_d, t) => (laufe(t), true), regler: { name: 'Weitergeben', wert: 0.5, stelle }, hinweis: 'Die Funktion addiert eine Liste von Zahlen und ist ein Beispiel. Echt sind die Maschinenbefehle, die ein Übersetzer daraus macht, und der Wortlaut auf dem Ausdruck.' };
+};
 function staenderF(b: Bau, x: number, z: number, h: number): void { b.nimm(zyl(0.42, 0.45, 0.06, 50), dunkelholz(), [x, 0.03, z]).nimm(stab([x, 0.05, z], [x, h, z], 0.022, 12), messing()); }
 
-const exponate: Record<string, Exponatbau> = { internet, mikroprozessor, lcd, artemisinin, mobiltelefon, gui, gentechnik, mrt, pc, 'public-key': publicKey, 'lithium-ionen': lithiumIonen, '3d-druck': druck3d, flash, www, mems, 'blaue-led': blaueLed, wlan, suchmaschine, wikipedia };
+const exponate: Record<string, Exponatbau> = { 'freie-software': freieSoftware, internet, mikroprozessor, lcd, artemisinin, mobiltelefon, gui, gentechnik, mrt, pc, 'public-key': publicKey, 'lithium-ionen': lithiumIonen, '3d-druck': druck3d, flash, www, mems, 'blaue-led': blaueLed, wlan, suchmaschine, wikipedia };
 export default exponate;

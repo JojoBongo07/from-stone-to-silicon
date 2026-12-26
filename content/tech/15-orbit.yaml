@@ -325,6 +325,7 @@
     - { von: chronometer, typ: historisch, text: "Harrison brachte die Heimatzeit mit aufs Schiff, GPS funkt sie." }
     - { von: kompass, typ: parallel, text: "Auch er zeigte den Weg, wenn kein Stern zu sehen war." }
     - { von: weltkarte, typ: technisch, text: "Ein Ort braucht ein Netz aus Koordinaten." }
+    - { von: meter, typ: technisch, text: "Entfernung ist Laufzeit des Lichts. So ist heute auch der Meter festgelegt." }
   quellen: [easton-2013, ceruzzi-2018, ashby-2003]
   labor: gps
 

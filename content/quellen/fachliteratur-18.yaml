@@ -1,0 +1,182 @@
+# Salz, Zucker, Kummet, Kammerschleuse, metrisches System, freie Software
+- id: sordoillet-2018
+  typ: artikel
+  autoren: "Sordoillet, D.; Weller, O.; Rouge, N. u. a."
+  jahr: 2018
+  titel: "Earliest Salt Working in the World: From Excavation to Microscopy at the Prehistoric Sites of Ţolici and Lunca (Romania)"
+  in: "Journal of Archaeological Science 89, 46-55"
+  doi: 10.1016/j.jas.2017.11.003
+- id: flad-2005
+  typ: artikel
+  autoren: "Flad, R.; Zhu, J.; Wang, C. u. a."
+  jahr: 2005
+  titel: "Archaeological and Chemical Evidence for Early Salt Production in China"
+  in: "Proceedings of the National Academy of Sciences 102(35), 12618-12622"
+  doi: 10.1073/pnas.0502985102
+- id: mckillop-2005
+  typ: artikel
+  autoren: "McKillop, H."
+  jahr: 2005
+  titel: "Finds in Belize Document Late Classic Maya Salt Making and Canoe Transport"
+  in: "Proceedings of the National Academy of Sciences 102(15), 5630-5634"
+  doi: 10.1073/pnas.0408486102
+- id: maixner-2021
+  typ: artikel
+  autoren: "Maixner, F.; Sarhan, M. S.; Huang, K. D. u. a."
+  jahr: 2021
+  titel: "Hallstatt Miners Consumed Blue Cheese and Beer during the Iron Age and Retained a Non-Westernized Gut Microbiome until the Baroque Period"
+  in: "Current Biology 31(23), 5149-5162"
+  doi: 10.1016/j.cub.2021.09.031
+- id: unesco-hallstatt
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Hallstatt-Dachstein / Salzkammergut Cultural Landscape"
+  in: "World Heritage List, Nr. 806"
+  url: https://whc.unesco.org/en/list/806/
+- id: brownrigg-2022
+  typ: artikel
+  autoren: "Brownrigg, G."
+  jahr: 2022
+  titel: "The Origin of the Horse Collar"
+  in: "Ropa, A.; Dawson, T. (Hg.): Echoing Hooves, Brill, 249-266"
+  doi: 10.1163/9789004466500_014
+- id: raepsaet-2009
+  typ: nachschlagewerk
+  autoren: "Raepsaet, G."
+  jahr: 2009
+  titel: "Land Transport, Part 2: Riding, Harnesses, and Vehicles"
+  in: "Oleson, J. P. (Hg.): The Oxford Handbook of Engineering and Technology in the Classical World"
+  doi: 10.1093/oxfordhb/9780199734856.013.0024
+- id: weller-1999
+  typ: institution
+  autoren: "Weller, J. A."
+  jahr: 1999
+  titel: "Roman Traction Systems: The Harness Systems"
+  in: "humanist.de"
+  url: http://www.humanist.de/rome/rts/harness.html
+- id: langdon-1986
+  typ: buch
+  autoren: "Langdon, J."
+  jahr: 1986
+  titel: "Horses, Oxen and Technological Innovation: The Use of Draught Animals in English Farming from 1066 to 1500"
+  in: "Cambridge University Press"
+  isbn: "9780521267724"
+- id: galloway-1989
+  typ: buch
+  autoren: "Galloway, J. H."
+  jahr: 1989
+  titel: "The Sugar Cane Industry: An Historical Geography from Its Origins to 1914"
+  in: "Cambridge University Press"
+  isbn: "9780521248532"
+- id: mintz-1985
+  typ: buch
+  autoren: "Mintz, S. W."
+  jahr: 1985
+  titel: "Sweetness and Power: The Place of Sugar in Modern History"
+  in: "Viking / Penguin"
+  isbn: "9780670687022"
+- id: tadman-2000
+  typ: artikel
+  autoren: "Tadman, M."
+  jahr: 2000
+  titel: "The Demographic Cost of Sugar: Debates on Slave Societies and Natural Increase in the Americas"
+  in: "The American Historical Review 105(5), 1534-1575"
+  doi: 10.1086/ahr/105.5.1534
+- id: denham-2011
+  typ: artikel
+  autoren: "Denham, T."
+  jahr: 2011
+  titel: "Early Agriculture and Plant Domestication in New Guinea and Island Southeast Asia"
+  in: "Current Anthropology 52(S4), S379-S395"
+  doi: 10.1086/658682
+- id: nihf-rillieux
+  typ: institution
+  autoren: "National Inventors Hall of Fame"
+  titel: "Norbert Rillieux: Automated Sugar Refining"
+  in: "invent.org"
+  url: https://www.invent.org/inductees/norbert-rillieux
+- id: unesco-kaiserkanal
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "The Grand Canal"
+  in: "World Heritage List, Nr. 1443"
+  url: https://whc.unesco.org/en/list/1443/
+- id: unesco-canal-du-midi
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Canal du Midi"
+  in: "World Heritage List, Nr. 770"
+  url: https://whc.unesco.org/en/list/770/
+- id: pancanal-schleusen
+  typ: institution
+  autoren: "Autoridad del Canal de Panamá"
+  titel: "Design of the Locks"
+  in: "pancanal.com"
+  url: https://pancanal.com/en/design-of-the-locks/
+- id: alder-2002
+  typ: buch
+  autoren: "Alder, K."
+  jahr: 2002
+  titel: "The Measure of All Things: The Seven-Year Odyssey and Hidden Error That Transformed the World"
+  in: "Free Press / Little, Brown"
+  isbn: "9780316859899"
+- id: nist-meter
+  typ: institution
+  autoren: "National Institute of Standards and Technology"
+  titel: "SI Redefinition: Meter"
+  in: "NIST"
+  url: https://www.nist.gov/si-redefinition/meter
+- id: nyblom-2023
+  typ: artikel
+  autoren: "Nyblom, J."
+  jahr: 2023
+  titel: "How Did the Meter Acquire Its Definitive Length?"
+  in: "GEM - International Journal on Geomathematics 14, 10"
+  doi: 10.1007/s13137-023-00218-9
+- id: kula-1986
+  typ: buch
+  autoren: "Kula, W."
+  jahr: 1986
+  titel: "Measures and Men"
+  in: "Princeton University Press"
+  doi: 10.1515/9781400857739
+- id: stallman-gnu
+  typ: primaer
+  autoren: "Stallman, R."
+  titel: "The GNU Project"
+  in: "Free Software Foundation, gnu.org"
+  url: https://www.gnu.org/gnu/thegnuproject.html
+- id: torvalds-1991
+  typ: primaer
+  autoren: "Torvalds, L."
+  jahr: 1991
+  titel: "What Would You Like to See Most in Minix?"
+  in: "Usenet, comp.os.minix, 25. August 1991 (Abschrift)"
+  url: https://www.cs.cmu.edu/~awb/linux.history.html
+- id: lerner-2002
+  typ: artikel
+  autoren: "Lerner, J.; Tirole, J."
+  jahr: 2002
+  titel: "Some Simple Economics of Open Source"
+  in: "The Journal of Industrial Economics 50(2), 197-234"
+  doi: 10.1111/1467-6451.00174
+- id: eghbal-2020
+  typ: buch
+  autoren: "Eghbal, N."
+  jahr: 2020
+  titel: "Working in Public: The Making and Maintenance of Open Source Software"
+  in: "Stripe Press"
+  isbn: "9780578675862"
+- id: durumeric-2014
+  typ: artikel
+  autoren: "Durumeric, Z.; Li, F.; Kasten, J. u. a."
+  jahr: 2014
+  titel: "The Matter of Heartbleed"
+  in: "Proceedings of the 2014 Conference on Internet Measurement, 475-488"
+  doi: 10.1145/2663716.2663755
+- id: top500-betriebssysteme
+  typ: institution
+  autoren: "TOP500"
+  titel: "Operating System Family / Linux"
+  in: "top500.org"
+  url: https://www.top500.org/statistics/details/osfam/1/

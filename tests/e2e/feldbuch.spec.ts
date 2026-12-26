@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { expect, feldbuch, gehe, gespeichert, test } from './hilfe.ts';
+import { ANZAHL, expect, feldbuch, gehe, gespeichert, test } from './hilfe.ts';
 
 test('Feldbuch sichern, leeren und wieder einlesen', async ({ page }) => {
   await feldbuch(page, { gelesen: { rad: 1 }, gemerkt: ['seide'], notizen: { rad: 'Achse!' } });
   await gehe(page, 'feldbuch');
-  await expect(page.getByText(/^1 von 278 Einträgen gelesen/)).toBeVisible();
+  await expect(page.getByText(new RegExp(`^1 von ${ANZAHL} Einträgen gelesen`))).toBeVisible();
   const [datei] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Als Datei sichern' }).click()]);
   const pfad = await datei.path();
   expect(readFileSync(pfad, 'utf8')).toContain('Achse!');

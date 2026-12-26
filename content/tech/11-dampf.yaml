@@ -420,6 +420,7 @@
     - { von: drehbank, typ: technisch, text: "Gleiche Teile kommen aus genauen Maschinen." }
     - { von: armbrust, typ: parallel, text: "Auch Chinas Bronzeabzüge entstanden in großen, fast gleichen Serien." }
     - { von: feuerwaffe, typ: historisch, text: "Militär zahlte die Entwicklung." }
+    - { von: meter, typ: plausibel, text: "Gleiche Teile verlangen gleiche Maße." }
   quellen: [woodbury-1960, hounshell-1984]
 
 - id: jacquard
@@ -507,6 +508,8 @@
     - { von: rad, typ: technisch, text: "Holzschienen für Karren gab es in Bergwerken seit dem 16. Jahrhundert." }
     - { von: kokshochofen, typ: technisch, text: "Eisen in Mengen, für Kessel und Gleise." }
     - { von: strasse, typ: historisch, text: "Ein Weg, der nur für ein Fahrzeug gebaut ist." }
+    - { von: schleuse, typ: historisch, text: "Kanäle hatten gezeigt, was billiger Transport von Kohle wert ist." }
+    - { von: kummet, typ: historisch, text: "Auf den ersten Schienen zogen Pferde." }
   quellen: [hanlon-2020, hills-1989, allen-2009]
   labor: dampfmaschine
 
@@ -587,6 +590,7 @@
     - { von: glasblasen, typ: technisch, text: "Dickwandige Flaschen, dicht verkorkt." }
     - { von: fermentation, typ: historisch, text: "Ältere Wege, Nahrung haltbar zu machen." }
     - { von: speicher, typ: historisch, text: "Vorrat, der transportiert werden kann." }
+    - { von: salz, typ: historisch, text: "Einsalzen war lange der wichtigste Weg, Fleisch und Fisch zu bewahren." }
   quellen: [augustin-2021, smil-2017]
 
 - id: fahrrad
@@ -1046,3 +1050,54 @@
     - { von: webstuhl, typ: technisch, text: "Das Schiffchen kommt vom Webstuhl." }
     - { von: austauschteile, typ: historisch, text: "Mit ihnen wurde aus Handwerk Massenware." }
   quellen: [hounshell-1984, bently-2019]
+
+- id: meter
+  epoche: dampf
+  kategorie: wissen
+  art: erfindung
+  gewicht: 2
+  jahr: 1799
+  genauigkeit: genau
+  name: Meter und metrisches System
+  auch: [Metrisches System, Urmeter, Kilogramm, Meterkonvention, SI-Einheiten, Dezimalsystem]
+  kurz: Ein Maß, das keinem König gehört, abgelesen an der Erde selbst. Heute steckt es im Licht.
+  personen:
+    - { name: Jean-Baptiste Delambre, leben: "1749–1822", rolle: "vermaß den Norden, von Dünkirchen bis Rodez" }
+    - { name: Pierre Méchain, leben: "1744–1804", rolle: "vermaß den Süden bis Barcelona und verschwieg einen Widerspruch" }
+  materialien: [Platin, Iridium, Licht]
+  problem: >-
+    Im alten Frankreich wechselten Elle und Scheffel von Dorf zu Dorf. Schätzungen sprechen von einer Viertelmillion
+    verschiedener Maße. Wer das Maß besaß, konnte betrügen, und mancher Grundherr tat es. In den Beschwerdeheften von 1789
+    steht deshalb immer wieder dieselbe Forderung: ein Maß für alle.
+  funktion: >-
+    Ein Meter sollte der zehnmillionste Teil des Weges vom Nordpol zum Äquator sein. Alles Weitere folgt daraus. Ein Würfel
+    mit zehn Zentimetern Kante fasst einen Liter, und ein Liter Wasser wiegt ein Kilogramm. Wer umrechnet, verschiebt nur das
+    Komma.
+  herstellung: >-
+    Sieben Jahre lang spannten Delambre und Méchain Dreiecke über Kirchtürme und Berggipfel, von Dünkirchen bis Barcelona,
+    mitten in Revolution und Krieg. Aus Winkeln und zwei gemessenen Grundlinien errechneten sie den Meridian. Das Ergebnis
+    wurde 1799 in einen Stab aus Platin übertragen.
+  wirkung: >-
+    1875 unterzeichneten 17 Staaten die Meterkonvention. Seither lassen sich Messungen auf der ganzen Welt vergleichen, und
+    eine Schraube aus Osaka passt in ein Gewinde aus São Paulo. Seit 1983 ist der Meter der Weg, den Licht in einer 299 792
+    458stel Sekunde zurücklegt. Seit 2019 hängt auch das Kilogramm an einer Naturkonstante und nicht mehr an einem Stück
+    Metall in Sèvres.
+  besonders: >-
+    Méchain entdeckte, dass seine Messungen nicht zusammenpassten, und schwieg darüber bis zu seinem Tod. Der Meter geriet rund
+    0,2 Millimeter zu kurz. Schuld war aber vor allem die Erde, denn sie ist unregelmäßiger geformt, als man dachte.
+  debatte: >-
+    Einheitliche Maße sind keine europäische Idee. Am Indus passten Gewichte schon vor über 4000 Jahren von Stadt zu Stadt
+    zusammen, und Chinas erster Kaiser setzte sie 221 v. Chr. im ganzen Reich durch. Neu war der Anspruch, sie aus der Natur
+    abzuleiten, damit sie allen gehören.
+  stationen:
+    - { jahr: -221, art: skalierung, ort: "Xianyang, China", region: ostasien, lat: 34.33, lon: 108.71, text: "Der erste Kaiser vereinheitlicht Längen, Hohlmaße und Gewichte." }
+    - { jahr: 1799, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.35, text: "Ein Platinstab wird zum gesetzlichen Meter." }
+    - { jahr: 1875, art: verbreitung, ort: "Paris, Frankreich", region: europa, lat: 48.83, lon: 2.22, text: "17 Staaten unterzeichnen die Meterkonvention." }
+    - { jahr: 1983, art: weiterentwicklung, ort: "Boulder, USA", region: nordamerika, lat: 40.0, lon: -105.26, text: "Messungen mit Lasern machen die Lichtgeschwindigkeit so genau bekannt, dass sie den Meter festlegt." }
+  links:
+    - { von: waage, typ: historisch, text: "Handel lebt von Maßen, denen beide Seiten trauen." }
+    - { von: fernrohr, typ: technisch, text: "Winkel zwischen Kirchtürmen misst man über Dutzende Kilometer mit dem Fernrohr." }
+    - { von: zahl-null, typ: technisch, text: "Das Komma zu verschieben, setzt das Stellenwertsystem voraus." }
+    - { von: pendeluhr, typ: parallel, text: "Die Länge des Sekundenpendels war der andere Vorschlag. Sie ändert sich aber mit dem Breitengrad." }
+    - { von: gravitation, typ: historisch, text: "Newton hatte vorhergesagt, dass die Erde an den Polen abgeplattet ist." }
+  quellen: [alder-2002, nist-meter, nyblom-2023, kula-1986]

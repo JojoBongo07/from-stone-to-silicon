@@ -69,10 +69,10 @@ const exponate: Record<string, Exponatbau> = {
       // Aushubring um jeden Schacht
       b.nimm(unruhe(dreh([[0.07, 0.02], [0.1, 0.09], [0.24, 0]], 26), 0.012, 9), stoff('sand', { farbe: '#cbaa74', farbe2: '#a98a58' }), [schaechte[i]!, oben(schaechte[i]!) - 0.02, -0.04]);
     }
-    b.nimm(quader(X + ende - 0.65, 0.05, 0.3), stoff('wasser', { farbe: '#4f8f9b', farbe2: '#2c5d68' }), [-0.15, gang(0) + 0.025, 0.16], [0, 0, -1.15]);
+    b.nimm(quader(X + ende - 0.65, 0.05, 0.3, 'y'), stoff('wasser', { farbe: '#4f8f9b', farbe2: '#2c5d68' }), [-0.15, gang(0) + 0.025, 0.16], [0, 0, -1.15]);
     b.nimm(extr([[-X, 0], [0.7, 0], [0.55, grund(0.55)], [-X, grund(-X)]], 0.012), stoff('glas', { farbe: '#3f7f92', deckkraft: 0.42 }), [0, 0, 0.352]);
     // Offener Kanal, Oase
-    b.nimm(quader(X - ende, 0.02, 0.13), stoff('wasser', { farbe: '#4f8f9b', farbe2: '#2c5d68' }), [(X + ende) / 2, oben(2.2) + 0.03, 0.05]);
+    b.nimm(quader(X - ende, 0.02, 0.13, 'y'), stoff('wasser', { farbe: '#4f8f9b', farbe2: '#2c5d68' }), [(X + ende) / 2, oben(2.2) + 0.03, 0.05]);
     for (const [x, zz, h] of [[1.95, -0.35, 0.7], [2.3, -0.75, 0.85], [2.5, -0.3, 0.6]] as const) palme(b, [x, oben(x), zz], h, Math.round(x * 10));
     for (const [x, zz, s] of [[1.55, -0.85, 0.24], [1.85, -1.0, 0.2]] as const) b.nimm(kasten(s, s * 0.75, s * 0.9, 0.01), lehm('#c9a572', '#a8865a'), [x, oben(x) + s * 0.34, zz]);
     g.add(b.fertig());

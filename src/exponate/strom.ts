@@ -161,7 +161,7 @@ const exponate: Record<string, Exponatbau> = {
     for (let i = 0; i < 4; i++) for (const [a, c] of [[[-1, 1], [1, 1]], [[1, 1], [1, -1]], [[1, -1], [-1, -1]], [[-1, -1], [-1, 1]]] as const) { const t = i / 4 + 0.02; b.nimm(stab(ecke(a[0], a[1], t), ecke(c[0], c[1], t + 0.23), 0.012, 6), h).nimm(stab(ecke(a[0], a[1], t + 0.24), ecke(c[0], c[1], t + 0.24), 0.015, 6), h); }
     b.nimm(kasten(0.36, 0.05, 0.32, 0.01), h, [PX, OBEN + 1.77, -0.48]);
     b.nimm(stab([-0.42, OBEN, -0.42], [-0.3, OBEN + 0.78, -0.42], 0.035, 8), h).nimm(stab([-0.18, OBEN, -0.42], [-0.3, OBEN + 0.78, -0.42], 0.035, 8), h);
-    b.nimm(kasten(0.5, 0.26, 0.4, 0.03), stoff('mauer', { farbe: '#8a4a36', farbe2: '#6d3827' }), [-0.86, OBEN + 0.13, -0.7]).nimm(zyl(0.13, 0.13, 0.46, 28), guss('#3f4447'), [-0.86, OBEN + 0.36, -0.7], [0, 0, 90]).nimm(zyl(0.035, 0.035, 0.6, 16), guss('#3f4447'), [-1.02, OBEN + 0.72, -0.7]);
+    b.nimm(kasten(0.5, 0.26, 0.4, 0.03, 'y'), stoff('mauer', { farbe: '#8a4a36', farbe2: '#6d3827' }), [-0.86, OBEN + 0.13, -0.7]).nimm(zyl(0.13, 0.13, 0.46, 28), guss('#3f4447'), [-0.86, OBEN + 0.36, -0.7], [0, 0, 90]).nimm(zyl(0.035, 0.035, 0.6, 16), guss('#3f4447'), [-1.02, OBEN + 0.72, -0.7]);
     // Eisenrohr durch den Sand bis zum festen Fels, vorn aufgeschnitten
     b.nimm(dreh([[0.075, T(10)], [0.092, T(10)], [0.092, OBEN + 0.16], [0.075, OBEN + 0.16], [0.075, T(10)]], 30, { ...HALB, knick: 0.4 }), stoff('metall', { farbe: '#8b8f92', farbe2: '#5c6063', p: [0.1, 0, 0, 0], rau: 0.5, metall: 0.6 }), [PX, 0, 0.094]);
     b.nimm(kasten(0.02, OBEN + 0.16 - T(10), 0.09, 0.002), matt('#1a1613'), [PX, (OBEN + 0.16 + T(10)) / 2, 0.0]);

@@ -537,6 +537,7 @@
     - { von: austauschteile, typ: technisch, text: "Norm statt Einzelstück, nun für die Fracht." }
     - { von: dampfschiff, typ: historisch, text: "Frachtlinien nach Fahrplan gab es seit seinem Jahrhundert." }
     - { von: siegel, typ: parallel, text: "Auch Waren in Uruk reisten verschlossen und versiegelt." }
+    - { von: meter, typ: parallel, text: "Auch die Kiste ist eine Norm für die ganze Welt. Gemessen wird sie allerdings in Fuß." }
   quellen: [levinson-2006, smil-2010]
 
 - id: festplatte
