@@ -162,7 +162,7 @@
 .regler output {
   font-variant-numeric: tabular-nums;
   font-weight: 560;
-  white-space: nowrap;
+  text-align: right;
 }
 .regler input {
   grid-column: 1 / -1;

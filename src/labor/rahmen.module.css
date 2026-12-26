@@ -1,8 +1,10 @@
 .steuerung {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--a5);
 }
 .griffe {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -18,6 +20,7 @@
 }
 .gruppe {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--a3);
 }
 .gruppe h2 {
@@ -93,7 +96,7 @@
 }
 
 .griffe > button[role='switch'] {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   width: auto;
 }
 
@@ -127,5 +130,11 @@
   .griffe > [role='radiogroup'] button {
     flex: none;
     scroll-snap-align: center;
+  }
+}
+/* Sehr schmal oder sehr große Schrift: Knöpfe dürfen in eine zweite Zeile */
+@container (max-width: 17rem) {
+  .griffe .reihe {
+    flex-wrap: wrap;
   }
 }

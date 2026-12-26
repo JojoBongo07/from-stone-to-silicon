@@ -73,6 +73,8 @@
 }
 .arbeitsplatz {
   display: grid;
+  /* Lange Auswahlleisten laufen seitlich; ohne die Null zögen sie auf dem Telefon die ganze Seite breit */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
   min-width: 0;
 }

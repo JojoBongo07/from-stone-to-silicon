@@ -94,5 +94,24 @@ export function laufeMotor(m: Motor, dt: number): void {
     m.mittel += (Math.abs(m.strom) - m.mittel) * (1 - Math.exp(-h / 0.3));
   }
 }
+const dauer = new Map<string, number>();
+/** Mittlerer Strom eines Motors mit Stromwender, der unter gleicher Last gleichmäßig läuft */
+export function dauerstrom(spannung: number, last = 0): number {
+  const k = `${spannung}|${last}`;
+  let i = dauer.get(k);
+  if (i === undefined) {
+    const m: Motor = { ...motor(), wender: true, spannung };
+    for (let n = 0; n < 300; n++) laufeMotor(m, 0.02);
+    m.last = last;
+    for (let n = 0; n < 200; n++) laufeMotor(m, 0.02);
+    i = 0;
+    for (let n = 0; n < 100; n++) {
+      laufeMotor(m, 0.02);
+      i += m.mittel / 100;
+    }
+    dauer.set(k, i);
+  }
+  return i;
+}
 /** Drehmoment auf die Spule bei gegebener Lage */
 export const moment = (m: Motor): number => K * m.strom * feld(m.winkel);

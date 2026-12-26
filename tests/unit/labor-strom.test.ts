@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { effektiv, generator, kurbelzahl, lampenleistung, laufeGenerator, laufeMotor, motor, type Generator, type Motor } from '../../src/labor/modelle/elektrisch.ts';
+import { dauerstrom, effektiv, generator, kurbelzahl, lampenleistung, laufeGenerator, laufeMotor, motor, type Generator, type Motor } from '../../src/labor/modelle/elektrisch.ts';
 import { lampen, loeseNetz, untersuche, type Brett, type Teil } from '../../src/labor/modelle/stromkreis.ts';
 import { AUFGABEN, ohne, pruefe, rechne, type Gatter, type GatterArt, type Schaltung } from '../../src/labor/modelle/logik.ts';
 import { PROGRAMME, kodiere, laufe, nimmtMal, zaehltAb } from '../../src/labor/modelle/prozessor.ts';
@@ -53,6 +53,14 @@ describe('Gleichstrommotor', () => {
     expect(Math.abs(m.w)).toBeLessThan(0.5);
     expect(Math.abs(Math.cos(m.winkel))).toBeLessThan(0.3);
     expect(m.winkel).toBeLessThan(2 * Math.PI);
+  });
+  it('zieht unter Last mehr Strom, bei jeder Spannung lässt sich der Leerlauf verdoppeln', () => {
+    for (const spannung of [1.5, 3, 4.5, 6]) {
+      const leer = dauerstrom(spannung);
+      expect(dauerstrom(spannung, 0.02)).toBeGreaterThan(leer);
+      expect(Array.from({ length: 24 }, (_, i) => (i + 1) / 100).some((last) => dauerstrom(spannung, last) >= 2 * leer)).toBe(true);
+    }
+    expect(dauerstrom(6)).toBeGreaterThan(dauerstrom(3));
   });
   it('läuft, wenn von Hand kurz nach dem Totpunkt umgepolt wird', () => {
     const m = fahre(motor(), 6, (x) => (x.pol = Math.cos(x.winkel - 0.1) >= 0 ? 1 : -1));

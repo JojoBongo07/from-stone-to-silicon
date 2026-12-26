@@ -10,7 +10,7 @@ import { Pfeil } from '../../three/pfeil.ts';
 import { neuerStoff } from '../../three/stoff.ts';
 import { werkbank, type Werkbank } from '../../three/werkbank.ts';
 import { Knopf, Regler, Schalter } from '../../ui/index.tsx';
-import { laufeMotor, moment, motor, type Motor } from '../modelle/elektrisch.ts';
+import { dauerstrom, laufeMotor, moment, motor, type Motor } from '../modelle/elektrisch.ts';
 import { Befund, Griffe, Gruppe, Leinwand, Messwert, Messwerte, Steuerung, Tisch, useLabor, useProgramm } from '../rahmen.tsx';
 import type { VersuchsText } from '../typen.ts';
 
@@ -42,8 +42,8 @@ export default function Elektromotor() {
   const r = useProgramm<Bank>(baue);
   const [m, setM] = useState<Motor>(motor);
   const [lupe, setLupe] = useState(false);
-  const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' }>({ text: 'Die Spule dreht sich bis zur Senkrechten und bleibt hängen. Polt sie kurz danach um, damit sie weiterläuft.' });
-  const merk = useRef({ start: 0.4, leer: 0, ansage: 0 });
+  const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' }>({ text: 'Die Spule dreht sich bis zur Senkrechten und bleibt hängen. Pole sie kurz danach um, damit sie weiterläuft.' });
+  const merk = useRef({ start: 0.4, ansage: 0 });
 
   const setze = (w: Partial<Motor>): void => {
     const p = r.p.current;
@@ -72,10 +72,11 @@ export default function Elektromotor() {
       } else {
         const hz = Math.abs(l.w) / (2 * Math.PI);
         if (hz >= 4) loese('wender');
-        if (l.last === 0 && hz > 1) k.leer = k.leer ? Math.min(k.leer, l.mittel) : l.mittel;
-        if (l.last > 0 && k.leer && l.mittel > k.leer * 2 && hz > 0.3) {
+        const leer = dauerstrom(l.spannung), last = l.last ? dauerstrom(l.spannung, l.last) : 0;
+        // Beim Anlaufen fließt immer viel Strom; es zählt, was die Bremse auf Dauer verlangt
+        if (last >= leer * 2 && l.mittel >= leer * 2 && hz > 0.3) {
           loese('last');
-          setBefund({ text: `Unter Last fließen ${zahl(l.mittel, 1)} Ampere statt ${zahl(k.leer, 1)}. Der Motor dreht langsamer und holt sich, was er für die Arbeit braucht.`, art: 'gut' });
+          setBefund({ text: `Unter Last fließen ${zahl(last, 1)} Ampere statt ${zahl(leer, 1)}. Der Motor dreht langsamer und holt sich, was er für die Arbeit braucht.`, art: 'gut' });
         }
         if (l.last > 0 && Math.abs(l.w) < 0.05 && l.mittel > 1) setBefund({ text: 'Blockiert. Jetzt bremst keine Gegenspannung den Strom, die ganze Leistung heizt nur den Draht. Echte Motoren brennen so durch.', art: 'schlecht' });
       }
@@ -124,7 +125,6 @@ export default function Elektromotor() {
             klang('klick');
             merk.current.start = r.p.current?.m.winkel ?? 0;
             merk.current.ansage = 0;
-            merk.current.leer = 0;
             setze({ wender: v, last: 0, ...(v ? {} : { winkel: 0.4, w: 0, pol: 1 as const }) });
             if (!v) merk.current.start = 0.4;
             setBefund({ text: v ? 'Zwei Halbringe polen jetzt im richtigen Moment um. Erhöhe die Spannung, dann bremse.' : 'Ohne Stromwender musst du wieder selbst umpolen.' });
@@ -137,6 +137,7 @@ export default function Elektromotor() {
         <Messwerte>
           <Messwert name="Drehzahl" wert={zahl(hz, 1)} einheit="je Sekunde" />
           <Messwert name="Strom" wert={zahl(m.wender ? m.mittel : Math.abs(m.strom), 2)} einheit="A" anteil={(m.wender ? m.mittel : Math.abs(m.strom)) / 3} warnung={m.wender && m.mittel > 1.9} />
+          {m.wender && <Messwert name="Im Leerlauf" wert={zahl(dauerstrom(m.spannung), 2)} einheit="A" />}
         </Messwerte>
         <Befund art={befund.art ?? null}>{befund.text}</Befund>
         <Gruppe titel="Aufbau">

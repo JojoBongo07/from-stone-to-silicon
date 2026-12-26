@@ -246,36 +246,38 @@ export default function Materialvergleich() {
       <Steuerung>
         <Befund art={befund.art ?? null}>{befund.text}</Befund>
         <Gruppe titel="Stoffe und Messungen">
-          <table className={s.tafel}>
-            <thead>
-              <tr>
-                <th scope="col">Stoff</th>
-                <th scope="col">{probe === 'ritzen' ? 'Spitze' : 'links'}</th>
-                <th scope="col">{probe === 'ritzen' ? 'Platte' : 'rechts'}</th>
-                <th scope="col">Härte</th>
-                <th scope="col">trägt</th>
-                <th scope="col">Hitze</th>
-              </tr>
-            </thead>
-            <tbody>
-              {REIHE.map((id) => {
-                const p = prot[id], S = STOFFE[id];
-                return (
-                  <tr key={id} data-an={id === a || id === c || undefined}>
-                    <th scope="row">{S.name}</th>
-                    {(['a', 'c'] as const).map((seite) => (
-                      <td key={seite}>
-                        <button type="button" role="radio" aria-checked={(seite === 'a' ? a : c) === id} aria-label={`${S.name} ${seite === 'a' ? 'als ersten' : 'als zweiten'} Stoff wählen`} disabled={ritzend} onClick={() => waehle(seite, id)} />
-                      </td>
-                    ))}
-                    <td>{p?.mohs ? zahl(mohs(S.hv), 1) : ''}</td>
-                    <td>{p?.last ? `${zahl(grenzlast(id), grenzlast(id) < 10 ? 1 : 0)} kg` : ''}</td>
-                    <td>{p?.hitze ?? ''}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className={s.rolle}>
+            <table className={s.tafel}>
+              <thead>
+                <tr>
+                  <th scope="col">Stoff</th>
+                  <th scope="col">{probe === 'ritzen' ? 'Spitze' : 'links'}</th>
+                  <th scope="col">{probe === 'ritzen' ? 'Platte' : 'rechts'}</th>
+                  <th scope="col">Härte</th>
+                  <th scope="col">trägt</th>
+                  <th scope="col">Hitze</th>
+                </tr>
+              </thead>
+              <tbody>
+                {REIHE.map((id) => {
+                  const p = prot[id], S = STOFFE[id];
+                  return (
+                    <tr key={id} data-an={id === a || id === c || undefined}>
+                      <th scope="row">{S.name}</th>
+                      {(['a', 'c'] as const).map((seite) => (
+                        <td key={seite}>
+                          <button type="button" role="radio" aria-checked={(seite === 'a' ? a : c) === id} aria-label={`${S.name} ${seite === 'a' ? 'als ersten' : 'als zweiten'} Stoff wählen`} disabled={ritzend} onClick={() => waehle(seite, id)} />
+                        </td>
+                      ))}
+                      <td>{p?.mohs ? zahl(mohs(S.hv), 1) : ''}</td>
+                      <td>{p?.last ? `${zahl(grenzlast(id), grenzlast(id) < 10 ? 1 : 0)} kg` : ''}</td>
+                      <td>{p?.hitze ?? ''}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
           <p className={s.fuss}>Was du misst, trägt sich hier ein. Härte nach Mohs, von 1 wie Talk bis 10 wie Diamant.</p>
         </Gruppe>
         {probe === 'biegen' && (
