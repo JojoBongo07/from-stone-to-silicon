@@ -103,6 +103,10 @@
 .liste a:hover {
   background: var(--feld);
 }
+/* `content-visibility` schneidet am Rand der Zeile ab, der Rahmen liegt deshalb innen */
+.liste a:focus-visible {
+  outline-offset: -3px;
+}
 .bild {
   display: grid;
   aspect-ratio: 256 / 208;

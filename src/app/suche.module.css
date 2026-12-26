@@ -32,6 +32,10 @@
   outline: none;
   appearance: none;
 }
+.zeile:has(input:focus-visible) {
+  border-bottom-color: var(--fokus);
+  box-shadow: 0 1px 0 var(--fokus);
+}
 .zeile input::placeholder {
   color: var(--fg-2);
   opacity: 1;

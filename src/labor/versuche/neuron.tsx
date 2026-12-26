@@ -378,7 +378,7 @@ function aufbau(c: CanvasRenderingContext2D, b: number, h: number, n: Netz, R: R
   c.strokeRect(aus[0] - s / 2, aus[1] - s / 2, s, s);
   if (R.eng) return;
   schreib(c, 'Eingaben', l, m + R.s * 0.2 + 38, { g, mitte: true, farbe: TISCH.leise });
-  schreib(c, n.mitte ? 'Antwort' : 'ein Neuron', aus[0], aus[1] + s / 2 + 18, { g, mitte: true, farbe: TISCH.leise });
+  schreib(c, n.mitte ? 'Antwort' : 'ein Neuron', aus[0], aus[1] + s / 2 + 18, { g, mitte: true, farbe: TISCH.leise, grund: TISCH.grund });
   schreib(c, 'durchgezogen: spricht für Kreis', l - 18, h - 46, { g, farbe: TISCH.leise });
   schreib(c, 'gestrichelt: spricht dagegen', l - 18, h - 26, { g, farbe: TISCH.leise });
 }

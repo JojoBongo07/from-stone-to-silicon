@@ -58,6 +58,8 @@
 }
 .kacheln button {
   position: relative;
+  /* eigene Ebene: Der Füllstand liegt hinter Schrift und Rahmen */
+  isolation: isolate;
   display: grid;
   align-content: center;
   width: 100%;
@@ -70,13 +72,10 @@
 }
 .kacheln i {
   position: absolute;
+  z-index: -1;
   inset: auto 0 0;
   background: var(--feld-2);
   transition: height 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.kacheln b,
-.kacheln span {
-  position: relative;
 }
 .kacheln b {
   font-size: var(--g2);
@@ -92,6 +91,11 @@
 .kacheln button[aria-pressed='true'] {
   outline: 2px solid var(--fg);
   outline-offset: -2px;
+}
+.kacheln button[aria-pressed]:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+  z-index: 1;
 }
 .kacheln button[data-knapp] b {
   text-decoration: line-through;
