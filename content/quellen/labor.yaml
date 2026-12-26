@@ -123,3 +123,31 @@
   titel: "Mechanical Properties of Stone Artefact Materials and the Effect of Heat Treatment"
   in: "Archaeometry 36(2), 177-208"
   doi: 10.1111/j.1475-4754.1994.tb00963.x
+- id: babinsky-2003
+  typ: artikel
+  autoren: "Babinsky, H."
+  jahr: 2003
+  titel: "How do wings work?"
+  in: "Physics Education 38(6), 497-503"
+  doi: 10.1088/0031-9120/38/6/001
+- id: culick-2003
+  typ: artikel
+  autoren: "Culick, F. E. C."
+  jahr: 2003
+  titel: "The Wright Brothers: First Aeronautical Engineers and Test Pilots"
+  in: "AIAA Journal 41(6), 985-1006"
+  doi: 10.2514/2.2046
+- id: raffel-2022
+  typ: artikel
+  autoren: "Raffel, M.; Weinhold, P.; Wienke, F.; Schwarz, C.; Dillmann, A."
+  jahr: 2022
+  titel: "Wind Tunnel and Flight Testing of Otto Lilienthal’s Experimental Monoplane from 1895"
+  in: "The Flying Man. Springer Biographies, 315-342"
+  doi: 10.1007/978-3-030-95033-0_24
+- id: lilienthal-1889
+  typ: buch
+  autoren: "Lilienthal, O."
+  jahr: 1889
+  titel: "Der Vogelflug als Grundlage der Fliegekunst"
+  in: "R. Gaertners Verlagsbuchhandlung, Berlin"
+  doi: 10.5962/bhl.title.104437

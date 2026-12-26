@@ -211,6 +211,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['kugel', 'raum', 'sputnik', 'wostok'],
     laden: () => import('./versuche/rakete.tsx'),
   },
+  {
+    id: 'fluegel',
+    titel: 'Der Flügel',
+    frage: 'Warum trägt Luft einen Menschen, und wann hört sie damit auf?',
+    gruppe: 'kraft',
+    epoche: 'band',
+    tech: ['flugzeug', 'windrad'],
+    aufgaben: ['tragen', 'abriss', 'wettlauf', 'brett', 'langsam'],
+    laden: () => import('./versuche/fluegel.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

@@ -31,7 +31,10 @@ Pull Request ohne Auftrag.
   sind alle im Auftrag verlangten Experimente da und alle, auf die eine Epoche verweist
 - **Das Tal** (Simulationsspiel): Rechenkern `src/tal/` (88 Fertigkeiten, 22 Bauten, 28 Ereignisse, 4 Täler,
   Berater, Spielstände mit Ausfuhr und Einlesen), Oberfläche `src/ansichten/tal/`, 3D-Tal `src/tal/land/`
-- 11 Exponate mit Vorschaubildern
+- **3D-Modelle** zu allen 278 Einträgen (`src/exponate/<epoche>.ts`), 142 davon mit Regler, dazu 278
+  Vorschaubilder (`npm run thumbs`). Wechselnde Beschriftungen stehen als Text unter dem Modell
+- **Ende-zu-Ende-Tests** (`npm run e2e`): 51 Fälle auf Rechner und Telefon, darunter Barrierefreiheit nach axe,
+  Fehlerfälle und seitlicher Überlauf bei 320 bis 1920 Bildpunkten mit größter Schrift
 
 ## Offen
 
@@ -39,16 +42,14 @@ Pull Request ohne Auftrag.
   Inhalten existieren oder entfernt werden:
   `LABOR_VOLLSTAENDIG=1 npx vitest run tests/unit/labor-verzeichnis.test.ts`
 - In der Szene `feuer` fehlt noch der Speer als Fundstück
-- Weitere Exponate und Vorschaubilder (`npm run thumbs`)
-- `playwright.config.ts`, E2E-Tests, axe-Prüfung, Leistung, mobile Prüfung
+- Zweiter und dritter Prüfdurchgang: offene Punkte unter „Bekannte Probleme“, Inhalte noch einmal gegen Quellen
 - Dokumentation: README, Installation, Deployment, Architektur, Inhalte, Quellen, Einschränkungen, Testbericht
 
 ## Nächste konkrete Schritte
 
-1. Exponate je Epoche in `src/exponate/<epoche>.ts` (11 von 278 da); danach `npm run thumbs`. Bis dahin zeigt
-   ein Artikel ohne Exponat links eine leere dunkle Fläche: braucht ein gutes Ersatzbild
-2. Weitere eigene Experimente, dann übrige `labor:`-Verweise umhängen oder entfernen
-3. Prüfzyklen, E2E, Dokumentation, Einzeldatei-Fassung (`npm run build:single`)
+1. Eigene Experimente bauen, danach übrige `labor:`-Verweise umhängen oder entfernen
+2. Inhaltliche Nachprüfung (Zahlen in `netz` und `silizium`, Hinweise der 3D-Modelle), zweiter Prüfdurchgang
+3. Dokumentation, Codeformat mit Prettier, Einzeldatei-Fassung (`npm run build:single`), Abschluss
 
 ### Werkzeuge zum Ansehen
 
@@ -69,14 +70,20 @@ Pull Request ohne Auftrag.
 - Quellenangaben: Großschreibung einzelner Titel (pompeani-2021, good-2009, liu-2020, tallet-2014, miles-1989),
   Tippfehler „Northern Iraa“ (solecki-1969), fehlende Leerzeichen (love-2012, radivojevic-2013)
 - Aktuelle Zahlen in den Epochen `netz` und `silizium` noch einmal gegen Quellen prüfen
-- Nicht geprüft: Reise mit Wischen, Mausrad und Fundstück-Karte, Zeitleiste „Maßstäblich“, Reiter „Vergleich“;
-  Baum mit Tastatur und Touch, Schubladen, Suchfenster, Menü, Einstellungen, Fehlergrenze, Produktionsfassung
+- Nicht geprüft: Reise mit Wischen und Mausrad, Baum mit zwei Fingern, Kantenzettel im Baum, Tal im Selbstlauf (▷)
+  und mit Tastatur, Einzeldatei-Fassung
+- Ohne Grafikkarte (Software-Rendering) blockiert der Browser rund eine Sekunde beim Zurücklesen des ersten Bildes.
+  Das liegt nicht an der Anwendung; mit Grafikkarte entfällt es
 
 ## Testergebnisse
 
 - `npm run content`: fehlerfrei
 - `npx tsc --noEmit`: fehlerfrei
 - `npx vitest run`: 173 Tests in 19 Dateien bestanden
+- `npx playwright test`: 100 von 102 Läufen bestanden, einer absichtlich übersprungen, einer (Überlauf der Werkstatt
+  bei 320 Bildpunkten und größter Schrift) danach behoben und mit eigenem Skript über 26 Ansichten nachgeprüft
+- Produktionsbau: 0,8 s; Startpaket rund 165 KB gepackt ohne Schriften, 3D erst bei Bedarf
+- Eigene Bauzeit (Entwicklungsserver, Güte „hoch“): Szenen 77 bis 303 ms, 3D-Modelle im Median 16 ms, längstes 410 ms
 - Das Tal über die Oberfläche gespielt: Desktop 24 und Telefon 14 Schritte mit Rat, Ideen, Bauten und
   Ereignissen, danach Spielstand ausgeführt, eingelesen und gelöscht; kaputte Datei wird abgewiesen. Alle vier
   Täler in früher und später Zeit angesehen, Tag und Nacht in mittlerer Qualität. Berater durch alle Täler
