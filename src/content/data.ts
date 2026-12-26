@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { TechGraph } from '../core/graph.ts';
 import { zeitfarbe, type Zeitfarbe } from '../design/interferenz.ts';
 import type { Article, Beleg, CoreData, Epoch, ExtraData, MapPoint, TechCore, Vocab } from './types.ts';
-import type { CategoryId, EpochId, KindId, LinkType, RegionId } from './vocab.ts';
+import type { CategoryId, EpochId, KindId, RegionId } from './vocab.ts';
 
 /** Zugriff auf die gebauten Inhalte. Der Kern wird vor dem ersten Rendern geladen, alles andere bei Bedarf. */
 
@@ -20,6 +20,7 @@ let g: TechGraph | undefined;
 let epochMap = new Map<EpochId, Epoch>();
 let farben = new Map<EpochId, Zeitfarbe>();
 
+/** Sprachen, für die `npm run content` Inhalte gebaut hat */
 export const INHALTSSPRACHEN = Object.keys(kerne).map((p) => p.split('/').at(-2)!);
 
 export async function ladeKern(lang = 'de'): Promise<void> {
@@ -49,7 +50,6 @@ export const epochenfarbe = (id: EpochId): Zeitfarbe => farben.get(id) ?? { roh:
 export const kategorieName = (id: CategoryId): string => k().vokabular.kategorien[id].name;
 export const regionName = (id: RegionId): string => k().vokabular.regionen[id].name;
 export const artName = (id: KindId): string => k().vokabular.arten[id].name;
-export const beziehungName = (id: LinkType): string => k().vokabular.beziehungen[id].name;
 
 const cache = new Map<string, Promise<unknown>>();
 function einmal<T>(key: string, load: () => Promise<T>): Promise<T> {

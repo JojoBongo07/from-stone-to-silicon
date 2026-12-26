@@ -68,6 +68,3 @@ function schwerpunkt(p: readonly Punkt[]): Punkt {
   });
   return Math.abs(a) < 1e-9 ? (p[0] ?? [0, 0]) : [x / (3 * a), y / (3 * a)];
 }
-export function flaeche(p: readonly Punkt[]): number {
-  return Math.abs(p.reduce((s, [x0, y0], i) => s + x0 * p[(i + 1) % p.length]![1] - p[(i + 1) % p.length]![0] * y0, 0)) / 2;
-}

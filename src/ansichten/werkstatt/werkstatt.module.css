@@ -190,6 +190,32 @@
   font-size: var(--g-1);
 }
 
+/* Tablet hochkant: Tisch oben über die ganze Breite, darunter links bedienen, rechts lesen */
+@media (min-width: 48rem) and (orientation: portrait) {
+  .versuch {
+    grid-template: minmax(0, 52%) minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .inhalt {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Fünf Abschnitte rechts, der Rest der Höhe gehört dem längeren linken Teil */
+    grid-template-rows: auto repeat(5, auto) 1fr auto;
+    gap: var(--a5) var(--a6);
+  }
+  .inhalt > :is(header, .naechstes) {
+    grid-column: 1 / -1;
+  }
+  .inhalt > .steuerung {
+    grid-area: 2 / 1 / span 6 / 2;
+    align-content: start;
+  }
+  .inhalt > section {
+    grid-column: 2;
+  }
+  .inhalt > .naechstes {
+    grid-row: 8;
+  }
+}
 @media (max-width: 47.99rem) {
   /* Tisch und Fußleiste stehen fest; angesprungene Elemente sollen dazwischen landen */
   :global(html):has(.arbeitsplatz) {

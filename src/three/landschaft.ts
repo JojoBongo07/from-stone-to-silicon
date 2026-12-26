@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { rausch, zufall, zwischen } from '../core/zufall.ts';
-import { Bau, GRAD, kugel, lege, rohr, tex, tuch, unruhe, verbinde, zusatz, zyl, type Geo, type V3 } from './kit.ts';
+import { Bau, GRAD, kugel, rohr, tex, tuch, unruhe, zusatz, zyl, type Geo, type V3 } from './kit.ts';
 import { stoff, uZeit, type StoffWahl } from './stoff.ts';
 
 /**
@@ -401,9 +401,5 @@ export function stab(a: V3, c: V3, r: number, seg = 7): Geo {
   g.applyQuaternion(q);
   const m = A.add(C).multiplyScalar(0.5);
   return g.translate(m.x, m.y, m.z);
-}
-/** Kreisförmig angeordnete Kopien einer Geometrie */
-export function kranz(n: number, r: number, f: (i: number) => Geo): Geo {
-  return verbinde(Array.from({ length: n }, (_, i) => lege(f(i), [Math.cos((i / n) * 2 * Math.PI) * r, 0, Math.sin((i / n) * 2 * Math.PI) * r], [0, -(i / n) * 360, 0])));
 }
 export { GRAD };

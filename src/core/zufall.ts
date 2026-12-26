@@ -38,5 +38,3 @@ export function rausch(x: number, y: number, z = 0): number {
     w,
   );
 }
-export const gebirge = (x: number, y: number, z = 0): number =>
-  rausch(x, y, z) * 0.52 + rausch(x * 2.03 + 7, y * 2.03 + 3, z * 2.03) * 0.26 + rausch(x * 4.1 + 1, y * 4.1 + 9, z * 4.1) * 0.14 + rausch(x * 8.3, y * 8.3, z * 8.3 + 5) * 0.08;

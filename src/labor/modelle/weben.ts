@@ -66,7 +66,6 @@ export function wechsel(m: Muster): number {
 const spalte = (m: Muster, x: number): number => m.z.reduce((s, z, y) => s | (((z >> x) & 1) << y), 0);
 /** Fäden, die immer gemeinsam steigen, hängen an einem Schaft. So viele Schäfte braucht das Muster */
 export const schaefte = (m: Muster): number => new Set(Array.from({ length: m.n }, (_, x) => spalte(m, x))).size;
-export const kartenarten = (m: Muster): number => new Set(m.z).size;
 
 /**
  * Hängt der Stoff zusammen? Ein Faden liegt über dem anderen: Das ergibt ein Netz aus Pfeilen. Kommt man

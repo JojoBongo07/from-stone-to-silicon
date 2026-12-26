@@ -148,8 +148,10 @@ function karten(c: CanvasRenderingContext2D, R: Rahmen, w: Webstand): void {
   const yl = ky + kz * sicht + 46;
   scheibe(c, kx - 6, yl, 6, LOCH, PAPPE, 2);
   const l = schreib(c, 'Loch: Kettfaden steigt', kx + 8, yl, { farbe: TISCH.leise });
-  scheibe(c, kx + l + 40, yl, 2.4, PAPPE);
-  schreib(c, 'kein Loch: er bleibt unten', kx + l + 52, yl, { farbe: TISCH.leise });
+  // Wird es neben dem Stoff zu schmal, rückt der zweite Eintrag eine Zeile tiefer
+  const zwei = 'kein Loch: er bleibt unten', neben = kx + l + 52 + c.measureText(zwei).width < R.sx - 10, x2 = neben ? kx + l + 52 : kx + 8, y2 = neben ? yl : yl + 20;
+  scheibe(c, neben ? x2 - 12 : kx - 6, y2, 2.4, PAPPE);
+  schreib(c, zwei, x2, y2, { farbe: TISCH.leise });
 }
 
 function stoff(c: CanvasRenderingContext2D, R: Rahmen, w: Webstand, farbe: string): void {

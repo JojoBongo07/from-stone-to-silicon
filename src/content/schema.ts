@@ -140,8 +140,6 @@ export const vocabSchema = z.strictObject({
 
 export type Tech = z.infer<typeof techSchema>;
 export type Station = z.infer<typeof stationSchema>;
-export type Link = z.infer<typeof linkSchema>;
-export type Person = z.infer<typeof personSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Epoch = z.infer<typeof epochSchema>;
 export type Comparison = z.infer<typeof comparisonSchema>;

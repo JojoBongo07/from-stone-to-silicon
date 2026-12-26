@@ -186,6 +186,13 @@
   opacity: 0;
   transition: opacity var(--tempo);
 }
+.marke[data-links] {
+  flex-direction: row-reverse;
+  transform: translateX(calc(-100% + 2.75rem));
+}
+.marke[data-links] span {
+  margin-inline: 0 -0.375rem;
+}
 .marke:hover,
 .marke:focus-visible,
 .marke[aria-expanded='true'] {

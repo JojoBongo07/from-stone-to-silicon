@@ -678,21 +678,6 @@ export function abbaukern(seed: number, o: { a?: number; b?: number; c?: number;
   return k;
 }
 
-/** Geröllgerät: an einem Ende wechselseitig zugeschlagene Schneide, sonst Rinde */
-export function geroellgeraet(seed: number, n = 7): Steinkoerper {
-  const z = zufall(seed);
-  const k = geroell(seed, 0.92, 0.78, 0.6);
-  for (let i = 0; i < n; i++) {
-    const seite = i % 2 ? -1 : 1;
-    const phi = (0.18 + (0.64 * (i + zwischen(z, 0.2, 0.8))) / n) * Math.PI;
-    const e = auf(k, Math.cos(phi), Math.sin(phi), seite * -0.1);
-    e.multiplyScalar(0.98);
-    const c = auf(k, e.x * zwischen(z, 0.75, 0.95), e.y * zwischen(z, 0.12, 0.42), seite * 0.72);
-    abschlag(k, e, c, zwischen(z, 0.13, 0.2) * e.distanceTo(c), V(e.x * 0.2, e.y * 0.5, seite));
-  }
-  return k;
-}
-
 /** Zufällige Abschläge von einer Schlagfläche aus, für Kerne und Geröllgeräte */
 export function abgebaut(k: Steinkoerper, z: Zufall, n: number, wo: (z: Zufall, i: number) => { d: V3; tiefe: number; R: number; neigung?: V3 }): Steinkoerper {
   for (let i = 0; i < n; i++) {

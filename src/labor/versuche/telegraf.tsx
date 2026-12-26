@@ -232,10 +232,11 @@ export default function Telegraf() {
       if (z.zeichen && (z.still > PAUSE || z.zeichen.length > 4)) buchstabe();
       if (z.still > 2.2) setAktiv(false);
     }
-    const h1 = h * (eng ? 0.32 : 0.29), h2 = eng ? 34 : 62;
+    // Auf einem flachen Tisch geben Leitung und Streifen dem Zeichenbaum Platz ab
+    const flach = !eng && h < 540, h1 = h * (eng ? 0.32 : flach ? 0.25 : 0.29), h2 = eng ? 34 : flach ? 42 : 62;
     zeichneLeitung(c, { x: rand, y: 0, b: b - 2 * rand, h: h1 }, { km, relais, zellen, nass, druck: z.druck !== null, farbe, eng, t });
     zeichneBand(c, { x: rand, y: h1 + (eng ? 10 : 16), b: b - 2 * rand, h: h2 }, { marken: z.marken, kopf: z.kopf, worte: z.worte, eng, leer: 'Papierstreifen am anderen Ende' });
-    const y = h1 + h2 + (eng ? 20 : 40);
+    const y = h1 + h2 + (eng ? 20 : flach ? 30 : 40);
     zeichneBaum(c, { x: rand, y, b: b - 2 * rand, h: h - y - (eng ? 4 : 14) }, { zeichen: z.zeichen, druck: z.druck !== null && !z.fremd ? z.druck / U : null, fertig: z.fertig, farbe, eng });
   };
   const meer: Male = (c, b, h, dt) => {

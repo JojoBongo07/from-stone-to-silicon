@@ -1,4 +1,4 @@
-import { BAUTEN, KOENNEN, KOENNEN_NACH_ID } from './koennen.ts';
+import { BAUTEN, KOENNEN_NACH_ID } from './koennen.ts';
 import { KETTE, baubar, freieHaende, grundlage, kraefte, leererPlan, maengel, moeglichkeiten, rechne, summe } from './maschine.ts';
 import { NAHRUNG, type ArbeitId, type BauId, type Plan, type Zustand } from './typen.ts';
 import { WELTEN } from './welten.ts';
@@ -57,4 +57,3 @@ export function rateWahl(z: Zustand): string {
     (o.w.ideen ?? []).reduce((s, [, a]) => s + a, 0) * 0.8 + (o.w.kraft ?? []).reduce((s, [, a]) => s + a, 0) * 1.2 + (o.w.gunst ?? []).reduce((s, [, a]) => s + a, 0) * 0.5 - (o.w.krise ?? []).reduce((s, [, a]) => s + a, 0) * 0.06 + (o.w.bau ? 0.8 : 0) + (o.w.marken ?? []).reduce((s, [m, d]) => s + (['saatarm', 'zoegern', 'absonderung', 'haerte', 'ungleich', 'winter'].includes(m) ? -0.25 : d === 0 ? 0.35 : 0.1), 0);
   return w.sort((a, b) => wert(b) - wert(a))[0]!.id;
 }
-export const offeneKoennen = (z: Zustand): number => KOENNEN.length - Object.keys(z.wissen).length;

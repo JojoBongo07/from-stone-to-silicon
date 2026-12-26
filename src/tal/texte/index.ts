@@ -12,4 +12,3 @@ export const talTexte = mehrsprachig({
     koennen: koennenText, mangel: mangelText, satz: chronikSatz, folgen, fuellung, generationen, menschen, und,
   },
 });
-export type TalTexte = ReturnType<typeof talTexte.get>;

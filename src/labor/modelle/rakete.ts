@@ -7,8 +7,6 @@ import { klemme } from '../../core/zahlen.ts';
 
 export const MU = 398600.44;
 export const ERDE = 6371;
-/** Ab hier zählt die Luft in diesem Modell kaum noch */
-export const RAUM = 100;
 
 export interface Bahn {
   /** Höhe des tiefsten und höchsten Punkts über dem Boden; Infinity bei Flucht */

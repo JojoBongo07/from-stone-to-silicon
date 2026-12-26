@@ -124,7 +124,7 @@ export function rakete(c: C, x: number, y: number, lang: number, w: number, f: F
   c.rotate(w);
   let u = ((bleibt + 0.16) * lang) / 2;
   const dick = lang * teile[f.stufe]![1];
-  if (f.schub > 0) {
+  if (f.zeit > 0 && f.schub > 0) {
     const l = lang * (0.34 + 0.05 * Math.sin(t * 47) + 0.03 * Math.sin(t * 91)) * (1 + Math.min(0.5, f.hoehe / 160)), b = dick * (0.42 + Math.min(0.5, f.hoehe / 200));
     const g = c.createLinearGradient(0, u, 0, u + l);
     g.addColorStop(0, '#fff3d2');

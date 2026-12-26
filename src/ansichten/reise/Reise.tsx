@@ -134,9 +134,12 @@ function Buehnenbild({ i, e, offen, onOffen, onSchritt }: { i: number; e: Epoch;
         ladeVor(EPOCHS[n + 1]);
       };
       w.nachBild = (lage) => {
+        const breite = canvas.current?.clientWidth ?? Infinity;
         for (const [id, el] of marken.current) {
           const p = lage(id);
           el.dataset.da = p?.da ? '1' : '0';
+          // Am rechten Rand klappt der Name nach links, sonst schneidet ihn die Tafel ab
+          if (p) el.toggleAttribute('data-links', p.x + el.offsetWidth > breite);
           if (p) el.style.translate = `${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`;
         }
       };

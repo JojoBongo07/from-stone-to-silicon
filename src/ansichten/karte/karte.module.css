@@ -243,6 +243,7 @@
   padding: var(--a5);
   overflow-y: auto;
   overscroll-behavior: contain;
+  container-type: inline-size;
 }
 .tafel h2 {
   font-size: var(--g1);
@@ -256,8 +257,12 @@
   justify-items: start;
   gap: var(--a3);
 }
+/* Die Tafel ist schmaler als die Seite: Der Titel richtet sich nach ihr */
 .kopf h1 {
-  font-size: var(--g5);
+  max-width: 100%;
+  font-size: min(var(--g5), 19.5cqi);
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 .zurueck {
   display: inline-flex;
@@ -475,7 +480,7 @@
     padding: var(--a4);
   }
   .kopf h1 {
-    font-size: var(--g4);
+    font-size: min(var(--g4), 19.5cqi);
   }
 }
 @media (max-height: 30rem) and (orientation: landscape) {
