@@ -43,7 +43,11 @@ export default function Quellen() {
     const w = glatt(frage).split(/\s+/).filter(Boolean);
     const text = (x: Beleg): string => glatt([x.autoren, x.titel, x.in, x.jahr, ...x.fuer.map((f) => tech(f)?.name ?? '')].join(' '));
     return daten
-      .filter((x) => !w.length || (text(x), w.every((y) => text(x).includes(y))))
+      .filter((x) => {
+        if (!w.length) return true;
+        const inhalt = text(x);
+        return w.every((y) => inhalt.includes(y));
+      })
       .sort((a, b) => (jahr ? jahrVon(b) - jahrVon(a) : 0) || schlagwort(a).localeCompare(schlagwort(b), 'de') || jahrVon(a) - jahrVon(b));
   }, [daten, frage, jahr]);
   const l = art ? liste.filter((x) => x.typ === art) : liste;

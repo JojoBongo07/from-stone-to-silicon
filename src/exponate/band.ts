@@ -456,7 +456,7 @@ const exponate: Record<string, Exponatbau> = {
     const ZL = [30, 60, 90, 180, 240, 405, 625], JAHR = ['Bairds Bild von 1926', 'Schemen', 'ein Gesicht', 'Berlin 1936', 'schon fein', 'London 1936', 'Europa bis ins Digitalzeitalter'];
     const stelle = (s: number): void => { const i = Math.round(s * 6); n = ZL[i]!; uhr = -1; text(`${n} Zeilen: ${JAHR[i]!}`); zeichne(2.1); };
     stelle(0.34);
-    return { gruppe: g, blick: [-0.16, 0.2, 1], laeuft: true, takt: (_d, t) => { scheibe.rotation.z = -t * 3.2; zeichne(t); return true; }, regler: { name: 'Mehr Zeilen', wert: 0.34, stelle }, hinweis: 'Der Strahl ist rund achtzigmal verlangsamt. Links die Scheibe von Paul Nipkow: Jedes Loch zieht eine Zeile, dreißig Löcher ergeben ein Bild.' };
+    return { gruppe: g, blick: [-0.16, 0.2, 1], laeuft: true, takt: (_d, t) => { scheibe.rotation.z = -t * 3.2; zeichne(t); return true; }, regler: { name: 'Mehr Zeilen', wert: 0.34, stelle }, hinweis: 'Der Strahl ist rund achtzigmal verlangsamt. Links eine Lochscheibe nach Paul Nipkow, wie John Logie Baird sie 1926 benutzte: Jedes der dreißig Löcher zieht eine Zeile.' };
   },
 
   penicillin: () => {

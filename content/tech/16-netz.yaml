@@ -580,8 +580,8 @@
     Ein Airbag muss in Tausendstelsekunden wissen, ob das Auto aufprallt. Bisherige Sensoren waren groß wie eine Dose und teuer.
   funktion: >-
     Ein winziges Gewicht hängt an Federn. Beschleunigt man den Chip, bleibt es einen Moment zurück. Sein Abstand zu festen Fingern ändert
-    sich um Bruchteile eines Atomdurchmessers, und diese Änderung misst man elektrisch. Mit drei solchen Fühlern kennt man die Richtung der
-    Schwerkraft.
+    sich um Millionstel Millimeter. Elektrisch lassen sich noch Bruchteile eines Atomdurchmessers messen. Mit drei solchen Fühlern kennt
+    man die Richtung der Schwerkraft.
   herstellung: >-
     Man baut die Teile wie einen Chip in Schichten auf und ätzt zum Schluss die Schicht darunter weg. Dann hängen sie frei. Silizium federt
     besser als Stahl und ermüdet kaum.

@@ -134,6 +134,7 @@ export const UI = {
     salz: ['Salz im Boden', 'Kommt mit dem Wasser der Kanäle und bleibt, wenn es nicht ablaufen kann.'],
     luft: ['Luft', 'Kohle und Öl machen sie schlechter und den Regen unsicher.'],
   } as Record<string, [string, string]>,
+  wertVon: (n: string, v: number) => `${n}: ${v} von 100.`,
   nachwirkungen: 'Nachwirkungen',
   fundorte: 'Fundorte',
   unentdeckt: (n: number) => (n === 1 ? 'Ein Ort ist noch unentdeckt.' : `${zahl(n)} Orte sind noch unentdeckt.`),

@@ -199,7 +199,7 @@ const exponate: Record<string, Exponatbau> = {
     const setze = (t: number): void => los.forEach(([p, q, w, v], i) => { const u = (t * 0.32 * v + p) % 1, an = i / N < i1; hin.setze(i, an ? [-0.05 + 0.1 * u + 0.18 * Math.sin(Math.PI * u) * (q - 0.5) * 2, 0.55 - Math.sin(Math.PI * u) * (0.06 + 0.24 * q), w * 0.3] : null, 0.8); });
     const stelle = (s: number): void => { i1 = s; zeiger[0]!.rotation.z = 0.93 - s * 0.34; zeiger[1]!.rotation.z = 0.93 - s * 1.86; text(s < 0.05 ? 'Kein Strom am linken Kontakt: Der rechte sperrt' : s < 0.5 ? 'Ein wenig Strom links öffnet den Weg nach rechts' : 'Etwas mehr links, viel mehr rechts: Er verstärkt'); setze(2); };
     stelle(0.6);
-    return { gruppe: g, blick: [0.2, 0.24, 1], laeuft: true, takt: (_d, t) => (setze(t), true), regler: { name: 'Strom am linken Kontakt', wert: 0.6, stelle }, hinweis: 'Der Aufbau vom Dezember 1947, etwa vierzigfach vergrößert. Der Kristall ist hier durchscheinend, damit du die Ladungen siehst.' };
+    return { gruppe: g, blick: [0.2, 0.24, 1], laeuft: true, takt: (_d, t) => (setze(t), true), regler: { name: 'Strom am linken Kontakt', wert: 0.6, stelle }, hinweis: 'Der Aufbau vom Dezember 1947, stark vergrößert. Der Kristall ist hier durchscheinend, damit du die Ladungen siehst.' };
   },
 
   informationstheorie: () => {
@@ -285,7 +285,7 @@ const exponate: Record<string, Exponatbau> = {
       text(tag < 12 ? 'Bis hierher sehen beide Kurven gleich aus' : tag < 14 ? 'Ohne Pille steigt jetzt das Hormon steil an' : tag < 18 ? 'Der Hormonstoß löst den Eisprung aus, mit Pille bleibt er weg' : tag <= 21 ? 'Mit Pille wird keine Eizelle frei' : 'Sieben Tage Pause, dann beginnt es von vorn');
     };
     stelle(0.5);
-    return { gruppe: g, blick: [0.02, 0.22, 1], regler: { name: 'Tag für Tag', wert: 0.5, stelle }, hinweis: 'Die Kurven zeigen schematisch das Hormon, das den Eisprung auslöst. Einundzwanzig Tage Tabletten, sieben Tage Pause: So war es bei den ersten Präparaten.' };
+    return { gruppe: g, blick: [0.02, 0.22, 1], regler: { name: 'Tag für Tag', wert: 0.5, stelle }, hinweis: 'Die Kurven zeigen schematisch das Hormon, das den Eisprung auslöst. Einundzwanzig Tage Tabletten, sieben Tage Pause: So wurde es bald üblich. Die erste Drehscheibe von 1963 hielt zwanzig.' };
   },
   dna: () => {
     const g = new THREE.Group(), N = 26, DY = 0.112, R = 0.33, Y0 = 0.3, W = 34 * GRAD, FARBE: Record<string, string> = { A: '#b5523f', T: '#d0b04a', G: '#4f8a6a', C: '#4a7ea3' }, PAAR: Record<string, string> = { A: 'T', T: 'A', G: 'C', C: 'G' }, z = zufall(53), folge = Array.from({ length: N }, () => 'ATGC'[Math.floor(z() * 4)]!), weiss = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 });
@@ -679,7 +679,7 @@ const exponate: Record<string, Exponatbau> = {
     };
     const stelle = (s: number): void => { phase = s; zuletzt = -1; setze(3); };
     stelle(0.36);
-    return { gruppe: g, blick: [0.1, 0.34, 1], naehe: 0.95, laeuft: true, takt: (_d, t) => (setze(t), true), regler: { name: 'Programm vorspulen', wert: 0.36, stelle }, hinweis: 'Die vier Kurven sind sein Gedächtnis: Für jeden Augenblick ist die Stellung jedes Gelenks gespeichert.' };
+    return { gruppe: g, blick: [0.1, 0.34, 1], naehe: 0.95, laeuft: true, takt: (_d, t) => (setze(t), true), regler: { name: 'Programm vorspulen', wert: 0.36, stelle }, hinweis: 'Die vier Kurven sind sein Gedächtnis: Für jeden Schritt ist die Stellung jedes Gelenks gespeichert.' };
   },
 
   touchscreen: () => {

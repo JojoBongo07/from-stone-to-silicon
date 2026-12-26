@@ -617,7 +617,7 @@ const mems: Exponatbau = () => {
     text(Math.abs(w) < 3 ? 'Waagerecht: Alle Lücken sind gleich weit' : `${Math.abs(Math.round(w))} Grad nach ${w > 0 ? 'rechts' : 'links'}: Die Finger rücken ${w > 0 ? 'rechts' : 'links'} zusammen`);
   };
   stelle(0.8);
-  return { gruppe: g, blick: [0.05, 0.62, 1], regler: { name: 'Kippen', wert: 0.8, stelle }, hinweis: 'Goldfarben ist alles, was sich bewegt. In Wirklichkeit ist der Chip kleiner als ein Reiskorn, und die Finger verschieben sich um weniger als ein Atom breit ist.' };
+  return { gruppe: g, blick: [0.05, 0.62, 1], regler: { name: 'Kippen', wert: 0.8, stelle }, hinweis: 'Goldfarben ist alles, was sich bewegt. In Wirklichkeit ist der Chip kleiner als ein Reiskorn. Kippst du ihn ganz auf die Seite, verschieben sich die Finger um rund einen Millionstel Millimeter.' };
 };
 
 /** Farbe einer Wellenlänge in Nanometern, leicht aufgehellt */

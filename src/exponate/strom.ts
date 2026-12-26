@@ -682,12 +682,12 @@ const exponate: Record<string, Exponatbau> = {
       if (scheibe.instanceColor) scheibe.instanceColor.needsUpdate = true;
       uhr.male((c, B) => { c.fillStyle = '#d2a75a'; c.fillRect(0, 0, B, B); c.fillStyle = '#efe8d6'; c.beginPath(); c.arc(B / 2, B / 2, B * 0.44, 0, 7); c.fill(); c.strokeStyle = '#2a2219'; c.lineCap = 'round'; for (let i = 0; i <= 10; i++) { const a = (-120 + i * 24) * GRAD; c.lineWidth = B * 0.015; c.beginPath(); c.moveTo(B / 2 + Math.sin(a) * B * 0.32, B / 2 - Math.cos(a) * B * 0.32); c.lineTo(B / 2 + Math.sin(a) * B * 0.4, B / 2 - Math.cos(a) * B * 0.4); c.stroke(); } const a = (-120 + s * 240) * GRAD; c.strokeStyle = '#a8321f'; c.lineWidth = B * 0.035; c.beginPath(); c.moveTo(B / 2, B / 2); c.lineTo(B / 2 + Math.sin(a) * B * 0.34, B / 2 - Math.cos(a) * B * 0.34); c.stroke(); });
       qualm.forEach((q) => { q.scale.setScalar(0.45 + s * 0.75); });
-      text(n ? `${n} Lampen an: Der Generator liefert ${zahl(n / 10, 1)} Kilowatt` : 'Alle Lampen aus, der Generator läuft leer');
+      text(n ? `${n} Lampen an: Der Generator liefert ${zahl(n * 0.075, 1)} Kilowatt` : 'Alle Lampen aus, der Generator läuft leer');
     };
     const setze = (t: number): void => { w = t * 6; laeufer.rotation.z = -w; spanne(kolben, -1.95, 0.41, -1.38 + 0.12 * Math.sin(w), 0.41 + 0.12 * Math.cos(w), 1); };
     stelle(0.62);
     setze(1);
-    return { gruppe: g, blick: [0.12, 0.5, 1], laeuft: true, takt: (_d, t) => (setze(t), true), regler: { name: 'Lampen einschalten', wert: 0.62, stelle }, hinweis: 'Gerechnet mit 100 Watt je Lampe, so viel brauchten die ersten. Der Zeiger im Kraftwerk zeigt die Last.' };
+    return { gruppe: g, blick: [0.12, 0.5, 1], laeuft: true, takt: (_d, t) => (setze(t), true), regler: { name: 'Lampen einschalten', wert: 0.62, stelle }, hinweis: 'Gerechnet mit 75 Watt je Lampe, etwa so viel brauchte eine von Edisons Kohlefadenlampen. Der Zeiger im Kraftwerk zeigt die Last.' };
   },
 
   dampfturbine: () => {

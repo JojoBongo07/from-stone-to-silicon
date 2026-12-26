@@ -148,8 +148,10 @@ function Stand({ sp }: { sp: Partie }) {
   const t = talTexte.use(), { ui } = t, { z, a, davor } = sp;
   const d = davor ? z.menschen - davor.menschen : 0;
   const werte = (['halt', 'gesund', 'wald', 'vorrat'] as const).filter((k) => k !== 'vorrat' || vorratsraum(a.q) > 0);
+  const [offen, setOffen] = useState<(typeof werte)[number] | null>(null);
   return (
-    <dl className={s.stand}>
+    <>
+    <dl className={s.stand} onKeyDown={(e) => e.key === 'Escape' && setOffen(null)}>
       <div className={s.leute}>
         <dt>{ui.menschen}</dt>
         <dd className="zahl">
@@ -161,7 +163,9 @@ function Stand({ sp }: { sp: Partie }) {
         const v = z[k], e = davor ? v - davor[k] : 0;
         return (
           <div key={k} data-schlecht={(k !== 'vorrat' && v < 0.35) || undefined} title={ui.werte[k]![1]}>
-            <dt>{ui.werte[k]![0]}</dt>
+            <dt>
+              <button type="button" aria-expanded={offen === k} aria-controls="tal-wert" onClick={() => setOffen(offen === k ? null : k)}>{ui.werte[k]![0]}</button>
+            </dt>
             <dd>
               <Balken anteil={v} />
               <span className="zahl">{Math.round(v * 100)}</span>
@@ -171,6 +175,14 @@ function Stand({ sp }: { sp: Partie }) {
         );
       })}
     </dl>
+    <p id="tal-wert" className={s.wertnotiz} role="status" hidden={!offen}>
+      {offen && (
+        <>
+          <strong>{ui.wertVon(ui.werte[offen]![0], Math.round(z[offen] * 100))}</strong> {ui.werte[offen]![1]}
+        </>
+      )}
+    </p>
+    </>
   );
 }
 

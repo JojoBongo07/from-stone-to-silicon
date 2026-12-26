@@ -656,7 +656,7 @@ export class Tal implements Programm {
   private messe(): void {
     const e = this.halter.parentElement, hoch = (s: string): number => (e?.querySelector(s) as HTMLElement | null)?.offsetHeight ?? 0;
     const kopf = hoch('[data-kopf]');
-    this.rand = { oben: kopf * (this.b < 700 ? 0.5 : 0.72), unten: hoch('[data-fuss]'), kopf };
+    this.rand = { oben: kopf * (this.b < 700 ? 0.7 : 0.72), unten: hoch('[data-fuss]'), kopf };
     const { oben, unten } = this.rand, frei = Math.max(60, this.h - oben - unten), t = 2 * Math.tan(Math.PI / 12);
     this.kamera.aspect = this.b / this.h;
     this.kamera.setViewOffset(this.b, this.h, 0, (unten - oben) / 2, this.b, this.h);

@@ -139,7 +139,7 @@ const windrad: Exponatbau = () => {
   const F = Math.PI * 56 * 56, leistung = (v: number): number => (v < 3 || v > 25 ? 0 : Math.min(3, (0.5 * 1.225 * F * 0.44 * v ** 3) / 1e6));
   let V = 8, wR = 0, wL = 0;
   const laufe = (d: number): void => {
-    const om = V < 3 || V > 25 ? 0 : Math.min(1.41, (8 * V) / 56);
+    const om = V < 3 || V > 25 ? 0 : Math.min(1.34, (8 * V) / 56);
     wR += om * d; wL += V * d;
     rotor.rotation.x = -wR; langsam.rotation.x = -wR; schnell.rotation.x = -wR * 9;
     zug.forEach((q, i) => { const u = (((q.u + wL * 0.035) % 1) + 1) % 1, x = -2.1 + 4.6 * u, hinter = weich((x - NX + 0.5) / 1.1), brems = V < 3 || V > 25 ? 0 : hinter; wind.setze(i, V > 0.5 ? [x - 0.35 * brems * u, Y + q.r * (1 + 0.22 * brems) * Math.cos(q.a), q.r * (1 + 0.22 * brems) * Math.sin(q.a)] : null, 1 - 0.35 * brems); });
@@ -160,7 +160,7 @@ const windrad: Exponatbau = () => {
     laufe(0);
   };
   stelle(8 / 30);
-  return { gruppe: g, blick: [-0.42, 0.16, 1], laeuft: true, takt: (d) => (laufe(d), true), regler: { name: 'Wind', wert: 8 / 30, stelle }, hinweis: 'Beispiel mit 112 Metern Rotor. Turm und Gondel sind nicht maßstäblich, die Gondel ist vergrößert. Die Drehzahl stimmt: Mehr als vierzehn Umdrehungen in der Minute sind es selten.' };
+  return { gruppe: g, blick: [-0.42, 0.16, 1], laeuft: true, takt: (d) => (laufe(d), true), regler: { name: 'Wind', wert: 8 / 30, stelle }, hinweis: 'Beispiel mit 112 Metern Rotor. Turm und Gondel sind nicht maßstäblich, die Gondel ist vergrößert. Die Drehzahl stimmt: Bei voller Leistung sind es rund dreizehn Umdrehungen in der Minute.' };
 };
 
 const elektroauto: Exponatbau = () => {
