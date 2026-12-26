@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { alleTech, epochen, graph, ladeExtra, tech, useLaden } from '../../content/data.ts';
 import { speichereDatei } from '../../core/datei.ts';
+import { useKonto } from '../../core/konto.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
 import { dauerhaft } from '../../core/persist.ts';
 import { href } from '../../core/router.ts';
@@ -233,6 +234,7 @@ function Tal() {
   const t = txt.use(),
     tt = talTexte.use(),
     l = taeler();
+  useKonto((z) => z.nr);
   return (
     <section>
       <h2>{t.tal}</h2>
@@ -261,6 +263,7 @@ function Sichern() {
   const [neu, setNeu] = useState<Sicherung | null>(null);
   const [leeren, setLeeren] = useState(false);
   const [, zaehle] = useState(0);
+  const verbunden = useKonto((z) => z.verbunden);
   const lies = async (f: File | undefined): Promise<void> => {
     if (!f) return;
     const text = await f.text().catch(() => ''),
@@ -286,13 +289,15 @@ function Sichern() {
   return (
     <section data-ohne-druck>
       <h2>{t.sicherung}</h2>
-      <p>{dauerhaft() ? t.sicherungText : t.fluechtig}</p>
+      <p>{verbunden ? t.imKonto : dauerhaft() ? t.sicherungText : t.fluechtig}</p>
       <div className={s.knoepfe}>
         <Knopf
           icon="sichern"
           onClick={() => {
-            speichereDatei(`feldbuch-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(packe()));
-            melde(t.gesichert, 'sichern');
+            void speichereDatei(
+              `feldbuch-${new Date().toISOString().slice(0, 10)}.json`,
+              JSON.stringify(packe()),
+            ).then((ja) => (ja ? melde(t.gesichert, 'sichern') : melde(t.nichtGesichert, 'warnung')));
           }}
         >
           {t.sichern}

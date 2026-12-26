@@ -29,8 +29,17 @@ export const beiSpeicherfehler = (l: FailListener): void => {
   onFail = l;
 };
 
+let onChange: ((key: string) => void) | null = null;
+/** Meldet jeden Eintrag, der geschrieben oder gelöscht wurde */
+export const beiAenderung = (l: ((key: string) => void) | null): void => {
+  onChange = l;
+};
+
+export const roh = (key: string): string | undefined =>
+  storage()?.getItem(PREFIX + key) ?? memory.get(key) ?? undefined;
+
 export function lesen<T>(key: string): T | undefined {
-  const raw = storage()?.getItem(PREFIX + key) ?? memory.get(key);
+  const raw = roh(key);
   if (raw == null) return undefined;
   try {
     return JSON.parse(raw) as T;
@@ -40,7 +49,11 @@ export function lesen<T>(key: string): T | undefined {
 }
 
 export function schreiben(key: string, value: unknown): boolean {
-  const raw = JSON.stringify(value);
+  const gut = lege(key, JSON.stringify(value));
+  onChange?.(key);
+  return gut;
+}
+function lege(key: string, raw: string): boolean {
   const s = storage();
   if (!s) {
     memory.set(key, raw);
@@ -59,4 +72,5 @@ export function schreiben(key: string, value: unknown): boolean {
 export function loeschen(key: string): void {
   memory.delete(key);
   storage()?.removeItem(PREFIX + key);
+  onChange?.(key);
 }

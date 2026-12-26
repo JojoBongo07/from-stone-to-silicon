@@ -90,5 +90,5 @@ npm run dev                      # Entwicklungsserver
 
 Vollständig in `docs/TESTBERICHT.md`. Kurzfassung für den Endstand:
 
-Unit-Tests: 306 in 38 Dateien, alle bestanden. Browsertests: letzter vollständiger Lauf 228 bestanden, 3 übersprungen,
+Unit-Tests: 312 in 39 Dateien, alle bestanden. Browsertests: letzter vollständiger Lauf 228 bestanden, 3 übersprungen,
 0 fehlgeschlagen; danach Teilläufe zu den geänderten Teilen, siehe „Offen“ und `docs/TESTBERICHT.md`.

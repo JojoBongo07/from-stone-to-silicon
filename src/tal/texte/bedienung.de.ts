@@ -28,6 +28,7 @@ export const UI = {
   voll: 'Acht Täler sind gespeichert. Lösche eines, um ein neues zu beginnen.',
   sichern: 'Spielstand sichern',
   gesichert: 'Spielstand als Datei gesichert.',
+  nichtGesichert: 'Es wurde keine Datei gesichert.',
   nichtDa: 'Dieses Tal gibt es nicht mehr',
   nichtDaText:
     'Der Spielstand wurde gelöscht oder liegt in einem anderen Browser. Gesicherte Dateien kannst du in der Auswahl einlesen.',

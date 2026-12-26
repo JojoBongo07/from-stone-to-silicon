@@ -9,7 +9,7 @@ Kerne, keine Grafikkarte, Node 22.24, Chromium 159 über Playwright 1.63. Was ni
 | --- | --- | --- |
 | Inhalte (`npm run content`) | 292 Einträge, 862 Verbindungen, 800 Stationen: Schema, Verweise, Zeitfolge, Kreise | ohne Beanstandung |
 | Quellen (`npm run sources:verify`) | 831 Quellen gegen Crossref, DataCite, Open Library oder ihre eigene Seite | alle 831 stimmen überein |
-| Unit-Tests (`npx vitest run`) | 306 Tests in 38 Dateien | alle bestanden |
+| Unit-Tests (`npx vitest run`) | 312 Tests in 39 Dateien | alle bestanden |
 | Browsertests (`npm run e2e`) | 250 Tests in 19 Dateien | letzter vollständiger Lauf: 228 bestanden, 3 übersprungen, 0 fehlgeschlagen. **Ein vollständiger Lauf der Endfassung steht noch aus** |
 | ESLint, TypeScript, Prettier | gesamtes Projekt | ohne Meldung |
 | Abhängigkeiten (`npm audit --omit=dev`) | alles, was ausgeliefert wird | keine bekannte Lücke |
@@ -147,3 +147,10 @@ Intelligenz, die das Projekt gebaut hat, kein Mensch.
   Nachbildung in Chromium.
 - **Menschen.** Niemand außer automatischen Spielern hat eine ganze Partie gespielt, und kein Fachlektorat hat die Texte
   gelesen.
+
+## Seite auf claude.ai
+
+Geprüft im nachgebauten Betrachter von claude.ai mit Chromium: Start, Archiv, Eintrag, Baum, Reise und Tal öffnen ohne
+Fehlermeldung, mit Schriften, Bildern und 3D. Nach zwei gespielten Generationen und einem gemerkten Eintrag wurde der
+Browserspeicher geleert und die Seite neu geöffnet: Beides kam aus dem Konto zurück. Sechs Unit-Tests decken den
+Abgleich zwischen zwei Geräten ab. Auf einem echten iPhone oder iPad hat das noch niemand geprüft.

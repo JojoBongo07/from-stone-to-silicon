@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-single/
+seite/
 src/generated/
 test-results/
 playwright-report/

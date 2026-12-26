@@ -83,8 +83,9 @@ function Tafel({ sp }: { sp: Partie }) {
     });
   };
   const sichern = (): void => {
-    speichereDatei(`tal-${z.welt}-generation-${z.runde}.json`, JSON.stringify(sp.stand));
-    melde(ui.gesichert, 'sichern');
+    void speichereDatei(`tal-${z.welt}-generation-${z.runde}.json`, JSON.stringify(sp.stand)).then((ja) =>
+      ja ? melde(ui.gesichert, 'sichern') : melde(ui.nichtGesichert, 'warnung'),
+    );
   };
   const reifeIdeen = Object.keys(z.ideen).length;
   const blaetter: { wert: Blatt; name: string }[] = [

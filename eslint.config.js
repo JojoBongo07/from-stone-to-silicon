@@ -2,7 +2,17 @@ import tseslint from 'typescript-eslint';
 import hooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-single', 'node_modules', 'src/generated', 'test-results', 'playwright-report'] },
+  {
+    ignores: [
+      'dist',
+      'dist-single',
+      'seite',
+      'node_modules',
+      'src/generated',
+      'test-results',
+      'playwright-report',
+    ],
+  },
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

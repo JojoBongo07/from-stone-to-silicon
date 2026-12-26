@@ -79,3 +79,17 @@ Weitergeben, für Vorführgeräte und Archive. Im Netz ist `dist/` besser, weil 
 Die Anwendung ruft nach dem Laden keine fremden Adressen auf, setzt keine Cookies und misst keine Besuche. Im lokalen
 Speicher des Browsers stehen unter `stein-silizium:…` nur Feldbuch, Einstellungen und Täler. Verweise auf Quellen öffnen
 sich erst auf Klick.
+
+## Als Seite auf claude.ai
+
+```bash
+npm run build:claude   # seite/, 385 Dateien, rund 8 MB
+```
+
+`vite.claude.config.ts` baut dieselbe Anwendung mit wenigen, kurz benannten Dateien, denn jede wird beim Hochladen
+einzeln angemeldet. Die Seite nutzt vier Dienste, die nach dem Hochladen freigeschaltet werden: `db` und `user` für den
+Fortschritt im Konto, `downloads` für „Als Datei sichern“ und `ui`, damit keine zweite Leiste über der Anwendung liegt.
+
+Eingebettete Seiten verlieren ihren lokalen Speicher leicht. Deshalb gleicht `src/core/abgleich.ts` Feldbuch und Täler
+mit dem Konto ab, jede Person sieht nur ihre eigenen. Überall sonst gibt es `window.claude` nicht, dann ruht dieser
+Teil, und die Anwendung spricht mit keinem fremden Server.

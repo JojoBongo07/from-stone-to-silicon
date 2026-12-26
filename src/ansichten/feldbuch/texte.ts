@@ -36,10 +36,13 @@ export const txt = mehrsprachig({
     sicherung: 'Sichern und mitnehmen',
     sicherungText:
       'Dein Feldbuch und deine Täler liegen nur in diesem Browser. Als Datei kannst du sie aufheben oder auf ein anderes Gerät mitnehmen.',
+    imKonto:
+      'Dein Feldbuch und deine Täler liegen in deinem Claude-Konto. Du findest sie auf jedem Gerät wieder, auf dem du diese Seite öffnest.',
     fluechtig:
       'Dieser Browser speichert gerade nichts dauerhaft. Sichere dein Feldbuch als Datei, bevor du das Fenster schließt.',
     sichern: 'Als Datei sichern',
     gesichert: 'Feldbuch gesichert',
+    nichtGesichert: 'Es wurde keine Datei gesichert',
     einlesen: 'Datei einlesen',
     leeren: 'Feldbuch leeren',
     leerenFrage:
