@@ -4,7 +4,8 @@ test.beforeEach(({ page }) => feldbuch(page));
 
 test('Karte: durch die Zeit ziehen, abspielen, Arten und Bereiche wählen', async ({ page }) => {
   await gehe(page, 'karte');
-  const zeit = page.getByRole('slider', { name: 'Zeit' }), jahr = (): Promise<string | null> => zeit.getAttribute('aria-valuetext');
+  const zeit = page.getByRole('slider', { name: 'Zeit' }),
+    jahr = (): Promise<string | null> => zeit.getAttribute('aria-valuetext');
   await expect(zeit).toBeVisible();
   await zeit.fill('0');
   await expect.poll(jahr).toMatch(/^vor .* Jahren, /);
@@ -47,7 +48,11 @@ test('Karte: den Weg des Papiers verfolgen und die Regionen vergleichen', async 
 
 test('Quellen: suchen, nach Art filtern, nach Jahr ordnen, zum Eintrag gehen', async ({ page }) => {
   await gehe(page, 'quellen');
-  const treffer = page.getByRole('status').filter({ hasText: /Quelle/ }).first(), n = async (): Promise<number> => Number((await treffer.innerText()).replace(/\D/g, ''));
+  const treffer = page
+      .getByRole('status')
+      .filter({ hasText: /Quelle/ })
+      .first(),
+    n = async (): Promise<number> => Number((await treffer.innerText()).replace(/\D/g, ''));
   await expect.poll(n).toBeGreaterThan(700);
   const alle = await n();
   await page.getByRole('searchbox').fill('Lomekwi');
@@ -56,7 +61,10 @@ test('Quellen: suchen, nach Art filtern, nach Jahr ordnen, zum Eintrag gehen', a
   await page.getByRole('searchbox').fill('gibtesnichtxyz');
   await page.getByRole('button', { name: /zurücksetzen|Alle zeigen/i }).click();
   await expect.poll(n).toBe(alle);
-  await page.getByRole('group', { name: 'Art der Quelle' }).getByRole('button', { name: /^Buch|^Bücher/ }).click();
+  await page
+    .getByRole('group', { name: 'Art der Quelle' })
+    .getByRole('button', { name: /^Buch|^Bücher/ })
+    .click();
   await expect.poll(n).toBeLessThan(alle);
   await expect(page).toHaveURL(/art=buch/);
   await page.getByRole('radio', { name: 'Neueste zuerst' }).click();

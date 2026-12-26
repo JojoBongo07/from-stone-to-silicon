@@ -11,10 +11,17 @@ export class Pfeil extends THREE.Group {
     const m = new THREE.MeshBasicMaterial({ color: farbe, toneMapped: false });
     this.dick = dick;
     this.schaft = new THREE.Mesh(new THREE.CylinderGeometry(dick, dick, 1, 12).translate(0, 0.5, 0), m);
-    this.spitze = new THREE.Mesh(new THREE.ConeGeometry(dick * 2.6, dick * 6, 18).translate(0, dick * 3, 0), m);
+    this.spitze = new THREE.Mesh(
+      new THREE.ConeGeometry(dick * 2.6, dick * 6, 18).translate(0, dick * 3, 0),
+      m,
+    );
     this.add(this.schaft, this.spitze);
   }
-  setze(ort: THREE.Vector3 | [number, number, number], richtung: THREE.Vector3 | [number, number, number], laenge: number): void {
+  setze(
+    ort: THREE.Vector3 | [number, number, number],
+    richtung: THREE.Vector3 | [number, number, number],
+    laenge: number,
+  ): void {
     const l = Math.abs(laenge);
     this.visible = l > this.dick * 2;
     if (!this.visible) return;

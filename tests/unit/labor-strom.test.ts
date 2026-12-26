@@ -1,7 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { dauerstrom, effektiv, generator, kurbelzahl, lampenleistung, laufeGenerator, laufeMotor, motor, type Generator, type Motor } from '../../src/labor/modelle/elektrisch.ts';
+import {
+  dauerstrom,
+  effektiv,
+  generator,
+  kurbelzahl,
+  lampenleistung,
+  laufeGenerator,
+  laufeMotor,
+  motor,
+  type Generator,
+  type Motor,
+} from '../../src/labor/modelle/elektrisch.ts';
 import { lampen, loeseNetz, untersuche, type Brett, type Teil } from '../../src/labor/modelle/stromkreis.ts';
-import { AUFGABEN, ohne, pruefe, rechne, type Gatter, type GatterArt, type Schaltung } from '../../src/labor/modelle/logik.ts';
+import {
+  AUFGABEN,
+  ohne,
+  pruefe,
+  rechne,
+  type Gatter,
+  type GatterArt,
+  type Schaltung,
+} from '../../src/labor/modelle/logik.ts';
 import { PROGRAMME, kodiere, laufe, nimmtMal, zaehltAb } from '../../src/labor/modelle/prozessor.ts';
 
 const drehe = (w: Partial<Generator>, s = 6): Generator => {
@@ -15,7 +34,8 @@ describe('Generator', () => {
     expect(effektiv(g.volt)).toBe(0);
   });
   it('dreht bei gleicher Kraft leichter, wenn kein Strom fließt', () => {
-    const an = drehe({ hand: 8, windungen: 300 }), aus = drehe({ hand: 8, windungen: 300, zu: false });
+    const an = drehe({ hand: 8, windungen: 300 }),
+      aus = drehe({ hand: 8, windungen: 300, zu: false });
     expect(kurbelzahl(aus)).toBeGreaterThan(kurbelzahl(an) * 1.5);
   });
   it('bringt die Lampe in erreichbaren Bereichen zum vollen Leuchten', () => {
@@ -58,7 +78,11 @@ describe('Gleichstrommotor', () => {
     for (const spannung of [1.5, 3, 4.5, 6]) {
       const leer = dauerstrom(spannung);
       expect(dauerstrom(spannung, 0.02)).toBeGreaterThan(leer);
-      expect(Array.from({ length: 24 }, (_, i) => (i + 1) / 100).some((last) => dauerstrom(spannung, last) >= 2 * leer)).toBe(true);
+      expect(
+        Array.from({ length: 24 }, (_, i) => (i + 1) / 100).some(
+          (last) => dauerstrom(spannung, last) >= 2 * leer,
+        ),
+      ).toBe(true);
     }
     expect(dauerstrom(6)).toBeGreaterThan(dauerstrom(3));
   });
@@ -67,13 +91,15 @@ describe('Gleichstrommotor', () => {
     expect(m.winkel / (2 * Math.PI)).toBeGreaterThan(3);
   });
   it('dreht mit Stromwender von selbst und schneller bei mehr Spannung', () => {
-    const a = fahre(Object.assign(motor(), { wender: true, spannung: 3 }), 6), b = fahre(Object.assign(motor(), { wender: true, spannung: 6 }), 6);
+    const a = fahre(Object.assign(motor(), { wender: true, spannung: 3 }), 6),
+      b = fahre(Object.assign(motor(), { wender: true, spannung: 6 }), 6);
     expect(a.w).toBeGreaterThan(12);
     expect(b.w).toBeGreaterThan(a.w * 1.7);
     expect(b.w).toBeLessThan(80);
   });
   it('zieht unter Last mehr Strom und dreht langsamer', () => {
-    const leer = fahre(Object.assign(motor(), { wender: true, spannung: 4.5 }), 6), last = fahre(Object.assign(motor(), { wender: true, spannung: 4.5, last: 0.08 }), 6);
+    const leer = fahre(Object.assign(motor(), { wender: true, spannung: 4.5 }), 6),
+      last = fahre(Object.assign(motor(), { wender: true, spannung: 4.5, last: 0.08 }), 6);
     expect(last.w).toBeLessThan(leer.w);
     expect(last.w).toBeGreaterThan(5);
     expect(last.mittel).toBeGreaterThan(leer.mittel * 2);
@@ -81,7 +107,13 @@ describe('Gleichstrommotor', () => {
 });
 
 describe('Stromkreis', () => {
-  const ring = (oben: Record<string, Teil>): Brett => ({ '0,0,s': { art: 'batterie' }, '0,1,w': { art: 'draht' }, '1,1,w': { art: 'draht' }, '2,0,s': { art: 'draht' }, ...oben });
+  const ring = (oben: Record<string, Teil>): Brett => ({
+    '0,0,s': { art: 'batterie' },
+    '0,1,w': { art: 'draht' },
+    '1,1,w': { art: 'draht' },
+    '2,0,s': { art: 'draht' },
+    ...oben,
+  });
   it('lässt eine Lampe voll leuchten und rechnet nach Ohm', () => {
     const b = ring({ '0,0,w': { art: 'lampe' }, '1,0,w': { art: 'draht' } });
     expect(lampen(b)['0,0,w']).toBeCloseTo(1, 1);
@@ -92,7 +124,15 @@ describe('Stromkreis', () => {
     expect(untersuche(b)).toMatchObject({ leuchtet: 2, reihe: true, neben: false });
   });
   it('gibt nebeneinander beiden volle Kraft und erkennt den Schalter im Zweig', () => {
-    const b: Brett = { '0,0,s': { art: 'batterie' }, '0,0,w': { art: 'draht' }, '0,1,w': { art: 'draht' }, '1,0,s': { art: 'lampe' }, '1,0,w': { art: 'schalter', zu: true }, '1,1,w': { art: 'draht' }, '2,0,s': { art: 'lampe' } };
+    const b: Brett = {
+      '0,0,s': { art: 'batterie' },
+      '0,0,w': { art: 'draht' },
+      '0,1,w': { art: 'draht' },
+      '1,0,s': { art: 'lampe' },
+      '1,0,w': { art: 'schalter', zu: true },
+      '1,1,w': { art: 'draht' },
+      '2,0,s': { art: 'lampe' },
+    };
     expect(untersuche(b)).toMatchObject({ leuchtet: 2, neben: true, reihe: false, schalter: true });
   });
   it('erkennt Kurzschluss und offene Kreise', () => {
@@ -100,7 +140,15 @@ describe('Stromkreis', () => {
     expect(loeseNetz(ring({ '0,0,w': { art: 'lampe' } })).batteriestrom).toBeLessThan(1e-6);
   });
   it('erfüllt die Knotenregel', () => {
-    const b: Brett = { '0,0,s': { art: 'batterie' }, '0,0,w': { art: 'draht' }, '0,1,w': { art: 'draht' }, '1,0,s': { art: 'lampe' }, '1,0,w': { art: 'widerstand' }, '1,1,w': { art: 'draht' }, '2,0,s': { art: 'lampe' } };
+    const b: Brett = {
+      '0,0,s': { art: 'batterie' },
+      '0,0,w': { art: 'draht' },
+      '0,1,w': { art: 'draht' },
+      '1,0,s': { art: 'lampe' },
+      '1,0,w': { art: 'widerstand' },
+      '1,1,w': { art: 'draht' },
+      '2,0,s': { art: 'lampe' },
+    };
     const { strom } = loeseNetz(b);
     expect(strom['0,0,w']!).toBeCloseTo(strom['1,0,s']! + strom['1,0,w']!, 6);
   });
@@ -112,9 +160,20 @@ describe('Logik', () => {
     nicht: { gatter: [g(1, 'nand', 'A', 'A')], aus: ['g1'] },
     und: { gatter: [g(1, 'nand', 'A', 'B'), g(2, 'nand', 'g1', 'g1')], aus: ['g2'] },
     oder: { gatter: [g(1, 'nicht', 'A'), g(2, 'nicht', 'B'), g(3, 'nand', 'g1', 'g2')], aus: ['g3'] },
-    xor: { gatter: [g(1, 'nand', 'A', 'B'), g(2, 'nand', 'A', 'g1'), g(3, 'nand', 'g1', 'B'), g(4, 'nand', 'g2', 'g3')], aus: ['g4'] },
+    xor: {
+      gatter: [
+        g(1, 'nand', 'A', 'B'),
+        g(2, 'nand', 'A', 'g1'),
+        g(3, 'nand', 'g1', 'B'),
+        g(4, 'nand', 'g2', 'g3'),
+      ],
+      aus: ['g4'],
+    },
     addierer: { gatter: [g(1, 'und', 'A', 'B'), g(2, 'xor', 'A', 'B')], aus: ['g1', 'g2'] },
-    speicher: { gatter: [g(1, 'nicht', 'A'), g(2, 'nicht', 'B'), g(3, 'nand', 'g1', 'g4'), g(4, 'nand', 'g2', 'g3')], aus: ['g3'] },
+    speicher: {
+      gatter: [g(1, 'nicht', 'A'), g(2, 'nicht', 'B'), g(3, 'nand', 'g1', 'g4'), g(4, 'nand', 'g2', 'g3')],
+      aus: ['g3'],
+    },
   };
   it.each(AUFGABEN.map((a) => [a.id, a] as const))('%s ist mit dem Vorrat lösbar', (id, a) => {
     const l = loesungen[id]!;
@@ -143,11 +202,47 @@ describe('Prozessor', () => {
     expect(m.befehle).toBe(4);
   });
   it('zählt rückwärts und nimmt mal, wenn das Programm stimmt', () => {
-    const ab = [kodiere(1, 15), kodiere(7), kodiere(4, 14), kodiere(6, 5), kodiere(5, 1), 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5];
+    const ab = [
+      kodiere(1, 15),
+      kodiere(7),
+      kodiere(4, 14),
+      kodiere(6, 5),
+      kodiere(5, 1),
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+    ];
     expect(zaehltAb(laufe(ab))).toBe(true);
-    const mal = [kodiere(1, 15), kodiere(3, 14), kodiere(2, 15), kodiere(1, 13), kodiere(4, 12), kodiere(2, 13), kodiere(6, 8), kodiere(5, 0), kodiere(1, 15), kodiere(7), 0, 0, 1, 6, 7, 0];
+    const mal = [
+      kodiere(1, 15),
+      kodiere(3, 14),
+      kodiere(2, 15),
+      kodiere(1, 13),
+      kodiere(4, 12),
+      kodiere(2, 13),
+      kodiere(6, 8),
+      kodiere(5, 0),
+      kodiere(1, 15),
+      kodiere(7),
+      0,
+      0,
+      1,
+      6,
+      7,
+      0,
+    ];
     expect(nimmtMal(laufe(mal), mal)).toBe(true);
-    expect(nimmtMal(laufe([kodiere(1, 15), kodiere(7), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 42]), [42])).toBe(false);
+    expect(
+      nimmtMal(laufe([kodiere(1, 15), kodiere(7), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 42]), [42]),
+    ).toBe(false);
   });
   it('bricht endlose Programme ab und bleibt in den Daten stehen', () => {
     expect(laufe([...PROGRAMME.zaehlen.zellen], 100).halt).toBe(false);

@@ -14,7 +14,11 @@ test('beschädigte Speicherstände halten den Start nicht auf', async ({ page })
 
 test('ohne WebGL bleiben Texte, Karten und Fundstücke benutzbar', async ({ page }) => {
   await page.addInitScript(() => {
-    const alt = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, art: string, o?: unknown) => unknown;
+    const alt = HTMLCanvasElement.prototype.getContext as (
+      this: HTMLCanvasElement,
+      art: string,
+      o?: unknown,
+    ) => unknown;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, art: string, o?: unknown) {
       return art.startsWith('webgl') ? null : alt.call(this, art, o);
     } as typeof HTMLCanvasElement.prototype.getContext;

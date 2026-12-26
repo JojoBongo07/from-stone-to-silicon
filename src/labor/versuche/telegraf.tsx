@@ -6,10 +6,44 @@ import { zahl } from '../../core/time.ts';
 import { Knopf, Regler, Schalter, Segmente } from '../../ui/index.tsx';
 import { Flaeche, TISCH, strich, type Male, type Zeiger } from '../flaeche.tsx';
 import { Kurve } from '../kurven.tsx';
-import { KABEL, LEITUNG, VERKEHRT, ZEICHEN, buchstaben, gelesen, kommtAn, lesen, rc, sauber, strom, taktzeit, tasten, type Empfaenger } from '../modelle/telegraf.ts';
-import { Befund, Griffe, Gruppe, Messwert, Messwerte, Reihe, Steuerung, Tisch, useLabor } from '../rahmen.tsx';
+import {
+  KABEL,
+  LEITUNG,
+  VERKEHRT,
+  ZEICHEN,
+  buchstaben,
+  gelesen,
+  kommtAn,
+  lesen,
+  rc,
+  sauber,
+  strom,
+  taktzeit,
+  tasten,
+  type Empfaenger,
+} from '../modelle/telegraf.ts';
+import {
+  Befund,
+  Griffe,
+  Gruppe,
+  Messwert,
+  Messwerte,
+  Reihe,
+  Steuerung,
+  Tisch,
+  useLabor,
+} from '../rahmen.tsx';
 import type { VersuchsText } from '../typen.ts';
-import { GRENZE, halbzeit, zeichneBand, zeichneBaum, zeichneEmpfang, zeichneLeitung, zeichneMeer, type Marke } from './telegraf.bild.ts';
+import {
+  GRENZE,
+  halbzeit,
+  zeichneBand,
+  zeichneBaum,
+  zeichneEmpfang,
+  zeichneLeitung,
+  zeichneMeer,
+  type Marke,
+} from './telegraf.bild.ts';
 import st from './telegraf.module.css';
 
 export const text: VersuchsText = {
@@ -18,7 +52,8 @@ export const text: VersuchsText = {
     lesen: 'Lass dir von drüben ein Wort schicken und lies es vom Streifen ab.',
     weit: 'Bring einen Buchstaben bei Regen 600 Kilometer weit, mit höchstens 60 Zellen je Station.',
     spiegel: 'Schick ein Wort mit mindestens fünf Wörtern je Minute durch das ganze Atlantikkabel.',
-    quadrat: 'Finde durch das ganze und durch das halbe Kabel ein hohes Tempo. Wie viel mehr schafft das halbe?',
+    quadrat:
+      'Finde durch das ganze und durch das halbe Kabel ein hohes Tempo. Wie viel mehr schafft das halbe?',
   },
   erklaerung: [
     'Das Alphabet des Telegrafen ist nach Häufigkeit sortiert. Je größer ein Kreis im Bild, desto öfter kommt der Buchstabe in den Artikeln dieses Museums vor. Die großen stehen links, denn sie brauchen die wenigsten Takte. Im Schnitt kostet ein Buchstabe so fünfeinhalb Takte. Wären die Zeichen umgekehrt verteilt, wären es fast elf. Hundert Jahre später machte Claude Shannon aus diesem Gedanken eine Theorie, und jede gepackte Datei nutzt ihn.',
@@ -27,12 +62,34 @@ export const text: VersuchsText = {
     'Mehr Spannung half nicht. 1858 jagte der Elektriker Wildman Whitehouse Stöße von Tausenden Volt in das erste Atlantikkabel, das schon beschädigt war, und machte es damit wohl nur schlimmer. Thomson las lieber genauer. Sein Spiegelgalvanometer warf einen Lichtfleck an die Wand, und geübte Augen erkannten schon am Zucken, ob drüben die Taste unten war.',
   ],
   vereinfacht: `Die Landleitung ist ein vier Millimeter dicker Eisendraht mit Batterien zu ${zahl(LEITUNG.volt, 2)} Volt je Zelle, das Relais braucht ${LEITUNG.noetig} Milliampere. Das Seekabel rechnet Thomsons Gleichung mit den Maßen von 1866. Gesendet wird überall mit einfachem Strom. In Wirklichkeit gab man im Seekabel Punkt und Strich als Strom in entgegengesetzter Richtung, das ging schneller.`,
-  quellen: ['thomson-1855', 'hunt-2021', 'russell-1865', 'eb-1911-telegraph', 'shannon-1948', 'bowers-2001', 'standage-1998'],
+  quellen: [
+    'thomson-1855',
+    'hunt-2021',
+    'russell-1865',
+    'eb-1911-telegraph',
+    'shannon-1948',
+    'bowers-2001',
+    'standage-1998',
+  ],
 };
 
 /** Sekunden je Takt beim Geben von Hand, und wie lange eine Pause den Buchstaben beendet */
-const U = 0.16, PAUSE = 0.85;
-const WOERTER = ['GOLD', 'POST', 'ZUG', 'EIS', 'UHR', 'RAD', 'OFEN', 'GLAS', 'STAHL', 'DRAHT', 'NEBEL', 'HAFEN'];
+const U = 0.16,
+  PAUSE = 0.85;
+const WOERTER = [
+  'GOLD',
+  'POST',
+  'ZUG',
+  'EIS',
+  'UHR',
+  'RAD',
+  'OFEN',
+  'GLAS',
+  'STAHL',
+  'DRAHT',
+  'NEBEL',
+  'HAFEN',
+];
 /** Das Tempo steigt am Regler in gleichen Verhältnissen von 0,5 bis 60 Wörtern je Minute */
 const vonStufe = (i: number): number => {
   const w = 0.5 * 120 ** (i / 100);
@@ -55,9 +112,30 @@ interface Sendung {
   gut: boolean;
 }
 function sendung(wort: string, tempo: number, km: number, wer: Empfaenger): Sendung {
-  const takte = tasten(wort), T = taktzeit(tempo), k = rc(km), g = gelesen(takte, T, k, wer), soll = buchstaben(takte);
-  const worte = buchstaben(g.takte).map((q) => ({ bei: ((q.von + q.bis) / 2) * T, b: q.b, gut: soll.some((r) => r.b === q.b && Math.abs(r.von - q.von) < 2) }));
-  return { wort: lesen(takte), takte, T, k, km, tempo, wer, gelesen: g.takte, versatz: g.versatz, ende: takte.length * T + Math.max(g.versatz, 0.3 * k) + T, worte, gut: g.fehler === 0 };
+  const takte = tasten(wort),
+    T = taktzeit(tempo),
+    k = rc(km),
+    g = gelesen(takte, T, k, wer),
+    soll = buchstaben(takte);
+  const worte = buchstaben(g.takte).map((q) => ({
+    bei: ((q.von + q.bis) / 2) * T,
+    b: q.b,
+    gut: soll.some((r) => r.b === q.b && Math.abs(r.von - q.von) < 2),
+  }));
+  return {
+    wort: lesen(takte),
+    takte,
+    T,
+    k,
+    km,
+    tempo,
+    wer,
+    gelesen: g.takte,
+    versatz: g.versatz,
+    ende: takte.length * T + Math.max(g.versatz, 0.3 * k) + T,
+    worte,
+    gut: g.fehler === 0,
+  };
 }
 
 export default function Telegraf() {
@@ -86,12 +164,28 @@ export default function Telegraf() {
   const [laeuft, setLaeuft] = useState(false);
   const [beste, setBeste] = useState<Partial<Record<Empfaenger, number>>>({});
 
-  const q = useRef({ druck: null as number | null, still: 0, zeichen: '', fertig: null as string | null, marken: [] as Marke[], worte: [] as { bei: number; b: string }[], kopf: 0, text: '', warte: [] as { an: boolean; takte: number }[], lauf: 0, ton: () => undefined as void, fremd: false, da: true, t: 0 });
+  const q = useRef({
+    druck: null as number | null,
+    still: 0,
+    zeichen: '',
+    fertig: null as string | null,
+    marken: [] as Marke[],
+    worte: [] as { bei: number; b: string }[],
+    kopf: 0,
+    text: '',
+    warte: [] as { an: boolean; takte: number }[],
+    lauf: 0,
+    ton: () => undefined as void,
+    fremd: false,
+    da: true,
+    t: 0,
+  });
   useEffect(() => {
     const z = q.current;
     return () => z.ton();
   }, []);
-  const I = strom(zellen, km / (relais + 1), nass), da = kommtAn(zellen, km, relais, nass);
+  const I = strom(zellen, km / (relais + 1), nass),
+    da = kommtAn(zellen, km, relais, nass);
 
   const druecke = (): void => {
     const z = q.current;
@@ -113,7 +207,8 @@ export default function Telegraf() {
   const lasse = (): void => {
     const z = q.current;
     if (z.druck === null) return;
-    const lang = z.druck / U < GRENZE ? 1 : 3, m = z.marken.at(-1);
+    const lang = z.druck / U < GRENZE ? 1 : 3,
+      m = z.marken.at(-1);
     z.druck = null;
     z.still = 0;
     z.ton();
@@ -127,7 +222,10 @@ export default function Telegraf() {
     if (!z.fremd) z.zeichen += lang === 1 ? '.' : '-';
   };
   const buchstabe = (): void => {
-    const z = q.current, b = ZEICHEN[z.zeichen] ?? '?', laenge = [...z.zeichen].length, vorn = z.marken.at(-laenge)?.an ?? z.kopf;
+    const z = q.current,
+      b = ZEICHEN[z.zeichen] ?? '?',
+      laenge = [...z.zeichen].length,
+      vorn = z.marken.at(-laenge)?.an ?? z.kopf;
     z.fertig = z.zeichen;
     z.zeichen = '';
     z.worte.push({ bei: (vorn + z.kopf - 1) / 2, b: b === 'CH' ? 'Ch' : b });
@@ -141,7 +239,17 @@ export default function Telegraf() {
   const leere = (): void => {
     const z = q.current;
     lasse();
-    Object.assign(z, { zeichen: '', fertig: null, marken: [], worte: [], kopf: 0, text: '', warte: [], lauf: 0, fremd: false });
+    Object.assign(z, {
+      zeichen: '',
+      fertig: null,
+      marken: [],
+      worte: [],
+      kopf: 0,
+      text: '',
+      warte: [],
+      lauf: 0,
+      fremd: false,
+    });
     setAn('');
     setStumm(false);
     setFremd(null);
@@ -156,7 +264,9 @@ export default function Telegraf() {
     setAktiv(true);
   };
   const hole = (): void => {
-    const nr = fremd ? fremd.nr + 1 : Math.floor(Math.random() * WOERTER.length), w = WOERTER[nr % WOERTER.length]!, z = q.current;
+    const nr = fremd ? fremd.nr + 1 : Math.floor(Math.random() * WOERTER.length),
+      w = WOERTER[nr % WOERTER.length]!,
+      z = q.current;
     leere();
     z.fremd = true;
     let i = 0;
@@ -181,7 +291,8 @@ export default function Telegraf() {
   };
 
   const sende = (): void => {
-    const s = sendung(wort || 'TEE', tempo, kabel, wer), z = q.current;
+    const s = sendung(wort || 'TEE', tempo, kabel, wer),
+      z = q.current;
     z.t = ruhe ? s.ende : 0;
     setFahrt(s);
     if (ruhe) ankommen(s);
@@ -206,7 +317,9 @@ export default function Telegraf() {
   const raffung = fahrt ? Math.max(1, fahrt.ende / 9) : 1;
 
   const land: Male = (c, b, h, dt, t) => {
-    const z = q.current, eng = b < 560, rand = eng ? 12 : 34;
+    const z = q.current,
+      eng = b < 560,
+      rand = eng ? 12 : 34;
     // Selbstläufer: Knöpfe Punkt und Strich oder eine Nachricht von drüben
     if (z.warte.length) {
       const s = z.warte[0]!;
@@ -233,14 +346,37 @@ export default function Telegraf() {
       if (z.still > 2.2) setAktiv(false);
     }
     // Auf einem flachen Tisch geben Leitung und Streifen dem Zeichenbaum Platz ab
-    const flach = !eng && h < 540, h1 = h * (eng ? 0.32 : flach ? 0.25 : 0.29), h2 = eng ? 34 : flach ? 42 : 62;
-    zeichneLeitung(c, { x: rand, y: 0, b: b - 2 * rand, h: h1 }, { km, relais, zellen, nass, druck: z.druck !== null, farbe, eng, t });
-    zeichneBand(c, { x: rand, y: h1 + (eng ? 10 : 16), b: b - 2 * rand, h: h2 }, { marken: z.marken, kopf: z.kopf, worte: z.worte, eng, leer: 'Papierstreifen am anderen Ende' });
+    const flach = !eng && h < 540,
+      h1 = h * (eng ? 0.32 : flach ? 0.25 : 0.29),
+      h2 = eng ? 34 : flach ? 42 : 62;
+    zeichneLeitung(
+      c,
+      { x: rand, y: 0, b: b - 2 * rand, h: h1 },
+      { km, relais, zellen, nass, druck: z.druck !== null, farbe, eng, t },
+    );
+    zeichneBand(
+      c,
+      { x: rand, y: h1 + (eng ? 10 : 16), b: b - 2 * rand, h: h2 },
+      { marken: z.marken, kopf: z.kopf, worte: z.worte, eng, leer: 'Papierstreifen am anderen Ende' },
+    );
     const y = h1 + h2 + (eng ? 20 : flach ? 30 : 40);
-    zeichneBaum(c, { x: rand, y, b: b - 2 * rand, h: h - y - (eng ? 4 : 14) }, { zeichen: z.zeichen, druck: z.druck !== null && !z.fremd ? z.druck / U : null, fertig: z.fertig, farbe, eng });
+    zeichneBaum(
+      c,
+      { x: rand, y, b: b - 2 * rand, h: h - y - (eng ? 4 : 14) },
+      {
+        zeichen: z.zeichen,
+        druck: z.druck !== null && !z.fremd ? z.druck / U : null,
+        fertig: z.fertig,
+        farbe,
+        eng,
+      },
+    );
   };
   const meer: Male = (c, b, h, dt) => {
-    const z = q.current, eng = b < 560, rand = eng ? 12 : 34, s = fahrt ?? sendung(wort || 'TEE', tempo, kabel, wer);
+    const z = q.current,
+      eng = b < 560,
+      rand = eng ? 12 : 34,
+      s = fahrt ?? sendung(wort || 'TEE', tempo, kabel, wer);
     if (laeuft && fahrt) {
       z.t += dt * raffung;
       if (z.t >= fahrt.ende) {
@@ -248,10 +384,23 @@ export default function Telegraf() {
         ankommen(fahrt);
       }
     }
-    const h1 = h * (eng ? 0.5 : 0.52), w = { takte: s.takte, T: s.T, k: s.k, t: fahrt ? z.t : -1, wer: s.wer, farbe, eng };
+    const h1 = h * (eng ? 0.5 : 0.52),
+      w = { takte: s.takte, T: s.T, k: s.k, t: fahrt ? z.t : -1, wer: s.wer, farbe, eng };
     zeichneMeer(c, { x: 0, y: 0, b, h: h1 }, { ...w, km: s.km, ganz: s.km > 3300 });
-    strich(c, [[0, h1], [b, h1]], TISCH.linie, 1);
-    zeichneEmpfang(c, { x: rand, y: h1 + (eng ? 10 : 26), b: b - 2 * rand, h: h - h1 - (eng ? 14 : 44) }, { ...w, gelesen: s.gelesen, versatz: s.versatz, ende: s.ende, worte: s.worte });
+    strich(
+      c,
+      [
+        [0, h1],
+        [b, h1],
+      ],
+      TISCH.linie,
+      1,
+    );
+    zeichneEmpfang(
+      c,
+      { x: rand, y: h1 + (eng ? 10 : 26), b: b - 2 * rand, h: h - h1 - (eng ? 14 : 44) },
+      { ...w, gelesen: s.gelesen, versatz: s.versatz, ende: s.ende, worte: s.worte },
+    );
   };
   const zeiger = (e: Zeiger): void => {
     if (ort !== 'land') return;
@@ -260,44 +409,102 @@ export default function Telegraf() {
       druecke();
     } else if (e.art === 'auf') lasse();
   };
-  const taste = (ab: boolean) => (e: KeyboardEvent): void => {
-    if (e.key !== ' ' && e.key !== 'Enter') return;
-    e.preventDefault();
-    if (e.repeat) return;
-    if (!ab) return lasse();
-    if (fremd) leere();
-    druecke();
-  };
+  const taste =
+    (ab: boolean) =>
+    (e: KeyboardEvent): void => {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      if (!ab) return lasse();
+      if (fremd) leere();
+      druecke();
+    };
 
   const befund = (): { text: string; art: 'gut' | 'schlecht' | null } => {
     if (ort === 'meer') {
-      if (!fahrt || laeuft) return { text: laeuft ? 'Oben zerfließt die Welle im Kabel, unten schreibt der Empfänger mit.' : 'Schick das Wort ab und sieh zu, wie der Strom unterwegs zerfließt.', art: null };
-      const vorher = beste[fahrt.wer], mal = vorher && fahrt.km < 3400 && fahrt.gut ? ` Das ist ${zahl(fahrt.tempo / vorher, 1)}-mal so viel wie durch das ganze Kabel.` : '';
-      if (fahrt.gut) return { text: `${fahrt.wort} ist drüben richtig angekommen, mit ${zahl(fahrt.tempo, fahrt.tempo < 10 ? 1 : 0)} Wörtern je Minute.${mal}`, art: 'gut' };
+      if (!fahrt || laeuft)
+        return {
+          text: laeuft
+            ? 'Oben zerfließt die Welle im Kabel, unten schreibt der Empfänger mit.'
+            : 'Schick das Wort ab und sieh zu, wie der Strom unterwegs zerfließt.',
+          art: null,
+        };
+      const vorher = beste[fahrt.wer],
+        mal =
+          vorher && fahrt.km < 3400 && fahrt.gut
+            ? ` Das ist ${zahl(fahrt.tempo / vorher, 1)}-mal so viel wie durch das ganze Kabel.`
+            : '';
+      if (fahrt.gut)
+        return {
+          text: `${fahrt.wort} ist drüben richtig angekommen, mit ${zahl(fahrt.tempo, fahrt.tempo < 10 ? 1 : 0)} Wörtern je Minute.${mal}`,
+          art: 'gut',
+        };
       const was = lesen(fahrt.gelesen);
-      return { text: `Gesendet ${fahrt.wort}, gelesen ${was || 'gar nichts'}. ${fahrt.wer === 'relais' ? 'Der Strom steigt und fällt zu langsam für das Relais. Gib langsamer oder lies mit dem Spiegel.' : 'So schnell verschwimmen die Zeichen auch für geübte Augen.'}`, art: 'schlecht' };
+      return {
+        text: `Gesendet ${fahrt.wort}, gelesen ${was || 'gar nichts'}. ${fahrt.wer === 'relais' ? 'Der Strom steigt und fällt zu langsam für das Relais. Gib langsamer oder lies mit dem Spiegel.' : 'So schnell verschwimmen die Zeichen auch für geübte Augen.'}`,
+        art: 'schlecht',
+      };
     }
     if (urteil === 'richtig') return { text: `${fremd!.wort} ist richtig gelesen.`, art: 'gut' };
-    if (urteil === 'falsch') return { text: 'Das steht nicht auf dem Streifen. Lauf im Bild vom linken Rand los: Punkt nach oben, Strich nach unten.', art: 'schlecht' };
-    if (fremd) return { text: fremd.da ? 'Lies vom Streifen: kurz ist ein Punkt, lang ein Strich, eine breite Lücke trennt die Buchstaben.' : 'Auch von drüben kommt so nichts an. Die Leitung ist zu schwach.', art: fremd.da ? null : 'schlecht' };
-    if (stumm) return { text: `Drüben rührt sich nichts. Am Ende ${relais ? 'jeder Teilstrecke' : 'der Leitung'} kommen ${zahl(I, I < 10 ? 1 : 0)} Milliampere an, das Relais braucht ${LEITUNG.noetig}.${nass ? ' An jedem nassen Mast geht Strom verloren.' : ''}`, art: 'schlecht' };
+    if (urteil === 'falsch')
+      return {
+        text: 'Das steht nicht auf dem Streifen. Lauf im Bild vom linken Rand los: Punkt nach oben, Strich nach unten.',
+        art: 'schlecht',
+      };
+    if (fremd)
+      return {
+        text: fremd.da
+          ? 'Lies vom Streifen: kurz ist ein Punkt, lang ein Strich, eine breite Lücke trennt die Buchstaben.'
+          : 'Auch von drüben kommt so nichts an. Die Leitung ist zu schwach.',
+        art: fremd.da ? null : 'schlecht',
+      };
+    if (stumm)
+      return {
+        text: `Drüben rührt sich nichts. Am Ende ${relais ? 'jeder Teilstrecke' : 'der Leitung'} kommen ${zahl(I, I < 10 ? 1 : 0)} Milliampere an, das Relais braucht ${LEITUNG.noetig}.${nass ? ' An jedem nassen Mast geht Strom verloren.' : ''}`,
+        art: 'schlecht',
+      };
     if (an) {
-      const s = an.replaceAll('CH', 'H').replaceAll('?', '').replaceAll('Ä', 'A').replaceAll('Ö', 'O').replaceAll('Ü', 'U'), n = tasten(s).length, m = tasten(s, VERKEHRT).length;
-      return { text: `Drüben steht ${an}.${s.length > 1 ? ` Das sind ${n} Takte. Wären die Zeichen umgekehrt verteilt, wären es ${m}.` : ''}`, art: 'gut' };
+      const s = an
+          .replaceAll('CH', 'H')
+          .replaceAll('?', '')
+          .replaceAll('Ä', 'A')
+          .replaceAll('Ö', 'O')
+          .replaceAll('Ü', 'U'),
+        n = tasten(s).length,
+        m = tasten(s, VERKEHRT).length;
+      return {
+        text: `Drüben steht ${an}.${s.length > 1 ? ` Das sind ${n} Takte. Wären die Zeichen umgekehrt verteilt, wären es ${m}.` : ''}`,
+        art: 'gut',
+      };
     }
-    return { text: 'Halte die Taste: kurz für einen Punkt, lang für einen Strich. Lass kurz los, und der Buchstabe gilt.', art: null };
+    return {
+      text: 'Halte die Taste: kurz für einen Punkt, lang für einen Strich. Lass kurz los, und der Buchstabe gilt.',
+      art: null,
+    };
   };
-  const lage = befund(), kurven = useMemo(() => [2.6, 7].map((voll) => Array.from({ length: 41 }, (_, i): [number, number] => {
-    const kurz = KABEL.lang * Math.sqrt(voll / 44), L = kurz + ((3500 - kurz) * i) / 40;
-    return [L, voll * (KABEL.lang / L) ** 2];
-  })), []);
+  const lage = befund(),
+    kurven = useMemo(
+      () =>
+        [2.6, 7].map((voll) =>
+          Array.from({ length: 41 }, (_, i): [number, number] => {
+            const kurz = KABEL.lang * Math.sqrt(voll / 44),
+              L = kurz + ((3500 - kurz) * i) / 40;
+            return [L, voll * (KABEL.lang / L) ** 2];
+          }),
+        ),
+      [],
+    );
 
   return (
     <>
       <Tisch>
         <Flaeche
           key={ort}
-          label={ort === 'land' ? 'Telegrafenleitung zwischen zwei Stationen, darunter der Papierstreifen des Empfängers und alle Buchstaben des Morsealphabets, geordnet nach der Dauer ihrer Zeichen. Häufige Buchstaben sind größer gezeichnet und stehen weiter links.' : `Schnitt durch den Atlantik mit einem ${kabel} Kilometer langen Kabel, darunter der gesendete und der empfangene Strom über der Zeit.`}
+          label={
+            ort === 'land'
+              ? 'Telegrafenleitung zwischen zwei Stationen, darunter der Papierstreifen des Empfängers und alle Buchstaben des Morsealphabets, geordnet nach der Dauer ihrer Zeichen. Häufige Buchstaben sind größer gezeichnet und stehen weiter links.'
+              : `Schnitt durch den Atlantik mit einem ${kabel} Kilometer langen Kabel, darunter der gesendete und der empfangene Strom über der Zeit.`
+          }
           male={ort === 'land' ? land : meer}
           laeuft={ort === 'land' ? aktiv || (nass && !ruhe) : laeuft}
           onZeiger={zeiger}
@@ -308,7 +515,22 @@ export default function Telegraf() {
       <Griffe>
         {ort === 'land' ? (
           <>
-            <Knopf art="haupt" className={st.taste} data-unten={unten} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); if (fremd) leere(); druecke(); }} onPointerUp={lasse} onPointerCancel={lasse} onContextMenu={(e) => e.preventDefault()} onKeyDown={taste(true)} onKeyUp={taste(false)} onBlur={lasse}>
+            <Knopf
+              art="haupt"
+              className={st.taste}
+              data-unten={unten}
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId);
+                if (fremd) leere();
+                druecke();
+              }}
+              onPointerUp={lasse}
+              onPointerCancel={lasse}
+              onContextMenu={(e) => e.preventDefault()}
+              onKeyDown={taste(true)}
+              onKeyUp={taste(false)}
+              onBlur={lasse}
+            >
               Taste halten
             </Knopf>
             <Knopf onClick={() => tippe(1)}>Punkt</Knopf>
@@ -322,26 +544,80 @@ export default function Telegraf() {
             <Knopf art="haupt" disabled={laeuft} onClick={sende}>
               Senden
             </Knopf>
-            <Regler label="Tempo" wert={zuStufe(tempo)} min={0} max={100} schritt={0.5} text={`${zahl(tempo, tempo < 10 ? 1 : 0)} Wörter/min`} disabled={laeuft} onWert={(x) => (anders(), setTempo(vonStufe(x)))} />
-            <Regler label="Kabel" wert={kabel} min={500} max={KABEL.lang} schritt={5} text={`${zahl(kabel)} km`} disabled={laeuft} onWert={(x) => (anders(), setKabel(x))} />
+            <Regler
+              label="Tempo"
+              wert={zuStufe(tempo)}
+              min={0}
+              max={100}
+              schritt={0.5}
+              text={`${zahl(tempo, tempo < 10 ? 1 : 0)} Wörter/min`}
+              disabled={laeuft}
+              onWert={(x) => (anders(), setTempo(vonStufe(x)))}
+            />
+            <Regler
+              label="Kabel"
+              wert={kabel}
+              min={500}
+              max={KABEL.lang}
+              schritt={5}
+              text={`${zahl(kabel)} km`}
+              disabled={laeuft}
+              onWert={(x) => (anders(), setKabel(x))}
+            />
           </>
         )}
       </Griffe>
       <Steuerung>
-        <Segmente label="Wo die Leitung liegt" wert={ort} optionen={[{ wert: 'land', name: 'Über Land' }, { wert: 'meer', name: 'Durchs Meer' }]} onWahl={(x) => (leere(), setLaeuft(false), setFahrt(null), setOrt(x))} />
+        <Segmente
+          label="Wo die Leitung liegt"
+          wert={ort}
+          optionen={[
+            { wert: 'land', name: 'Über Land' },
+            { wert: 'meer', name: 'Durchs Meer' },
+          ]}
+          onWahl={(x) => (leere(), setLaeuft(false), setFahrt(null), setOrt(x))}
+        />
         <Befund art={lage.art}>{lage.text}</Befund>
         {ort === 'land' ? (
           <>
             <Gruppe>
-              <Regler label="Entfernung" wert={km} min={10} max={1500} schritt={10} text={`${zahl(km)} km`} onWert={setKm} />
-              <Regler label="Zellen je Station" wert={zellen} min={1} max={100} text={String(zellen)} onWert={setZellen} />
-              <Regler label="Relais unterwegs" wert={relais} min={0} max={6} text={String(relais)} onWert={setRelais} />
+              <Regler
+                label="Entfernung"
+                wert={km}
+                min={10}
+                max={1500}
+                schritt={10}
+                text={`${zahl(km)} km`}
+                onWert={setKm}
+              />
+              <Regler
+                label="Zellen je Station"
+                wert={zellen}
+                min={1}
+                max={100}
+                text={String(zellen)}
+                onWert={setZellen}
+              />
+              <Regler
+                label="Relais unterwegs"
+                wert={relais}
+                min={0}
+                max={6}
+                text={String(relais)}
+                onWert={setRelais}
+              />
               <Schalter an={nass} onWechsel={setNass}>
                 Regen
               </Schalter>
             </Gruppe>
             <Messwerte>
-              <Messwert name={relais ? 'Strom am Ende jeder Strecke' : 'Strom am Ende'} wert={zahl(I, I < 10 ? 1 : 0)} einheit="mA" anteil={Math.min(1, I / 20)} warnung={!da} />
+              <Messwert
+                name={relais ? 'Strom am Ende jeder Strecke' : 'Strom am Ende'}
+                wert={zahl(I, I < 10 ? 1 : 0)}
+                einheit="mA"
+                anteil={Math.min(1, I / 20)}
+                warnung={!da}
+              />
               <Messwert name="Spannung je Station" wert={zahl(zellen * LEITUNG.volt)} einheit="V" />
             </Messwerte>
             <Gruppe titel="Nachricht von drüben">
@@ -353,7 +629,14 @@ export default function Telegraf() {
                   <>
                     <label>
                       Was steht auf dem Streifen?
-                      <input value={eingabe} maxLength={10} autoComplete="off" autoCapitalize="characters" spellCheck={false} onChange={(e) => (setUrteil(null), setEingabe(sauber(e.target.value)))} />
+                      <input
+                        value={eingabe}
+                        maxLength={10}
+                        autoComplete="off"
+                        autoCapitalize="characters"
+                        spellCheck={false}
+                        onChange={(e) => (setUrteil(null), setEingabe(sauber(e.target.value)))}
+                      />
                     </label>
                     <Knopf type="submit" disabled={!eingabe.trim()}>
                       Prüfen
@@ -366,15 +649,36 @@ export default function Telegraf() {
         ) : (
           <>
             <Gruppe>
-              <Segmente label="Womit gelesen wird" wert={wer} optionen={[{ wert: 'relais', name: 'Relais' }, { wert: 'spiegel', name: 'Lichtfleck am Spiegel' }]} onWahl={(x) => (anders(), setWer(x))} />
+              <Segmente
+                label="Womit gelesen wird"
+                wert={wer}
+                optionen={[
+                  { wert: 'relais', name: 'Relais' },
+                  { wert: 'spiegel', name: 'Lichtfleck am Spiegel' },
+                ]}
+                onWahl={(x) => (anders(), setWer(x))}
+              />
               <div className={st.frage}>
                 <label>
                   Nachricht
-                  <input value={wort} maxLength={10} disabled={laeuft} autoComplete="off" autoCapitalize="characters" spellCheck={false} onChange={(e) => (anders(), setWort(sauber(e.target.value)))} />
+                  <input
+                    value={wort}
+                    maxLength={10}
+                    disabled={laeuft}
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    spellCheck={false}
+                    onChange={(e) => (anders(), setWort(sauber(e.target.value)))}
+                  />
                 </label>
               </div>
               <Reihe>
-                {([['Ganzes Kabel', KABEL.lang], ['Halbes Kabel', KABEL.lang / 2]] as const).map(([n, x]) => (
+                {(
+                  [
+                    ['Ganzes Kabel', KABEL.lang],
+                    ['Halbes Kabel', KABEL.lang / 2],
+                  ] as const
+                ).map(([n, x]) => (
                   <Knopf key={n} klein disabled={laeuft} onClick={() => (anders(), setKabel(x))}>
                     {n}
                   </Knopf>
@@ -386,7 +690,25 @@ export default function Telegraf() {
               <Messwert name="Halber Strom drüben nach" wert={zahl(halbzeit(rc(kabel)), 2)} einheit="s" />
             </Messwerte>
             <Gruppe titel="Höchstes Tempo je nach Länge des Kabels">
-              <Kurve label="Höchstes Tempo in Wörtern je Minute über der Kabellänge. Halb so lange Kabel erlauben das vierfache Tempo." reihen={kurven.map((p, i) => ({ p, dick: (i ? 'spiegel' : 'relais') === wer ? 3 : 1.6 }))} x={[500, 3500]} y={[0, 52]} xName="Länge" yName="Wörter je Minute" xMarken={[[1000, '1000 km'], [2000, '2000'], [3000, '3000']]} yMarken={[[0, '0'], [20, '20'], [40, '40']]} punkt={[kabel, Math.min(50, tempo)]}>
+              <Kurve
+                label="Höchstes Tempo in Wörtern je Minute über der Kabellänge. Halb so lange Kabel erlauben das vierfache Tempo."
+                reihen={kurven.map((p, i) => ({ p, dick: (i ? 'spiegel' : 'relais') === wer ? 3 : 1.6 }))}
+                x={[500, 3500]}
+                y={[0, 52]}
+                xName="Länge"
+                yName="Wörter je Minute"
+                xMarken={[
+                  [1000, '1000 km'],
+                  [2000, '2000'],
+                  [3000, '3000'],
+                ]}
+                yMarken={[
+                  [0, '0'],
+                  [20, '20'],
+                  [40, '40'],
+                ]}
+                punkt={[kabel, Math.min(50, tempo)]}
+              >
                 <text x={213} y={88} fontSize={12} fill="var(--fg)">
                   Spiegel
                 </text>

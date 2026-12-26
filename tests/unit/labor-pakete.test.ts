@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { KNOTEN, LEITUNGEN, Netz, ankunft, anschluesse, messe, nachbar, wege, type Nachricht } from '../../src/labor/modelle/pakete.ts';
+import {
+  KNOTEN,
+  LEITUNGEN,
+  Netz,
+  ankunft,
+  anschluesse,
+  messe,
+  nachbar,
+  wege,
+  type Nachricht,
+} from '../../src/labor/modelle/pakete.ts';
 
 const TEXT = 'Kommt an, auch wenn unterwegs etwas ausfällt.';
 const lauf = (w: Netz, m: Nachricht, bis = 200, tu?: (t: number) => void): void => {
@@ -19,16 +29,21 @@ describe('Pakete im ARPANET von 1970', () => {
   it('lernt nur durch Nachfragen bei Nachbarn die kürzesten Wege', () => {
     const w = new Netz();
     for (let a = 0; a < KNOTEN.length; a++) {
-      const d = new Map([[a, 0]]), r = [a];
-      for (const k of r) for (const i of anschluesse[k]!) if (!d.has(nachbar(i, k))) {
-        d.set(nachbar(i, k), d.get(k)! + 1);
-        r.push(nachbar(i, k));
-      }
-      for (let z = 0; z < KNOTEN.length; z++) expect(w.beste(a, z).d, `${KNOTEN[a]!.name} nach ${KNOTEN[z]!.name}`).toBe(d.get(z));
+      const d = new Map([[a, 0]]),
+        r = [a];
+      for (const k of r)
+        for (const i of anschluesse[k]!)
+          if (!d.has(nachbar(i, k))) {
+            d.set(nachbar(i, k), d.get(k)! + 1);
+            r.push(nachbar(i, k));
+          }
+      for (let z = 0; z < KNOTEN.length; z++)
+        expect(w.beste(a, z).d, `${KNOTEN[a]!.name} nach ${KNOTEN[z]!.name}`).toBe(d.get(z));
     }
   });
   it('teilt eine Nachricht auf mehrere Wege auf und setzt sie richtig zusammen', () => {
-    const w = new Netz(), m = w.sende(TEXT, 5);
+    const w = new Netz(),
+      m = w.sende(TEXT, 5);
     lauf(w, m);
     expect(m.ende).not.toBeNull();
     expect(text(m)).toBe(TEXT);
@@ -36,10 +51,12 @@ describe('Pakete im ARPANET von 1970', () => {
     expect(ankunft(m)).toHaveLength(m.pakete.length);
   });
   it('findet nach gekappten Leitungen einen anderen Weg', () => {
-    const w = new Netz(), m = w.sende(TEXT, 5);
+    const w = new Netz(),
+      m = w.sende(TEXT, 5);
     lauf(w, m, 200, (t) => {
       const auf = m.pakete.find((p) => p.ort.art === 'leitung' && p.ort.i > 6);
-      if (t > 1.5 && m.kappungen.size < 2 && auf?.ort.art === 'leitung' && !w.kaputt.has(auf.ort.i)) w.kappe(auf.ort.i);
+      if (t > 1.5 && m.kappungen.size < 2 && auf?.ort.art === 'leitung' && !w.kaputt.has(auf.ort.i))
+        w.kappe(auf.ort.i);
     });
     expect(m.kappungen.size).toBe(2);
     expect(m.verluste).toBeGreaterThan(0);
@@ -53,7 +70,9 @@ describe('Pakete im ARPANET von 1970', () => {
   });
   it('wartet, solange das Netz zerrissen ist', () => {
     const w = new Netz();
-    const quer = LEITUNGEN.flatMap(([a, b], i) => (['utah-mit', 'rand-bbn'].includes(`${KNOTEN[a]!.id}-${KNOTEN[b]!.id}`) ? [i] : []));
+    const quer = LEITUNGEN.flatMap(([a, b], i) =>
+      ['utah-mit', 'rand-bbn'].includes(`${KNOTEN[a]!.id}-${KNOTEN[b]!.id}`) ? [i] : [],
+    );
     for (const i of quer) w.kappe(i);
     const m = w.sende(TEXT, 8);
     lauf(w, m, 40);
@@ -68,7 +87,8 @@ describe('Pakete im ARPANET von 1970', () => {
     expect(sechs).toBeLessThan(alles);
   });
   it('verliert ein Gespräch, wenn seine Leitung reißt, und merkt falsche Zeichen nicht', () => {
-    const w = new Netz(), g = w.rufe(TEXT);
+    const w = new Netz(),
+      g = w.rufe(TEXT);
     expect(g.kanten).toHaveLength(3);
     while (g.da.length < 10) w.schritt(0.05);
     w.kappe(g.kanten[1]!);

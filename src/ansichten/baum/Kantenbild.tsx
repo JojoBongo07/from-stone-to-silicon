@@ -7,7 +7,15 @@ import s from './baum.module.css';
 export function Kantenbild({ typ, farbe, voll }: { typ: LinkType; farbe?: string; voll?: boolean }) {
   const e = farbe ? tech(farbe)?.epoche : undefined;
   return (
-    <svg className={cx(s.kantenbild, 'zeit')} style={e && zeitStil(e)} viewBox="0 0 36 10" width={voll ? '100%' : 36} height={10} preserveAspectRatio="none" aria-hidden="true">
+    <svg
+      className={cx(s.kantenbild, 'zeit')}
+      style={e && zeitStil(e)}
+      viewBox="0 0 36 10"
+      width={voll ? '100%' : 36}
+      height={10}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
       {typ === 'parallel' ? (
         <path d="M0 3h36M0 7h36" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
       ) : (

@@ -13,15 +13,21 @@ export const HOLZ: Record<Holzart, { dichte: number; leitung: number; abrieb: nu
   hart: { dichte: 720, leitung: 0.21, abrieb: 0.3 },
 };
 /** Wasser je Kilogramm trockenes Holz */
-export const NASS = 0.45, TROCKEN = 0.08;
-const N = 24, WAERME = 1700, VERDAMPFEN = 2.3e6;
+export const NASS = 0.45,
+  TROCKEN = 0.08;
+const N = 24,
+  WAERME = 1700,
+  VERDAMPFEN = 2.3e6;
 /** Halbmesser der Halbkugel, die Wärme so ableitet wie die Bohrerspitze von 14 mm Durchmesser */
 const R0 = 0.0045;
 const R = Array.from({ length: N + 1 }, (_, i) => R0 + (0.0004 * (1.16 ** i - 1)) / 0.16);
 /** So viel Bohrmehl muss in der Kerbe liegen, so heiß muss die oberste Schicht sein */
-export const MEHL = 0.15, GLIMMT = 250, SCHICHT = 0.1;
+export const MEHL = 0.15,
+  GLIMMT = 250,
+  SCHICHT = 0.1;
 /** Dauerleistung der Arme und Vorrat darüber hinaus */
-export const AUSDAUER = 26, VORRAT = 900;
+export const AUSDAUER = 26,
+  VORRAT = 900;
 const REIBUNG = 0.45;
 
 /** Reibungsleistung an der Spitze: zwei Drittel der Randgeschwindigkeit im Mittel */
@@ -29,7 +35,8 @@ export const reibung = (druck: number, tempo: number): number => (2 / 3) * REIBU
 /** Bei zu viel Druck rutscht die Schnur auf der Spindel durch */
 export const schlupf = (druck: number): number => 0.65 * weich((druck - 75) / 35);
 /** Was die Arme leisten müssen: Reibung an Spitze, Griff und Schnur, dazu das Halten des Drucks */
-export const muehe = (druck: number, tempo: number): number => 1.4 * reibung(druck, tempo) + 0.0028 * druck ** 2;
+export const muehe = (druck: number, tempo: number): number =>
+  1.4 * reibung(druck, tempo) + 0.0028 * druck ** 2;
 
 export class Bohrer {
   readonly holz: Holzart;
@@ -55,7 +62,9 @@ export class Bohrer {
   /** Dampf an der Spitze, 0 bis 1 */
   dampf = 0;
   schritt(dt: number, druck: number, tempo: number): void {
-    const h = HOLZ[this.holz], n = Math.max(1, Math.ceil(dt / 0.05)), d = dt / n;
+    const h = HOLZ[this.holz],
+      n = Math.max(1, Math.ceil(dt / 0.05)),
+      d = dt / n;
     const v = tempo * (1 - schlupf(druck));
     for (let k = 0; k < n; k++) this.teil(d, druck, v, h, tempo ? muehe(druck, tempo) : 0);
   }
@@ -64,7 +73,9 @@ export class Bohrer {
     this.zeit += dt;
     this.kraft = klemme((this.kraft + (AUSDAUER - last) * dt) / VORRAT) * VORRAT;
     // Verkohltes Holz zerfällt zu feinem Staub, frisches nur zu groben Spänen, nasses schmiert
-    const nass = klemme(this.feucht / 0.4), reif = weich((T[0]! - 170) / 130), strom = 1.15e-4 * h.abrieb * druck * tempo * (0.25 + 0.75 * reif) * (1 - 0.8 * nass);
+    const nass = klemme(this.feucht / 0.4),
+      reif = weich((T[0]! - 170) / 130),
+      strom = 1.15e-4 * h.abrieb * druck * tempo * (0.25 + 0.75 * reif) * (1 - 0.8 * nass);
     const q = new Float64Array(N);
     q[0]! += tempo ? reibung(druck, tempo) : 0;
     q[0]! -= (0.006 + (strom / 1000) * WAERME) * (T[0]! - LUFT);
@@ -75,13 +86,16 @@ export class Bohrer {
     q[0]! -= nach;
     let da = nach;
     for (let i = 0; i < N; i++) {
-      const c = this.w[i]! > 0.02 ? h.leitung + 0.35 * w[i]! : h.leitung, a = R[i]!, b = i === N - 1 ? R[i]! * 1.4 : (R[i]! + R[i + 1]!) / 2 + (R[i + 1]! - R[i]!) / 2;
+      const c = this.w[i]! > 0.02 ? h.leitung + 0.35 * w[i]! : h.leitung,
+        a = R[i]!,
+        b = i === N - 1 ? R[i]! * 1.4 : (R[i]! + R[i + 1]!) / 2 + (R[i + 1]! - R[i]!) / 2;
       const f = (4 * Math.PI * c * (T[i]! - (i === N - 1 ? LUFT : T[i + 1]!))) / (1 / a - 1 / b);
       q[i]! -= f;
       if (i < N - 1) q[i + 1]! += f;
     }
     for (let i = 0; i < N; i++) {
-      const m = ((4 / 3) * Math.PI * (R[i + 1]! ** 3 - R[i]! ** 3)) * h.dichte, c = m * (WAERME + 4190 * w[i]!);
+      const m = (4 / 3) * Math.PI * (R[i + 1]! ** 3 - R[i]! ** 3) * h.dichte,
+        c = m * (WAERME + 4190 * w[i]!);
       let t = T[i]! + (q[i]! * dt) / c;
       // Bei hundert Grad geht die Wärme erst in den Dampf
       if (t > 100 && w[i]! > 0) {
@@ -93,7 +107,8 @@ export class Bohrer {
       T[i] = t;
     }
     this.dampf += (klemme(da / 14) - this.dampf) * Math.min(1, dt * 3);
-    const neu = strom * dt, s = Math.min(SCHICHT, Math.max(this.mehl, 0.004));
+    const neu = strom * dt,
+      s = Math.min(SCHICHT, Math.max(this.mehl, 0.004));
     this.mehl += neu;
     this.schwarz += neu * weich((T[0]! - 200) / 110);
     this.haufen += (neu / (s + neu)) * (T[0]! - this.haufen) - ((this.haufen - LUFT) / 110) * dt;
@@ -113,7 +128,10 @@ export const SCHLAG: Record<Stein, { funken: [number, number]; brennt: boolean; 
 };
 export function schlag(stein: Stein, zunder: Zunder, z: () => number): { funken: number; glut: boolean } {
   const s = SCHLAG[stein];
-  return { funken: Math.round(s.funken[0] + z() * (s.funken[1] - s.funken[0])), glut: z() < (zunder === 'schwamm' ? s.chance : 0) };
+  return {
+    funken: Math.round(s.funken[0] + z() * (s.funken[1] - s.funken[0])),
+    glut: z() < (zunder === 'schwamm' ? s.chance : 0),
+  };
 }
 
 // ---------- Anblasen ----------
@@ -133,7 +151,8 @@ export class Nest {
   }
   /** Wärme aus der Glut und Verlust an die Luft bei der Windgeschwindigkeit v in m/s, in Grad je Sekunde */
   static gewinn = (v: number, T: number): number => (24 + 85 * weich(v / 2.5)) * weich((T - 250) / 260);
-  static verlust = (v: number, T: number): number => ((T - LUFT) / 600) * (15 + 24 * v) + 17 * ((T + 273) / 900) ** 4;
+  static verlust = (v: number, T: number): number =>
+    ((T - LUFT) / 600) * (15 + 24 * v) + 17 * ((T + 273) / 900) ** 4;
   schritt(dt: number, v: number): void {
     if (this.flamme || this.aus) return;
     this.zeit += dt;
@@ -154,7 +173,8 @@ export const HOLZSTOSS: Record<Brennholz, { d: number; m: number; a: number; bra
   scheit: { d: 0.09, m: 1.5, a: 0.13, brand: 0.006 },
 };
 const STUFEN: readonly Brennholz[] = ['reisig', 'aeste', 'scheit'];
-const HEIZWERT = 14e6, ZUENDET = 330;
+const HEIZWERT = 14e6,
+  ZUENDET = 330;
 /** Wärme je Fläche, bis Holz dieser Dicke von selbst weiterflammt. Dickes braucht erst eine Kohleschicht */
 export const zuendwaerme = (d: number): number => 500 * WAERME * ZUENDET * Math.min(d / 4, 0.006);
 export interface Stueck {
@@ -184,7 +204,8 @@ export class Feuer {
   get aus(): boolean {
     return this.angezuendet && this.nest <= 0 && !this.holz.some((s) => s.brennt);
   }
-  zaehle = (art: Brennholz, brennt = false): number => this.holz.filter((s) => s.art === art && s.rest > 0 && (!brennt || s.brennt)).length;
+  zaehle = (art: Brennholz, brennt = false): number =>
+    this.holz.filter((s) => s.art === art && s.rest > 0 && (!brennt || s.brennt)).length;
   schritt(dt: number): void {
     const n = Math.max(1, Math.ceil(dt / 0.25));
     for (let k = 0; k < n; k++) this.teil(dt / n);
@@ -192,7 +213,8 @@ export class Feuer {
   private teil(dt: number): void {
     if (!this.angezuendet) return;
     this.zeit += dt;
-    let P = 0, G = 0;
+    let P = 0,
+      G = 0;
     const kalt = { reisig: 0, aeste: 0, scheit: 0 };
     if (this.nest > 0) {
       P += 7000 * weich(this.nest * 5);
@@ -206,9 +228,11 @@ export class Feuer {
     }
     this.leistung = P;
     // Bestrahlung in W/m²: sättigt bei großen Flammen. Kaltes Holz gleicher oder geringerer Dicke liegt darunter und nimmt Wärme weg
-    const voll = (36000 * (P + G)) / (P + G + 5500), scheite = this.zaehle('scheit', true);
+    const voll = (36000 * (P + G)) / (P + G + 5500),
+      scheite = this.zaehle('scheit', true);
     for (const s of this.holz) {
-      const h = HOLZSTOSS[s.art], q = voll / (1 + Math.max(0, kalt[s.art] - 0.2) * 2.2);
+      const h = HOLZSTOSS[s.art],
+        q = voll / (1 + Math.max(0, kalt[s.art] - 0.2) * 2.2);
       s.kohle = Math.max(0, s.kohle - dt / 260);
       if (s.rest <= 0) continue;
       // Zwei brennende Scheite strahlen sich gegenseitig an, einer allein kühlt aus

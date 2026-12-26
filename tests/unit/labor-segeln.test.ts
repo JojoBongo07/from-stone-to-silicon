@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { BOOTE, besteStellung, besterLuv, gleichgewicht, kraefte, polare, schnellster, schritt, weg, type BootId } from '../../src/labor/modelle/segeln.ts';
+import {
+  BOOTE,
+  besteStellung,
+  besterLuv,
+  gleichgewicht,
+  kraefte,
+  polare,
+  schnellster,
+  schritt,
+  weg,
+  type BootId,
+} from '../../src/labor/modelle/segeln.ts';
 import { START, ZIEL, imWasser, karte, ort, ufer } from '../../src/labor/versuche/segeln.bild.ts';
 
 const ids = Object.keys(BOOTE) as BootId[];
@@ -24,7 +35,8 @@ describe('Segeln', () => {
   });
   it('fährt quer zum Wind schneller als davor und nie direkt dagegen', () => {
     for (const id of ids) {
-      const p = polare(id), s = schnellster(id);
+      const p = polare(id),
+        s = schnellster(id);
       expect(s.kurs, id).toBeGreaterThan(80);
       expect(s.kurs, id).toBeLessThan(125);
       expect(s.fahrt, id).toBeGreaterThan(p.at(-1)!.fahrt);
@@ -42,12 +54,14 @@ describe('Segeln', () => {
       }
   });
   it('belohnt die richtige Segelstellung', () => {
-    const b = BOOTE.kauf, v = (st: number | null) => gleichgewicht(b, 95, st).v;
+    const b = BOOTE.kauf,
+      v = (st: number | null) => gleichgewicht(b, 95, st).v;
     expect(v(null)).toBeGreaterThan(6);
     const beste = Math.max(...[40, 45, 50, 55, 60].map(v));
     expect(beste).toBeGreaterThan(5.95);
     expect(v(85)).toBeLessThan(0.6 * beste);
-    const l = gleichgewicht(b, 95), wa = kraefte(b, 95, l, null).wa;
+    const l = gleichgewicht(b, 95),
+      wa = kraefte(b, 95, l, null).wa;
     expect(besteStellung(b, wa)).toBeGreaterThan(b.eng);
     expect(besteStellung(b, wa)).toBeLessThan(75);
   });
@@ -68,8 +82,12 @@ describe('Bucht', () => {
     for (let y = -1.9; y <= 1.9; y += 0.1) expect(ufer(y, 1) - ufer(y, -1)).toBeGreaterThan(1.6);
   });
   it('rechnet Bildpunkte in Seemeilen und zurück', () => {
-    for (const [b, h] of [[976, 762], [390, 304]] as const) {
-      const k = karte(b, h), [x, y] = ort(k, b, h, k.x([0.7, -1.2]), k.y([0.7, -1.2]));
+    for (const [b, h] of [
+      [976, 762],
+      [390, 304],
+    ] as const) {
+      const k = karte(b, h),
+        [x, y] = ort(k, b, h, k.x([0.7, -1.2]), k.y([0.7, -1.2]));
       expect(x).toBeCloseTo(0.7, 6);
       expect(y).toBeCloseTo(-1.2, 6);
     }
@@ -78,10 +96,14 @@ describe('Bucht', () => {
   it('vor dem Wind bleibt die Fahrt stetig, und ein dicht geholtes Segel zieht dort schlechter', () => {
     for (const id of Object.keys(BOOTE) as BootId[]) {
       // Knick statt Steigung prüfen: Die Kurve darf fallen, aber nicht springen
-      const f = polare(id).filter((x) => x.kurs >= 165).map((x) => x.fahrt);
-      for (let i = 2; i < f.length; i++) expect(Math.abs(f[i]! - 2 * f[i - 1]! + f[i - 2]!), `${id} bei ${165 + 3 * i}`).toBeLessThan(0.08);
+      const f = polare(id)
+        .filter((x) => x.kurs >= 165)
+        .map((x) => x.fahrt);
+      for (let i = 2; i < f.length; i++)
+        expect(Math.abs(f[i]! - 2 * f[i - 1]! + f[i - 2]!), `${id} bei ${165 + 3 * i}`).toBeLessThan(0.08);
     }
-    const quer = gleichgewicht(BOOTE.kauf, 180, 90).v, dicht = gleichgewicht(BOOTE.kauf, 180, 40).v;
+    const quer = gleichgewicht(BOOTE.kauf, 180, 90).v,
+      dicht = gleichgewicht(BOOTE.kauf, 180, 40).v;
     expect(dicht).toBeLessThan(quer - 0.8);
   });
 });

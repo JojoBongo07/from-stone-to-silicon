@@ -29,7 +29,14 @@ export interface Exponat {
 export type Exponatbau = (() => Exponat) & { vorher?: () => Promise<unknown> };
 export type Exponatdatei = { default: Record<string, Exponatbau> };
 
-const dateien = import.meta.glob<Exponatdatei>(['./[a-z]*.ts', '!./index.ts', '!./teile.ts', '!./stoffe.ts', '!./pferd.ts', '!./erdkugel.ts']);
+const dateien = import.meta.glob<Exponatdatei>([
+  './[a-z]*.ts',
+  '!./index.ts',
+  '!./teile.ts',
+  '!./stoffe.ts',
+  '!./pferd.ts',
+  '!./erdkugel.ts',
+]);
 const offen = new Map<EpochId, Promise<Exponatdatei>>();
 
 function datei(e: EpochId): Promise<Exponatdatei> {
@@ -47,7 +54,11 @@ function datei(e: EpochId): Promise<Exponatdatei> {
 let schriften: Promise<unknown> | undefined;
 const ladeSchriften = (): Promise<unknown> =>
   (schriften ??= Promise.race([
-    Promise.all(["500 24px 'Geologica Variable'", "400 24px 'Literata Variable'"].map((f) => document.fonts?.load(f, 'Aa1²½'))),
+    Promise.all(
+      ["500 24px 'Geologica Variable'", "400 24px 'Literata Variable'"].map((f) =>
+        document.fonts?.load(f, 'Aa1²½'),
+      ),
+    ),
     new Promise((r) => setTimeout(r, 1200)),
   ]).catch(() => undefined));
 

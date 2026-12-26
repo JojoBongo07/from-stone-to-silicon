@@ -26,12 +26,15 @@ export function Quellenzeile({ ids }: { ids: string[] }) {
   return (
     <p className={s.quellen}>
       {l.map((q, i) => {
-        const text = `${q.autoren}${q.jahr ? ` (${q.jahr})` : ''}: ${q.titel}`, url = q.doi ? `https://doi.org/${q.doi}` : q.url;
+        const text = `${q.autoren}${q.jahr ? ` (${q.jahr})` : ''}: ${q.titel}`,
+          url = q.doi ? `https://doi.org/${q.doi}` : q.url;
         return (
           <span key={q.id}>
             {i > 0 && '; '}
             {url ? (
-              <a href={url} target="_blank" rel="noreferrer">{text}</a>
+              <a href={url} target="_blank" rel="noreferrer">
+                {text}
+              </a>
             ) : (
               text
             )}
@@ -44,7 +47,9 @@ export function Quellenzeile({ ids }: { ids: string[] }) {
 
 /** Die Karte im Tal: erst die Entscheidung, danach ihre Folgen und das Echo aus der wirklichen Geschichte */
 export function Ereignis({ sp }: { sp: Spiel }) {
-  const t = talTexte.use(), { ui } = t, { z, nachklang: n } = sp;
+  const t = talTexte.use(),
+    { ui } = t,
+    { z, nachklang: n } = sp;
   const [klein, setKlein] = useState(false);
   const kopf = useRef<HTMLHeadingElement>(null);
   const schluessel = n ? `n-${n.id}` : z.ereignis ? `e-${z.ereignis.id}` : '';
@@ -53,7 +58,10 @@ export function Ereignis({ sp }: { sp: Spiel }) {
     if (schluessel) kopf.current?.focus({ preventScroll: true });
   }, [schluessel]);
   if (!z.ereignis && !n) return null;
-  const id = n?.id ?? z.ereignis!.id, vor = n?.vorher ?? z, x = t.ereignis[id]!, f = t.fuellung(vor, vor.ereignis?.ziel);
+  const id = n?.id ?? z.ereignis!.id,
+    vor = n?.vorher ?? z,
+    x = t.ereignis[id]!,
+    f = t.fuellung(vor, vor.ereignis?.ziel);
   const name = (w: string): string => {
     const o = x.wahl[w]!.n;
     return typeof o === 'string' ? o : o(f);
@@ -63,8 +71,15 @@ export function Ereignis({ sp }: { sp: Spiel }) {
   return (
     <section className={`kreide ${s.ereignis}`} data-klein={klein || undefined} aria-labelledby="ereignis">
       <header>
-        <h2 id="ereignis" ref={kopf} tabIndex={-1}>{x.titel}</h2>
-        <SymbolKnopf name={klein ? 'auf' : 'ab'} label={klein ? ui.waehle : ui.ansicht} aria-expanded={!klein} onClick={() => setKlein(!klein)} />
+        <h2 id="ereignis" ref={kopf} tabIndex={-1}>
+          {x.titel}
+        </h2>
+        <SymbolKnopf
+          name={klein ? 'auf' : 'ab'}
+          label={klein ? ui.waehle : ui.ansicht}
+          aria-expanded={!klein}
+          onClick={() => setKlein(!klein)}
+        />
       </header>
       {!klein && (
         <div className={s.ereignisInhalt}>
@@ -75,7 +90,10 @@ export function Ereignis({ sp }: { sp: Spiel }) {
                 {moeglichkeiten(z).map((o) => (
                   <li key={o.id}>
                     <button type="button" disabled={!o.frei} onClick={() => sp.waehle(o.id)}>
-                      <strong>{name(o.id)}{!o.frei && ` (${ui.gehtNicht})`}</strong>
+                      <strong>
+                        {name(o.id)}
+                        {!o.frei && ` (${ui.gehtNicht})`}
+                      </strong>
                       <span>{x.wahl[o.id]!.t}</span>
                       <Folgen liste={t.folgen(z, o.w)} />
                     </button>
@@ -85,15 +103,28 @@ export function Ereignis({ sp }: { sp: Spiel }) {
             </>
           ) : (
             <>
-              <p><strong>{ui.entschieden}: {name(n.wahl)}.</strong> {x.wahl[n.wahl]!.t}</p>
+              <p>
+                <strong>
+                  {ui.entschieden}: {name(n.wahl)}.
+                </strong>{' '}
+                {x.wahl[n.wahl]!.t}
+              </p>
               <Folgen liste={t.folgen(vor, moeglichkeiten(vor).find((o) => o.id === n.wahl)!.w)} />
               <div className={s.echo}>
                 <h3>{ui.echo}</h3>
                 <p className="lese">{echo.text}</p>
-                {ein && <p><a href={href('archiv', ein.id)}>{ui.imArchiv}: {ein.name}</a></p>}
+                {ein && (
+                  <p>
+                    <a href={href('archiv', ein.id)}>
+                      {ui.imArchiv}: {ein.name}
+                    </a>
+                  </p>
+                )}
                 {echo.quellen && <Quellenzeile ids={echo.quellen} />}
               </div>
-              <Knopf art="haupt" onClick={sp.verklungen}>{ui.verstanden}</Knopf>
+              <Knopf art="haupt" onClick={sp.verklungen}>
+                {ui.verstanden}
+              </Knopf>
             </>
           )}
         </div>

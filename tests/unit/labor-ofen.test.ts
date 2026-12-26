@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { SCHLACKE_FLUESSIG, eisenFluessig, eisengrenze, nachlegen, neuerOfen, oeffne, schritt, type Erz, type Fund, type Ofen } from '../../src/labor/modelle/ofen.ts';
+import {
+  SCHLACKE_FLUESSIG,
+  eisenFluessig,
+  eisengrenze,
+  nachlegen,
+  neuerOfen,
+  oeffne,
+  schritt,
+  type Erz,
+  type Fund,
+  type Ofen,
+} from '../../src/labor/modelle/ofen.ts';
 
 function schmilz(erz: Erz, hoehe: number, luft: number, auf = 0.7): { o: Ofen; f: Fund } {
   const o = neuerOfen(erz, hoehe);
@@ -21,7 +32,12 @@ describe('Schachtofen', () => {
     expect(eisenFluessig(4.3)).toBeCloseTo(1151, 0);
   });
   it('behält die Stoffmenge', () => {
-    for (const [e, h, l] of [['malachit', 0.5, 1], ['eisenerz', 1.3, 0.6], ['eisenerz', 3, 0.9], ['eisenerz', 0.6, 0.9]] as const) {
+    for (const [e, h, l] of [
+      ['malachit', 0.5, 1],
+      ['eisenerz', 1.3, 0.6],
+      ['eisenerz', 3, 0.9],
+      ['eisenerz', 0.6, 0.9],
+    ] as const) {
       const { o } = schmilz(e, h, l);
       expect(o.erz + o.fest + o.fluss + o.verloren).toBeCloseTo(1, 6);
     }

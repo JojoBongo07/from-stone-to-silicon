@@ -24,20 +24,25 @@ import s from './tal.module.css';
 type Blatt = 'arbeit' | 'ideen' | 'koennen' | 'land' | 'chronik';
 
 export function Spiel({ id }: { id: string }) {
-  const sp = useSpiel(id), t = talTexte.use();
+  const sp = useSpiel(id),
+    t = talTexte.use();
   if (!sp)
     return (
       <div className={cx('kreide', s.fehlt404)}>
         <h1>{t.ui.nichtDa}</h1>
         <p className="lese">{t.ui.nichtDaText}</p>
-        <KnopfVerweis href={href('tal')} art="haupt">{t.ui.zurAuswahl}</KnopfVerweis>
+        <KnopfVerweis href={href('tal')} art="haupt">
+          {t.ui.zurAuswahl}
+        </KnopfVerweis>
       </div>
     );
   return <Tafel sp={sp} />;
 }
 
 function Tafel({ sp }: { sp: Partie }) {
-  const t = talTexte.use(), { ui } = t, { z, a } = sp;
+  const t = talTexte.use(),
+    { ui } = t,
+    { z, a } = sp;
   const schmal = useMedien(KNAPP);
   const [blatt, setBlatt] = useState<Blatt>(schmal ? 'arbeit' : 'ideen');
   const [ziel, setZiel] = useState<number | null>(null);
@@ -48,7 +53,8 @@ function Tafel({ sp }: { sp: Partie }) {
   const farbe = zeitStil(tech(archivId(z.welt, juengste(z).id))!.epoche);
 
   // Der Chip ist da oder das Tal erloschen: einmal von selbst zurückblicken
-  const fertig = z.bauten.includes('reinraum'), gezeigt = useRef(fertig || !!z.zuEnde);
+  const fertig = z.bauten.includes('reinraum'),
+    gezeigt = useRef(fertig || !!z.zuEnde);
   useEffect(() => {
     if (gezeigt.current || (!fertig && !z.zuEnde)) return;
     gezeigt.current = true;
@@ -78,11 +84,21 @@ function Tafel({ sp }: { sp: Partie }) {
   ];
   // Das Folgenreiche zuerst; was nicht mehr passt, steht in der Chronik
   const rang = { schlecht: 0, gut: 1 } as Record<string, number>;
-  const liste = z.runde > 1 ? sp.neues.map((e) => ({ e, r: rang[t.satz(z.welt, e).ton ?? ''] ?? 2 })).sort((x, y) => x.r - y.r).map((x) => x.e) : [];
+  const liste =
+    z.runde > 1
+      ? sp.neues
+          .map((e) => ({ e, r: rang[t.satz(z.welt, e).ton ?? ''] ?? 2 }))
+          .sort((x, y) => x.r - y.r)
+          .map((x) => x.e)
+      : [];
   const neues = liste.length > 0 && (
     <>
       <Saetze liste={liste.slice(0, 4)} z={z} />
-      {liste.length > 2 && <Knopf art="still" klein onClick={() => oeffne('chronik')}>{ui.inChronik}</Knopf>}
+      {liste.length > 2 && (
+        <Knopf art="still" klein onClick={() => oeffne('chronik')}>
+          {ui.inChronik}
+        </Knopf>
+      )}
     </>
   );
 
@@ -103,11 +119,15 @@ function Tafel({ sp }: { sp: Partie }) {
         <header className={s.kopfleiste} data-kopf>
           <div>
             <h1>{t.welt[z.welt].n}</h1>
-            <p className="zahl">{ui.generation} {zahl(z.runde)}</p>
+            <p className="zahl">
+              {ui.generation} {zahl(z.runde)}
+            </p>
           </div>
           <Stand sp={sp} />
           <nav className={s.werkzeuge} aria-label={ui.menue}>
-            <a href={href('tal')} className={s.alle}>{ui.zurAuswahl}</a>
+            <a href={href('tal')} className={s.alle}>
+              {ui.zurAuswahl}
+            </a>
             <SymbolKnopf name="info" label={ui.ueberModell} onClick={() => setModell(true)} />
             <SymbolKnopf name="sichern" label={ui.sichern} onClick={sichern} />
           </nav>
@@ -125,7 +145,11 @@ function Tafel({ sp }: { sp: Partie }) {
         <div ref={inhalt} className={s.rollt}>
           {schmal && (
             <>
-              {neues && <div className={s.neuesSchmal} aria-live="polite">{neues}</div>}
+              {neues && (
+                <div className={s.neuesSchmal} aria-live="polite">
+                  {neues}
+                </div>
+              )}
               <Hinweis sp={sp} />
             </>
           )}
@@ -139,49 +163,69 @@ function Tafel({ sp }: { sp: Partie }) {
       </div>
       <Rueckblick z={z} offen={rueck} fertig={fertig} onZu={() => setRueck(false)} />
       <Modell offen={modell} onZu={() => setModell(false)} />
-      <p className="sr" role="status">{a.hungern > 0 ? ui.hunger(a.hungern) : ''}</p>
+      <p className="sr" role="status">
+        {a.hungern > 0 ? ui.hunger(a.hungern) : ''}
+      </p>
     </div>
   );
 }
 
 function Stand({ sp }: { sp: Partie }) {
-  const t = talTexte.use(), { ui } = t, { z, a, davor } = sp;
+  const t = talTexte.use(),
+    { ui } = t,
+    { z, a, davor } = sp;
   const d = davor ? z.menschen - davor.menschen : 0;
-  const werte = (['halt', 'gesund', 'wald', 'vorrat'] as const).filter((k) => k !== 'vorrat' || vorratsraum(a.q) > 0);
+  const werte = (['halt', 'gesund', 'wald', 'vorrat'] as const).filter(
+    (k) => k !== 'vorrat' || vorratsraum(a.q) > 0,
+  );
   const [offen, setOffen] = useState<(typeof werte)[number] | null>(null);
   return (
     <>
-    <dl className={s.stand} onKeyDown={(e) => e.key === 'Escape' && setOffen(null)}>
-      <div className={s.leute}>
-        <dt>{ui.menschen}</dt>
-        <dd className="zahl">
-          {zahl(z.menschen)}
-          {d !== 0 && <small data-ton={d > 0 ? 'gut' : 'schlecht'}>{d > 0 ? '+' : '−'}{zahl(Math.abs(d))}</small>}
-        </dd>
-      </div>
-      {werte.map((k) => {
-        const v = z[k], e = davor ? v - davor[k] : 0;
-        return (
-          <div key={k} data-schlecht={(k !== 'vorrat' && v < 0.35) || undefined} title={ui.werte[k]![1]}>
-            <dt>
-              <button type="button" aria-expanded={offen === k} aria-controls="tal-wert" onClick={() => setOffen(offen === k ? null : k)}>{ui.werte[k]![0]}</button>
-            </dt>
-            <dd>
-              <Balken anteil={v} />
-              <span className="zahl">{Math.round(v * 100)}</span>
-              <small aria-hidden="true">{Math.abs(e) < 0.01 ? '' : e > 0 ? '▴' : '▾'}</small>
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
-    <p id="tal-wert" className={s.wertnotiz} role="status" hidden={!offen}>
-      {offen && (
-        <>
-          <strong>{ui.wertVon(ui.werte[offen]![0], Math.round(z[offen] * 100))}</strong> {ui.werte[offen]![1]}
-        </>
-      )}
-    </p>
+      <dl className={s.stand} onKeyDown={(e) => e.key === 'Escape' && setOffen(null)}>
+        <div className={s.leute}>
+          <dt>{ui.menschen}</dt>
+          <dd className="zahl">
+            {zahl(z.menschen)}
+            {d !== 0 && (
+              <small data-ton={d > 0 ? 'gut' : 'schlecht'}>
+                {d > 0 ? '+' : '−'}
+                {zahl(Math.abs(d))}
+              </small>
+            )}
+          </dd>
+        </div>
+        {werte.map((k) => {
+          const v = z[k],
+            e = davor ? v - davor[k] : 0;
+          return (
+            <div key={k} data-schlecht={(k !== 'vorrat' && v < 0.35) || undefined} title={ui.werte[k]![1]}>
+              <dt>
+                <button
+                  type="button"
+                  aria-expanded={offen === k}
+                  aria-controls="tal-wert"
+                  onClick={() => setOffen(offen === k ? null : k)}
+                >
+                  {ui.werte[k]![0]}
+                </button>
+              </dt>
+              <dd>
+                <Balken anteil={v} />
+                <span className="zahl">{Math.round(v * 100)}</span>
+                <small aria-hidden="true">{Math.abs(e) < 0.01 ? '' : e > 0 ? '▴' : '▾'}</small>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      <p id="tal-wert" className={s.wertnotiz} role="status" hidden={!offen}>
+        {offen && (
+          <>
+            <strong>{ui.wertVon(ui.werte[offen]![0], Math.round(z[offen] * 100))}</strong>{' '}
+            {ui.werte[offen]![1]}
+          </>
+        )}
+      </p>
     </>
   );
 }
@@ -191,7 +235,9 @@ export function Modell({ offen, onZu }: { offen: boolean; onZu: () => void }) {
   return (
     <Dialog offen={offen} onZu={onZu} titel={ui.ueberModell}>
       {ui.modell.map((x) => (
-        <p key={x} className="lese">{x}</p>
+        <p key={x} className="lese">
+          {x}
+        </p>
       ))}
       <Quellenzeile ids={ui.modellQuellen} />
     </Dialog>

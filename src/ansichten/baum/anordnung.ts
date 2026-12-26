@@ -48,9 +48,15 @@ const VERHAELTNIS = 2.05;
  * Probiert mehrere Dichten und nimmt die, deren Umriss dem Wunschverhältnis am nächsten kommt.
  * Dichter gepackt heißt: weniger Breite je Epoche, dafür mehr Reihen in jeder Bahn.
  */
-export function ordne(techs: readonly TechCore[], kanten: readonly Edge[], epochen: readonly EpochId[], opt: { dichte?: number } = {}): Anordnung {
+export function ordne(
+  techs: readonly TechCore[],
+  kanten: readonly Edge[],
+  epochen: readonly EpochId[],
+  opt: { dichte?: number } = {},
+): Anordnung {
   if (opt.dichte !== undefined) return ordneMit(opt.dichte, techs, kanten, epochen);
-  let best: Anordnung | null = null, abstand = Infinity;
+  let best: Anordnung | null = null,
+    abstand = Infinity;
   for (const dichte of [0.36, 0.25, 0.18, 0.13, 0.09, 0.06]) {
     const a = ordneMit(dichte, techs, kanten, epochen);
     const d = Math.abs(Math.log(a.breite / Math.max(a.hoehe, 1) / VERHAELTNIS));
@@ -62,7 +68,12 @@ export function ordne(techs: readonly TechCore[], kanten: readonly Edge[], epoch
   return best!;
 }
 
-function ordneMit(dichte: number, techs: readonly TechCore[], kanten: readonly Edge[], epochen: readonly EpochId[]): Anordnung {
+function ordneMit(
+  dichte: number,
+  techs: readonly TechCore[],
+  kanten: readonly Edge[],
+  epochen: readonly EpochId[],
+): Anordnung {
   const vorhanden = new Set(techs.map((t) => t.id));
   const eltern = new Map<string, { id: string; hart: boolean }[]>();
   for (const k of kanten) {
@@ -82,10 +93,13 @@ function ordneMit(dichte: number, techs: readonly TechCore[], kanten: readonly E
     if (!l.length) continue;
     const start = cursor;
     const spanne = Math.max(KB * 1.15, l.length * KB * dichte);
-    const j0 = l[0]!.jahr, j1 = l[l.length - 1]!.jahr;
+    const j0 = l[0]!.jahr,
+      j1 = l[l.length - 1]!.jahr;
     let ende = start + spanne;
     // Innerhalb einer Epoche bleibt die Zeitfolge lesbar: Jüngeres steht nie links von Älterem
-    let vorher = start, jahrVorher = -Infinity, reihe = start;
+    let vorher = start,
+      jahrVorher = -Infinity,
+      reihe = start;
     l.forEach((t, i) => {
       const rang = l.length > 1 ? i / (l.length - 1) : 0;
       const zeit = j1 > j0 ? (t.jahr - j0) / (j1 - j0) : rang;
@@ -118,7 +132,8 @@ function ordneMit(dichte: number, techs: readonly TechCore[], kanten: readonly E
     for (const t of l) {
       const px = x.get(t.id)!;
       // Wunschreihe aus der eigenen Bahn; Vorläufer in anderen Bahnen ziehen an den Rand
-      let wunsch = 0, n = 0;
+      let wunsch = 0,
+        n = 0;
       for (const e of eltern.get(t.id) ?? []) {
         const eb = bahnVon.get(e.id)!;
         if (eb === b) wunsch += reiheVon.get(e.id) ?? 0;
@@ -126,7 +141,8 @@ function ordneMit(dichte: number, techs: readonly TechCore[], kanten: readonly E
         n++;
       }
       wunsch = n ? wunsch / n : 0;
-      let best = -1, guete = Infinity;
+      let best = -1,
+        guete = Infinity;
       for (let r = 0; r < frei.length; r++) {
         if (frei[r]! > px) continue;
         const g = Math.abs(r - wunsch) + (px - frei[r]!) * 0.00002;
@@ -159,16 +175,35 @@ function ordneMit(dichte: number, techs: readonly TechCore[], kanten: readonly E
   const knoten = sortiert.map((t): Knoten => {
     const b = bahnIndex[bahnVon.get(t.id)!]!;
     const r = reiheVon.get(t.id)!;
-    return { id: t.id, x: x.get(t.id)!, y: bahnen[b]!.y + BAHN_LUFT / 2 + r * REIHE + 7, bahn: b, reihe: r, gewicht: t.gewicht };
+    return {
+      id: t.id,
+      x: x.get(t.id)!,
+      y: bahnen[b]!.y + BAHN_LUFT / 2 + r * REIHE + 7,
+      bahn: b,
+      reihe: r,
+      gewicht: t.gewicht,
+    };
   });
-  return { knoten, nach: new Map(knoten.map((k) => [k.id, k])), bahnen, epochen: abschnitte, breite: cursor, hoehe: y };
+  return {
+    knoten,
+    nach: new Map(knoten.map((k) => [k.id, k])),
+    bahnen,
+    epochen: abschnitte,
+    breite: cursor,
+    hoehe: y,
+  };
 }
 
 /** Kontrollpunkte der Kante von k zu z: [x0,y0, x1,y1, x2,y2, x3,y3] */
-export function kurve(k: { x: number; y: number }, z: { x: number; y: number }): [number, number, number, number, number, number, number, number] {
-  const y0 = k.y + KH / 2, y1 = z.y + KH / 2;
+export function kurve(
+  k: { x: number; y: number },
+  z: { x: number; y: number },
+): [number, number, number, number, number, number, number, number] {
+  const y0 = k.y + KH / 2,
+    y1 = z.y + KH / 2;
   if (z.x >= k.x + KB + 8) {
-    const x0 = k.x + KB, x1 = z.x;
+    const x0 = k.x + KB,
+      x1 = z.x;
     const d = Math.min(Math.max((x1 - x0) * 0.45, 26), 320);
     return [x0, y0, x0 + d, y0, x1 - d, y1, x1, y1];
   }
@@ -181,6 +216,10 @@ export function kurve(k: { x: number; y: number }, z: { x: number; y: number }):
 }
 
 export function kurvenpunkt(c: readonly number[], t: number): [number, number] {
-  const u = 1 - t, a = u * u * u, b = 3 * u * u * t, d = 3 * u * t * t, e = t * t * t;
+  const u = 1 - t,
+    a = u * u * u,
+    b = 3 * u * u * t,
+    d = 3 * u * t * t,
+    e = t * t * t;
   return [a * c[0]! + b * c[2]! + d * c[4]! + e * c[6]!, a * c[1]! + b * c[3]! + d * c[5]! + e * c[7]!];
 }

@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import { rundeJahr, zeitskala } from '../../src/core/zeitskala.ts';
 import { jahrText } from '../../src/core/time.ts';
 
-const { epochen } = JSON.parse(readFileSync('src/generated/de/core.json', 'utf8')) as { epochen: { id: string; von: number }[] };
+const { epochen } = JSON.parse(readFileSync('src/generated/de/core.json', 'utf8')) as {
+  epochen: { id: string; von: number }[];
+};
 const punkte = JSON.parse(readFileSync('src/generated/de/punkte.json', 'utf8')) as { jahr: number }[];
 const z = zeitskala(epochen.map((e) => e.von));
 
@@ -18,7 +20,8 @@ describe('Zeitskala', () => {
   it('steigt streng an und lässt sich umkehren', () => {
     let davor = -1;
     for (let x = 0; x <= 1; x += 0.001) {
-      const j = z.jahr(x), l = z.lage(j);
+      const j = z.jahr(x),
+        l = z.lage(j);
       expect(l).toBeCloseTo(x, 6);
       expect(l).toBeGreaterThan(davor);
       davor = l;

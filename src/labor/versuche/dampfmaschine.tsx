@@ -4,15 +4,49 @@ import { klang } from '../../core/klang.ts';
 import { zahl } from '../../core/time.ts';
 import { zufall } from '../../core/zufall.ts';
 import { daempfe } from '../../three/buehne.ts';
-import { Bau, GRAD, blatt, dreh, extr, huelse, kasten, ring, rohr, rundum, zyl, type P2 } from '../../three/kit.ts';
+import {
+  Bau,
+  GRAD,
+  blatt,
+  dreh,
+  extr,
+  huelse,
+  kasten,
+  ring,
+  rohr,
+  rundum,
+  zyl,
+  type P2,
+} from '../../three/kit.ts';
 import { stab } from '../../three/landschaft.ts';
 import { flamme, glut } from '../../three/natur.ts';
 import { neuerStoff } from '../../three/stoff.ts';
 import { werkbank, type Werkbank } from '../../three/werkbank.ts';
 import { Knopf, Schalter, Segmente } from '../../ui/index.tsx';
-import { kohle, druck, laufe, neu, umlauf, wirkungsgrad, type Art, type Lage } from '../modelle/dampfmaschine.ts';
+import {
+  kohle,
+  druck,
+  laufe,
+  neu,
+  umlauf,
+  wirkungsgrad,
+  type Art,
+  type Lage,
+} from '../modelle/dampfmaschine.ts';
 import { Kurve } from '../kurven.tsx';
-import { Befund, Griffe, Gruppe, Leinwand, Messwert, Messwerte, Reihe, Steuerung, Tisch, useLabor, useProgramm } from '../rahmen.tsx';
+import {
+  Befund,
+  Griffe,
+  Gruppe,
+  Leinwand,
+  Messwert,
+  Messwerte,
+  Reihe,
+  Steuerung,
+  Tisch,
+  useLabor,
+  useProgramm,
+} from '../rahmen.tsx';
 import type { VersuchsText } from '../typen.ts';
 
 export const text: VersuchsText = {
@@ -28,7 +62,8 @@ export const text: VersuchsText = {
     'James Watt verlegte das Abkühlen 1765 in ein eigenes Gefäß. Der Zylinder bleibt immer heiß, der Kondensator immer kalt. Bezahlen ließ er sich mit einem Drittel der gesparten Kohle.',
     'Die Fläche in der Druckkurve ist die Arbeit eines Hubs. Watts Werkstatt zeichnete solche Bilder mit einem kleinen Gerät an der Maschine und hielt sie lange geheim.',
   ],
-  vereinfacht: 'Das Modell kennt nur Dampfmasse, Wandtemperatur und Kolbenweg. Es fehlen Lecks, die Luftpumpe, die der Kondensator braucht, und das Wasser, mit dem Newcomen den Kolben abdichtete. Der Zylinder ist aufgeschnitten gezeichnet.',
+  vereinfacht:
+    'Das Modell kennt nur Dampfmasse, Wandtemperatur und Kolbenweg. Es fehlen Lecks, die Luftpumpe, die der Kondensator braucht, und das Wasser, mit dem Newcomen den Kolben abdichtete. Der Zylinder ist aufgeschnitten gezeichnet.',
   quellen: ['hills-1989', 'dickinson-2022', 'rolt-1977'],
 };
 
@@ -42,9 +77,16 @@ export default function Dampfmaschine() {
   const { loese, geloest } = useLabor();
   const r = useProgramm<Bank>(baue);
   const [z, setZ] = useState<Lage>(() => neu('newcomen'));
-  const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' }>({ text: 'Der Kolben steht unten, der Kessel ist unter Dampf. Öffne den Dampfhahn.' });
-  const handhuebe = useRef(0), autohuebe = useRef(0), vergleich = useRef<Partial<Record<Art, number>>>({});
-  const gesehen = useRef({ huebe: 0, kohle: { newcomen: null as number | null, watt: null as number | null } });
+  const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' }>({
+    text: 'Der Kolben steht unten, der Kessel ist unter Dampf. Öffne den Dampfhahn.',
+  });
+  const handhuebe = useRef(0),
+    autohuebe = useRef(0),
+    vergleich = useRef<Partial<Record<Art, number>>>({});
+  const gesehen = useRef({
+    huebe: 0,
+    kohle: { newcomen: null as number | null, watt: null as number | null },
+  });
 
   const lage = (): Lage | undefined => r.p.current?.lage;
   useEffect(() => {
@@ -66,7 +108,14 @@ export default function Dampfmaschine() {
           const { newcomen, watt } = vergleich.current;
           if (newcomen && watt && watt < newcomen / 2) loese('watt');
         }
-        if (!l.auto) setBefund({ text: l.huebe === 1 ? 'Ein Hub. Der Luftdruck hat den Kolben hinabgedrückt und drüben Wasser gehoben. Schließe das Wasser, dann von vorn.' : `${l.huebe} Hübe von Hand. So arbeiteten anfangs Jungen an den Hähnen, zwölfmal in der Minute, den ganzen Tag.`, art: 'gut' });
+        if (!l.auto)
+          setBefund({
+            text:
+              l.huebe === 1
+                ? 'Ein Hub. Der Luftdruck hat den Kolben hinabgedrückt und drüben Wasser gehoben. Schließe das Wasser, dann von vorn.'
+                : `${l.huebe} Hübe von Hand. So arbeiteten anfangs Jungen an den Hähnen, zwölfmal in der Minute, den ganzen Tag.`,
+            art: 'gut',
+          });
       }
       setZ({ ...l });
     };
@@ -80,24 +129,50 @@ export default function Dampfmaschine() {
     l[w] = !l[w];
     klang(l[w] ? 'zisch' : 'klick');
     r.p.current!.u.anstoss();
-    if (l.dampf && l.kalt) setBefund({ text: 'Beide Hähne offen: Der Dampf strömt ein und fällt sofort zusammen. Das kostet nur Kohle.', art: 'schlecht' });
-    else if (w === 'dampf' && l.dampf) setBefund({ text: l.wand < 90 ? `Dampf strömt ein. Die Wand hat erst ${Math.round(l.wand)} °C, deshalb schlägt sich viel davon nieder.` : 'Dampf strömt ein. Die Wand ist heiß, der Kolben steigt sofort.' });
-    else if (w === 'kalt' && l.kalt) setBefund({ text: l.x > 0.5 ? 'Der Dampf fällt zusammen. Jetzt drückt die Luft von oben.' : 'Kaltes Wasser, aber der Kolben ist noch nicht oben. Lass ihn erst steigen.' });
+    if (l.dampf && l.kalt)
+      setBefund({
+        text: 'Beide Hähne offen: Der Dampf strömt ein und fällt sofort zusammen. Das kostet nur Kohle.',
+        art: 'schlecht',
+      });
+    else if (w === 'dampf' && l.dampf)
+      setBefund({
+        text:
+          l.wand < 90
+            ? `Dampf strömt ein. Die Wand hat erst ${Math.round(l.wand)} °C, deshalb schlägt sich viel davon nieder.`
+            : 'Dampf strömt ein. Die Wand ist heiß, der Kolben steigt sofort.',
+      });
+    else if (w === 'kalt' && l.kalt)
+      setBefund({
+        text:
+          l.x > 0.5
+            ? 'Der Dampf fällt zusammen. Jetzt drückt die Luft von oben.'
+            : 'Kaltes Wasser, aber der Kolben ist noch nicht oben. Lass ihn erst steigen.',
+      });
     setZ({ ...l });
   };
   const setzeArt = (a: Art): void => {
     r.p.current?.art(a);
     gesehen.current.huebe = 0;
     autohuebe.current = handhuebe.current = 0;
-    setBefund({ text: a === 'watt' ? 'Der Dampf entweicht jetzt in das kalte Gefäß nebenan. Der Zylinder selbst wird nicht mehr nass.' : 'Zurück zur Maschine von 1712: Das kalte Wasser spritzt direkt in den Zylinder.' });
+    setBefund({
+      text:
+        a === 'watt'
+          ? 'Der Dampf entweicht jetzt in das kalte Gefäß nebenan. Der Zylinder selbst wird nicht mehr nass.'
+          : 'Zurück zur Maschine von 1712: Das kalte Wasser spritzt direkt in den Zylinder.',
+    });
     if (r.p.current) setZ({ ...r.p.current.lage });
   };
-  const p = druck(z) / 1e5, k = kohle(z), w = wirkungsgrad(z);
+  const p = druck(z) / 1e5,
+    k = kohle(z),
+    w = wirkungsgrad(z);
   const bahn = umlauf(z);
   return (
     <>
       <Tisch>
-        <Leinwand r={r} label={`Aufgeschnittene Balkenmaschine. Kolben bei ${Math.round(z.x * 100)} Prozent, Druck ${zahl(p, 1)} Bar.`} />
+        <Leinwand
+          r={r}
+          label={`Aufgeschnittene Balkenmaschine. Kolben bei ${Math.round(z.x * 100)} Prozent, Druck ${zahl(p, 1)} Bar.`}
+        />
       </Tisch>
       <Griffe>
         <Reihe>
@@ -117,7 +192,11 @@ export default function Dampfmaschine() {
             if (!v) l.dampf = l.kalt = false;
             klang('schalter');
             r.p.current!.u.anstoss();
-            setBefund({ text: v ? 'Eine Stange am Balken schlägt die Hähne jetzt im richtigen Moment um.' : 'Die Steuerstange ist ausgehängt. Du bist wieder dran.' });
+            setBefund({
+              text: v
+                ? 'Eine Stange am Balken schlägt die Hähne jetzt im richtigen Moment um.'
+                : 'Die Steuerstange ist ausgehängt. Du bist wieder dran.',
+            });
             setZ({ ...l });
           }}
         >
@@ -149,12 +228,19 @@ export default function Dampfmaschine() {
             y={[0, 1.3]}
             xName="Kolben, unten bis oben"
             yName="bar"
-            yMarken={[[0, '0'], [0.5, '0,5'], [1.013, 'Luft']]}
+            yMarken={[
+              [0, '0'],
+              [0.5, '0,5'],
+              [1.013, 'Luft'],
+            ]}
             punkt={[z.x, p]}
           />
           {w && (
             <p style={{ fontSize: 'var(--g-1)', color: 'var(--fg-2)' }}>
-              Von 1000 Schaufeln Kohle heben {zahl(w * 1000, 0)} das Wasser. {geloest.has('watt') || z.art === 'watt' ? 'Den Rest nehmen Schornstein, Kühlwasser und Reibung mit.' : 'Der Rest wärmt vor allem Eisen und Wasser.'}
+              Von 1000 Schaufeln Kohle heben {zahl(w * 1000, 0)} das Wasser.{' '}
+              {geloest.has('watt') || z.art === 'watt'
+                ? 'Den Rest nehmen Schornstein, Kühlwasser und Reibung mit.'
+                : 'Der Rest wärmt vor allem Eisen und Wasser.'}
             </p>
           )}
         </Gruppe>
@@ -163,9 +249,19 @@ export default function Dampfmaschine() {
   );
 }
 
-const Y0 = 2.18, WEG = 1.36, BX = 1.72, BY = 4.86, ARM = 1.72;
+const Y0 = 2.18,
+  WEG = 1.36,
+  BX = 1.72,
+  BY = 4.86,
+  ARM = 1.72;
 function baue(u: Parameters<typeof werkbank>[0]): Bank {
-  const b = werkbank(u, { blick: [-0.12, 0.13, 1], ziel: [1.38, 2.86, 0], rahmen: [2.75, 3.06], neigung: [1.1, 1.52], licht: [-1.6, 2.4, 3.2] }) as Bank;
+  const b = werkbank(u, {
+    blick: [-0.12, 0.13, 1],
+    ziel: [1.38, 2.86, 0],
+    rahmen: [2.75, 3.06],
+    neigung: [1.1, 1.52],
+    licht: [-1.6, 2.4, 3.2],
+  }) as Bank;
   b.lage = neu('newcomen');
   const ziegel = neuerStoff('mauer', { farbe: '#8d5140', farbe2: '#6f3d30', farbe3: '#b7a896', skala: 1.6 });
   const fest = new Bau();
@@ -174,31 +270,126 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
   for (const s of [-1, 1]) fest.nimmPlan(kasten(0.55, 0.86, 1.1, 0.01, 'x'), ziegel, [s * 0.675, 0.43, 0.24]);
   fest.nimmPlan(kasten(0.86, 0.24, 1.1, 0.01, 'x'), ziegel, [0, 0.74, 0.24]);
   fest.nimm(kasten(0.86, 0.05, 1.0, 0.01), 'guss', [0, 0.14, 0.25]);
-  for (let i = 0; i < 9; i++) fest.nimm(kasten(0.14, 0.09, 0.12, 0.03), glut(2.4), [-0.3 + (i % 5) * 0.15, 0.2, 0.12 + Math.floor(i / 5) * 0.2], [i * 21, i * 47, 0]);
-  const haube: P2[] = [[0.84, 0.86], [0.86, 1.05], [0.8, 1.32], [0.6, 1.56], [0.32, 1.68], [0.12, 1.71], [0, 1.715]];
+  for (let i = 0; i < 9; i++)
+    fest.nimm(
+      kasten(0.14, 0.09, 0.12, 0.03),
+      glut(2.4),
+      [-0.3 + (i % 5) * 0.15, 0.2, 0.12 + Math.floor(i / 5) * 0.2],
+      [i * 21, i * 47, 0],
+    );
+  const haube: P2[] = [
+    [0.84, 0.86],
+    [0.86, 1.05],
+    [0.8, 1.32],
+    [0.6, 1.56],
+    [0.32, 1.68],
+    [0.12, 1.71],
+    [0, 1.715],
+  ];
   fest.nimm(dreh(haube, 64), 'kupfer');
-  rundum(26, (w) => fest.nimm(zyl(0.018, 0.014, 0.02, 8), 'kupfer', [Math.cos(w * GRAD) * 0.865, 1.02, Math.sin(w * GRAD) * 0.865], [0, -w, 90]));
+  rundum(26, (w) =>
+    fest.nimm(
+      zyl(0.018, 0.014, 0.02, 8),
+      'kupfer',
+      [Math.cos(w * GRAD) * 0.865, 1.02, Math.sin(w * GRAD) * 0.865],
+      [0, -w, 90],
+    ),
+  );
   // Dampfrohr und Hahn
-  fest.nimm(rohr([[0, 1.66, 0], [0, 2.02, 0]], 0.085), 'guss');
+  fest.nimm(
+    rohr(
+      [
+        [0, 1.66, 0],
+        [0, 2.02, 0],
+      ],
+      0.085,
+    ),
+    'guss',
+  );
   fest.nimm(huelse(0.13, 0.05, 0.05), 'guss', [0, 1.8, 0]);
   // Aufgeschnittener Zylinder: vorn offen
-  const auf = 62 * GRAD, von = Math.PI / 2 + auf, bis = Math.PI * 2.5 - auf;
-  const ri = 0.4, ra = 0.46, yu = 2.04, yo = 3.96;
-  fest.nimm(dreh([[ri, yu], [ra, yu], [ra, yo - 0.05], [ra + 0.06, yo - 0.05], [ra + 0.06, yo], [ri, yo], [ri, yu]], 60, { von, bis }), 'guss');
-  fest.nimm(dreh([[0, yu], [ra + 0.07, yu], [ra + 0.07, yu + 0.06], [0, yu + 0.06]], 56), 'guss');
+  const auf = 62 * GRAD,
+    von = Math.PI / 2 + auf,
+    bis = Math.PI * 2.5 - auf;
+  const ri = 0.4,
+    ra = 0.46,
+    yu = 2.04,
+    yo = 3.96;
+  fest.nimm(
+    dreh(
+      [
+        [ri, yu],
+        [ra, yu],
+        [ra, yo - 0.05],
+        [ra + 0.06, yo - 0.05],
+        [ra + 0.06, yo],
+        [ri, yo],
+        [ri, yu],
+      ],
+      60,
+      { von, bis },
+    ),
+    'guss',
+  );
+  fest.nimm(
+    dreh(
+      [
+        [0, yu],
+        [ra + 0.07, yu],
+        [ra + 0.07, yu + 0.06],
+        [0, yu + 0.06],
+      ],
+      56,
+    ),
+    'guss',
+  );
   for (const w of [von, bis]) {
     // Schnittflächen
     const m = (ri + ra) / 2;
-    fest.nimm(kasten(ra - ri, yo - yu, 0.012, 0, 'y'), neuerStoff('metall', { farbe: '#c9c6bd', farbe2: '#a7a49b', p: [0, 0, 0, 0], rau: 0.5 }), [Math.cos(w) * m, (yu + yo) / 2, Math.sin(w) * m], [0, -w / GRAD, 0]);
+    fest.nimm(
+      kasten(ra - ri, yo - yu, 0.012, 0, 'y'),
+      neuerStoff('metall', { farbe: '#c9c6bd', farbe2: '#a7a49b', p: [0, 0, 0, 0], rau: 0.5 }),
+      [Math.cos(w) * m, (yu + yo) / 2, Math.sin(w) * m],
+      [0, -w / GRAD, 0],
+    );
   }
   // Balkenwand mit Lager
   fest.nimmPlan(kasten(0.62, 4.5, 0.9, 0.012, 'y'), ziegel, [BX, 2.25, -0.75]);
-  for (const z of [-0.36, 0.36]) fest.nimm(kasten(0.36, 0.3, 0.14, 0.02), 'holzDunkel', [BX, BY - 0.13, z * 0.86]);
+  for (const z of [-0.36, 0.36])
+    fest.nimm(kasten(0.36, 0.3, 0.14, 0.02), 'holzDunkel', [BX, BY - 0.13, z * 0.86]);
   fest.nimm(kasten(0.3, 0.26, 1.0, 0.02, 'z'), 'holzDunkel', [BX, BY - 0.42, -0.2]);
   // Pumpe: aufgeschnittenes Steigrohr mit Ablauf
   const PX = BX + ARM;
-  fest.nimm(dreh([[0.21, 0], [0.27, 0], [0.27, 2.5], [0.21, 2.5], [0.21, 0]], 44, { von, bis }), 'holz', [PX, 0, 0]);
-  for (const y of [0.3, 1.2, 2.2]) fest.nimm(dreh([[0.27, y - 0.03], [0.29, y - 0.03], [0.29, y + 0.03], [0.27, y + 0.03]], 44, { von, bis }), 'eisen', [PX, 0, 0]);
+  fest.nimm(
+    dreh(
+      [
+        [0.21, 0],
+        [0.27, 0],
+        [0.27, 2.5],
+        [0.21, 2.5],
+        [0.21, 0],
+      ],
+      44,
+      { von, bis },
+    ),
+    'holz',
+    [PX, 0, 0],
+  );
+  for (const y of [0.3, 1.2, 2.2])
+    fest.nimm(
+      dreh(
+        [
+          [0.27, y - 0.03],
+          [0.29, y - 0.03],
+          [0.29, y + 0.03],
+          [0.27, y + 0.03],
+        ],
+        44,
+        { von, bis },
+      ),
+      'eisen',
+      [PX, 0, 0],
+    );
   fest.nimm(kasten(0.9, 0.05, 0.42, 0.01), 'holz', [PX + 0.62, 2.0, 0]);
   for (const z of [-0.2, 0.2]) fest.nimm(kasten(0.9, 0.2, 0.035, 0.008), 'holz', [PX + 0.62, 2.09, z]);
   fest.nimm(stab([PX + 0.9, 0, 0], [PX + 0.9, 1.98, 0], 0.045), 'holzDunkel');
@@ -224,7 +415,8 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
       bogen.push([s * Math.cos(w) * (ARM - 0.24), Math.sin(w) * (ARM - 0.24)]);
     }
     balken.nimm(extr(s < 0 ? bogen.reverse() : bogen, 0.24, { fase: 0.012 }), 'holzDunkel');
-    for (const q of [-1, 1]) balken.nimm(stab([s * 0.7, q * 0.14, 0], [s * (ARM - 0.2), q * 0.55, 0], 0.035), 'eisen');
+    for (const q of [-1, 1])
+      balken.nimm(stab([s * 0.7, q * 0.14, 0], [s * (ARM - 0.2), q * 0.55, 0], 0.035), 'eisen');
     balken.nimm(kasten(0.05, 0.38, 0.32, 0.01), 'eisen', [s * 0.75, 0, 0]);
   }
   balken.nimm(zyl(0.07, 0.07, 0.86, 24), 'eisen', [0, 0, 0], [90, 0, 0]);
@@ -248,29 +440,53 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
   const pumpe = p.fertig();
   b.gruppe.add(pumpe);
   const kette = (): THREE.Mesh => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 1, 8), neuerStoff('metall', { farbe: '#6d6e70', farbe2: '#4c4d50', p: [0.2, 0, 0, 0], rau: 0.5 }));
+    const m = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.026, 0.026, 1, 8),
+      neuerStoff('metall', { farbe: '#6d6e70', farbe2: '#4c4d50', p: [0.2, 0, 0, 0], rau: 0.5 }),
+    );
     m.castShadow = true;
     b.gruppe.add(m);
     return m;
   };
-  const kl = kette(), kr = kette();
+  const kl = kette(),
+    kr = kette();
 
   // Dampf und Wasser
-  const dampfstoff = new THREE.MeshStandardMaterial({ color: '#eef2f4', transparent: true, opacity: 0.5, roughness: 1, depthWrite: false, emissive: '#8d979c', emissiveIntensity: 0.35 });
+  const dampfstoff = new THREE.MeshStandardMaterial({
+    color: '#eef2f4',
+    transparent: true,
+    opacity: 0.5,
+    roughness: 1,
+    depthWrite: false,
+    emissive: '#8d979c',
+    emissiveIntensity: 0.35,
+  });
   const dampf = new THREE.Mesh(new THREE.CylinderGeometry(ri - 0.01, ri - 0.01, 1, 44), dampfstoff);
   dampf.renderOrder = 3;
   b.gruppe.add(dampf);
-  const wasserstoff = (): THREE.MeshStandardMaterial => new THREE.MeshStandardMaterial({ color: '#4c6b75', roughness: 0.12, metalness: 0, transparent: true, opacity: 0.86 });
+  const wasserstoff = (): THREE.MeshStandardMaterial =>
+    new THREE.MeshStandardMaterial({
+      color: '#4c6b75',
+      roughness: 0.12,
+      metalness: 0,
+      transparent: true,
+      opacity: 0.86,
+    });
   const saeule = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 1, 32), wasserstoff());
   b.gruppe.add(saeule);
   const lauf = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.09, 0.36), wasserstoff());
   lauf.position.set(PX + 0.62, 2.06, 0);
   b.gruppe.add(lauf);
-  const strahlN = 70, z = zufall(5);
-  const spritzer = new Float32Array(strahlN * 3), phase = Array.from({ length: strahlN }, () => [z(), z() * 6.28, z()] as const);
+  const strahlN = 70,
+    z = zufall(5);
+  const spritzer = new Float32Array(strahlN * 3),
+    phase = Array.from({ length: strahlN }, () => [z(), z() * 6.28, z()] as const);
   const sg = new THREE.BufferGeometry();
   sg.setAttribute('position', new THREE.BufferAttribute(spritzer, 3));
-  const spray = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#cfe6ee', size: 0.035, transparent: true, opacity: 0.9 }));
+  const spray = new THREE.Points(
+    sg,
+    new THREE.PointsMaterial({ color: '#cfe6ee', size: 0.035, transparent: true, opacity: 0.9 }),
+  );
   spray.frustumCulled = false;
   b.gruppe.add(spray);
 
@@ -280,17 +496,61 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
   nBau.nimm(zyl(0.31, 0.31, 0.03, 36), 'holz', [-1.05, 4.13, -0.15]);
   for (const y of [4.22, 4.48]) nBau.nimm(ring(0.345, 0.014, 44, 8), 'eisen', [-1.05, y, -0.15], [90, 0, 0]);
   for (const x of [-1.3, -0.8]) nBau.nimm(stab([x, 0, -0.4], [x, 4.12, -0.3], 0.05), 'holzDunkel');
-  nBau.nimm(rohr([[-1.05, 4.12, -0.15], [-1.05, 2.4, -0.12], [-1.0, 2.14, -0.05], [-0.7, 2.13, 0], [-0.4, 2.13, 0]], 0.04, { spannung: 0.3 }), 'kupfer');
+  nBau.nimm(
+    rohr(
+      [
+        [-1.05, 4.12, -0.15],
+        [-1.05, 2.4, -0.12],
+        [-1.0, 2.14, -0.05],
+        [-0.7, 2.13, 0],
+        [-0.4, 2.13, 0],
+      ],
+      0.04,
+      { spannung: 0.3 },
+    ),
+    'kupfer',
+  );
   const newcomen = nBau.fertig();
   const wBau = new Bau();
   wBau.nimm(huelse(0.44, 0.4, 0.72), 'holz', [-1.35, 0.98, 0.2]);
   wBau.nimm(zyl(0.41, 0.41, 0.04, 40), 'holz', [-1.35, 0.64, 0.2]);
   for (const y of [0.76, 1.22]) wBau.nimm(ring(0.445, 0.014, 44, 8), 'eisen', [-1.35, y, 0.2], [90, 0, 0]);
-  for (const [x, zz] of [[-1.6, 0], [-1.1, 0], [-1.6, 0.42], [-1.1, 0.42]]) wBau.nimm(kasten(0.1, 0.62, 0.1, 0.01), 'holzDunkel', [x!, 0.31, zz!]);
+  for (const [x, zz] of [
+    [-1.6, 0],
+    [-1.1, 0],
+    [-1.6, 0.42],
+    [-1.1, 0.42],
+  ])
+    wBau.nimm(kasten(0.1, 0.62, 0.1, 0.01), 'holzDunkel', [x!, 0.31, zz!]);
   wBau.nimm(zyl(0.17, 0.17, 0.62, 36), 'kupferNeu', [-1.35, 1.08, 0.2]);
-  wBau.nimm(rohr([[-1.35, 1.36, 0.2], [-1.35, 1.9, 0.2], [-1.2, 2.13, 0.1], [-0.8, 2.13, 0], [-0.4, 2.13, 0]], 0.05, { spannung: 0.3 }), 'kupferNeu');
+  wBau.nimm(
+    rohr(
+      [
+        [-1.35, 1.36, 0.2],
+        [-1.35, 1.9, 0.2],
+        [-1.2, 2.13, 0.1],
+        [-0.8, 2.13, 0],
+        [-0.4, 2.13, 0],
+      ],
+      0.05,
+      { spannung: 0.3 },
+    ),
+    'kupferNeu',
+  );
   // Mantel, der den Zylinder warm hält
-  wBau.nimm(dreh([[ra + 0.01, yu + 0.1], [ra + 0.07, yu + 0.1], [ra + 0.07, yo - 0.1], [ra + 0.01, yo - 0.1]], 60, { von, bis }), 'holzHell');
+  wBau.nimm(
+    dreh(
+      [
+        [ra + 0.01, yu + 0.1],
+        [ra + 0.07, yu + 0.1],
+        [ra + 0.07, yo - 0.1],
+        [ra + 0.01, yo - 0.1],
+      ],
+      60,
+      { von, bis },
+    ),
+    'holzHell',
+  );
   const wt = new THREE.Mesh(new THREE.CylinderGeometry(0.395, 0.395, 0.03, 40), wasserstoff());
   wt.position.set(-1.35, 1.24, 0.2);
   const watt = wBau.fertig();
@@ -303,7 +563,17 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     const g = new THREE.Group();
     const h = new Bau();
     h.nimm(zyl(0.05, 0.05, 0.16, 20), 'messing', [0, 0, 0], [90, 0, 0]);
-    h.nimm(rohr([[0, 0, 0.09], [0.05, 0, 0.11], [0.4, 0, 0.11]], 0.022), 'eisen');
+    h.nimm(
+      rohr(
+        [
+          [0, 0, 0.09],
+          [0.05, 0, 0.11],
+          [0.4, 0, 0.11],
+        ],
+        0.022,
+      ),
+      'eisen',
+    );
     h.nimm(zyl(0.036, 0.036, 0.16, 16), 'holz', [0.44, 0, 0.11], [0, 0, 90]);
     g.add(h.fertig());
     g.position.set(x, y, 0.1);
@@ -318,8 +588,11 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     b.gruppe.add(g, s);
     return g;
   };
-  const hd = hebel(0.16, 1.86, 'Dampf'), hk = hebel(-0.66, 2.13, 'Wasser');
-  let winkelD = -70 * GRAD, winkelK = -70 * GRAD, lauft = 0;
+  const hd = hebel(0.16, 1.86, 'Dampf'),
+    hk = hebel(-0.66, 2.13, 'Wasser');
+  let winkelD = -70 * GRAD,
+    winkelK = -70 * GRAD,
+    lauft = 0;
 
   let zuletztGemeldet = 0;
   b.art = (a) => {
@@ -360,7 +633,14 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
       phase.forEach(([a, w, c], i) => {
         const q = (t * (1.1 + c * 0.5) + a) % 1;
         const rr = 0.05 + q * 0.28 * (0.4 + c);
-        spritzer.set([Math.cos(w) * rr, yu + 0.1 + Math.max(0.02, h * 0.9) * (1 - (2 * q - 1) ** 2) * (0.4 + c * 0.6), Math.sin(w) * rr], i * 3);
+        spritzer.set(
+          [
+            Math.cos(w) * rr,
+            yu + 0.1 + Math.max(0.02, h * 0.9) * (1 - (2 * q - 1) ** 2) * (0.4 + c * 0.6),
+            Math.sin(w) * rr,
+          ],
+          i * 3,
+        );
       });
       sg.getAttribute('position').needsUpdate = true;
     }

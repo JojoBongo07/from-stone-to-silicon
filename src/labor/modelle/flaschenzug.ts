@@ -20,4 +20,5 @@ export function zugkraft(masse: number, n: number, reibung: boolean): number {
 export const seilweg = (n: number, hub: number): number => n * hub;
 export const hubAus = (n: number, weg: number): number => weg / n;
 /** Anteil der aufgewendeten Arbeit, der in der Last ankommt */
-export const wirkungsgrad = (masse: number, n: number, reibung: boolean): number => (masse * G) / (n * zugkraft(masse, n, reibung));
+export const wirkungsgrad = (masse: number, n: number, reibung: boolean): number =>
+  (masse * G) / (n * zugkraft(masse, n, reibung));

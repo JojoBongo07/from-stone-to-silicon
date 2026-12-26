@@ -46,9 +46,11 @@ const brechkraft = (l: Linse, farbe: Farbe): number => (1 + STREUUNG[farbe]) / l
 function laufe(g: Geraet, farbe: Farbe): { V: number; y: number; winkel: number } {
   const [erste] = g.linsen as [Linse];
   const a = g.ding === null ? Infinity : erste.x - g.ding;
-  let V = -1 / a, y = 1;
+  let V = -1 / a,
+    y = 1;
   // Hauptstrahl durch die Mitte der ersten Linse, Einheit: Winkel (fern) oder Höhe durch Bezugsweite (nah)
-  let h = 0, w = g.ding === null ? 1 : BEZUG / a;
+  let h = 0,
+    w = g.ding === null ? 1 : BEZUG / a;
   g.linsen.forEach((l, i) => {
     if (i) {
       const d = l.x - g.linsen[i - 1]!.x;
@@ -69,21 +71,29 @@ export function blick(g: Geraet): Record<Farbe, Sicht> {
   const einstellung = klemme(-mitte.V, 0, g.akkommodation);
   return Object.fromEntries(
     FARBEN.map((f) => {
-      const { V, y, winkel } = laufe(g, f), rest = V + einstellung;
+      const { V, y, winkel } = laufe(g, f),
+        rest = V + einstellung;
       return [f, { v: winkel, rest, unschaerfe: Math.abs(rest) * Math.min(PUPILLE, g.oeffnung * y) }];
     }),
   ) as Record<Farbe, Sicht>;
 }
 /** Breite des Farbsaums im Bild als Winkel im Bogenmaß */
-export const farbsaum = (s: Record<Farbe, Sicht>): number => Math.max(s.rot.unschaerfe, s.blau.unschaerfe) - s.gruen.unschaerfe;
+export const farbsaum = (s: Record<Farbe, Sicht>): number =>
+  Math.max(s.rot.unschaerfe, s.blau.unschaerfe) - s.gruen.unschaerfe;
 
 // ---------------------------------------------------------------- Das Auge und die Brille
 
 /** Mittlere Naheinstellung des Auges in Dioptrien nach Hofstetter; ein Rest bleibt durch die enge Pupille */
 export const naheinstellung = (alter: number): number => Math.max(0.5, 18.5 - 0.3 * alter);
 /** Restfehler eines Auges, das durch eine Brille auf einen Gegenstand in `d` Metern schaut */
-export function lesefehler(d: number, brille: number, alter: number, kurzsichtig: number): { rest: number; einstellung: number } {
-  const V = -1 / d + brille + kurzsichtig, einstellung = klemme(-V, 0, naheinstellung(alter));
+export function lesefehler(
+  d: number,
+  brille: number,
+  alter: number,
+  kurzsichtig: number,
+): { rest: number; einstellung: number } {
+  const V = -1 / d + brille + kurzsichtig,
+    einstellung = klemme(-V, 0, naheinstellung(alter));
   return { rest: V + einstellung, einstellung };
 }
 /** Unschärfe beim Lesen, Pupille 3 mm */
@@ -99,7 +109,15 @@ export interface Rohr {
   laenge: number;
   oeffnung: number;
 }
-export const fernrohr = (r: Rohr): Geraet => ({ linsen: [{ x: 0, f: r.objektiv }, { x: r.laenge, f: r.okular }], ding: null, oeffnung: r.oeffnung, akkommodation: 3 });
+export const fernrohr = (r: Rohr): Geraet => ({
+  linsen: [
+    { x: 0, f: r.objektiv },
+    { x: r.laenge, f: r.okular },
+  ],
+  ding: null,
+  oeffnung: r.oeffnung,
+  akkommodation: 3,
+});
 /** Länge, bei der ein Fernrohr für das entspannte Auge scharf ist */
 export const rohrlaenge = (r: Pick<Rohr, 'objektiv' | 'okular'>): number => r.objektiv + r.okular;
 
@@ -114,7 +132,12 @@ export interface Mikro {
   abstand: number;
 }
 export const mikroskop = (m: Mikro): Geraet => ({
-  linsen: m.zwei ? [{ x: 0, f: m.objektiv }, { x: m.rohr, f: m.okular }] : [{ x: 0, f: m.objektiv }],
+  linsen: m.zwei
+    ? [
+        { x: 0, f: m.objektiv },
+        { x: m.rohr, f: m.okular },
+      ]
+    : [{ x: 0, f: m.objektiv }],
   ding: -m.abstand,
   // Die Blende davor ist ein Loch von einem Fünftel der Brennweite
   oeffnung: m.objektiv * 0.2,

@@ -12,7 +12,7 @@
   padding: var(--a3) clamp(var(--a4), 2.2vw, var(--a6));
   border-top: 1px solid var(--linie);
 }
-.griffe > div:has(> input[type="range"]),
+.griffe > div:has(> input[type='range']),
 .griffe > label,
 .griffe > .breit {
   flex: 1 1 11rem;
@@ -104,7 +104,9 @@
 }
 
 /* Wenig Platz: Auswahlleisten laufen seitlich statt umzubrechen, damit dem Tisch die Höhe bleibt */
-@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
+@media (max-width: 34.99rem),
+  (max-width: 47.99rem) and (min-height: 30.01rem),
+  (max-height: 30rem) and (min-width: 35rem) {
   .griffe {
     gap: var(--a2) var(--a4);
     padding: var(--a2) var(--a4);
@@ -130,7 +132,7 @@
 }
 /* Telefon quer: zwei Regler teilen sich eine Zeile, der Tisch behält die Höhe */
 @media (max-height: 30rem) and (min-width: 35rem) {
-  .griffe > div:has(> input[type="range"]),
+  .griffe > div:has(> input[type='range']),
   .griffe > label,
   .griffe > .breit {
     flex-basis: 8.5rem;

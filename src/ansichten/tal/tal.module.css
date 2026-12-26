@@ -923,7 +923,20 @@
   clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%);
 }
 .folgen li[data-ton='gut']::before {
-  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    60% 40%,
+    100% 40%,
+    100% 60%,
+    60% 60%,
+    60% 100%,
+    40% 100%,
+    40% 60%,
+    0 60%,
+    0 40%,
+    40% 40%
+  );
 }
 .echo {
   display: grid;
@@ -1203,7 +1216,9 @@
   }
 }
 /* Telefon: Die Arbeit wird zum ersten Blatt, der Zeitlauf steht darunter */
-@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
+@media (max-width: 34.99rem),
+  (max-width: 47.99rem) and (min-height: 30.01rem),
+  (max-height: 30rem) and (min-width: 35rem) {
   .kopfleiste {
     gap: var(--a1);
     padding: var(--a2) var(--a1) var(--a3) var(--a4);

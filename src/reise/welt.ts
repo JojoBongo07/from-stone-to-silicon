@@ -41,7 +41,9 @@ function kernStoff(farben: THREE.Color[], lage: { value: number }): THREE.MeshSt
   const u = { uF: { value: farben }, uLage: lage };
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOrt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOrt = position;');
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vOrt;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvOrt = position;');
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
@@ -96,7 +98,16 @@ export class Welt implements Programm {
   private lage = { value: 0 };
   private i = -1;
   private ziel = 0;
-  private lauf: { t: number; von: Zustand; himmelVon: Himmel; neu: Szene | null; getauscht: boolean; hoch: number; geladen: boolean; uhr: number } | null = null;
+  private lauf: {
+    t: number;
+    von: Zustand;
+    himmelVon: Himmel;
+    neu: Szene | null;
+    getauscht: boolean;
+    hoch: number;
+    geladen: boolean;
+    uhr: number;
+  } | null = null;
   private z: Zustand = { azimut: 0, hoehe: 0.3, abstand: 28, ziel: new THREE.Vector3() };
   private soll: Zustand = { azimut: 0, hoehe: 0.3, abstand: 28, ziel: new THREE.Vector3() };
   private dreh = { a: 0, h: 0, na: 0, nh: 0, zoom: 1 };
@@ -109,11 +120,17 @@ export class Welt implements Programm {
   constructor(u: Umfeld) {
     this.u = u;
     u.renderer.toneMapping = THREE.NeutralToneMapping;
-    this.himmel = new THREE.Mesh(new THREE.SphereGeometry(420, 40, 24), himmelStoff({ zenit: '#1b2025', horizont: '#1b2025', boden: '#1b2025' }, 0.34));
+    this.himmel = new THREE.Mesh(
+      new THREE.SphereGeometry(420, 40, 24),
+      himmelStoff({ zenit: '#1b2025', horizont: '#1b2025', boden: '#1b2025' }, 0.34),
+    );
     this.himmel.frustumCulled = false;
     this.himmel.renderOrder = -10;
     const farben = epochen().map((e) => new THREE.Color(epochenfarbe(e.id).roh));
-    const saeule = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 60, 160, 1, true), kernStoff(farben, this.lage));
+    const saeule = new THREE.Mesh(
+      new THREE.CylinderGeometry(R, R, 60, 160, 1, true),
+      kernStoff(farben, this.lage),
+    );
     (saeule.geometry as THREE.BufferGeometry).translate(0, -SOCKEL - 30, 0);
     saeule.receiveShadow = true;
     const s = this.sonne;
@@ -183,7 +200,8 @@ export class Welt implements Programm {
 
   /** Übersetzt die Grafikprogramme des nächsten Schauplatzes, während der jetzige noch zu sehen ist */
   private waermeVor(neu: Szene, id: EpochId): Promise<void> {
-    const alt = this.jetzt?.gruppe, licht = this.szene.environment;
+    const alt = this.jetzt?.gruppe,
+      licht = this.szene.environment;
     // Kurz an seinen späteren Platz stellen: Zahl der Lichter und Umgebung bestimmen das Programm mit
     if (alt) this.halter.remove(alt);
     this.halter.add(neu.gruppe);
@@ -221,14 +239,17 @@ export class Welt implements Programm {
     // Im freien Ausschnitt soll die ganze Scheibe Platz haben
     const frei = Math.max(0.35, (b - rechts) / Math.max(1, h - unten));
     this.weit = frei < 1.25 ? Math.min(1.95, (1.25 / frei) ** 0.85) : 1;
-    const v = ((h - unten) / h);
+    const v = (h - unten) / h;
     this.weit /= Math.max(0.55, v);
     this.kamera.updateProjectionMatrix();
   }
   private weit = 1;
 
   private himmelJetzt(): Himmel {
-    const u = this.himmel.material.uniforms as Record<string, { value: THREE.Color & THREE.Vector3 & number }>;
+    const u = this.himmel.material.uniforms as Record<
+      string,
+      { value: THREE.Color & THREE.Vector3 & number }
+    >;
     return {
       zenit: `#${(u.zenit!.value as THREE.Color).getHexString()}`,
       horizont: `#${(u.horizont!.value as THREE.Color).getHexString()}`,
@@ -247,7 +268,10 @@ export class Welt implements Programm {
     f('horizont');
     f('boden');
     f('sonne');
-    (u.richtung!.value as THREE.Vector3).set(...(a.richtung ?? [0, 1, 0])).lerp(new THREE.Vector3(...(b.richtung ?? [0, 1, 0])), t).normalize();
+    (u.richtung!.value as THREE.Vector3)
+      .set(...(a.richtung ?? [0, 1, 0]))
+      .lerp(new THREE.Vector3(...(b.richtung ?? [0, 1, 0])), t)
+      .normalize();
     u.staerke!.value = (a.staerke ?? 0) * (1 - t) + (b.staerke ?? 0) * t;
     const n = this.szene.fog as THREE.Fog;
     n.color.copy(u.horizont!.value as THREE.Color).lerp(u.boden!.value as THREE.Color, 0.6);
@@ -269,14 +293,22 @@ export class Welt implements Programm {
     const id = epochen()[this.ziel]!.id;
     this.szene.environment = himmelLicht(this.u.renderer, id, s.himmel);
     this.sonne.color.set(s.sonne.farbe);
-    this.sonne.position.set(...s.sonne.richtung).normalize().multiplyScalar(42);
+    this.sonne.position
+      .set(...s.sonne.richtung)
+      .normalize()
+      .multiplyScalar(42);
     const n = this.szene.fog as THREE.Fog;
     n.near = 34;
     n.far = 34 + 150 / (s.nebel ?? 1);
     this.i = this.ziel;
     this.dreh.na = this.dreh.nh = 0;
     this.dreh.zoom = 1;
-    this.soll = { azimut: s.kamera.azimut, hoehe: s.kamera.hoehe, abstand: s.kamera.abstand, ziel: new THREE.Vector3(...s.kamera.ziel).multiplyScalar(s.mass).add(new THREE.Vector3(0, -1, 0)) };
+    this.soll = {
+      azimut: s.kamera.azimut,
+      hoehe: s.kamera.hoehe,
+      abstand: s.kamera.abstand,
+      ziel: new THREE.Vector3(...s.kamera.ziel).multiplyScalar(s.mass).add(new THREE.Vector3(0, -1, 0)),
+    };
   }
 
   takt(dt: number, t: number): boolean {
@@ -289,7 +321,8 @@ export class Welt implements Programm {
     }
     this.zeit = t;
     uZeit.value = t;
-    const d = this.dreh, k = 1 - Math.exp(-dt * 7);
+    const d = this.dreh,
+      k = 1 - Math.exp(-dt * 7);
     d.a += (d.na - d.a) * k;
     d.h += (d.nh - d.h) * k;
     let an = 1;
@@ -308,10 +341,18 @@ export class Welt implements Programm {
           this.onAnkunft?.(this.i);
         } else l.t = halt;
       }
-      const ab = sanft(klemme(l.t / 0.42, 0, 1)), auf = sanft(klemme((l.t - 0.54) / 0.46, 0, 1));
-      an = l.getauscht ? sanft(klemme((l.t - 0.56) / 0.34, 0, 1)) : 1 - sanft(klemme((l.t - 0.08) / 0.3, 0, 1));
+      const ab = sanft(klemme(l.t / 0.42, 0, 1)),
+        auf = sanft(klemme((l.t - 0.54) / 0.46, 0, 1));
+      an = l.getauscht
+        ? sanft(klemme((l.t - 0.56) / 0.34, 0, 1))
+        : 1 - sanft(klemme((l.t - 0.08) / 0.3, 0, 1));
       // Tauchpunkt: knapp unter dem Scheibenrand, Blick auf die Schichten
-      const tief: Zustand = { azimut: l.getauscht ? this.soll.azimut - 0.5 * l.hoch : l.von.azimut + 0.5 * l.hoch, hoehe: -0.07, abstand: 25, ziel: new THREE.Vector3(0, -5.2, 0) };
+      const tief: Zustand = {
+        azimut: l.getauscht ? this.soll.azimut - 0.5 * l.hoch : l.von.azimut + 0.5 * l.hoch,
+        hoehe: -0.07,
+        abstand: 25,
+        ziel: new THREE.Vector3(0, -5.2, 0),
+      };
       const misch = (a: Zustand, b: Zustand, s: number): void => {
         this.z.azimut = a.azimut + (b.azimut - a.azimut) * s;
         this.z.hoehe = a.hoehe + (b.hoehe - a.hoehe) * s;
@@ -321,8 +362,13 @@ export class Welt implements Programm {
       if (l.getauscht) misch(tief, this.soll, auf);
       else misch(l.von, tief, ab);
       const weg = sanft(klemme((l.t - 0.2) / 0.6, 0, 1));
-      this.lage.value = l.getauscht || this.i >= 0 ? this.lageVon + (this.ziel - this.lageVon) * weg : this.ziel;
-      this.setzeHimmel(l.himmelVon, l.getauscht && this.jetzt ? this.jetzt.himmel : (l.neu?.himmel ?? l.himmelVon), sanft(klemme((l.t - 0.25) / 0.6, 0, 1)));
+      this.lage.value =
+        l.getauscht || this.i >= 0 ? this.lageVon + (this.ziel - this.lageVon) * weg : this.ziel;
+      this.setzeHimmel(
+        l.himmelVon,
+        l.getauscht && this.jetzt ? this.jetzt.himmel : (l.neu?.himmel ?? l.himmelVon),
+        sanft(klemme((l.t - 0.25) / 0.6, 0, 1)),
+      );
       if (l.t >= 1) {
         this.lauf = null;
         this.lageVon = this.ziel;
@@ -346,9 +392,13 @@ export class Welt implements Programm {
       s.takt?.(dt, t);
     }
     const wiegen = this.u.ruhig ? 0 : Math.sin(t * 0.09) * 0.07;
-    const az = this.z.azimut + d.a + wiegen, ho = klemme(this.z.hoehe + d.h, -0.09, 1.25);
+    const az = this.z.azimut + d.a + wiegen,
+      ho = klemme(this.z.hoehe + d.h, -0.09, 1.25);
     const ab = this.z.abstand * this.weit * d.zoom * 1.22;
-    this.kamera.position.set(Math.sin(az) * Math.cos(ho), Math.sin(ho), Math.cos(az) * Math.cos(ho)).multiplyScalar(ab).add(this.z.ziel);
+    this.kamera.position
+      .set(Math.sin(az) * Math.cos(ho), Math.sin(ho), Math.cos(az) * Math.cos(ho))
+      .multiplyScalar(ab)
+      .add(this.z.ziel);
     this.kamera.lookAt(this.z.ziel);
     this.himmel.position.copy(this.kamera.position);
     this.melde();
@@ -366,7 +416,9 @@ export class Welt implements Programm {
     this.nachBild((tech) => {
       const p = s?.punkte[tech];
       if (!p) return null;
-      v.set(...p).multiplyScalar(s.mass).project(this.kamera);
+      v.set(...p)
+        .multiplyScalar(s.mass)
+        .project(this.kamera);
       return { x: ((v.x + 1) / 2) * this.b, y: ((1 - v.y) / 2) * this.h, da: da && v.z < 1 };
     });
   }

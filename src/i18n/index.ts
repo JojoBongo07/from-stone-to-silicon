@@ -33,7 +33,10 @@ export const T = (): Texte => SPRACHEN[kuerzel]!.texte;
 export const useT = (): Texte => useSyncExternalStore(subscribe, T);
 
 /** Texte eines Bereichs: `const txt = mehrsprachig({ de: {…} })`, im Bauteil `const t = txt.use()`. */
-export function mehrsprachig<X>(varianten: { de: X } & Partial<Record<string, X>>): { get: () => X; use: () => X } {
+export function mehrsprachig<X>(varianten: { de: X } & Partial<Record<string, X>>): {
+  get: () => X;
+  use: () => X;
+} {
   const get = (): X => (varianten as Record<string, X | undefined>)[kuerzel] ?? varianten.de;
   return { get, use: () => useSyncExternalStore(subscribe, get) };
 }

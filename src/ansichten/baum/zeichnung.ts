@@ -27,7 +27,11 @@ export interface Hervorhebung {
   gelesen: Readonly<Record<string, number>>;
 }
 
-const FLINT = '#1b2025', KREIDE = '#e4e8e5', LEISE = '#a9b4b1', LINIE = '#39424a', BRUCH = '#2a3138';
+const FLINT = '#1b2025',
+  KREIDE = '#e4e8e5',
+  LEISE = '#a9b4b1',
+  LINIE = '#39424a',
+  BRUCH = '#2a3138';
 const SCHRIFT = "'Geologica Variable', 'Segoe UI', system-ui, sans-serif";
 const BAHNSCHRIFT = `460 11.5px ${SCHRIFT}`;
 export const K_MIN = 0.04;
@@ -96,7 +100,8 @@ export class Baumbild {
   begrenze(s: Sicht): Sicht {
     const k = Math.min(K_MAX, Math.max(K_MIN, s.k));
     const { breite, hoehe } = this.a;
-    const lx = this.b / k, ly = (this.h - RAND_OBEN) / k;
+    const lx = this.b / k,
+      ly = (this.h - RAND_OBEN) / k;
     const luft = 0.42;
     return {
       k,
@@ -113,7 +118,8 @@ export class Baumbild {
   zoome(f: number, mx = this.b / 2, my = this.h / 2): void {
     const { x, y, k } = this.sicht;
     const n = Math.min(K_MAX, Math.max(K_MIN, k * f));
-    const wx = x + mx / k, wy = y + (my - RAND_OBEN) / k;
+    const wx = x + mx / k,
+      wy = y + (my - RAND_OBEN) / k;
     this.setzeSicht({ k: n, x: wx - mx / n, y: wy - (my - RAND_OBEN) / n });
   }
   welt(mx: number, my: number): [number, number] {
@@ -121,7 +127,10 @@ export class Baumbild {
   }
   /** Sicht, die eine Menge von Knoten einrahmt; `rechts`/`unten` ist von der Tafel verdeckt */
   rahmen(ids: Iterable<string> | null, rechts = 0, unten = 0, kMax = 0.95, oben = 60, links = 0): Sicht {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    let x0 = Infinity,
+      y0 = Infinity,
+      x1 = -Infinity,
+      y1 = -Infinity;
     for (const n of ids ? [...ids].map((i) => this.a.nach.get(i)) : this.a.knoten) {
       if (!n) continue;
       x0 = Math.min(x0, n.x);
@@ -131,7 +140,8 @@ export class Baumbild {
     }
     if (x0 > x1) return this.sicht;
     // `oben`: Platz unter der Werkzeugleiste
-    const w = Math.max(80, this.b - rechts - links), h = Math.max(80, this.h - RAND_OBEN - unten - oben);
+    const w = Math.max(80, this.b - rechts - links),
+      h = Math.max(80, this.h - RAND_OBEN - unten - oben);
     const k = Math.min(kMax, Math.max(K_MIN, Math.min(w / (x1 - x0 + 90), h / (y1 - y0 + 70))));
     return { k, x: (x0 + x1) / 2 - (links + w / 2) / k, y: (y0 + y1) / 2 - (oben + h / 2) / k };
   }
@@ -144,7 +154,9 @@ export class Baumbild {
     const z = this.begrenze(nach);
     if (ruhig) return this.setzeSicht(z);
     const s = this.sicht;
-    const weit = Math.hypot((z.x - s.x) * Math.min(z.k, s.k), (z.y - s.y) * Math.min(z.k, s.k)) / this.b + Math.abs(Math.log(z.k / s.k));
+    const weit =
+      Math.hypot((z.x - s.x) * Math.min(z.k, s.k), (z.y - s.y) * Math.min(z.k, s.k)) / this.b +
+      Math.abs(Math.log(z.k / s.k));
     if (weit < 0.004) return this.setzeSicht(z);
     this.flug = { von: { ...s }, nach: z, t: 0, dauer: Math.min(1.1, 0.35 + weit * 0.28) };
     this.anstoss();
@@ -154,9 +166,11 @@ export class Baumbild {
   knotenBei(mx: number, my: number): string | null {
     const [wx, wy] = this.welt(mx, my);
     const luft = Math.max(0, 5 / this.sicht.k - 3);
-    let best: string | null = null, abst = Infinity;
+    let best: string | null = null,
+      abst = Infinity;
     for (const n of this.a.knoten) {
-      const dx = Math.max(n.x - wx, 0, wx - n.x - KB), dy = Math.max(n.y - wy, 0, wy - n.y - KH);
+      const dx = Math.max(n.x - wx, 0, wx - n.x - KB),
+        dy = Math.max(n.y - wy, 0, wy - n.y - KH);
       const d = Math.hypot(dx, dy);
       if (d <= luft && d < abst && this.stark(n.id)) {
         best = n.id;
@@ -167,7 +181,8 @@ export class Baumbild {
   }
   kanteBei(mx: number, my: number): Edge | null {
     const [wx, wy] = this.welt(mx, my);
-    let best: Edge | null = null, abst = 9 / this.sicht.k;
+    let best: Edge | null = null,
+      abst = 9 / this.sicht.k;
     for (const { e, c } of this.kanten) {
       if (!this.kanteSichtbar(e)) continue;
       if (wx < Math.min(c[0], c[6]) - 60 || wx > Math.max(c[0], c[6]) + 60) continue;
@@ -215,9 +230,17 @@ export class Baumbild {
       const s = f.t < 0.5 ? 4 * f.t ** 3 : 1 - (-2 * f.t + 2) ** 3 / 2;
       const k = Math.exp(Math.log(f.von.k) + (Math.log(f.nach.k) - Math.log(f.von.k)) * s);
       // Mitte führen, damit Zoom und Weg zusammenpassen
-      const m = (q: Sicht): [number, number] => [q.x + this.b / 2 / q.k, q.y + (this.h - RAND_OBEN) / 2 / q.k];
-      const [ax, ay] = m(f.von), [bx, by] = m(f.nach);
-      this.sicht = { k, x: ax + (bx - ax) * s - this.b / 2 / k, y: ay + (by - ay) * s - (this.h - RAND_OBEN) / 2 / k };
+      const m = (q: Sicht): [number, number] => [
+        q.x + this.b / 2 / q.k,
+        q.y + (this.h - RAND_OBEN) / 2 / q.k,
+      ];
+      const [ax, ay] = m(f.von),
+        [bx, by] = m(f.nach);
+      this.sicht = {
+        k,
+        x: ax + (bx - ax) * s - this.b / 2 / k,
+        y: ay + (by - ay) * s - (this.h - RAND_OBEN) / 2 / k,
+      };
       if (f.t >= 1) this.flug = null;
       else {
         this.zuletzt = jetzt;
@@ -246,10 +269,12 @@ export class Baumbild {
     c.fillStyle = FLINT;
     c.fillRect(0, 0, this.b, this.h);
 
-    const vx1 = sx + this.b / k, vy1 = sy + (this.h - RAND_OBEN) / k;
+    const vx1 = sx + this.b / k,
+      vy1 = sy + (this.h - RAND_OBEN) / k;
     // Epochen als kaum getönte Schichten
     for (const [i, e] of this.a.epochen.entries()) {
-      const x0 = (e.x0 - sx) * k, x1 = (e.x1 - sx) * k;
+      const x0 = (e.x0 - sx) * k,
+        x1 = (e.x1 - sx) * k;
       if (x1 < 0 || x0 > this.b) continue;
       if (i % 2) {
         c.fillStyle = '#1f252a';
@@ -301,7 +326,10 @@ export class Baumbild {
       if (!this.kanteSichtbar(e)) continue;
       const am = fokus === e.a || fokus === e.b || e === this.schwebtKante;
       if (dicht && !am && e.typ !== 'technisch') continue;
-      const lx = Math.min(q[0], q[6]) - 30, hx = Math.max(q[0], q[6]) + 30, ly = Math.min(q[1], q[7]) - 20, hy = Math.max(q[1], q[7]) + 20;
+      const lx = Math.min(q[0], q[6]) - 30,
+        hx = Math.max(q[0], q[6]) + 30,
+        ly = Math.min(q[1], q[7]) - 20,
+        hy = Math.max(q[1], q[7]) + 20;
       if (hx < x0 || lx > x1 || hy < y0 || ly > y1) continue;
       const ep = this.techs.get(e.a)!.epoche;
       const key = `${ep}|${e.typ}|${am}`;
@@ -317,7 +345,8 @@ export class Baumbild {
         if (g.stark !== stark) continue;
         c.strokeStyle = g.f;
         c.globalAlpha = stark ? 1 : fokus && !eng ? 0.16 : eng ? 0.75 : 0.42;
-        const dick = (stark ? 1.6 : 1) * (g.typ === 'technisch' ? 2.2 : 1.1) * Math.max(0.55 * w, Math.min(1, w));
+        const dick =
+          (stark ? 1.6 : 1) * (g.typ === 'technisch' ? 2.2 : 1.1) * Math.max(0.55 * w, Math.min(1, w));
         c.lineWidth = dick;
         c.setLineDash(g.typ === 'plausibel' ? [dick * 1.2, dick * 3.4] : []);
         c.lineCap = g.typ === 'plausibel' ? 'round' : 'butt';
@@ -342,7 +371,8 @@ export class Baumbild {
     c.lineWidth = Math.max(2.4, 1.8 / k);
     c.beginPath();
     for (let i = 1; i < pfad.length; i++) {
-      const a = this.a.nach.get(pfad[i - 1]!), b = this.a.nach.get(pfad[i]!);
+      const a = this.a.nach.get(pfad[i - 1]!),
+        b = this.a.nach.get(pfad[i]!);
       if (!a || !b) continue;
       const q = kurve(a, b);
       c.moveTo(q[0], q[1]);
@@ -369,7 +399,8 @@ export class Baumbild {
       const t = this.techs.get(n.id)!;
       const an = n.id === this.hell.aktiv || n.id === this.schwebt;
       const g = n.gewicht === 3 ? 1 : n.gewicht === 2 ? 0.72 : 0.5;
-      const h = Math.max(KH * g, 3 / k), b = KB;
+      const h = Math.max(KH * g, 3 / k),
+        b = KB;
       c.globalAlpha = this.stark(n.id) ? 1 : 0.13;
       c.fillStyle = an ? '#ffffff' : epochenfarbe(t.epoche).flint;
       this.zelle(n.x, n.y + (KH - h) / 2, b, h, Math.min(h, b) * 0.32);
@@ -390,7 +421,10 @@ export class Baumbild {
       return [0, y - 9, c.measureText(kategorieName(b.kategorie)).width + 18, y + 9];
     });
     c.font = `560 12px ${SCHRIFT}`;
-    const wichtig = (n: Knoten): number => (n.id === this.hell.aktiv || n.id === this.schwebt ? 100 : 0) + (this.hell.menge && this.stark(n.id) ? 10 : 0) + n.gewicht;
+    const wichtig = (n: Knoten): number =>
+      (n.id === this.hell.aktiv || n.id === this.schwebt ? 100 : 0) +
+      (this.hell.menge && this.stark(n.id) ? 10 : 0) +
+      n.gewicht;
     const kandidaten = l.filter((n) => this.stark(n.id)).sort((a, b) => wichtig(b) - wichtig(a));
     const max = Math.round((this.b * this.h) / 9000);
     let zahl = 0;
@@ -399,7 +433,8 @@ export class Baumbild {
       const name = this.techs.get(n.id)!.name;
       const w = c.measureText(name).width + 8;
       // Am rechten Rand rückt der Name nach links, statt abgeschnitten zu werden
-      const nx = (n.x - sx) * k, y = (n.y + KH / 2 - sy) * k + RAND_OBEN + Math.max(11, KH * k * 0.5 + 8);
+      const nx = (n.x - sx) * k,
+        y = (n.y + KH / 2 - sy) * k + RAND_OBEN + Math.max(11, KH * k * 0.5 + 8);
       const x = Math.max(4, Math.min(nx, this.b - w - 2));
       if (y > this.h - 8 || nx > this.b - 4 || nx + KB * k < 4) continue;
       const r: [number, number, number, number] = [x - 3, y - 8, x + w, y + 8];
@@ -419,7 +454,8 @@ export class Baumbild {
     const c = this.c;
     const t = this.techs.get(n.id)!;
     const f = epochenfarbe(t.epoche);
-    const aktiv = n.id === this.hell.aktiv, schwebt = n.id === this.schwebt;
+    const aktiv = n.id === this.hell.aktiv,
+      schwebt = n.id === this.schwebt;
     const { x, y } = n;
     c.globalAlpha = this.stark(n.id) ? 1 : 0.14;
     c.fillStyle = aktiv ? KREIDE : schwebt ? '#3b444c' : BRUCH;
@@ -491,7 +527,11 @@ export class Baumbild {
     let z = '';
     // Weiche Trennstellen (U+00AD) zeigen nur dann einen Strich, wenn dort umbrochen wird
     for (const w of text.split(/(?<=[ \-\u00AD])/)) {
-      if (z && c.measureText((z + w).trimEnd().replaceAll('\u00AD', '') + (w.endsWith('\u00AD') ? '-' : '')).width > breite) {
+      if (
+        z &&
+        c.measureText((z + w).trimEnd().replaceAll('\u00AD', '') + (w.endsWith('\u00AD') ? '-' : '')).width >
+          breite
+      ) {
         l.push(z.endsWith('\u00AD') ? z.slice(0, -1) + '-' : z.trimEnd());
         z = w;
       } else z = z.endsWith('\u00AD') ? z.slice(0, -1) + w : z + w;
@@ -514,12 +554,14 @@ export class Baumbild {
     c.fillRect(0, 0, this.b, RAND_OBEN);
     c.textBaseline = 'alphabetic';
     for (const e of this.a.epochen) {
-      const x0 = (e.x0 - sx) * k, x1 = (e.x1 - sx) * k;
+      const x0 = (e.x0 - sx) * k,
+        x1 = (e.x1 - sx) * k;
       if (x1 < 0 || x0 > this.b) continue;
       const ep = epoche(e.epoche);
       c.fillStyle = epochenfarbe(e.epoche).flint;
       c.fillRect(x0, RAND_OBEN - 6, x1 - x0 - Math.min(2, (x1 - x0) * 0.1), 6);
-      const l = Math.max(x0, 0) + (x1 - x0 < 110 ? 4 : 8), platz = Math.min(x1, this.b) - l - 3;
+      const l = Math.max(x0, 0) + (x1 - x0 < 110 ? 4 : 8),
+        platz = Math.min(x1, this.b) - l - 3;
       if (platz < 26) continue;
       c.save();
       c.beginPath();
@@ -542,9 +584,11 @@ export class Baumbild {
 
   /** Höhe des Bahnnamens: oben in der Bahn, aber nie unter der Werkzeugleiste. `null`, wenn kein Platz ist */
   private bahnnameY(oben: number, hoch: number, sy: number, k: number): number | null {
-    const y0 = (oben - sy) * k + RAND_OBEN, y1 = y0 + hoch * k;
+    const y0 = (oben - sy) * k + RAND_OBEN,
+      y1 = y0 + hoch * k;
     if (y1 < RAND_OBEN + 12 || y0 > this.h || hoch * k < 15) return null;
-    const y = Math.max(y0, RAND_OBEN) + 11, frei = this.leisteUnten + 13;
+    const y = Math.max(y0, RAND_OBEN) + 11,
+      frei = this.leisteUnten + 13;
     return y >= frei ? y : y1 > frei + 9 ? frei : null;
   }
   private maleBahnnamen(sy: number, k: number): void {

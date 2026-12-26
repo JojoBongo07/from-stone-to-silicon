@@ -55,7 +55,15 @@ export default function Baum() {
   const zettel = useRef<HTMLDivElement>(null);
   const bild = useRef<Baumbild | null>(null);
   const g = graph();
-  const lage = useMemo(() => ordne(alleTech(), g.edges, epochen().map((e) => e.id)), [g]);
+  const lage = useMemo(
+    () =>
+      ordne(
+        alleTech(),
+        g.edges,
+        epochen().map((e) => e.id),
+      ),
+    [g],
+  );
 
   const pfad: Path | null = pfadId ? (extra?.pfade.find((p) => p.id === pfadId) ?? null) : null;
   const weg = useMemo(() => (von && bis ? g.connect(von, bis) : null), [g, von, bis]);
@@ -73,7 +81,12 @@ export default function Baum() {
       const ids = pfad.schritte.map((x) => x.tech).filter((x) => tech(x));
       return { menge: new Set(ids), kanten: null, pfad: ids };
     }
-    if (weg) return { menge: new Set([weg.schritte[0]!.von, ...weg.schritte.map((x) => x.nach)]), kanten: new Set(weg.schritte.map((x) => x.kante)), pfad: null };
+    if (weg)
+      return {
+        menge: new Set([weg.schritte[0]!.von, ...weg.schritte.map((x) => x.nach)]),
+        kanten: new Set(weg.schritte.map((x) => x.kante)),
+        pfad: null,
+      };
     let menge: Set<string> | null = istLeer(filter) ? null : new Set(filtere(filter).map((x) => x.id));
     if (aktiv && zug) {
       const linie = new Set([aktiv, ...(zug === 'vor' ? g.ancestors(aktiv) : g.descendants(aktiv)).keys()]);
@@ -91,7 +104,8 @@ export default function Baum() {
     },
     [filter],
   );
-  const setzeFilter = (f: Filter): void => navigate(href('baum', aktiv ?? undefined, filterParams(f)), { replace: true });
+  const setzeFilter = (f: Filter): void =>
+    navigate(href('baum', aktiv ?? undefined, filterParams(f)), { replace: true });
 
   /* ---- Platz, den Tafeln verdecken ---- */
   const offen = !!(aktiv || pfadId || wegAn || tafel);
@@ -105,7 +119,8 @@ export default function Baum() {
     bild.current = b;
     b.setze(lage, alleTech(), g.edges);
     // Das Element festhalten: Beim Verlassen der Ansicht kann der Beobachter noch einmal melden
-    const h = halter.current!, l = leiste.current!;
+    const h = halter.current!,
+      l = leiste.current!;
     const mass = (): void => {
       const r = h.getBoundingClientRect();
       b.leisteUnten = l.getBoundingClientRect().bottom - r.top;
@@ -114,10 +129,10 @@ export default function Baum() {
     mass();
     // Anfang: hochkant füllt der Baum die Höhe unter der Werkzeugleiste, quer die ganze Breite
     if (b.b < 700) {
-      const oben = 58, k = (b.h - RAND_OBEN - oben) / lage.hoehe;
+      const oben = 58,
+        k = (b.h - RAND_OBEN - oben) / lage.hoehe;
       b.setzeSicht({ k, x: -(BAHNNAME - 24) / k, y: -oben / k });
-    }
-    else b.zeigeAlles(0, 0, true);
+    } else b.zeigeAlles(0, 0, true);
     const ro = new ResizeObserver(mass);
     ro.observe(h);
     ro.observe(l);
@@ -137,20 +152,37 @@ export default function Baum() {
     if (aktiv && !zug) {
       const p = b.bildschirm(aktiv)!;
       const naheSicht = b.sicht.k >= 0.6;
-      const frei = p.x > 30 && p.y > RAND_OBEN + 20 && p.x + p.b < b.b - seite - 30 && p.y + p.h < b.h - unten - 30;
+      const frei =
+        p.x > 30 && p.y > RAND_OBEN + 20 && p.x + p.b < b.b - seite - 30 && p.y + p.h < b.h - unten - 30;
       if (!frei || !naheSicht) {
         const n = b.sicht.k >= 0.6 ? b.sicht.k : 0.85;
         const k = lage.nach.get(aktiv)!;
-        b.fliege({ k: n, x: k.x + 98 - (b.b - seite) / 2 / n, y: k.y + 27 - (b.h - RAND_OBEN - unten) / 2 / n }, sofort);
+        b.fliege(
+          { k: n, x: k.x + 98 - (b.b - seite) / 2 / n, y: k.y + 27 - (b.h - RAND_OBEN - unten) / 2 / n },
+          sofort,
+        );
       }
     } else if (auswahl.menge && (zug || pfad || weg)) b.fliege(b.rahmen(auswahl.menge, seite, unten), sofort);
     else if (b.ganz) b.zeigeAlles(seite, unten, sofort);
     else if (auswahl.menge?.size) {
       // Gefilterte Einträge außerhalb des Bildes: zum ersten schwenken, ohne den Maßstab zu ändern
-      const orte = [...auswahl.menge].map((id) => b.bildschirm(id)!), k = b.sicht.k;
-      if (!orte.some((p) => p.x > BAHNNAME && p.x + p.b < b.b - seite && p.y > RAND_OBEN && p.y + p.h < b.h - unten)) {
-        const p = orte.reduce((a, q) => (q.x < a.x ? q : a)), frei = b.h - RAND_OBEN - unten;
-        b.fliege({ k, x: b.sicht.x + (p.x - Math.max(BAHNNAME + 12, (b.b - seite) * 0.42)) / k, y: lage.hoehe * k <= frei + 1 ? b.sicht.y : b.sicht.y + (p.y - RAND_OBEN - frei / 2) / k }, sofort);
+      const orte = [...auswahl.menge].map((id) => b.bildschirm(id)!),
+        k = b.sicht.k;
+      if (
+        !orte.some(
+          (p) => p.x > BAHNNAME && p.x + p.b < b.b - seite && p.y > RAND_OBEN && p.y + p.h < b.h - unten,
+        )
+      ) {
+        const p = orte.reduce((a, q) => (q.x < a.x ? q : a)),
+          frei = b.h - RAND_OBEN - unten;
+        b.fliege(
+          {
+            k,
+            x: b.sicht.x + (p.x - Math.max(BAHNNAME + 12, (b.b - seite) * 0.42)) / k,
+            y: lage.hoehe * k <= frei + 1 ? b.sicht.y : b.sicht.y + (p.y - RAND_OBEN - frei / 2) / k,
+          },
+          sofort,
+        );
       }
     }
     erst.current = false;
@@ -160,10 +192,12 @@ export default function Baum() {
 
   // Übersicht: alle Knoten als Punkte und der Rahmen der Sicht
   useEffect(() => {
-    const b = bild.current, c = uebersicht.current;
+    const b = bild.current,
+      c = uebersicht.current;
     if (!b || !c) return;
     const x = c.getContext('2d')!;
-    const mx = c.width / lage.breite, my = c.height / lage.hoehe;
+    const mx = c.width / lage.breite,
+      my = c.height / lage.hoehe;
     const grund = document.createElement('canvas');
     grund.width = c.width;
     grund.height = c.height;
@@ -180,13 +214,22 @@ export default function Baum() {
       x.drawImage(grund, 0, 0);
       x.strokeStyle = '#ffffff';
       x.lineWidth = 2;
-      const w = b.b / b.sicht.k, h = (b.h - RAND_OBEN) / b.sicht.k, luft = 100;
+      const w = b.b / b.sicht.k,
+        h = (b.h - RAND_OBEN) / b.sicht.k,
+        luft = 100;
       x.strokeRect(b.sicht.x * mx, b.sicht.y * my, w * mx, h * my);
       // Steht der ganze Baum im Bild, sagt die kleine Karte nichts Neues und verdeckt nur Namen
-      c.toggleAttribute('data-ganz', b.sicht.x < luft && b.sicht.y < luft && b.sicht.x + w > lage.breite - luft && b.sicht.y + h > lage.hoehe - luft);
+      c.toggleAttribute(
+        'data-ganz',
+        b.sicht.x < luft &&
+          b.sicht.y < luft &&
+          b.sicht.x + w > lage.breite - luft &&
+          b.sicht.y + h > lage.hoehe - luft,
+      );
       if (zettel.current && kanteRef.current) {
         const p = b.kantenmitte(kanteRef.current);
-        if (p) zettel.current.style.translate = `${Math.max(12, Math.min(b.b - 320, p[0] - 150))}px ${Math.max(RAND_OBEN + 8, Math.min(b.h - 160, p[1] + 14))}px`;
+        if (p)
+          zettel.current.style.translate = `${Math.max(12, Math.min(b.b - 320, p[0] - 150))}px ${Math.max(RAND_OBEN + 8, Math.min(b.h - 160, p[1] + 14))}px`;
       }
     };
     b.nachBild = male;
@@ -213,7 +256,8 @@ export default function Baum() {
     const b = bild.current;
     if (!b) return;
     const s1 = b.sicht;
-    const schieb = (dx: number, dy: number): void => b.setzeSicht({ ...s1, x: s1.x + (dx * b.b) / 6 / s1.k, y: s1.y + (dy * b.h) / 6 / s1.k });
+    const schieb = (dx: number, dy: number): void =>
+      b.setzeSicht({ ...s1, x: s1.x + (dx * b.b) / 6 / s1.k, y: s1.y + (dy * b.h) / 6 / s1.k });
     const richtung = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (richtung) {
       e.preventDefault();
@@ -231,17 +275,24 @@ export default function Baum() {
   /** links: jüngste Voraussetzung, rechts: nächste Folge, auf/ab: Nachbar in der Bahn */
   const nachbar = (id: string, k: string): string => {
     const zeit = (x: string): number => tech(x)!.jahr;
-    if (k === 'ArrowLeft') return [...g.incoming(id)].map((e) => e.a).sort((a, b) => zeit(b) - zeit(a))[0] ?? id;
-    if (k === 'ArrowRight') return [...g.outgoing(id)].map((e) => e.b).sort((a, b) => zeit(a) - zeit(b))[0] ?? id;
+    if (k === 'ArrowLeft')
+      return [...g.incoming(id)].map((e) => e.a).sort((a, b) => zeit(b) - zeit(a))[0] ?? id;
+    if (k === 'ArrowRight')
+      return [...g.outgoing(id)].map((e) => e.b).sort((a, b) => zeit(a) - zeit(b))[0] ?? id;
     const n = lage.nach.get(id)!;
     const l = lage.knoten.filter((q) => (k === 'ArrowUp' ? q.y < n.y : q.y > n.y));
-    return l.sort((a, b) => Math.hypot(a.x - n.x, (a.y - n.y) * 1.6) - Math.hypot(b.x - n.x, (b.y - n.y) * 1.6))[0]?.id ?? id;
+    return (
+      l.sort((a, b) => Math.hypot(a.x - n.x, (a.y - n.y) * 1.6) - Math.hypot(b.x - n.x, (b.y - n.y) * 1.6))[0]
+        ?.id ?? id
+    );
   };
 
   const zoom = (f: number) => (): void => {
     const b = bild.current!;
     const m = b.sicht;
-    const n = m.k * f, bx = (b.b - seite) / 2, by = (b.h - RAND_OBEN - unten) / 2;
+    const n = m.k * f,
+      bx = (b.b - seite) / 2,
+      by = (b.h - RAND_OBEN - unten) / 2;
     b.fliege({ k: n, x: m.x + bx / m.k - bx / n, y: m.y + by / m.k - by / n }, ruhig);
   };
   const oeffne = (x: Tafel): void => {
@@ -272,10 +323,21 @@ export default function Baum() {
           {t.tasten}
         </p>
         <p className="nur-vorlesen" role="status">
-          {aktiv && t.aktivAnsage(tech(aktiv)!.name, datierung(tech(aktiv)!), g.incoming(aktiv).length, g.outgoing(aktiv).length)}
+          {aktiv &&
+            t.aktivAnsage(
+              tech(aktiv)!.name,
+              datierung(tech(aktiv)!),
+              g.incoming(aktiv).length,
+              g.outgoing(aktiv).length,
+            )}
         </p>
         {kante && (
-          <div ref={zettel} className={cx('kreide', s.zettel)} role="dialog" aria-label={vt.beziehungen[kante.typ].name}>
+          <div
+            ref={zettel}
+            className={cx('kreide', s.zettel)}
+            role="dialog"
+            aria-label={vt.beziehungen[kante.typ].name}
+          >
             <p className={s.zettelKopf}>
               <button type="button" onClick={() => gehe(kante.a)}>
                 {tech(kante.a)!.name}
@@ -293,11 +355,29 @@ export default function Baum() {
       </div>
 
       <div ref={leiste} className={s.leiste}>
-        <TechWahl label={t.sucheLabel} platzhalter={t.suche} leeren onWahl={(id) => id && gehe(id)} className={s.suche} />
-        <Knopf klein icon="filter" aria-expanded={tafel === 'filter'} aria-label={t.filter} onClick={() => oeffne('filter')}>
+        <TechWahl
+          label={t.sucheLabel}
+          platzhalter={t.suche}
+          leeren
+          onWahl={(id) => id && gehe(id)}
+          className={s.suche}
+        />
+        <Knopf
+          klein
+          icon="filter"
+          aria-expanded={tafel === 'filter'}
+          aria-label={t.filter}
+          onClick={() => oeffne('filter')}
+        >
           <span>{t.filter}</span>
         </Knopf>
-        <Knopf klein icon="reise" aria-expanded={tafel === 'pfade' || !!pfadId} aria-label={t.pfade} onClick={() => oeffne('pfade')}>
+        <Knopf
+          klein
+          icon="reise"
+          aria-expanded={tafel === 'pfade' || !!pfadId}
+          aria-label={t.pfade}
+          onClick={() => oeffne('pfade')}
+        >
           <span>{t.pfade}</span>
         </Knopf>
         <Knopf klein icon="verbindung" aria-expanded={wegAn} aria-label={t.weg} onClick={() => oeffne('weg')}>
@@ -322,18 +402,32 @@ export default function Baum() {
             const b = bild.current!;
             const r = e.currentTarget.getBoundingClientRect();
             const setze = (x: number, y: number): void =>
-              b.setzeSicht({ ...b.sicht, x: ((x - r.left) / r.width) * lage.breite - b.b / 2 / b.sicht.k, y: ((y - r.top) / r.height) * lage.hoehe - b.h / 2 / b.sicht.k });
+              b.setzeSicht({
+                ...b.sicht,
+                x: ((x - r.left) / r.width) * lage.breite - b.b / 2 / b.sicht.k,
+                y: ((y - r.top) / r.height) * lage.hoehe - b.h / 2 / b.sicht.k,
+              });
             setze(e.clientX, e.clientY);
             e.currentTarget.setPointerCapture(e.pointerId);
             e.currentTarget.onpointermove = (m) => setze(m.clientX, m.clientY);
-            e.currentTarget.onpointerup = (m) => ((m.currentTarget as HTMLCanvasElement).onpointermove = null);
+            e.currentTarget.onpointerup = (m) =>
+              ((m.currentTarget as HTMLCanvasElement).onpointermove = null);
           }}
         />
         <div className={s.knoepfe}>
           <SymbolKnopf name="minus" label={t.ferner} onClick={zoom(1 / 1.6)} />
           <SymbolKnopf name="plus" label={t.naeher} onClick={zoom(1.6)} />
-          <SymbolKnopf name="einpassen" label={t.alles} onClick={() => bild.current!.zeigeAlles(seite, unten, ruhig)} />
-          <SymbolKnopf name="info" label={t.legende} aria-expanded={legende} onClick={() => setLegende(!legende)} />
+          <SymbolKnopf
+            name="einpassen"
+            label={t.alles}
+            onClick={() => bild.current!.zeigeAlles(seite, unten, ruhig)}
+          />
+          <SymbolKnopf
+            name="info"
+            label={t.legende}
+            aria-expanded={legende}
+            onClick={() => setLegende(!legende)}
+          />
         </div>
         {legende && (
           <dl className={cx('kreide', s.legende)}>
@@ -351,7 +445,13 @@ export default function Baum() {
 
       {tafel === 'filter' && !aktiv && !pfadId && !wegAn && (
         <Tafelrahmen titel={t.filter} onZu={() => setTafel(null)}>
-          <p role="status">{istLeer(filter) ? t.beschreibung(alleTech().length, g.edges.length) : zahlAuswahl ? t.treffer(zahlAuswahl) : t.keinTreffer}</p>
+          <p role="status">
+            {istLeer(filter)
+              ? t.beschreibung(alleTech().length, g.edges.length)
+              : zahlAuswahl
+                ? t.treffer(zahlAuswahl)
+                : t.keinTreffer}
+          </p>
           <Epochenwahl filter={filter} onFilter={setzeFilter} />
           <Kategorienwahl filter={filter} onFilter={setzeFilter} beschriftet />
           <div className={s.paar}>
@@ -383,14 +483,40 @@ export default function Baum() {
           </ul>
         </Tafelrahmen>
       )}
-      {pfad && <Pfadtafel pfad={pfad} aktiv={params.s} bild={bild} seite={seite} unten={unten} ruhig={ruhig} onZu={() => gehe(null)} />}
+      {pfad && (
+        <Pfadtafel
+          pfad={pfad}
+          aktiv={params.s}
+          bild={bild}
+          seite={seite}
+          unten={unten}
+          ruhig={ruhig}
+          onZu={() => gehe(null)}
+        />
+      )}
       {wegAn && (
         <Tafelrahmen titel={t.wegTitel} onZu={() => gehe(null)}>
           <p className="lese">{t.wegHinweis}</p>
           <div className={s.wegwahl}>
-            <TechWahl label={t.von} platzhalter={t.von} wert={von} onWahl={(x) => gehe(null, { von: x ?? '', bis: bis ?? '' }, true)} autoFocus={!von} />
-            <SymbolKnopf name="neustart" label={t.tauschen} disabled={!von || !bis} onClick={() => gehe(null, { von: bis!, bis: von! }, true)} />
-            <TechWahl label={t.bis} platzhalter={t.bis} wert={bis} onWahl={(x) => gehe(null, { von: von ?? '', bis: x ?? '' }, true)} />
+            <TechWahl
+              label={t.von}
+              platzhalter={t.von}
+              wert={von}
+              onWahl={(x) => gehe(null, { von: x ?? '', bis: bis ?? '' }, true)}
+              autoFocus={!von}
+            />
+            <SymbolKnopf
+              name="neustart"
+              label={t.tauschen}
+              disabled={!von || !bis}
+              onClick={() => gehe(null, { von: bis!, bis: von! }, true)}
+            />
+            <TechWahl
+              label={t.bis}
+              platzhalter={t.bis}
+              wert={bis}
+              onWahl={(x) => gehe(null, { von: von ?? '', bis: x ?? '' }, true)}
+            />
           </div>
           {!von && !bis && (
             <div className={s.beispiele}>
@@ -409,7 +535,9 @@ export default function Baum() {
           {von && bis && von !== bis && !weg && <p>{t.keinWeg}</p>}
           {weg && (
             <>
-              <p role="status">{weg.gerichtet ? t.wegGerichtet(weg.schritte.length) : t.wegGemischt(weg.schritte.length)}</p>
+              <p role="status">
+                {weg.gerichtet ? t.wegGerichtet(weg.schritte.length) : t.wegGemischt(weg.schritte.length)}
+              </p>
               <ol className={s.weg}>
                 <Wegpunkt id={weg.schritte[0]!.von} />
                 {weg.schritte.map((x) => (
@@ -421,13 +549,29 @@ export default function Baum() {
         </Tafelrahmen>
       )}
       {aktiv && !pfadId && !wegAn && (
-        <Knotentafel id={aktiv} zug={zug} onZug={(z) => gehe(aktiv, { zug: z ?? undefined }, true)} onZu={() => gehe(null)} onGehe={(x) => gehe(x)} />
+        <Knotentafel
+          id={aktiv}
+          zug={zug}
+          onZug={(z) => gehe(aktiv, { zug: z ?? undefined }, true)}
+          onZu={() => gehe(null)}
+          onGehe={(x) => gehe(x)}
+        />
       )}
     </div>
   );
 }
 
-function Tafelrahmen({ titel, onZu, children, kopf }: { titel: string; onZu: () => void; children: ReactNode; kopf?: ReactNode }) {
+function Tafelrahmen({
+  titel,
+  onZu,
+  children,
+  kopf,
+}: {
+  titel: string;
+  onZu: () => void;
+  children: ReactNode;
+  kopf?: ReactNode;
+}) {
   const t = txt.use();
   return (
     <section className={cx('kreide', s.tafel)} aria-label={titel}>
@@ -440,7 +584,19 @@ function Tafelrahmen({ titel, onZu, children, kopf }: { titel: string; onZu: () 
   );
 }
 
-function Knotentafel({ id, zug, onZug, onZu, onGehe }: { id: string; zug: Zug; onZug: (z: Zug) => void; onZu: () => void; onGehe: (id: string) => void }) {
+function Knotentafel({
+  id,
+  zug,
+  onZug,
+  onZu,
+  onGehe,
+}: {
+  id: string;
+  zug: Zug;
+  onZug: (z: Zug) => void;
+  onZu: () => void;
+  onGehe: (id: string) => void;
+}) {
   const t = txt.use();
   const g = graph();
   const e = tech(id)!;
@@ -485,10 +641,24 @@ function Knotentafel({ id, zug, onZug, onZu, onGehe }: { id: string; zug: Zug; o
     >
       <p className="lese">{e.kurz}</p>
       <div className={s.zuege}>
-        <Knopf klein icon="ahnen" aria-pressed={zug === 'vor'} disabled={!vor} title={t.ahnenHinweis} onClick={() => onZug(zug === 'vor' ? null : 'vor')}>
+        <Knopf
+          klein
+          icon="ahnen"
+          aria-pressed={zug === 'vor'}
+          disabled={!vor}
+          title={t.ahnenHinweis}
+          onClick={() => onZug(zug === 'vor' ? null : 'vor')}
+        >
           {t.zeigeAhnen(vor)}
         </Knopf>
-        <Knopf klein icon="nachfahren" aria-pressed={zug === 'nach'} disabled={!nach} title={t.folgenHinweis} onClick={() => onZug(zug === 'nach' ? null : 'nach')}>
+        <Knopf
+          klein
+          icon="nachfahren"
+          aria-pressed={zug === 'nach'}
+          disabled={!nach}
+          title={t.folgenHinweis}
+          onClick={() => onZug(zug === 'nach' ? null : 'nach')}
+        >
           {t.zeigeFolgen(nach)}
         </Knopf>
         <KnopfVerweis klein art="haupt" href={href('archiv', id)}>
@@ -513,18 +683,37 @@ const jahrVon = (k: Edge, id: string): number => tech(k.a === id ? k.b : k.a)!.j
 function Pfadband({ pfad }: { pfad: Path }) {
   return (
     <span className={s.pfadband} aria-hidden="true">
-      {pfad.schritte.map((x) => tech(x.tech) && <i key={x.tech} className="zeit" style={zeitStil(tech(x.tech)!.epoche)} />)}
+      {pfad.schritte.map(
+        (x) => tech(x.tech) && <i key={x.tech} className="zeit" style={zeitStil(tech(x.tech)!.epoche)} />,
+      )}
     </span>
   );
 }
 
-function Pfadtafel({ pfad, aktiv, bild, seite, unten, ruhig, onZu }: { pfad: Path; aktiv?: string; bild: { current: Baumbild | null }; seite: number; unten: number; ruhig: boolean; onZu: () => void }) {
+function Pfadtafel({
+  pfad,
+  aktiv,
+  bild,
+  seite,
+  unten,
+  ruhig,
+  onZu,
+}: {
+  pfad: Path;
+  aktiv?: string;
+  bild: { current: Baumbild | null };
+  seite: number;
+  unten: number;
+  ruhig: boolean;
+  onZu: () => void;
+}) {
   const t = txt.use();
   const schritte = pfad.schritte.filter((x) => tech(x.tech));
   const i = aktiv === undefined ? -1 : Math.max(-1, Math.min(schritte.length - 1, Number(aktiv)));
   const fertig = useFeldbuch((z) => z.pfadFertig);
   const liste = useRef<HTMLOListElement>(null);
-  const setze = (n: number): void => navigate(href('baum', undefined, { pfad: pfad.id, s: n < 0 ? undefined : String(n) }), { replace: true });
+  const setze = (n: number): void =>
+    navigate(href('baum', undefined, { pfad: pfad.id, s: n < 0 ? undefined : String(n) }), { replace: true });
   useEffect(() => {
     const b = bild.current;
     if (!b) return;
@@ -561,7 +750,12 @@ function Pfadtafel({ pfad, aktiv, bild, seite, unten, ruhig, onZu }: { pfad: Pat
         </KnopfVerweis>
         <span />
         <SymbolKnopf name="zurueck" label={t.zurueck} disabled={i <= 0} onClick={() => setze(i - 1)} />
-        <SymbolKnopf name="vor" label={t.vor} disabled={i >= schritte.length - 1} onClick={() => setze(i + 1)} />
+        <SymbolKnopf
+          name="vor"
+          label={t.vor}
+          disabled={i >= schritte.length - 1}
+          onClick={() => setze(i + 1)}
+        />
       </div>
     </Tafelrahmen>
   );
@@ -597,7 +791,11 @@ function useZeiger(
   useEffect(() => {
     const c = ref.current!;
     const finger = new Map<number, [number, number]>();
-    let weg = 0, vx = 0, vy = 0, zuletzt = 0, raf = 0;
+    let weg = 0,
+      vx = 0,
+      vy = 0,
+      zuletzt = 0,
+      raf = 0;
     const ort = (e: PointerEvent | WheelEvent): [number, number] => {
       const r = c.getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
@@ -624,12 +822,15 @@ function useZeiger(
         c.style.cursor = k || q ? 'pointer' : 'grab';
         return;
       }
-      const dx = p[0] - alt[0], dy = p[1] - alt[1];
+      const dx = p[0] - alt[0],
+        dy = p[1] - alt[1];
       weg += Math.hypot(dx, dy);
       if (finger.size === 2) {
         const [o] = [...finger].filter(([i]) => i !== e.pointerId).map(([, q]) => q);
-        const d0 = Math.hypot(alt[0] - o![0], alt[1] - o![1]), d1 = Math.hypot(p[0] - o![0], p[1] - o![1]);
-        const mx = (p[0] + o![0]) / 2, my = (p[1] + o![1]) / 2;
+        const d0 = Math.hypot(alt[0] - o![0], alt[1] - o![1]),
+          d1 = Math.hypot(p[0] - o![0], p[1] - o![1]);
+        const mx = (p[0] + o![0]) / 2,
+          my = (p[1] + o![1]) / 2;
         finger.set(e.pointerId, p);
         if (d0 > 8) b.zoome(d1 / d0, mx, my);
         b.setzeSicht({ ...b.sicht, x: b.sicht.x - dx / 2 / b.sicht.k, y: b.sicht.y - dy / 2 / b.sicht.k });
@@ -665,7 +866,11 @@ function useZeiger(
           t0 = t;
           vx *= Math.exp(-dt / 220);
           vy *= Math.exp(-dt / 220);
-          b.setzeSicht({ ...b.sicht, x: b.sicht.x - (vx * dt) / b.sicht.k, y: b.sicht.y - (vy * dt) / b.sicht.k });
+          b.setzeSicht({
+            ...b.sicht,
+            x: b.sicht.x - (vx * dt) / b.sicht.k,
+            y: b.sicht.y - (vy * dt) / b.sicht.k,
+          });
           if (Math.hypot(vx, vy) > 0.02) raf = requestAnimationFrame(roll);
         };
         raf = requestAnimationFrame(roll);
@@ -680,7 +885,12 @@ function useZeiger(
       if (e.ctrlKey || stufig) {
         const d = e.deltaMode ? e.deltaY * 30 : e.deltaY;
         b.zoome(Math.exp(-d * (e.ctrlKey && !stufig ? 0.012 : 0.0017)), ...ort(e));
-      } else b.setzeSicht({ ...b.sicht, x: b.sicht.x + e.deltaX / b.sicht.k, y: b.sicht.y + e.deltaY / b.sicht.k });
+      } else
+        b.setzeSicht({
+          ...b.sicht,
+          x: b.sicht.x + e.deltaX / b.sicht.k,
+          y: b.sicht.y + e.deltaY / b.sicht.k,
+        });
     };
     const doppelt = (e: MouseEvent): void => bild.current?.zoome(1.8, ...ort(e as unknown as WheelEvent));
     const raus = (): void => void bild.current?.schwebe(null, null);

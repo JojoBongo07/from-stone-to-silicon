@@ -54,7 +54,10 @@ export default function Reise() {
     <div className={s.reise}>
       <Buehnenbild i={i} e={e} offen={offen} onOffen={setOffen} onSchritt={(d) => gehe(i + d)} />
       <div ref={tafel} className={cx('kreide', s.tafel)} tabIndex={-1}>
-        <div className={cx('zeit', s.inhalt)} style={{ ...zeitStil(e.id), '--schaerfe': 100 - (i / 16) * 100 } as CSSProperties}>
+        <div
+          className={cx('zeit', s.inhalt)}
+          style={{ ...zeitStil(e.id), '--schaerfe': 100 - (i / 16) * 100 } as CSSProperties}
+        >
           <header>
             <p className={s.epoche}>
               <Zeitmarke epoche={e.id} /> {e.zeitraum}
@@ -113,7 +116,19 @@ export default function Reise() {
   );
 }
 
-function Buehnenbild({ i, e, offen, onOffen, onSchritt }: { i: number; e: Epoch; offen: string | null; onOffen: (t: string | null) => void; onSchritt: (d: number) => void }) {
+function Buehnenbild({
+  i,
+  e,
+  offen,
+  onOffen,
+  onSchritt,
+}: {
+  i: number;
+  e: Epoch;
+  offen: string | null;
+  onOffen: (t: string | null) => void;
+  onSchritt: (d: number) => void;
+}) {
   const t = txt.use();
   const canvas = useRef<HTMLCanvasElement>(null);
   const halter = useRef<HTMLDivElement>(null);
@@ -166,14 +181,16 @@ function Buehnenbild({ i, e, offen, onOffen, onSchritt }: { i: number; e: Epoch;
   useEffect(() => {
     const h = halter.current!;
     let alt: { id: number; x: number; y: number; w: number } | null = null;
-    let summe = 0, sperre = 0;
+    let summe = 0,
+      sperre = 0;
     const runter = (ev: PointerEvent): void => {
       if ((ev.target as HTMLElement).closest('button,a')) return;
       alt = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, w: 0 };
     };
     const zieh = (ev: PointerEvent): void => {
       if (!alt || alt.id !== ev.pointerId) return;
-      const dx = ev.clientX - alt.x, dy = ev.clientY - alt.y;
+      const dx = ev.clientX - alt.x,
+        dy = ev.clientY - alt.y;
       alt.w += Math.hypot(dx, dy);
       if (alt.w > 4) {
         if (!h.hasPointerCapture(ev.pointerId)) h.setPointerCapture(ev.pointerId);
@@ -259,7 +276,15 @@ function Buehnenbild({ i, e, offen, onOffen, onSchritt }: { i: number; e: Epoch;
   );
 }
 
-function Erzaehlung({ e, offen, onOffen }: { e: Epoch; offen: string | null; onOffen: (t: string | null) => void }) {
+function Erzaehlung({
+  e,
+  offen,
+  onOffen,
+}: {
+  e: Epoch;
+  offen: string | null;
+  onOffen: (t: string | null) => void;
+}) {
   const t = txt.use();
   const l = e.labor ? labor(e.labor) : undefined;
   return (
@@ -276,7 +301,11 @@ function Erzaehlung({ e, offen, onOffen }: { e: Epoch; offen: string | null; onO
             .filter((f) => tech(f.tech))
             .map((f) => (
               <li key={f.tech}>
-                <button type="button" aria-pressed={offen === f.tech} onClick={() => onOffen(offen === f.tech ? null : f.tech)}>
+                <button
+                  type="button"
+                  aria-pressed={offen === f.tech}
+                  onClick={() => onOffen(offen === f.tech ? null : f.tech)}
+                >
                   <Bild id={f.tech} />
                   <span>
                     <strong>{tech(f.tech)!.name}</strong>
@@ -310,14 +339,21 @@ function Erzaehlung({ e, offen, onOffen }: { e: Epoch; offen: string | null; onO
 /** Funde und Erfindungen, deren Datierung in den Zeitraum der Station fällt, möglichst weit gestreut */
 export function gleichzeitig(l: readonly MapPoint[], von: number, bis: number, max = 14): MapPoint[] {
   const im = l.filter((p) => p.jahr >= von && p.jahr <= bis && tech(p.tech));
-  const wert = (p: MapPoint): number => tech(p.tech)!.gewicht * 2 + (p.art === 'erfindung' || p.art === 'entdeckung' ? 1 : 0);
+  const wert = (p: MapPoint): number =>
+    tech(p.tech)!.gewicht * 2 + (p.art === 'erfindung' || p.art === 'entdeckung' ? 1 : 0);
   const wahl: MapPoint[] = [];
   const rest = [...im].sort((a, b) => wert(b) - wert(a));
   while (wahl.length < max && rest.length) {
-    let best = 0, guete = -Infinity;
+    let best = 0,
+      guete = -Infinity;
     rest.forEach((p, i) => {
       const [x, y] = punkt(p.lon, p.lat);
-      const nah = Math.min(400, ...wahl.map((w) => Math.hypot(...([punkt(w.lon, w.lat)[0] - x, punkt(w.lon, w.lat)[1] - y] as [number, number]))));
+      const nah = Math.min(
+        400,
+        ...wahl.map((w) =>
+          Math.hypot(...([punkt(w.lon, w.lat)[0] - x, punkt(w.lon, w.lat)[1] - y] as [number, number])),
+        ),
+      );
       const g = wert(p) * 14 + nah - (wahl.some((w) => w.tech === p.tech) ? 160 : 0);
       if (g > guete && nah > 13) {
         guete = g;
@@ -341,11 +377,20 @@ function Zeitgleich({ e }: { e: Epoch }) {
     <>
       <p className="lese">{e.zeitgleich}</p>
       <Weltkarte label={t.weltkarte}>
-        <path d={`M${hier[0] - 13} ${hier[1]}h26M${hier[0]} ${hier[1] - 13}v26`} stroke="var(--fg)" strokeWidth={2} />
+        <path
+          d={`M${hier[0] - 13} ${hier[1]}h26M${hier[0]} ${hier[1] - 13}v26`}
+          stroke="var(--fg)"
+          strokeWidth={2}
+        />
         {l.map((o, n) => {
           const [x, y] = punkt(o.lon, o.lat);
           return (
-            <g key={n} className={cx(kartenStil.ort, s.punkt)} data-wahl={wahl === n || undefined} onClick={() => setWahl(n)}>
+            <g
+              key={n}
+              className={cx(kartenStil.ort, s.punkt)}
+              data-wahl={wahl === n || undefined}
+              onClick={() => setWahl(n)}
+            >
               <circle cx={x} cy={y} r={20} style={{ fill: 'transparent', stroke: 'none' }} />
               <circle cx={x} cy={y} r={wahl === n ? 11 : 8} />
             </g>
@@ -391,7 +436,12 @@ export function Vergleichstafel({ v }: { v: Comparison }) {
       <p className="lese">{v.frage}</p>
       <div className={s.paar}>
         {[v.a, v.b].map((x, n) => (
-          <a key={n} href={href('archiv', x.tech)} className={tech(x.tech) ? 'zeit' : undefined} style={tech(x.tech) ? zeitStil(tech(x.tech)!.epoche) : undefined}>
+          <a
+            key={n}
+            href={href('archiv', x.tech)}
+            className={tech(x.tech) ? 'zeit' : undefined}
+            style={tech(x.tech) ? zeitStil(tech(x.tech)!.epoche) : undefined}
+          >
             <Bild id={x.tech} />
             <strong>{x.name}</strong>
           </a>
@@ -407,7 +457,9 @@ export function Vergleichstafel({ v }: { v: Comparison }) {
             {(['a', 'b'] as const).map((k) => (
               <dd key={k}>
                 <span>{z[k]}</span>
-                {z.wertA !== undefined && z.wertB !== undefined && <i style={{ width: `${balken(z.wertA, z.wertB, z.skala, k) * 100}%` }} aria-hidden="true" />}
+                {z.wertA !== undefined && z.wertB !== undefined && (
+                  <i style={{ width: `${balken(z.wertA, z.wertB, z.skala, k) * 100}%` }} aria-hidden="true" />
+                )}
               </dd>
             ))}
           </div>
@@ -419,7 +471,8 @@ export function Vergleichstafel({ v }: { v: Comparison }) {
 }
 /** Balkenlänge 0…1; logarithmisch ab einer Zehnerpotenz unter dem kleineren Wert */
 export function balken(a: number, b: number, skala: 'linear' | 'log' | undefined, k: 'a' | 'b'): number {
-  const x = k === 'a' ? a : b, max = Math.max(a, b);
+  const x = k === 'a' ? a : b,
+    max = Math.max(a, b);
   if (max <= 0) return 0;
   if (skala !== 'log') return Math.max(0.004, x / max);
   const lo = Math.log10(Math.max(1e-12, Math.min(a, b))) - 1;

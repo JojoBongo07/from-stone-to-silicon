@@ -185,7 +185,13 @@ function SucheInhalt({ onZu }: { onZu: () => void }) {
         </div>
       )}
       {frage && treffer.length === 0 && <p className={s.leer}>{t.suche.leer}</p>}
-      <div ref={liste} id="suchtreffer" role="listbox" aria-label={t.suche.treffer(treffer.length)} className={s.liste}>
+      <div
+        ref={liste}
+        id="suchtreffer"
+        role="listbox"
+        aria-label={t.suche.treffer(treffer.length)}
+        className={s.liste}
+      >
         {treffer.map((z, i) => (
           <a
             key={z.key}

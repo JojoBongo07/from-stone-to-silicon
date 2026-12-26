@@ -35,10 +35,19 @@ export function Epochenwahl({ filter, onFilter, className }: Props) {
   );
 }
 
-export function Kategorienwahl({ filter, onFilter, className, beschriftet }: Props & { beschriftet?: boolean }) {
+export function Kategorienwahl({
+  filter,
+  onFilter,
+  className,
+  beschriftet,
+}: Props & { beschriftet?: boolean }) {
   const t = txt.use();
   return (
-    <div className={cx(s.kategorien, beschriftet && s.beschriftet, className)} role="group" aria-label={t.kategorie}>
+    <div
+      className={cx(s.kategorien, beschriftet && s.beschriftet, className)}
+      role="group"
+      aria-label={t.kategorie}
+    >
       {CATEGORIES.map((k) => (
         <button
           key={k}
@@ -61,7 +70,15 @@ export function Regionenwahl({ filter, onFilter }: Props) {
   return (
     <label className={s.auswahl}>
       <span className="nur-vorlesen">{t.region}</span>
-      <select value={filter.regionen[0] ?? ''} onChange={(e) => onFilter({ ...filter, regionen: e.target.value ? [e.target.value as (typeof REGIONS)[number]] : [] })}>
+      <select
+        value={filter.regionen[0] ?? ''}
+        onChange={(e) =>
+          onFilter({
+            ...filter,
+            regionen: e.target.value ? [e.target.value as (typeof REGIONS)[number]] : [],
+          })
+        }
+      >
         <option value="">{t.alleRegionen}</option>
         {REGIONS.map((r) => (
           <option key={r} value={r}>
@@ -78,7 +95,12 @@ export function Artenwahl({ filter, onFilter }: Props) {
   return (
     <label className={s.auswahl}>
       <span className="nur-vorlesen">{t.art}</span>
-      <select value={filter.arten[0] ?? ''} onChange={(e) => onFilter({ ...filter, arten: e.target.value ? [e.target.value as (typeof KINDS)[number]] : [] })}>
+      <select
+        value={filter.arten[0] ?? ''}
+        onChange={(e) =>
+          onFilter({ ...filter, arten: e.target.value ? [e.target.value as (typeof KINDS)[number]] : [] })
+        }
+      >
         <option value="">{t.alleArten}</option>
         {KINDS.map((r) => (
           <option key={r} value={r}>

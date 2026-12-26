@@ -9,7 +9,8 @@ afterEach(() => {
 
 describe('Mehrsprachigkeit', () => {
   it('eine neue Sprache braucht nur ihren Eintrag; wo ein Bereich noch fehlt, gilt Deutsch', () => {
-    const fertig = mehrsprachig({ de: { gruss: 'Guten Tag' }, xx: { gruss: 'Saluton' } }), offen = mehrsprachig({ de: { gruss: 'Guten Tag' } });
+    const fertig = mehrsprachig({ de: { gruss: 'Guten Tag' }, xx: { gruss: 'Saluton' } }),
+      offen = mehrsprachig({ de: { gruss: 'Guten Tag' } });
     SPRACHEN.xx = { name: 'Probe', texte: SPRACHEN.de!.texte };
     expect([sprache(), fertig.get().gruss]).toEqual(['de', 'Guten Tag']);
     setzeSprache('xx');

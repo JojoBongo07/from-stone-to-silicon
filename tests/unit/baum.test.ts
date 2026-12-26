@@ -13,14 +13,30 @@ function gross(n: number, m: number): { techs: TechCore[]; kanten: Edge[] } {
   const techs = Array.from({ length: n }, (_, i): TechCore => {
     const ep = Math.floor((i / n) * EPOCHS.length);
     return {
-      id: `t${i}`, name: `Eintrag ${i}`, auch: [], kurz: '', epoche: EPOCHS[ep]!, kategorie: CATEGORIES[Math.floor(z() * CATEGORIES.length)]!,
-      art: 'erfindung', gewicht: ((i % 3) + 1) as 1 | 2 | 3, jahr: -10000 + i * 6, genauigkeit: 'circa', regionen: ['europa'], personen: [],
+      id: `t${i}`,
+      name: `Eintrag ${i}`,
+      auch: [],
+      kurz: '',
+      epoche: EPOCHS[ep]!,
+      kategorie: CATEGORIES[Math.floor(z() * CATEGORIES.length)]!,
+      art: 'erfindung',
+      gewicht: ((i % 3) + 1) as 1 | 2 | 3,
+      jahr: -10000 + i * 6,
+      genauigkeit: 'circa',
+      regionen: ['europa'],
+      personen: [],
     };
   });
   const kanten: Edge[] = [];
   while (kanten.length < m) {
-    const b = 1 + Math.floor(z() * (n - 1)), a = Math.max(0, b - 1 - Math.floor(z() ** 2 * 200));
-    kanten.push({ a: `t${a}`, b: `t${b}`, typ: (['technisch', 'historisch', 'parallel', 'plausibel'] as const)[Math.floor(z() * 4)]!, text: '' });
+    const b = 1 + Math.floor(z() * (n - 1)),
+      a = Math.max(0, b - 1 - Math.floor(z() ** 2 * 200));
+    kanten.push({
+      a: `t${a}`,
+      b: `t${b}`,
+      typ: (['technisch', 'historisch', 'parallel', 'plausibel'] as const)[Math.floor(z() * 4)]!,
+      text: '',
+    });
   }
   return { techs, kanten };
 }
@@ -54,11 +70,15 @@ describe('Anordnung des Baums', () => {
   it('ordnet den echten Bestand ohne Überlappung', () => {
     const a = pruefe(techs, kanten);
     // Voraussetzungen stehen nie rechts von ihren Folgen
-    for (const k of kanten) if (k.typ !== 'parallel') expect(a.nach.get(k.a)!.x, `${k.a} → ${k.b}`).toBeLessThan(a.nach.get(k.b)!.x);
+    for (const k of kanten)
+      if (k.typ !== 'parallel')
+        expect(a.nach.get(k.a)!.x, `${k.a} → ${k.b}`).toBeLessThan(a.nach.get(k.b)!.x);
     // Innerhalb einer Epoche steht Jüngeres nie links von Älterem
     for (const e of EPOCHS) {
       const l = techs.filter((t) => t.epoche === e).sort((p, q) => p.jahr - q.jahr);
-      for (let i = 1; i < l.length; i++) if (l[i]!.jahr > l[i - 1]!.jahr) expect(a.nach.get(l[i]!.id)!.x, l[i]!.id).toBeGreaterThanOrEqual(a.nach.get(l[i - 1]!.id)!.x);
+      for (let i = 1; i < l.length; i++)
+        if (l[i]!.jahr > l[i - 1]!.jahr)
+          expect(a.nach.get(l[i]!.id)!.x, l[i]!.id).toBeGreaterThanOrEqual(a.nach.get(l[i - 1]!.id)!.x);
     }
     // Epochen liegen lückenlos in zeitlicher Reihenfolge
     for (let i = 1; i < a.epochen.length; i++) expect(a.epochen[i]!.x0).toBe(a.epochen[i - 1]!.x1);
@@ -70,7 +90,8 @@ describe('Anordnung des Baums', () => {
     expect(performance.now() - t).toBeLessThan(2000);
   });
   it('ist unabhängig von der Eingabereihenfolge', () => {
-    const a = ordne(techs, kanten, EPOCHS), b = ordne([...techs].reverse(), [...kanten].reverse(), EPOCHS);
+    const a = ordne(techs, kanten, EPOCHS),
+      b = ordne([...techs].reverse(), [...kanten].reverse(), EPOCHS);
     for (const k of a.knoten) expect(b.nach.get(k.id)!.x).toBeCloseTo(k.x, 6);
   });
 });
@@ -88,7 +109,20 @@ describe('Kantenkurven', () => {
 });
 
 describe('Graph', () => {
-  const t = (id: string, jahr: number): TechCore => ({ id, name: id, auch: [], kurz: '', epoche: 'schlag', kategorie: 'werkzeug', art: 'erfindung', gewicht: 1, jahr, genauigkeit: 'circa', regionen: [], personen: [] });
+  const t = (id: string, jahr: number): TechCore => ({
+    id,
+    name: id,
+    auch: [],
+    kurz: '',
+    epoche: 'schlag',
+    kategorie: 'werkzeug',
+    art: 'erfindung',
+    gewicht: 1,
+    jahr,
+    genauigkeit: 'circa',
+    regionen: [],
+    personen: [],
+  });
   const g = new TechGraph(
     [t('a', 1), t('b', 2), t('c', 3), t('d', 4), t('e', 5), t('f', 6)],
     [
@@ -121,13 +155,16 @@ describe('Graph', () => {
   it('hat im echten Bestand keine Kreise', () => {
     const e = new TechGraph(kern.tech as unknown as TechCore[], kern.kanten as unknown as Edge[]);
     for (const x of e.nodes.keys()) expect(e.ancestors(x).has(x)).toBe(false);
-    for (const k of e.edges) if (k.typ !== 'parallel') expect(e.get(k.a)!.jahr, `${k.a} → ${k.b}`).toBeLessThanOrEqual(e.get(k.b)!.jahr);
+    for (const k of e.edges)
+      if (k.typ !== 'parallel')
+        expect(e.get(k.a)!.jahr, `${k.a} → ${k.b}`).toBeLessThanOrEqual(e.get(k.b)!.jahr);
   });
 });
 
 describe('Trennstellen', () => {
   it('gehören zu echten Einträgen und verändern deren Namen nicht', () => {
     const namen = new Map((kern.tech as unknown as TechCore[]).map((t) => [t.id, t.name]));
-    for (const [id, name] of Object.entries(TRENNSTELLEN)) expect(name.replaceAll('\u00AD', ''), id).toBe(namen.get(id));
+    for (const [id, name] of Object.entries(TRENNSTELLEN))
+      expect(name.replaceAll('\u00AD', ''), id).toBe(namen.get(id));
   });
 });

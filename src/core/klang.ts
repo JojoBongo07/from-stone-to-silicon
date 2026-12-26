@@ -23,8 +23,18 @@ function bereit(): AudioContext | null {
   }
 }
 
-function ton(c: AudioContext, f: number, dauer: number, laut: number, art: OscillatorType = 'sine', ab = 0, nach = f): void {
-  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + ab;
+function ton(
+  c: AudioContext,
+  f: number,
+  dauer: number,
+  laut: number,
+  art: OscillatorType = 'sine',
+  ab = 0,
+  nach = f,
+): void {
+  const o = c.createOscillator(),
+    g = c.createGain(),
+    t = c.currentTime + ab;
   o.type = art;
   o.frequency.setValueAtTime(f, t);
   o.frequency.exponentialRampToValueAtTime(Math.max(20, nach), t + dauer);
@@ -36,7 +46,10 @@ function ton(c: AudioContext, f: number, dauer: number, laut: number, art: Oscil
   o.stop(t + dauer + 0.02);
 }
 function rausch(c: AudioContext, f: number, q: number, dauer: number, laut: number, ab = 0): void {
-  const s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + ab;
+  const s = c.createBufferSource(),
+    b = c.createBiquadFilter(),
+    g = c.createGain(),
+    t = c.currentTime + ab;
   s.buffer = rauschen;
   s.loop = true;
   b.type = 'bandpass';
@@ -93,7 +106,8 @@ export function klang(k: Klang): void {
 export function halteton(f = 640, laut = 0.08): () => void {
   const c = bereit();
   if (!c) return () => undefined;
-  const o = c.createOscillator(), g = c.createGain();
+  const o = c.createOscillator(),
+    g = c.createGain();
   o.frequency.value = f;
   g.gain.setValueAtTime(0.0001, c.currentTime);
   g.gain.exponentialRampToValueAtTime(laut, c.currentTime + 0.008);

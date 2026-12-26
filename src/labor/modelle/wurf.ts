@@ -26,7 +26,8 @@ const G = 9.81;
 /** Zugkraft der Sehne; u ist der Auszug von 0 bis 1, `voll` die Kraft bei vollem Auszug */
 export const zugkraft = (voll: number, u: number): number => voll * (1.15 * u - 0.15 * u * u);
 /** Arbeit, die beim Spannen im Bogen steckt: die Fläche unter der Zugkraft */
-export const spannarbeit = (voll: number, u: number): number => voll * AUSZUG * (0.575 * u * u - 0.05 * u ** 3);
+export const spannarbeit = (voll: number, u: number): number =>
+  voll * AUSZUG * (0.575 * u * u - 0.05 * u ** 3);
 
 export interface Schuss {
   geraet: Geraet;
@@ -37,7 +38,8 @@ export interface Schuss {
   zug: number;
   u: number;
 }
-export const arbeit = (s: Schuss): number => (s.geraet === 'bogen' ? spannarbeit(s.zug, s.u) * (1 - INNERE_REIBUNG) : WURFARBEIT[s.werfer]);
+export const arbeit = (s: Schuss): number =>
+  s.geraet === 'bogen' ? spannarbeit(s.zug, s.u) * (1 - INNERE_REIBUNG) : WURFARBEIT[s.werfer];
 /** Anteil der Arbeit, der im Geschoss landet */
 export const anteil = (g: Geraet, m: number): number => m / (m + BALLAST[g]);
 export const tempo = (s: Schuss): number => Math.sqrt((2 * arbeit(s)) / (s.m + BALLAST[s.geraet]));
@@ -45,7 +47,9 @@ export const tempo = (s: Schuss): number => Math.sqrt((2 * arbeit(s)) / (s.m + B
 export function dauer(s: Schuss): number {
   const v = Math.max(0.1, tempo(s));
   // Die Bogenkraft fällt bis null ab wie bei einer Viertelschwingung, der Arm schiebt gleichmäßig
-  return s.geraet === 'bogen' ? ((Math.PI / 2) * AUSZUG * s.u) / v : (2 * ARMWEG) / (s.geraet === 'schleuder' ? v / HEBEL : v);
+  return s.geraet === 'bogen'
+    ? ((Math.PI / 2) * AUSZUG * s.u) / v
+    : (2 * ARMWEG) / (s.geraet === 'schleuder' ? v / HEBEL : v);
 }
 
 /** Schaftlänge und Durchmesser für eine Masse: schwere Speere sind länger und dicker */
@@ -62,13 +66,23 @@ export interface Flug {
 }
 /** Flugbahn mit Luftwiderstand; der Winkel in Grad */
 export function flug(v: number, winkel: number, m: number, hoehe: number): Flug {
-  const a = (winkel * Math.PI) / 180, d = durchmesser(m), k = (0.5 * 1.2 * 2 * Math.PI * d * d) / 4 / m, dt = 0.01, p: Flug['p'] = [[0, hoehe, 0]];
-  let x = 0, y = hoehe, vx = v * Math.cos(a), vy = v * Math.sin(a), t = 0, gipfel = hoehe;
+  const a = (winkel * Math.PI) / 180,
+    d = durchmesser(m),
+    k = (0.5 * 1.2 * 2 * Math.PI * d * d) / 4 / m,
+    dt = 0.01,
+    p: Flug['p'] = [[0, hoehe, 0]];
+  let x = 0,
+    y = hoehe,
+    vx = v * Math.cos(a),
+    vy = v * Math.sin(a),
+    t = 0,
+    gipfel = hoehe;
   while (y > 0 && t < 30) {
     const q = Math.hypot(vx, vy);
     vx -= k * q * vx * dt;
     vy -= (G + k * q * vy) * dt;
-    const x1 = x + vx * dt, y1 = y + vy * dt;
+    const x1 = x + vx * dt,
+      y1 = y + vy * dt;
     if (y1 <= 0) {
       const f = y / (y - y1);
       p.push([x + (x1 - x) * f, 0, t + dt * f]);
@@ -89,7 +103,8 @@ export const SCHEIBE = { hoehe: 1.2, r: 0.6 };
 export function hoeheBei(f: Flug, x: number): number | null {
   const i = f.p.findIndex((q) => q[0] >= x);
   if (i < 1) return null;
-  const a = f.p[i - 1]!, b = f.p[i]!;
+  const a = f.p[i - 1]!,
+    b = f.p[i]!;
   return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0] || 1);
 }
 export function trifft(f: Flug, x: number): boolean {

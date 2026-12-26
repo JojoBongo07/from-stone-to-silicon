@@ -20,7 +20,11 @@ export class SchliffZeichner {
 
   static erstelle(canvas: HTMLCanvasElement): SchliffZeichner | null {
     try {
-      const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+      const gl = canvas.getContext('webgl2', {
+        antialias: false,
+        alpha: false,
+        powerPreference: 'low-power',
+      });
       if (!gl) return null;
       const z = new SchliffZeichner(gl);
       return z.baue() ? z : null;

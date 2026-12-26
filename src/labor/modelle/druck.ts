@@ -5,14 +5,23 @@ export const KOPFSTAND: Record<string, string> = { b: 'q', q: 'b', d: 'p', p: 'd
 
 export const VORLAGE = ['am anfang', 'schuf gott', 'himmel', 'und erde'];
 /** Satz mit genau einer verkehrt eingesetzten Letter */
-export function mitFehler(saat: number, vorlage: string[] = VORLAGE): { zeilen: string[]; ort: [number, number] } {
+export function mitFehler(
+  saat: number,
+  vorlage: string[] = VORLAGE,
+): { zeilen: string[]; ort: [number, number] } {
   const orte: [number, number][] = [];
   vorlage.forEach((z, i) => [...z].forEach((c, k) => KOPFSTAND[c] && orte.push([i, k])));
   const ort = orte[Math.floor(zufall(saat)() * orte.length)]!;
-  return { zeilen: vorlage.map((z, i) => (i === ort[0] ? z.slice(0, ort[1]) + KOPFSTAND[z[ort[1]]!] + z.slice(ort[1] + 1) : z)), ort };
+  return {
+    zeilen: vorlage.map((z, i) =>
+      i === ort[0] ? z.slice(0, ort[1]) + KOPFSTAND[z[ort[1]]!] + z.slice(ort[1] + 1) : z,
+    ),
+    ort,
+  };
 }
 
-export const FARBE_JE_GANG = 0.6, FARBE_MAX = 2.4;
+export const FARBE_JE_GANG = 0.6,
+  FARBE_MAX = 2.4;
 /** übertragene Farbmenge; 1 ist ein satter Druck */
 export const menge = (farbe: number, kraft: number): number => farbe * kraft;
 export type Guete = 'leer' | 'blass' | 'gut' | 'verschmiert';

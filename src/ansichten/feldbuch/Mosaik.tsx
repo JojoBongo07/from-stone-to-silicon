@@ -12,7 +12,8 @@ import s from './feldbuch.module.css';
 /** Alle Einträge als Körner eines Dünnschliffs. Gelesenes leuchtet in der Farbe seiner Zeit. */
 export function Mosaik({ hochkant }: { hochkant: boolean }) {
   const t = txt.use();
-  const gelesen = useFeldbuch((z) => z.gelesen), gemerkt = useFeldbuch((z) => z.gemerkt);
+  const gelesen = useFeldbuch((z) => z.gelesen),
+    gemerkt = useFeldbuch((z) => z.gemerkt);
   const halter = useRef<HTMLDivElement>(null);
   const [b, setB] = useState(0);
   const [an, setAn] = useState<TechCore | null>(null);
@@ -24,8 +25,18 @@ export function Mosaik({ hochkant }: { hochkant: boolean }) {
   const h = hochkant ? 17 * 30 : Math.max(170, Math.min(270, b * 0.19));
   const koerner = useMemo(() => {
     if (!b) return [];
-    const je = epochen().map((e) => alleTech().filter((x) => x.epoche === e.id).sort((x, y) => x.jahr - y.jahr)), z = zufall(99);
-    return mosaik(je.map((l) => l.length), b, h, hochkant).map((k) => {
+    const je = epochen().map((e) =>
+        alleTech()
+          .filter((x) => x.epoche === e.id)
+          .sort((x, y) => x.jahr - y.jahr),
+      ),
+      z = zufall(99);
+    return mosaik(
+      je.map((l) => l.length),
+      b,
+      h,
+      hochkant,
+    ).map((k) => {
       const w = z();
       return {
         x: je[k.e]![k.i]!,
@@ -35,7 +46,8 @@ export function Mosaik({ hochkant }: { hochkant: boolean }) {
       };
     });
   }, [b, h, hochkant]);
-  const n = alleTech().length, g = alleTech().filter((x) => gelesen[x.id]).length;
+  const n = alleTech().length,
+    g = alleTech().filter((x) => gelesen[x.id]).length;
   const finde = (e: PointerEvent | React.MouseEvent): TechCore | null => {
     const id = (e.target as Element).getAttribute('data-id');
     return id ? (koerner.find((k) => k.x.id === id)?.x ?? null) : null;
@@ -55,7 +67,11 @@ export function Mosaik({ hochkant }: { hochkant: boolean }) {
             onClick={(e) => {
               const x = finde(e);
               // Mit dem Finger erst zeigen, dann öffnen
-              if (x && (an?.id === x.id || (e.nativeEvent as globalThis.PointerEvent).pointerType === 'mouse')) navigate(href('archiv', x.id));
+              if (
+                x &&
+                (an?.id === x.id || (e.nativeEvent as globalThis.PointerEvent).pointerType === 'mouse')
+              )
+                navigate(href('archiv', x.id));
               else setAn(x);
             }}
           >

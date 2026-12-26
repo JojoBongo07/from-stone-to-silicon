@@ -2,14 +2,33 @@ import { describe, expect, it } from 'vitest';
 import { zufall } from '../../src/core/zufall.ts';
 import { EREIGNISSE, MARKEN } from '../../src/tal/ereignisse.ts';
 import { BAUTEN, KOENNEN, KOENNEN_NACH_ID, MITGEBRACHT } from '../../src/tal/koennen.ts';
-import { KETTE, VERMAECHTNISSE, entscheide, freieHaende, leererPlan, maengel, moeglichkeiten, neu, passeAn, rechne, runde, summe } from '../../src/tal/maschine.ts';
+import {
+  KETTE,
+  VERMAECHTNISSE,
+  entscheide,
+  freieHaende,
+  leererPlan,
+  maengel,
+  moeglichkeiten,
+  neu,
+  passeAn,
+  rechne,
+  runde,
+  summe,
+} from '../../src/tal/maschine.ts';
 import { rateBau, rateFokus, ratePlan, rateWahl } from '../../src/tal/rat.ts';
 import { ARBEITEN, HAENDE, STOFFE, type Plan, type WeltId, type Zustand } from '../../src/tal/typen.ts';
 import { WELTEN, WELT_REIHE } from '../../src/tal/welten.ts';
 
 type Spieler = (z: Zustand) => Plan;
 /** spielt ohne Oberfläche; die Ratschläge wählen Ideen, Bauten und Entscheidungen */
-function spiele(welt: WeltId, saat: number, bis: number, plan: Spieler = ratePlan, wahl: (z: Zustand) => string = rateWahl): Zustand {
+function spiele(
+  welt: WeltId,
+  saat: number,
+  bis: number,
+  plan: Spieler = ratePlan,
+  wahl: (z: Zustand) => string = rateWahl,
+): Zustand {
   let z = neu(welt, saat);
   while (!z.zuEnde && z.runde <= bis) {
     if (z.ereignis) {
@@ -17,7 +36,10 @@ function spiele(welt: WeltId, saat: number, bis: number, plan: Spieler = ratePla
       continue;
     }
     const b = rateBau(z);
-    z = runde({ ...z, fokus: rateFokus(z), baustelle: z.baustelle ?? (b ? { id: b, stand: 0 } : null) }, passeAn(z, plan(z)));
+    z = runde(
+      { ...z, fokus: rateFokus(z), baustelle: z.baustelle ?? (b ? { id: b, stand: 0 } : null) },
+      passeAn(z, plan(z)),
+    );
   }
   return z;
 }
@@ -28,11 +50,13 @@ describe('Das Tal: Bestand', () => {
     const ids = new Set(KOENNEN.map((x) => x.id));
     expect(ids.size).toBe(KOENNEN.length);
     for (const x of KOENNEN) {
-      for (const id of [...(x.braucht.k ?? []), ...(x.braucht.eines ?? []).flat(), ...(x.spur?.k ?? [])]) expect(ids, `${x.id} braucht ${id}`).toContain(id);
+      for (const id of [...(x.braucht.k ?? []), ...(x.braucht.eines ?? []).flat(), ...(x.spur?.k ?? [])])
+        expect(ids, `${x.id} braucht ${id}`).toContain(id);
       for (const s of [...(x.braucht.stoffe ?? []), ...(x.spur?.stoffe ?? [])]) expect(STOFFE).toContain(s);
       if (x.bau) expect(BAUTEN.map((b) => b.id)).toContain(x.bau);
     }
-    for (const b of BAUTEN) for (const id of [...(b.braucht.k ?? []), ...(b.braucht.eines ?? []).flat()]) expect(ids).toContain(id);
+    for (const b of BAUTEN)
+      for (const id of [...(b.braucht.k ?? []), ...(b.braucht.eines ?? []).flat()]) expect(ids).toContain(id);
     for (const w of Object.values(WELTEN)) {
       expect(new Set(w.orte.map((o) => o.platz)).size).toBe(w.orte.length);
       for (const n of w.nachbarn) for (const id of n.stark) expect(ids, `${n.id}: ${id}`).toContain(id);
@@ -41,10 +65,14 @@ describe('Das Tal: Bestand', () => {
 
   it('führt jede Fertigkeit auf Mitgebrachtes zurück, ohne Kreise', () => {
     const da = new Set(MITGEBRACHT);
-    for (let neues = true; neues; ) {
+    for (let neues = true; neues;) {
       neues = false;
       for (const x of KOENNEN)
-        if (!da.has(x.id) && (x.braucht.k ?? []).every((id) => da.has(id)) && (x.braucht.eines ?? []).every((g) => g.some((id) => da.has(id)))) {
+        if (
+          !da.has(x.id) &&
+          (x.braucht.k ?? []).every((id) => da.has(id)) &&
+          (x.braucht.eines ?? []).every((g) => g.some((id) => da.has(id)))
+        ) {
           da.add(x.id);
           neues = true;
         }
@@ -75,7 +103,8 @@ describe('Das Tal: Rechnung', () => {
   });
 
   it('verändert den übergebenen Zustand nicht', () => {
-    const z = neu('savanne', 3), vorher = JSON.stringify(z);
+    const z = neu('savanne', 3),
+      vorher = JSON.stringify(z);
     runde(z, ratePlan(z));
     expect(JSON.stringify(z)).toBe(vorher);
   });
@@ -113,12 +142,17 @@ describe('Das Tal: Rechnung', () => {
     const p = passeAn(z, { ...leererPlan(), sammeln: 9, jagen: 9, felder: 5, versuchen: 3 });
     expect(summe(p)).toBe(HAENDE);
     expect(p.felder).toBe(0);
-    expect(passeAn({ ...z, bindungen: [{ id: 'x', haende: 3, dauer: 2 }] }, { ...leererPlan(), sammeln: 12 }).sammeln).toBe(9);
+    expect(
+      passeAn({ ...z, bindungen: [{ id: 'x', haende: 3, dauer: 2 }] }, { ...leererPlan(), sammeln: 12 })
+        .sammeln,
+    ).toBe(9);
   });
 
   it('gibt mehr Ertrag für mehr Hände, aber immer weniger dazu', () => {
     const z = neu('aue', 1);
-    const e = [1, 2, 3, 4, 5].map((n) => rechne(z, { ...leererPlan(), sammeln: n, handwerk: 1 }).ertrag.sammeln);
+    const e = [1, 2, 3, 4, 5].map(
+      (n) => rechne(z, { ...leererPlan(), sammeln: n, handwerk: 1 }).ertrag.sammeln,
+    );
     const zuwachs = e.slice(1).map((x, i) => x - e[i]!);
     for (const x of zuwachs) expect(x).toBeGreaterThan(0);
     for (let i = 1; i < zuwachs.length; i++) expect(zuwachs[i]!).toBeLessThan(zuwachs[i - 1]!);
@@ -140,7 +174,8 @@ describe('Das Tal: Spielverlauf', () => {
       const p = ratePlan(z);
       return { ...p, versuchen: p.versuchen + p.lehren, lehren: 0 };
     };
-    const verluste = (s: Spieler): number => spiele('aue', 21, 120, s).chronik.filter((e) => e.art === 'verloren').length;
+    const verluste = (s: Spieler): number =>
+      spiele('aue', 21, 120, s).chronik.filter((e) => e.art === 'verloren').length;
     expect(verluste(ohne)).toBeGreaterThan(verluste(ratePlan) + 5);
   });
 
@@ -153,7 +188,11 @@ describe('Das Tal: Spielverlauf', () => {
   }, 20_000);
 
   it('bleibt klein, wenn alle Hände nur Essen holen', () => {
-    const satt: Spieler = (z) => ({ ...leererPlan(), ...(z.wissen.ackerbau ? { felder: 8, sammeln: 3 } : { sammeln: 5, jagen: 4, fischen: 2 }), versuchen: 1 });
+    const satt: Spieler = (z) => ({
+      ...leererPlan(),
+      ...(z.wissen.ackerbau ? { felder: 8, sammeln: 3 } : { sammeln: 5, jagen: 4, fischen: 2 }),
+      versuchen: 1,
+    });
     const z = spiele('aue', 9, 120, satt);
     expect(Object.keys(z.wissen).length).toBeLessThan(30);
   });
@@ -170,7 +209,10 @@ describe('Das Tal: Ereignisse', () => {
     for (const e of EREIGNISSE) {
       expect(e.wahl.length, e.id).toBeGreaterThanOrEqual(2);
       expect(new Set(e.wahl.map((w) => w.id)).size).toBe(e.wahl.length);
-      expect(e.wahl.some((w) => !w.wenn), `${e.id} ohne Bedingung`).toBe(true);
+      expect(
+        e.wahl.some((w) => !w.wenn),
+        `${e.id} ohne Bedingung`,
+      ).toBe(true);
     }
   });
 
@@ -184,7 +226,11 @@ describe('Das Tal: Ereignisse', () => {
             const y: Zustand = { ...z, ereignis: { id: e.id, ziel: Object.keys(z.nachbarn)[0]! } };
             const danach = entscheide({ ...y, vorrat: 0.5 }, w.id);
             for (const f of ANTEILE) expect(Number.isFinite(danach[f]), `${e.id}.${w.id} ${f}`).toBe(true);
-            for (const m in danach.marken) expect(MARKEN[m] ?? ['hochgelegen', 'draenage', 'sauber', 'kopien', 'zugtiere'].includes(m), m).toBeTruthy();
+            for (const m in danach.marken)
+              expect(
+                MARKEN[m] ?? ['hochgelegen', 'draenage', 'sauber', 'kopien', 'zugtiere'].includes(m),
+                m,
+              ).toBeTruthy();
           }
       }
   }, 20_000);

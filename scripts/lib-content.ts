@@ -81,7 +81,9 @@ export function dropDangling(c: Content): string[] {
     return false;
   };
   for (const t of c.tech) t.links = t.links.filter((l) => keep(t.id, l.von));
-  c.vergleiche = c.vergleiche.filter((v) => keep(`Vergleich ${v.id}`, v.a.tech) && keep(`Vergleich ${v.id}`, v.b.tech));
+  c.vergleiche = c.vergleiche.filter(
+    (v) => keep(`Vergleich ${v.id}`, v.a.tech) && keep(`Vergleich ${v.id}`, v.b.tech),
+  );
   for (const e of c.epochen) {
     e.fundstuecke = e.fundstuecke.filter((f) => keep(`Epoche ${e.id}`, f.tech));
     if (e.vergleich && !c.vergleiche.some((v) => v.id === e.vergleich)) delete e.vergleich;
@@ -96,7 +98,8 @@ export function loadContent(entwurf = false): Content {
   const epochen = parseList(join(CONTENT, 'epochen.yaml'), epochSchema, problems);
   const vocabRes = vocabSchema.safeParse(load(join(CONTENT, 'vokabular.yaml')));
   if (!vocabRes.success)
-    for (const i of vocabRes.error.issues) problems.push(`vokabular.yaml › ${i.path.join('.')}: ${i.message}`);
+    for (const i of vocabRes.error.issues)
+      problems.push(`vokabular.yaml › ${i.path.join('.')}: ${i.message}`);
   const tech = yamlFiles(join(CONTENT, 'tech')).flatMap((f) => parseList(f, techSchema, problems)) as Tech[];
   const quellen = yamlFiles(join(CONTENT, 'quellen')).flatMap((f) => parseList(f, sourceSchema, problems));
   const vergleiche = parseList(join(CONTENT, 'vergleiche.yaml'), comparisonSchema, problems);
@@ -106,7 +109,8 @@ export function loadContent(entwurf = false): Content {
   const content: Content = { epochen, vokabular: vocabRes.data!, tech, quellen, vergleiche, pfade };
   if (entwurf) {
     const dropped = dropDangling(content);
-    if (dropped.length) console.warn(`Entwurf: ${dropped.length} Verweise auf fehlende Einträge übersprungen`);
+    if (dropped.length)
+      console.warn(`Entwurf: ${dropped.length} Verweise auf fehlende Einträge übersprungen`);
   }
   const refs = checkReferences(content);
   if (refs.length) throw new ContentError(refs);
@@ -150,17 +154,20 @@ export function checkReferences(c: Content): string[] {
     t.stationen.forEach((s, i) => {
       if (s.region !== 'weltraum' && (s.lat === undefined || s.lon === undefined))
         p.push(`${t.id}: Station „${s.ort}“ ohne Koordinaten`);
-      if (i > 0 && s.jahr < t.stationen[i - 1]!.jahr) p.push(`${t.id}: Stationen nicht zeitlich sortiert (${s.ort})`);
+      if (i > 0 && s.jahr < t.stationen[i - 1]!.jahr)
+        p.push(`${t.id}: Stationen nicht zeitlich sortiert (${s.ort})`);
       if (s.bis !== undefined && s.bis < s.jahr) p.push(`${t.id}: Station ${s.ort} endet vor ihrem Beginn`);
     });
   }
   for (const e of c.epochen) {
-    for (const f of e.fundstuecke) if (!ids.has(f.tech)) p.push(`Epoche ${e.id}: unbekanntes Fundstück ${f.tech}`);
+    for (const f of e.fundstuecke)
+      if (!ids.has(f.tech)) p.push(`Epoche ${e.id}: unbekanntes Fundstück ${f.tech}`);
     if (e.vergleich && !c.vergleiche.some((v) => v.id === e.vergleich))
       p.push(`Epoche ${e.id}: unbekannter Vergleich ${e.vergleich}`);
   }
   for (const v of c.vergleiche) {
-    for (const s of [v.a, v.b]) if (!ids.has(s.tech)) p.push(`Vergleich ${v.id}: unbekannter Eintrag ${s.tech}`);
+    for (const s of [v.a, v.b])
+      if (!ids.has(s.tech)) p.push(`Vergleich ${v.id}: unbekannter Eintrag ${s.tech}`);
     for (const q of v.quellen) if (!src.has(q)) p.push(`Vergleich ${v.id}: unbekannte Quelle ${q}`);
   }
   for (const w of c.pfade)
@@ -171,7 +178,9 @@ export function checkReferences(c: Content): string[] {
 }
 
 function findCycles(tech: Tech[]): string[] {
-  const parents = new Map(tech.map((t) => [t.id, t.links.filter((l) => l.typ !== 'parallel').map((l) => l.von)]));
+  const parents = new Map(
+    tech.map((t) => [t.id, t.links.filter((l) => l.typ !== 'parallel').map((l) => l.von)]),
+  );
   const state = new Map<string, 1 | 2>();
   const out: string[] = [];
   const visit = (id: string, stack: string[]): void => {

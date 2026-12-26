@@ -45,7 +45,8 @@ export const text: VersuchsText = {
     'Wann ein Metall in Gebrauch kam, hängt auch am Feuer. Ein Töpferofen schmilzt Bronze und Kupfer. Eisen blieb darin fest. Es wurde glühend geschmiedet, über zweitausend Jahre bevor Hochöfen es verflüssigten.',
     'Gut gehämmerte Bronze ist härter als weiches Schmiedeeisen. Erst mit etwas Kohlenstoff und dem Abschrecken im Wasser wurde aus Eisen Stahl, der alles davor übertraf.',
   ],
-  vereinfacht: 'Die Werte sind gerundet und gelten für typische Proben: Metalle gehämmert, Bronze mit zwölf Prozent Zinn, Holz entlang der Faser. Echte Stücke streuen stark, Steine und Keramik je nach Rissen um das Doppelte.',
+  vereinfacht:
+    'Die Werte sind gerundet und gelten für typische Proben: Metalle gehämmert, Bronze mit zwölf Prozent Zinn, Holz entlang der Faser. Echte Stücke streuen stark, Steine und Keramik je nach Rissen um das Doppelte.',
   quellen: ['ashby-2011', 'broz-2006', 'domanski-1994', 'tylecote-1976'],
 };
 
@@ -67,7 +68,8 @@ const PROBEN: { wert: Probe; name: string }[] = [
   { wert: 'biegen', name: 'Biegen' },
   { wert: 'erhitzen', name: 'Erhitzen' },
 ];
-const ersterGrad = (id: StoffId): number => STOFFE[id].hitze.find(([, l]) => l !== 'weich')?.[0] ?? STOFFE[id].hitze[0]![0];
+const ersterGrad = (id: StoffId): number =>
+  STOFFE[id].hitze.find(([, l]) => l !== 'weich')?.[0] ?? STOFFE[id].hitze[0]![0];
 
 export default function Materialvergleich() {
   const { loese, geloest } = useLabor();
@@ -83,8 +85,11 @@ export default function Materialvergleich() {
   const [glasritzer, setGlasritzer] = useState<StoffId[]>([]);
   const [arten, setArten] = useState<string[]>([]);
   const [wahl, setWahl] = useState<Partial<Record<string, StoffId>>>({});
-  const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' | null }>({ text: 'Vergleiche immer zwei Stoffe: Zieh die Spitze des einen über die Platte des anderen.' });
-  const kg = lastVon(regler), hoch = lastVon(spitze);
+  const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' | null }>({
+    text: 'Vergleiche immer zwei Stoffe: Zieh die Spitze des einen über die Platte des anderen.',
+  });
+  const kg = lastVon(regler),
+    hoch = lastVon(spitze);
   const biegung = useMemo<[Biegung, Biegung]>(() => {
     // Was einmal verbogen oder gebrochen ist, bleibt es, auch wenn die Last sinkt
     const f = (id: StoffId): Biegung => {
@@ -99,7 +104,10 @@ export default function Materialvergleich() {
   useEffect(() => r.p.current?.zeige(probe), [probe, r.da, r.p]);
   useEffect(() => r.p.current?.stoffe(a, c), [a, c, r.da, r.p]);
   useEffect(() => r.p.current?.biege(biegung, kg), [biegung, kg, r.da, r.p]);
-  useEffect(() => r.p.current?.heize(grad, [imFeuer(a, grad).lage, imFeuer(c, grad).lage]), [grad, a, c, r.da, r.p]);
+  useEffect(
+    () => r.p.current?.heize(grad, [imFeuer(a, grad).lage, imFeuer(c, grad).lage]),
+    [grad, a, c, r.da, r.p],
+  );
 
   const merke = (id: StoffId, x: Protokoll): void => setProt((p) => ({ ...p, [id]: { ...p[id], ...x } }));
   const waehle = (seite: 'a' | 'c', id: StoffId): void => {
@@ -112,18 +120,32 @@ export default function Materialvergleich() {
     }
     setRegler(0);
     setSpitze(0);
-    if (probe === 'erhitzen') pruefeHitze(grad, seite === 'a' ? id : id === a ? c : a, seite === 'c' ? id : id === c ? a : c);
-    else setBefund({ text: probe === 'ritzen' ? 'Neue Paarung. Wer ritzt wen?' : 'Frische Streifen liegen auf. Häng Gewicht an.' });
+    if (probe === 'erhitzen')
+      pruefeHitze(grad, seite === 'a' ? id : id === a ? c : a, seite === 'c' ? id : id === c ? a : c);
+    else
+      setBefund({
+        text:
+          probe === 'ritzen'
+            ? 'Neue Paarung. Wer ritzt wen?'
+            : 'Frische Streifen liegen auf. Häng Gewicht an.',
+      });
   };
   const ritze = (): void => {
     if (ritzend) return;
-    const e = ritzt(a, c), A = STOFFE[a].name, C = STOFFE[c].name;
+    const e = ritzt(a, c),
+      A = STOFFE[a].name,
+      C = STOFFE[c].name;
     const ende = (): void => {
       setRitzend(false);
       merke(a, { mohs: true });
       merke(c, { mohs: true });
       setBefund({
-        text: e === 1 ? `${A} ritzt ${C}. Zurück bleibt eine Rille.` : e === -1 ? `${A} hinterlässt auf ${C} nur einen Strich aus eigenem Abrieb. ${C} ist härter.` : `${A} und ${C} sind fast gleich hart. Beide bekommen feine Spuren.`,
+        text:
+          e === 1
+            ? `${A} ritzt ${C}. Zurück bleibt eine Rille.`
+            : e === -1
+              ? `${A} hinterlässt auf ${C} nur einen Strich aus eigenem Abrieb. ${C} ist härter.`
+              : `${A} und ${C} sind fast gleich hart. Beide bekommen feine Spuren.`,
         art: e === 1 ? 'gut' : null,
       });
       const ritzer = c === 'glas' && e === 1 ? a : a === 'glas' && e === -1 ? c : null;
@@ -141,12 +163,19 @@ export default function Materialvergleich() {
     setRegler(x);
     if (x <= spitze) return;
     setSpitze(x);
-    const vor = lastVon(spitze), jetzt = lastVon(x), neu: string[] = [], sorten = new Set(arten);
+    const vor = lastVon(spitze),
+      jetzt = lastVon(x),
+      neu: string[] = [],
+      sorten = new Set(arten);
     for (const id of [a, c]) {
       const g = grenzlast(id);
       if (vor < g && jetzt >= g) {
         const q = biege(id, jetzt).lage;
-        neu.push(q === 'gebrochen' ? `${STOFFE[id].name} bricht bei ${zahl(g, g < 10 ? 1 : 0)} Kilogramm.` : `${STOFFE[id].name} gibt bei ${zahl(g, g < 10 ? 1 : 0)} Kilogramm nach und bleibt krumm.`);
+        neu.push(
+          q === 'gebrochen'
+            ? `${STOFFE[id].name} bricht bei ${zahl(g, g < 10 ? 1 : 0)} Kilogramm.`
+            : `${STOFFE[id].name} gibt bei ${zahl(g, g < 10 ? 1 : 0)} Kilogramm nach und bleibt krumm.`,
+        );
         sorten.add(q);
         merke(id, { last: true });
         klang(q === 'gebrochen' ? 'bruch' : 'dumpf');
@@ -159,11 +188,24 @@ export default function Materialvergleich() {
     }
   };
   function pruefeHitze(g: number, x = a, y = c): void {
-    const p = imFeuer(x, g), q = imFeuer(y, g);
-    for (const [id, l] of [[x, p], [y, q]] as const) if (l.lage !== 'fest' && l.lage !== 'weich') merke(id, { hitze: `${zahl(ersterGrad(id))} °C` });
-    setBefund({ text: `${feuerFuer(g).name}, ${zahl(g)} Grad: ${STOFFE[x].name} ${p.text}. ${STOFFE[y].name} ${q.text}.` });
+    const p = imFeuer(x, g),
+      q = imFeuer(y, g);
+    for (const [id, l] of [
+      [x, p],
+      [y, q],
+    ] as const)
+      if (l.lage !== 'fest' && l.lage !== 'weich') merke(id, { hitze: `${zahl(ersterGrad(id))} °C` });
+    setBefund({
+      text: `${feuerFuer(g).name}, ${zahl(g)} Grad: ${STOFFE[x].name} ${p.text}. ${STOFFE[y].name} ${q.text}.`,
+    });
     const paar = [x, y];
-    if (paar.includes('bronze') && paar.includes('kupfer') && imFeuer('bronze', g).lage === 'fluessig' && imFeuer('kupfer', g).lage === 'fest') loese('schmelzen');
+    if (
+      paar.includes('bronze') &&
+      paar.includes('kupfer') &&
+      imFeuer('bronze', g).lage === 'fluessig' &&
+      imFeuer('kupfer', g).lage === 'fest'
+    )
+      loese('schmelzen');
   }
   const richtig = AUFTRAEGE.filter((x) => wahl[x.id] && pruefe(x, wahl[x.id]!).gut).length;
   const entscheide = (id: string, w: StoffId): void => {
@@ -176,24 +218,47 @@ export default function Materialvergleich() {
   };
   const kurven = useMemo(() => {
     const getestet = REIHE.filter((id) => prot[id]?.last && id !== a && id !== c);
-    return [...getestet.map((id) => ({ id, p: verlauf(id, grenzlast(id) * (STOFFE[id].art === 'zaeh' ? 1.35 : 1.02)), dick: 1.2, gestrichelt: true })), ...([a, c].map((id) => ({ id, p: verlauf(id, hoch), dick: 2.6, gestrichelt: false })))];
+    return [
+      ...getestet.map((id) => ({
+        id,
+        p: verlauf(id, grenzlast(id) * (STOFFE[id].art === 'zaeh' ? 1.35 : 1.02)),
+        dick: 1.2,
+        gestrichelt: true,
+      })),
+      ...[a, c].map((id) => ({ id, p: verlauf(id, hoch), dick: 2.6, gestrichelt: false })),
+    ];
   }, [prot, a, c, hoch]);
   const maxKg = Math.max(12, ...kurven.map((k) => k.p.at(-1)?.[1] ?? 0)) * 1.15;
   // Namen am Ende der Kurven, von oben nach unten auseinandergerückt
   const namen = kurven
     .filter((k) => k.p.at(-1)![1] >= maxKg * 0.03)
-    .map((k) => ({ k, x: 46 + (k.p.at(-1)![0] / 62) * 342, y: Math.max(24, 230 - 41 - (k.p.at(-1)![1] / maxKg) * (230 - 48)) }))
+    .map((k) => ({
+      k,
+      x: 46 + (k.p.at(-1)![0] / 62) * 342,
+      y: Math.max(24, 230 - 41 - (k.p.at(-1)![1] / maxKg) * (230 - 48)),
+    }))
     .sort((p, q) => q.y - p.y);
-  for (let i = 1; i < namen.length; i++) if (Math.abs(namen[i]!.x - namen[i - 1]!.x) < 90) namen[i]!.y = Math.min(namen[i]!.y, namen[i - 1]!.y - 13);
+  for (let i = 1; i < namen.length; i++)
+    if (Math.abs(namen[i]!.x - namen[i - 1]!.x) < 90)
+      namen[i]!.y = Math.min(namen[i]!.y, namen[i - 1]!.y - 13);
   const wechsle = (p: Probe): void => {
     setProbe(p);
     if (p === 'erhitzen') pruefeHitze(grad);
-    else setBefund({ text: p === 'ritzen' ? 'Zieh die Spitze des ersten Stoffs über die Platte des zweiten.' : 'Zwei gleiche Streifen, zwei Haken. Häng an beide dasselbe Gewicht.' });
+    else
+      setBefund({
+        text:
+          p === 'ritzen'
+            ? 'Zieh die Spitze des ersten Stoffs über die Platte des zweiten.'
+            : 'Zwei gleiche Streifen, zwei Haken. Häng an beide dasselbe Gewicht.',
+      });
   };
   return (
     <>
       <Tisch>
-        <Leinwand r={r} label={`Prüfstand. ${STOFFE[a].name} links und ${STOFFE[c].name} rechts, Probe: ${PROBEN.find((p) => p.wert === probe)!.name}.`} />
+        <Leinwand
+          r={r}
+          label={`Prüfstand. ${STOFFE[a].name} links und ${STOFFE[c].name} rechts, Probe: ${PROBEN.find((p) => p.wert === probe)!.name}.`}
+        />
       </Tisch>
       <Griffe>
         <Segmente label="Probe" wert={probe} optionen={PROBEN} onWahl={wechsle} />
@@ -216,7 +281,14 @@ export default function Materialvergleich() {
         )}
         {probe === 'biegen' && (
           <>
-            <Regler label="Gewicht am Haken" wert={regler} min={0} max={100} text={`${zahl(kg, kg < 10 ? 1 : 0)} kg`} onWert={belaste} />
+            <Regler
+              label="Gewicht am Haken"
+              wert={regler}
+              min={0}
+              max={100}
+              text={`${zahl(kg, kg < 10 ? 1 : 0)} kg`}
+              onWert={belaste}
+            />
             <Knopf
               disabled={!spitze}
               onClick={() => {
@@ -260,13 +332,21 @@ export default function Materialvergleich() {
               </thead>
               <tbody>
                 {REIHE.map((id) => {
-                  const p = prot[id], S = STOFFE[id];
+                  const p = prot[id],
+                    S = STOFFE[id];
                   return (
                     <tr key={id} data-an={id === a || id === c || undefined}>
                       <th scope="row">{S.name}</th>
                       {(['a', 'c'] as const).map((seite) => (
                         <td key={seite}>
-                          <button type="button" role="radio" aria-checked={(seite === 'a' ? a : c) === id} aria-label={`${S.name} ${seite === 'a' ? 'als ersten' : 'als zweiten'} Stoff wählen`} disabled={ritzend} onClick={() => waehle(seite, id)} />
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={(seite === 'a' ? a : c) === id}
+                            aria-label={`${S.name} ${seite === 'a' ? 'als ersten' : 'als zweiten'} Stoff wählen`}
+                            disabled={ritzend}
+                            onClick={() => waehle(seite, id)}
+                          />
                         </td>
                       ))}
                       <td>{p?.mohs ? zahl(mohs(S.hv), 1) : ''}</td>
@@ -278,13 +358,40 @@ export default function Materialvergleich() {
               </tbody>
             </table>
           </div>
-          <p className={s.fuss}>Was du misst, trägt sich hier ein. Härte nach Mohs, von 1 wie Talk bis 10 wie Diamant.</p>
+          <p className={s.fuss}>
+            Was du misst, trägt sich hier ein. Härte nach Mohs, von 1 wie Talk bis 10 wie Diamant.
+          </p>
         </Gruppe>
         {probe === 'biegen' && (
-          <Kurve label="Durchbiegung und Last der geprüften Stoffe" reihen={kurven} x={[0, 62]} y={[0, maxKg]} xName="Durchbiegung in Millimetern" yName="Last in Kilogramm" xMarken={[[0, '0'], [20, '20'], [40, '40'], [60, '60']]} yMarken={[0, 0.5, 1].map((q) => [Math.round(maxKg * 0.87 * q), String(Math.round(maxKg * 0.87 * q))] as const)} hoehe={230}>
+          <Kurve
+            label="Durchbiegung und Last der geprüften Stoffe"
+            reihen={kurven}
+            x={[0, 62]}
+            y={[0, maxKg]}
+            xName="Durchbiegung in Millimetern"
+            yName="Last in Kilogramm"
+            xMarken={[
+              [0, '0'],
+              [20, '20'],
+              [40, '40'],
+              [60, '60'],
+            ]}
+            yMarken={[0, 0.5, 1].map(
+              (q) => [Math.round(maxKg * 0.87 * q), String(Math.round(maxKg * 0.87 * q))] as const,
+            )}
+            hoehe={230}
+          >
             {namen.map(({ k, x, y }) => {
               return (
-                <text key={k.id} x={Math.min(x + 5, 384)} y={y} textAnchor={x > 270 ? 'end' : 'start'} fontSize={12} fontWeight={k.gestrichelt ? 420 : 640} fill={k.gestrichelt ? 'var(--fg-2)' : 'var(--fg)'}>
+                <text
+                  key={k.id}
+                  x={Math.min(x + 5, 384)}
+                  y={y}
+                  textAnchor={x > 270 ? 'end' : 'start'}
+                  fontSize={12}
+                  fontWeight={k.gestrichelt ? 420 : 640}
+                  fill={k.gestrichelt ? 'var(--fg-2)' : 'var(--fg)'}
+                >
                   {STOFFE[k.id].name}
                 </text>
               );
@@ -294,11 +401,16 @@ export default function Materialvergleich() {
         <Gruppe titel="Welcher Stoff wofür?">
           <ul className={s.auftrag}>
             {AUFTRAEGE.map((x) => {
-              const w = wahl[x.id], q = w ? pruefe(x, w) : null;
+              const w = wahl[x.id],
+                q = w ? pruefe(x, w) : null;
               return (
                 <li key={x.id}>
                   <label htmlFor={`auftrag-${x.id}`}>{x.was}</label>
-                  <select id={`auftrag-${x.id}`} value={w ?? ''} onChange={(e) => entscheide(x.id, e.target.value as StoffId)}>
+                  <select
+                    id={`auftrag-${x.id}`}
+                    value={w ?? ''}
+                    onChange={(e) => entscheide(x.id, e.target.value as StoffId)}
+                  >
                     <option value="" disabled>
                       Stoff wählen
                     </option>
@@ -317,7 +429,9 @@ export default function Materialvergleich() {
               );
             })}
           </ul>
-          <p className={s.fuss}>{geloest.has('auftrag') ? 'Alle fünf gefunden.' : `${richtig} von ${AUFTRAEGE.length} gefunden.`}</p>
+          <p className={s.fuss}>
+            {geloest.has('auftrag') ? 'Alle fünf gefunden.' : `${richtig} von ${AUFTRAEGE.length} gefunden.`}
+          </p>
         </Gruppe>
       </Steuerung>
     </>
@@ -349,33 +463,66 @@ function gluehfarbe(grad: number, c: THREE.Color): number {
   return 0.3 + 2.1 * x ** 1.3;
 }
 const ORT: Record<Probe, [V3, [number, number], V3]> = {
-  ritzen: [[-9, 0.62, 0], [2.05, 1.25], [0.25, 0.62, 1]],
-  biegen: [[0, 1.22, 0], [2.9, 1.75], [0.35, 0.28, 1]],
-  erhitzen: [[9, 0.9, 0.1], [2.3, 1.45], [0.15, 0.5, 1]],
+  ritzen: [
+    [-9, 0.62, 0],
+    [2.05, 1.25],
+    [0.25, 0.62, 1],
+  ],
+  biegen: [
+    [0, 1.22, 0],
+    [2.9, 1.75],
+    [0.35, 0.28, 1],
+  ],
+  erhitzen: [
+    [9, 0.9, 0.1],
+    [2.3, 1.45],
+    [0.15, 0.5, 1],
+  ],
 };
-const SPANN = 2, HOCH = 2.45, STREIFEN = 0.115;
+const SPANN = 2,
+  HOCH = 2.45,
+  STREIFEN = 0.115;
 
 /** Streifen als Netz, dessen Mittellinie gebogen wird */
 function streifen(): { geo: Geo; form: (mm: number, plastisch: number, bruch: number) => void } {
   // Zwei Hälften, die erst beim Bruch auseinanderfallen
-  const teile = [-1, 1].map((s) => new THREE.BoxGeometry(2.3, STREIFEN, 0.36, 24, 1, 1).translate(s * 1.15, 0, 0));
-  const geo = verbinde(teile.map((g) => tex(g, 'x'))), p = geo.getAttribute('position') as THREE.BufferAttribute;
-  const basis = Float32Array.from(p.array as Float32Array), haelfte = p.count / 2;
+  const teile = [-1, 1].map((s) =>
+    new THREE.BoxGeometry(2.3, STREIFEN, 0.36, 24, 1, 1).translate(s * 1.15, 0, 0),
+  );
+  const geo = verbinde(teile.map((g) => tex(g, 'x'))),
+    p = geo.getAttribute('position') as THREE.BufferAttribute;
+  const basis = Float32Array.from(p.array as Float32Array),
+    haelfte = p.count / 2;
   return {
     geo,
     form: (mm, plastisch, bruch) => {
       const d = mm / 50;
       for (let i = 0; i < p.count; i++) {
-        const x = basis[i * 3]!, y = basis[i * 3 + 1]!, q = Math.min(1, Math.abs(x) / SPANN);
+        const x = basis[i * 3]!,
+          y = basis[i * 3 + 1]!,
+          q = Math.min(1, Math.abs(x) / SPANN);
         // elastische Linie oben, geknickte Linie nach dem Fließen
-        const xi = (1 - q) / 2, el = 1 - (3 * xi - 4 * xi ** 3) , knick = q;
-        const w = Math.abs(x) <= SPANN ? el * (1 - plastisch) + knick * plastisch : 1 + (Math.abs(x) - SPANN) / SPANN * (1.5 * (1 - plastisch) + plastisch);
-        let yy = y - d * (1 - w), xx = x;
-        const steil = (d / SPANN) * (Math.abs(x) <= SPANN ? 1.5 * (1 - (1 - q) ** 2) * (1 - plastisch) + plastisch : 1.5 * (1 - plastisch) + plastisch) * Math.sign(x);
+        const xi = (1 - q) / 2,
+          el = 1 - (3 * xi - 4 * xi ** 3),
+          knick = q;
+        const w =
+          Math.abs(x) <= SPANN
+            ? el * (1 - plastisch) + knick * plastisch
+            : 1 + ((Math.abs(x) - SPANN) / SPANN) * (1.5 * (1 - plastisch) + plastisch);
+        let yy = y - d * (1 - w),
+          xx = x;
+        const steil =
+          (d / SPANN) *
+          (Math.abs(x) <= SPANN
+            ? 1.5 * (1 - (1 - q) ** 2) * (1 - plastisch) + plastisch
+            : 1.5 * (1 - plastisch) + plastisch) *
+          Math.sign(x);
         xx -= y * steil * 0.8 + Math.sign(x) * d * d * 0.06 * q;
         if (bruch > 0) {
           // zwei Hälften kippen um ihre Auflage und rutschen ab
-          const s = i < haelfte ? -1 : 1, a = s * bruch * 0.62, dx = x - s * SPANN;
+          const s = i < haelfte ? -1 : 1,
+            a = s * bruch * 0.62,
+            dx = x - s * SPANN;
           xx = s * SPANN + dx * Math.cos(a) - y * Math.sin(a) + s * bruch * 0.1;
           yy = y * Math.cos(a) + dx * Math.sin(a);
           if (Math.abs(x) < 0.01) xx -= s * (0.03 + 0.03 * Math.sin(i * 7.3));
@@ -390,7 +537,15 @@ function streifen(): { geo: Geo; form: (mm: number, plastisch: number, bruch: nu
 
 function baue(u: Parameters<typeof werkbank>[0]): Bank {
   const [z0, , v0] = ORT.ritzen;
-  const b = werkbank(u, { blick: v0, ziel: z0, rahmen: [5.4, 1.8], boden: null, neigung: [0.5, 1.45], licht: [-1.8, 3.6, 2.6], belichtung: 1.2 }) as Bank;
+  const b = werkbank(u, {
+    blick: v0,
+    ziel: z0,
+    rahmen: [5.4, 1.8],
+    boden: null,
+    neigung: [0.5, 1.45],
+    licht: [-1.8, 3.6, 2.6],
+    belichtung: 1.2,
+  }) as Bank;
   b.licht.target.position.set(0, 0, 0);
   const f = new Bau();
   const platte = stoff('holz', { farbe: '#6d4b30', farbe2: '#482f1d', skala: 0.7 });
@@ -400,21 +555,48 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     f.nimm(kasten(0.34, HOCH - 0.2, 0.2, 0.03, 'y'), 'guss', [x, (HOCH - 0.2) / 2, 0]);
     f.nimm(kasten(0.5, 0.1, 2.3, 0.03), 'guss', [x, 0.05, 0]);
     f.nimm(kasten(0.3, 0.14, 2.1, 0.03), 'guss', [x, HOCH - 0.26, 0]);
-    f.nimm(rohr([[x, HOCH - 0.1, -1.02], [x, HOCH - 0.1, 1.02]], () => 0.085, { seg: 14 }), 'stahl');
+    f.nimm(
+      rohr(
+        [
+          [x, HOCH - 0.1, -1.02],
+          [x, HOCH - 0.1, 1.02],
+        ],
+        () => 0.085,
+        { seg: 14 },
+      ),
+      'stahl',
+    );
   }
   // Maßstab hinter den Streifen: ein Strich je Zentimeter Durchbiegung
-  f.nimm(kasten(0.62, 1.74, 0.03, 0.01, 'y'), stoff('glatt', { farbe: '#c9c6b8', rau: 0.7 }), [0.75, HOCH - 0.72, -1.2]);
+  f.nimm(kasten(0.62, 1.74, 0.03, 0.01, 'y'), stoff('glatt', { farbe: '#c9c6b8', rau: 0.7 }), [
+    0.75,
+    HOCH - 0.72,
+    -1.2,
+  ]);
   f.nimm(kasten(0.08, HOCH - 1.4, 0.05, 0.01, 'y'), 'guss', [0.75, (HOCH - 1.4) / 2, -1.24]);
   f.nimm(kasten(0.7, 0.06, 0.5, 0.02), 'guss', [0.75, 0.03, -1.24]);
-  for (let i = 0; i <= 7; i++) f.nimm(kasten(i % 5 ? 0.22 : 0.44, 0.018, 0.01, 0.002), 'schwarz', [0.55 + (i % 5 ? 0 : 0.11), HOCH - i * 0.2, -1.18]);
+  for (let i = 0; i <= 7; i++)
+    f.nimm(kasten(i % 5 ? 0.22 : 0.44, 0.018, 0.01, 0.002), 'schwarz', [
+      0.55 + (i % 5 ? 0 : 0.11),
+      HOCH - i * 0.2,
+      -1.18,
+    ]);
   // Herd
-  const O = ORT.erhitzen[0][0], stein = stoff('mauer', { farbe: '#6f5244', farbe2: '#54392e', farbe3: '#8d8272', skala: 1.1 });
+  const O = ORT.erhitzen[0][0],
+    stein = stoff('mauer', { farbe: '#6f5244', farbe2: '#54392e', farbe3: '#8d8272', skala: 1.1 });
   f.nimm(kasten(4.1, 0.42, 2.5, 0.04, 'y'), stein, [O, 0.21, 0]);
   f.nimm(kasten(4.1, 1.9, 0.4, 0.04, 'y'), stein, [O, 1.35, -1.05]);
   for (const x of [-1, 1]) f.nimm(kasten(0.4, 1.5, 1.75, 0.04, 'y'), stein, [O + x * 1.85, 1.15, 0]);
   for (let i = 0; i < 70; i++) {
-    const q = zufall(i + 3), x = (q() - 0.5) * 3.1, zz = (q() - 0.5) * 1.5;
-    f.nimm(kasten(0.2 + q() * 0.16, 0.14, 0.14 + q() * 0.1, 0.03), i % 3 ? glut(1.7) : stoff('glatt', { farbe: '#1b1816', rau: 0.95 }), [O + x, 0.48 + q() * 0.06, zz], [q() * 60, q() * 180, q() * 60]);
+    const q = zufall(i + 3),
+      x = (q() - 0.5) * 3.1,
+      zz = (q() - 0.5) * 1.5;
+    f.nimm(
+      kasten(0.2 + q() * 0.16, 0.14, 0.14 + q() * 0.1, 0.03),
+      i % 3 ? glut(1.7) : stoff('glatt', { farbe: '#1b1816', rau: 0.95 }),
+      [O + x, 0.48 + q() * 0.06, zz],
+      [q() * 60, q() * 180, q() * 60],
+    );
   }
   b.gruppe.add(f.fertig());
 
@@ -422,12 +604,26 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
   const RX = ORT.ritzen[0][0];
   const tafel = new THREE.Mesh(tex(kasten(3, 0.2, 1.7, 0.03), 'x'), probenstoff('stahl'));
   tafel.position.set(RX, 0.12, 0);
-  const stift = new THREE.Group(), stiftnetz = new THREE.Mesh(tex(zyl(0.13, 0.13, 1.25, 26, 0.01), 'y'), probenstoff('feuerstein')), stiftspitze = new THREE.Mesh(tex(zyl(0.014, 0.13, 0.36, 26, 0.002), 'y'), stiftnetz.material);
+  const stift = new THREE.Group(),
+    stiftnetz = new THREE.Mesh(tex(zyl(0.13, 0.13, 1.25, 26, 0.01), 'y'), probenstoff('feuerstein')),
+    stiftspitze = new THREE.Mesh(tex(zyl(0.014, 0.13, 0.36, 26, 0.002), 'y'), stiftnetz.material);
   stiftnetz.position.y = 0.36 + 0.625;
   stiftspitze.position.y = 0.18;
   const zange = new Bau();
   zange.nimm(zyl(0.2, 0.2, 0.42, 30, 0.03), 'stahl', [0, 1.15, 0]);
-  zange.nimm(rohr([[0, 1.3, 0], [0.1, 1.72, 0.05], [0.42, 2.15, 0.12], [1.3, 2.7, 0.3]], () => 0.11, { seg: 16 }), 'holz');
+  zange.nimm(
+    rohr(
+      [
+        [0, 1.3, 0],
+        [0.1, 1.72, 0.05],
+        [0.42, 2.15, 0.12],
+        [1.3, 2.7, 0.3],
+      ],
+      () => 0.11,
+      { seg: 16 },
+    ),
+    'holz',
+  );
   stift.add(stiftnetz, stiftspitze, zange.fertig());
   stift.rotation.z = -0.2;
   b.gruppe.add(tafel, stift);
@@ -436,13 +632,17 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
   spurBild.height = 64;
   const spurTex = new THREE.CanvasTexture(spurBild);
   spurTex.colorSpace = THREE.SRGBColorSpace;
-  const spur = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.15).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: spurTex, transparent: true, roughness: 0.9, depthWrite: false }));
+  const spur = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.4, 0.15).rotateX(-Math.PI / 2),
+    new THREE.MeshStandardMaterial({ map: spurTex, transparent: true, roughness: 0.9, depthWrite: false }),
+  );
   spur.position.set(RX, 0.2235, 0.1);
   spur.visible = false;
   b.gruppe.add(spur);
   let ritz = { an: false, uhr: 0, e: 0 as 1 | 0 | -1, dann: null as (() => void) | null };
   const maleSpur = (bis: number, e: 1 | 0 | -1): void => {
-    const c = spurBild.getContext('2d')!, q = zufall(5);
+    const c = spurBild.getContext('2d')!,
+      q = zufall(5);
     c.clearRect(0, 0, 1024, 64);
     const farbe = AUSSEHEN[A][1].farbe!;
     for (let x = 0; x < 1024 * bis; x += 3) {
@@ -466,19 +666,57 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
 
   // ---------- Biegen
   const paar = [0.62, -0.62].map((zz) => {
-    const st = streifen(), m = new THREE.Mesh(st.geo, probenstoff('holz')), g = new THREE.Group();
+    const st = streifen(),
+      m = new THREE.Mesh(st.geo, probenstoff('holz')),
+      g = new THREE.Group();
     m.castShadow = m.receiveShadow = true;
     m.frustumCulled = false;
     g.position.set(0, HOCH, zz);
     g.add(m);
     const hb = new Bau();
-    hb.nimm(rohr([[0, 0.12, 0.24], [0, 0.12, -0.24]], () => 0.035, { seg: 10 }), 'stahl');
-    for (const q of [-1, 1]) hb.nimm(rohr([[0, 0.12, q * 0.24], [0, -0.18, q * 0.24], [0, -0.42, 0]], () => 0.028, { seg: 10 }), 'stahl');
-    hb.nimm(rohr([[0, -0.4, 0], [0, -0.66, 0]], () => 0.035, { seg: 10 }), 'stahl');
+    hb.nimm(
+      rohr(
+        [
+          [0, 0.12, 0.24],
+          [0, 0.12, -0.24],
+        ],
+        () => 0.035,
+        { seg: 10 },
+      ),
+      'stahl',
+    );
+    for (const q of [-1, 1])
+      hb.nimm(
+        rohr(
+          [
+            [0, 0.12, q * 0.24],
+            [0, -0.18, q * 0.24],
+            [0, -0.42, 0],
+          ],
+          () => 0.028,
+          { seg: 10 },
+        ),
+        'stahl',
+      );
+    hb.nimm(
+      rohr(
+        [
+          [0, -0.4, 0],
+          [0, -0.66, 0],
+        ],
+        () => 0.035,
+        { seg: 10 },
+      ),
+      'stahl',
+    );
     hb.nimm(zyl(0.3, 0.3, 0.05, 36, 0.01), 'stahl', [0, -0.66, 0]);
-    const haken = hb.fertig(), scheiben = new THREE.Group();
+    const haken = hb.fertig(),
+      scheiben = new THREE.Group();
     for (let i = 0; i < 9; i++) {
-      const s2 = new THREE.Mesh(tex(zyl(0.17 + i * 0.012, 0.17 + i * 0.012, 0.075, 34, 0.012), 'y'), stoff('guss', { farbe: '#3a4046' }));
+      const s2 = new THREE.Mesh(
+        tex(zyl(0.17 + i * 0.012, 0.17 + i * 0.012, 0.075, 34, 0.012), 'y'),
+        stoff('guss', { farbe: '#3a4046' }),
+      );
       s2.position.y = -0.6 + i * 0.079;
       s2.castShadow = true;
       scheiben.add(s2);
@@ -486,15 +724,36 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     haken.add(scheiben);
     g.add(haken);
     b.gruppe.add(g);
-    return { ...st, m, g, haken, scheiben, mm: 0, soll: { mm: 0, bleibt: 0, lage: 'haelt' } as Biegung, bruch: 0, pl: 0 };
+    return {
+      ...st,
+      m,
+      g,
+      haken,
+      scheiben,
+      mm: 0,
+      soll: { mm: 0, bleibt: 0, lage: 'haelt' } as Biegung,
+      bruch: 0,
+      pl: 0,
+    };
   });
 
   // ---------- Erhitzen
   const tiegel = [-0.85, 0.85].map((x) => {
-    const g = new THREE.Group(), tb = new Bau();
+    const g = new THREE.Group(),
+      tb = new Bau();
     g.position.set(O + x, 0.62, 0.15);
     tb.nimm(kasten(1.15, 0.09, 1.0, 0.03), stoff('ton', { farbe: '#6d5a4c', farbe2: '#4e4038' }), [0, 0, 0]);
-    for (const [bx, bz, w, t] of [[0, 0.46, 1.15, 0.08], [0, -0.46, 1.15, 0.08], [0.54, 0, 0.08, 1], [-0.54, 0, 0.08, 1]] as [number, number, number, number][]) tb.nimm(kasten(w, 0.17, t, 0.02), stoff('ton', { farbe: '#6d5a4c', farbe2: '#4e4038' }), [bx, 0.08, bz]);
+    for (const [bx, bz, w, t] of [
+      [0, 0.46, 1.15, 0.08],
+      [0, -0.46, 1.15, 0.08],
+      [0.54, 0, 0.08, 1],
+      [-0.54, 0, 0.08, 1],
+    ] as [number, number, number, number][])
+      tb.nimm(kasten(w, 0.17, t, 0.02), stoff('ton', { farbe: '#6d5a4c', farbe2: '#4e4038' }), [
+        bx,
+        0.08,
+        bz,
+      ]);
     g.add(tb.fertig());
     const block = new THREE.Mesh(tex(kasten(0.5, 0.5, 0.5, 0.035), 'y'), probenstoff('kupfer'));
     block.geometry.translate(0, 0.25, 0);
@@ -504,9 +763,13 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     lache.scale.set(1.12, 1, 0.98);
     lache.position.y = 0.09;
     lache.visible = false;
-    const scherben = new THREE.Group(), q = zufall(8);
+    const scherben = new THREE.Group(),
+      q = zufall(8);
     for (let i = 0; i < 9; i++) {
-      const s2 = new THREE.Mesh(tex(new THREE.TetrahedronGeometry(0.11 + q() * 0.13).toNonIndexed(), 'y'), block.material);
+      const s2 = new THREE.Mesh(
+        tex(new THREE.TetrahedronGeometry(0.11 + q() * 0.13).toNonIndexed(), 'y'),
+        block.material,
+      );
       s2.position.set((q() - 0.5) * 0.7, 0.13, (q() - 0.5) * 0.55);
       s2.rotation.set(q() * 6, q() * 6, q() * 6);
       s2.castShadow = true;
@@ -518,7 +781,17 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     brand.visible = false;
     g.add(block, lache, scherben, brand);
     b.gruppe.add(g);
-    return { g, block, lache, scherben, brand, lage: 'fest' as Hitzelage, t: 0, farbe: new THREE.Color(), rau: 0.4 };
+    return {
+      g,
+      block,
+      lache,
+      scherben,
+      brand,
+      lage: 'fest' as Hitzelage,
+      t: 0,
+      farbe: new THREE.Color(),
+      rau: 0.4,
+    };
   });
   const feuer = [-1.35, 0, 1.35].map((x, i) => {
     const m = flamme(1.15, 0.42, 5, 11 + i);
@@ -530,7 +803,11 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
   schein.position.set(O, 1.3, 0.5);
   b.gruppe.add(schein);
 
-  let A: StoffId = 'feuerstein', C: StoffId = 'stahl', probe: Probe = 'ritzen', grad = 20, gradZeig = 20;
+  let A: StoffId = 'feuerstein',
+    C: StoffId = 'stahl',
+    probe: Probe = 'ritzen',
+    grad = 20,
+    gradZeig = 20;
   const blick = new THREE.Vector3(...z0);
   b.zeige = (p) => {
     probe = p;
@@ -597,14 +874,26 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     tiegel.forEach((t, i) => (t.lage = lagen[i]!));
     u.anstoss();
   };
-  const kohle = new THREE.Color('#0d0c0b'), asche = new THREE.Color('#b9b5ac'), kalk = new THREE.Color('#f4f1e8'), gl = new THREE.Color();
+  const kohle = new THREE.Color('#0d0c0b'),
+    asche = new THREE.Color('#b9b5ac'),
+    kalk = new THREE.Color('#f4f1e8'),
+    gl = new THREE.Color();
   b.bewege = (dt) => {
     let wach = false;
     // Ritzen
     if (ritz.an) {
       ritz.uhr += dt / (u.ruhig ? 0.5 : 1.5);
-      const t = klemme((ritz.uhr - 0.15) / 0.7), zit = ritz.e > 0 ? Math.sin(ritz.uhr * 90) * 0.006 : 0;
-      stift.position.set(RX - 1.2 + 2.4 * t, 0.222 - (ritz.e > 0 ? 0.03 : 0) + (ritz.uhr < 0.15 ? (0.15 - ritz.uhr) * 2 : 0) + (ritz.uhr > 0.88 ? (ritz.uhr - 0.88) * 2.4 : 0) + zit, 0.1);
+      const t = klemme((ritz.uhr - 0.15) / 0.7),
+        zit = ritz.e > 0 ? Math.sin(ritz.uhr * 90) * 0.006 : 0;
+      stift.position.set(
+        RX - 1.2 + 2.4 * t,
+        0.222 -
+          (ritz.e > 0 ? 0.03 : 0) +
+          (ritz.uhr < 0.15 ? (0.15 - ritz.uhr) * 2 : 0) +
+          (ritz.uhr > 0.88 ? (ritz.uhr - 0.88) * 2.4 : 0) +
+          zit,
+        0.1,
+      );
       maleSpur(t, ritz.e);
       if (ritz.uhr >= 1) {
         ritz.an = false;
@@ -619,7 +908,9 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     }
     // Biegen
     for (const p of paar) {
-      const mm = daempfe(p.mm, p.soll.mm, p.soll.lage === 'gebrochen' ? 30 : 9, dt), br = daempfe(p.bruch, p.soll.lage === 'gebrochen' ? 1 : 0, 5, dt), pl = p.soll.mm > 0.1 ? klemme(p.soll.bleibt / p.soll.mm) : 0;
+      const mm = daempfe(p.mm, p.soll.mm, p.soll.lage === 'gebrochen' ? 30 : 9, dt),
+        br = daempfe(p.bruch, p.soll.lage === 'gebrochen' ? 1 : 0, 5, dt),
+        pl = p.soll.mm > 0.1 ? klemme(p.soll.bleibt / p.soll.mm) : 0;
       if (Math.abs(mm - p.mm) > 0.004 || Math.abs(br - p.bruch) > 0.001) wach = true;
       p.mm = mm;
       p.bruch = br < 0.004 ? 0 : br;
@@ -642,14 +933,16 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
       const m = t.block.material as THREE.MeshStandardMaterial;
       t.t = daempfe(t.t, t.lage === 'fest' ? 0 : 1, 2.6, dt);
       if (t.t > 0.004 && t.t < 0.996) wach = true;
-      const L = t.lage, w = t.t;
+      const L = t.lage,
+        w = t.t;
       m.emissive.copy(gl);
       m.emissiveIntensity = gluehfarbe(gradZeig, m.emissive) * (L === 'asche' || L === 'kalk' ? 0.35 : 1);
       m.color.copy(t.farbe).multiplyScalar(1 - 0.75 * klemme((gradZeig - 560) / 500));
       if (L === 'kohle') m.color.lerp(kohle, w);
       if (L === 'asche') m.color.lerp(asche, w);
       if (L === 'kalk') m.color.lerp(kalk, w);
-      m.roughness = L === 'fluessig' ? t.rau + (0.08 - t.rau) * w : L === 'kohle' || L === 'asche' ? 0.95 : t.rau;
+      m.roughness =
+        L === 'fluessig' ? t.rau + (0.08 - t.rau) * w : L === 'kohle' || L === 'asche' ? 0.95 : t.rau;
       const flach = sanft(w);
       t.block.visible = !(L === 'fluessig' && w > 0.9) && !(L === 'risse' && w > 0.3);
       t.block.scale.set(1, 1, 1);

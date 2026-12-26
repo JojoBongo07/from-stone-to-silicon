@@ -5,7 +5,9 @@
  */
 import { zufall } from '../../core/zufall.ts';
 
-export const SPALTEN = 36, ZEILEN = 25, LEUTE = SPALTEN * ZEILEN;
+export const SPALTEN = 36,
+  ZEILEN = 25,
+  LEUTE = SPALTEN * ZEILEN;
 export interface Krankheit {
   id: 'grippe' | 'pocken' | 'masern';
   /** So viele steckt ein Kranker an, wenn niemand geschützt ist */
@@ -60,7 +62,9 @@ export class Siedlung {
     this.zaehle();
   }
   private zaehle(): void {
-    let krank = 0, stumm = 0, je = 0;
+    let krank = 0,
+      stumm = 0,
+      je = 0;
     for (const l of this.lage) {
       if (l === L.krank) krank++;
       if (l === L.stumm) stumm++;
@@ -77,7 +81,8 @@ export class Siedlung {
   /** Zahl der Ansteckungen folgt einer Poisson-Verteilung */
   private poisson(m: number): number {
     const g = Math.exp(-m);
-    let k = 0, p = this.z();
+    let k = 0,
+      p = this.z();
     while (p > g) {
       k++;
       p *= this.z();
@@ -86,9 +91,11 @@ export class Siedlung {
   }
   private treffe(i: number): number {
     if (this.z() < this.k.fern) return Math.floor(this.z() * LEUTE);
-    const x = i % SPALTEN, y = Math.floor(i / SPALTEN);
+    const x = i % SPALTEN,
+      y = Math.floor(i / SPALTEN);
     for (;;) {
-      const dx = Math.round((this.z() * 2 - 1) * NAH), dy = Math.round((this.z() * 2 - 1) * NAH);
+      const dx = Math.round((this.z() * 2 - 1) * NAH),
+        dy = Math.round((this.z() * 2 - 1) * NAH);
       if (dx || dy) return ((y + dy + ZEILEN) % ZEILEN) * SPALTEN + ((x + dx + SPALTEN) % SPALTEN);
     }
   }
@@ -96,16 +103,18 @@ export class Siedlung {
     this.tag++;
     const neu: [number, number][] = [];
     for (let i = 0; i < LEUTE; i++) {
-      const l = this.lage[i]!, alt = this.tag - this.seit[i]!;
+      const l = this.lage[i]!,
+        alt = this.tag - this.seit[i]!;
       if (l === L.krank) {
         for (let n = this.poisson(this.k.r0 / this.k.krank); n > 0; n--) neu.push([this.treffe(i), i]);
         if (alt >= this.k.krank) this.setze(i, L.genesen);
       } else if (l === L.stumm && alt >= this.k.stumm) this.setze(i, L.krank);
     }
-    for (const [i, von] of neu) if (this.lage[i] === L.frei) {
-      this.setze(i, L.stumm);
-      this.von[i] = von;
-    }
+    for (const [i, von] of neu)
+      if (this.lage[i] === L.frei) {
+        this.setze(i, L.stumm);
+        this.von[i] = von;
+      }
     if (this.ring) this.ringimpfung();
     this.zaehle();
   }
@@ -117,15 +126,18 @@ export class Siedlung {
   private ringimpfung(): void {
     for (let i = 0; i < LEUTE; i++) {
       if (this.lage[i] !== L.krank || this.tag - this.seit[i]! !== 2) continue;
-      const x = i % SPALTEN, y = Math.floor(i / SPALTEN);
-      for (let dy = -RING; dy <= RING; dy++) for (let dx = -RING; dx <= RING; dx++) {
-        const j = ((y + dy + ZEILEN) % ZEILEN) * SPALTEN + ((x + dx + SPALTEN) % SPALTEN), l = this.lage[j]!;
-        const frisch = l === L.stumm && this.tag - this.seit[j]! <= 4;
-        if (l !== L.frei && !frisch) continue;
-        this.setze(j, L.geimpft);
-        this.ringTag[j] = this.tag;
-        this.impfungen++;
-      }
+      const x = i % SPALTEN,
+        y = Math.floor(i / SPALTEN);
+      for (let dy = -RING; dy <= RING; dy++)
+        for (let dx = -RING; dx <= RING; dx++) {
+          const j = ((y + dy + ZEILEN) % ZEILEN) * SPALTEN + ((x + dx + SPALTEN) % SPALTEN),
+            l = this.lage[j]!;
+          const frisch = l === L.stumm && this.tag - this.seit[j]! <= 4;
+          if (l !== L.frei && !frisch) continue;
+          this.setze(j, L.geimpft);
+          this.ringTag[j] = this.tag;
+          this.impfungen++;
+        }
     }
   }
   /** Anteil der anfangs Ungeschützten, die krank wurden */
@@ -133,7 +145,8 @@ export class Siedlung {
     return this.jetzt.je;
   }
 }
-export const NAH = 3, RING = 3;
+export const NAH = 3,
+  RING = 3;
 
 /** Schwelle, ab der eine Krankheit nicht mehr wachsen kann */
 export const schwelle = (r0: number): number => 1 - 1 / r0;

@@ -1,7 +1,10 @@
 import type { ArbeitId, BauId, StoffId, WeltId } from '../typen.ts';
 
 /** Namen und Sätze zu allem, was im Tal vorkommt */
-export const WELT_TEXT: Record<WeltId, { n: string; vorbild: string; text: string; hat: string; fehlt: string }> = {
+export const WELT_TEXT: Record<
+  WeltId,
+  { n: string; vorbild: string; text: string; hat: string; fehlt: string }
+> = {
   aue: {
     n: 'Das Flusstal',
     vorbild: 'Westasien',
@@ -39,10 +42,16 @@ export const ARBEIT_TEXT: Record<ArbeitId, { n: string; t: string }> = {
   felder: { n: 'Felder', t: 'Ernährt viele Menschen auf wenig Land. Der Boden will gepflegt werden.' },
   herden: { n: 'Herden', t: 'Milch, Fleisch, Wolle und Dung. Weide braucht offenes Land.' },
   rohstoffe: { n: 'Rohstoffe', t: 'Holz, Ton, Stein und Erz. Ohne sie steht das Handwerk still.' },
-  handwerk: { n: 'Handwerk', t: 'Gutes Werkzeug hilft bei fast jeder Arbeit. Was übrig bleibt, lässt sich tauschen.' },
+  handwerk: {
+    n: 'Handwerk',
+    t: 'Gutes Werkzeug hilft bei fast jeder Arbeit. Was übrig bleibt, lässt sich tauschen.',
+  },
   bauen: { n: 'Bauen', t: 'Manche Erfindung wirkt erst, wenn viele sie im Großen bauen.' },
   versuchen: { n: 'Versuchen', t: 'Arbeit an den Ideen, die ihr verfolgt. Die meisten Versuche misslingen.' },
-  lehren: { n: 'Lehren', t: 'Können lebt in Köpfen und Händen. Wird es nicht weitergegeben, stirbt es mit ihnen.' },
+  lehren: {
+    n: 'Lehren',
+    t: 'Können lebt in Köpfen und Händen. Wird es nicht weitergegeben, stirbt es mit ihnen.',
+  },
   erkunden: { n: 'Erkunden', t: 'Bringt neue Fundorte und neue Nachbarn.' },
   handel: { n: 'Handel', t: 'Bringt fehlende Rohstoffe und fremde Ideen. Weite Wege brauchen mehr Hände.' },
 };
@@ -53,8 +62,18 @@ export const GRUPPEN: { id: string; n: string; a: ArbeitId[] }[] = [
 ];
 
 export const STOFF_TEXT: Record<StoffId, string> = {
-  feuerstein: 'Feuerstein', ton: 'Ton', kalk: 'Kalk', kupfer: 'Kupfer', zinn: 'Zinn', gold: 'Gold',
-  eisenerz: 'Eisenerz', kohle: 'Kohle', sand: 'Quarzsand', salz: 'Salz', magnetit: 'Magnetstein', erdoel: 'Erdöl',
+  feuerstein: 'Feuerstein',
+  ton: 'Ton',
+  kalk: 'Kalk',
+  kupfer: 'Kupfer',
+  zinn: 'Zinn',
+  gold: 'Gold',
+  eisenerz: 'Eisenerz',
+  kohle: 'Kohle',
+  sand: 'Quarzsand',
+  salz: 'Salz',
+  magnetit: 'Magnetstein',
+  erdoel: 'Erdöl',
 };
 
 export const ORT_TEXT: Record<string, { n: string; t: string }> = {
@@ -98,18 +117,78 @@ export const ORT_TEXT: Record<string, { n: string; t: string }> = {
 };
 
 export const NACHBAR_TEXT: Record<string, { n: string; die: string; den: string; t: string }> = {
-  passleute: { n: 'Passleute', die: 'die Passleute', den: 'den Passleuten', t: 'Bergleute und Schmiede hinter dem hohen Pass.' },
-  unterlauf: { n: 'Leute vom Unterlauf', die: 'die Leute vom Unterlauf', den: 'den Leuten vom Unterlauf', t: 'Städter am großen Strom. Sie zählen, schreiben und graben Kanäle.' },
-  reiter: { n: 'Reiter der Steppe', die: 'die Reiter der Steppe', den: 'den Reitern der Steppe', t: 'Sie ziehen mit Herden und Wagen und erzählen, was sie unterwegs gesehen haben.' },
-  kuestenstreifen: { n: 'Küstenleute', die: 'die Küstenleute', den: 'den Küstenleuten', t: 'Fischer und Weberinnen zwischen Wüste und Meer.' },
-  regenwald: { n: 'Waldleute', die: 'die Waldleute', den: 'den Waldleuten', t: 'Sie gärtnern im Regenwald, machen schwarze Erde und kennen jede Heilpflanze.' },
-  jenseits: { n: 'Leute von jenseits des Meeres', die: 'die Leute von jenseits des Meeres', den: 'den Leuten von jenseits des Meeres', t: 'Fremde auf großen Schiffen, mit Eisen, Rädern und Papier.' },
-  inselleute: { n: 'Inselleute', die: 'die Inselleute', den: 'den Inselleuten', t: 'Seefahrer, die nach den Sternen steuern.' },
-  festland: { n: 'Leute vom Festland', die: 'die Leute vom Festland', den: 'den Leuten vom Festland', t: 'Ein großes Reich über dem Wasser. Bronze, Schrift und Papier sind dort alltäglich.' },
-  gewuerzhaendler: { n: 'Gewürzhändler', die: 'die Gewürzhändler', den: 'den Gewürzhändlern', t: 'Sie kommen mit dem Monsun und rechnen mit der Null.' },
-  seeufer: { n: 'Leute vom Seeufer', die: 'die Leute vom Seeufer', den: 'den Leuten vom Seeufer', t: 'Fischer, Töpferinnen und Hirten am flachen See.' },
-  waldleute: { n: 'Waldleute', die: 'die Waldleute', den: 'den Waldleuten', t: 'Sie roden mit Beilen und schmelzen Eisen zwischen den Bäumen.' },
-  karawanen: { n: 'Karawanen', die: 'die Karawanen', den: 'den Karawanen', t: 'Sie durchqueren die Wüste mit Salz, Kupfer und Büchern.' },
+  passleute: {
+    n: 'Passleute',
+    die: 'die Passleute',
+    den: 'den Passleuten',
+    t: 'Bergleute und Schmiede hinter dem hohen Pass.',
+  },
+  unterlauf: {
+    n: 'Leute vom Unterlauf',
+    die: 'die Leute vom Unterlauf',
+    den: 'den Leuten vom Unterlauf',
+    t: 'Städter am großen Strom. Sie zählen, schreiben und graben Kanäle.',
+  },
+  reiter: {
+    n: 'Reiter der Steppe',
+    die: 'die Reiter der Steppe',
+    den: 'den Reitern der Steppe',
+    t: 'Sie ziehen mit Herden und Wagen und erzählen, was sie unterwegs gesehen haben.',
+  },
+  kuestenstreifen: {
+    n: 'Küstenleute',
+    die: 'die Küstenleute',
+    den: 'den Küstenleuten',
+    t: 'Fischer und Weberinnen zwischen Wüste und Meer.',
+  },
+  regenwald: {
+    n: 'Waldleute',
+    die: 'die Waldleute',
+    den: 'den Waldleuten',
+    t: 'Sie gärtnern im Regenwald, machen schwarze Erde und kennen jede Heilpflanze.',
+  },
+  jenseits: {
+    n: 'Leute von jenseits des Meeres',
+    die: 'die Leute von jenseits des Meeres',
+    den: 'den Leuten von jenseits des Meeres',
+    t: 'Fremde auf großen Schiffen, mit Eisen, Rädern und Papier.',
+  },
+  inselleute: {
+    n: 'Inselleute',
+    die: 'die Inselleute',
+    den: 'den Inselleuten',
+    t: 'Seefahrer, die nach den Sternen steuern.',
+  },
+  festland: {
+    n: 'Leute vom Festland',
+    die: 'die Leute vom Festland',
+    den: 'den Leuten vom Festland',
+    t: 'Ein großes Reich über dem Wasser. Bronze, Schrift und Papier sind dort alltäglich.',
+  },
+  gewuerzhaendler: {
+    n: 'Gewürzhändler',
+    die: 'die Gewürzhändler',
+    den: 'den Gewürzhändlern',
+    t: 'Sie kommen mit dem Monsun und rechnen mit der Null.',
+  },
+  seeufer: {
+    n: 'Leute vom Seeufer',
+    die: 'die Leute vom Seeufer',
+    den: 'den Leuten vom Seeufer',
+    t: 'Fischer, Töpferinnen und Hirten am flachen See.',
+  },
+  waldleute: {
+    n: 'Waldleute',
+    die: 'die Waldleute',
+    den: 'den Waldleuten',
+    t: 'Sie roden mit Beilen und schmelzen Eisen zwischen den Bäumen.',
+  },
+  karawanen: {
+    n: 'Karawanen',
+    die: 'die Karawanen',
+    den: 'den Karawanen',
+    t: 'Sie durchqueren die Wüste mit Salz, Kupfer und Büchern.',
+  },
 };
 
 export const BAU_TEXT: Record<BauId, { n: string; t: string }> = {
@@ -121,7 +200,10 @@ export const BAU_TEXT: Record<BauId, { n: string; t: string }> = {
   hafen: { n: 'Hafen', t: 'Eine Mole, an der auch schwere Boote liegen können.' },
   strasse: { n: 'Straße', t: 'Gepflastert, entwässert und bis zum Talrand geführt.' },
   rennofen: { n: 'Rennöfen', t: 'Schlanke Öfen aus Lehm, in denen aus Erz Eisen wird.' },
-  schule: { n: 'Schule', t: 'Ein Haus, in dem die Jungen lernen, auch von Menschen, die sie nie getroffen haben.' },
+  schule: {
+    n: 'Schule',
+    t: 'Ein Haus, in dem die Jungen lernen, auch von Menschen, die sie nie getroffen haben.',
+  },
   muehle: { n: 'Mühle', t: 'Der Fluss mahlt Tag und Nacht.' },
   wasserleitung: { n: 'Wasserleitung', t: 'Frisches Wasser für jede Gasse, Kanäle für das schmutzige.' },
   spital: { n: 'Haus für Kranke', t: 'Betten, Kräutergarten und Menschen, die Pflege gelernt haben.' },
@@ -165,12 +247,44 @@ export const MARKE_TEXT: Record<string, { n: string; gut: boolean | null }> = {
 };
 
 export const VERMAECHTNIS_TEXT: Record<string, { n: string; ziel: string; da: string }> = {
-  silizium: { n: 'Vom Stein zum Silizium', ziel: 'Baue einen Reinraum.', da: 'Im Reinraum entsteht der erste Chip des Tals.' },
-  satt: { n: 'Vierzig satte Generationen', ziel: 'Vierzig Generationen in Folge ohne Hunger.', da: 'Seit vierzig Generationen hat hier niemand gehungert.' },
-  wald: { n: 'Das grüne Tal', ziel: 'Vierzig Generationen lang mehr als 300 Menschen bei dichtem Wald.', da: 'Hier leben viele Menschen, und der Wald steht noch.' },
-  gedaechtnis: { n: 'Nichts vergessen', ziel: 'Sechzig Fertigkeiten, ohne je eine zu verlieren.', da: 'Sechzig Fertigkeiten, und keine ging verloren.' },
-  drehscheibe: { n: 'Drehscheibe', ziel: 'Übernimm zwölf Fertigkeiten von Nachbarn.', da: 'Zwölf Mal habt ihr von anderen gelernt.' },
-  eigen: { n: 'Eigene Wege', ziel: 'Finde fünfundvierzig Fertigkeiten selbst.', da: 'Fünfundvierzig Fertigkeiten habt ihr selbst gefunden.' },
-  stadt: { n: 'Stadt der Zehntausend', ziel: 'Zehntausend Menschen leben im Tal.', da: 'Zehntausend Menschen leben im Tal.' },
-  himmel: { n: 'Klarer Himmel', ziel: 'Baue einen Sonnen- und Windpark, solange die Luft gut ist.', da: 'Strom für alle, und nachts sieht man die Sterne.' },
+  silizium: {
+    n: 'Vom Stein zum Silizium',
+    ziel: 'Baue einen Reinraum.',
+    da: 'Im Reinraum entsteht der erste Chip des Tals.',
+  },
+  satt: {
+    n: 'Vierzig satte Generationen',
+    ziel: 'Vierzig Generationen in Folge ohne Hunger.',
+    da: 'Seit vierzig Generationen hat hier niemand gehungert.',
+  },
+  wald: {
+    n: 'Das grüne Tal',
+    ziel: 'Vierzig Generationen lang mehr als 300 Menschen bei dichtem Wald.',
+    da: 'Hier leben viele Menschen, und der Wald steht noch.',
+  },
+  gedaechtnis: {
+    n: 'Nichts vergessen',
+    ziel: 'Sechzig Fertigkeiten, ohne je eine zu verlieren.',
+    da: 'Sechzig Fertigkeiten, und keine ging verloren.',
+  },
+  drehscheibe: {
+    n: 'Drehscheibe',
+    ziel: 'Übernimm zwölf Fertigkeiten von Nachbarn.',
+    da: 'Zwölf Mal habt ihr von anderen gelernt.',
+  },
+  eigen: {
+    n: 'Eigene Wege',
+    ziel: 'Finde fünfundvierzig Fertigkeiten selbst.',
+    da: 'Fünfundvierzig Fertigkeiten habt ihr selbst gefunden.',
+  },
+  stadt: {
+    n: 'Stadt der Zehntausend',
+    ziel: 'Zehntausend Menschen leben im Tal.',
+    da: 'Zehntausend Menschen leben im Tal.',
+  },
+  himmel: {
+    n: 'Klarer Himmel',
+    ziel: 'Baue einen Sonnen- und Windpark, solange die Luft gut ist.',
+    da: 'Strom für alle, und nachts sieht man die Sterne.',
+  },
 };

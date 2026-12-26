@@ -39,7 +39,8 @@ export interface Maschine {
 export const kodiere = (code: number, adresse = 0): number => code * 16 + (adresse & 15);
 export const zerlege = (w: number): { code: number; adresse: number } => ({ code: w >> 4, adresse: w & 15 });
 export function klartext(w: number): string {
-  const { code, adresse } = zerlege(w), b = BEFEHLE[code];
+  const { code, adresse } = zerlege(w),
+    b = BEFEHLE[code];
   return !b ? String(w) : b.adresse ? `${b.name} ${adresse}` : b.name;
 }
 export const starte = (programm: number[]): Maschine => ({
@@ -63,14 +64,24 @@ export function schritt(m: Maschine): Maschine {
   const zelle = `s${adresse}` as Ort;
   if (m.phase === 'holen') {
     n.befehl = n.speicher[n.zaehler]!;
-    n.letzte = { von: `s${n.zaehler}`, nach: 'befehl', wert: n.befehl, text: `Holen: Der Zähler steht auf ${n.zaehler}. Der Inhalt der Zelle ${n.zaehler} kommt ins Befehlsregister.` };
+    n.letzte = {
+      von: `s${n.zaehler}`,
+      nach: 'befehl',
+      wert: n.befehl,
+      text: `Holen: Der Zähler steht auf ${n.zaehler}. Der Inhalt der Zelle ${n.zaehler} kommt ins Befehlsregister.`,
+    };
     n.phase = 'deuten';
     return n;
   }
   if (m.phase === 'deuten') {
     const alt = n.zaehler;
     n.zaehler = (n.zaehler + 1) % ZELLEN;
-    n.letzte = { von: 'befehl', nach: 'zaehler', wert: n.befehl, text: `Deuten: ${n.befehl} heißt ${BEFEHLE[code] ? klartext(n.befehl) : 'nichts, diesen Befehl gibt es nicht'}. Der Zähler rückt von ${alt} auf ${n.zaehler}.` };
+    n.letzte = {
+      von: 'befehl',
+      nach: 'zaehler',
+      wert: n.befehl,
+      text: `Deuten: ${n.befehl} heißt ${BEFEHLE[code] ? klartext(n.befehl) : 'nichts, diesen Befehl gibt es nicht'}. Der Zähler rückt von ${alt} auf ${n.zaehler}.`,
+    };
     n.phase = 'tun';
     return n;
   }
@@ -80,35 +91,76 @@ export function schritt(m: Maschine): Maschine {
   switch (code) {
     case 1:
       n.akku = w;
-      n.letzte = { von: zelle, nach: 'akku', wert: w, text: `Tun: ${w} aus Zelle ${adresse} kommt in den Akku.` };
+      n.letzte = {
+        von: zelle,
+        nach: 'akku',
+        wert: w,
+        text: `Tun: ${w} aus Zelle ${adresse} kommt in den Akku.`,
+      };
       break;
     case 2:
       n.speicher[adresse] = n.akku;
-      n.letzte = { von: 'akku', nach: zelle, wert: n.akku, text: `Tun: ${n.akku} wird in Zelle ${adresse} abgelegt.` };
+      n.letzte = {
+        von: 'akku',
+        nach: zelle,
+        wert: n.akku,
+        text: `Tun: ${n.akku} wird in Zelle ${adresse} abgelegt.`,
+      };
       break;
     case 3:
     case 4: {
       const alt = n.akku;
       n.akku = (code === 3 ? alt + w : alt - w + 256) & 255;
       if (code === 3) n.addiert++;
-      n.letzte = { von: zelle, nach: 'rechenwerk', wert: w, text: `Tun: Das Rechenwerk macht aus ${alt} ${code === 3 ? 'plus' : 'minus'} ${w} die ${n.akku}.` };
+      n.letzte = {
+        von: zelle,
+        nach: 'rechenwerk',
+        wert: w,
+        text: `Tun: Das Rechenwerk macht aus ${alt} ${code === 3 ? 'plus' : 'minus'} ${w} die ${n.akku}.`,
+      };
       break;
     }
     case 5:
       n.zaehler = adresse;
-      n.letzte = { von: 'befehl', nach: 'zaehler', wert: adresse, text: `Tun: Der Zähler springt auf ${adresse}.` };
+      n.letzte = {
+        von: 'befehl',
+        nach: 'zaehler',
+        wert: adresse,
+        text: `Tun: Der Zähler springt auf ${adresse}.`,
+      };
       break;
     case 6:
       if (n.akku === 0) n.zaehler = adresse;
-      n.letzte = { von: 'akku', nach: 'zaehler', wert: n.akku, text: n.akku === 0 ? `Tun: Der Akku ist null, der Zähler springt auf ${adresse}.` : `Tun: Der Akku ist ${n.akku}, also geht es einfach weiter.` };
+      n.letzte = {
+        von: 'akku',
+        nach: 'zaehler',
+        wert: n.akku,
+        text:
+          n.akku === 0
+            ? `Tun: Der Akku ist null, der Zähler springt auf ${adresse}.`
+            : `Tun: Der Akku ist ${n.akku}, also geht es einfach weiter.`,
+      };
       break;
     case 7:
       n.aus.push(n.akku);
-      n.letzte = { von: 'akku', nach: 'ausgabe', wert: n.akku, text: `Tun: ${n.akku} erscheint in der Ausgabe.` };
+      n.letzte = {
+        von: 'akku',
+        nach: 'ausgabe',
+        wert: n.akku,
+        text: `Tun: ${n.akku} erscheint in der Ausgabe.`,
+      };
       break;
     default:
       n.halt = true;
-      n.letzte = { von: 'befehl', nach: 'befehl', wert: n.befehl, text: code === 0 ? 'Tun: Halt. Das Programm ist fertig.' : `Der Wert ${n.befehl} ist kein Befehl. Der Prozessor ist in die Daten gelaufen und bleibt stehen.` };
+      n.letzte = {
+        von: 'befehl',
+        nach: 'befehl',
+        wert: n.befehl,
+        text:
+          code === 0
+            ? 'Tun: Halt. Das Programm ist fertig.'
+            : `Der Wert ${n.befehl} ist kein Befehl. Der Prozessor ist in die Daten gelaufen und bleibt stehen.`,
+      };
   }
   return n;
 }
@@ -119,16 +171,44 @@ export function laufe(programm: number[], max = 2000): Maschine {
   return m;
 }
 
-const B = (name: (typeof BEFEHLE)[number]['name'], a = 0): number => kodiere(BEFEHLE.find((b) => b.name === name)!.code, a);
+const B = (name: (typeof BEFEHLE)[number]['name'], a = 0): number =>
+  kodiere(BEFEHLE.find((b) => b.name === name)!.code, a);
 export const PROGRAMME = {
-  addieren: { name: 'Zwei Zahlen addieren', zellen: [B('LADE', 14), B('ADDIERE', 15), B('AUSGABE'), B('HALT'), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3] },
-  zaehlen: { name: 'Hochzählen ohne Ende', zellen: [B('LADE', 15), B('AUSGABE'), B('ADDIERE', 14), B('SPRINGE', 1), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1] },
-  malnehmen: { name: 'Malnehmen, angefangen', zellen: [B('LADE', 15), B('ADDIERE', 14), B('SPEICHERE', 15), 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 7, 0] },
+  addieren: {
+    name: 'Zwei Zahlen addieren',
+    zellen: [B('LADE', 14), B('ADDIERE', 15), B('AUSGABE'), B('HALT'), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3],
+  },
+  zaehlen: {
+    name: 'Hochzählen ohne Ende',
+    zellen: [
+      B('LADE', 15),
+      B('AUSGABE'),
+      B('ADDIERE', 14),
+      B('SPRINGE', 1),
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+    ],
+  },
+  malnehmen: {
+    name: 'Malnehmen, angefangen',
+    zellen: [B('LADE', 15), B('ADDIERE', 14), B('SPEICHERE', 15), 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 7, 0],
+  },
 } as const;
 export type ProgrammId = keyof typeof PROGRAMME;
 
 /** Prüft die Aufgaben am fertigen Lauf */
 export const zaehltAb = (m: Maschine): boolean => m.halt && m.aus.join() === '5,4,3,2,1';
-export const nimmtMal = (m: Maschine, programm: number[]): boolean => m.halt && m.aus.length === 1 && m.aus[0] === 42 && m.addiert >= 5 && !programm.includes(42);
+export const nimmtMal = (m: Maschine, programm: number[]): boolean =>
+  m.halt && m.aus.length === 1 && m.aus[0] === 42 && m.addiert >= 5 && !programm.includes(42);
 /** Ein Intel 4004 brauchte acht Takte bei 740 kHz je Befehl */
 export const zeit4004 = (befehle: number): number => (befehle * 8) / 740e3;

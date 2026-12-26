@@ -1,8 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import { zufall } from '../../src/core/zufall.ts';
-import { KLINGEN, Versuch, bruchgefahr, faelle, grenzwinkel, keilkraft, schwung, span, tiefe, type Beil } from '../../src/labor/modelle/steinaxt.ts';
+import {
+  KLINGEN,
+  Versuch,
+  bruchgefahr,
+  faelle,
+  grenzwinkel,
+  keilkraft,
+  schwung,
+  span,
+  tiefe,
+  type Beil,
+} from '../../src/labor/modelle/steinaxt.ts';
 
-const beil = (x: Partial<Beil> = {}): Beil => ({ stoff: 'basalt', geschliffen: true, winkel: 64, stiel: 0.6, futter: true, ...x });
+const beil = (x: Partial<Beil> = {}): Beil => ({
+  stoff: 'basalt',
+  geschliffen: true,
+  winkel: 64,
+  stiel: 0.6,
+  futter: true,
+  ...x,
+});
 const mittel = (b: Beil, d: number, n = 6): number => {
   let s = 0;
   for (let i = 0; i < n; i++) s += faelle(b, d, zufall(i * 31 + 3)).schlaege;
@@ -29,22 +47,25 @@ describe('Steinbeil', () => {
     expect(grenzwinkel(beil({ stoff: 'stahl' }))).toBeLessThan(grenzwinkel(beil({ stoff: 'kupfer' })));
   });
   it('trifft die gemessenen Verhältnisse: Stein fünf- bis neunmal so viele Schläge wie Stahl, Bronze fast wie Stahl', () => {
-    const stein = mittel(beil(), 0.15), stahl = mittel(beil({ stoff: 'stahl', winkel: 26 }), 0.15), bronze = mittel(beil({ stoff: 'bronze', winkel: 28 }), 0.15);
+    const stein = mittel(beil(), 0.15),
+      stahl = mittel(beil({ stoff: 'stahl', winkel: 26 }), 0.15),
+      bronze = mittel(beil({ stoff: 'bronze', winkel: 28 }), 0.15);
     expect(stein / stahl).toBeGreaterThan(5);
     expect(stein / stahl).toBeLessThan(9);
     expect(bronze / stahl).toBeLessThan(1.35);
     expect(mittel(beil({ stiel: 0 }), 0.1, 3)).toBeGreaterThan(mittel(beil(), 0.1) * 3);
   });
   it('fällt jeden angebotenen Stamm und rechnet das Holz richtig zusammen', () => {
-    for (const d of [0.1, 0.15, 0.2]) for (const stoff of Object.keys(KLINGEN) as Beil['stoff'][]) {
-      const v = new Versuch(beil({ stoff, winkel: KLINGEN[stoff].stein ? 72 : 34 }), d, zufall(9));
-      while (!v.stamm.gefallen && v.stamm.schlaege < 4000) {
-        v.schlag();
-        if (v.kaputt || v.stumpf) v.schleife();
+    for (const d of [0.1, 0.15, 0.2])
+      for (const stoff of Object.keys(KLINGEN) as Beil['stoff'][]) {
+        const v = new Versuch(beil({ stoff, winkel: KLINGEN[stoff].stein ? 72 : 34 }), d, zufall(9));
+        while (!v.stamm.gefallen && v.stamm.schlaege < 4000) {
+          v.schlag();
+          if (v.kaputt || v.stumpf) v.schleife();
+        }
+        expect(v.stamm.gefallen, `${stoff} ${d}`).toBe(true);
+        expect(v.stamm.weg).toBeLessThanOrEqual(v.stamm.voll);
+        expect(Math.min(...v.stamm.r)).toBeGreaterThanOrEqual(0);
       }
-      expect(v.stamm.gefallen, `${stoff} ${d}`).toBe(true);
-      expect(v.stamm.weg).toBeLessThanOrEqual(v.stamm.voll);
-      expect(Math.min(...v.stamm.r)).toBeGreaterThanOrEqual(0);
-    }
   });
 });

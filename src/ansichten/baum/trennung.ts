@@ -26,4 +26,6 @@ const ROH: Record<string, string> = {
   quantencomputer: 'Quanten~computer',
   windrad: 'Windkraft~anlage',
 };
-export const TRENNSTELLEN: Readonly<Record<string, string>> = Object.fromEntries(Object.entries(ROH).map(([id, name]) => [id, name.replaceAll('~', '\u00AD')]));
+export const TRENNSTELLEN: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(ROH).map(([id, name]) => [id, name.replaceAll('~', '\u00AD')]),
+);

@@ -24,7 +24,18 @@ export interface Generator {
   volt: number;
   ampere: number;
 }
-export const generator = (): Generator => ({ winkel: 0, w: 0, hand: 0, windungen: 200, lampen: 1, zu: true, spannung: 0, strom: 0, volt: 0, ampere: 0 });
+export const generator = (): Generator => ({
+  winkel: 0,
+  w: 0,
+  hand: 0,
+  windungen: 200,
+  lampen: 1,
+  zu: true,
+  spannung: 0,
+  strom: 0,
+  volt: 0,
+  ampere: 0,
+});
 const innen = (n: number): number => n * 0.01;
 
 export function laufeGenerator(g: Generator, dt: number): void {
@@ -52,7 +63,9 @@ export const lampenleistung = (g: Generator): number => (g.zu ? g.volt / LAMPE.o
 export const kurbelzahl = (g: Generator): number => (g.w / UEBERSETZUNG / (2 * Math.PI)) * 60;
 
 /* ---- Gleichstrommotor ---- */
-const K = 0.15, OHM = 2, J = 0.012;
+const K = 0.15,
+  OHM = 2,
+  J = 0.012;
 export interface Motor {
   winkel: number;
   w: number;
@@ -65,7 +78,16 @@ export interface Motor {
   strom: number;
   mittel: number;
 }
-export const motor = (): Motor => ({ winkel: 0.4, w: 0, spannung: 3, pol: 1, wender: false, last: 0, strom: 0, mittel: 0 });
+export const motor = (): Motor => ({
+  winkel: 0.4,
+  w: 0,
+  spannung: 3,
+  pol: 1,
+  wender: false,
+  last: 0,
+  strom: 0,
+  mittel: 0,
+});
 
 /**
  * Winkel 0: Spulenebene liegt im Feld, die Kraft wirkt voll. Hohle Polschuhe halten das Feld über
@@ -74,7 +96,8 @@ export const motor = (): Motor => ({ winkel: 0.4, w: 0, spannung: 3, pol: 1, wen
 export const feld = (winkel: number): number => Math.max(-1, Math.min(1, Math.cos(winkel) * 2.2));
 
 export function laufeMotor(m: Motor, dt: number): void {
-  const n = Math.max(1, Math.ceil(dt / 0.0005)), h = dt / n;
+  const n = Math.max(1, Math.ceil(dt / 0.0005)),
+    h = dt / n;
   for (let i = 0; i < n; i++) {
     const f = feld(m.winkel);
     // Im Umschaltpunkt überbrückt die Bürste kurz beide Hälften: kein Strom

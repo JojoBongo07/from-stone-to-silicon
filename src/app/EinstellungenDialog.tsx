@@ -24,7 +24,10 @@ export function Einstellungen() {
           label={t.schrift}
           wert={e.schrift}
           onWahl={(schrift) => stelle({ schrift })}
-          optionen={(['klein', 'normal', 'gross', 'sehrgross'] as const).map((w) => ({ wert: w, name: t.schriften[w] }))}
+          optionen={(['klein', 'normal', 'gross', 'sehrgross'] as const).map((w) => ({
+            wert: w,
+            name: t.schriften[w],
+          }))}
         />
       </div>
       <div>
@@ -33,12 +36,18 @@ export function Einstellungen() {
           label={t.qualitaet}
           wert={e.qualitaet}
           onWahl={(qualitaet) => stelle({ qualitaet })}
-          optionen={(['auto', 'hoch', 'mittel', 'niedrig'] as const).map((w) => ({ wert: w, name: t.qualitaeten[w] }))}
+          optionen={(['auto', 'hoch', 'mittel', 'niedrig'] as const).map((w) => ({
+            wert: w,
+            name: t.qualitaeten[w],
+          }))}
         />
         <p>{t.qualitaetText}</p>
       </div>
       <div>
-        <Schalter an={e.bewegung === 'reduziert'} onWechsel={(v) => stelle({ bewegung: v ? 'reduziert' : 'system' })}>
+        <Schalter
+          an={e.bewegung === 'reduziert'}
+          onWechsel={(v) => stelle({ bewegung: v ? 'reduziert' : 'system' })}
+        >
           {t.bewegung}
         </Schalter>
         <p>{t.bewegungText}</p>

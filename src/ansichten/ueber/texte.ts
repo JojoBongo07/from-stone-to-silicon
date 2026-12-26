@@ -70,7 +70,8 @@ export const txt = mehrsprachig({
         ['+ −', 'im Baum und auf der Karte näher heran und weiter weg'],
         ['Esc', 'schließen oder zurück'],
       ],
-      einstellungen: 'Schriftgröße, weniger Bewegung und eine sparsame 3D-Darstellung findest du im Menü unter „Einstellungen“.',
+      einstellungen:
+        'Schriftgröße, weniger Bewegung und eine sparsame 3D-Darstellung findest du im Menü unter „Einstellungen“.',
     },
     bausteine: {
       titel: 'Bausteine und Lizenzen',

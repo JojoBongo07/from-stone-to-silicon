@@ -309,7 +309,9 @@
 }
 
 /* Hochkant: Szene und Zeitachse bleiben oben stehen, der Text läuft darunter durch */
-@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-width: 63.99rem) and (orientation: portrait) {
+@media (max-width: 34.99rem),
+  (max-width: 47.99rem) and (min-height: 30.01rem),
+  (max-width: 63.99rem) and (orientation: portrait) {
   .reise {
     display: flex;
     flex-direction: column;
@@ -395,7 +397,9 @@
   }
 }
 /* Wenig Platz: Zurück und Weiter in einer Zeile */
-@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
+@media (max-width: 34.99rem),
+  (max-width: 47.99rem) and (min-height: 30.01rem),
+  (max-height: 30rem) and (min-width: 35rem) {
   .blaettern {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

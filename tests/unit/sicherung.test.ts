@@ -12,8 +12,20 @@ const buch = (x: Partial<FeldbuchDaten>): FeldbuchDaten => ({ ...LEER, ...x });
 
 describe('Feldbuch vereinen', () => {
   it('verliert nichts und behält die frühere Lesezeit', () => {
-    const a = buch({ gelesen: { rad: 200 }, gemerkt: ['rad'], notizen: { rad: 'kurz' }, labore: { axt: ['a'] }, stationen: ['schlag'] });
-    const b = buch({ gelesen: { rad: 100, papier: 5 }, gemerkt: ['papier', 'rad'], notizen: { rad: 'anders', papier: 'neu' }, labore: { axt: ['a', 'b'] }, stationen: ['feuer'] });
+    const a = buch({
+      gelesen: { rad: 200 },
+      gemerkt: ['rad'],
+      notizen: { rad: 'kurz' },
+      labore: { axt: ['a'] },
+      stationen: ['schlag'],
+    });
+    const b = buch({
+      gelesen: { rad: 100, papier: 5 },
+      gemerkt: ['papier', 'rad'],
+      notizen: { rad: 'anders', papier: 'neu' },
+      labore: { axt: ['a', 'b'] },
+      stationen: ['feuer'],
+    });
     const v = vereine(a, b);
     expect(v.gelesen).toEqual({ rad: 100, papier: 5 });
     expect(v.gemerkt).toEqual(['rad', 'papier']);
@@ -45,15 +57,30 @@ describe('Sicherung', () => {
     expect(taeler()).toHaveLength(1);
   });
   it('überschreibt kein jüngeres Tal und zählt Täler ohne Platz', () => {
-    const alt = neuesTal('aue', 1000), s = packe();
+    const alt = neuesTal('aue', 1000),
+      s = packe();
     for (let i = 0; i < 7; i++) neuesTal('kueste', 2000 + i);
-    s.taeler = [{ ...alt, zeit: 500 }, { ...alt, id: 'fremd-1' }];
+    s.taeler = [
+      { ...alt, zeit: 500 },
+      { ...alt, id: 'fremd-1' },
+    ];
     expect(spieleEin(s, 'vereinen')).toEqual({ ohnePlatz: 1 });
     expect(taeler().find((t) => t.id === alt.id)!.zeit).toBe(1000);
   });
   it('weist Fremdes ab', () => {
-    for (const x of ['', '{', '[]', 'null', '{"art":"tal"}', '{"art":"feldbuch","version":2}', '{"art":"feldbuch","version":1,"feldbuch":{}}']) expect(liesSicherung(x)).toBeNull();
-    const s = liesSicherung('{"art":"feldbuch","version":1,"feldbuch":{"version":1,"gemerkt":[1,"rad"]},"taeler":[{"böse":true}]}')!;
+    for (const x of [
+      '',
+      '{',
+      '[]',
+      'null',
+      '{"art":"tal"}',
+      '{"art":"feldbuch","version":2}',
+      '{"art":"feldbuch","version":1,"feldbuch":{}}',
+    ])
+      expect(liesSicherung(x)).toBeNull();
+    const s = liesSicherung(
+      '{"art":"feldbuch","version":1,"feldbuch":{"version":1,"gemerkt":[1,"rad"]},"taeler":[{"böse":true}]}',
+    )!;
     expect(s.feldbuch.gemerkt).toEqual(['rad']);
     expect(s.taeler).toEqual([]);
   });
@@ -61,7 +88,10 @@ describe('Sicherung', () => {
     useFeldbuch.getState().stelle({ schrift: 'gross' });
     useFeldbuch.getState().merke('rad');
     leere();
-    expect(auszug(useFeldbuch.getState())).toEqual({ ...LEER, einstellungen: { ...LEER.einstellungen, schrift: 'gross' } });
+    expect(auszug(useFeldbuch.getState())).toEqual({
+      ...LEER,
+      einstellungen: { ...LEER.einstellungen, schrift: 'gross' },
+    });
   });
 });
 
@@ -71,7 +101,8 @@ describe('Vorschläge', () => {
     expect(vorschlaege(kern.tech, kern.kanten, new Set()).map((v) => v.id)).toEqual(ANFANG.slice(0, 3));
   });
   it('schließen an Gelesenes an und nennen den Grund', () => {
-    const g = new Set(['toepferofen', 'kupfer', 'kupferverhuettung']), l = vorschlaege(kern.tech, kern.kanten, g, 3);
+    const g = new Set(['toepferofen', 'kupfer', 'kupferverhuettung']),
+      l = vorschlaege(kern.tech, kern.kanten, g, 3);
     expect(l).toHaveLength(3);
     expect(l.every((v) => !g.has(v.id) && v.wegen.length > 0 && v.wegen.every((w) => g.has(w)))).toBe(true);
   });

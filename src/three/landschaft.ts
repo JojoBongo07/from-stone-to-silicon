@@ -15,8 +15,11 @@ export const stufe = (a: number, b: number, x: number): number => {
   return t * t * (3 - 2 * t);
 };
 /** Sanfte Hügel aus zwei Rauschlagen, im Mittel 0 */
-export const huegel = (seed: number, hoehe: number, weite: number): Hoehe => (x, z) =>
-  (rausch(x / weite + seed, seed * 1.7, z / weite) - 0.5) * 2 * hoehe + (rausch((x / weite) * 2.7, seed, (z / weite) * 2.7 + seed) - 0.5) * 0.5 * hoehe;
+export const huegel =
+  (seed: number, hoehe: number, weite: number): Hoehe =>
+  (x, z) =>
+    (rausch(x / weite + seed, seed * 1.7, z / weite) - 0.5) * 2 * hoehe +
+    (rausch((x / weite) * 2.7, seed, (z / weite) * 2.7 + seed) - 0.5) * 0.5 * hoehe;
 
 export class Gelaende {
   readonly r: number;
@@ -31,12 +34,16 @@ export class Gelaende {
 
   /** Oberfläche; `w` liefert den Bewuchs (0 kahl … 1 dicht) oder einen anderen Zusatzwert */
   flaeche(mat: THREE.Material, w: Hoehe = () => 0, n = 84): THREE.Mesh {
-    const pos: number[] = [], idx: number[] = [], tx: number[] = [];
+    const pos: number[] = [],
+      idx: number[] = [],
+      tx: number[] = [];
     for (let j = 0; j <= n; j++)
       for (let i = 0; i <= n; i++) {
         // flächentreue Abbildung des Quadrats auf die Scheibe
-        const a = (i / n) * 2 - 1, b = (j / n) * 2 - 1;
-        let r = 0, phi = 0;
+        const a = (i / n) * 2 - 1,
+          b = (j / n) * 2 - 1;
+        let r = 0,
+          phi = 0;
         if (a !== 0 || b !== 0) {
           if (Math.abs(a) > Math.abs(b)) {
             r = a;
@@ -46,7 +53,8 @@ export class Gelaende {
             phi = Math.PI / 2 - (Math.PI / 4) * (a / b);
           }
         }
-        const x = r * Math.cos(phi) * this.r, z = r * Math.sin(phi) * this.r;
+        const x = r * Math.cos(phi) * this.r,
+          z = r * Math.sin(phi) * this.r;
         const y = this.y(x, z);
         pos.push(x, y, z);
         tx.push(x * 0.35, y * 0.35, z * 0.35, w(x, z));
@@ -81,11 +89,21 @@ export class Gelaende {
 
   /** Schnittfläche am Rand, von der Oberfläche bis zur Tiefe */
   rand(mat: THREE.Material, tiefe: number, n = 160): THREE.Mesh {
-    const pos: number[] = [], nor: number[] = [], idx: number[] = [], w: number[] = [];
+    const pos: number[] = [],
+      nor: number[] = [],
+      idx: number[] = [],
+      w: number[] = [];
     for (let i = 0; i <= n; i++) {
-      const a = (i / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-      const y = this.y(c * this.r, s * this.r), o = Math.max(y, this.wasser);
-      for (const [h, q] of [[o, 0], [y, 0], [-tiefe, 1]] as const) {
+      const a = (i / n) * Math.PI * 2,
+        c = Math.cos(a),
+        s = Math.sin(a);
+      const y = this.y(c * this.r, s * this.r),
+        o = Math.max(y, this.wasser);
+      for (const [h, q] of [
+        [o, 0],
+        [y, 0],
+        [-tiefe, 1],
+      ] as const) {
         pos.push(c * this.r, h, s * this.r);
         nor.push(c, 0, s);
         w.push(o > y + 0.001 && q === 0 ? 1 : 0);
@@ -93,7 +111,8 @@ export class Gelaende {
     }
     for (let i = 0; i < n; i++)
       for (let k = 0; k < 2; k++) {
-        const p = i * 3 + k, q = p + 3;
+        const p = i * 3 + k,
+          q = p + 3;
         idx.push(p, q, p + 1, p + 1, q, q + 1);
       }
     const g = new THREE.BufferGeometry();
@@ -118,10 +137,14 @@ export class Gelaende {
 
   /** Verstreute Punkte auf der Scheibe, die `gilt` erfüllen */
   streuung(n: number, seed: number, gilt: (x: number, z: number, y: number) => boolean = () => true): V3[] {
-    const z = zufall(seed), l: V3[] = [];
+    const z = zufall(seed),
+      l: V3[] = [];
     for (let i = 0; i < n * 6 && l.length < n; i++) {
-      const a = z() * Math.PI * 2, r = Math.sqrt(z()) * this.r * 0.985;
-      const x = Math.cos(a) * r, q = Math.sin(a) * r, y = this.y(x, q);
+      const a = z() * Math.PI * 2,
+        r = Math.sqrt(z()) * this.r * 0.985;
+      const x = Math.cos(a) * r,
+        q = Math.sin(a) * r,
+        y = this.y(x, q);
       if (y > this.wasser + 0.01 && gilt(x, q, y)) l.push([x, y, q]);
     }
     return l;
@@ -131,10 +154,22 @@ export class Gelaende {
 /** Bodenprofil am Scheibenrand */
 export function randStoff(erde: string, tief: string, wasser = '#2b4d55'): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.96 });
-  const u = { cE: { value: new THREE.Color(erde) }, cT: { value: new THREE.Color(tief) }, cW: { value: new THREE.Color(wasser) } };
+  const u = {
+    cE: { value: new THREE.Color(erde) },
+    cT: { value: new THREE.Color(tief) },
+    cW: { value: new THREE.Color(wasser) },
+  };
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aNass; varying float vNass; varying vec3 vOrt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOrt = (modelMatrix*vec4(position,1.)).xyz; vNass = aNass;');
+    sh.vertexShader = sh.vertexShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nattribute float aNass; varying float vNass; varying vec3 vOrt;',
+      )
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvOrt = (modelMatrix*vec4(position,1.)).xyz; vNass = aNass;',
+      );
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
@@ -157,7 +192,12 @@ export function randStoff(erde: string, tief: string, wasser = '#2b4d55'): THREE
 }
 
 /** Viele gleiche kleine Dinge auf einmal */
-export function streu(geo: Geo, mat: THREE.Material, orte: V3[], opt: { mass?: [number, number]; seed?: number; neigung?: number; schatten?: boolean } = {}): THREE.InstancedMesh {
+export function streu(
+  geo: Geo,
+  mat: THREE.Material,
+  orte: V3[],
+  opt: { mass?: [number, number]; seed?: number; neigung?: number; schatten?: boolean } = {},
+): THREE.InstancedMesh {
   const { mass = [0.7, 1.3], seed = 5, neigung = 0.12, schatten = false } = opt;
   const z = zufall(seed);
   if (!geo.getAttribute('aTex')) tex(geo);
@@ -184,11 +224,19 @@ function grasStoff(farbe: string, spitze: string, wind: number): THREE.MeshStand
   let m = grasLager.get(key);
   if (m) return m;
   m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, side: THREE.DoubleSide });
-  const u = { cA: { value: new THREE.Color(farbe) }, cB: { value: new THREE.Color(spitze) }, uWind: { value: wind }, uZeit };
+  const u = {
+    cA: { value: new THREE.Color(farbe) },
+    cB: { value: new THREE.Color(spitze) },
+    uWind: { value: wind },
+    uZeit,
+  };
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uZeit, uWind; varying float vH; varying float vZ;')
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform float uZeit, uWind; varying float vH; varying float vZ;',
+      )
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
@@ -199,11 +247,20 @@ function grasStoff(farbe: string, spitze: string, wind: number): THREE.MeshStand
           transformed.x += bo * uv.y*uv.y * uWind; transformed.z += bo*.4 * uv.y*uv.y * uWind;
         #endif`,
       )
-      .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.,1.,0.);\n#ifdef USE_TANGENT\nvec3 objectTangent = vec3(tangent.xyz);\n#endif');
+      .replace(
+        '#include <beginnormal_vertex>',
+        'vec3 objectNormal = vec3(0.,1.,0.);\n#ifdef USE_TANGENT\nvec3 objectTangent = vec3(tangent.xyz);\n#endif',
+      );
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 cA, cB; varying float vH; varying float vZ;')
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform vec3 cA, cB; varying float vH; varying float vZ;',
+      )
       .replace('#include <color_fragment>', 'diffuseColor.rgb = mix(cA, cB, vH) * (.72 + .5*vZ);')
-      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);');
+      .replace(
+        '#include <normal_fragment_begin>',
+        '#include <normal_fragment_begin>\nnormal = normalize(vNormal);',
+      );
   };
   grasLager.set(key, m);
   return m;
@@ -211,13 +268,28 @@ function grasStoff(farbe: string, spitze: string, wind: number): THREE.MeshStand
 /** Ein Büschel aus `n` Halmen, Höhe 1 */
 function bueschel(n: number, breite: number, neigung: number, seed: number): Geo {
   const z = zufall(seed);
-  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const pos: number[] = [],
+    uv: number[] = [],
+    idx: number[] = [];
   for (let i = 0; i < n; i++) {
-    const a = z() * Math.PI * 2, r = z() * 0.16, h = zwischen(z, 0.55, 1), nx = Math.cos(a) * neigung * zwischen(z, 0.3, 1), nz = Math.sin(a) * neigung * zwischen(z, 0.3, 1);
-    const ox = Math.cos(a) * r, oz = Math.sin(a) * r, bx = -Math.sin(a) * breite, bz = Math.cos(a) * breite;
+    const a = z() * Math.PI * 2,
+      r = z() * 0.16,
+      h = zwischen(z, 0.55, 1),
+      nx = Math.cos(a) * neigung * zwischen(z, 0.3, 1),
+      nz = Math.sin(a) * neigung * zwischen(z, 0.3, 1);
+    const ox = Math.cos(a) * r,
+      oz = Math.sin(a) * r,
+      bx = -Math.sin(a) * breite,
+      bz = Math.cos(a) * breite;
     const s = pos.length / 3;
-    for (const [t, b] of [[0, 1], [0.5, 0.8], [1, 0]] as const) {
-      const x = ox + nx * t * t, y = h * t * (1 - 0.18 * neigung * t), q = oz + nz * t * t;
+    for (const [t, b] of [
+      [0, 1],
+      [0.5, 0.8],
+      [1, 0],
+    ] as const) {
+      const x = ox + nx * t * t,
+        y = h * t * (1 - 0.18 * neigung * t),
+        q = oz + nz * t * t;
       if (b) {
         pos.push(x + bx * b, y, q + bz * b, x - bx * b, y, q - bz * b);
         uv.push(0, t, 1, t);
@@ -231,21 +303,38 @@ function bueschel(n: number, breite: number, neigung: number, seed: number): Geo
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(pos.length).fill(0).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+  g.setAttribute(
+    'normal',
+    new THREE.Float32BufferAttribute(
+      new Array(pos.length).fill(0).map((_, i) => (i % 3 === 1 ? 1 : 0)),
+      3,
+    ),
+  );
   g.setIndex(idx);
   return g;
 }
-export function gras(orte: V3[], hoehe: number, farbe: string, spitze: string, opt: { wind?: number; seed?: number; halme?: number; breite?: number; neigung?: number } = {}): THREE.InstancedMesh {
+export function gras(
+  orte: V3[],
+  hoehe: number,
+  farbe: string,
+  spitze: string,
+  opt: { wind?: number; seed?: number; halme?: number; breite?: number; neigung?: number } = {},
+): THREE.InstancedMesh {
   const { wind = 0.12, seed = 3, halme = 7, breite = 0.022, neigung = 0.5 } = opt;
   const g = bueschel(halme, breite, neigung, seed);
   g.scale(hoehe, hoehe, hoehe);
-  const m = streu(tex(g), grasStoff(farbe, spitze, wind * hoehe), orte, { seed, neigung: 0.05, mass: [0.6, 1.25] });
+  const m = streu(tex(g), grasStoff(farbe, spitze, wind * hoehe), orte, {
+    seed,
+    neigung: 0.05,
+    mass: [0.6, 1.25],
+  });
   m.castShadow = false;
   return m;
 }
 
 /* ----------------------------------------------------------------- Bäume */
-const laub = (farbe = '#5f7238', dunkel = '#2f3f20', hell = '#9aa552', skala = 1): THREE.Material => stoff('laub', { farbe, farbe2: dunkel, farbe3: hell, skala });
+const laub = (farbe = '#5f7238', dunkel = '#2f3f20', hell = '#9aa552', skala = 1): THREE.Material =>
+  stoff('laub', { farbe, farbe2: dunkel, farbe3: hell, skala });
 export type Laubfarbe = [string, string, string];
 export const LAUB = {
   savanne: ['#7a7a3e', '#46481f', '#b0a358'] as Laubfarbe,
@@ -264,50 +353,122 @@ function krone(z: () => number, r: number, mass: V3, detail = 18): Geo {
 /** Schirmakazie */
 export function akazie(b: Bau, pos: V3, h: number, seed = 1, f: Laubfarbe = LAUB.savanne): void {
   const z = zufall(seed);
-  const m = laub(...f, 1 / h), rinde = stoff('rinde', { skala: 1 / h, farbe: '#7d6a56' });
+  const m = laub(...f, 1 / h),
+    rinde = stoff('rinde', { skala: 1 / h, farbe: '#7d6a56' });
   const gabel: V3 = [zwischen(z, -0.06, 0.06) * h, h * 0.36, zwischen(z, -0.06, 0.06) * h];
-  b.nimm(rohr([[0, -0.05 * h, 0], [gabel[0] * 0.6, h * 0.2, gabel[2] * 0.6], gabel], (t) => h * (0.05 - 0.018 * t), { seg: 9 }), rinde, pos);
+  b.nimm(
+    rohr(
+      [[0, -0.05 * h, 0], [gabel[0] * 0.6, h * 0.2, gabel[2] * 0.6], gabel],
+      (t) => h * (0.05 - 0.018 * t),
+      { seg: 9 },
+    ),
+    rinde,
+    pos,
+  );
   const n = 4;
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * 6.28 + z() * 0.9, r = h * zwischen(z, 0.28, 0.46), y = h * zwischen(z, 0.8, 0.94);
+    const a = (i / n) * 6.28 + z() * 0.9,
+      r = h * zwischen(z, 0.28, 0.46),
+      y = h * zwischen(z, 0.8, 0.94);
     const e: V3 = [Math.cos(a) * r, y, Math.sin(a) * r];
-    b.nimm(rohr([gabel, [(gabel[0] + e[0]) * 0.42, (gabel[1] + e[1]) * 0.54, (gabel[2] + e[2]) * 0.42], e], (t) => h * (0.03 - 0.019 * t), { seg: 7 }), rinde, pos);
-    b.nimm(krone(z, h * zwischen(z, 0.26, 0.36), [1, 0.24, 1]), m, [pos[0] + e[0], pos[1] + e[1] + h * 0.03, pos[2] + e[2]]);
+    b.nimm(
+      rohr(
+        [gabel, [(gabel[0] + e[0]) * 0.42, (gabel[1] + e[1]) * 0.54, (gabel[2] + e[2]) * 0.42], e],
+        (t) => h * (0.03 - 0.019 * t),
+        { seg: 7 },
+      ),
+      rinde,
+      pos,
+    );
+    b.nimm(krone(z, h * zwischen(z, 0.26, 0.36), [1, 0.24, 1]), m, [
+      pos[0] + e[0],
+      pos[1] + e[1] + h * 0.03,
+      pos[2] + e[2],
+    ]);
   }
   b.nimm(krone(z, h * 0.34, [1.1, 0.24, 1.1]), m, [pos[0], pos[1] + h * 0.96, pos[2]]);
 }
 export function laubbaum(b: Bau, pos: V3, h: number, seed = 1, f: Laubfarbe = LAUB.frisch): void {
   const z = zufall(seed);
-  const m = laub(...f, 1 / h), rinde = stoff('rinde', { skala: 1 / h });
-  b.nimm(rohr([[0, -0.05 * h, 0], [z() * 0.05 * h, h * 0.25, 0], [z() * 0.06 * h, h * 0.55, z() * 0.05 * h]], (t) => h * (0.045 - 0.022 * t), { seg: 8 }), rinde, pos);
+  const m = laub(...f, 1 / h),
+    rinde = stoff('rinde', { skala: 1 / h });
+  b.nimm(
+    rohr(
+      [
+        [0, -0.05 * h, 0],
+        [z() * 0.05 * h, h * 0.25, 0],
+        [z() * 0.06 * h, h * 0.55, z() * 0.05 * h],
+      ],
+      (t) => h * (0.045 - 0.022 * t),
+      { seg: 8 },
+    ),
+    rinde,
+    pos,
+  );
   b.nimm(krone(z, h * 0.27, [1, 0.92, 1], 16), m, [pos[0], pos[1] + h * 0.72, pos[2]]);
   for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * 6.28 + z(), r = h * zwischen(z, 0.17, 0.24);
-    b.nimm(krone(z, h * zwischen(z, 0.15, 0.2), [1, 0.9, 1], 12), m, [pos[0] + Math.cos(a) * r, pos[1] + h * zwischen(z, 0.5, 0.72), pos[2] + Math.sin(a) * r]);
+    const a = (i / 5) * 6.28 + z(),
+      r = h * zwischen(z, 0.17, 0.24);
+    b.nimm(krone(z, h * zwischen(z, 0.15, 0.2), [1, 0.9, 1], 12), m, [
+      pos[0] + Math.cos(a) * r,
+      pos[1] + h * zwischen(z, 0.5, 0.72),
+      pos[2] + Math.sin(a) * r,
+    ]);
   }
 }
 export function nadelbaum(b: Bau, pos: V3, h: number, seed = 1, f: Laubfarbe = LAUB.nadel): void {
   const z = zufall(seed);
   const m = laub(...f, 1.4 / h);
-  b.nimm(zyl(h * 0.032, h * 0.012, h * 0.9, 7, 0), stoff('rinde', { skala: 1 / h }), [pos[0], pos[1] + h * 0.42, pos[2]]);
+  b.nimm(zyl(h * 0.032, h * 0.012, h * 0.9, 7, 0), stoff('rinde', { skala: 1 / h }), [
+    pos[0],
+    pos[1] + h * 0.42,
+    pos[2],
+  ]);
   const n = 6;
   for (let i = 0; i < n; i++) {
-    const t = i / (n - 1), r = h * (0.2 - 0.155 * t), hh = h * 0.27;
-    b.nimm(unruhe(tex(new THREE.ConeGeometry(r, hh, 11, 3)), r * 0.24, 3.2 / r, Math.floor(z() * 99)), m, [pos[0], pos[1] + h * (0.26 + 0.6 * t), pos[2]]);
+    const t = i / (n - 1),
+      r = h * (0.2 - 0.155 * t),
+      hh = h * 0.27;
+    b.nimm(unruhe(tex(new THREE.ConeGeometry(r, hh, 11, 3)), r * 0.24, 3.2 / r, Math.floor(z() * 99)), m, [
+      pos[0],
+      pos[1] + h * (0.26 + 0.6 * t),
+      pos[2],
+    ]);
   }
 }
 export function palme(b: Bau, pos: V3, h: number, seed = 1, f: Laubfarbe = LAUB.tropen): void {
   const z = zufall(seed);
-  const nx = zwischen(z, -0.12, 0.12) * h, nz = zwischen(z, -0.12, 0.12) * h;
-  b.nimm(rohr([[0, -0.03 * h, 0], [nx * 0.35, h * 0.5, nz * 0.35], [nx, h * 0.92, nz]], (t) => h * (0.03 - 0.008 * t), { seg: 8 }), stoff('rinde', { farbe: '#8b7355', skala: 1.6 / h }), pos);
+  const nx = zwischen(z, -0.12, 0.12) * h,
+    nz = zwischen(z, -0.12, 0.12) * h;
+  b.nimm(
+    rohr(
+      [
+        [0, -0.03 * h, 0],
+        [nx * 0.35, h * 0.5, nz * 0.35],
+        [nx, h * 0.92, nz],
+      ],
+      (t) => h * (0.03 - 0.008 * t),
+      { seg: 8 },
+    ),
+    stoff('rinde', { farbe: '#8b7355', skala: 1.6 / h }),
+    pos,
+  );
   const m = stoff('laub', { farbe: f[0], farbe2: f[1], farbe3: f[2], doppelseitig: true, skala: 1 / h });
   const l = h * 0.42;
   for (let i = 0; i < 13; i++) {
-    const a = (i / 13) * 360 + z() * 18, neig = zwischen(z, -0.2, 0.55);
-    const g = tuch(l * 0.24, l, (u, v) => {
-      const s = v * l, q = (u - 0.5) * l * 0.24 * Math.sin(Math.PI * Math.min(1, v * 0.92 + 0.08)) ** 0.6;
-      return [s * Math.cos(neig * 0.6), s * neig - v * v * l * 0.75 - Math.abs(q) * 0.5, q];
-    }, 4, 8);
+    const a = (i / 13) * 360 + z() * 18,
+      neig = zwischen(z, -0.2, 0.55);
+    const g = tuch(
+      l * 0.24,
+      l,
+      (u, v) => {
+        const s = v * l,
+          q = (u - 0.5) * l * 0.24 * Math.sin(Math.PI * Math.min(1, v * 0.92 + 0.08)) ** 0.6;
+        return [s * Math.cos(neig * 0.6), s * neig - v * v * l * 0.75 - Math.abs(q) * 0.5, q];
+      },
+      4,
+      8,
+    );
     b.nimm(g, m, [pos[0] + nx, pos[1] + h * 0.92, pos[2] + nz], [0, a, 0]);
   }
 }
@@ -315,8 +476,13 @@ export function busch(b: Bau, pos: V3, r: number, seed = 1, f: Laubfarbe = LAUB.
   const z = zufall(seed);
   const m = laub(...f, 0.6 / r);
   for (let i = 0; i < 4; i++) {
-    const a = i * 1.7 + z(), d = i ? r * 0.55 : 0;
-    b.nimm(krone(z, r * zwischen(z, 0.5, 0.75), [1, 0.8, 1], 10), m, [pos[0] + Math.cos(a) * d, pos[1] + r * 0.36, pos[2] + Math.sin(a) * d]);
+    const a = i * 1.7 + z(),
+      d = i ? r * 0.55 : 0;
+    b.nimm(krone(z, r * zwischen(z, 0.5, 0.75), [1, 0.8, 1], 10), m, [
+      pos[0] + Math.cos(a) * d,
+      pos[1] + r * 0.36,
+      pos[2] + Math.sin(a) * d,
+    ]);
   }
 }
 /** Wald aus vielen gleichen Bäumen in einem Aufruf */
@@ -331,7 +497,14 @@ export function wald(orte: V3[], h: number, art: 'nadel' | 'laub', seed = 4, f?:
     if (!teil.length) continue;
     muster.children.forEach((m) => {
       const q = m as THREE.Mesh<Geo, THREE.Material>;
-      g.add(streu(q.geometry, q.material, teil, { seed: seed + k, mass: [0.65, 1.2], neigung: 0.04, schatten: true }));
+      g.add(
+        streu(q.geometry, q.material, teil, {
+          seed: seed + k,
+          mass: [0.65, 1.2],
+          neigung: 0.04,
+          schatten: true,
+        }),
+      );
     });
   }
   return g;
@@ -341,9 +514,12 @@ export function wald(orte: V3[], h: number, art: 'nadel' | 'laub', seed = 4, f?:
 /** Sternenhimmel; `dichte` 0…1 */
 export function sterne(R: number, n: number, seed = 8): THREE.Points {
   const z = zufall(seed);
-  const p: number[] = [], s: number[] = [];
+  const p: number[] = [],
+    s: number[] = [];
   for (let i = 0; i < n; i++) {
-    const a = z() * Math.PI * 2, y = z() ** 0.9 * 1.25 - 0.27, r = Math.sqrt(Math.max(0, 1 - y * y));
+    const a = z() * Math.PI * 2,
+      y = z() ** 0.9 * 1.25 - 0.27,
+      r = Math.sqrt(Math.max(0, 1 - y * y));
     p.push(Math.cos(a) * r * R, y * R, Math.sin(a) * r * R);
     s.push(z() ** 6 * 2.6 + 0.9);
   }
@@ -363,10 +539,22 @@ export function sterne(R: number, n: number, seed = 8): THREE.Points {
 }
 
 /** Rauch- oder Dampffahne aus weichen Punkten */
-export function rauch(opt: { h?: number; r?: number; n?: number; farbe?: string; deck?: number; tempo?: number; wind?: number; seed?: number } = {}): THREE.Points {
+export function rauch(
+  opt: {
+    h?: number;
+    r?: number;
+    n?: number;
+    farbe?: string;
+    deck?: number;
+    tempo?: number;
+    wind?: number;
+    seed?: number;
+  } = {},
+): THREE.Points {
   const { h = 3, r = 0.3, n = 46, farbe = '#a7a49e', deck = 0.3, tempo = 0.12, wind = 0.5, seed = 2 } = opt;
   const z = zufall(seed);
-  const p: number[] = [], a: number[] = [];
+  const p: number[] = [],
+    a: number[] = [];
   for (let i = 0; i < n; i++) {
     p.push((z() - 0.5) * r, 0, (z() - 0.5) * r);
     a.push(i / n, z());
@@ -377,7 +565,13 @@ export function rauch(opt: { h?: number; r?: number; n?: number; farbe?: string;
   const m = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uZeit, uF: { value: new THREE.Color(farbe) }, uW: { value: new THREE.Vector4(h, r, deck, tempo) }, uWind: { value: wind }, uB: { value: 900 } },
+    uniforms: {
+      uZeit,
+      uF: { value: new THREE.Color(farbe) },
+      uW: { value: new THREE.Vector4(h, r, deck, tempo) },
+      uWind: { value: wind },
+      uB: { value: 900 },
+    },
     vertexShader: `attribute vec2 aP; uniform float uZeit,uWind,uB; uniform vec4 uW; varying float vA;
       void main(){ float t=fract(aP.x+uZeit*uW.w); vec3 q=position*(1.+t*3.); q.y+=t*uW.x; q.x+=uWind*t*t*uW.x*.6+sin(uZeit*.8+aP.y*9.+t*5.)*uW.y*t; q.z+=cos(uZeit*.6+aP.y*7.+t*4.)*uW.y*t;
       vec4 mv=modelViewMatrix*vec4(q,1.); gl_Position=projectionMatrix*mv; float s=length(modelMatrix[0].xyz); gl_PointSize=uB*uW.y*s*(1.2+t*5.)/-mv.z; vA=uW.z*smoothstep(0.,.12,t)*pow(1.-t,1.4); }`,
@@ -394,10 +588,14 @@ export function rauch(opt: { h?: number; r?: number; n?: number; farbe?: string;
 
 /** Pfosten, Zäune, Seile: gerade Verbindung zweier Punkte */
 export function stab(a: V3, c: V3, r: number, seg = 7): Geo {
-  const A = new THREE.Vector3(...a), C = new THREE.Vector3(...c);
+  const A = new THREE.Vector3(...a),
+    C = new THREE.Vector3(...c);
   const l = A.distanceTo(C);
   const g = zyl(r, r, l, seg, 0);
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), C.clone().sub(A).normalize());
+  const q = new THREE.Quaternion().setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    C.clone().sub(A).normalize(),
+  );
   g.applyQuaternion(q);
   const m = A.add(C).multiplyScalar(0.5);
   return g.translate(m.x, m.y, m.z);

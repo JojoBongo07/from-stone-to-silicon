@@ -1,7 +1,21 @@
 import { VORLAGE } from '../../src/labor/modelle/druck.ts';
 import { expect, feldbuch, gehe, test } from './hilfe.ts';
 import type { Page } from '@playwright/test';
-import { ausBild, befund, beschreibung, bisFertig, buehne, erwarte, geloest, knopf, messwert, regler, schalter, stelle, wahl } from './labor.ts';
+import {
+  ausBild,
+  befund,
+  beschreibung,
+  bisFertig,
+  buehne,
+  erwarte,
+  geloest,
+  knopf,
+  messwert,
+  regler,
+  schalter,
+  stelle,
+  wahl,
+} from './labor.ts';
 
 /** Spielproben: Hand, Stoff und Kraft */
 test.beforeEach(({ page }) => feldbuch(page));
@@ -22,7 +36,8 @@ test('Dampfmaschine: Hähne von Hand, Steuerstange, Watts Kondensator', async ({
   await schalter(page, 'Steuerstange');
   await erwarte(page, 'dampfmaschine', 'steuerung', 100_000);
   await wahl(page, 'Watt 1776');
-  if ((await page.getByRole('switch', { name: 'Steuerstange' }).getAttribute('aria-checked')) !== 'true') await schalter(page, 'Steuerstange');
+  if ((await page.getByRole('switch', { name: 'Steuerstange' }).getAttribute('aria-checked')) !== 'true')
+    await schalter(page, 'Steuerstange');
   await erwarte(page, 'dampfmaschine', 'watt', 80_000);
 });
 
@@ -161,7 +176,10 @@ test('Steinschlagen: vom ersten Abschlag bis zum Faustkeil', async ({ page }) =>
   await expect(schlagen).toBeEnabled({ timeout: 40_000 });
   // Rundum arbeiten, nach je drei Abschlägen wenden, sehr scharfe und stumpfe Stellen auslassen
   let schlaege = 0;
-  for (const ende = Date.now() + 150_000; Date.now() < ende && (await geloest(page, 'steinschlagen')).length < 4; ) {
+  for (
+    const ende = Date.now() + 150_000;
+    Date.now() < ende && (await geloest(page, 'steinschlagen')).length < 4;
+  ) {
     for (let k = 0; k < 3; k++) await page.keyboard.press('ArrowRight');
     const winkel = await messwert(page, 'Kantenwinkel');
     if (winkel > 88 || winkel < 30) continue;
@@ -172,7 +190,8 @@ test('Steinschlagen: vom ersten Abschlag bis zum Faustkeil', async ({ page }) =>
       await page.waitForTimeout(300);
     }
   }
-  for (const a of ['abschlag', 'wenden', 'schneide', 'faustkeil']) await erwarte(page, 'steinschlagen', a, 2000);
+  for (const a of ['abschlag', 'wenden', 'schneide', 'faustkeil'])
+    await erwarte(page, 'steinschlagen', a, 2000);
 });
 
 test('Flaschenzug: Block heben, Stränge und Reibung vergleichen', async ({ page }) => {
@@ -219,9 +238,11 @@ test('Verbrennungsmotor: vier Takte, beste Zündung, Klopfen', async ({ page }) 
   }
   await erwarte(page, 'verbrennungsmotor', 'zuendung', 2000);
   let e = 8;
-  while (!(await befund(page)).startsWith('Es klopft') && e < 13) await regler(page, 'Verdichtung', (e += 0.5));
+  while (!(await befund(page)).startsWith('Es klopft') && e < 13)
+    await regler(page, 'Verdichtung', (e += 0.5));
   expect(await befund(page)).toMatch(/^Es klopft/);
-  for (let z = -20; z <= 10 && !(await befund(page)).startsWith('Ruhe'); z += 2) await regler(page, 'Zündung', z);
+  for (let z = -20; z <= 10 && !(await befund(page)).startsWith('Ruhe'); z += 2)
+    await regler(page, 'Zündung', z);
   await erwarte(page, 'verbrennungsmotor', 'klopfen');
 });
 
@@ -236,7 +257,9 @@ for (const [aufgabe, erz, luft, hoehe, bis] of SCHMELZEN)
   test(`Ofen: ${aufgabe}`, async ({ page }) => {
     test.setTimeout(200_000);
     await gehe(page, 'werkstatt/ofen');
-    await expect(page.getByRole('button', { name: 'Anzünden', exact: true })).toBeEnabled({ timeout: 40_000 });
+    await expect(page.getByRole('button', { name: 'Anzünden', exact: true })).toBeEnabled({
+      timeout: 40_000,
+    });
     await wahl(page, erz);
     await regler(page, 'Höhe des Schachts', hoehe);
     await regler(page, 'Gebläse', luft);
@@ -261,7 +284,9 @@ test('Bewässerung: Jahresplan, Gefälle, Salz', async ({ page }) => {
   const schieber = page.getByRole('checkbox');
   await expect(schieber).toHaveCount(42, { timeout: 40_000 });
   const plan = 'x...xxxx..x.xx.x..xxxx..xx.xxxxxxxxxx.xx.x';
-  for (let i = 0; i < 42; i++) if ((await schieber.nth(i).getAttribute('aria-checked')) !== String(plan[i] === 'x')) await schieber.nth(i).click();
+  for (let i = 0; i < 42; i++)
+    if ((await schieber.nth(i).getAttribute('aria-checked')) !== String(plan[i] === 'x'))
+      await schieber.nth(i).click();
   await regler(page, 'Gefälle des Kanals', 30);
   await bisFertig(page, 'Ein Jahr');
   await erwarte(page, 'bewaesserung', 'plan');
@@ -430,12 +455,15 @@ test('Segeln: schnellster Kurs, von Hand, Nilschiff, gegen den Wind in den Hafen
     await start();
     let seite = 1;
     await kurs(hoch);
-    for (const ende = Date.now() + 75_000; Date.now() < ende; ) {
+    for (const ende = Date.now() + 75_000; Date.now() < ende;) {
       await page.waitForTimeout(100);
       if ((await befund(page)).startsWith('Im Hafen')) return;
-      const t = await beschreibung(page), peil = /Richtung (\d+)° nach (rechts|links)/.exec(t);
+      const t = await beschreibung(page),
+        peil = /Richtung (\d+)° nach (rechts|links)/.exec(t);
       const p = peil ? Number(peil[1]) * (peil[2] === 'rechts' ? 1 : -1) : 0;
-      const ufer = Number((seite > 0 ? /rechts ([\d,]+) See/ : /Ufer links (\d+,\d)/).exec(t)?.[1]?.replace(',', '.') ?? 9);
+      const ufer = Number(
+        (seite > 0 ? /rechts ([\d,]+) See/ : /Ufer links (\d+,\d)/).exec(t)?.[1]?.replace(',', '.') ?? 9,
+      );
       if ((Math.abs(p) >= weg - 1 && Math.sign(p) !== seite) || ufer < 0.45) {
         seite = -seite;
         await kurs(hoch * seite);
@@ -555,9 +583,14 @@ test('Schrift: kurz, gleich, knüpfen, schieben, lesen', async ({ page }) => {
     await knopf(page, 'Prüfen');
     await knopf(page, 'Stellen zeigen');
     await page.waitForTimeout(250);
-    const teile = await page.evaluate(() => [...new Set((window as unknown as { __t: string[] }).__t.filter((q) => q.includes('×')))]);
+    const teile = await page.evaluate(() => [
+      ...new Set((window as unknown as { __t: string[] }).__t.filter((q) => q.includes('×'))),
+    ]);
     const n = teile.reduce((summe, q) => {
-      const [z, w] = q.replace(/[^\d×]/g, '').split('×').map(Number);
+      const [z, w] = q
+        .replace(/[^\d×]/g, '')
+        .split('×')
+        .map(Number);
       return summe + z! * w!;
     }, 0);
     await page.getByLabel('Welche Zahl ist das?').fill(String(n));
@@ -591,7 +624,8 @@ test('Impfung: Welle, Schwelle, Masern, Ring', async ({ page }) => {
 test('Materialvergleich: ritzen, biegen, schmelzen, Aufträge', async ({ page }) => {
   test.setTimeout(120_000);
   await gehe(page, 'werkstatt/materialvergleich');
-  const nimm = (stoff: string, als: string): Promise<void> => page.getByRole('radio', { name: `${stoff} als ${als} Stoff wählen` }).click();
+  const nimm = (stoff: string, als: string): Promise<void> =>
+    page.getByRole('radio', { name: `${stoff} als ${als} Stoff wählen` }).click();
   await nimm('Fensterglas', 'zweiten');
   for (const stoff of ['Feuerstein', 'Gehärteter Stahl', 'Obsidian']) {
     await nimm(stoff, 'ersten');
@@ -611,6 +645,13 @@ test('Materialvergleich: ritzen, biegen, schmelzen, Aufträge', async ({ page })
   await nimm('Kupfer', 'zweiten');
   await page.getByRole('slider').first().fill('1030');
   await erwarte(page, 'materialvergleich', 'schmelzen');
-  for (const [was, stoff] of [['nadel', 'knochen'], ['bogen', 'holz'], ['skalpell', 'obsidian'], ['topf', 'kupfer'], ['fluegel', 'aluminium']] as const) await page.locator(`#auftrag-${was}`).selectOption(stoff);
+  for (const [was, stoff] of [
+    ['nadel', 'knochen'],
+    ['bogen', 'holz'],
+    ['skalpell', 'obsidian'],
+    ['topf', 'kupfer'],
+    ['fluegel', 'aluminium'],
+  ] as const)
+    await page.locator(`#auftrag-${was}`).selectOption(stoff);
   await erwarte(page, 'materialvergleich', 'auftrag');
 });

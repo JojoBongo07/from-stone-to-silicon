@@ -31,14 +31,31 @@ export interface Ansicht {
 /** Wie lange ein Ort nachleuchtet, als Anteil der Skala: knapp eine Epoche */
 export const NACHLEUCHTEN = 0.05;
 
-export const baueStationen = (l: readonly MapPoint[], lage: (jahr: number) => number, info: (id: string) => { name: string; gewicht: number; kategorie: string; epoche: string } | undefined, farbe: (jahr: number, id: string) => string): Station[] =>
+export const baueStationen = (
+  l: readonly MapPoint[],
+  lage: (jahr: number) => number,
+  info: (id: string) => { name: string; gewicht: number; kategorie: string; epoche: string } | undefined,
+  farbe: (jahr: number, id: string) => string,
+): Station[] =>
   [...l]
     .sort((a, b) => a.jahr - b.jahr)
     .flatMap((p) => {
       const t = info(p.tech);
       if (!t) return [];
       const [x, y] = punkt(p.lon, p.lat);
-      return [{ ...p, i: 0, x, y, l: lage(p.jahr), name: t.name, gewicht: t.gewicht, kategorie: t.kategorie, farbe: farbe(p.jahr, p.tech) }];
+      return [
+        {
+          ...p,
+          i: 0,
+          x,
+          y,
+          l: lage(p.jahr),
+          name: t.name,
+          gewicht: t.gewicht,
+          kategorie: t.kategorie,
+          farbe: farbe(p.jahr, p.tech),
+        },
+      ];
     })
     .map((p, i) => ({ ...p, i }));
 
@@ -56,7 +73,10 @@ export function baueWeg(alle: readonly Station[], id: string): Weg {
 }
 /** Winkelabstand auf der Kugel in Grad */
 export function grad(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
-  const r = Math.PI / 180, c = Math.sin(a.lat * r) * Math.sin(b.lat * r) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.cos((a.lon - b.lon) * r);
+  const r = Math.PI / 180,
+    c =
+      Math.sin(a.lat * r) * Math.sin(b.lat * r) +
+      Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.cos((a.lon - b.lon) * r);
   return Math.acos(Math.min(1, Math.max(-1, c))) / r;
 }
 
@@ -139,21 +159,32 @@ export class Kartenbild {
       if (h) h.push(p);
       else g.push([p]);
     }
-    for (const q of g) q.forEach((p, n) => (this.versatz[p.i] = n ? [Math.cos(n * 2.4) * 5.4 * Math.sqrt(n), Math.sin(n * 2.4) * 5.4 * Math.sqrt(n)] : [0, 0]));
+    for (const q of g)
+      q.forEach(
+        (p, n) =>
+          (this.versatz[p.i] = n
+            ? [Math.cos(n * 2.4) * 5.4 * Math.sqrt(n), Math.sin(n * 2.4) * 5.4 * Math.sqrt(n)]
+            : [0, 0]),
+      );
     this.male();
   }
   zeige(a: Ansicht): void {
-    if (a.weg !== this.an?.weg) this.wegPfade = a.weg?.boegen.map((q) => ({ p: new Path2D(q.d), nach: q.nach })) ?? [];
+    if (a.weg !== this.an?.weg)
+      this.wegPfade = a.weg?.boegen.map((q) => ({ p: new Path2D(q.d), nach: q.nach })) ?? [];
     if (this.davor >= 0 && a.lage > this.davor && a.lage - this.davor < 0.03 && !this.ruhig()) {
       const jetzt = performance.now();
-      for (const p of this.stationen) if (p.l > this.davor && p.l <= a.lage && this.sichtbar(p, a)) this.wellen.set(p.i, jetzt);
+      for (const p of this.stationen)
+        if (p.l > this.davor && p.l <= a.lage && this.sichtbar(p, a)) this.wellen.set(p.i, jetzt);
     }
     this.davor = a.lage;
     this.an = a;
     this.male();
   }
   masse(b: number, h: number, rahmen: { oben: number; unten: number }): void {
-    const erst = this.b === 1, lx = (this.b / 2 - this.tx) / this.k, ly = (this.h / 2 - this.ty) / this.k, war = this.k / this.passt();
+    const erst = this.b === 1,
+      lx = (this.b / 2 - this.tx) / this.k,
+      ly = (this.h / 2 - this.ty) / this.k,
+      war = this.k / this.passt();
     this.b = b;
     this.h = h;
     this.rahmen = rahmen;
@@ -175,15 +206,22 @@ export class Kartenbild {
     return Math.max(this.b / KARTE_B, Math.min(f / KARTE_H, (this.b / KARTE_B) * 1.9));
   }
   private halte(z: { k: number; tx: number; ty: number }): void {
-    const { b, h, rahmen: r } = this, wb = KARTE_B * z.k, hb = KARTE_H * z.k, f = h - r.oben - r.unten;
+    const { b, h, rahmen: r } = this,
+      wb = KARTE_B * z.k,
+      hb = KARTE_H * z.k,
+      f = h - r.oben - r.unten;
     z.tx = wb <= b ? (b - wb) / 2 : Math.min(b * 0.12, Math.max(b * 0.88 - wb, z.tx));
-    z.ty = hb <= f ? r.oben + (f - hb) / 2 : Math.min(r.oben + f * 0.2, Math.max(h - r.unten - f * 0.2 - hb, z.ty));
+    z.ty =
+      hb <= f
+        ? r.oben + (f - hb) / 2
+        : Math.min(r.oben + f * 0.2, Math.max(h - r.unten - f * 0.2 - hb, z.ty));
   }
   get vergroessert(): boolean {
     return this.k > this.passt() * 1.02;
   }
   einpassen(sofort = false): void {
-    const k = this.passt(), z = { k, tx: this.b / 2 - KARTE_B * 0.53 * k, ty: 0 };
+    const k = this.passt(),
+      z = { k, tx: this.b / 2 - KARTE_B * 0.53 * k, ty: 0 };
     this.fahre(z, sofort);
   }
   private fahre(z: { k: number; tx: number; ty: number }, sofort = false): void {
@@ -204,16 +242,27 @@ export class Kartenbild {
   }
   zoome(faktor: number, x = this.b / 2, y = this.h / 2, sofort = true): void {
     const von = this.ziel && !sofort ? this.ziel : { k: this.k, tx: this.tx, ty: this.ty };
-    const p = this.passt(), k = Math.min(p * 12, Math.max(p, von.k * faktor)), f = k / von.k;
+    const p = this.passt(),
+      k = Math.min(p * 12, Math.max(p, von.k * faktor)),
+      f = k / von.k;
     this.fahre({ k, tx: x - (x - von.tx) * f, ty: y - (y - von.ty) * f }, sofort);
   }
   /** Ausschnitt um mehrere Orte legen */
   umfasse(l: readonly Station[]): void {
     if (!l.length) return this.einpassen();
-    const xs = l.map((p) => p.x), ys = l.map((p) => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const xs = l.map((p) => p.x),
+      ys = l.map((p) => p.y),
+      x0 = Math.min(...xs),
+      x1 = Math.max(...xs),
+      y0 = Math.min(...ys),
+      y1 = Math.max(...ys);
     const f = this.h - this.rahmen.oben - this.rahmen.unten;
     const k = Math.max(this.passt(), Math.min(this.passt() * 5, this.b / (x1 - x0 + 90), f / (y1 - y0 + 70)));
-    this.fahre({ k, tx: this.b / 2 - ((x0 + x1) / 2) * k, ty: this.rahmen.oben + f / 2 - ((y0 + y1) / 2) * k });
+    this.fahre({
+      k,
+      tx: this.b / 2 - ((x0 + x1) / 2) * k,
+      ty: this.rahmen.oben + f / 2 - ((y0 + y1) / 2) * k,
+    });
   }
   /** Ort ins Bild holen, falls er außerhalb liegt */
   hole(p: Station): void {
@@ -222,7 +271,8 @@ export class Kartenbild {
     this.fahre({ k: this.k, tx: this.b / 2 - p.x * this.k, ty: this.h / 2 - p.y * this.k });
   }
   private ort(p: Station): [number, number] {
-    const v = this.versatz[p.i] ?? [0, 0], s = this.an?.weg ? 0 : 1;
+    const v = this.versatz[p.i] ?? [0, 0],
+      s = this.an?.weg ? 0 : 1;
     return [p.x * this.k + this.tx + v[0] * s, p.y * this.k + this.ty + v[1] * s];
   }
   private sichtbar(p: Station, a = this.an!): boolean {
@@ -235,7 +285,10 @@ export class Kartenbild {
     if (!this.an) return [];
     return this.stationen
       .filter((p) => this.sichtbar(p))
-      .map((p) => ({ i: p.i, d: Math.hypot(...(this.ort(p).map((v, n) => v - (n ? y : x)) as [number, number])) }))
+      .map((p) => ({
+        i: p.i,
+        d: Math.hypot(...(this.ort(p).map((v, n) => v - (n ? y : x)) as [number, number])),
+      }))
       .filter((q) => q.d < weit)
       .sort((a, b) => a.d - b.d)
       .map((q) => q.i);
@@ -252,9 +305,11 @@ export class Kartenbild {
     this.raf = 0;
     let weiter = false;
     if (this.ziel) {
-      const z = this.ziel, f = 0.16;
+      const z = this.ziel,
+        f = 0.16;
       // Zoom geometrisch, damit sich die Fahrt gleichmäßig anfühlt
-      const k = this.k * (z.k / this.k) ** f, g = z.k === this.k ? f : (k - this.k) / (z.k - this.k);
+      const k = this.k * (z.k / this.k) ** f,
+        g = z.k === this.k ? f : (k - this.k) / (z.k - this.k);
       this.tx += (z.tx - this.tx) * g;
       this.ty += (z.ty - this.ty) * g;
       this.k = k;
@@ -313,7 +368,8 @@ export class Kartenbild {
     }
     c.globalAlpha = 1;
     for (const [i, t] of this.wellen) {
-      const f = (jetzt - t) / 900, p = this.stationen[i]!;
+      const f = (jetzt - t) / 900,
+        p = this.stationen[i]!;
       if (f >= 1) {
         this.wellen.delete(i);
         continue;
@@ -328,7 +384,8 @@ export class Kartenbild {
     }
     hell.sort((a, b) => a.a - b.a || a.p.gewicht - b.p.gewicht);
     for (const q of hell) {
-      const gewaehlt = q.p.i === an.wahl, r = an.weg ? 9 : (3.4 + q.p.gewicht * 1.1) * (0.72 + 0.28 * q.a) + (gewaehlt ? 2.5 : 0);
+      const gewaehlt = q.p.i === an.wahl,
+        r = an.weg ? 9 : (3.4 + q.p.gewicht * 1.1) * (0.72 + 0.28 * q.a) + (gewaehlt ? 2.5 : 0);
       q.r = r;
       c.globalAlpha = 0.35 + 0.65 * q.a;
       c.save();
@@ -361,24 +418,59 @@ export class Kartenbild {
   /** Was über der Karte liegt: Jahreszahl und Lupe */
   ecken: HTMLElement[] = [];
   private beschrifte(hell: { p: Station; x: number; y: number; r: number; a: number }[]): void {
-    const { c, an } = this, w = an!.weg, viele = w ? 12 : this.b < 620 ? 5 : 11;
+    const { c, an } = this,
+      w = an!.weg,
+      viele = w ? 12 : this.b < 620 ? 5 : 11;
     c.font = '560 13px "Geologica Variable", sans-serif';
     c.textBaseline = 'middle';
     c.textAlign = 'left';
-    const rang = (q: (typeof hell)[number]): number => (q.p.i === an!.wahl || q.p.i === this.unter ? 100 : 0) + q.p.gewicht + q.a * 1.4 + (this.zeigt.has(q.p.i) ? 0.9 : 0);
-    const l = [...hell].sort((a, b) => rang(b) - rang(a)), belegt: number[][] = hell.map((q) => [q.x - q.r * 1.25 - 1, q.y - q.r - 1, q.x + q.r * 1.25 + 1, q.y + q.r + 1]);
-    for (const e of this.ecken) belegt.push([e.offsetLeft - 4, e.offsetTop - 4, e.offsetLeft + e.offsetWidth + 4, e.offsetTop + e.offsetHeight + 4]);
-    const neu = new Map<number, 0 | 1 | 2 | 3>(), namen = new Set<string>(), texte: (Beschriftung & { t: string; b: number })[] = [];
+    const rang = (q: (typeof hell)[number]): number =>
+      (q.p.i === an!.wahl || q.p.i === this.unter ? 100 : 0) +
+      q.p.gewicht +
+      q.a * 1.4 +
+      (this.zeigt.has(q.p.i) ? 0.9 : 0);
+    const l = [...hell].sort((a, b) => rang(b) - rang(a)),
+      belegt: number[][] = hell.map((q) => [
+        q.x - q.r * 1.25 - 1,
+        q.y - q.r - 1,
+        q.x + q.r * 1.25 + 1,
+        q.y + q.r + 1,
+      ]);
+    for (const e of this.ecken)
+      belegt.push([
+        e.offsetLeft - 4,
+        e.offsetTop - 4,
+        e.offsetLeft + e.offsetWidth + 4,
+        e.offsetTop + e.offsetHeight + 4,
+      ]);
+    const neu = new Map<number, 0 | 1 | 2 | 3>(),
+      namen = new Set<string>(),
+      texte: (Beschriftung & { t: string; b: number })[] = [];
     for (const q of l) {
       if (neu.size >= viele) break;
-      const t = w ? q.p.ort.split(',')[0]! : q.p.name, fest = q.p.i === an!.wahl || q.p.i === this.unter;
+      const t = w ? q.p.ort.split(',')[0]! : q.p.name,
+        fest = q.p.i === an!.wahl || q.p.i === this.unter;
       if (!w && namen.has(t) && !fest) continue;
-      const b = c.measureText(t).width, d = q.r * 1.25 + 4, alt = this.zeigt.get(q.p.i);
-      const wahl: [number, number][] = [[q.x + d, q.y - 9], [q.x - d - b, q.y - 9], [q.x - b / 2, q.y - d - 17], [q.x - b / 2, q.y + d - 1]];
+      const b = c.measureText(t).width,
+        d = q.r * 1.25 + 4,
+        alt = this.zeigt.get(q.p.i);
+      const wahl: [number, number][] = [
+        [q.x + d, q.y - 9],
+        [q.x - d - b, q.y - 9],
+        [q.x - b / 2, q.y - d - 17],
+        [q.x - b / 2, q.y + d - 1],
+      ];
       const folge = ([alt ?? 0, 0, 1, 2, 3] as const).filter((v, n, a) => a.indexOf(v) === n);
       const s = folge.find((v) => {
-        const [x, y] = wahl[v]!, r = [x - 2, y, x + b + 2, y + 18];
-        return r[0]! > 4 && r[2]! < this.b - 4 && r[1]! > this.rahmen.oben * 0.5 && r[3]! < this.h - this.rahmen.unten + 8 && belegt.every((o) => r[2]! < o[0]! || r[0]! > o[2]! || r[3]! < o[1]! || r[1]! > o[3]!);
+        const [x, y] = wahl[v]!,
+          r = [x - 2, y, x + b + 2, y + 18];
+        return (
+          r[0]! > 4 &&
+          r[2]! < this.b - 4 &&
+          r[1]! > this.rahmen.oben * 0.5 &&
+          r[3]! < this.h - this.rahmen.unten + 8 &&
+          belegt.every((o) => r[2]! < o[0]! || r[0]! > o[2]! || r[3]! < o[1]! || r[1]! > o[3]!)
+        );
       });
       if (s === undefined && !fest) continue;
       const [x, y] = wahl[s ?? 0]!;

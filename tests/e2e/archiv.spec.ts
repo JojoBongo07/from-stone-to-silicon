@@ -34,7 +34,9 @@ test('Artikel: Modell, Regler, Merken, Notiz, Nachbarn, Quellen', async ({ page 
   await expect(page.getByRole('button', { name: 'Gemerkt' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Notiz', exact: true }).click();
   await page.getByRole('textbox', { name: /Eigene Notiz/ }).fill('Oersteds Nadel zuckt');
-  await expect.poll(async () => (await gespeichert(page)).notizen).toEqual({ elektromagnet: 'Oersteds Nadel zuckt' });
+  await expect
+    .poll(async () => (await gespeichert(page)).notizen)
+    .toEqual({ elektromagnet: 'Oersteds Nadel zuckt' });
   await expect(page.locator('main a[href^="http"]').first()).toBeAttached();
   const name = await page.locator('main h1').innerText();
   await page.getByRole('link', { name: /^Jünger/ }).click();
@@ -52,7 +54,8 @@ test('Modell: ziehen, Pfeiltasten, Lupe und zurück zur Ausgangslage', async ({ 
   await expect(flaeche).toBeVisible();
   /** Bild der Fläche, sobald sich nichts mehr bewegt */
   const ruhig = async (): Promise<string> => {
-    let vorher = '', jetzt = (await flaeche.screenshot()).toString('base64');
+    let vorher = '',
+      jetzt = (await flaeche.screenshot()).toString('base64');
     for (let i = 0; i < 40 && jetzt !== vorher; i++) {
       await page.waitForTimeout(150);
       vorher = jetzt;
@@ -61,7 +64,8 @@ test('Modell: ziehen, Pfeiltasten, Lupe und zurück zur Ausgangslage', async ({ 
     expect(jetzt, 'das Modell kommt zur Ruhe').toBe(vorher);
     return jetzt;
   };
-  const anfang = await ruhig(), k = (await flaeche.boundingBox())!;
+  const anfang = await ruhig(),
+    k = (await flaeche.boundingBox())!;
   await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2);
   await page.mouse.down();
   await page.mouse.move(k.x + k.width / 2 + 160, k.y + k.height / 2 - 40, { steps: 8 });
@@ -85,11 +89,21 @@ test('jeder Eintrag des Bestands öffnet einen vollständigen Artikel', async ({
   await feldbuch(page);
   await gehe(page, 'archiv');
   // Alle Adressen aus der Liste, dann je Epoche zwei Stichproben
-  const ziele = await page.locator('main a[href^="#/archiv/"]').evaluateAll((l) => [...new Set(l.map((a) => a.getAttribute('href')!))]);
+  const ziele = await page
+    .locator('main a[href^="#/archiv/"]')
+    .evaluateAll((l) => [...new Set(l.map((a) => a.getAttribute('href')!))]);
   expect(ziele.length).toBe(ANZAHL);
   for (const z of ziele.filter((_, i) => i % 13 === 0)) {
     await page.goto(`./${z}`);
-    for (const t of ['Das Problem', 'So funktioniert es', 'So wird es gemacht', 'Was sich dadurch änderte', 'Orte und Zeiten', 'Quellen']) await expect(page.getByRole('heading', { name: t, exact: true })).toBeAttached();
+    for (const t of [
+      'Das Problem',
+      'So funktioniert es',
+      'So wird es gemacht',
+      'Was sich dadurch änderte',
+      'Orte und Zeiten',
+      'Quellen',
+    ])
+      await expect(page.getByRole('heading', { name: t, exact: true })).toBeAttached();
     await expect(page.locator('canvas[data-lage="da"]')).toBeVisible();
   }
 });

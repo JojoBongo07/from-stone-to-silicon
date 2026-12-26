@@ -17,10 +17,15 @@ export interface VitrineGriff extends Programm {
 function boden(radius: number): THREE.Mesh {
   const m = new THREE.MeshStandardMaterial({ color: '#262c31', roughness: 0.92, transparent: true });
   m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = position.xy;');
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vU;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = position.xy;');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vU;')
-      .replace('#include <opaque_fragment>', `float rr = length(vU)/${radius.toFixed(3)}; diffuseColor.a = 1.-smoothstep(.28,1.,rr);\n#include <opaque_fragment>`);
+      .replace(
+        '#include <opaque_fragment>',
+        `float rr = length(vU)/${radius.toFixed(3)}; diffuseColor.a = 1.-smoothstep(.28,1.,rr);\n#include <opaque_fragment>`,
+      );
   };
   const b = new THREE.Mesh(new THREE.CircleGeometry(radius, 72), m);
   b.rotation.x = -Math.PI / 2;
@@ -31,7 +36,11 @@ function boden(radius: number): THREE.Mesh {
 }
 
 /** Zeigt ein Exponat im Studiolicht auf dunklem Feuersteingrund. */
-export function vitrine(u: Umfeld, ex: Exponat, opt: { steuerung?: boolean; auftritt?: boolean } = {}): VitrineGriff {
+export function vitrine(
+  u: Umfeld,
+  ex: Exponat,
+  opt: { steuerung?: boolean; auftritt?: boolean } = {},
+): VitrineGriff {
   const { steuerung = true, auftritt = false } = opt;
   const szene = new THREE.Scene();
   szene.environment = studio(u.renderer);
@@ -89,19 +98,25 @@ export function vitrine(u: Umfeld, ex: Exponat, opt: { steuerung?: boolean; auft
       for (let j = 0, k = Math.max(1, Math.floor(o.count / 160)); j < o.count; j += k) {
         o.getMatrixAt(j, m);
         if (Math.abs(m.determinant()) < 1e-12) continue;
-        for (let i = 0, w = Math.max(1, Math.floor(p.count / 10)); i < p.count; i += w) proben.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(m).applyMatrix4(o.matrixWorld));
+        for (let i = 0, w = Math.max(1, Math.floor(p.count / 10)); i < p.count; i += w)
+          proben.push(
+            new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(m).applyMatrix4(o.matrixWorld),
+          );
       }
       return;
     }
-    for (let i = 0; i < p.count; i += n) proben.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld));
+    for (let i = 0; i < p.count; i += n)
+      proben.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld));
   });
   const einpassen = (): void => {
     const v = (kamera.fov * Math.PI) / 360;
-    const tv = Math.tan(v), th = tv * kamera.aspect;
+    const tv = Math.tan(v),
+      th = tv * kamera.aspect;
     const rechts = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), richtung).normalize();
     const oben = new THREE.Vector3().crossVectors(richtung, rechts);
     const spanne = (a: THREE.Vector3): [number, number] => {
-      let lo = Infinity, hi = -Infinity;
+      let lo = Infinity,
+        hi = -Infinity;
       for (const p of proben) {
         const d = p.dot(a);
         if (d < lo) lo = d;
@@ -110,8 +125,12 @@ export function vitrine(u: Umfeld, ex: Exponat, opt: { steuerung?: boolean; auft
       return [lo, hi];
     };
     if (!ex.mitte) {
-      const [xl, xh] = spanne(rechts), [yl, yh] = spanne(oben);
-      ziel.set(0, 0, 0).addScaledVector(rechts, (xl + xh) / 2).addScaledVector(oben, (yl + yh) / 2);
+      const [xl, xh] = spanne(rechts),
+        [yl, yh] = spanne(oben);
+      ziel
+        .set(0, 0, 0)
+        .addScaledVector(rechts, (xl + xh) / 2)
+        .addScaledVector(oben, (yl + yh) / 2);
     }
     abstand = 0.5;
     for (const p of proben) {
@@ -181,7 +200,10 @@ export function vitrine(u: Umfeld, ex: Exponat, opt: { steuerung?: boolean; auft
       if (spielt && ex.takt?.(dt, t, s)) weiter = true;
       if (Math.abs(zoom - zoomZiel) > 0.001) {
         const neu = daempfe(zoom, zoomZiel, 10, dt);
-        const v = kamera.position.clone().sub(ziel).multiplyScalar(neu / zoom);
+        const v = kamera.position
+          .clone()
+          .sub(ziel)
+          .multiplyScalar(neu / zoom);
         kamera.position.copy(ziel).add(v);
         zoom = neu;
         weiter = true;

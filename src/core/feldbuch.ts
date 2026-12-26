@@ -33,7 +33,8 @@ export const LEER: FeldbuchDaten = {
   einstellungen: { ton: false, bewegung: 'system', qualitaet: 'auto', schrift: 'normal' },
 };
 
-const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
 const strings = (v: unknown): string[] =>
   Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string' && x.length < 200))] : [];
 const oneOf = <T extends string>(v: unknown, all: readonly T[], fallback: T): T =>
@@ -45,7 +46,8 @@ export function pruefeFeldbuch(raw: unknown): FeldbuchDaten | null {
   const e = isRecord(raw.einstellungen) ? raw.einstellungen : {};
   const gelesen: Record<string, number> = {};
   if (isRecord(raw.gelesen))
-    for (const [k, v] of Object.entries(raw.gelesen)) if (typeof v === 'number' && Number.isFinite(v)) gelesen[k] = v;
+    for (const [k, v] of Object.entries(raw.gelesen))
+      if (typeof v === 'number' && Number.isFinite(v)) gelesen[k] = v;
   const notizen: Record<string, string> = {};
   if (isRecord(raw.notizen))
     for (const [k, v] of Object.entries(raw.notizen))
@@ -80,8 +82,18 @@ export function vereine(a: FeldbuchDaten, b: FeldbuchDaten): FeldbuchDaten {
     notizen[k] = !n || v.includes(n) ? v : n.includes(v) ? n : `${n}\n\n${v}`.slice(0, 5000);
   }
   const labore: Record<string, string[]> = {};
-  for (const k of beide(Object.keys(a.labore), Object.keys(b.labore))) labore[k] = beide(a.labore[k] ?? [], b.labore[k] ?? []);
-  return { version: 1, stationen: beide(a.stationen, b.stationen), gelesen, gemerkt: beide(a.gemerkt, b.gemerkt), notizen, labore, pfade: beide(a.pfade, b.pfade), einstellungen: a.einstellungen };
+  for (const k of beide(Object.keys(a.labore), Object.keys(b.labore)))
+    labore[k] = beide(a.labore[k] ?? [], b.labore[k] ?? []);
+  return {
+    version: 1,
+    stationen: beide(a.stationen, b.stationen),
+    gelesen,
+    gemerkt: beide(a.gemerkt, b.gemerkt),
+    notizen,
+    labore,
+    pfade: beide(a.pfade, b.pfade),
+    einstellungen: a.einstellungen,
+  };
 }
 
 interface FeldbuchStore extends FeldbuchDaten {
@@ -106,7 +118,9 @@ export const useFeldbuch = create<FeldbuchStore>()((set, get) => ({
     if (!get().gelesen[tech]) set((s) => ({ gelesen: { ...s.gelesen, [tech]: Date.now() } }));
   },
   merke: (tech) =>
-    set((s) => ({ gemerkt: s.gemerkt.includes(tech) ? s.gemerkt.filter((t) => t !== tech) : [...s.gemerkt, tech] })),
+    set((s) => ({
+      gemerkt: s.gemerkt.includes(tech) ? s.gemerkt.filter((t) => t !== tech) : [...s.gemerkt, tech],
+    })),
   notiere: (tech, text) =>
     set((s) => {
       const notizen = { ...s.notizen };

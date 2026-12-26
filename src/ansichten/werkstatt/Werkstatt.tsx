@@ -104,7 +104,15 @@ function Versuch({ l }: { l: LaborEintrag }) {
         <div ref={setGriffe} />
       </div>
       <div className={cx('kreide', s.tafel)} tabIndex={-1}>
-        <div className={cx('zeit', s.inhalt)} style={{ ...zeitStil(l.epoche), '--schaerfe': 100 - (epochenIndex(l.epoche) / 16) * 100 } as CSSProperties}>
+        <div
+          className={cx('zeit', s.inhalt)}
+          style={
+            {
+              ...zeitStil(l.epoche),
+              '--schaerfe': 100 - (epochenIndex(l.epoche) / 16) * 100,
+            } as CSSProperties
+          }
+        >
           <header>
             <a href={href('werkstatt')} className={s.zurueck}>
               <Icon name="zurueck" size={18} /> {t.alle}
@@ -152,13 +160,15 @@ function Versuch({ l }: { l: LaborEintrag }) {
               <section>
                 <h2>{t.eintraege}</h2>
                 <ul className={s.eintraege}>
-                  {l.tech.filter((x) => tech(x)).map((x) => (
-                    <li key={x}>
-                      <a href={href('archiv', x)}>
-                        <Zeitmarke epoche={tech(x)!.epoche} /> {tech(x)!.name}
-                      </a>
-                    </li>
-                  ))}
+                  {l.tech
+                    .filter((x) => tech(x))
+                    .map((x) => (
+                      <li key={x}>
+                        <a href={href('archiv', x)}>
+                          <Zeitmarke epoche={tech(x)!.epoche} /> {tech(x)!.name}
+                        </a>
+                      </li>
+                    ))}
                   <li>
                     <a href={href('reise', e.id)}>{e.titel}</a>
                   </li>

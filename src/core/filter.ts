@@ -1,5 +1,14 @@
 import { alleTech, epochenIndex, tech } from '../content/data.ts';
-import { CATEGORIES, EPOCHS, KINDS, REGIONS, type CategoryId, type EpochId, type KindId, type RegionId } from '../content/vocab.ts';
+import {
+  CATEGORIES,
+  EPOCHS,
+  KINDS,
+  REGIONS,
+  type CategoryId,
+  type EpochId,
+  type KindId,
+  type RegionId,
+} from '../content/vocab.ts';
 import type { TechCore } from '../content/types.ts';
 import { sucheTech } from './suchraum.ts';
 
@@ -30,7 +39,8 @@ export const filterParams = (f: Filter): Record<string, string | undefined> => (
   r: f.regionen.join('.') || undefined,
   a: f.arten.join('.') || undefined,
 });
-export const istLeer = (f: Filter): boolean => !f.q.trim() && !f.epochen.length && !f.kategorien.length && !f.regionen.length && !f.arten.length;
+export const istLeer = (f: Filter): boolean =>
+  !f.q.trim() && !f.epochen.length && !f.kategorien.length && !f.regionen.length && !f.arten.length;
 
 export const passt = (t: TechCore, f: Filter): boolean =>
   (!f.epochen.length || f.epochen.includes(t.epoche)) &&
@@ -41,7 +51,9 @@ export const passt = (t: TechCore, f: Filter): boolean =>
 /** Treffer; bei einer Suche nach Güte, sonst zeitlich sortiert */
 export function filtere(f: Filter): TechCore[] {
   const q = f.q.trim();
-  const basis = q ? sucheTech(q, 500).map((id) => tech(id)!) : [...alleTech()].sort((a, b) => a.jahr - b.jahr || epochenIndex(a.epoche) - epochenIndex(b.epoche));
+  const basis = q
+    ? sucheTech(q, 500).map((id) => tech(id)!)
+    : [...alleTech()].sort((a, b) => a.jahr - b.jahr || epochenIndex(a.epoche) - epochenIndex(b.epoche));
   return basis.filter((t) => passt(t, f));
 }
 export const umschalten = <T>(l: T[], x: T): T[] => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]);

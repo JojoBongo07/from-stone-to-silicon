@@ -40,12 +40,27 @@ export function Bohrkern({ aktiv }: { aktiv: number }) {
         <Duennschliff kanten={kanten} aktiv={aktiv} skala={0.42} wellen={0.35} className={s.bild} />
         <ol ref={ref}>
           {l.map((e, i) => (
-            <li key={e.id} style={{ left: `${kanten[i]! * 100}%`, width: `${(kanten[i + 1]! - kanten[i]!) * 100}%` }} data-aktiv={i === aktiv || undefined}>
-              <a href={href('reise', e.id)} aria-current={i === aktiv ? 'step' : undefined} aria-label={`${e.titel}, ${e.zeitraum}`} title={`${e.titel}, ${e.zeitraum}`} className="zeit" style={zeitStil(e.id)} />
+            <li
+              key={e.id}
+              style={{ left: `${kanten[i]! * 100}%`, width: `${(kanten[i + 1]! - kanten[i]!) * 100}%` }}
+              data-aktiv={i === aktiv || undefined}
+            >
+              <a
+                href={href('reise', e.id)}
+                aria-current={i === aktiv ? 'step' : undefined}
+                aria-label={`${e.titel}, ${e.zeitraum}`}
+                title={`${e.titel}, ${e.zeitraum}`}
+                className="zeit"
+                style={zeitStil(e.id)}
+              />
             </li>
           ))}
         </ol>
-        <i className={s.zeiger} style={{ left: `${((kanten[aktiv]! + kanten[aktiv + 1]!) / 2) * 100}%` }} aria-hidden="true" />
+        <i
+          className={s.zeiger}
+          style={{ left: `${((kanten[aktiv]! + kanten[aktiv + 1]!) / 2) * 100}%` }}
+          aria-hidden="true"
+        />
       </div>
       {!knapp && (
         <div className={s.fuss}>
@@ -58,7 +73,9 @@ export function Bohrkern({ aktiv }: { aktiv: number }) {
           ) : (
             <p className={s.namen}>
               <span>{l[0]!.zeitraum.replace(/ bis.*/, ' Mio. Jahren')}</span>
-              <strong>{l[aktiv]!.name}, {l[aktiv]!.zeitraum}</strong>
+              <strong>
+                {l[aktiv]!.name}, {l[aktiv]!.zeitraum}
+              </strong>
               <span>{t.heute}</span>
             </p>
           )}

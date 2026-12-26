@@ -19,14 +19,19 @@ export interface Korpus {
   /** Wörter ohne Satzzeichen */
   umfang: number;
 }
-const TEILE = /(?:v|n)\.[ \u00a0\u202f]Chr\.|z\.[ \u00a0\u202f]B\.|\p{L}[\p{L}\p{N}]*(?:[-’'][\p{L}\p{N}]+)*-?|\p{N}+(?:[.,:\u00a0\u202f ]\p{N}{2,3}(?!\p{N})|[.,]\p{N}+)*|[.,:;?!()„“–%°]/gu;
+const TEILE =
+  /(?:v|n)\.[ \u00a0\u202f]Chr\.|z\.[ \u00a0\u202f]B\.|\p{L}[\p{L}\p{N}]*(?:[-’'][\p{L}\p{N}]+)*-?|\p{N}+(?:[.,:\u00a0\u202f ]\p{N}{2,3}(?!\p{N})|[.,]\p{N}+)*|[.,:;?!()„“–%°]/gu;
 export const zerlege = (text: string): string[] => text.match(TEILE) ?? [];
 export const istWort = (w: string): boolean => /[\p{L}\p{N}]/u.test(w);
 const ENDE = new Set(['.', '?', '!']);
 export const satzende = (w: string): boolean => ENDE.has(w);
 
 export function lies(proben: readonly Leseprobe[]): Korpus {
-  const worte = ['¶'], nummer = new Map([['¶', 0]]), folge: number[] = [0], herkunft: number[] = [0], stellen: number[][] = [[0]];
+  const worte = ['¶'],
+    nummer = new Map([['¶', 0]]),
+    folge: number[] = [0],
+    herkunft: number[] = [0],
+    stellen: number[][] = [[0]];
   let umfang = 0;
   proben.forEach((p, i) => {
     for (const a of p.absaetze) {
@@ -45,7 +50,15 @@ export function lies(proben: readonly Leseprobe[]): Korpus {
       }
     }
   });
-  return { worte, nummer, folge: Int32Array.from(folge), herkunft: Int16Array.from(herkunft), titel: proben.map((p) => p.titel), stellen, umfang };
+  return {
+    worte,
+    nummer,
+    folge: Int32Array.from(folge),
+    herkunft: Int16Array.from(herkunft),
+    titel: proben.map((p) => p.titel),
+    stellen,
+    umfang,
+  };
 }
 export interface Fortsetzungen {
   /** So viele Wörter Gedächtnis konnten tatsächlich benutzt werden */
@@ -57,21 +70,25 @@ export interface Fortsetzungen {
 /** Was folgte im Text auf die letzten `gedaechtnis` Wörter? Findet sich nichts, wird das Gedächtnis kürzer. */
 export function fortsetzungen(k: Korpus, davor: readonly number[], gedaechtnis: number): Fortsetzungen {
   for (let tiefe = Math.min(gedaechtnis, davor.length); tiefe >= 0; tiefe--) {
-    const zahl = new Map<number, number>(), kontext = davor.slice(davor.length - tiefe);
+    const zahl = new Map<number, number>(),
+      kontext = davor.slice(davor.length - tiefe);
     const nimm = (i: number): void => {
       const w = k.folge[i]!;
       if (i < k.folge.length) zahl.set(w, (zahl.get(w) ?? 0) + 1);
     };
     if (!tiefe) for (let i = 1; i < k.folge.length; i++) nimm(i);
-    else for (const i of k.stellen[kontext[tiefe - 1]!] ?? []) {
-      let passt = i + 1 < k.folge.length;
-      for (let q = 1; passt && q < tiefe; q++) passt = k.folge[i - q] === kontext[tiefe - 1 - q];
-      if (passt) nimm(i + 1);
-    }
+    else
+      for (const i of k.stellen[kontext[tiefe - 1]!] ?? []) {
+        let passt = i + 1 < k.folge.length;
+        for (let q = 1; passt && q < tiefe; q++) passt = k.folge[i - q] === kontext[tiefe - 1 - q];
+        if (passt) nimm(i + 1);
+      }
     // Ohne Gedächtnis ist der Absatzwechsel kein sinnvolles Wort
     if (!tiefe) zahl.delete(0);
     if (zahl.size) {
-      const wahl = [...zahl].map(([wort, n]) => ({ wort, zahl: n })).sort((a, b) => b.zahl - a.zahl || a.wort - b.wort);
+      const wahl = [...zahl]
+        .map(([wort, n]) => ({ wort, zahl: n }))
+        .sort((a, b) => b.zahl - a.zahl || a.wort - b.wort);
       return { tiefe, wahl, summe: wahl.reduce((s, w) => s + w.zahl, 0) };
     }
   }
@@ -81,7 +98,8 @@ export function fortsetzungen(k: Korpus, davor: readonly number[], gedaechtnis: 
 export function verteile(wahl: readonly { zahl: number }[], wagemut: number): number[] {
   if (!wahl.length) return [];
   if (wagemut <= 0) return wahl.map((_, i) => (i ? 0 : 1));
-  const g = wahl.map((w) => (w.zahl / wahl[0]!.zahl) ** (1 / wagemut)), s = g.reduce((a, b) => a + b, 0);
+  const g = wahl.map((w) => (w.zahl / wahl[0]!.zahl) ** (1 / wagemut)),
+    s = g.reduce((a, b) => a + b, 0);
   return g.map((x) => x / s);
 }
 export function ziehe(p: readonly number[], r: number): number {
@@ -106,7 +124,8 @@ export function abschriften(k: Korpus, text: readonly number[], mindestens = 6):
   const lauf: { n: number; ort: number }[] = [];
   for (const w of text) {
     const neu = new Map<number, number>();
-    let n = 0, ort = 0;
+    let n = 0,
+      ort = 0;
     for (const p of w ? k.stellen[w]! : []) {
       const l = (aktiv.get(p - 1) ?? 0) + 1;
       neu.set(p, l);
@@ -116,8 +135,9 @@ export function abschriften(k: Korpus, text: readonly number[], mindestens = 6):
     aktiv = neu;
   }
   const l: Abschrift[] = [];
-  for (let i = text.length - 1; i >= 0; ) {
-    const { n, ort } = lauf[i]!, laenge = text.slice(i - n + 1, i + 1).filter((w) => istWort(k.worte[w]!)).length;
+  for (let i = text.length - 1; i >= 0;) {
+    const { n, ort } = lauf[i]!,
+      laenge = text.slice(i - n + 1, i + 1).filter((w) => istWort(k.worte[w]!)).length;
     if (laenge >= mindestens) l.push({ von: i - n + 1, bis: i, laenge, aus: k.herkunft[ort]! });
     i -= laenge >= mindestens ? n : 1;
   }
@@ -127,7 +147,8 @@ export function abschriften(k: Korpus, text: readonly number[], mindestens = 6):
 export function schleife(text: readonly number[], runden = 3): number {
   for (let l = 2; l <= Math.floor(text.length / runden); l++) {
     let gleich = true;
-    for (let i = 1; gleich && i <= l * (runden - 1); i++) gleich = text[text.length - i] === text[text.length - i - l];
+    for (let i = 1; gleich && i <= l * (runden - 1); i++)
+      gleich = text[text.length - i] === text[text.length - i - l];
     if (gleich) return l;
   }
   return 0;
@@ -135,7 +156,9 @@ export function schleife(text: readonly number[], runden = 3): number {
 /** Anteil der Textstellen, an denen nach so vielen Wörtern Gedächtnis nur noch ein einziges Wort möglich ist */
 export function eindeutig(k: Korpus, tiefe: number): number {
   if (!tiefe) return 0;
-  const erste = new Map<string, number>(), mehr = new Set<string>(), schluessel: string[] = [];
+  const erste = new Map<string, number>(),
+    mehr = new Set<string>(),
+    schluessel: string[] = [];
   for (let i = tiefe; i < k.folge.length; i++) {
     let s = '';
     for (let q = tiefe; q >= 1; q--) s += `${k.folge[i - q]} `;
@@ -146,6 +169,8 @@ export function eindeutig(k: Korpus, tiefe: number): number {
   }
   return schluessel.filter((s) => !mehr.has(s)).length / schluessel.length;
 }
-const OHNE_DAVOR = new Set(['.', ',', ':', ';', '?', '!', ')', '“', '%', '°']), OHNE_DANACH = new Set(['(', '„']);
+const OHNE_DAVOR = new Set(['.', ',', ':', ';', '?', '!', ')', '“', '%', '°']),
+  OHNE_DANACH = new Set(['(', '„']);
 /** Kommt zwischen diese beiden ein Leerzeichen? */
-export const luft = (a: string | undefined, b: string): boolean => a !== undefined && a !== '¶' && !OHNE_DAVOR.has(b) && !OHNE_DANACH.has(a);
+export const luft = (a: string | undefined, b: string): boolean =>
+  a !== undefined && a !== '¶' && !OHNE_DAVOR.has(b) && !OHNE_DANACH.has(a);

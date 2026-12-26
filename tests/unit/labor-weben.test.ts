@@ -1,6 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { zufall } from '../../src/core/zufall.ts';
-import { GRENZE, MOTIVE, abbinden, aufGroesse, aus, bindung, laengste, leer, lose, schaefte, setze, steigt, strecken, umgekehrt, wechsel, type Muster } from '../../src/labor/modelle/weben.ts';
+import {
+  GRENZE,
+  MOTIVE,
+  abbinden,
+  aufGroesse,
+  aus,
+  bindung,
+  laengste,
+  leer,
+  lose,
+  schaefte,
+  setze,
+  steigt,
+  strecken,
+  umgekehrt,
+  wechsel,
+  type Muster,
+} from '../../src/labor/modelle/weben.ts';
 
 const leinwand = (n: number): Muster => aus(n, (x, y) => (x + y) % 2 === 0);
 const koeper = aus(4, (x, y) => (x + y) % 4 < 2);
@@ -8,8 +25,22 @@ const atlas = (n: number, k: number): Muster => aus(n, (x, y) => (x + n * n - y 
 
 describe('Weben', () => {
   it('kennt die drei Grundbindungen und ihre Eigenschaften', () => {
-    expect([bindung(leinwand(2)), bindung(leinwand(8)), bindung(koeper), bindung(atlas(5, 2)), bindung(atlas(8, 3)), bindung(umgekehrt(atlas(5, 3)))]).toEqual(['leinwand', 'leinwand', 'koeper', 'atlas', 'atlas', 'atlas']);
-    expect([leinwand(4), koeper, atlas(5, 2), atlas(8, 3)].map((m) => [wechsel(m), laengste(m), schaefte(m)])).toEqual([[1, 1, 2], [0.5, 2, 4], [0.4, 4, 5], [0.25, 7, 8]]);
+    expect([
+      bindung(leinwand(2)),
+      bindung(leinwand(8)),
+      bindung(koeper),
+      bindung(atlas(5, 2)),
+      bindung(atlas(8, 3)),
+      bindung(umgekehrt(atlas(5, 3))),
+    ]).toEqual(['leinwand', 'leinwand', 'koeper', 'atlas', 'atlas', 'atlas']);
+    expect(
+      [leinwand(4), koeper, atlas(5, 2), atlas(8, 3)].map((m) => [wechsel(m), laengste(m), schaefte(m)]),
+    ).toEqual([
+      [1, 1, 2],
+      [0.5, 2, 4],
+      [0.4, 4, 5],
+      [0.25, 7, 8],
+    ]);
     for (const m of [leinwand(2), koeper, atlas(5, 2), atlas(8, 3)]) expect(lose(m)).toBeNull();
   });
   it('findet den kleinsten Atlas bei fünf Fäden', () => {
@@ -25,8 +56,12 @@ describe('Weben', () => {
     expect([3, 4, 5].map(alle)).toEqual([0, 0, 10]);
   });
   it('zählt freie Strecken über den Rand der Wiederholung', () => {
-    const m = setze(setze(leer(8), 3, 0, true), 4, 0, true), quer = strecken(m).filter((s) => s.schuss && s.i === 0);
-    expect(quer.map((s) => [s.von, s.l, s.vorn])).toEqual([[3, 2, false], [5, 6, true]]);
+    const m = setze(setze(leer(8), 3, 0, true), 4, 0, true),
+      quer = strecken(m).filter((s) => s.schuss && s.i === 0);
+    expect(quer.map((s) => [s.von, s.l, s.vorn])).toEqual([
+      [3, 2, false],
+      [5, 6, true],
+    ]);
     expect(laengste(m)).toBe(Infinity);
   });
   it('erkennt lose Fäden und getrennte Lagen', () => {
@@ -39,11 +74,13 @@ describe('Weben', () => {
     expect(bindung(zwei)).toBeNull();
   });
   it('bindet Bilder so ab, dass sie halten und erkennbar bleiben', () => {
-    const z = zufall(4), zufaellig = Array.from({ length: 40 }, () => aus(16, (x, y) => z() < (x > 8 ? 0.92 : 0.1) || y > 13));
+    const z = zufall(4),
+      zufaellig = Array.from({ length: 40 }, () => aus(16, (x, y) => z() < (x > 8 ? 0.92 : 0.1) || y > 13));
     for (const m of [...Object.values(MOTIVE), ...zufaellig, leer(16)]) {
       const r = abbinden(m);
       let anders = 0;
-      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) anders += Number(steigt(m, x, y) !== steigt(r, x, y));
+      for (let y = 0; y < 16; y++)
+        for (let x = 0; x < 16; x++) anders += Number(steigt(m, x, y) !== steigt(r, x, y));
       expect(laengste(r)).toBeLessThanOrEqual(GRENZE);
       expect(lose(r)).toBeNull();
       expect(anders).toBeLessThan(52);

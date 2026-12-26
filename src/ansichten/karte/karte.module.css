@@ -163,7 +163,9 @@
   clip-path: polygon(50% 0, 100% 60%, 100% 100%, 0 100%, 0 60%);
 }
 .kern input:focus-visible ~ i {
-  box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 4px var(--fokus);
+  box-shadow:
+    0 0 0 1.5px var(--bg),
+    0 0 0 4px var(--fokus);
 }
 
 /* Regionen im Vergleich ------------------------------------------------------------------------------- */
@@ -172,7 +174,8 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  margin: clamp(5.5rem, 12vh, 8rem) clamp(var(--a4), 2.2vw, var(--a6)) var(--a4) calc(clamp(var(--a2), 1.2vw, var(--a4)) + 2.75rem + var(--a2));
+  margin: clamp(5.5rem, 12vh, 8rem) clamp(var(--a4), 2.2vw, var(--a6)) var(--a4)
+    calc(clamp(var(--a2), 1.2vw, var(--a4)) + 2.75rem + var(--a2));
   overflow: hidden auto;
 }
 .regionen section {

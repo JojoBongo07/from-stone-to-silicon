@@ -58,9 +58,13 @@ void main(){
 }`;
 
 /** Höchster Gangunterschied je Epoche (nm); bestimmt die Farbigkeit der Körner. */
-export const GMAX = [170, 260, 340, 420, 480, 530, 580, 640, 710, 790, 860, 930, 1000, 1080, 1150, 1230, 1320];
+export const GMAX = [
+  170, 260, 340, 420, 480, 530, 580, 640, 710, 790, 860, 930, 1000, 1080, 1150, 1230, 1320,
+];
 /** Gestauchte Schichtdicken der Startseite: alt = breit, neu = schmal, aber keine unlesbar. */
-export const BREITEN = [2.2, 1.9, 1.9, 1.5, 1.4, 1.2, 1.2, 1.1, 1, 0.95, 0.95, 0.9, 0.85, 0.8, 0.75, 0.75, 0.9];
+export const BREITEN = [
+  2.2, 1.9, 1.9, 1.5, 1.4, 1.2, 1.2, 1.1, 1, 0.95, 0.95, 0.9, 0.85, 0.8, 0.75, 0.75, 0.9,
+];
 
 export function gestauchteKanten(): Float32Array {
   const sum = BREITEN.reduce((a, b) => a + b, 0);

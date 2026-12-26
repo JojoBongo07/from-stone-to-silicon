@@ -30,7 +30,8 @@ export function App() {
   const einstellungen = useFeldbuch((z) => z.einstellungen);
   const Ansicht = route.view === 'unbekannt' ? undefined : ANSICHTEN[route.view];
   const adresse = `${route.view}/${route.id ?? ''}`;
-  const erste = useRef(true), vorige = useRef('');
+  const erste = useRef(true),
+    vorige = useRef('');
 
   useEffect(() => {
     const d = document.documentElement;
@@ -43,7 +44,8 @@ export function App() {
   // Seitenwechsel: Titel, Rollposition und Fokus wie bei einem echten Seitenaufruf
   useEffect(() => {
     const name = route.view === 'start' ? t.allgemein.untertitel : t.titel[route.view];
-    document.title = route.view === 'start' ? `${t.allgemein.marke} – ${name}` : `${name} – ${t.allgemein.marke}`;
+    document.title =
+      route.view === 'start' ? `${t.allgemein.marke} – ${name}` : `${name} – ${t.allgemein.marke}`;
     const bleibt = vorige.current === route.view && (route.view === 'baum' || route.view === 'karte');
     vorige.current = route.view;
     if (erste.current) {
@@ -51,7 +53,8 @@ export function App() {
       return;
     }
     // In Baum und Karte ist ein Schritt zum nächsten Eintrag kein Seitenwechsel: Der Fokus bleibt, wo er ist
-    if (bleibt && document.activeElement !== document.body && haupt.current?.contains(document.activeElement)) return;
+    if (bleibt && document.activeElement !== document.body && haupt.current?.contains(document.activeElement))
+      return;
     window.scrollTo(0, 0);
     haupt.current?.focus({ preventScroll: true });
   }, [adresse, route.view, t]);

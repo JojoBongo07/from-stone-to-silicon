@@ -20,12 +20,21 @@ interface Props {
 
 /** Der Bohrkern als Schieberegler: jede Epoche gleich breit, darüber ein Strich je Ort */
 export function Zeitstreifen({ skala, lage, onLage, onFertig, laeuft, onLauf, stationen }: Props) {
-  const t = txt.use(), l = epochen(), i = skala.epoche(lage);
+  const t = txt.use(),
+    l = epochen(),
+    i = skala.epoche(lage);
   const kanten = useMemo(() => Float32Array.from({ length: 18 }, (_, n) => n / 17), []);
-  const striche = useMemo(() => stationen.map((p) => `M${(p.l * 1000).toFixed(1)} 10v-${2 + p.gewicht * 2.4}`).join(''), [stationen]);
+  const striche = useMemo(
+    () => stationen.map((p) => `M${(p.l * 1000).toFixed(1)} 10v-${2 + p.gewicht * 2.4}`).join(''),
+    [stationen],
+  );
   return (
     <div className={s.streifen}>
-      <SymbolKnopf name={laeuft ? 'pause' : 'abspielen'} label={laeuft ? t.anhalten : t.abspielen} onClick={onLauf} />
+      <SymbolKnopf
+        name={laeuft ? 'pause' : 'abspielen'}
+        label={laeuft ? t.anhalten : t.abspielen}
+        onClick={onLauf}
+      />
       <div className={s.kern}>
         <svg viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true">
           <path d={striche} vectorEffect="non-scaling-stroke" />

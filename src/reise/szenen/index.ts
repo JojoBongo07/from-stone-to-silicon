@@ -21,7 +21,8 @@ const SZENEN: Partial<Record<EpochId, () => Promise<{ default: Szenenbau }>>> = 
   netz: () => import('./netz.ts'),
   silizium: () => import('./silizium.ts'),
 };
-export const ladeSzene = (id: EpochId): Promise<Szenenbau> => (SZENEN[id] ?? SZENEN.schlag!)().then((m) => m.default);
+export const ladeSzene = (id: EpochId): Promise<Szenenbau> =>
+  (SZENEN[id] ?? SZENEN.schlag!)().then((m) => m.default);
 /** Nachbarn im Leerlauf vorladen */
 export function ladeVor(id: EpochId | undefined): void {
   if (id) void SZENEN[id]?.().catch(() => undefined);

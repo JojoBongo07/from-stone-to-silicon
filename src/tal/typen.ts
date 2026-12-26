@@ -1,13 +1,39 @@
 /** Grundbegriffe des Spiels „Das Tal“. Alles hier ist sprachfrei; Texte stehen in `texte.de.ts`. */
 
 /** Zwölf Arbeiten für zwölf Hände */
-export const ARBEITEN = ['sammeln', 'jagen', 'fischen', 'felder', 'herden', 'rohstoffe', 'handwerk', 'bauen', 'versuchen', 'lehren', 'erkunden', 'handel'] as const;
+export const ARBEITEN = [
+  'sammeln',
+  'jagen',
+  'fischen',
+  'felder',
+  'herden',
+  'rohstoffe',
+  'handwerk',
+  'bauen',
+  'versuchen',
+  'lehren',
+  'erkunden',
+  'handel',
+] as const;
 export type ArbeitId = (typeof ARBEITEN)[number];
 export type Plan = Record<ArbeitId, number>;
 export const HAENDE = 12;
 export const NAHRUNG: readonly ArbeitId[] = ['sammeln', 'jagen', 'fischen', 'felder', 'herden'];
 
-export const STOFFE = ['feuerstein', 'ton', 'kalk', 'kupfer', 'zinn', 'gold', 'eisenerz', 'kohle', 'sand', 'salz', 'magnetit', 'erdoel'] as const;
+export const STOFFE = [
+  'feuerstein',
+  'ton',
+  'kalk',
+  'kupfer',
+  'zinn',
+  'gold',
+  'eisenerz',
+  'kohle',
+  'sand',
+  'salz',
+  'magnetit',
+  'erdoel',
+] as const;
 export type StoffId = (typeof STOFFE)[number];
 
 /** Malnehmende Wirkungen auf Arbeiten */
@@ -24,8 +50,28 @@ export interface Wirkung extends Partial<Record<Faktor, number>>, Partial<Record
 }
 
 export type BauId =
-  | 'dorf' | 'steinkreis' | 'ofenplatz' | 'kanal' | 'terrassen' | 'hafen' | 'strasse' | 'rennofen' | 'schule' | 'muehle' | 'wasserleitung' | 'spital'
-  | 'hochofen' | 'druckerei' | 'akademie' | 'zeche' | 'fabrik' | 'bahn' | 'kraftwerk' | 'labor' | 'windpark' | 'reinraum';
+  | 'dorf'
+  | 'steinkreis'
+  | 'ofenplatz'
+  | 'kanal'
+  | 'terrassen'
+  | 'hafen'
+  | 'strasse'
+  | 'rennofen'
+  | 'schule'
+  | 'muehle'
+  | 'wasserleitung'
+  | 'spital'
+  | 'hochofen'
+  | 'druckerei'
+  | 'akademie'
+  | 'zeche'
+  | 'fabrik'
+  | 'bahn'
+  | 'kraftwerk'
+  | 'labor'
+  | 'windpark'
+  | 'reinraum';
 
 export interface Bedingung {
   /** alle diese Fertigkeiten */

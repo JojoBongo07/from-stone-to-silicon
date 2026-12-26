@@ -11,13 +11,25 @@ export class Nebel {
   private je = 15;
   private ids: string[];
 
-  constructor(orte: { id: string; x: number; y: number; z: number }[], farbe: string, licht: { value: number }) {
-    const z = zufall(4), p: number[] = [], a: number[] = [], n = orte.length * this.je;
+  constructor(
+    orte: { id: string; x: number; y: number; z: number }[],
+    farbe: string,
+    licht: { value: number },
+  ) {
+    const z = zufall(4),
+      p: number[] = [],
+      a: number[] = [],
+      n = orte.length * this.je;
     this.ids = orte.map((o) => o.id);
     for (const o of orte)
       for (let i = 0; i < this.je; i++) {
-        const w = z() * 6.283, r = Math.sqrt(z()) * 1.12;
-        p.push(o.x + Math.cos(w) * r, Math.max(0, o.y) + 0.32 + z() * 0.42 * (1.25 - r * 0.6), o.z + Math.sin(w) * r * 0.85);
+        const w = z() * 6.283,
+          r = Math.sqrt(z()) * 1.12;
+        p.push(
+          o.x + Math.cos(w) * r,
+          Math.max(0, o.y) + 0.32 + z() * 0.42 * (1.25 - r * 0.6),
+          o.z + Math.sin(w) * r * 0.85,
+        );
         a.push(z(), zwischen(z, 0.62, 1.1));
       }
     this.ist = new Float32Array(n);
@@ -62,7 +74,8 @@ export class Nebel {
       const d = this.soll[i]! - this.ist[i]!;
       if (d === 0) continue;
       r = true;
-      this.ist[i] = Math.abs(d) < 0.01 ? this.soll[i]! : this.ist[i]! + d * Math.min(1, dt * (0.9 + (i % 7) * 0.22));
+      this.ist[i] =
+        Math.abs(d) < 0.01 ? this.soll[i]! : this.ist[i]! + d * Math.min(1, dt * (0.9 + (i % 7) * 0.22));
     }
     if (r) this.punkte.geometry.getAttribute('aDeck').needsUpdate = true;
     return r;

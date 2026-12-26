@@ -18,7 +18,8 @@ function vorschau(w: WeltId): Zustand {
 }
 
 export function Auswahl() {
-  const t = talTexte.use(), { ui } = t;
+  const t = talTexte.use(),
+    { ui } = t;
   const [welt, setWelt] = useState<WeltId>('aue');
   const [liste, setListe] = useState(taeler);
   const [weg, setWeg] = useState<string | null>(null);
@@ -51,7 +52,9 @@ export function Auswahl() {
             ))}
           </div>
           <p>{ui.regel}</p>
-          <Knopf art="still" klein icon="info" onClick={() => setModell(true)}>{ui.ueberModell}</Knopf>
+          <Knopf art="still" klein icon="info" onClick={() => setModell(true)}>
+            {ui.ueberModell}
+          </Knopf>
         </header>
         {liste.length > 0 && (
           <section>
@@ -61,9 +64,17 @@ export function Auswahl() {
                 <li key={x.id}>
                   <a href={href('tal', x.id)}>
                     <strong>{t.welt[x.welt].n}</strong>
-                    <span>{ui.stand(x.runde, x.menschen)}{x.zuEnde && `, ${ui.geendet}`}</span>
+                    <span>
+                      {ui.stand(x.runde, x.menschen)}
+                      {x.zuEnde && `, ${ui.geendet}`}
+                    </span>
                   </a>
-                  <SymbolKnopf name="schliessen" klein label={`${ui.loeschen}: ${t.welt[x.welt].n}, ${ui.stand(x.runde, x.menschen)}`} onClick={() => setWeg(x.id)} />
+                  <SymbolKnopf
+                    name="schliessen"
+                    klein
+                    label={`${ui.loeschen}: ${t.welt[x.welt].n}, ${ui.stand(x.runde, x.menschen)}`}
+                    onClick={() => setWeg(x.id)}
+                  />
                 </li>
               ))}
             </ul>
@@ -80,7 +91,9 @@ export function Auswahl() {
                 {w === welt && (
                   <>
                     <span>{t.welt[w].text}</span>
-                    <span><b>{ui.hat}:</b> {t.welt[w].hat}. <b>{ui.fehlt}:</b> {t.welt[w].fehlt}.</span>
+                    <span>
+                      <b>{ui.hat}:</b> {t.welt[w].hat}. <b>{ui.fehlt}:</b> {t.welt[w].fehlt}.
+                    </span>
                   </>
                 )}
               </label>
@@ -89,15 +102,41 @@ export function Auswahl() {
         </section>
         <footer>
           {voll && <p>{ui.voll}</p>}
-          <Knopf art="haupt" disabled={voll} onClick={() => navigate(href('tal', neuesTal(welt).id))}>{ui.beginnen}</Knopf>
-          <Knopf art="still" icon="laden" onClick={() => datei.current?.click()}>{ui.laden}</Knopf>
-          <input ref={datei} type="file" accept="application/json,.json" hidden onChange={(e) => void lies(e)} aria-label={ui.laden} />
+          <Knopf art="haupt" disabled={voll} onClick={() => navigate(href('tal', neuesTal(welt).id))}>
+            {ui.beginnen}
+          </Knopf>
+          <Knopf art="still" icon="laden" onClick={() => datei.current?.click()}>
+            {ui.laden}
+          </Knopf>
+          <input
+            ref={datei}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            onChange={(e) => void lies(e)}
+            aria-label={ui.laden}
+          />
         </footer>
       </div>
       <Dialog offen={weg !== null} onZu={() => setWeg(null)} titel={ui.loeschen}>
-        <p>{ui.loeschenFrage(weg ? `${t.welt[liste.find((x) => x.id === weg)?.welt ?? 'aue'].n}, ${ui.stand(liste.find((x) => x.id === weg)?.runde ?? 0, liste.find((x) => x.id === weg)?.menschen ?? 0)}` : '')}</p>
+        <p>
+          {ui.loeschenFrage(
+            weg
+              ? `${t.welt[liste.find((x) => x.id === weg)?.welt ?? 'aue'].n}, ${ui.stand(liste.find((x) => x.id === weg)?.runde ?? 0, liste.find((x) => x.id === weg)?.menschen ?? 0)}`
+              : '',
+          )}
+        </p>
         <div className={s.dialogfuss}>
-          <Knopf art="haupt" onClick={() => { if (weg) vergiss(weg); setListe(taeler()); setWeg(null); }}>{ui.ja}</Knopf>
+          <Knopf
+            art="haupt"
+            onClick={() => {
+              if (weg) vergiss(weg);
+              setListe(taeler());
+              setWeg(null);
+            }}
+          >
+            {ui.ja}
+          </Knopf>
           <Knopf onClick={() => setWeg(null)}>{ui.nein}</Knopf>
         </div>
       </Dialog>

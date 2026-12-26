@@ -41,7 +41,10 @@ export function Kopf() {
     const h = (e: KeyboardEvent): void => {
       const z = e.target as HTMLElement | null;
       const imFeld = !!z && (z.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(z.tagName));
-      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !imFeld && !e.ctrlKey && !e.metaKey)) {
+      if (
+        (e.key === 'k' && (e.metaKey || e.ctrlKey)) ||
+        (e.key === '/' && !imFeld && !e.ctrlKey && !e.metaKey)
+      ) {
         if (document.querySelector('dialog[open]')) return;
         e.preventDefault();
         setSuche(true);
@@ -73,9 +76,19 @@ export function Kopf() {
           </nav>
         )}
         <div className={s.werkzeuge}>
-          <SymbolKnopf name="suche" label={t.nav.suche} aria-keyshortcuts="/ Control+K" onClick={() => setSuche(true)} />
+          <SymbolKnopf
+            name="suche"
+            label={t.nav.suche}
+            aria-keyshortcuts="/ Control+K"
+            onClick={() => setSuche(true)}
+          />
           {!schmal && (
-            <a href={href('feldbuch')} className={s.symbolLink} aria-label={t.nav.feldbuch} title={t.nav.feldbuch}>
+            <a
+              href={href('feldbuch')}
+              className={s.symbolLink}
+              aria-label={t.nav.feldbuch}
+              title={t.nav.feldbuch}
+            >
               <Icon name="feldbuch" />
             </a>
           )}
@@ -119,7 +132,13 @@ function Menue({ onEinstellungen }: { onEinstellungen: () => void }) {
 
   return (
     <div ref={ref} className={s.menue}>
-      <SymbolKnopf name="menue" label={t.nav.menue} aria-expanded={offen} aria-controls={id} onClick={() => setOffen(!offen)} />
+      <SymbolKnopf
+        name="menue"
+        label={t.nav.menue}
+        aria-expanded={offen}
+        aria-controls={id}
+        onClick={() => setOffen(!offen)}
+      />
       <div id={id} className={cx('flint', s.menueListe)} hidden={!offen}>
         <nav aria-label={t.nav.weitere}>
           <ul>

@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { BERG, ERDE, Flug, STARTMASSE, bahn, baue, fluchttempo, kreistempo, tempovorrat, verlauf, wirf } from '../../src/labor/modelle/rakete.ts';
+import {
+  BERG,
+  ERDE,
+  Flug,
+  STARTMASSE,
+  bahn,
+  baue,
+  fluchttempo,
+  kreistempo,
+  tempovorrat,
+  verlauf,
+  wirf,
+} from '../../src/labor/modelle/rakete.ts';
 
 function fliege(stufen: number, last: number, lenke?: (f: Flug) => number): Flug {
   const f = new Flug(stufen, last);
@@ -27,7 +39,8 @@ describe('Bahnen', () => {
     expect(v[4]![1]).toBeGreaterThan(ERDE + 100);
     expect(v[v.length - 1]![1]).toBe(ERDE);
     // Kurzer Wurf: genug Punkte, und die Weite stimmt mit dem Wurf über ebenem Boden überein
-    const kurz = verlauf(ERDE, 0.5, 0.5), weite = kurz[kurz.length - 1]![0] * ERDE;
+    const kurz = verlauf(ERDE, 0.5, 0.5),
+      weite = kurz[kurz.length - 1]![0] * ERDE;
     expect(kurz.length).toBeGreaterThan(200);
     expect(weite).toBeGreaterThan(50);
     expect(weite).toBeLessThan(54);
@@ -42,7 +55,8 @@ describe('Bahnen', () => {
 });
 describe('Rakete', () => {
   it('besteht fast ganz aus Treibstoff', () => {
-    const s = baue(2, 1), m = s.reduce((a, x) => a + x.leer + x.sprit, 0);
+    const s = baue(2, 1),
+      m = s.reduce((a, x) => a + x.leer + x.sprit, 0);
     expect(m).toBeCloseTo(STARTMASSE, 6);
     expect(s.reduce((a, x) => a + x.sprit, 0) / m).toBeCloseTo(0.92, 6);
     expect(tempovorrat(baue(1, 1), 1)).toBeLessThan(8);
@@ -51,7 +65,11 @@ describe('Rakete', () => {
   it('kommt mit einer Stufe in den Raum, aber mit keiner Neigung in den Umlauf', () => {
     expect(fliege(1, 0.1).stand).toBe('boden');
     expect(fliege(1, 0.1).hoechste).toBeGreaterThan(100);
-    for (const ende of [60, 75, 85, 92]) for (const hoehe of [40, 90, 200]) expect(fliege(1, 0.1, (f) => ende * Math.min(1, Math.max(0, f.hoehe - 0.6) / hoehe) ** 0.5).stand).toBe('boden');
+    for (const ende of [60, 75, 85, 92])
+      for (const hoehe of [40, 90, 200])
+        expect(
+          fliege(1, 0.1, (f) => ende * Math.min(1, Math.max(0, f.hoehe - 0.6) / hoehe) ** 0.5).stand,
+        ).toBe('boden');
   });
   it('erreicht mit zwei Stufen den Umlauf und trägt mit drei mehr', () => {
     for (const last of [0.084, 1, 3]) expect(fliege(2, last).stand, `${last} t`).toBe('umlauf');

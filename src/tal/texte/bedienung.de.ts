@@ -4,8 +4,10 @@ import { generationen, menschen } from './saetze.de.ts';
 /** Beschriftungen und Hinweise der Spieloberfläche */
 export const UI = {
   titel: 'Das Tal',
-  vorspann: 'Dreißig Menschen, ein Tal und alles, was ihre Großeltern wussten. Wie weit kommen sie, wenn du entscheidest, wer was tut?',
-  regel: 'Zwölf Hände stehen für alle, die arbeiten können. Je weniger davon Nahrung beschaffen müssen, desto mehr bleiben für alles andere.',
+  vorspann:
+    'Dreißig Menschen, ein Tal und alles, was ihre Großeltern wussten. Wie weit kommen sie, wenn du entscheidest, wer was tut?',
+  regel:
+    'Zwölf Hände stehen für alle, die arbeiten können. Je weniger davon Nahrung beschaffen müssen, desto mehr bleiben für alles andere.',
   welcher: 'Wo soll es beginnen?',
   vorbild: (v: string) => `Vorbild: ${v}`,
   hat: 'Vorhanden',
@@ -25,7 +27,8 @@ export const UI = {
   sichern: 'Spielstand sichern',
   gesichert: 'Spielstand als Datei gesichert.',
   nichtDa: 'Dieses Tal gibt es nicht mehr',
-  nichtDaText: 'Der Spielstand wurde gelöscht oder liegt in einem anderen Browser. Gesicherte Dateien kannst du in der Auswahl einlesen.',
+  nichtDaText:
+    'Der Spielstand wurde gelöscht oder liegt in einem anderen Browser. Gesicherte Dateien kannst du in der Auswahl einlesen.',
   ueberModell: 'So rechnet das Tal',
   zurAuswahl: 'Alle Täler',
   menue: 'Spielstand',
@@ -40,11 +43,13 @@ export const UI = {
   chronik: 'Chronik',
 
   haende: 'Zwölf Hände',
-  frei: (n: number) => (n === 0 ? 'Alle verteilt' : n === 1 ? 'Eine Hand ist frei' : `${zahl(n)} Hände sind frei`),
+  frei: (n: number) =>
+    n === 0 ? 'Alle verteilt' : n === 1 ? 'Eine Hand ist frei' : `${zahl(n)} Hände sind frei`,
   gebunden: (n: number) => (n === 1 ? 'Eine Hand ist gebunden' : `${zahl(n)} Hände sind gebunden`),
   mehr: (a: string) => `${a}: eine Hand mehr`,
   weniger: (a: string) => `${a}: eine Hand weniger`,
-  handZahl: (a: string, n: number) => `${a}: ${n === 0 ? 'keine Hand' : n === 1 ? 'eine Hand' : `${n} Hände`}`,
+  handZahl: (a: string, n: number) =>
+    `${a}: ${n === 0 ? 'keine Hand' : n === 1 ? 'eine Hand' : `${n} Hände`}`,
   leeren: 'Alle zurücknehmen',
   rat: 'Rat der Alten',
   ratText: 'Die Alten verteilen die Hände, wie sie es für vernünftig halten.',
@@ -71,7 +76,8 @@ export const UI = {
   ideeFertig: (n: string, g: number) => `${n} in etwa ${generationen(g)}`,
   ideeKeine: 'keine Idee gewählt',
   ideeStockt: 'Voraussetzungen fehlen',
-  haelt: (n: number, alle: number) => (n === alle ? 'hält alles Können lebendig' : `${zahl(alle - n)} Fertigkeiten verblassen`),
+  haelt: (n: number, alle: number) =>
+    n === alle ? 'hält alles Können lebendig' : `${zahl(alle - n)} Fertigkeiten verblassen`,
   naechsterFund: (g: number) => (g <= 1 ? 'bald etwas Neues' : `etwas Neues in ${generationen(g)}`),
   allesBekannt: 'alles ist bekannt',
   tauschMit: (l: string) => `erreicht ${l}`,
@@ -89,8 +95,10 @@ export const UI = {
   fehltNoch: 'Es fehlt',
   reif: 'Alles da',
   fortschritt: (p: number) => `${p} % der Mühe`,
-  keineIdeen: 'Noch keine offene Beobachtung. Neues fällt auf, wo gearbeitet wird: Schicke Hände zu verschiedenen Arbeiten.',
-  allesGefunden: 'Ihr könnt alles, was dieses Spiel kennt. In der Wirklichkeit geht es an dieser Stelle weiter.',
+  keineIdeen:
+    'Noch keine offene Beobachtung. Neues fällt auf, wo gearbeitet wird: Schicke Hände zu verschiedenen Arbeiten.',
+  allesGefunden:
+    'Ihr könnt alles, was dieses Spiel kennt. In der Wirklichkeit geht es an dieser Stelle weiter.',
   ahnungen: 'Ahnungen',
   ahnungArbeit: (a: string[]) => `Beim ${a.join(' und ')} könnte jemandem etwas auffallen.`,
   ahnungMenschen: (n: number) => `Manches ergibt sich erst, wenn mehr als ${zahl(n)} Menschen zusammenleben.`,
@@ -100,7 +108,8 @@ export const UI = {
 
   // Bauen
   imGrossen: 'Im Großen bauen',
-  imGrossenText: 'Eine Erfindung ändert wenig, solange nur wenige sie nutzen. Voll wirkt sie erst, wenn ihr sie im Großen baut.',
+  imGrossenText:
+    'Eine Erfindung ändert wenig, solange nur wenige sie nutzen. Voll wirkt sie erst, wenn ihr sie im Großen baut.',
   baustelle: 'In Arbeit',
   bauen: 'Bauen',
   abbrechen: 'Aufhören',
@@ -125,7 +134,10 @@ export const UI = {
   // Land
   zustand: 'Zustand',
   werte: {
-    halt: ['Zusammenhalt', 'Sinkt er unter 20, zerbricht die Gemeinschaft. Bilder, Feste und gemeinsames Recht stärken ihn, Größe zehrt an ihm.'],
+    halt: [
+      'Zusammenhalt',
+      'Sinkt er unter 20, zerbricht die Gemeinschaft. Bilder, Feste und gemeinsames Recht stärken ihn, Größe zehrt an ihm.',
+    ],
     gesund: ['Gesundheit', 'Bestimmt, wie viele Kinder groß werden und wie schwer Seuchen treffen.'],
     vorrat: ['Vorrat', 'Überbrückt schlechte Jahre. Ohne Speicher verdirbt alles.'],
     wald: ['Wald', 'Liefert Holz, Beeren und Wild. Öfen und Felder drängen ihn zurück.'],
@@ -137,7 +149,8 @@ export const UI = {
   wertVon: (n: string, v: number) => `${n}: ${v} von 100.`,
   nachwirkungen: 'Nachwirkungen',
   fundorte: 'Fundorte',
-  unentdeckt: (n: number) => (n === 1 ? 'Ein Ort ist noch unentdeckt.' : `${zahl(n)} Orte sind noch unentdeckt.`),
+  unentdeckt: (n: number) =>
+    n === 1 ? 'Ein Ort ist noch unentdeckt.' : `${zahl(n)} Orte sind noch unentdeckt.`,
   nachbarn: 'Nachbarn',
   keineNachbarn: 'Ihr wisst von niemandem sonst. Hände beim Erkunden ändern das.',
   tauscht: 'Tausch',
@@ -145,14 +158,16 @@ export const UI = {
   inNot: (g: number) => `in Not, noch ${generationen(g)}`,
   gunst: ['misstrauisch', 'zurückhaltend', 'freundlich', 'verbündet'],
   haben: (l: string) => `Haben ${l}.`,
-  braucht: (h: number) => `Dorthin ${h === 1 ? 'braucht es eine Hand' : `braucht es ${zahl(h)} Hände`} im Handel.`,
+  braucht: (h: number) =>
+    `Dorthin ${h === 1 ? 'braucht es eine Hand' : `braucht es ${zahl(h)} Hände`} im Handel.`,
 
   // Chronik
   geschehen: 'In dieser Generation',
   still: 'Eine ruhige Generation.',
   bohrkern: 'Bohrkern des Tals',
   inChronik: 'Alles in der Chronik',
-  bohrkernText: (g: number) => `Jede Schicht ist eine Generation. ${generationen(g).replace(/^e/, 'E')} liegen übereinander.`,
+  bohrkernText: (g: number) =>
+    `Jede Schicht ist eine Generation. ${generationen(g).replace(/^e/, 'E')} liegen übereinander.`,
   schicht: (g: number, m: number) => `Generation ${zahl(g)}: ${menschen(m)}`,
   vermaechtnisse: 'Vermächtnisse',
   vermaechtnisText: 'Kein Tal muss alles erreichen. Such dir aus, wofür eures bekannt sein soll.',
@@ -168,18 +183,22 @@ export const UI = {
   // Rückblick
   rueckTitel: (g: number) => `${generationen(g).replace(/^e/, 'E')} im Tal`,
   rueckKette: 'Eure Reihenfolge und die der Geschichte',
-  rueckKetteText: 'Links steht, wann ihr etwas konntet, rechts, wann es wirklich zum ersten Mal auftauchte. Kreuzen sich zwei Linien, ging euer Tal einen anderen Weg.',
+  rueckKetteText:
+    'Links steht, wann ihr etwas konntet, rechts, wann es wirklich zum ersten Mal auftauchte. Kreuzen sich zwei Linien, ging euer Tal einen anderen Weg.',
   euer: 'Euer Tal',
   geschichte: 'Geschichte',
   rueckZahlen: (selbst: number, fremd: number, verloren: number) =>
     `${zahl(selbst)} Fertigkeiten habt ihr selbst gefunden, ${zahl(fremd)} von anderen gelernt${verloren ? `, ${zahl(verloren)} zwischendurch vergessen` : ' und keine vergessen'}.`,
   umgekehrt: (a: string, b: string) => `${a} kam bei euch vor ${b}. In der Geschichte war es umgekehrt.`,
-  fertigText: 'Im Reinraum zeichnet Licht Muster auf eine Scheibe aus Silizium. Dasselbe Element steckte im Feuerstein, mit dem hier alles begann.',
-  rueckZiel: 'Du hast vieles gewusst, was damals niemand wissen konnte: dass es Bronze geben wird, dass sich Schrift lohnt, wohin die Reise geht. Die Menschen, die das alles wirklich erfanden, lösten nur das Problem, das gerade vor ihnen lag. Ein Ziel hatte die Geschichte nicht.',
+  fertigText:
+    'Im Reinraum zeichnet Licht Muster auf eine Scheibe aus Silizium. Dasselbe Element steckte im Feuerstein, mit dem hier alles begann.',
+  rueckZiel:
+    'Du hast vieles gewusst, was damals niemand wissen konnte: dass es Bronze geben wird, dass sich Schrift lohnt, wohin die Reise geht. Die Menschen, die das alles wirklich erfanden, lösten nur das Problem, das gerade vor ihnen lag. Ein Ziel hatte die Geschichte nicht.',
   weiterImTal: 'Zurück ins Tal',
   neuesTal: 'Ein anderes Tal',
   erloschenTitel: 'Das Tal ist still geworden',
-  erloschenText: 'Kleine Gruppen sind verletzlich. Ein paar schlechte Jahre genügen, und es sind zu wenige übrig, um Kinder großzuziehen und alles Können weiterzugeben. In der frühen Menschheitsgeschichte ist das vermutlich oft geschehen.',
+  erloschenText:
+    'Kleine Gruppen sind verletzlich. Ein paar schlechte Jahre genügen, und es sind zu wenige übrig, um Kinder großzuziehen und alles Können weiterzugeben. In der frühen Menschheitsgeschichte ist das vermutlich oft geschehen.',
 
   modell: [
     'Eine Runde steht für eine Generation. In Wirklichkeit vergingen zwischen Ackerbau und Schrift Tausende Jahre, also weit über hundert Generationen. Das Spiel strafft die langen Pausen.',
@@ -188,23 +207,36 @@ export const UI = {
     'Alle Nachbarn und Täler sind erfunden. Ihre Rohstoffe, Pflanzen und Tiere folgen wirklichen Landschaften.',
     'Die Zahlen sind gewählt, damit das Spiel in zwei bis drei Stunden zu schaffen ist. Sie sagen nichts darüber, wie schnell Geschichte verlaufen muss.',
   ],
-  modellQuellen: ['powell-2009', 'henrich-2004', 'vaesen-2016', 'bowles-2011', 'bocquet-appel-2011', 'warde-2006'],
+  modellQuellen: [
+    'powell-2009',
+    'henrich-2004',
+    'vaesen-2016',
+    'bowles-2011',
+    'bocquet-appel-2011',
+    'warde-2006',
+  ],
 
-  szene: (n: string, m: number, wald: number, l: string) => `Dreidimensionale Ansicht: ${n} mit ${menschen(m)}, ${wald} % Wald. ${l}`,
+  szene: (n: string, m: number, wald: number, l: string) =>
+    `Dreidimensionale Ansicht: ${n} mit ${menschen(m)}, ${wald} % Wald. ${l}`,
   ohne3d: 'Dein Browser zeigt gerade keine 3D-Grafik. Das Spiel funktioniert auch ohne sie.',
   ziehen: 'Ziehen dreht die Ansicht, zwei Finger oder Mausrad holen sie heran.',
   hinweisWeg: 'Verstanden',
 };
 
 export const HINWEIS_TEXT: Record<string, string> = {
-  haende: 'Jede Hand steht für ein Zwölftel aller, die arbeiten. Verteile sie mit Plus und Minus. Die Zeile unten sagt dir, ob es für alle reicht.',
+  haende:
+    'Jede Hand steht für ein Zwölftel aller, die arbeiten. Verteile sie mit Plus und Minus. Die Zeile unten sagt dir, ob es für alle reicht.',
   idee: 'Eine Beobachtung ist noch keine Erfindung. Verfolge sie unter „Ideen“ und schicke Hände zum Versuchen.',
-  verblasst: 'Können lebt in Menschen. Ein Teil davon verblasst gerade: Mehr Hände beim Lehren helfen, oder die Arbeit, bei der man es braucht.',
-  knapp: 'Wild und Beeren reichen nur für eine kleine Gruppe. Wer mehr werden will, braucht neue Nahrung oder besseres Werkzeug.',
+  verblasst:
+    'Können lebt in Menschen. Ein Teil davon verblasst gerade: Mehr Hände beim Lehren helfen, oder die Arbeit, bei der man es braucht.',
+  knapp:
+    'Wild und Beeren reichen nur für eine kleine Gruppe. Wer mehr werden will, braucht neue Nahrung oder besseres Werkzeug.',
   dorf: 'Ihr könnt Vorräte halten. Mit einem Dorf würdet ihr sesshaft: mehr Kinder, bessere Felder, aber auch mehr Krankheiten.',
   bau: 'Diese Erfindung wirkt bisher nur im Kleinen. Unter „Ideen“ kannst du sie im Großen bauen lassen.',
-  nachbar: 'Ihr habt Nachbarn. Hände im Handel bringen fehlende Stoffe und fremde Ideen, sofern ihr etwas zu bieten habt.',
+  nachbar:
+    'Ihr habt Nachbarn. Hände im Handel bringen fehlende Stoffe und fremde Ideen, sofern ihr etwas zu bieten habt.',
   stoff: 'Für manche Idee fehlt ein Stoff. Erkunden bringt neue Fundorte, Handel die Schätze der Nachbarn.',
-  mangel: 'Es fehlt an Holz, Ton oder Erz. Mehr Hände bei den Rohstoffen lassen Handwerk und Bau wieder arbeiten.',
+  mangel:
+    'Es fehlt an Holz, Ton oder Erz. Mehr Hände bei den Rohstoffen lassen Handwerk und Bau wieder arbeiten.',
   wald: 'Öfen und Felder fressen den Wald. Er wächst langsam nach. Fällt er unter ein Drittel, leidet auch der Boden.',
 };

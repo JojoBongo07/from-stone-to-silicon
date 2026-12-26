@@ -16,7 +16,10 @@ const ereignis = (page: Page): Locator => page.locator('section[aria-labelledby=
 /** Eine Generation weiter; Ereignisse werden mit der ersten freien Antwort entschieden */
 async function generation(page: Page): Promise<void> {
   const weiter = page.getByRole('button', { name: 'Eine Generation weiter' });
-  if (!(await weiter.isEnabled().catch(() => false)) || (await page.getByRole('button', { name: 'Erst entscheiden' }).count())) {
+  if (
+    !(await weiter.isEnabled().catch(() => false)) ||
+    (await page.getByRole('button', { name: 'Erst entscheiden' }).count())
+  ) {
     const wahl = ereignis(page).locator('ul button:enabled').first();
     if (await wahl.count()) await wahl.click();
   }
@@ -29,7 +32,9 @@ test('Hände umverteilen ändert die Vorausschau', async ({ page }) => {
   await page.getByRole('button', { name: 'Versuchen: eine Hand weniger' }).click();
   await expect(page.getByText('Eine Hand ist frei')).toBeVisible();
   await page.getByRole('button', { name: 'Sammeln: eine Hand mehr' }).click();
-  await expect(page.getByLabel('Sammeln: 5 Hände').or(page.getByText('Sammeln: 5 Hände')).first()).toBeAttached();
+  await expect(
+    page.getByLabel('Sammeln: 5 Hände').or(page.getByText('Sammeln: 5 Hände')).first(),
+  ).toBeAttached();
   await expect(page.getByText('Alle verteilt')).toBeVisible();
 });
 
@@ -39,13 +44,24 @@ test('Spielstand überlebt Neuladen, Sichern, Löschen und Einlesen', async ({ p
   const url = page.url();
   await page.reload();
   await expect(page).toHaveURL(url);
-  await expect(page.getByRole('button', { name: 'Eine Generation weiter' }).or(page.getByRole('button', { name: 'Erst entscheiden' })).first()).toBeVisible();
+  await expect(
+    page
+      .getByRole('button', { name: 'Eine Generation weiter' })
+      .or(page.getByRole('button', { name: 'Erst entscheiden' }))
+      .first(),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Spielstand' }).first().click();
-  const [datei] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Spielstand sichern' }).click()]);
+  const [datei] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Spielstand sichern' }).click(),
+  ]);
   const pfad = await datei.path();
   expect(JSON.parse(readFileSync(pfad, 'utf8'))).toBeTruthy();
   await gehe(page, 'tal');
-  await page.getByRole('button', { name: /^Spielstand löschen/ }).first().click();
+  await page
+    .getByRole('button', { name: /^Spielstand löschen/ })
+    .first()
+    .click();
   await page.getByRole('button', { name: 'Löschen', exact: true }).click();
   await expect(page.getByRole('button', { name: /^Spielstand löschen/ })).toHaveCount(0);
   await page.locator('input[type=file]').setInputFiles(pfad);
@@ -54,7 +70,9 @@ test('Spielstand überlebt Neuladen, Sichern, Löschen und Einlesen', async ({ p
 
 test('eine fremde Datei wird freundlich abgelehnt', async ({ page }) => {
   await gehe(page, 'tal');
-  await page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hallo":1}') });
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hallo":1}') });
   await expect(page.getByText('Diese Datei enthält keinen Spielstand aus dem Tal.')).toBeVisible();
 });
 
@@ -78,9 +96,12 @@ async function entscheideEreignis(page: Page): Promise<boolean> {
 test('eine Partie: Rat, Ideen, Bauten und Ereignisse über viele Generationen', async ({ page }) => {
   test.setTimeout(150_000);
   await beginne(page);
-  const zahl = async (): Promise<number> => Number((await page.locator('[data-kopf] h1 + p').innerText()).replace(/\D/g, ''));
-  let ereignisse = 0, verfolgt = 0;
-  const wahl = ereignis(page).locator('ul button:enabled'), weiter = page.getByRole('button', { name: 'Eine Generation weiter' });
+  const zahl = async (): Promise<number> =>
+    Number((await page.locator('[data-kopf] h1 + p').innerText()).replace(/\D/g, ''));
+  let ereignisse = 0,
+    verfolgt = 0;
+  const wahl = ereignis(page).locator('ul button:enabled'),
+    weiter = page.getByRole('button', { name: 'Eine Generation weiter' });
   while ((await zahl()) < 26) {
     // Erst wenn das Spiel wieder bereit ist: Ereignisse erscheinen einen Augenblick nach der neuen Generation
     await expect(wahl.first().or(weiter.and(page.locator(':enabled')))).toBeVisible();
@@ -94,7 +115,10 @@ test('eine Partie: Rat, Ideen, Bauten und Ereignisse über viele Generationen', 
       await idee.click();
       verfolgt++;
     }
-    const bau = page.getByRole('button', { name: /: Bauen$/ }).and(page.locator(':enabled')).first();
+    const bau = page
+      .getByRole('button', { name: /: Bauen$/ })
+      .and(page.locator(':enabled'))
+      .first();
     if (await bau.count()) await bau.click();
     await blatt(page, /^Arbeit/);
     await page.getByRole('button', { name: 'Rat der Alten' }).click();
@@ -106,7 +130,9 @@ test('eine Partie: Rat, Ideen, Bauten und Ereignisse über viele Generationen', 
   expect(ereignisse, 'Ereignisse').toBeGreaterThan(0);
   const { z } = await page.evaluate(() => {
     const k = Object.keys(localStorage).find((x) => x.startsWith('stein-silizium:tal:'))!;
-    return JSON.parse(localStorage.getItem(k)!) as { z: { menschen: number; wissen: Record<string, unknown> } };
+    return JSON.parse(localStorage.getItem(k)!) as {
+      z: { menschen: number; wissen: Record<string, unknown> };
+    };
   });
   expect(z.menschen).toBeGreaterThan(30);
   expect(Object.keys(z.wissen).length).toBeGreaterThan(8);
@@ -124,11 +150,15 @@ test('Zeitraffer: mehrere Generationen am Stück, bis etwas geschieht oder du an
   // Ohne Versuche und Erkundung geschieht lange nichts
   await page.getByRole('button', { name: 'Weiter, bis etwas geschieht' }).click();
   const halt = page.getByRole('button', { name: 'Anhalten' });
-  const weiter = page.getByRole('button', { name: 'Eine Generation weiter' }).or(page.getByRole('button', { name: 'Erst entscheiden' }));
+  const weiter = page
+    .getByRole('button', { name: 'Eine Generation weiter' })
+    .or(page.getByRole('button', { name: 'Erst entscheiden' }));
   await expect(halt.or(weiter).first()).toBeVisible();
   if (await halt.count()) await halt.click().catch(() => undefined);
   await expect(weiter.first()).toBeVisible({ timeout: 15_000 });
-  expect(Number((await page.locator('[data-kopf] h1 + p').innerText()).replace(/\D/g, ''))).toBeGreaterThan(1);
+  expect(Number((await page.locator('[data-kopf] h1 + p').innerText()).replace(/\D/g, ''))).toBeGreaterThan(
+    1,
+  );
 });
 
 test('die Werte im Kopf erklären sich auf Antippen', async ({ page }) => {
@@ -141,12 +171,18 @@ test('die Werte im Kopf erklären sich auf Antippen', async ({ page }) => {
 
 /** Spielt ohne Oberfläche bis zur letzten Runde, bevor `halt` zutrifft */
 function kurzVor(halt: (z: Zustand) => boolean, plan: (z: Zustand) => Plan, saat = 7): Zustand {
-  let z = neu('aue', saat), davor = z;
+  let z = neu('aue', saat),
+    davor = z;
   for (let i = 0; i < 600 && !halt(z); i++) {
     if (z.ereignis) z = entscheide(z, rateWahl(z));
     else {
       const b = rateBau(z);
-      davor = { ...z, fokus: rateFokus(z), baustelle: z.baustelle ?? (b ? { id: b, stand: 0 } : null), plan: passeAn(z, plan(z)) };
+      davor = {
+        ...z,
+        fokus: rateFokus(z),
+        baustelle: z.baustelle ?? (b ? { id: b, stand: 0 } : null),
+        plan: passeAn(z, plan(z)),
+      };
       z = runde(davor);
     }
   }
@@ -155,12 +191,23 @@ function kurzVor(halt: (z: Zustand) => boolean, plan: (z: Zustand) => Plan, saat
 }
 async function einlesen(page: Page, z: Zustand): Promise<void> {
   await gehe(page, 'tal');
-  await page.locator('input[type=file]').setInputFiles({ name: 'tal.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ art: 'tal', version: 1, id: 'aue-probe', zeit: 1, z, hinweise: [] })) });
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({
+      name: 'tal.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({ art: 'tal', version: 1, id: 'aue-probe', zeit: 1, z, hinweise: [] }),
+      ),
+    });
   await expect(page.getByRole('button', { name: 'Eine Generation weiter' })).toBeVisible();
 }
 
 test('der erste Chip: Der Rückblick öffnet sich und vergleicht mit der Geschichte', async ({ page }) => {
-  await einlesen(page, kurzVor((z) => z.bauten.includes('reinraum'), ratePlan));
+  await einlesen(
+    page,
+    kurzVor((z) => z.bauten.includes('reinraum'), ratePlan),
+  );
   await page.getByRole('button', { name: 'Eine Generation weiter' }).click();
   const d = page.getByRole('dialog');
   await expect(d).toBeVisible({ timeout: 15_000 });
@@ -170,7 +217,13 @@ test('der erste Chip: Der Rückblick öffnet sich und vergleicht mit der Geschic
 });
 
 test('ein Tal ohne Nahrung erlischt, und das Spiel sagt es', async ({ page }) => {
-  await einlesen(page, kurzVor((z) => !!z.zuEnde, () => ({ ...leererPlan(), versuchen: 12 })));
+  await einlesen(
+    page,
+    kurzVor(
+      (z) => !!z.zuEnde,
+      () => ({ ...leererPlan(), versuchen: 12 }),
+    ),
+  );
   await expect(page.getByText(/^Nahrung für \d+/)).toBeVisible();
   await page.getByRole('button', { name: 'Eine Generation weiter' }).click();
   await expect(page.getByRole('dialog')).toBeVisible({ timeout: 15_000 });

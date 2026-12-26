@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { REZEPT, fuehreAus, grenze, neueScheibe, pruefe, type LichtId } from '../../src/labor/modelle/lithografie.ts';
+import {
+  REZEPT,
+  fuehreAus,
+  grenze,
+  neueScheibe,
+  pruefe,
+  type LichtId,
+} from '../../src/labor/modelle/lithografie.ts';
 
 const baue = (licht: LichtId, nm: number, bis = REZEPT.length) => {
   let s = neueScheibe();
@@ -24,7 +31,8 @@ describe('Chipfertigung', () => {
     expect(grenze('immersion')).toBeLessThan(60);
     expect(grenze('euv')).toBeLessThan(20);
     let s = neueScheibe();
-    for (const r of REZEPT.slice(0, 5)) s = fuehreAus(s, r.schritt, { maske: r.maske ?? 'gate', licht: 'immersion', nm: 20 }).s;
+    for (const r of REZEPT.slice(0, 5))
+      s = fuehreAus(s, r.schritt, { maske: r.maske ?? 'gate', licht: 'immersion', nm: 20 }).s;
     expect(s.lack.some((l) => l > 0)).toBe(false);
   });
   it('erkennt Fehler im Ablauf', () => {

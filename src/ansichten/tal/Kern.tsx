@@ -8,11 +8,15 @@ import type { WeltId, Zustand } from '../../tal/typen.ts';
 import s from './tal.module.css';
 
 /** Farbe einer Fertigkeit = Farbe der Zeit, in der sie wirklich entstand */
-export const farbeVon = (welt: WeltId) => (k: number): string => epochenfarbe(tech(archivId(welt, KOENNEN[k]!.id))!.epoche).flint;
+export const farbeVon =
+  (welt: WeltId) =>
+  (k: number): string =>
+    epochenfarbe(tech(archivId(welt, KOENNEN[k]!.id))!.epoche).flint;
 
 /** Der Bohrkern des Tals als Streifen: links die erste Generation, rechts die jüngste */
 export function Kern({ z, onWahl }: { z: Zustand; onWahl: (generation: number) => void }) {
-  const t = talTexte.use(), { ui } = t;
+  const t = talTexte.use(),
+    { ui } = t;
   const ref = useRef<HTMLCanvasElement>(null);
   const [zeig, setZeig] = useState<{ i: number; x: number } | null>(null);
   const farbe = useMemo(() => farbeVon(z.welt), [z.welt]);
@@ -20,7 +24,9 @@ export function Kern({ z, onWahl }: { z: Zustand; onWahl: (generation: number) =
   useEffect(() => {
     const el = ref.current!;
     const male = (): void => {
-      const d = Math.min(2, window.devicePixelRatio || 1), b = el.clientWidth, h = el.clientHeight;
+      const d = Math.min(2, window.devicePixelRatio || 1),
+        b = el.clientWidth,
+        h = el.clientHeight;
       if (!b) return;
       el.width = b * d;
       el.height = h * d;
@@ -52,8 +58,13 @@ export function Kern({ z, onWahl }: { z: Zustand; onWahl: (generation: number) =
       />
       {zeig && g && l[zeig.i] && (
         <>
-          <i style={{ left: `${g[zeig.i]! * 100}%`, width: `${(g[zeig.i + 1]! - g[zeig.i]!) * 100}%` }} aria-hidden="true" />
-          <p style={{ left: `${Math.min(82, Math.max(18, ((g[zeig.i]! + g[zeig.i + 1]!) / 2) * 100))}%` }}>{ui.schicht(zeig.i + 1, l[zeig.i]!.m)}</p>
+          <i
+            style={{ left: `${g[zeig.i]! * 100}%`, width: `${(g[zeig.i + 1]! - g[zeig.i]!) * 100}%` }}
+            aria-hidden="true"
+          />
+          <p style={{ left: `${Math.min(82, Math.max(18, ((g[zeig.i]! + g[zeig.i + 1]!) / 2) * 100))}%` }}>
+            {ui.schicht(zeig.i + 1, l[zeig.i]!.m)}
+          </p>
         </>
       )}
     </div>

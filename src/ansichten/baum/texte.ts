@@ -3,7 +3,8 @@ import { mehrsprachig } from '../../i18n/index.ts';
 export const txt = mehrsprachig({
   de: {
     titel: 'Technologiebaum',
-    beschreibung: (n: number, k: number) => `${n} Einträge und ${k} Verbindungen. Ziehen verschiebt, Mausrad oder zwei Finger vergrößern.`,
+    beschreibung: (n: number, k: number) =>
+      `${n} Einträge und ${k} Verbindungen. Ziehen verschiebt, Mausrad oder zwei Finger vergrößern.`,
     tasten:
       'Pfeiltasten gehen von Eintrag zu Eintrag: links zu Voraussetzungen, rechts zu Folgen, auf und ab zwischen Nachbarn. Eingabe öffnet den Artikel, Plus und Minus vergrößern, 0 zeigt alles.',
     suche: 'Eintrag suchen',
@@ -39,13 +40,16 @@ export const txt = mehrsprachig({
     wegHinweis: 'Wähle zwei Einträge. Gesucht wird der kürzeste Weg über belegte Verbindungen.',
     von: 'Von',
     bis: 'Nach',
-    wegGerichtet: (n: number) => (n === 1 ? 'Eine direkte Verbindung.' : `Eine durchgehende Linie über ${n} Schritte.`),
-    wegGemischt: (n: number) => `Keine direkte Linie. Über gemeinsame Wurzeln und Folgen sind es ${n} Schritte.`,
+    wegGerichtet: (n: number) =>
+      n === 1 ? 'Eine direkte Verbindung.' : `Eine durchgehende Linie über ${n} Schritte.`,
+    wegGemischt: (n: number) =>
+      `Keine direkte Linie. Über gemeinsame Wurzeln und Folgen sind es ${n} Schritte.`,
     keinWeg: 'Zwischen diesen Einträgen gibt es im Archiv keinen Weg.',
     tauschen: 'Richtung tauschen',
     wegBeispiele: 'Zum Beispiel',
     mitBildern: 'Vergrößere, um Bilder und Daten zu sehen.',
-    aktivAnsage: (n: string, z: string, v: number, f: number) => `${n}, ${z}: ${v === 0 ? 'keine Voraussetzung' : v === 1 ? 'eine Voraussetzung' : `${v} Voraussetzungen`}, ${f === 0 ? 'keine Folge' : f === 1 ? 'eine Folge' : `${f} Folgen`}`,
+    aktivAnsage: (n: string, z: string, v: number, f: number) =>
+      `${n}, ${z}: ${v === 0 ? 'keine Voraussetzung' : v === 1 ? 'eine Voraussetzung' : `${v} Voraussetzungen`}, ${f === 0 ? 'keine Folge' : f === 1 ? 'eine Folge' : `${f} Folgen`}`,
     uebersicht: 'Übersicht',
   },
 });

@@ -50,7 +50,9 @@ export class Steinkoerper {
     return (
       1 +
       (this.wulst *
-        (Math.sin(3.1 * d.x + 1.7 * d.y + p) + Math.sin(2.3 * d.y - 2.9 * d.z + p * 1.7) + 0.5 * Math.sin(5.3 * d.z + 4.1 * d.x + p * 0.6))) /
+        (Math.sin(3.1 * d.x + 1.7 * d.y + p) +
+          Math.sin(2.3 * d.y - 2.9 * d.z + p * 1.7) +
+          0.5 * Math.sin(5.3 * d.z + 4.1 * d.x + p * 0.6))) /
         2.5
     );
   }
@@ -108,7 +110,8 @@ export class Flachkoerper {
 
   /** Höhe der Seite über der Mittelebene an der Stelle (x, y); `i` ist die Fläche */
   hoehe(x: number, y: number, seite: 1 | -1, bis = this.flaechen.length): { z: number; i: number } {
-    let z = Infinity, i = -1;
+    let z = Infinity,
+      i = -1;
     for (let k = 0; k < bis; k++) {
       const f = this.flaechen[k]!;
       if (f.seite !== seite) continue;
@@ -135,7 +138,8 @@ export class Flachkoerper {
   }
   /** Tatsächlicher Rand: äußerste Stelle, an der noch Stein vorhanden ist */
   rand(w: number, bis?: number): number {
-    const cx = Math.cos(w), sy = Math.sin(w);
+    const cx = Math.cos(w),
+      sy = Math.sin(w);
     let a = this.aussen(cx, sy);
     if (this.dicke(cx * a, sy * a, bis) > 0) return a;
     let i = a;
@@ -154,10 +158,12 @@ export class Flachkoerper {
   volumen(bis?: number, n = 60): number {
     let v = 0;
     for (let i = 0; i < n; i++) {
-      const w = ((i + 0.5) / n) * Math.PI * 2, r = this.rand(w, bis);
+      const w = ((i + 0.5) / n) * Math.PI * 2,
+        r = this.rand(w, bis);
       for (let j = 0; j < 12; j++) {
         const q = ((j + 0.5) / 12) * r;
-        v += Math.max(0, this.dicke(Math.cos(w) * q, Math.sin(w) * q, bis)) * q * (r / 12) * ((Math.PI * 2) / n);
+        v +=
+          Math.max(0, this.dicke(Math.cos(w) * q, Math.sin(w) * q, bis)) * q * (r / 12) * ((Math.PI * 2) / n);
       }
     }
     return v;
@@ -198,14 +204,43 @@ export const STEINE = {
   patina: { kern: '#94794f', kern2: '#c4aa77', rinde: '#ddd2b6', rinde2: '#b9a67d', rau: 0.42, wellen: 0.9 },
   honig: { kern: '#8a5a2c', kern2: '#c79a58', rinde: '#e0d6bd', rinde2: '#c3ae82', rau: 0.28, wellen: 1 },
   basalt: { kern: '#4d5053', kern2: '#6a6b69', rinde: '#776a5b', rinde2: '#5b5147', rau: 0.72, wellen: 0.35 },
-  phonolith: { kern: '#5b6262', kern2: '#777a74', rinde: '#877764', rinde2: '#665949', rau: 0.7, wellen: 0.35 },
+  phonolith: {
+    kern: '#5b6262',
+    kern2: '#777a74',
+    rinde: '#877764',
+    rinde2: '#665949',
+    rau: 0.7,
+    wellen: 0.35,
+  },
   quarzit: { kern: '#a98f7c', kern2: '#cbb8a4', rinde: '#8f6a4d', rinde2: '#73533c', rau: 0.55, wellen: 0.4 },
-  obsidian: { kern: '#101113', kern2: '#2a2b2e', rinde: '#4a4540', rinde2: '#35312d', rau: 0.08, wellen: 1.3 },
-  gruenstein: { kern: '#4c6153', kern2: '#6c8270', rinde: '#5d6f60', rinde2: '#45554a', rau: 0.34, wellen: 0 },
+  obsidian: {
+    kern: '#101113',
+    kern2: '#2a2b2e',
+    rinde: '#4a4540',
+    rinde2: '#35312d',
+    rau: 0.08,
+    wellen: 1.3,
+  },
+  gruenstein: {
+    kern: '#4c6153',
+    kern2: '#6c8270',
+    rinde: '#5d6f60',
+    rinde2: '#45554a',
+    rau: 0.34,
+    wellen: 0,
+  },
 } satisfies Record<string, Steinfarbe>;
 
-function steinStoff(k: Koerper, farbe: Steinfarbe, opt: { bis?: number; innen?: number }): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ color: farbe.kern, roughness: farbe.rau, side: opt.innen === undefined ? THREE.FrontSide : THREE.DoubleSide });
+function steinStoff(
+  k: Koerper,
+  farbe: Steinfarbe,
+  opt: { bis?: number; innen?: number },
+): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({
+    color: farbe.kern,
+    roughness: farbe.rau,
+    side: opt.innen === undefined ? THREE.FrontSide : THREE.DoubleSide,
+  });
   const S = Array.from({ length: MAX_FLAECHEN }, () => new THREE.Vector4());
   const I = Array.from({ length: MAX_FLAECHEN }, () => new THREE.Vector4());
   const u = {
@@ -225,8 +260,14 @@ function steinStoff(k: Koerper, farbe: Steinfarbe, opt: { bis?: number; innen?: 
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aSeite; attribute float aHaelfte; varying vec3 vP; varying float vSeite; varying float vHaelfte;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position; vSeite = aSeite; vHaelfte = aHaelfte;');
+      .replace(
+        '#include <common>',
+        '#include <common>\nattribute float aSeite; attribute float aHaelfte; varying vec3 vP; varying float vSeite; varying float vHaelfte;',
+      )
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvP = position; vSeite = aSeite; vHaelfte = aHaelfte;',
+      );
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
@@ -305,7 +346,11 @@ function steinStoff(k: Koerper, farbe: Steinfarbe, opt: { bis?: number; innen?: 
 }
 
 function setzeFlaechen(m: THREE.MeshStandardMaterial, k: Koerper, bis = k.flaechen.length): void {
-  const u = m.userData.u as { uS: { value: THREE.Vector4[] }; uI: { value: THREE.Vector4[] }; uAnz: { value: number } };
+  const u = m.userData.u as {
+    uS: { value: THREE.Vector4[] };
+    uI: { value: THREE.Vector4[] };
+    uAnz: { value: number };
+  };
   u.uAnz.value = Math.min(bis, MAX_FLAECHEN);
   k.flaechen.slice(0, MAX_FLAECHEN).forEach((f, i) => {
     u.uS.value[i]!.set(f.c.x, f.c.y, f.c.z, f.narbe ? -f.R : f.R);
@@ -336,8 +381,13 @@ function kugelgitter(detail: number): Gitter {
 }
 
 /** Polares Netz über dem Umriss flacher Körper; die äußerste Reihe liegt genau auf dem Rand */
-function randgitter(k: Flachkoerper, detail: number, bis?: number): { p: THREE.Vector2[]; idx: number[]; seg: number; ringe: number } {
-  const seg = detail * 5, ringe = Math.round(detail * 0.8);
+function randgitter(
+  k: Flachkoerper,
+  detail: number,
+  bis?: number,
+): { p: THREE.Vector2[]; idx: number[]; seg: number; ringe: number } {
+  const seg = detail * 5,
+    ringe = Math.round(detail * 0.8);
   const p: THREE.Vector2[] = [new THREE.Vector2(0, 0)];
   const idx: number[] = [];
   const r = Array.from({ length: seg }, (_, j) => k.rand((j / seg) * Math.PI * 2, bis));
@@ -352,7 +402,8 @@ function randgitter(k: Flachkoerper, detail: number, bis?: number): { p: THREE.V
     const n = (j + 1) % seg;
     idx.push(0, 1 + j, 1 + n);
     for (let i = 0; i < ringe - 1; i++) {
-      const u = 1 + i * seg, o = u + seg;
+      const u = 1 + i * seg,
+        o = u + seg;
       idx.push(u + j, o + j, u + n, u + n, o + j, o + n);
     }
   }
@@ -365,7 +416,9 @@ function anpassen(mesh: THREE.Mesh, m: THREE.MeshStandardMaterial): THREE.Mesh {
   const mv = new THREE.Matrix4();
   mesh.onBeforeRender = (_r, _s, kamera) => {
     // Die Normalen entstehen im Objektraum des Fragments und brauchen dort die Drehung in den Blickraum
-    (m.userData.nm as { value: THREE.Matrix3 } | undefined)?.value.getNormalMatrix(mv.multiplyMatrices(kamera.matrixWorldInverse, mesh.matrixWorld));
+    (m.userData.nm as { value: THREE.Matrix3 } | undefined)?.value.getNormalMatrix(
+      mv.multiplyMatrices(kamera.matrixWorldInverse, mesh.matrixWorld),
+    );
   };
   return mesh;
 }
@@ -379,7 +432,9 @@ export function steinNetz(k: Koerper, farbe: Steinfarbe, detail = 42, bis?: numb
 function flachGeo(k: Flachkoerper, detail: number, bis?: number): THREE.BufferGeometry {
   const { p, idx, seg, ringe } = randgitter(k, detail, bis);
   const n = p.length;
-  const pos: number[] = [], haelfte: number[] = [], ix: number[] = [];
+  const pos: number[] = [],
+    haelfte: number[] = [],
+    ix: number[] = [];
   for (const s of [1, -1] as const)
     for (let i = 0; i < n; i++) {
       const q = p[i]!;
@@ -393,7 +448,8 @@ function flachGeo(k: Flachkoerper, detail: number, bis?: number): THREE.BufferGe
   // Schmale Randfläche, wo Vorder- und Rückseite nicht zusammenlaufen
   const r0 = 1 + (ringe - 1) * seg;
   for (let j = 0; j < seg; j++) {
-    const a = r0 + j, b = r0 + ((j + 1) % seg);
+    const a = r0 + j,
+      b = r0 + ((j + 1) % seg);
     ix.push(a, n + a, b, b, n + a, n + b);
   }
   const g = new THREE.BufferGeometry();
@@ -449,7 +505,8 @@ function raum(k: Koerper, i: number, detail: number): Raum {
     const { p, idx } = randgitter(k, detail, i);
     const gespiegelt = sd > 0 ? idx : idx.map((_, n) => idx[n - (n % 3) + [0, 2, 1][n % 3]!]!);
     const alt = (q: THREE.Vector3): number => k.hoehe(q.x, q.y, sd, i).z;
-    const neu = (q: THREE.Vector3): number => Math.max(flaechenhoehe(s, q.x, q.y), -k.hoehe(q.x, q.y, -sd as 1 | -1, i).z);
+    const neu = (q: THREE.Vector3): number =>
+      Math.max(flaechenhoehe(s, q.x, q.y), -k.hoehe(q.x, q.y, -sd as 1 | -1, i).z);
     return {
       p: p.map((q) => new THREE.Vector3(q.x, q.y, 0)),
       idx: gespiegelt,
@@ -481,7 +538,9 @@ function raum(k: Koerper, i: number, detail: number): Raum {
 export function abschlagNetz(k: Koerper, i: number, farbe: Steinfarbe, detail = 42): THREE.Mesh | null {
   const R = raum(k, i, detail);
   const f = R.p.map(R.dicke);
-  const pos: number[] = [], seite: number[] = [], ix: number[] = [];
+  const pos: number[] = [],
+    seite: number[] = [],
+    ix: number[] = [];
   const neu = new Map<string, number>();
   const ecke = (key: string, v: THREE.Vector3, innen: 0 | 1): number => {
     let n = neu.get(key);
@@ -508,7 +567,8 @@ export function abschlagNetz(k: Koerper, i: number, farbe: Steinfarbe, detail = 
     if (t.every((j) => f[j]! <= 0)) continue;
     const v: { key: string; a: THREE.Vector3; n: THREE.Vector3 }[] = [];
     for (let e = 0; e < 3; e++) {
-      const a = t[e]!, b = t[(e + 1) % 3]!;
+      const a = t[e]!,
+        b = t[(e + 1) % 3]!;
       if (f[a]! > 0) v.push({ key: `${a}`, a: R.aussen(R.p[a]!), n: R.innen(R.p[a]!) });
       if (f[a]! > 0 !== f[b]! > 0) {
         const g = R.aussen(grenze(a, b));
@@ -525,7 +585,10 @@ export function abschlagNetz(k: Koerper, i: number, farbe: Steinfarbe, detail = 
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('aSeite', new THREE.Float32BufferAttribute(seite, 1));
-  g.setAttribute('aHaelfte', new THREE.Float32BufferAttribute(new Float32Array(seite.length).fill(R.haelfte), 1));
+  g.setAttribute(
+    'aHaelfte',
+    new THREE.Float32BufferAttribute(new Float32Array(seite.length).fill(R.haelfte), 1),
+  );
   g.setIndex(ix);
   g.computeVertexNormals();
   const m = steinStoff(k, farbe, { bis: i, innen: i });
@@ -541,10 +604,27 @@ export function geroell(seed: number, a = 1, b = 0.8, c = 0.7): Steinkoerper {
   const z = zufall(seed);
   const k = new Steinkoerper(0.07, z() * 20);
   const flach = (n: THREE.Vector3, abst: number, R: number): void => {
-    k.gewoelbt(n.clone().multiplyScalar(-(R - abst)).toArray(), R);
+    k.gewoelbt(
+      n
+        .clone()
+        .multiplyScalar(-(R - abst))
+        .toArray(),
+      R,
+    );
   };
-  for (const [x, y, zz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] as V3[]) {
-    const n = V(x + zwischen(z, -0.2, 0.2), y + zwischen(z, -0.2, 0.2), zz + zwischen(z, -0.2, 0.2)).normalize();
+  for (const [x, y, zz] of [
+    [1, 0, 0],
+    [-1, 0, 0],
+    [0, 1, 0],
+    [0, -1, 0],
+    [0, 0, 1],
+    [0, 0, -1],
+  ] as V3[]) {
+    const n = V(
+      x + zwischen(z, -0.2, 0.2),
+      y + zwischen(z, -0.2, 0.2),
+      zz + zwischen(z, -0.2, 0.2),
+    ).normalize();
     const abst = Math.abs(n.x) * a + Math.abs(n.y) * b + Math.abs(n.z) * c;
     flach(n, abst * zwischen(z, 0.88, 1), Math.max(a, b, c) * zwischen(z, 1.25, 1.7));
   }
@@ -552,7 +632,14 @@ export function geroell(seed: number, a = 1, b = 0.8, c = 0.7): Steinkoerper {
 }
 
 /** Narbe, deren tiefster Punkt an der Oberfläche in Richtung d liegt */
-export function kerbe(k: Steinkoerper, d: THREE.Vector3, tiefe: number, R: number, neigung?: THREE.Vector3, punkt?: THREE.Vector3): Flaeche {
+export function kerbe(
+  k: Steinkoerper,
+  d: THREE.Vector3,
+  tiefe: number,
+  R: number,
+  neigung?: THREE.Vector3,
+  punkt?: THREE.Vector3,
+): Flaeche {
   const e = d.clone().normalize();
   const { t, i } = k.abstand(e);
   const p = e.clone().multiplyScalar(t);
@@ -563,20 +650,38 @@ export function kerbe(k: Steinkoerper, d: THREE.Vector3, tiefe: number, R: numbe
 }
 
 /** Kugel durch `e` und `c`, die dazwischen um `s` tiefer liegt; `aussen` zeigt vom Stein weg. */
-function hohlkugel(e: THREE.Vector3, c: THREE.Vector3, s: number, aussen: THREE.Vector3): { m: THREE.Vector3; R: number } {
+function hohlkugel(
+  e: THREE.Vector3,
+  c: THREE.Vector3,
+  s: number,
+  aussen: THREE.Vector3,
+): { m: THREE.Vector3; R: number } {
   const sehne = c.clone().sub(e);
   const L = sehne.length();
   sehne.normalize();
   const n = aussen.clone().addScaledVector(sehne, -aussen.dot(sehne)).normalize();
   const R = (L * L * 0.25 + s * s) / (2 * s);
-  return { m: e.clone().add(c).multiplyScalar(0.5).addScaledVector(n, R - s), R };
+  return {
+    m: e
+      .clone()
+      .add(c)
+      .multiplyScalar(0.5)
+      .addScaledVector(n, R - s),
+    R,
+  };
 }
 
 /**
  * Abschlag am runden Körper vom Randpunkt `e` bis zum Punkt `c`. Die Narbe wird so weit
  * abgeflacht oder gekippt, dass sie vom Mittelpunkt aus sichtbar bleibt (keine Unterschneidung).
  */
-export function abschlag(k: Steinkoerper, e: THREE.Vector3, c: THREE.Vector3, s: number, aussen: THREE.Vector3): Flaeche {
+export function abschlag(
+  k: Steinkoerper,
+  e: THREE.Vector3,
+  c: THREE.Vector3,
+  s: number,
+  aussen: THREE.Vector3,
+): Flaeche {
   const n = aussen.clone().normalize();
   let q = hohlkugel(e, c, s, n);
   for (let i = 0; i < 24; i++) {
@@ -598,9 +703,26 @@ export function auf(k: Steinkoerper, x: number, y: number, z: number): THREE.Vec
 /** Beidseitig geschlagener Körper: Faustkeil, Blattspitze, Beilrohling. Lange Achse y, Spitze oben. */
 export function zweiseitig(
   seed: number,
-  o: { laenge?: number; breite?: number; dicke?: number; bauch?: number; basis?: number; schlaege?: number; retusche?: number; rinde?: boolean } = {},
+  o: {
+    laenge?: number;
+    breite?: number;
+    dicke?: number;
+    bauch?: number;
+    basis?: number;
+    schlaege?: number;
+    retusche?: number;
+    rinde?: boolean;
+  } = {},
 ): Flachkoerper {
-  const { laenge = 1.35, breite = 0.68, dicke = 0.3, bauch = -0.42, basis = 0.6, schlaege = 9, retusche = 22 } = o;
+  const {
+    laenge = 1.35,
+    breite = 0.68,
+    dicke = 0.3,
+    bauch = -0.42,
+    basis = 0.6,
+    schlaege = 9,
+    retusche = 22,
+  } = o;
   const z = zufall(seed);
   const k = new Flachkoerper(o.rinde);
   // Umriss: zwei Seitenbögen, die sich in der Spitze treffen, dazu eine runde Basis. Über jedem
@@ -612,7 +734,13 @@ export function zweiseitig(
     k.umriss.push({ c: new THREE.Vector2(-s * (Rs - b), bauch), R: Rs });
     const zc = (Rs * Rs - (Rs - b) ** 2 - dicke * dicke) / (2 * dicke);
     for (const seite of [1, -1] as const)
-      k.flaechen.push({ c: V(-s * (Rs - b), bauch, -seite * zc), R: Math.hypot(Rs, zc), punkt: V(0, 0, 0), narbe: false, seite });
+      k.flaechen.push({
+        c: V(-s * (Rs - b), bauch, -seite * zc),
+        R: Math.hypot(Rs, zc),
+        punkt: V(0, 0, 0),
+        narbe: false,
+        seite,
+      });
   }
   k.umriss.push({ c: new THREE.Vector2(0, basis * 1.2 - laenge * 0.74), R: basis * 1.2, unten: true });
   const schlag = (phi: number, seite: 1 | -1, hinein: number, s: number): void => {
@@ -624,14 +752,20 @@ export function zweiseitig(
   const runde = (n: number, hin: P, s: P, versatz: number): void => {
     for (let i = 0; i < n; i++)
       for (const seite of [1, -1] as const) {
-        const phi = ((i + versatz + (seite > 0 ? 0 : 0.5) + zwischen(z, -0.2, 0.2)) / n) * Math.PI * 2 + Math.PI / 2;
+        const phi =
+          ((i + versatz + (seite > 0 ? 0 : 0.5) + zwischen(z, -0.2, 0.2)) / n) * Math.PI * 2 + Math.PI / 2;
         if (o.rinde && Math.sin(phi) < -0.72) continue;
         schlag(phi, seite, zwischen(z, ...hin), zwischen(z, ...s));
       }
   };
   runde(schlaege, [0.95, 1.2], [0.03, 0.055], 0);
   runde(Math.round(schlaege * 1.4), [0.42, 0.62], [0.045, 0.075], 0.3);
-  runde(Math.min(retusche, Math.floor((MAX_FLAECHEN - k.flaechen.length) / 2)), [0.12, 0.22], [0.06, 0.1], 0.1);
+  runde(
+    Math.min(retusche, Math.floor((MAX_FLAECHEN - k.flaechen.length) / 2)),
+    [0.12, 0.22],
+    [0.06, 0.1],
+    0.1,
+  );
   return k;
 }
 
@@ -639,7 +773,14 @@ export function zweiseitig(
  * Narbe am flachen Körper vom Startpunkt (mit z) bis zur Stelle (x, y) auf `seite`. Die Mulde
  * wird höchstens so tief, dass sie am Start nicht durch die Gegenseite bricht.
  */
-export function narbeVon(k: Flachkoerper, start: THREE.Vector3, x: number, y: number, seite: 1 | -1, s: number): Flaeche {
+export function narbeVon(
+  k: Flachkoerper,
+  start: THREE.Vector3,
+  x: number,
+  y: number,
+  seite: 1 | -1,
+  s: number,
+): Flaeche {
   const h = k.hoehe(x, y, seite).z;
   const c = V(x, y, seite * h);
   const L = Math.hypot(start.x - x, start.y - y);
@@ -649,7 +790,15 @@ export function narbeVon(k: Flachkoerper, start: THREE.Vector3, x: number, y: nu
   return { c: m, R, punkt: start, narbe: true, seite };
 }
 /** Schlägt am Rand `e` eine Narbe; sie beginnt knapp über der Mittelebene, damit der Umriss ganz bleibt */
-export function schlagAuf(k: Flachkoerper, e: THREE.Vector3, x: number, y: number, seite: 1 | -1, s: number, kante = 0.1): Flaeche {
+export function schlagAuf(
+  k: Flachkoerper,
+  e: THREE.Vector3,
+  x: number,
+  y: number,
+  seite: 1 | -1,
+  s: number,
+  kante = 0.1,
+): Flaeche {
   const L = Math.hypot(e.x - x, e.y - y);
   const f = narbeVon(k, V(e.x, e.y, seite * L * s * kante), x, y, seite, s);
   k.flaechen.push(f);
@@ -658,15 +807,39 @@ export function schlagAuf(k: Flachkoerper, e: THREE.Vector3, x: number, y: numbe
 type P = [number, number];
 
 /** Kern mit ebener Schlagfläche oben, von deren Rand Abschläge abwärts laufen */
-export function abbaukern(seed: number, o: { a?: number; b?: number; c?: number; n?: number; platte?: number; tief?: P; s?: P; von?: number; bis?: number } = {}): Steinkoerper {
-  const { a = 0.95, b = 0.8, c = 0.8, n = 6, platte = 0.45, tief = [-0.5, -0.1], s = [0.09, 0.15], von = 20, bis = 260 } = o;
+export function abbaukern(
+  seed: number,
+  o: {
+    a?: number;
+    b?: number;
+    c?: number;
+    n?: number;
+    platte?: number;
+    tief?: P;
+    s?: P;
+    von?: number;
+    bis?: number;
+  } = {},
+): Steinkoerper {
+  const {
+    a = 0.95,
+    b = 0.8,
+    c = 0.8,
+    n = 6,
+    platte = 0.45,
+    tief = [-0.5, -0.1],
+    s = [0.09, 0.15],
+    von = 20,
+    bis = 260,
+  } = o;
   const z = zufall(seed);
   const k = geroell(seed, a, b, c);
   const oben = b * platte;
   k.narbe(V(zwischen(z, -0.4, 0.4), oben + 9, zwischen(z, -0.4, 0.4)), 9, V(a * 0.7, oben, 0));
   for (let i = 0; i < n; i++) {
     const w = ((von + ((bis - von) * (i + zwischen(z, 0.1, 0.9))) / n) * Math.PI) / 180;
-    const dx = Math.cos(w), dz = Math.sin(w);
+    const dx = Math.cos(w),
+      dz = Math.sin(w);
     // Rand der Schlagfläche in dieser Richtung
     let r = 0.05;
     while (r < 3 && k.abstand(V(dx * r, oben, dz * r).normalize()).t > Math.hypot(r, oben) - 0.004) r += 0.01;
@@ -679,7 +852,12 @@ export function abbaukern(seed: number, o: { a?: number; b?: number; c?: number;
 }
 
 /** Zufällige Abschläge von einer Schlagfläche aus, für Kerne und Geröllgeräte */
-export function abgebaut(k: Steinkoerper, z: Zufall, n: number, wo: (z: Zufall, i: number) => { d: V3; tiefe: number; R: number; neigung?: V3 }): Steinkoerper {
+export function abgebaut(
+  k: Steinkoerper,
+  z: Zufall,
+  n: number,
+  wo: (z: Zufall, i: number) => { d: V3; tiefe: number; R: number; neigung?: V3 },
+): Steinkoerper {
   for (let i = 0; i < n; i++) {
     const w = wo(z, i);
     kerbe(k, V(...w.d), w.tiefe, w.R, w.neigung ? V(...w.neigung) : undefined);

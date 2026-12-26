@@ -50,7 +50,11 @@ export function useSpiel(id: string): Spiel | null {
     offen.current = true;
     setStand(s);
   }, []);
-  const aendere = useCallback((f: (z: Zustand) => Zustand) => ref.current && setze({ ...ref.current, z: f(ref.current.z), zeit: Date.now() }), [setze]);
+  const aendere = useCallback(
+    (f: (z: Zustand) => Zustand) =>
+      ref.current && setze({ ...ref.current, z: f(ref.current.z), zeit: Date.now() }),
+    [setze],
+  );
 
   // Sichern: kurz nach jeder Änderung und spätestens beim Verlassen
   useEffect(() => {
@@ -70,10 +74,17 @@ export function useSpiel(id: string): Spiel | null {
   const weiter = useCallback((): boolean => {
     const s = ref.current;
     if (!s || s.z.ereignis || s.z.zuEnde) return false;
-    const z = runde(s.z), neu = z.chronik.slice(s.z.chronik.length);
+    const z = runde(s.z),
+      neu = z.chronik.slice(s.z.chronik.length);
     setDavor(s.z);
     setze({ ...s, z, zeit: Date.now() });
-    klang(neu.some((e) => e.art === 'gelernt' || e.art === 'bau') ? 'gelungen' : neu.some((e) => e.art === 'hunger' || e.art === 'verloren') ? 'dumpf' : 'abschlag');
+    klang(
+      neu.some((e) => e.art === 'gelernt' || e.art === 'bau')
+        ? 'gelungen'
+        : neu.some((e) => e.art === 'hunger' || e.art === 'verloren')
+          ? 'dumpf'
+          : 'abschlag',
+    );
     return neu.length === 0 && !z.ereignis && !z.zuEnde;
   }, [setze]);
 
@@ -85,11 +96,20 @@ export function useSpiel(id: string): Spiel | null {
   }, [lauf, weiter]);
 
   const a = useMemo(() => (stand ? auskunft(stand.z) : null), [stand]);
-  const neues = useMemo(() => (stand ? stand.z.chronik.filter((e) => e.r === stand.z.runde - 1) : []), [stand]);
+  const neues = useMemo(
+    () => (stand ? stand.z.chronik.filter((e) => e.r === stand.z.runde - 1) : []),
+    [stand],
+  );
   return useMemo(() => {
     if (!stand || !a) return null;
     return {
-      stand, z: stand.z, a, neues, davor, nachklang, laeuft: lauf > 0,
+      stand,
+      z: stand.z,
+      a,
+      neues,
+      davor,
+      nachklang,
+      laeuft: lauf > 0,
       hand: (w, d) =>
         aendere((z) => {
           const n = z.plan[w] + d;
@@ -97,10 +117,26 @@ export function useSpiel(id: string): Spiel | null {
           klang('klick');
           return { ...z, plan: { ...z.plan, [w]: n } };
         }),
-      leeren: () => aendere((z) => ({ ...z, plan: Object.fromEntries(Object.keys(z.plan).map((k) => [k, 0])) as Zustand['plan'] })),
+      leeren: () =>
+        aendere((z) => ({
+          ...z,
+          plan: Object.fromEntries(Object.keys(z.plan).map((k) => [k, 0])) as Zustand['plan'],
+        })),
       rat: () => aendere((z) => ({ ...z, plan: ratePlan(z) })),
-      verfolge: (k) => aendere((z) => ({ ...z, fokus: z.fokus.includes(k) ? z.fokus.filter((x) => x !== k) : z.fokus.length < 3 ? [...z.fokus, k] : z.fokus })),
-      baue: (b) => aendere((z) => ({ ...z, baustelle: b ? (z.baustelle?.id === b ? z.baustelle : { id: b, stand: 0 }) : null })),
+      verfolge: (k) =>
+        aendere((z) => ({
+          ...z,
+          fokus: z.fokus.includes(k)
+            ? z.fokus.filter((x) => x !== k)
+            : z.fokus.length < 3
+              ? [...z.fokus, k]
+              : z.fokus,
+        })),
+      baue: (b) =>
+        aendere((z) => ({
+          ...z,
+          baustelle: b ? (z.baustelle?.id === b ? z.baustelle : { id: b, stand: 0 }) : null,
+        })),
       weiter: () => {
         setNachklang(null);
         weiter();
@@ -117,7 +153,8 @@ export function useSpiel(id: string): Spiel | null {
         aendere((x) => entscheide(x, wahl));
       },
       verklungen: () => setNachklang(null),
-      hinweisWeg: (h) => ref.current && setze({ ...ref.current, hinweise: [...new Set([...ref.current.hinweise, h])] }),
+      hinweisWeg: (h) =>
+        ref.current && setze({ ...ref.current, hinweise: [...new Set([...ref.current.hinweise, h])] }),
     } satisfies Spiel;
   }, [stand, a, neues, davor, nachklang, lauf, aendere, weiter, setze]);
 }

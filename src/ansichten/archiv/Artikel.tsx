@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { alleTech, artName, epoche, epochenIndex, graph, kategorieName, ladeArtikel, ladeQuellen, regionName, tech, useLaden, vokabular } from '../../content/data.ts';
+import {
+  alleTech,
+  artName,
+  epoche,
+  epochenIndex,
+  graph,
+  kategorieName,
+  ladeArtikel,
+  ladeQuellen,
+  regionName,
+  tech,
+  useLaden,
+  vokabular,
+} from '../../content/data.ts';
 import type { Article, Edge, Source, TechCore } from '../../content/types.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
 import { href } from '../../core/router.ts';
@@ -9,7 +22,17 @@ import { Weltkarte, kartenStil } from '../../karte/Weltkarte.tsx';
 import { punkt } from '../../karte/projektion.ts';
 import { labor } from '../../labor/verzeichnis.ts';
 import { Vitrine } from '../../three/Vitrine.tsx';
-import { Icon, KategorieIcon, Knopf, KnopfVerweis, Laedt, Zeitmarke, cx, uiStil, zeitStil } from '../../ui/index.tsx';
+import {
+  Icon,
+  KategorieIcon,
+  Knopf,
+  KnopfVerweis,
+  Laedt,
+  Zeitmarke,
+  cx,
+  uiStil,
+  zeitStil,
+} from '../../ui/index.tsx';
 import { txt } from './texte.ts';
 import s from './artikel.module.css';
 
@@ -33,7 +56,10 @@ function Inhalt({ t }: { t: TechCore }) {
   }, [t, lies]);
 
   const e = epoche(t.epoche);
-  const stil = { ...zeitStil(t.epoche), '--schaerfe': 100 - (epochenIndex(t.epoche) / 16) * 100 } as CSSProperties;
+  const stil = {
+    ...zeitStil(t.epoche),
+    '--schaerfe': 100 - (epochenIndex(t.epoche) / 16) * 100,
+  } as CSSProperties;
   const { aelter, juenger } = useMemo(() => {
     const l = [...alleTech()].sort((x, y) => x.jahr - y.jahr);
     const i = l.findIndex((x) => x.id === t.id);
@@ -67,7 +93,12 @@ function Inhalt({ t }: { t: TechCore }) {
               <Abschnitt titel={tx.problem}>{a.problem}</Abschnitt>
               <Abschnitt titel={tx.funktion}>{a.funktion}</Abschnitt>
               {t.labor && labor(t.labor) && (
-                <KnopfVerweis art="haupt" icon="werkstatt" href={href('werkstatt', t.labor)} className={s.versuch}>
+                <KnopfVerweis
+                  art="haupt"
+                  icon="werkstatt"
+                  href={href('werkstatt', t.labor)}
+                  className={s.versuch}
+                >
                   {labor(t.labor)!.titel}
                 </KnopfVerweis>
               )}
@@ -139,7 +170,15 @@ function Inhalt({ t }: { t: TechCore }) {
   );
 }
 
-const Abschnitt = ({ titel, children, className }: { titel: string; children: ReactNode; className?: string }) => (
+const Abschnitt = ({
+  titel,
+  children,
+  className,
+}: {
+  titel: string;
+  children: ReactNode;
+  className?: string;
+}) => (
   <section className={cx(s.abschnitt, className)}>
     <h2>{titel}</h2>
     <p className="lese">{children}</p>
@@ -181,7 +220,14 @@ function Werkzeuge({ t }: { t: TechCore }) {
       {offen && (
         <label className={s.notiz}>
           <span className="nur-vorlesen">{tx.notizFeld}</span>
-          <textarea className={uiStil.feld} rows={4} defaultValue={notiz} placeholder={tx.notizFeld} onChange={(e) => notiere(t.id, e.target.value)} autoFocus />
+          <textarea
+            className={uiStil.feld}
+            rows={4}
+            defaultValue={notiz}
+            placeholder={tx.notizFeld}
+            onChange={(e) => notiere(t.id, e.target.value)}
+            autoFocus
+          />
           <small>{tx.notizHinweis}</small>
         </label>
       )}
@@ -213,7 +259,11 @@ function Stationen({ t, a }: { t: TechCore; a: Article }) {
         {orte.map((o) => (
           <li key={o.n}>
             <strong>
-              {datierung({ jahr: o.jahr, bis: o.bis, genauigkeit: o.bis !== undefined ? 'spanne' : o.jahr > 1000 ? 'genau' : 'circa' })}
+              {datierung({
+                jahr: o.jahr,
+                bis: o.bis,
+                genauigkeit: o.bis !== undefined ? 'spanne' : o.jahr > 1000 ? 'genau' : 'circa',
+              })}
             </strong>
             <span className={s.ortsname}>
               {o.ort} <em>{artName(o.art)}</em>
@@ -228,13 +278,17 @@ function Stationen({ t, a }: { t: TechCore; a: Article }) {
 }
 
 /** Schiebt überlappende Ortsmarken auseinander; die Linie führt zum wahren Ort zurück. */
-export function entzerrt(l: { n: number; p: [number, number] }[], abstand = 24): { n: number; p: [number, number]; z: [number, number] }[] {
+export function entzerrt(
+  l: { n: number; p: [number, number] }[],
+  abstand = 24,
+): { n: number; p: [number, number]; z: [number, number] }[] {
   const r = l.map((o) => ({ ...o, z: [...o.p] as [number, number] }));
   for (let k = 0; k < 60; k++) {
     let ruhe = true;
     for (let i = 0; i < r.length; i++)
       for (let j = i + 1; j < r.length; j++) {
-        const a = r[i]!.z, b = r[j]!.z;
+        const a = r[i]!.z,
+          b = r[j]!.z;
         let dx = b[0] - a[0];
         const dy = b[1] - a[1];
         const d = Math.hypot(dx, dy);
@@ -257,7 +311,9 @@ function Verbindungen({ t }: { t: TechCore }) {
   const g = graph();
   const zeit = (e: Edge): number => tech(e.a === t.id ? e.b : e.a)!.jahr;
   const nach = (l: readonly Edge[]): Edge[] => [...l].sort((x, y) => zeit(x) - zeit(y));
-  const hin = nach(g.incoming(t.id)), weg = nach(g.outgoing(t.id)), neben = nach(g.parallels(t.id));
+  const hin = nach(g.incoming(t.id)),
+    weg = nach(g.outgoing(t.id)),
+    neben = nach(g.parallels(t.id));
   return (
     <section className={s.abschnitt}>
       <h2>{tx.verbindungen}</h2>

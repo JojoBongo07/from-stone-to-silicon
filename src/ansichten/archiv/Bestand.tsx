@@ -29,7 +29,10 @@ export function Bestand() {
       () => undefined,
     );
   }, []);
-  const setze = (f: Filter, m = modus): void => navigate(href('archiv', undefined, { ...filterParams(f), m: m === 'liste' ? undefined : m }), { replace: true });
+  const setze = (f: Filter, m = modus): void =>
+    navigate(href('archiv', undefined, { ...filterParams(f), m: m === 'liste' ? undefined : m }), {
+      replace: true,
+    });
   // Adresse folgt der Eingabe mit kleiner Verzögerung
   useEffect(() => {
     if (q === filter.q) return;
@@ -39,7 +42,11 @@ export function Bestand() {
   const wirksam = useDeferredValue({ ...filter, q });
   const treffer = filtere(wirksam);
   const sucht = !!wirksam.q.trim();
-  const gruppen = sucht ? null : epochen().map((e) => ({ e, l: treffer.filter((x) => x.epoche === e.id) })).filter((g) => g.l.length);
+  const gruppen = sucht
+    ? null
+    : epochen()
+        .map((e) => ({ e, l: treffer.filter((x) => x.epoche === e.id) }))
+        .filter((g) => g.l.length);
 
   return (
     <div className={cx('kreide', s.bestand)}>
@@ -51,7 +58,13 @@ export function Bestand() {
         <label className={s.suchfeld}>
           <span className="nur-vorlesen">{t.suche}</span>
           <Icon name="suche" size={18} />
-          <input className={uiStil.feld} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.suche} />
+          <input
+            className={uiStil.feld}
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={t.suche}
+          />
         </label>
         <Epochenwahl filter={filter} onFilter={setze} className={s.epochenwahl} />
         <Kategorienwahl filter={filter} onFilter={setze} className={s.kategorienwahl} />
@@ -160,7 +173,11 @@ export function Bild({ id }: { id: string }) {
   const b = bildVon(id);
   return (
     <span className={cx('flint', s.bild)}>
-      {b ? <img src={b} alt="" loading="lazy" decoding="async" width={256} height={208} /> : <KategorieIcon id={tech(id)!.kategorie} size={34} />}
+      {b ? (
+        <img src={b} alt="" loading="lazy" decoding="async" width={256} height={208} />
+      ) : (
+        <KategorieIcon id={tech(id)!.kategorie} size={34} />
+      )}
     </span>
   );
 }

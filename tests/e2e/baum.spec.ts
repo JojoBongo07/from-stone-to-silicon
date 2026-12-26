@@ -4,7 +4,10 @@ test('Eintrag wählen, Vorläufer zeigen, zum Artikel gehen', async ({ page }) =
   await gehe(page, 'baum');
   const feld = page.getByRole('combobox', { name: 'Eintrag im Baum suchen' });
   await feld.fill('smartph');
-  await page.getByRole('option', { name: /Smartphone/ }).first().click();
+  await page
+    .getByRole('option', { name: /Smartphone/ })
+    .first()
+    .click();
   await expect(page).toHaveURL(/#\/baum\/smartphone/);
   const tafel = page.getByRole('region', { name: 'Smartphone' });
   await tafel.getByRole('button', { name: /\d+ Vorläufer/ }).click();
@@ -53,7 +56,8 @@ test('Filter dämpft und meldet die Zahl der Treffer', async ({ page }) => {
 
 test('Ziehen und Mausrad bewegen den Baum', async ({ page }) => {
   await gehe(page, 'baum');
-  const c = page.locator('main canvas').first(), bild = (): Promise<string> => c.evaluate((e) => (e as HTMLCanvasElement).toDataURL().slice(-4000));
+  const c = page.locator('main canvas').first(),
+    bild = (): Promise<string> => c.evaluate((e) => (e as HTMLCanvasElement).toDataURL().slice(-4000));
   await page.waitForTimeout(500);
   const a = await bild();
   await page.mouse.move(640, 420);
@@ -70,7 +74,8 @@ test('Ziehen und Mausrad bewegen den Baum', async ({ page }) => {
 
 test('eine angeklickte Verbindung nennt beide Enden, ihre Art und die Begründung', async ({ page }) => {
   await gehe(page, 'baum');
-  const c = page.locator('main canvas').first(), dialog = page.getByRole('dialog', { name: /Nachgewiesen|Technisch|Parallel|Plausibel/i });
+  const c = page.locator('main canvas').first(),
+    dialog = page.getByRole('dialog', { name: /Nachgewiesen|Technisch|Parallel|Plausibel/i });
   await page.mouse.move(700, 430);
   for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -300);
   await page.waitForTimeout(400);

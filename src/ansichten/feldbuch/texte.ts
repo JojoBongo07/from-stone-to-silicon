@@ -10,11 +10,13 @@ export const txt = mehrsprachig({
     stand: (g: number, n: number, st: number, m: number, a: number) =>
       `${g === n ? `Alle ${n}` : `${zahl(g)} von ${n}`} Einträgen gelesen, ${st} von ${m} Stationen besucht, ${viele(a, 'eine Aufgabe', 'Aufgaben')} in der Werkstatt gelöst.`,
     mosaik: (g: number, n: number) => `Mosaik des Fortschritts: ${g} von ${n} Einträgen gelesen`,
-    mosaikHinweis: 'Jedes Korn ist ein Eintrag. Was du gelesen hast, leuchtet; ein heller Rand heißt gemerkt.',
+    mosaikHinweis:
+      'Jedes Korn ist ein Eintrag. Was du gelesen hast, leuchtet; ein heller Rand heißt gemerkt.',
     gelesen: 'gelesen',
     ungelesen: 'noch nicht gelesen',
     weiter: 'Hier geht es weiter',
-    anschluss: (l: string[]) => `Schließt an ${l.length > 1 ? `${l.slice(0, -1).join(', ')} und ${l.at(-1)}` : l[0]} an.`,
+    anschluss: (l: string[]) =>
+      `Schließt an ${l.length > 1 ? `${l.slice(0, -1).join(', ')} und ${l.at(-1)}` : l[0]} an.`,
     anfang: 'Ein guter Anfang.',
     fertig: 'Du hast jeden Eintrag gelesen.',
     gemerkt: 'Gemerkt',
@@ -34,25 +36,30 @@ export const txt = mehrsprachig({
     talNeu: 'Ein Tal beginnen',
     talAlle: 'Alle Täler',
     sicherung: 'Sichern und mitnehmen',
-    sicherungText: 'Dein Feldbuch und deine Täler liegen nur in diesem Browser. Als Datei kannst du sie aufheben oder auf ein anderes Gerät mitnehmen.',
-    fluechtig: 'Dieser Browser speichert gerade nichts dauerhaft. Sichere dein Feldbuch als Datei, bevor du das Fenster schließt.',
+    sicherungText:
+      'Dein Feldbuch und deine Täler liegen nur in diesem Browser. Als Datei kannst du sie aufheben oder auf ein anderes Gerät mitnehmen.',
+    fluechtig:
+      'Dieser Browser speichert gerade nichts dauerhaft. Sichere dein Feldbuch als Datei, bevor du das Fenster schließt.',
     sichern: 'Als Datei sichern',
     gesichert: 'Feldbuch gesichert',
     einlesen: 'Datei einlesen',
     leeren: 'Feldbuch leeren',
-    leerenFrage: 'Gelesenes, Gemerktes, Notizen und gelöste Aufgaben werden gelöscht. Deine Täler und Einstellungen bleiben.',
+    leerenFrage:
+      'Gelesenes, Gemerktes, Notizen und gelöste Aufgaben werden gelöscht. Deine Täler und Einstellungen bleiben.',
     leerenJa: 'Alles löschen',
     behalten: 'Behalten',
     geleert: 'Das Feldbuch ist leer',
     falsch: 'Diese Datei enthält kein Feldbuch.',
     talGelesen: 'Diese Datei enthält ein Tal. Du findest es jetzt unter „Das Tal“.',
     einspielen: 'Sicherung einlesen',
-    inhalt: (g: number, n: number, t: number, wann: string) => `${wann ? `Gesichert am ${wann}. ` : ''}Darin: ${viele(g, 'ein gelesener Eintrag', 'gelesene Einträge')}, ${viele(n, 'eine Notiz', 'Notizen')} und ${viele(t, 'ein Tal', 'Täler')}.`,
+    inhalt: (g: number, n: number, t: number, wann: string) =>
+      `${wann ? `Gesichert am ${wann}. ` : ''}Darin: ${viele(g, 'ein gelesener Eintrag', 'gelesene Einträge')}, ${viele(n, 'eine Notiz', 'Notizen')} und ${viele(t, 'ein Tal', 'Täler')}.`,
     vereinen: 'Mit meinem Feldbuch vereinen',
     vereinenText: 'Beim Vereinen geht nichts verloren. Ersetzen überschreibt dein jetziges Feldbuch.',
     ersetzen: 'Mein Feldbuch ersetzen',
     eingelesen: 'Die Sicherung ist eingelesen',
-    ohnePlatz: (n: number) => `${viele(n, 'Ein Tal hatte', 'Täler hatten')} keinen Platz mehr. Lösche ein altes Tal und lies die Datei noch einmal ein.`,
+    ohnePlatz: (n: number) =>
+      `${viele(n, 'Ein Tal hatte', 'Täler hatten')} keinen Platz mehr. Lösche ein altes Tal und lies die Datei noch einmal ein.`,
     einstellungen: 'Einstellungen',
   },
 });

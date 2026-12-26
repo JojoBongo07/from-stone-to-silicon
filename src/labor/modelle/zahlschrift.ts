@@ -28,7 +28,8 @@ export interface Stelle {
 }
 /** Stellen von der höchsten zur niedrigsten, ohne führende leere Stellen, mindestens `wenigstens` viele */
 export function stellen(id: SystemId, n: number, wenigstens = 1): Stelle[] {
-  const { basis } = system(id), r: Stelle[] = [];
+  const { basis } = system(id),
+    r: Stelle[] = [];
   for (let wert = 1, rest = n; rest > 0 || r.length < wenigstens; wert *= basis) {
     r.unshift({ wert, ziffer: rest % basis });
     rest = Math.floor(rest / basis);
@@ -46,7 +47,8 @@ export function zeichenFuer(id: SystemId, s: Stelle): number {
   if (id === 'quipu') return s.wert === 1 ? Math.min(1, z) : z;
   return 1;
 }
-export const zeichen = (id: SystemId, n: number): number => (n ? stellen(id, n).reduce((a, s) => a + zeichenFuer(id, s), 0) : system(id).null ? 1 : 0);
+export const zeichen = (id: SystemId, n: number): number =>
+  n ? stellen(id, n).reduce((a, s) => a + zeichenFuer(id, s), 0) : system(id).null ? 1 : 0;
 /** Zahlen, die in Keilschrift ohne Zusammenhang genauso aussehen: gleiche Zeichen, nur um ganze Stellen verschoben */
 export function kern60(n: number): number {
   let k = n;

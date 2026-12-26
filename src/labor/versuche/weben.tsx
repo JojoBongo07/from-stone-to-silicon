@@ -6,8 +6,37 @@ import { zahl } from '../../core/time.ts';
 import { klemme } from '../../core/zahlen.ts';
 import { Knopf, Schalter, Segmente } from '../../ui/index.tsx';
 import { Flaeche, type Male, type Zeiger } from '../flaeche.tsx';
-import { GRENZE, MOTIVE, abbinden, aufGroesse, aus, bindung, laengste, leer, lose, schaefte, setze, steigt, umgekehrt, wechsel, zuLang, type Bindung, type Motiv, type Muster } from '../modelle/weben.ts';
-import { Befund, Griffe, Gruppe, Messwert, Messwerte, Reihe, Steuerung, Tisch, useLabor } from '../rahmen.tsx';
+import {
+  GRENZE,
+  MOTIVE,
+  abbinden,
+  aufGroesse,
+  aus,
+  bindung,
+  laengste,
+  leer,
+  lose,
+  schaefte,
+  setze,
+  steigt,
+  umgekehrt,
+  wechsel,
+  zuLang,
+  type Bindung,
+  type Motiv,
+  type Muster,
+} from '../modelle/weben.ts';
+import {
+  Befund,
+  Griffe,
+  Gruppe,
+  Messwert,
+  Messwerte,
+  Reihe,
+  Steuerung,
+  Tisch,
+  useLabor,
+} from '../rahmen.tsx';
 import type { VersuchsText } from '../typen.ts';
 import { rahmen, stelle, zeichne, type Webstand } from './weben.bild.ts';
 
@@ -15,7 +44,8 @@ export const text: VersuchsText = {
   aufgaben: {
     leinwand: 'Webe Leinwand: Jeder Faden geht abwechselnd über und unter den nächsten.',
     koeper: 'Webe einen Köper wie bei Jeans: Jede Karte wiederholt die vorige, um einen Faden versetzt.',
-    atlas: 'Webe einen Atlas: Auf jeder Karte fehlt genau ein Loch, und die Lücken berühren sich nirgends, auch nicht über Eck.',
+    atlas:
+      'Webe einen Atlas: Auf jeder Karte fehlt genau ein Loch, und die Lücken berühren sich nirgends, auch nicht über Eck.',
     bild: 'Webe ein Bild aus sechzehn Karten, das die Zugprobe besteht.',
   },
   erklaerung: [
@@ -27,7 +57,15 @@ export const text: VersuchsText = {
   ],
   vereinfacht:
     'Sechzehn Haken statt mehrerer Hundert, und alle Garne sind gleich glatt und gleich gespannt. Dass ein Faden höchstens sieben andere überspringen darf, ist eine Faustregel. Wie viele es wirklich sein dürfen, hängt von Garn und Dichte ab.',
-  quellen: ['essinger-2004', 'jacquard-emho', 'zhao-2017', 'barber-1991', 'harlizius-2017', 'gruenbaum-1980', 'clapham-1980'],
+  quellen: [
+    'essinger-2004',
+    'jacquard-emho',
+    'zhao-2017',
+    'barber-1991',
+    'harlizius-2017',
+    'gruenbaum-1980',
+    'clapham-1980',
+  ],
 };
 
 const RAPPORT = [2, 4, 5, 8, 16];
@@ -35,10 +73,12 @@ const MOTIVNAME: Record<Motiv, string> = { vogel: 'Vogel', rosette: 'Rosette', s
 const LOB: Record<Bindung, string> = {
   leinwand: 'Das ist Leinwand. Die Fäden wechseln an jeder Kreuzung, fester lässt sich nicht weben.',
   koeper: 'Ein Köper. Die versetzten Karten ergeben schräge Grate, wie du sie von Jeans kennst.',
-  atlas: 'Ein Atlas. Die Fäden liegen lang obenauf und werfen das Licht zurück. Mit weniger als fünf Fäden geht das nicht: Irgendwo würden sich zwei Lücken berühren.',
+  atlas:
+    'Ein Atlas. Die Fäden liegen lang obenauf und werfen das Licht zurück. Mit weniger als fünf Fäden geht das nicht: Irgendwo würden sich zwei Lücken berühren.',
 };
-const START: Muster = aus(4, (x, y) => (x < 2) === y < 2);
-const ganz = (m: Muster): { z: number; n: number }[] => Array.from({ length: 80 }, (_, k) => ({ n: m.n, z: m.z[k % m.n]! }));
+const START: Muster = aus(4, (x, y) => x < 2 === y < 2);
+const ganz = (m: Muster): { z: number; n: number }[] =>
+  Array.from({ length: 80 }, (_, k) => ({ n: m.n, z: m.z[k % m.n]! }));
 
 export default function Weben() {
   const { loese } = useLabor();
@@ -50,9 +90,27 @@ export default function Weben() {
   const [wenden, setWenden] = useState(false);
   const [bereit, setBereit] = useState(true);
   const [marke, setMarke] = useState<[number, number] | null>(null);
-  const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' | null }>({ text: 'Vier Karten, die sich endlos wiederholen. Ein Loch hebt den Kettfaden, ohne Loch bleibt er unten. Tippe auf die Karten, um sie zu ändern, und webe weiter.' });
-  const w = useRef<Webstand & { rest: number; frisch: number; sichtbar: number; malt: boolean | null; letzte: string }>(null as never);
-  w.current ??= { muster: START, reihen: ganz(START), karte: 0, q: 0, hin: true, wenden: false, zug: null, marke: null, rest: 0, frisch: 80, sichtbar: 50, malt: null, letzte: '' };
+  const [befund, setBefund] = useState<{ text: string; art?: 'gut' | 'schlecht' | null }>({
+    text: 'Vier Karten, die sich endlos wiederholen. Ein Loch hebt den Kettfaden, ohne Loch bleibt er unten. Tippe auf die Karten, um sie zu ändern, und webe weiter.',
+  });
+  const w = useRef<
+    Webstand & { rest: number; frisch: number; sichtbar: number; malt: boolean | null; letzte: string }
+  >(null as never);
+  w.current ??= {
+    muster: START,
+    reihen: ganz(START),
+    karte: 0,
+    q: 0,
+    hin: true,
+    wenden: false,
+    zug: null,
+    marke: null,
+    rest: 0,
+    frisch: 80,
+    sichtbar: 50,
+    malt: null,
+    letzte: '',
+  };
 
   const aendere = useCallback((m: Muster): void => {
     const s = w.current;
@@ -65,7 +123,8 @@ export default function Weben() {
     setZieht(false);
   }, []);
   const schuss = (): void => {
-    const s = w.current, { n } = s.muster;
+    const s = w.current,
+      { n } = s.muster;
     s.reihen.unshift({ n, z: s.muster.z[n - 1 - (s.karte % n)]! });
     s.reihen.length = Math.min(s.reihen.length, 90);
     s.karte = (s.karte + 1) % (n * 16);
@@ -75,29 +134,50 @@ export default function Weben() {
   const gewebt = useCallback((): void => {
     setLaeuft(false);
     setBereit(true);
-    const { muster: m } = w.current, art = bindung(m);
-    setBefund({ text: art ? `${LOB[art].split('. ')[0]}. Zieh daran: Hält er?` : m.z.every((z) => !z) ? 'Kein einziges Loch, also hob sich kein Faden. Der Schuss liegt nur obenauf. Zieh einmal daran.' : 'Gewebt. Ob daraus ein Stoff geworden ist, zeigt die Zugprobe.' });
+    const { muster: m } = w.current,
+      art = bindung(m);
+    setBefund({
+      text: art
+        ? `${LOB[art].split('. ')[0]}. Zieh daran: Hält er?`
+        : m.z.every((z) => !z)
+          ? 'Kein einziges Loch, also hob sich kein Faden. Der Schuss liegt nur obenauf. Zieh einmal daran.'
+          : 'Gewebt. Ob daraus ein Stoff geworden ist, zeigt die Zugprobe.',
+    });
   }, []);
   const gezogen = useCallback((): void => {
     setZieht(false);
-    const { muster: m } = w.current, frei = lose(m), art = bindung(m);
+    const { muster: m } = w.current,
+      frei = lose(m),
+      art = bindung(m);
     if (frei) {
       klang('dumpf');
-      const zaehl = (z: number): number => Array.from({ length: m.n }, (_, i) => (z >> i) & 1).reduce((a, b) => a + b, 0), s = zaehl(frei.schuss), k = zaehl(frei.kette);
+      const zaehl = (z: number): number =>
+          Array.from({ length: m.n }, (_, i) => (z >> i) & 1).reduce((a, b) => a + b, 0),
+        s = zaehl(frei.schuss),
+        k = zaehl(frei.kette);
       return setBefund({
-        text: s && k ? 'Zerfallen, und zwar in zwei Lagen, die nichts miteinander verbindet. Weber nutzen das mit Absicht: So entstehen Schläuche und Säcke ohne Naht.' : `Zerfallen. ${s ? (s === m.n ? 'Kein Schussfaden ist' : `Von je ${m.n} Schussfäden ${s === 1 ? 'ist einer' : `sind ${s}`} nicht`) : k === m.n ? 'Kein Kettfaden ist' : `Von je ${m.n} Kettfäden ${k === 1 ? 'ist einer' : `sind ${k}`} nicht`} eingebunden, ${s + k === 1 ? 'er liegt' : 'sie liegen'} nur obenauf.`,
+        text:
+          s && k
+            ? 'Zerfallen, und zwar in zwei Lagen, die nichts miteinander verbindet. Weber nutzen das mit Absicht: So entstehen Schläuche und Säcke ohne Naht.'
+            : `Zerfallen. ${s ? (s === m.n ? 'Kein Schussfaden ist' : `Von je ${m.n} Schussfäden ${s === 1 ? 'ist einer' : `sind ${s}`} nicht`) : k === m.n ? 'Kein Kettfaden ist' : `Von je ${m.n} Kettfäden ${k === 1 ? 'ist einer' : `sind ${k}`} nicht`} eingebunden, ${s + k === 1 ? 'er liegt' : 'sie liegen'} nur obenauf.`,
         art: 'schlecht',
       });
     }
     const lang = zuLang(m);
     if (lang.length) {
       klang('dumpf');
-      return setBefund({ text: `Der Stoff hält zusammen, taugt aber wenig: Ein Faden überspringt ${zahl(laengste(m))} andere und lässt sich als Schlaufe herausziehen${lang.some((l) => l.vorn) ? '' : ', hier auf der Rückseite'}. ${m.n === 16 ? 'Setze Bindungspunkte, die solche Fäden unterwegs festhalten.' : ''}`, art: 'schlecht' });
+      return setBefund({
+        text: `Der Stoff hält zusammen, taugt aber wenig: Ein Faden überspringt ${zahl(laengste(m))} andere und lässt sich als Schlaufe herausziehen${lang.some((l) => l.vorn) ? '' : ', hier auf der Rückseite'}. ${m.n === 16 ? 'Setze Bindungspunkte, die solche Fäden unterwegs festhalten.' : ''}`,
+        art: 'schlecht',
+      });
     }
     klang('gelungen');
     if (art) loese(art);
     else if (m.n === 16 && schaefte(m) >= 10) loese('bild');
-    setBefund({ text: `Der Stoff hält. ${art ? LOB[art] : m.n === 16 && schaefte(m) >= 10 ? `Ein Webstuhl mit Schäften bräuchte für dieses Bild ${schaefte(m)} davon. Dir genügten sechzehn Karten.` : wechsel(m) < 0.5 ? 'Weich ist er, denn die Fäden wechseln selten die Seite.' : 'Keine der drei Grundbindungen, aber ein brauchbares Gewebe.'}`, art: 'gut' });
+    setBefund({
+      text: `Der Stoff hält. ${art ? LOB[art] : m.n === 16 && schaefte(m) >= 10 ? `Ein Webstuhl mit Schäften bräuchte für dieses Bild ${schaefte(m)} davon. Dir genügten sechzehn Karten.` : wechsel(m) < 0.5 ? 'Weich ist er, denn die Fäden wechseln selten die Seite.' : 'Keine der drei Grundbindungen, aber ein brauchbares Gewebe.'}`,
+      art: 'gut',
+    });
   }, [loese]);
 
   const weben = (): void => {
@@ -160,7 +240,8 @@ export default function Weben() {
     aendere(setze(m, x, y, an));
   };
   const tippe = (z: Zeiger, b: number, h: number): void => {
-    const s = w.current, p = stelle(rahmen(b, h, s.muster.n), z.x, z.y);
+    const s = w.current,
+      p = stelle(rahmen(b, h, s.muster.n), z.x, z.y);
     if (z.art === 'auf' || z.art === 'raus') return void (s.malt = null);
     if (!p) return;
     if (z.art === 'ab') {
@@ -170,7 +251,15 @@ export default function Weben() {
     } else if (z.art === 'zug' && s.malt !== null) loche(...p, s.malt);
   };
   const taste = (e: KeyboardEvent): void => {
-    const [x, y] = marke ?? [0, 0], n = muster.n, wege: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, v = wege[e.key];
+    const [x, y] = marke ?? [0, 0],
+      n = muster.n,
+      wege: Record<string, [number, number]> = {
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+      },
+      v = wege[e.key];
     if (v) setMarke(marke ? [klemme(x + v[0], 0, n - 1), klemme(y + v[1], 0, n - 1)] : [0, 0]);
     else if (e.key === 'Enter' || e.key === ' ') {
       if (!marke) setMarke([0, 0]);
@@ -180,11 +269,24 @@ export default function Weben() {
   };
   useEffect(() => void (marke && marke.some((v) => v >= muster.n) && setMarke(null)), [marke, muster.n]);
 
-  const lang = laengste(muster), geht = !lose(muster), ort = marke ? ` Karte ${marke[1] + 1}, Faden ${marke[0] + 1}: ${steigt(muster, ...marke) ? 'Loch' : 'kein Loch'}.` : '';
+  const lang = laengste(muster),
+    geht = !lose(muster),
+    ort = marke
+      ? ` Karte ${marke[1] + 1}, Faden ${marke[0] + 1}: ${steigt(muster, ...marke) ? 'Loch' : 'kein Loch'}.`
+      : '';
   return (
     <>
       <Tisch>
-        <Flaeche label={`Links ${muster.n} Lochkarten zu je ${muster.n} Stellen, rechts der Stoff, der daraus entsteht.${ort} Pfeiltasten wählen eine Stelle, die Eingabetaste locht sie oder verschließt sie wieder.`} male={male} laeuft={laeuft || zieht} onZeiger={tippe} ziehen cursor="pointer" tabIndex={0} onKeyDown={taste} />
+        <Flaeche
+          label={`Links ${muster.n} Lochkarten zu je ${muster.n} Stellen, rechts der Stoff, der daraus entsteht.${ort} Pfeiltasten wählen eine Stelle, die Eingabetaste locht sie oder verschließt sie wieder.`}
+          male={male}
+          laeuft={laeuft || zieht}
+          onZeiger={tippe}
+          ziehen
+          cursor="pointer"
+          tabIndex={0}
+          onKeyDown={taste}
+        />
       </Tisch>
       <Griffe>
         <Reihe>
@@ -207,7 +309,12 @@ export default function Weben() {
           onWahl={(n) => {
             klang('klick');
             aendere(aufGroesse(muster, Number(n)));
-            setBefund({ text: Number(n) === 16 ? 'Sechzehn Karten, genug für ein Bild. Zeichne selbst, oder nimm eine der Vorlagen.' : `Nach ${n} Karten und ${n} Fäden beginnt das Muster von vorn. Der weiße Rahmen zeigt, was du bestimmst.` });
+            setBefund({
+              text:
+                Number(n) === 16
+                  ? 'Sechzehn Karten, genug für ein Bild. Zeichne selbst, oder nimm eine der Vorlagen.'
+                  : `Nach ${n} Karten und ${n} Fäden beginnt das Muster von vorn. Der weiße Rahmen zeigt, was du bestimmst.`,
+            });
           }}
         />
         <Befund art={befund.art}>{befund.text}</Befund>
@@ -225,7 +332,9 @@ export default function Weben() {
               onClick={() => {
                 klang('klick');
                 aendere(abbinden(muster));
-                setBefund({ text: `Bindungspunkte gesetzt. Kein Faden überspringt jetzt mehr als ${GRENZE} andere. Das Bild bleibt erkennbar, weil die Punkte verstreut liegen.` });
+                setBefund({
+                  text: `Bindungspunkte gesetzt. Kein Faden überspringt jetzt mehr als ${GRENZE} andere. Das Bild bleibt erkennbar, weil die Punkte verstreut liegen.`,
+                });
               }}
             >
               Lange Fäden abbinden
@@ -242,7 +351,9 @@ export default function Weben() {
                   onClick={() => {
                     klang('klick');
                     aendere(MOTIVE[k]);
-                    setBefund({ text: 'So sieht die Zeichnung aus, bevor ein Weber sie gesehen hat. Webe sie und zieh daran.' });
+                    setBefund({
+                      text: 'So sieht die Zeichnung aus, bevor ein Weber sie gesehen hat. Webe sie und zieh daran.',
+                    });
                   }}
                 >
                   {MOTIVNAME[k]}
@@ -252,8 +363,17 @@ export default function Weben() {
           </Gruppe>
         )}
         <Messwerte>
-          <Messwert name="Wechsel zwischen oben und unten" wert={`${zahl(wechsel(muster) * 100, 0)} %`} einheit="der Kreuzungen" anteil={wechsel(muster)} />
-          <Messwert name="Längster freier Faden" wert={lang === Infinity ? 'ohne Ende' : lang === 1 ? 'keiner' : `über ${lang} andere`} warnung={lang > GRENZE || !geht} />
+          <Messwert
+            name="Wechsel zwischen oben und unten"
+            wert={`${zahl(wechsel(muster) * 100, 0)} %`}
+            einheit="der Kreuzungen"
+            anteil={wechsel(muster)}
+          />
+          <Messwert
+            name="Längster freier Faden"
+            wert={lang === Infinity ? 'ohne Ende' : lang === 1 ? 'keiner' : `über ${lang} andere`}
+            warnung={lang > GRENZE || !geht}
+          />
           <Messwert name="Nötige Schäfte ohne Karten" wert={zahl(schaefte(muster))} />
           <Messwert name="Mögliche Karten" wert={zahl(2 ** muster.n)} einheit={`bei ${muster.n} Stellen`} />
         </Messwerte>

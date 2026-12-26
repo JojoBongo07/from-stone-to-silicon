@@ -28,13 +28,21 @@ function hash(x: number, y: number, z: number): number {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 export function rausch(x: number, y: number, z = 0): number {
-  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+  const ix = Math.floor(x),
+    iy = Math.floor(y),
+    iz = Math.floor(z);
   const f = (t: number): number => t * t * (3 - 2 * t);
-  const u = f(x - ix), v = f(y - iy), w = f(z - iz);
+  const u = f(x - ix),
+    v = f(y - iy),
+    w = f(z - iz);
   const m = (a: number, b: number, t: number): number => a + (b - a) * t;
   return m(
     m(m(hash(ix, iy, iz), hash(ix + 1, iy, iz), u), m(hash(ix, iy + 1, iz), hash(ix + 1, iy + 1, iz), u), v),
-    m(m(hash(ix, iy, iz + 1), hash(ix + 1, iy, iz + 1), u), m(hash(ix, iy + 1, iz + 1), hash(ix + 1, iy + 1, iz + 1), u), v),
+    m(
+      m(hash(ix, iy, iz + 1), hash(ix + 1, iy, iz + 1), u),
+      m(hash(ix, iy + 1, iz + 1), hash(ix + 1, iy + 1, iz + 1), u),
+      v,
+    ),
     w,
   );
 }

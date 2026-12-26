@@ -359,7 +359,9 @@
 }
 
 /* Hochkant liegt die Tafel unten, der Baum behält die ganze Breite */
-@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-width: 63.99rem) and (orientation: portrait) {
+@media (max-width: 34.99rem),
+  (max-width: 47.99rem) and (min-height: 30.01rem),
+  (max-width: 63.99rem) and (orientation: portrait) {
   .tafel {
     top: auto;
     left: 0;
@@ -370,7 +372,9 @@
     display: none;
   }
 }
-@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
+@media (max-width: 34.99rem),
+  (max-width: 47.99rem) and (min-height: 30.01rem),
+  (max-height: 30rem) and (min-width: 35rem) {
   .leiste {
     left: var(--a2);
     right: var(--a2);

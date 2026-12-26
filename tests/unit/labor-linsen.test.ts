@@ -1,11 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { blick, farbsaum, fernrohr, lesefehler, leseunschaerfe, mikroskop, rohrlaenge, schaerfe } from '../../src/labor/modelle/linsen.ts';
+import {
+  blick,
+  farbsaum,
+  fernrohr,
+  lesefehler,
+  leseunschaerfe,
+  mikroskop,
+  rohrlaenge,
+  schaerfe,
+} from '../../src/labor/modelle/linsen.ts';
 
 const GRAD = 180 / Math.PI;
 
 describe('Linsen', () => {
   it('vergrößert im Fernrohr um das Verhältnis der Brennweiten', () => {
-    const kepler = { objektiv: 1, okular: 0.05 }, galilei = { objektiv: 0.98, okular: -0.05 };
+    const kepler = { objektiv: 1, okular: 0.05 },
+      galilei = { objektiv: 0.98, okular: -0.05 };
     const k = blick(fernrohr({ ...kepler, laenge: rohrlaenge(kepler), oeffnung: 0.015 })).gruen;
     const g = blick(fernrohr({ ...galilei, laenge: rohrlaenge(galilei), oeffnung: 0.015 })).gruen;
     expect(k.v).toBeCloseTo(-20, 6);

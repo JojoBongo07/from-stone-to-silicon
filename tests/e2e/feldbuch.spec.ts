@@ -5,7 +5,10 @@ test('Feldbuch sichern, leeren und wieder einlesen', async ({ page }) => {
   await feldbuch(page, { gelesen: { rad: 1 }, gemerkt: ['seide'], notizen: { rad: 'Achse!' } });
   await gehe(page, 'feldbuch');
   await expect(page.getByText(new RegExp(`^1 von ${ANZAHL} Einträgen gelesen`))).toBeVisible();
-  const [datei] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Als Datei sichern' }).click()]);
+  const [datei] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Als Datei sichern' }).click(),
+  ]);
   const pfad = await datei.path();
   expect(readFileSync(pfad, 'utf8')).toContain('Achse!');
   await page.getByRole('button', { name: 'Feldbuch leeren' }).click();
@@ -19,7 +22,8 @@ test('Feldbuch sichern, leeren und wieder einlesen', async ({ page }) => {
 
 test('Einstellungen wirken sofort und bleiben', async ({ page }) => {
   await gehe(page, '');
-  const px = (): Promise<number> => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  const px = (): Promise<number> =>
+    page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
   const normal = await px();
   await page.getByRole('button', { name: 'Menü' }).click();
   await page.getByRole('button', { name: 'Einstellungen' }).click();

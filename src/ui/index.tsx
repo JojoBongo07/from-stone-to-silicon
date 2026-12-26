@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  type ButtonHTMLAttributes,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { create } from 'zustand';
 import { useT } from '../i18n/index.ts';
 import type { EpochId } from '../content/vocab.ts';
@@ -27,11 +34,25 @@ interface KnopfProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   klein?: boolean;
   icon?: IconName;
 }
-export function Knopf({ art = 'neben', klein, icon, className, children, type = 'button', ...rest }: KnopfProps) {
+export function Knopf({
+  art = 'neben',
+  klein,
+  icon,
+  className,
+  children,
+  type = 'button',
+  ...rest
+}: KnopfProps) {
   return (
     <button
       type={type}
-      className={cx(s.knopf, art === 'haupt' && s.haupt, art === 'still' && s.still, klein && s.klein, className)}
+      className={cx(
+        s.knopf,
+        art === 'haupt' && s.haupt,
+        art === 'still' && s.still,
+        klein && s.klein,
+        className,
+      )}
       {...rest}
     >
       {icon && <Icon name={icon} size={klein ? 16 : 18} />}
@@ -50,12 +71,26 @@ interface VerweisProps {
   onClick?: () => void;
 }
 /** Verweis im Aussehen eines Knopfes */
-export function KnopfVerweis({ href, art = 'neben', klein, icon, className, children, onClick }: VerweisProps) {
+export function KnopfVerweis({
+  href,
+  art = 'neben',
+  klein,
+  icon,
+  className,
+  children,
+  onClick,
+}: VerweisProps) {
   return (
     <a
       href={href}
       onClick={onClick}
-      className={cx(s.knopf, art === 'haupt' && s.haupt, art === 'still' && s.still, klein && s.klein, className)}
+      className={cx(
+        s.knopf,
+        art === 'haupt' && s.haupt,
+        art === 'still' && s.still,
+        klein && s.klein,
+        className,
+      )}
     >
       {icon && <Icon name={icon} size={klein ? 16 : 18} />}
       {children}
@@ -72,7 +107,13 @@ interface SymbolProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 /** Knopf nur mit Zeichen. `label` ist Pflicht und erscheint als Kurzhinweis. */
 export function SymbolKnopf({ name, label, klein, voll, className, type = 'button', ...rest }: SymbolProps) {
   return (
-    <button type={type} className={cx(s.symbol, klein && s.symbolKlein, className)} aria-label={label} title={label} {...rest}>
+    <button
+      type={type}
+      className={cx(s.symbol, klein && s.symbolKlein, className)}
+      aria-label={label}
+      title={label}
+      {...rest}
+    >
       <Icon name={name} voll={voll} />
     </button>
   );
@@ -90,8 +131,10 @@ export function Segmente<V extends string>({ label, wert, optionen, onWahl, clas
   const ref = useRef<HTMLDivElement>(null);
   // In seitlich laufenden Leisten bleibt die Wahl im Blick
   useEffect(() => {
-    const k = ref.current, b = k?.querySelector<HTMLElement>('[aria-checked="true"]');
-    if (k && b && k.scrollWidth > k.clientWidth) k.scrollTo({ left: b.offsetLeft - k.offsetLeft - (k.clientWidth - b.offsetWidth) / 2 });
+    const k = ref.current,
+      b = k?.querySelector<HTMLElement>('[aria-checked="true"]');
+    if (k && b && k.scrollWidth > k.clientWidth)
+      k.scrollTo({ left: b.offsetLeft - k.offsetLeft - (k.clientWidth - b.offsetWidth) / 2 });
   }, [wert]);
   const move = (d: number): void => {
     const i = optionen.findIndex((o) => o.wert === wert);
@@ -131,9 +174,23 @@ export function Segmente<V extends string>({ label, wert, optionen, onWahl, clas
   );
 }
 
-export function Schalter({ an, onWechsel, children }: { an: boolean; onWechsel: (v: boolean) => void; children: ReactNode }) {
+export function Schalter({
+  an,
+  onWechsel,
+  children,
+}: {
+  an: boolean;
+  onWechsel: (v: boolean) => void;
+  children: ReactNode;
+}) {
   return (
-    <button type="button" role="switch" aria-checked={an} className={s.schalter} onClick={() => onWechsel(!an)}>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={an}
+      className={s.schalter}
+      onClick={() => onWechsel(!an)}
+    >
       <i aria-hidden="true" />
       <span>{children}</span>
     </button>
@@ -180,7 +237,12 @@ export function Regler({ label, wert, min, max, schritt = 1, text, enden, onWert
   );
 }
 
-export function Schild({ children, className, as: As = 'div', ...rest }: {
+export function Schild({
+  children,
+  className,
+  as: As = 'div',
+  ...rest
+}: {
   children: ReactNode;
   className?: string;
   as?: 'div' | 'section' | 'article' | 'aside';
@@ -245,7 +307,9 @@ const useMeldungen = create<{ liste: Meldung[] }>()(() => ({ liste: [] }));
 let naechste = 1;
 export function melde(text: string, icon: IconName = 'info', dauer = 4200): void {
   const id = naechste++;
-  useMeldungen.setState((z) => ({ liste: [...z.liste.filter((m) => m.text !== text).slice(-2), { id, text, icon }] }));
+  useMeldungen.setState((z) => ({
+    liste: [...z.liste.filter((m) => m.text !== text).slice(-2), { id, text, icon }],
+  }));
   setTimeout(() => useMeldungen.setState((z) => ({ liste: z.liste.filter((m) => m.id !== id) })), dauer);
 }
 export function Meldungen() {

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import * as D from '../../src/labor/modelle/dampfmaschine.ts';
-import { HUBRAUM, besteZuendung, umlauf, ventil, volumen } from '../../src/labor/modelle/verbrennungsmotor.ts';
+import {
+  HUBRAUM,
+  besteZuendung,
+  umlauf,
+  ventil,
+  volumen,
+} from '../../src/labor/modelle/verbrennungsmotor.ts';
 import { G, MENSCH, seilweg, wirkungsgrad, zugkraft } from '../../src/labor/modelle/flaschenzug.ts';
 
 describe('Flaschenzug', () => {
@@ -16,7 +22,8 @@ describe('Flaschenzug', () => {
     expect(zugkraft(240, 6, true)).toBeLessThan(MENSCH);
   });
   it('verliert mit jeder Rolle mehr an Reibung', () => {
-    for (let n = 2; n <= 6; n++) expect(wirkungsgrad(50, n, true)).toBeLessThan(wirkungsgrad(50, n - 1, true));
+    for (let n = 2; n <= 6; n++)
+      expect(wirkungsgrad(50, n, true)).toBeLessThan(wirkungsgrad(50, n - 1, true));
     expect(wirkungsgrad(50, 6, false)).toBeCloseTo(1, 9);
   });
 });
@@ -56,7 +63,8 @@ describe('Dampfmaschine', () => {
     }
   });
   it('spart mit Watts Kondensator mehr als die Hälfte der Kohle', () => {
-    const n = laeuft('newcomen', 80), w = laeuft('watt', 80);
+    const n = laeuft('newcomen', 80),
+      w = laeuft('watt', 80);
     expect(D.kohle(w)!).toBeLessThan(D.kohle(n)! / 2);
     // Größenordnung historischer Maschinen: unter 1 % und um 1 bis 3 %
     expect(D.wirkungsgrad(n)!).toBeGreaterThan(0.002);
@@ -72,13 +80,16 @@ describe('Verbrennungsmotor', () => {
     expect(volumen(180, 9) / volumen(0, 9)).toBeCloseTo(9, 6);
   });
   it('arbeitet am besten mit Frühzündung, und bei hoher Drehzahl früher', () => {
-    const a = besteZuendung(8, 2000), b = besteZuendung(8, 5000);
+    const a = besteZuendung(8, 2000),
+      b = besteZuendung(8, 5000);
     expect(a).toBeLessThan(-15);
     expect(a).toBeGreaterThan(-35);
     expect(b).toBeLessThan(a - 5);
   });
   it('wird mit höherer Verdichtung sparsamer', () => {
-    expect(umlauf({ eps: 11, n: 2000, zuendung: -27 }).wirkungsgrad).toBeGreaterThan(umlauf({ eps: 7, n: 2000, zuendung: -27 }).wirkungsgrad + 0.04);
+    expect(umlauf({ eps: 11, n: 2000, zuendung: -27 }).wirkungsgrad).toBeGreaterThan(
+      umlauf({ eps: 7, n: 2000, zuendung: -27 }).wirkungsgrad + 0.04,
+    );
   });
   it('klopft bei hoher Verdichtung, aber nicht mit späterer Zündung', () => {
     expect(umlauf({ eps: 8, n: 2000, zuendung: -27 }).klopft).toBeNull();

@@ -30,10 +30,20 @@ function einmal(r: THREE.WebGLRenderer, key: string, bau: () => THREE.Scene): TH
   return t;
 }
 
-function flaeche(s: THREE.Scene, farbe: THREE.ColorRepresentation, staerke: number, b: number, h: number, pos: [number, number, number]): void {
+function flaeche(
+  s: THREE.Scene,
+  farbe: THREE.ColorRepresentation,
+  staerke: number,
+  b: number,
+  h: number,
+  pos: [number, number, number],
+): void {
   const m = new THREE.Mesh(
     new THREE.PlaneGeometry(b, h),
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(farbe).multiplyScalar(staerke), side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color(farbe).multiplyScalar(staerke),
+      side: THREE.DoubleSide,
+    }),
   );
   m.position.set(...pos);
   m.lookAt(0, 0, 0);
@@ -45,7 +55,10 @@ export function studio(r: THREE.WebGLRenderer): THREE.Texture {
     const s = new THREE.Scene();
     const raum = new THREE.Mesh(
       new THREE.SphereGeometry(40, 32, 16),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color('#59616a').multiplyScalar(0.34), side: THREE.BackSide }),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color('#59616a').multiplyScalar(0.34),
+        side: THREE.BackSide,
+      }),
     );
     s.add(raum);
     const boden = new THREE.Mesh(

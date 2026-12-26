@@ -17,15 +17,52 @@ export const test = basis.extend<{ sauber: string[] }>({
 export { expect };
 
 /** Der Bestand, wie ihn `npm run content` gebaut hat; die Tests zählen nicht von Hand mit */
-const bestand = (JSON.parse(readFileSync(new URL('../../src/generated/de/core.json', import.meta.url), 'utf8')) as { tech: { id: string; epoche: string }[] }).tech;
+const bestand = (
+  JSON.parse(readFileSync(new URL('../../src/generated/de/core.json', import.meta.url), 'utf8')) as {
+    tech: { id: string; epoche: string }[];
+  }
+).tech;
 export const ANZAHL = bestand.length;
 export const anzahlIn = (epoche: string): number => bestand.filter((t) => t.epoche === epoche).length;
 
 export const ANSICHTEN = [
-  '', 'reise', 'reise/schlag', 'reise/silizium', 'baum', 'baum/dampfmaschine', 'archiv', 'archiv/rad', 'archiv?m=schubladen',
-  'werkstatt', 'werkstatt/flaschenzug', 'tal', 'karte', 'feldbuch', 'quellen', 'ueber', 'gibtsnicht',
+  '',
+  'reise',
+  'reise/schlag',
+  'reise/silizium',
+  'baum',
+  'baum/dampfmaschine',
+  'archiv',
+  'archiv/rad',
+  'archiv?m=schubladen',
+  'werkstatt',
+  'werkstatt/flaschenzug',
+  'tal',
+  'karte',
+  'feldbuch',
+  'quellen',
+  'ueber',
+  'gibtsnicht',
 ] as const;
-export const EPOCHEN = ['schlag', 'feuer', 'gefuege', 'saat', 'erz', 'eisen', 'antike', 'wege', 'druck', 'mass', 'dampf', 'strom', 'band', 'rechnen', 'orbit', 'netz', 'silizium'] as const;
+export const EPOCHEN = [
+  'schlag',
+  'feuer',
+  'gefuege',
+  'saat',
+  'erz',
+  'eisen',
+  'antike',
+  'wege',
+  'druck',
+  'mass',
+  'dampf',
+  'strom',
+  'band',
+  'rechnen',
+  'orbit',
+  'netz',
+  'silizium',
+] as const;
 
 /** Öffnet eine Ansicht und wartet, bis ihre Überschrift steht */
 export async function gehe(page: Page, ziel: string): Promise<void> {
@@ -43,7 +80,8 @@ export async function feldbuch(page: Page, daten: Record<string, unknown> = {}):
     [SCHLUESSEL, JSON.stringify({ version: 1, einstellungen: { qualitaet: 'niedrig' }, ...daten })],
   );
 }
-export const gespeichert = (page: Page, schluessel = SCHLUESSEL): Promise<Record<string, unknown>> => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as Record<string, unknown>, schluessel);
+export const gespeichert = (page: Page, schluessel = SCHLUESSEL): Promise<Record<string, unknown>> =>
+  page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as Record<string, unknown>, schluessel);
 /** Seite darf nie breiter sein als das Fenster */
 export async function keinUeberlauf(page: Page): Promise<void> {
   const zuviel = await page.evaluate(() => {
@@ -51,11 +89,19 @@ export async function keinUeberlauf(page: Page): Promise<void> {
     if (document.documentElement.scrollWidth <= b + 1) return [];
     // Was in einem beschnittenen oder rollbaren Kasten steckt, verbreitert die Seite nicht
     const beschnitten = (e: Element): boolean => {
-      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') return true;
+      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement)
+        if (getComputedStyle(p).overflowX !== 'visible') return true;
       return false;
     };
-    const schuld = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > b + 1 && !beschnitten(e));
-    return [`Seite ${document.documentElement.scrollWidth} > ${b}`, ...schuld.slice(-4).map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().right)}`)];
+    const schuld = [...document.querySelectorAll('body *')].filter(
+      (e) => e.getBoundingClientRect().right > b + 1 && !beschnitten(e),
+    );
+    return [
+      `Seite ${document.documentElement.scrollWidth} > ${b}`,
+      ...schuld
+        .slice(-4)
+        .map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().right)}`),
+    ];
   });
   expect(zuviel, 'kein seitlicher Überlauf').toEqual([]);
 }
@@ -68,21 +114,38 @@ export async function keinUeberlauf(page: Page): Promise<void> {
 export async function keinTextAbgeschnitten(page: Page, ziel: string): Promise<void> {
   const suche = (): Promise<string[]> =>
     page.evaluate(() => {
-      const raus: string[] = [], lauf = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const raus: string[] = [],
+        lauf = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n = lauf.nextNode(); n; n = lauf.nextNode()) {
-        const e = n.parentElement!, text = n.textContent!.trim();
-        if (!text || e.closest('[data-da], [data-schild], .nur-vorlesen, .sr, option, svg, script, [aria-hidden="true"]')) continue;
+        const e = n.parentElement!,
+          text = n.textContent!.trim();
+        if (
+          !text ||
+          e.closest('[data-da], [data-schild], .nur-vorlesen, .sr, option, svg, script, [aria-hidden="true"]')
+        )
+          continue;
         let k: HTMLElement | null = e;
         while (k && k !== document.body && getComputedStyle(k).overflowX === 'visible') k = k.parentElement;
-        const kasten = k && k !== document.body ? k : null, bereich = document.createRange();
+        const kasten = k && k !== document.body ? k : null,
+          bereich = document.createRange();
         bereich.selectNodeContents(n);
-        const t = bereich.getBoundingClientRect(), r = kasten?.getBoundingClientRect() ?? { left: 0, right: window.innerWidth };
+        const t = bereich.getBoundingClientRect(),
+          r = kasten?.getBoundingClientRect() ?? { left: 0, right: window.innerWidth };
         if (!t.width) continue;
         if (kasten) {
-          const stil = getComputedStyle(kasten), rollt = /auto|scroll/.test(stil.overflowX) && kasten.scrollWidth > kasten.clientWidth;
-          if (kasten.clientWidth < 3 || stil.textOverflow === 'ellipsis' || (rollt && (kasten.clientHeight < 90 || kasten.querySelector('table')))) continue;
+          const stil = getComputedStyle(kasten),
+            rollt = /auto|scroll/.test(stil.overflowX) && kasten.scrollWidth > kasten.clientWidth;
+          if (
+            kasten.clientWidth < 3 ||
+            stil.textOverflow === 'ellipsis' ||
+            (rollt && (kasten.clientHeight < 90 || kasten.querySelector('table')))
+          )
+            continue;
         }
-        if (t.right > r.right + 1.5 || t.left < r.left - 1.5) raus.push(`${e.tagName} „${text.slice(0, 40)}“ ${Math.round(t.left)}–${Math.round(t.right)} in ${Math.round(r.left)}–${Math.round(r.right)}`);
+        if (t.right > r.right + 1.5 || t.left < r.left - 1.5)
+          raus.push(
+            `${e.tagName} „${text.slice(0, 40)}“ ${Math.round(t.left)}–${Math.round(t.right)} in ${Math.round(r.left)}–${Math.round(r.right)}`,
+          );
       }
       return [...new Set(raus)].slice(0, 5);
     });

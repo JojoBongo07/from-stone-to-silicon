@@ -2,7 +2,19 @@ import { REZEPT, type Maske, type Schritt } from '../../src/labor/modelle/lithog
 import { WEG_CHIP } from '../../src/labor/modelle/rohstoffe.ts';
 import { TEILE, WERKZEUGNAMEN, offen, type TeilId } from '../../src/labor/modelle/smartphone.ts';
 import { expect, feldbuch, gehe, gespeichert, test } from './hilfe.ts';
-import { ausBild, befund, bisFertig, buehne, erwarte, geloest, knopf, regler, schalter, stelle, wahl } from './labor.ts';
+import {
+  ausBild,
+  befund,
+  bisFertig,
+  buehne,
+  erwarte,
+  geloest,
+  knopf,
+  regler,
+  schalter,
+  stelle,
+  wahl,
+} from './labor.ts';
 
 /** Spielproben: Strom, Zeichen und Rechnen */
 test.beforeEach(({ page }) => feldbuch(page));
@@ -29,8 +41,10 @@ test('Elektromotor: von Hand umpolen, Stromwender, Last', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Umpolen' })).toBeVisible();
   // Drückt den Knopf immer dann, wenn die Drehzahl zu fallen beginnt
   await page.evaluate(() => {
-    const k = [...document.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Umpolen')!, bild = document.querySelector('[data-tisch] [role=img]')!;
-    const hz = (): number => Number(/([\d,]+) Drehungen/.exec(bild.getAttribute('aria-label')!)![1]!.replace(',', '.'));
+    const k = [...document.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Umpolen')!,
+      bild = document.querySelector('[data-tisch] [role=img]')!;
+    const hz = (): number =>
+      Number(/([\d,]+) Drehungen/.exec(bild.getAttribute('aria-label')!)![1]!.replace(',', '.'));
     let gipfel = 0;
     const t = setInterval(() => {
       const v = hz();
@@ -54,9 +68,11 @@ test('Stromkreis: Reihe, nebeneinander, Schalter', async ({ page }) => {
   await gehe(page, 'werkstatt/stromkreis');
   const brett = page.locator('[data-tisch] canvas').first();
   const tippe = async (platz: string): Promise<void> => {
-    const r = (await brett.boundingBox())!, z = Math.min((r.width - 48) / 5, (r.height - 56) / 3, 150);
+    const r = (await brett.boundingBox())!,
+      z = Math.min((r.width - 48) / 5, (r.height - 56) / 3, 150);
     const [i, j, w] = platz.split(',');
-    const x = Number(i) + (w === 'w' ? 0.5 : 0), y = Number(j) + (w === 'w' ? 0 : 0.5);
+    const x = Number(i) + (w === 'w' ? 0.5 : 0),
+      y = Number(j) + (w === 'w' ? 0 : 0.5);
     await page.mouse.click(r.x + (r.width - z * 5) / 2 + x * z, r.y + (r.height - z * 3) / 2 + y * z);
   };
   const setze = async (teil: string, ...plaetze: string[]): Promise<void> => {
@@ -84,8 +100,16 @@ test('Logik: von vier Transistoren bis zum Speicher', async ({ page }) => {
   await erwarte(page, 'logik', 'transistor');
   const brett = page.locator('[data-tisch] canvas').first();
   /** Setzt Gatter mit der Tastatur auf die Felder und verdrahtet sie über die Liste in der Tafel */
-  const baue = async (aufgabe: string, id: string, gatter: [art: string, spalte: number, zeile: number, ...ein: string[]][], aus: Record<string, string>): Promise<void> => {
-    await page.getByRole('radiogroup', { name: 'Was möchtest du bauen?' }).getByRole('radio', { name: aufgabe, exact: true }).click();
+  const baue = async (
+    aufgabe: string,
+    id: string,
+    gatter: [art: string, spalte: number, zeile: number, ...ein: string[]][],
+    aus: Record<string, string>,
+  ): Promise<void> => {
+    await page
+      .getByRole('radiogroup', { name: 'Was möchtest du bauen?' })
+      .getByRole('radio', { name: aufgabe, exact: true })
+      .click();
     for (const [art, sp, ze] of gatter) {
       const vorrat = page.getByRole('radiogroup', { name: 'Neues Gatter' });
       if (await vorrat.count()) await vorrat.getByRole('radio', { name: art, exact: true }).click();
@@ -100,42 +124,121 @@ test('Logik: von vier Transistoren bis zum Speicher', async ({ page }) => {
       const zeile = page.getByRole('listitem').filter({ hasText: new RegExp(`^${art} ${k + 1}`) });
       for (const [e, q] of ein.entries()) await zeile.getByRole('combobox').nth(e).selectOption({ label: q });
     }
-    for (const [name, q] of Object.entries(aus)) await page.getByRole('listitem').filter({ hasText: new RegExp(`^${name}von`) }).getByRole('combobox').selectOption({ label: q });
+    for (const [name, q] of Object.entries(aus))
+      await page
+        .getByRole('listitem')
+        .filter({ hasText: new RegExp(`^${name}von`) })
+        .getByRole('combobox')
+        .selectOption({ label: q });
     await erwarte(page, 'logik', id);
   };
   await baue('NICHT', 'nicht', [['NAND', 1, 1, 'A', 'A']], { Ausgang: 'NAND 1' });
-  await baue('UND', 'und', [['NAND', 0, 1, 'A', 'B'], ['NICHT', 1, 1, 'NAND 1']], { Ausgang: 'NICHT 2' });
-  await baue('ODER', 'oder', [['NICHT', 0, 0, 'A'], ['NICHT', 0, 2, 'B'], ['NAND', 1, 1, 'NICHT 1', 'NICHT 2']], { Ausgang: 'NAND 3' });
-  await baue('Entweder-oder', 'xor', [['NAND', 0, 0, 'A', 'B'], ['ODER', 0, 2, 'A', 'B'], ['UND', 1, 1, 'NAND 1', 'ODER 2']], { Ausgang: 'UND 3' });
-  await baue('Addierer', 'addierer', [['UND', 1, 0, 'A', 'B'], ['XOR', 1, 2, 'A', 'B']], { Übertrag: 'UND 1', Summe: 'XOR 2' });
-  await baue('Speicher', 'speicher', [['NICHT', 0, 0, 'Setzen'], ['NICHT', 0, 2, 'Löschen'], ['NAND', 1, 0, 'NICHT 1', 'NAND 4'], ['NAND', 1, 2, 'NICHT 2', 'NAND 3']], { Ausgang: 'NAND 3' });
+  await baue(
+    'UND',
+    'und',
+    [
+      ['NAND', 0, 1, 'A', 'B'],
+      ['NICHT', 1, 1, 'NAND 1'],
+    ],
+    { Ausgang: 'NICHT 2' },
+  );
+  await baue(
+    'ODER',
+    'oder',
+    [
+      ['NICHT', 0, 0, 'A'],
+      ['NICHT', 0, 2, 'B'],
+      ['NAND', 1, 1, 'NICHT 1', 'NICHT 2'],
+    ],
+    { Ausgang: 'NAND 3' },
+  );
+  await baue(
+    'Entweder-oder',
+    'xor',
+    [
+      ['NAND', 0, 0, 'A', 'B'],
+      ['ODER', 0, 2, 'A', 'B'],
+      ['UND', 1, 1, 'NAND 1', 'ODER 2'],
+    ],
+    { Ausgang: 'UND 3' },
+  );
+  await baue(
+    'Addierer',
+    'addierer',
+    [
+      ['UND', 1, 0, 'A', 'B'],
+      ['XOR', 1, 2, 'A', 'B'],
+    ],
+    { Übertrag: 'UND 1', Summe: 'XOR 2' },
+  );
+  await baue(
+    'Speicher',
+    'speicher',
+    [
+      ['NICHT', 0, 0, 'Setzen'],
+      ['NICHT', 0, 2, 'Löschen'],
+      ['NAND', 1, 0, 'NICHT 1', 'NAND 4'],
+      ['NAND', 1, 2, 'NICHT 2', 'NAND 3'],
+    ],
+    { Ausgang: 'NAND 3' },
+  );
 });
 
 test('Prozessor: herunterzählen und malnehmen', async ({ page }) => {
   await gehe(page, 'werkstatt/prozessor');
   const zelle = async (i: number, art: string, zahl?: number): Promise<void> => {
     await page.getByRole('combobox', { name: `Zelle ${i}, Art` }).selectOption({ label: art });
-    if (zahl !== undefined) await page.getByRole('spinbutton', { name: new RegExp(`^Zelle ${i}, `) }).fill(String(zahl));
+    if (zahl !== undefined)
+      await page.getByRole('spinbutton', { name: new RegExp(`^Zelle ${i}, `) }).fill(String(zahl));
   };
   await regler(page, 'Takt', 40);
   await knopf(page, 'Laufen lassen');
   await erwarte(page, 'prozessor', 'lauf');
-  const herunter: [string, number?][] = [['LADE', 15], ['AUSGABE'], ['ZIEH AB', 14], ['WENN NULL', 5], ['SPRINGE', 1], ['HALT']];
+  const herunter: [string, number?][] = [
+    ['LADE', 15],
+    ['AUSGABE'],
+    ['ZIEH AB', 14],
+    ['WENN NULL', 5],
+    ['SPRINGE', 1],
+    ['HALT'],
+  ];
   for (const [i, [art, z]] of herunter.entries()) await zelle(i, art, z);
   await page.getByRole('spinbutton', { name: 'Zelle 14, Zahl' }).fill('1');
   await page.getByRole('spinbutton', { name: 'Zelle 15, Zahl' }).fill('5');
   await knopf(page, 'Laufen lassen');
   await erwarte(page, 'prozessor', 'zaehler');
   await wahl(page, 'Malnehmen, angefangen');
-  const weiter: [string, number?][] = [['LADE', 13], ['ZIEH AB', 12], ['SPEICHERE', 13], ['WENN NULL', 8], ['SPRINGE', 0], ['LADE', 15], ['AUSGABE'], ['HALT']];
+  const weiter: [string, number?][] = [
+    ['LADE', 13],
+    ['ZIEH AB', 12],
+    ['SPEICHERE', 13],
+    ['WENN NULL', 8],
+    ['SPRINGE', 0],
+    ['LADE', 15],
+    ['AUSGABE'],
+    ['HALT'],
+  ];
   for (const [i, [art, z]] of weiter.entries()) await zelle(i + 3, art, z);
   await knopf(page, 'Laufen lassen');
   await erwarte(page, 'prozessor', 'malnehmen', 30_000);
 });
 
-test('Lithografie: vom blanken Silizium zum schaltenden Transistor, dann zwanzig Nanometer', async ({ page }) => {
+test('Lithografie: vom blanken Silizium zum schaltenden Transistor, dann zwanzig Nanometer', async ({
+  page,
+}) => {
   await gehe(page, 'werkstatt/lithografie');
-  const NAME: Record<Schritt, string> = { oxidieren: 'Oxidieren', poly: 'Leitschicht', isolieren: 'Glasschicht', metall: 'Metall', lack: 'Lack', belichten: 'Belichten', entwickeln: 'Entwickeln', aetzen: 'Ätzen', abloesen: 'Lack ablösen', dotieren: 'Dotieren' };
+  const NAME: Record<Schritt, string> = {
+    oxidieren: 'Oxidieren',
+    poly: 'Leitschicht',
+    isolieren: 'Glasschicht',
+    metall: 'Metall',
+    lack: 'Lack',
+    belichten: 'Belichten',
+    entwickeln: 'Entwickeln',
+    aetzen: 'Ätzen',
+    abloesen: 'Lack ablösen',
+    dotieren: 'Dotieren',
+  };
   const MASKE: Record<Maske, string> = { gate: 'Gate', kontakte: 'Kontaktlöcher', leitungen: 'Leitungen' };
   const anlagen = page.getByRole('group', { name: 'Prozessschritte' });
   const fahre = async (schritte: typeof REZEPT): Promise<void> => {
@@ -153,7 +256,9 @@ test('Lithografie: vom blanken Silizium zum schaltenden Transistor, dann zwanzig
   await wahl(page, '20 nm');
   await fahre(REZEPT.filter((r) => r.zu === 'gate'));
   await expect(page.locator('p[role=status].lese')).toBeVisible();
-  expect((await gespeichert(page)).labore).not.toMatchObject({ lithografie: expect.arrayContaining(['fein']) as unknown });
+  expect((await gespeichert(page)).labore).not.toMatchObject({
+    lithografie: expect.arrayContaining(['fein']) as unknown,
+  });
   await knopf(page, 'Neue Scheibe');
   await wahl(page, '13,5 nm');
   await fahre(REZEPT.filter((r) => r.zu === 'gate'));
@@ -166,7 +271,8 @@ test('Smartphone: Teil für Teil mit dem richtigen Werkzeug', async ({ page }) =
   const fertig = new Set<TeilId>();
   const teile = page.getByRole('listitem');
   while (offen(fertig).length) {
-    const id = offen(fertig)[0]!, t = TEILE.find((x) => x.id === id)!;
+    const id = offen(fertig)[0]!,
+      t = TEILE.find((x) => x.id === id)!;
     if (id === 'gehaeuse') break;
     await wahl(page, WERKZEUGNAMEN[t.werkzeug]);
     await teile.getByRole('button', { name: t.name, exact: true }).click();
@@ -183,7 +289,10 @@ test('Smartphone: Teil für Teil mit dem richtigen Werkzeug', async ({ page }) =
 
 test('Rohstoffe: Ausfall, Goldring, Weg zum Chip', async ({ page }) => {
   await gehe(page, 'werkstatt/rohstoffe');
-  await page.getByRole('button', { name: /^China, \d+/ }).first().click();
+  await page
+    .getByRole('button', { name: /^China, \d+/ })
+    .first()
+    .click();
   await erwarte(page, 'rohstoffe', 'ausfall');
   await regler(page, 'Alte Telefone', 240);
   await erwarte(page, 'rohstoffe', 'ring');
@@ -194,7 +303,10 @@ test('Rohstoffe: Ausfall, Goldring, Weg zum Chip', async ({ page }) => {
     expect(da).not.toContain(-1);
     const i = da.findIndex((x, k) => k > 0 && x < da[k - 1]!);
     if (i < 0) break;
-    await reihe.nth(i).getByRole('button', { name: /nach oben$/ }).click();
+    await reihe
+      .nth(i)
+      .getByRole('button', { name: /nach oben$/ })
+      .click();
   }
   await erwarte(page, 'rohstoffe', 'weg');
 });
@@ -203,8 +315,10 @@ test('GPS: der Globus folgt Maus und Pfeiltasten, ein Klick schaltet einen Satel
   await gehe(page, 'werkstatt/gps');
   const globus = page.locator('[data-tisch] canvas').first();
   await expect(page.getByRole('button', { name: /^Satellit 1 / })).toBeVisible();
-  const r = (await globus.boundingBox())!, mitte = { x: r.x + r.width / 2, y: r.y + r.height / 2 };
-  const bild = (): Promise<string> => globus.evaluate((c) => (c as HTMLCanvasElement).toDataURL().slice(-4000));
+  const r = (await globus.boundingBox())!,
+    mitte = { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  const bild = (): Promise<string> =>
+    globus.evaluate((c) => (c as HTMLCanvasElement).toDataURL().slice(-4000));
   const vorher = await bild();
   await page.mouse.move(mitte.x, mitte.y);
   await page.mouse.down();
@@ -220,7 +334,8 @@ test('GPS: der Globus folgt Maus und Pfeiltasten, ein Klick schaltet einen Satel
 test('GPS: zwei Kreise, drei Kreise, Schlucht', async ({ page }) => {
   test.setTimeout(120_000);
   await gehe(page, 'werkstatt/gps');
-  const sat = (n: number): Promise<void> => page.getByRole('button', { name: new RegExp(`^Satellit ${n} `) }).click();
+  const sat = (n: number): Promise<void> =>
+    page.getByRole('button', { name: new RegExp(`^Satellit ${n} `) }).click();
   await sat(1);
   await sat(3);
   for (const v of [-1, -2, -1, 0]) await regler(page, 'Empfängeruhr', v);
@@ -234,9 +349,12 @@ test('GPS: zwei Kreise, drei Kreise, Schlucht', async ({ page }) => {
     }
   await erwarte(page, 'gps', 'finden');
   // Wie genau drei genügen, hängt davon ab, wie weit sie am Himmel auseinanderstehen: Dreiergruppen durchgehen
-  const alle = page.getByRole('button', { name: /^Satellit \d/ }), n = await alle.count();
+  const alle = page.getByRole('button', { name: /^Satellit \d/ }),
+    n = await alle.count();
   const nurDiese = async (gruppe: number[]): Promise<void> => {
-    for (let i = 0; i < n; i++) if (((await alle.nth(i).getAttribute('aria-pressed')) === 'true') !== gruppe.includes(i)) await alle.nth(i).click();
+    for (let i = 0; i < n; i++)
+      if (((await alle.nth(i).getAttribute('aria-pressed')) === 'true') !== gruppe.includes(i))
+        await alle.nth(i).click();
   };
   gruppen: for (let a = 0; a < n; a++)
     for (let b = a + 1; b < n; b++)
@@ -247,7 +365,8 @@ test('GPS: zwei Kreise, drei Kreise, Schlucht', async ({ page }) => {
       }
   await erwarte(page, 'gps', 'guete', 2000);
   await schalter(page, 'Zwischen hohen Häusern');
-  for (let i = 0; i < (await alle.count()); i++) if ((await alle.nth(i).getAttribute('aria-pressed')) !== 'true') await alle.nth(i).click();
+  for (let i = 0; i < (await alle.count()); i++)
+    if ((await alle.nth(i).getAttribute('aria-pressed')) !== 'true') await alle.nth(i).click();
   await erwarte(page, 'gps', 'schlucht');
 });
 
@@ -307,14 +426,29 @@ test('Telegraf: morsen, lesen, Relais, Atlantikkabel', async ({ page }) => {
   const feld = page.getByLabel('Was steht auf dem Streifen?');
   await expect(feld).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(9000);
-  for (const w of ['GOLD', 'POST', 'ZUG', 'EIS', 'UHR', 'RAD', 'OFEN', 'GLAS', 'STAHL', 'DRAHT', 'NEBEL', 'HAFEN']) {
+  for (const w of [
+    'GOLD',
+    'POST',
+    'ZUG',
+    'EIS',
+    'UHR',
+    'RAD',
+    'OFEN',
+    'GLAS',
+    'STAHL',
+    'DRAHT',
+    'NEBEL',
+    'HAFEN',
+  ]) {
     await feld.fill(w);
     await knopf(page, 'Prüfen');
-    if ((await geloest(page, 'telegraf')).includes('lesen') || (await befund(page)).includes('richtig')) break;
+    if ((await geloest(page, 'telegraf')).includes('lesen') || (await befund(page)).includes('richtig'))
+      break;
   }
   await erwarte(page, 'telegraf', 'lesen');
   await wahl(page, 'Durchs Meer');
-  const tempo = (w: number): Promise<void> => regler(page, 'Tempo', Math.round((200 * Math.log(w / 0.5)) / Math.log(120)) / 2);
+  const tempo = (w: number): Promise<void> =>
+    regler(page, 'Tempo', Math.round((200 * Math.log(w / 0.5)) / Math.log(120)) / 2);
   await wahl(page, 'Lichtfleck am Spiegel');
   await tempo(6);
   await bisFertig(page, 'Senden');
@@ -336,7 +470,9 @@ test('Neuron: von Hand, lernend, am Kreuz gescheitert, mit Zwischenneuronen', as
       await knopf(page, 'Vergessen');
       await knopf(page, 'Lernen');
       await page.waitForTimeout(400);
-      await expect(page.getByRole('button', { name: 'Lernen', exact: true })).toBeVisible({ timeout: 40_000 });
+      await expect(page.getByRole('button', { name: 'Lernen', exact: true })).toBeVisible({
+        timeout: 40_000,
+      });
       if ((await geloest(page, 'neuron')).includes(aufgabe)) return;
     }
     await erwarte(page, 'neuron', aufgabe);

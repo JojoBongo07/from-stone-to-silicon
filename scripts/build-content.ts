@@ -24,7 +24,9 @@ export function overlay<T>(base: T, over: unknown): T {
   if (Array.isArray(base)) {
     if (!Array.isArray(over)) return base;
     const byId = new Map(
-      over.filter((o): o is { id: string } => typeof o === 'object' && o !== null && 'id' in o).map((o) => [o.id, o]),
+      over
+        .filter((o): o is { id: string } => typeof o === 'object' && o !== null && 'id' in o)
+        .map((o) => [o.id, o]),
     );
     return base.map((b, i) => {
       const key = typeof b === 'object' && b !== null && 'id' in b ? (b as { id: string }).id : undefined;
@@ -42,7 +44,8 @@ export function overlay<T>(base: T, over: unknown): T {
 
 function localized(content: Content, lang: string): Content {
   const dir = join(CONTENT, 'sprachen', lang);
-  const read = (f: string): unknown => (existsSync(join(dir, f)) ? parse(readFileSync(join(dir, f), 'utf8')) : undefined);
+  const read = (f: string): unknown =>
+    existsSync(join(dir, f)) ? parse(readFileSync(join(dir, f), 'utf8')) : undefined;
   const techOver = existsSync(join(dir, 'tech'))
     ? readdirSync(join(dir, 'tech'))
         .filter((f) => f.endsWith('.yaml'))
@@ -62,7 +65,10 @@ function localized(content: Content, lang: string): Content {
 export function mikrotypografie(s: string): string {
   return s
     .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f')
-    .replace(/(\d) (?=(?:km|cm|mm|kg|g|t|m|W|V|nm|Grad|Meter|Kilometer|Zentimeter|Millimeter|Kilogramm|Gramm|Tonnen|Prozent|Mio\.|v\. Chr\.|n\. Chr\.)(?![a-zäöüß]))/g, '$1\u00a0')
+    .replace(
+      /(\d) (?=(?:km|cm|mm|kg|g|t|m|W|V|nm|Grad|Meter|Kilometer|Zentimeter|Millimeter|Kilogramm|Gramm|Tonnen|Prozent|Mio\.|v\. Chr\.|n\. Chr\.)(?![a-zäöüß]))/g,
+      '$1\u00a0',
+    )
     .replace(/\b(v|n)\. Chr\./g, '$1.\u00a0Chr.');
 }
 
@@ -72,7 +78,9 @@ function emit(content: Content, lang: string): void {
   const write = (name: string, data: unknown): void =>
     writeFileSync(
       join(dir, name),
-      JSON.stringify(data, (k, v: unknown) => (typeof v === 'string' && !/^(doi|url|isbn|id)$/.test(k) ? mikrotypografie(v) : v)),
+      JSON.stringify(data, (k, v: unknown) =>
+        typeof v === 'string' && !/^(doi|url|isbn|id)$/.test(k) ? mikrotypografie(v) : v,
+      ),
     );
 
   const tech: TechCore[] = content.tech
@@ -98,7 +106,13 @@ function emit(content: Content, lang: string): void {
   const kanten: Edge[] = content.tech.flatMap((t) =>
     t.links.map((l) => ({ a: l.von, b: t.id, typ: l.typ, text: l.text })),
   );
-  const core: CoreData = { sprache: lang, epochen: content.epochen, tech, kanten, vokabular: content.vokabular };
+  const core: CoreData = {
+    sprache: lang,
+    epochen: content.epochen,
+    tech,
+    kanten,
+    vokabular: content.vokabular,
+  };
   write('core.json', core);
 
   for (const e of content.epochen) {
@@ -143,15 +157,29 @@ function emit(content: Content, lang: string): void {
   // Zusatzwörter für die Suche: Orte, Stoffe, Beteiligte. Wird erst beim Öffnen der Suche geladen.
   const suche: Record<string, string> = {};
   for (const t of content.tech)
-    suche[t.id] = [...t.stationen.map((s) => s.ort), ...t.materialien, ...t.personen.map((p) => p.name), t.problem].join(' ');
+    suche[t.id] = [
+      ...t.stationen.map((s) => s.ort),
+      ...t.materialien,
+      ...t.personen.map((p) => p.name),
+      t.problem,
+    ].join(' ');
   write('suche.json', suche);
 
   const extra: ExtraData = { vergleiche: content.vergleiche, pfade: content.pfade };
   write('extra.json', extra);
   const fuer = nutzung(content);
   const pruefung = join(ROOT, 'docs/quellenpruefung.json');
-  const geprueft = existsSync(pruefung) ? (JSON.parse(readFileSync(pruefung, 'utf8')) as Record<string, { ok: boolean }>) : {};
-  write('quellen.json', content.quellen.map((q): Beleg => ({ ...q, fuer: fuer.get(q.id) ?? [], geprueft: geprueft[q.id]?.ok || undefined })));
+  const geprueft = existsSync(pruefung)
+    ? (JSON.parse(readFileSync(pruefung, 'utf8')) as Record<string, { ok: boolean }>)
+    : {};
+  write(
+    'quellen.json',
+    content.quellen.map((q): Beleg => ({
+      ...q,
+      fuer: fuer.get(q.id) ?? [],
+      geprueft: geprueft[q.id]?.ok || undefined,
+    })),
+  );
 }
 
 /** Wofür eine Quelle steht: Einträge, Vergleiche, dazu Experimente und Ereignisse, deren Texte im Code liegen */
@@ -164,10 +192,12 @@ function nutzung(content: Content): Map<string, string[]> {
   for (const t of content.tech) for (const q of t.quellen) nimm(q, t.id);
   for (const v of content.vergleiche) for (const q of v.quellen) nimm(q, `vergleich:${v.id}`);
   const imCode = (datei: string, wer: string): void => {
-    for (const [, l] of readFileSync(datei, 'utf8').matchAll(/quellen: \[([^\]]*)\]/gi)) for (const [, q] of l!.matchAll(/'([^']+)'/g)) nimm(q!, wer);
+    for (const [, l] of readFileSync(datei, 'utf8').matchAll(/quellen: \[([^\]]*)\]/gi))
+      for (const [, q] of l!.matchAll(/'([^']+)'/g)) nimm(q!, wer);
   };
   const versuche = join(ROOT, 'src/labor/versuche');
-  for (const f of readdirSync(versuche)) if (f.endsWith('.tsx')) imCode(join(versuche, f), `labor:${f.slice(0, -4)}`);
+  for (const f of readdirSync(versuche))
+    if (f.endsWith('.tsx')) imCode(join(versuche, f), `labor:${f.slice(0, -4)}`);
   for (const f of ['ereignisse', 'bedienung']) imCode(join(ROOT, `src/tal/texte/${f}.de.ts`), 'tal');
   return m;
 }
@@ -181,7 +211,8 @@ try {
   for (const l of langs) emit(localized(content, l), l);
   const used = nutzung(content);
   const fehlt = [...used].filter(([q]) => !content.quellen.some((x) => x.id === q));
-  if (fehlt.length) throw new ContentError(fehlt.map(([q, wer]) => `Quelle „${q}“ fehlt, gebraucht von ${wer.join(', ')}`));
+  if (fehlt.length)
+    throw new ContentError(fehlt.map(([q, wer]) => `Quelle „${q}“ fehlt, gebraucht von ${wer.join(', ')}`));
   const unused = content.quellen.filter((q) => !used.has(q.id)).map((q) => q.id);
   console.log(
     `Inhalte: ${content.tech.length} Technologien, ${content.tech.reduce((n, t) => n + t.links.length, 0)} Verbindungen, ` +

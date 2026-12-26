@@ -24,7 +24,16 @@ interface Props {
 
 const RUHESTELLUNG = 0.3;
 
-export function Duennschliff({ kanten, hochkant = false, skala, aktiv = null, auftakt, wellen = 1, className, griff }: Props) {
+export function Duennschliff({
+  kanten,
+  hochkant = false,
+  skala,
+  aktiv = null,
+  auftakt,
+  wellen = 1,
+  className,
+  griff,
+}: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ersatz, setErsatz] = useState(false);
   const motor = useRef<{ ziel: (z: Partial<Ziel>) => void } | null>(null);
@@ -47,7 +56,14 @@ export function Duennschliff({ kanten, hochkant = false, skala, aktiv = null, au
       hell: new Float32Array(17).fill(1),
       wellen: a.wellen,
     };
-    const ziel: Ziel = { kanten: a.kanten, phi: RUHESTELLUNG, aktiv: a.aktiv, hochkant: a.hochkant, skala: a.skala, wellen: a.wellen };
+    const ziel: Ziel = {
+      kanten: a.kanten,
+      phi: RUHESTELLUNG,
+      aktiv: a.aktiv,
+      hochkant: a.hochkant,
+      skala: a.skala,
+      wellen: a.wellen,
+    };
     let raf = 0;
     let letzte = 0;
     let breite = 0;
@@ -75,7 +91,9 @@ export function Duennschliff({ kanten, hochkant = false, skala, aktiv = null, au
       }
       ist.hochkant = ziel.hochkant;
       ist.wellen = ziel.wellen;
-      ist.skala = (ziel.skala ?? Math.max(Math.min(c.clientWidth, c.clientHeight) / 900, 0.55)) * (c.width / Math.max(1, c.clientWidth));
+      ist.skala =
+        (ziel.skala ?? Math.max(Math.min(c.clientWidth, c.clientHeight) / 900, 0.55)) *
+        (c.width / Math.max(1, c.clientWidth));
       zeichner.zeichne(ist);
       if (unruhig) raf = requestAnimationFrame(schritt);
       else letzte = 0;
@@ -125,10 +143,18 @@ export function Duennschliff({ kanten, hochkant = false, skala, aktiv = null, au
     };
   }, []);
 
-  useEffect(() => motor.current?.ziel({ kanten, hochkant, skala, aktiv, wellen }), [kanten, hochkant, skala, aktiv, wellen]);
-  useImperativeHandle(griff, () => ({ drehe: (phi) => motor.current?.ziel({ phi: RUHESTELLUNG + phi }) }), []);
+  useEffect(
+    () => motor.current?.ziel({ kanten, hochkant, skala, aktiv, wellen }),
+    [kanten, hochkant, skala, aktiv, wellen],
+  );
+  useImperativeHandle(
+    griff,
+    () => ({ drehe: (phi) => motor.current?.ziel({ phi: RUHESTELLUNG + phi }) }),
+    [],
+  );
 
-  if (ersatz) return <div className={className} style={{ background: streifen(kanten, hochkant) } as CSSProperties} />;
+  if (ersatz)
+    return <div className={className} style={{ background: streifen(kanten, hochkant) } as CSSProperties} />;
   return <canvas ref={canvas} className={className} aria-hidden="true" />;
 }
 

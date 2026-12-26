@@ -10,11 +10,17 @@ import s from './tal.module.css';
 const WERTE = ['halt', 'gesund', 'vorrat', 'wald', 'wild', 'boden', 'salz', 'luft'] as const;
 
 export function Land({ sp }: { sp: Spiel }) {
-  const t = talTexte.use(), { ui } = t, { z, a } = sp, w = WELTEN[z.welt];
+  const t = talTexte.use(),
+    { ui } = t,
+    { z, a } = sp,
+    w = WELTEN[z.welt];
   const marken = Object.keys(z.marken).filter((m) => markeAn(z, m) && t.marke[m]);
   const bekannt = w.nachbarn.filter((n) => z.nachbarn[n.id]!.entdeckt);
   const offen = w.orte.length - z.orte.length;
-  const zeig = (k: (typeof WERTE)[number]): boolean => (k !== 'salz' || z.salz > 0.02) && (k !== 'luft' || z.luft < 0.985) && (k !== 'vorrat' || vorratsraum(a.q) > 0);
+  const zeig = (k: (typeof WERTE)[number]): boolean =>
+    (k !== 'salz' || z.salz > 0.02) &&
+    (k !== 'luft' || z.luft < 0.985) &&
+    (k !== 'vorrat' || vorratsraum(a.q) > 0);
   return (
     <div className={s.blatt}>
       <section>
@@ -23,7 +29,8 @@ export function Land({ sp }: { sp: Spiel }) {
         </header>
         <dl className={s.werte}>
           {WERTE.filter(zeig).map((k) => {
-            const v = z[k], schlecht = k === 'salz' ? v > 0.35 : k === 'vorrat' ? false : v < 0.35;
+            const v = z[k],
+              schlecht = k === 'salz' ? v > 0.35 : k === 'vorrat' ? false : v < 0.35;
             return (
               <div key={k} data-schlecht={schlecht || undefined}>
                 <dt>{ui.werte[k]![0]}</dt>
@@ -58,14 +65,20 @@ export function Land({ sp }: { sp: Spiel }) {
         {bekannt.length === 0 && <p>{ui.keineNachbarn}</p>}
         <ul className={s.nachbarn}>
           {bekannt.map((n) => {
-            const x = z.nachbarn[n.id]!, tausch = a.p.partner.includes(n.id);
+            const x = z.nachbarn[n.id]!,
+              tausch = a.p.partner.includes(n.id);
             return (
               <li key={n.id}>
                 <h3>{t.nachbar[n.id]!.n}</h3>
                 <p>{t.nachbar[n.id]!.t}</p>
                 <p>{ui.haben(t.und(n.stoffe.map((st: StoffId) => t.stoff[st])))}</p>
                 <p className={s.leise}>
-                  {ui.gunst[Math.min(3, Math.floor(x.gunst * 4))]}, {x.krise > 0 ? ui.inNot(x.krise) : tausch ? ui.tauscht : `${ui.keinTausch}${a.naechster?.id === n.id ? `. ${ui.braucht(a.naechster.haende)}` : ''}`}
+                  {ui.gunst[Math.min(3, Math.floor(x.gunst * 4))]},{' '}
+                  {x.krise > 0
+                    ? ui.inNot(x.krise)
+                    : tausch
+                      ? ui.tauscht
+                      : `${ui.keinTausch}${a.naechster?.id === n.id ? `. ${ui.braucht(a.naechster.haende)}` : ''}`}
                 </p>
               </li>
             );
@@ -78,12 +91,14 @@ export function Land({ sp }: { sp: Spiel }) {
           <h2>{ui.fundorte}</h2>
         </header>
         <dl className={s.paare}>
-          {w.orte.filter((o) => z.orte.includes(o.id)).map((o) => (
-            <div key={o.id}>
-              <dt>{t.ort[o.id]!.n}</dt>
-              <dd>{o.stoffe.map((st) => t.stoff[st]).join(', ')}</dd>
-            </div>
-          ))}
+          {w.orte
+            .filter((o) => z.orte.includes(o.id))
+            .map((o) => (
+              <div key={o.id}>
+                <dt>{t.ort[o.id]!.n}</dt>
+                <dd>{o.stoffe.map((st) => t.stoff[st]).join(', ')}</dd>
+              </div>
+            ))}
         </dl>
         {offen > 0 && <p className={s.leise}>{ui.unentdeckt(offen)}</p>}
       </section>
@@ -94,7 +109,8 @@ export function Land({ sp }: { sp: Spiel }) {
 }
 
 export function Vermaechtnisse({ z }: { z: Zustand }) {
-  const t = talTexte.use(), { ui } = t;
+  const t = talTexte.use(),
+    { ui } = t;
   return (
     <section>
       <header className={s.blattkopf}>
@@ -104,12 +120,15 @@ export function Vermaechtnisse({ z }: { z: Zustand }) {
       <p className={s.leise}>{ui.vermaechtnisText}</p>
       <ul className={s.vermaechtnisse}>
         {VERMAECHTNISSE.map((v) => {
-          const da = z.vermaechtnisse.includes(v.id), x = t.vermaechtnis[v.id]!;
+          const da = z.vermaechtnisse.includes(v.id),
+            x = t.vermaechtnis[v.id]!;
           return (
             <li key={v.id} className={cx(da && s.erreicht)}>
               <h3>{x.n}</h3>
               <p>{da ? x.da : x.ziel}</p>
-              {!da && <Balken anteil={v.stand(z)} name={`${Math.round(Math.min(0.99, v.stand(z)) * 100)} %`} />}
+              {!da && (
+                <Balken anteil={v.stand(z)} name={`${Math.round(Math.min(0.99, v.stand(z)) * 100)} %`} />
+              )}
             </li>
           );
         })}

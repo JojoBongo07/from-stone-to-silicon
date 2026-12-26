@@ -1,5 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { HAEUFIG, KABEL, LEITUNG, MORSE, VERKEHRT, ankunft, buchstaben, empfang, gelesen, grenze, kommtAn, lesen, rc, sauber, spannung, strom, takteVon, taktzeit, tasten } from '../../src/labor/modelle/telegraf.ts';
+import {
+  HAEUFIG,
+  KABEL,
+  LEITUNG,
+  MORSE,
+  VERKEHRT,
+  ankunft,
+  buchstaben,
+  empfang,
+  gelesen,
+  grenze,
+  kommtAn,
+  lesen,
+  rc,
+  sauber,
+  spannung,
+  strom,
+  takteVon,
+  taktzeit,
+  tasten,
+} from '../../src/labor/modelle/telegraf.ts';
 
 describe('Zeichen', () => {
   it('Jedes Wort lässt sich zurücklesen', () => {
@@ -8,7 +28,8 @@ describe('Zeichen', () => {
     expect(buchstaben(tasten('EI E')).map((q) => q.neu)).toEqual([false, false, true]);
   });
   it('Häufige Buchstaben sind schnell, umgekehrt verteilt dauert es fast doppelt so lang', () => {
-    const schnitt = (t: Readonly<Record<string, string>>): number => Object.entries(HAEUFIG).reduce((a, [b, h]) => a + (h / 100) * takteVon(t[b]!), 0);
+    const schnitt = (t: Readonly<Record<string, string>>): number =>
+      Object.entries(HAEUFIG).reduce((a, [b, h]) => a + (h / 100) * takteVon(t[b]!), 0);
     expect(schnitt(MORSE)).toBeCloseTo(5.5, 1);
     expect(schnitt(VERKEHRT)).toBeGreaterThan(10.5);
     expect(new Set(Object.values(VERKEHRT)).size).toBe(26);
@@ -17,7 +38,8 @@ describe('Zeichen', () => {
 });
 describe('Landleitung', () => {
   it('Trocken gilt fast nur der Drahtwiderstand', () => {
-    const i = strom(20, 64, false), einfach = (1000 * 20 * LEITUNG.volt) / (64 * LEITUNG.ohm + LEITUNG.spule + 20 * LEITUNG.innen);
+    const i = strom(20, 64, false),
+      einfach = (1000 * 20 * LEITUNG.volt) / (64 * LEITUNG.ohm + LEITUNG.spule + 20 * LEITUNG.innen);
     expect(i / einfach).toBeGreaterThan(0.97);
     expect(strom(20, 64, false, 0)).toBeGreaterThan(i);
   });
@@ -37,7 +59,8 @@ describe('Seekabel', () => {
   });
   it('Das Gesetz der Quadrate: halbes Kabel, vierfaches Tempo', () => {
     for (const wer of ['relais', 'spiegel'] as const) {
-      const a = grenze(tasten('NEUES'), k, wer), b = grenze(tasten('NEUES'), k / 4, wer);
+      const a = grenze(tasten('NEUES'), k, wer),
+        b = grenze(tasten('NEUES'), k / 4, wer);
       expect(b / a).toBeGreaterThan(3.6);
       expect(b / a).toBeLessThan(4.4);
     }
@@ -54,7 +77,8 @@ describe('Seekabel', () => {
     expect(gelesen(t, taktzeit(2), k, 'relais').fehler).toBe(0);
   });
   it('Die Spannung fällt entlang des Kabels und bleibt zwischen null und eins', () => {
-    const t = tasten('TEE'), v = spannung(0.4, t, 0.24, k);
+    const t = tasten('TEE'),
+      v = spannung(0.4, t, 0.24, k);
     expect(v[0]).toBeGreaterThan(0.95);
     expect(v.at(-1)).toBeCloseTo(0, 5);
     expect(Math.min(...v)).toBeGreaterThanOrEqual(0);

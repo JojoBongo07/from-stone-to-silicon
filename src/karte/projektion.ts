@@ -49,4 +49,5 @@ export function ladeKarte(): Promise<Kartenpfade> {
 }
 
 /** Großkreisbogen zwischen zwei Orten als SVG-Pfad */
-export const bogen = (a: [number, number], b: [number, number]): string => geoPath(proj).digits(1)({ type: 'LineString', coordinates: [a, b] }) ?? '';
+export const bogen = (a: [number, number], b: [number, number]): string =>
+  geoPath(proj).digits(1)({ type: 'LineString', coordinates: [a, b] }) ?? '';

@@ -20,7 +20,9 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  transition: left 0.6s var(--bremse), width 0.6s var(--bremse);
+  transition:
+    left 0.6s var(--bremse),
+    width 0.6s var(--bremse);
 }
 .kern a {
   display: block;
@@ -84,7 +86,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem), (max-height: 30rem) and (min-width: 35rem) {
+@media (max-width: 34.99rem),
+  (max-width: 47.99rem) and (min-height: 30.01rem),
+  (max-height: 30rem) and (min-width: 35rem) {
   .leiste {
     padding: 0;
   }

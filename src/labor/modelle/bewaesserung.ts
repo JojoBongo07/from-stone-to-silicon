@@ -33,10 +33,17 @@ export interface Boden {
   schlamm: number;
   jahr: number;
 }
-export const boden = (): Boden => ({ salz: Array(FELDER).fill(1.5), grund: Array(FELDER).fill(0.1), schlamm: 0, jahr: 0 });
-export const leererPlan = (an = false): Plan => Array.from({ length: FELDER }, () => Array(MONATE.length).fill(an) as boolean[]);
+export const boden = (): Boden => ({
+  salz: Array(FELDER).fill(1.5),
+  grund: Array(FELDER).fill(0.1),
+  schlamm: 0,
+  jahr: 0,
+});
+export const leererPlan = (an = false): Plan =>
+  Array.from({ length: FELDER }, () => Array(MONATE.length).fill(an) as boolean[]);
 export const tempo = (gefaelle: number): number => 0.123 * Math.sqrt(gefaelle);
-export const LANGSAM = 0.4, SCHNELL = 0.75;
+export const LANGSAM = 0.4,
+  SCHNELL = 0.75;
 export interface Monatsbild {
   m: number;
   /** Wasser, das jedes Feld bekam, in Gaben */
@@ -56,16 +63,22 @@ export interface Jahr {
   ruht: boolean[];
   bruch: boolean;
 }
-export const salzfaktor = (z: number, k: Korn): number => Math.min(1, Math.max(0, 1 - (z - SALZ[k][0]) * SALZ[k][1]));
+export const salzfaktor = (z: number, k: Korn): number =>
+  Math.min(1, Math.max(0, 1 - (z - SALZ[k][0]) * SALZ[k][1]));
 
 export function rechneJahr(b: Boden, w: Wahl): Jahr {
   const v = tempo(w.gefaelle);
   const kraft = Math.min(1.25, v / 0.55) * (1 - b.schlamm);
-  const salz = [...b.salz], grund = [...b.grund];
-  const f = Array(FELDER).fill(30) as number[], stand = Array(FELDER).fill(1) as number[], summe = Array(FELDER).fill(0) as number[];
+  const salz = [...b.salz],
+    grund = [...b.grund];
+  const f = Array(FELDER).fill(30) as number[],
+    stand = Array(FELDER).fill(1) as number[],
+    summe = Array(FELDER).fill(0) as number[];
   const ruht = Array.from({ length: FELDER }, (_, i) => w.brache && (i + b.jahr) % 2 === 1);
   const bilder: Monatsbild[] = [];
-  let gebrochen = false, sperre = 0, voll = 0;
+  let gebrochen = false,
+    sperre = 0,
+    voll = 0;
   for (let m = 0; m < MONATE.length; m++) {
     let q = FLUSS[m]! * kraft;
     const bruch = !gebrochen && v > SCHNELL && FLUSS[m]! >= 5;
@@ -77,7 +90,8 @@ export function rechneJahr(b: Boden, w: Wahl): Jahr {
       sperre--;
       q = 0;
     }
-    const zufluss = q, gabe: number[] = [];
+    const zufluss = q,
+      gabe: number[] = [];
     for (let i = 0; i < FELDER; i++) {
       const g = w.plan[i]![m] && !ruht[i] ? Math.min(1, q) : 0;
       q -= g;
@@ -95,15 +109,28 @@ export function rechneJahr(b: Boden, w: Wahl): Jahr {
         continue;
       }
       if (m === 1) stand[i] = Math.min(1, f[i]! / 60);
-      const d = DURST[m]!, anteil = Math.min(1, f[i]! / (d * 0.85 + 18));
+      const d = DURST[m]!,
+        anteil = Math.min(1, f[i]! / (d * 0.85 + 18));
       f[i] = Math.max(0, f[i]! - d * anteil);
       summe[i] = summe[i]! + EMPFINDLICH[m]! * anteil;
       if (bruch && i === 0) stand[i] = 0;
     }
     voll += EMPFINDLICH[m]!;
-    bilder.push({ m, gabe, feuchte: [...f], wuchs: summe.map((s, i) => (ruht[i] ? 0 : (stand[i]! * salzfaktor(salz[i]!, w.korn) * s) / 7)), zufluss, rest: Math.max(0, q), bruch });
+    bilder.push({
+      m,
+      gabe,
+      feuchte: [...f],
+      wuchs: summe.map((s, i) => (ruht[i] ? 0 : (stand[i]! * salzfaktor(salz[i]!, w.korn) * s) / 7)),
+      zufluss,
+      rest: Math.max(0, q),
+      bruch,
+    });
   }
-  const ertrag = summe.map((s, i) => (ruht[i] ? 0 : stand[i]! * Math.min(1, Math.max(0, (s / voll - 0.3) / 0.62)) * salzfaktor(salz[i]!, w.korn)));
+  const ertrag = summe.map((s, i) =>
+    ruht[i]
+      ? 0
+      : stand[i]! * Math.min(1, Math.max(0, (s / voll - 0.3) / 0.62)) * salzfaktor(salz[i]!, w.korn),
+  );
   // Sommer: Sonne zieht Grundwasser und Salz nach oben, ruhende Felder trocknen tief aus
   for (let i = 0; i < FELDER; i++) {
     salz[i] = salz[i]! + grund[i]! * 0.55;
@@ -113,7 +140,8 @@ export function rechneJahr(b: Boden, w: Wahl): Jahr {
       salz[i] = salz[i]! * 0.8;
     }
   }
-  const schlamm = v < LANGSAM ? Math.min(0.85, b.schlamm + (LANGSAM - v) * 0.45) : Math.max(0, b.schlamm - 0.05);
+  const schlamm =
+    v < LANGSAM ? Math.min(0.85, b.schlamm + (LANGSAM - v) * 0.45) : Math.max(0, b.schlamm - 0.05);
   return { bilder, ertrag, ruht, bruch: gebrochen, boden: { salz, grund, schlamm, jahr: b.jahr + 1 } };
 }
 /** Ernte im Verhältnis zu dem, was sechs volle Felder tragen */

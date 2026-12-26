@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { zufall } from '../../src/core/zufall.ts';
-import { Bohrer, Feuer, MEHL, NASS, Nest, TROCKEN, VORRAT, reibung, schlag, type Brennholz } from '../../src/labor/modelle/feuer.ts';
+import {
+  Bohrer,
+  Feuer,
+  MEHL,
+  NASS,
+  Nest,
+  TROCKEN,
+  VORRAT,
+  reibung,
+  schlag,
+  type Brennholz,
+} from '../../src/labor/modelle/feuer.ts';
 
 function bohre(b: Bohrer, sekunden: number, druck: number, tempo: number): void {
   for (let t = 0; t < sekunden && !b.glut && b.kraft > 0; t += 0.05) b.schritt(0.05, druck, tempo);
@@ -43,7 +54,11 @@ describe('Reiben', () => {
     expect(b.spitze).toBeLessThan(112);
   });
   it('kommt mit hartem Holz nicht ans Ziel', () => {
-    for (const [d, t] of [[50, 1.2], [70, 1.8], [40, 1.5]] as const) {
+    for (const [d, t] of [
+      [50, 1.2],
+      [70, 1.8],
+      [40, 1.5],
+    ] as const) {
       const b = new Bohrer('hart', TROCKEN);
       bohre(b, 120, d, t);
       expect(b.glut).toBe(false);

@@ -21,8 +21,17 @@ export function Saetze({ liste, z }: { liste: Eintrag[]; z: Zustand }) {
 }
 
 const SEITE = 30;
-export function Chronik({ z, ziel, onRueckblick }: { z: Zustand; ziel: number | null; onRueckblick: () => void }) {
-  const t = talTexte.use(), { ui } = t;
+export function Chronik({
+  z,
+  ziel,
+  onRueckblick,
+}: {
+  z: Zustand;
+  ziel: number | null;
+  onRueckblick: () => void;
+}) {
+  const t = talTexte.use(),
+    { ui } = t;
   const [zeige, setZeige] = useState(SEITE);
   const ref = useRef<HTMLOListElement>(null);
   const gruppen = useMemo(() => {
@@ -48,7 +57,9 @@ export function Chronik({ z, ziel, onRueckblick }: { z: Zustand; ziel: number | 
         <header className={s.blattkopf}>
           <h2>{ui.chronik}</h2>
           {z.runde > 5 && (
-            <Knopf klein onClick={onRueckblick}>{ui.rueckblick}</Knopf>
+            <Knopf klein onClick={onRueckblick}>
+              {ui.rueckblick}
+            </Knopf>
           )}
         </header>
         <ol ref={ref} className={s.chronik}>

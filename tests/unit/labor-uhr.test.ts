@@ -1,14 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { ANKER, KRONE, PENDEL0, WAAG0, ZAEHNE, anker, gOrt, gang, klaue, pendelschlag, schwere, sekundenpendel, tag, waagbewegung, waagschlag } from '../../src/labor/modelle/uhr.ts';
+import {
+  ANKER,
+  KRONE,
+  PENDEL0,
+  WAAG0,
+  ZAEHNE,
+  anker,
+  gOrt,
+  gang,
+  klaue,
+  pendelschlag,
+  schwere,
+  sekundenpendel,
+  tag,
+  waagbewegung,
+  waagschlag,
+} from '../../src/labor/modelle/uhr.ts';
 
 const G = Math.PI / 180;
 /** Abstand vom Rand eines Vielecks, negativ innen */
 function abstand(p: [number, number][], x: number, y: number): number {
-  let innen = false, d = Infinity;
+  let innen = false,
+    d = Infinity;
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const [x1, y1] = p[i]!, [x2, y2] = p[j]!;
+    const [x1, y1] = p[i]!,
+      [x2, y2] = p[j]!;
     if (y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) innen = !innen;
-    const l = (x2 - x1) ** 2 + (y2 - y1) ** 2, t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / l));
+    const l = (x2 - x1) ** 2 + (y2 - y1) ** 2,
+      t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / l));
     d = Math.min(d, Math.hypot(x - x1 - t * (x2 - x1), y - y1 - t * (y2 - y1)));
   }
   return innen ? -d : d;
@@ -33,14 +52,17 @@ describe('Gang der Uhren', () => {
     expect((sekundenpendel(gOrt('paris')) - sekundenpendel(gOrt('cayenne'))) * 1000).toBeCloseTo(2.9, 1);
   });
   it('kümmert sich beim Pendel kaum um Gewichte, bei der Waag sehr', () => {
-    const g = gOrt('paris'), p = { ...PENDEL0, l: sekundenpendel(g) };
+    const g = gOrt('paris'),
+      p = { ...PENDEL0, l: sekundenpendel(g) };
     expect(pendelschlag({ ...p, linse: 8 }, g)).toBe(pendelschlag(p, g));
     expect(Math.abs(gang(pendelschlag({ ...p, antrieb: p.antrieb * 2 }, g), 1))).toBeLessThan(8);
     expect(gang(waagschlag({ ...WAAG0, antrieb: WAAG0.antrieb * 2 }), 1.5) / 3600).toBeCloseTo(9.94, 1);
     expect(waagschlag({ ...WAAG0, arm: 0.25 })).toBeGreaterThan(waagschlag(WAAG0));
   });
   it('streut an einem Tag bei der Waag um Minuten, beim Pendel um Sekunden', () => {
-    const g = gOrt('paris'), t = Array.from({ length: 200 }, (_, s) => tag({ ...PENDEL0, l: sekundenpendel(g) }, WAAG0, g, s + 1)), mittel = (l: number[]): number => l.reduce((a, b) => a + Math.abs(b), 0) / l.length;
+    const g = gOrt('paris'),
+      t = Array.from({ length: 200 }, (_, s) => tag({ ...PENDEL0, l: sekundenpendel(g) }, WAAG0, g, s + 1)),
+      mittel = (l: number[]): number => l.reduce((a, b) => a + Math.abs(b), 0) / l.length;
     expect(mittel(t.map((x) => x.waag)) / 60).toBeGreaterThan(5);
     expect(mittel(t.map((x) => x.waag)) / 60).toBeLessThan(15);
     expect(Math.max(...t.map((x) => Math.abs(x.pendel)))).toBeLessThan(6);
@@ -55,7 +77,11 @@ describe('Ankerhemmung', () => {
       for (let i = 0; i < 800; i++) {
         const { phi, psi } = anker(i / 400, weit);
         for (let z = 0; z < ZAEHNE; z++) {
-          const w = (135 - psi + z * 12) * G, x = Math.cos(w), y = Math.sin(w) - ANKER, c = Math.cos(-phi * G), s = Math.sin(-phi * G);
+          const w = (135 - psi + z * 12) * G,
+            x = Math.cos(w),
+            y = Math.sin(w) - ANKER,
+            c = Math.cos(-phi * G),
+            s = Math.sin(-phi * G);
           for (const q of k) {
             const d = abstand(q, x * c - y * s, x * s + y * c);
             expect(d).toBeGreaterThan(-0.0006);
@@ -70,7 +96,8 @@ describe('Ankerhemmung', () => {
   });
   it('bewegt sich ohne Sprung', () => {
     for (let i = 1; i < 4000; i++) {
-      const a = anker(i / 1000, 2), b = anker((i - 1) / 1000, 2);
+      const a = anker(i / 1000, 2),
+        b = anker((i - 1) / 1000, 2);
       expect(a.psi - b.psi).toBeGreaterThanOrEqual(-1e-9);
       expect(a.psi - b.psi).toBeLessThan(0.12);
       expect(Math.abs(a.phi - b.phi)).toBeLessThan(0.01);
@@ -82,9 +109,11 @@ describe('Spindelhemmung', () => {
   it('stößt das Kronrad erst zurück und lässt dann einen halben Zahn durch', () => {
     const halb = 180 / KRONE.zaehne;
     expect(waagbewegung(1).psi - waagbewegung(0).psi).toBeCloseTo(halb, 6);
-    let zurueck = false, weitester = 0;
+    let zurueck = false,
+      weitester = 0;
     for (let i = 1; i < 3000; i++) {
-      const a = waagbewegung(i / 1000), b = waagbewegung((i - 1) / 1000);
+      const a = waagbewegung(i / 1000),
+        b = waagbewegung((i - 1) / 1000);
       if (a.psi < b.psi - 1e-6) zurueck = true;
       expect(Math.abs(a.psi - b.psi)).toBeLessThan(0.4);
       expect(Math.abs(a.chi - b.chi)).toBeLessThan(0.3);

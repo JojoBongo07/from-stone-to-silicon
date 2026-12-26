@@ -20,7 +20,9 @@ export function tex(g: Geo, achse: 'x' | 'y' | 'z' = 'y', w = 0): Geo {
   const p = g.getAttribute('position');
   const a = new Float32Array(p.count * 4);
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const x = p.getX(i),
+      y = p.getY(i),
+      z = p.getZ(i);
     const [u, v, t] = achse === 'y' ? [x, y, z] : achse === 'x' ? [y, x, z] : [x, z, y];
     a.set([u, v, t, w], i * 4);
   }
@@ -39,21 +41,34 @@ function bau(pos: number[], nor: number[], texd: number[], idx: number[]): Geo {
 }
 
 /** Quader mit gebrochenen Kanten */
-export function kasten(b: number, h: number, t: number, fase = Math.min(b, h, t) * 0.08, achse: 'x' | 'y' | 'z' = laengste(b, h, t)): Geo {
+export function kasten(
+  b: number,
+  h: number,
+  t: number,
+  fase = Math.min(b, h, t) * 0.08,
+  achse: 'x' | 'y' | 'z' = laengste(b, h, t),
+): Geo {
   const f = Math.min(fase, Math.min(b, h, t) * 0.49);
   return tex(f > 0 ? new RoundedBoxGeometry(b, h, t, 2, f) : new THREE.BoxGeometry(b, h, t), achse);
 }
 /** Einfacher Quader für große Mengen */
-export const quader = (b: number, h: number, t: number, achse: 'x' | 'y' | 'z' = laengste(b, h, t)): Geo => tex(new THREE.BoxGeometry(b, h, t), achse);
-const laengste = (b: number, h: number, t: number): 'x' | 'y' | 'z' => (b >= h && b >= t ? 'x' : h >= t ? 'y' : 'z');
+export const quader = (b: number, h: number, t: number, achse: 'x' | 'y' | 'z' = laengste(b, h, t)): Geo =>
+  tex(new THREE.BoxGeometry(b, h, t), achse);
+const laengste = (b: number, h: number, t: number): 'x' | 'y' | 'z' =>
+  b >= h && b >= t ? 'x' : h >= t ? 'y' : 'z';
 
 /** Drehkörper aus Profilpunkten [Radius, Höhe], von unten nach oben (außen). Scharfe Knicke bleiben scharf. */
-export function dreh(profil: P2[], seg = 56, opt: { knick?: number; von?: number; bis?: number; w?: (i: number) => number } = {}): Geo {
+export function dreh(
+  profil: P2[],
+  seg = 56,
+  opt: { knick?: number; von?: number; bis?: number; w?: (i: number) => number } = {},
+): Geo {
   const { knick = 0.62, von = 0, bis = Math.PI * 2 } = opt;
   const n = profil.length;
   const segN: P2[] = [];
   for (let i = 0; i < n - 1; i++) {
-    const dr = profil[i + 1]![0] - profil[i]![0], dy = profil[i + 1]![1] - profil[i]![1];
+    const dr = profil[i + 1]![0] - profil[i]![0],
+      dy = profil[i + 1]![1] - profil[i]![1];
     const l = Math.hypot(dr, dy) || 1;
     segN.push([dy / l, -dr / l]);
   }
@@ -67,24 +82,32 @@ export function dreh(profil: P2[], seg = 56, opt: { knick?: number; von?: number
       if (nachbar) {
         const w = Math.acos(Math.min(1, Math.max(-1, hier[0] * nachbar[0] + hier[1] * nachbar[1])));
         if (w < knick) {
-          const x = hier[0] + nachbar[0], y = hier[1] + nachbar[1], l = Math.hypot(x, y) || 1;
+          const x = hier[0] + nachbar[0],
+            y = hier[1] + nachbar[1],
+            l = Math.hypot(x, y) || 1;
           nn = [x / l, y / l];
         }
       }
       reihen.push({ r: Math.max(0, profil[k]![0]), y: profil[k]![1], n: nn, seg: i, w: opt.w?.(k) ?? 0 });
     }
   }
-  const pos: number[] = [], nor: number[] = [], td: number[] = [], idx: number[] = [];
+  const pos: number[] = [],
+    nor: number[] = [],
+    td: number[] = [],
+    idx: number[] = [];
   for (const q of reihen)
     for (let j = 0; j <= seg; j++) {
-      const a = von + ((bis - von) * j) / seg, c = Math.cos(a), s = Math.sin(a);
+      const a = von + ((bis - von) * j) / seg,
+        c = Math.cos(a),
+        s = Math.sin(a);
       pos.push(q.r * c, q.y, q.r * s);
       nor.push(q.n[0] * c, q.n[1], q.n[0] * s);
       td.push(q.r * c, q.y, q.r * s, q.w);
     }
   for (let i = 0; i < reihen.length; i += 2)
     for (let j = 0; j < seg; j++) {
-      const a = i * (seg + 1) + j, b = a + seg + 1;
+      const a = i * (seg + 1) + j,
+        b = a + seg + 1;
       if (reihen[i]!.r > 1e-6) idx.push(a, b, a + 1);
       if (reihen[i + 1]!.r > 1e-6) idx.push(a + 1, b, b + 1);
     }
@@ -92,7 +115,13 @@ export function dreh(profil: P2[], seg = 56, opt: { knick?: number; von?: number
 }
 
 /** Zylinder oder Kegelstumpf mit Deckeln und kleiner Fase, Mitte im Ursprung */
-export function zyl(r1: number, r2: number, h: number, seg = 40, fase = Math.min(r1 || r2, r2 || r1, h) * 0.06): Geo {
+export function zyl(
+  r1: number,
+  r2: number,
+  h: number,
+  seg = 40,
+  fase = Math.min(r1 || r2, r2 || r1, h) * 0.06,
+): Geo {
   const f = Math.min(fase, h * 0.45);
   const p: P2[] = [[0, -h / 2]];
   if (r1 > f) p.push([r1 - f, -h / 2]);
@@ -106,7 +135,17 @@ export function zyl(r1: number, r2: number, h: number, seg = 40, fase = Math.min
 export function huelse(ra: number, ri: number, h: number, seg = 48): Geo {
   const f = Math.min((ra - ri) * 0.2, h * 0.2);
   return dreh(
-    [[ri, -h / 2 + f], [ri + f, -h / 2], [ra - f, -h / 2], [ra, -h / 2 + f], [ra, h / 2 - f], [ra - f, h / 2], [ri + f, h / 2], [ri, h / 2 - f], [ri, -h / 2 + f]],
+    [
+      [ri, -h / 2 + f],
+      [ri + f, -h / 2],
+      [ra - f, -h / 2],
+      [ra, -h / 2 + f],
+      [ra, h / 2 - f],
+      [ra - f, h / 2],
+      [ri + f, h / 2],
+      [ri, h / 2 - f],
+      [ri, -h / 2 + f],
+    ],
     seg,
     { knick: 0.9 },
   );
@@ -121,12 +160,26 @@ export function gefaess(aussen: P2[], wand: number, seg = 64): Geo {
     .reverse();
   const oben = glatt[glatt.length - 1]!;
   const unten = innen[innen.length - 1]!;
-  return dreh([[0, glatt[0]![1]], ...glatt, [oben[0] - wand * 0.5, oben[1] + wand * 0.35], ...innen, [0, unten[1] - wand * 0.1]], seg, { knick: 1.1 });
+  return dreh(
+    [
+      [0, glatt[0]![1]],
+      ...glatt,
+      [oben[0] - wand * 0.5, oben[1] + wand * 0.35],
+      ...innen,
+      [0, unten[1] - wand * 0.1],
+    ],
+    seg,
+    { knick: 1.1 },
+  );
 }
 
 /** Weiche Kurve durch 2D-Punkte */
 export function kurve(punkte: P2[], n = 32): P2[] {
-  const c = new THREE.CatmullRomCurve3(punkte.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal');
+  const c = new THREE.CatmullRomCurve3(
+    punkte.map(([x, y]) => new THREE.Vector3(x, y, 0)),
+    false,
+    'centripetal',
+  );
   return c.getPoints(n).map((v): P2 => [Math.max(0, v.x), v.y]);
 }
 
@@ -155,7 +208,8 @@ function normalenNeu(g: Geo): Geo {
   return g;
 }
 
-export const ring = (R: number, r: number, seg = 64, seg2 = 16, bogen = Math.PI * 2): Geo => tex(new THREE.TorusGeometry(R, r, seg2, seg, bogen));
+export const ring = (R: number, r: number, seg = 64, seg2 = 16, bogen = Math.PI * 2): Geo =>
+  tex(new THREE.TorusGeometry(R, r, seg2, seg, bogen));
 
 type Radius = number | ((t: number) => number);
 interface RohrOpt {
@@ -168,7 +222,12 @@ interface RohrOpt {
 }
 
 export function weg(punkte: V3[], zu = false, spannung = 0.5): THREE.CatmullRomCurve3 {
-  return new THREE.CatmullRomCurve3(punkte.map((p) => new THREE.Vector3(...p)), zu, 'catmullrom', spannung);
+  return new THREE.CatmullRomCurve3(
+    punkte.map((p) => new THREE.Vector3(...p)),
+    zu,
+    'catmullrom',
+    spannung,
+  );
 }
 
 /** Schlauch entlang einer Kurve, Radius konstant oder als Funktion von 0…1, mit runden Enden */
@@ -179,33 +238,67 @@ export function rohr(punkte: V3[] | THREE.Curve<THREE.Vector3>, radius: Radius, 
   const fr = k.computeFrenetFrames(n, zu);
   const len = k.getLength();
   const R = typeof radius === 'number' ? (): number => radius : radius;
-  const pos: number[] = [], nor: number[] = [], td: number[] = [], idx: number[] = [];
-  const v = new THREE.Vector3(), q = new THREE.Vector3();
+  const pos: number[] = [],
+    nor: number[] = [],
+    td: number[] = [],
+    idx: number[] = [];
+  const v = new THREE.Vector3(),
+    q = new THREE.Vector3();
   const reihe = (t: number, i: number, r: number, vor: number, kipp: number): void => {
     k.getPointAt(Math.min(1, Math.max(0, t)), v);
-    const T = fr.tangents[i]!, N = fr.normals[i]!, B = fr.binormals[i]!;
+    const T = fr.tangents[i]!,
+      N = fr.normals[i]!,
+      B = fr.binormals[i]!;
     for (let j = 0; j <= seg; j++) {
-      const a = (j / seg) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a) * flach;
-      pos.push(v.x + r * (c * N.x + s * B.x) + T.x * vor, v.y + r * (c * N.y + s * B.y) + T.y * vor, v.z + r * (c * N.z + s * B.z) + T.z * vor);
-      q.set(0, 0, 0).addScaledVector(N, c * flach).addScaledVector(B, s / Math.max(flach, 0.01) || 0).normalize().multiplyScalar(Math.cos(kipp)).addScaledVector(T, Math.sin(kipp)).normalize();
+      const a = (j / seg) * Math.PI * 2,
+        c = Math.cos(a),
+        s = Math.sin(a) * flach;
+      pos.push(
+        v.x + r * (c * N.x + s * B.x) + T.x * vor,
+        v.y + r * (c * N.y + s * B.y) + T.y * vor,
+        v.z + r * (c * N.z + s * B.z) + T.z * vor,
+      );
+      q.set(0, 0, 0)
+        .addScaledVector(N, c * flach)
+        .addScaledVector(B, s / Math.max(flach, 0.01) || 0)
+        .normalize()
+        .multiplyScalar(Math.cos(kipp))
+        .addScaledVector(T, Math.sin(kipp))
+        .normalize();
       nor.push(q.x, q.y, q.z);
       td.push(r * c, t * len + vor, r * s, 0);
     }
   };
   let m = 0;
-  if (!zu) for (const f of [0.02, 0.6]) { reihe(0, 0, R(0) * Math.sin(f * 1.57), -R(0) * Math.cos(f * 1.57) * 0.55, -1.4 + f); m++; }
-  for (let i = 0; i <= n; i++) { reihe(i / n, i, R(i / n), 0, 0); m++; }
-  if (!zu) for (const f of [0.6, 0.02]) { reihe(1, n, R(1) * Math.sin(f * 1.57), R(1) * Math.cos(f * 1.57) * 0.55, 1.4 - f); m++; }
+  if (!zu)
+    for (const f of [0.02, 0.6]) {
+      reihe(0, 0, R(0) * Math.sin(f * 1.57), -R(0) * Math.cos(f * 1.57) * 0.55, -1.4 + f);
+      m++;
+    }
+  for (let i = 0; i <= n; i++) {
+    reihe(i / n, i, R(i / n), 0, 0);
+    m++;
+  }
+  if (!zu)
+    for (const f of [0.6, 0.02]) {
+      reihe(1, n, R(1) * Math.sin(f * 1.57), R(1) * Math.cos(f * 1.57) * 0.55, 1.4 - f);
+      m++;
+    }
   for (let i = 0; i < m - 1; i++)
     for (let j = 0; j < seg; j++) {
-      const a = i * (seg + 1) + j, b = a + seg + 1;
+      const a = i * (seg + 1) + j,
+        b = a + seg + 1;
       idx.push(a, a + 1, b, a + 1, b + 1, b);
     }
   return bau(pos, nor, td, idx);
 }
 
 /** Gedrehtes Seil aus mehreren Litzen */
-export function strang(punkte: V3[] | THREE.Curve<THREE.Vector3>, r: number, opt: { litzen?: number; gang?: number; zu?: boolean; spannung?: number; seg?: number } = {}): Geo {
+export function strang(
+  punkte: V3[] | THREE.Curve<THREE.Vector3>,
+  r: number,
+  opt: { litzen?: number; gang?: number; zu?: boolean; spannung?: number; seg?: number } = {},
+): Geo {
   const { litzen = 3, gang = r * 7, zu = false, spannung = 0.5, seg = 7 } = opt;
   const k = Array.isArray(punkte) ? weg(punkte, zu, spannung) : punkte;
   const len = k.getLength();
@@ -218,7 +311,12 @@ export function strang(punkte: V3[] | THREE.Curve<THREE.Vector3>, r: number, opt
     for (let i = 0; i <= n; i++) {
       k.getPointAt(i / n, v);
       const a = (l / litzen) * Math.PI * 2 + ((i / n) * len * Math.PI * 2) / gang;
-      pkt.push(v.clone().addScaledVector(fr.normals[i]!, Math.cos(a) * r * 0.52).addScaledVector(fr.binormals[i]!, Math.sin(a) * r * 0.52));
+      pkt.push(
+        v
+          .clone()
+          .addScaledVector(fr.normals[i]!, Math.cos(a) * r * 0.52)
+          .addScaledVector(fr.binormals[i]!, Math.sin(a) * r * 0.52),
+      );
     }
     teile.push(rohr(new Polylinie(pkt), r * 0.56, { seg, stuecke: n }));
   }
@@ -232,7 +330,8 @@ class Polylinie extends THREE.Curve<THREE.Vector3> {
     this.p = p;
   }
   override getPoint(t: number, ziel = new THREE.Vector3()): THREE.Vector3 {
-    const x = Math.min(0.999999, Math.max(0, t)) * (this.p.length - 1), i = Math.floor(x);
+    const x = Math.min(0.999999, Math.max(0, t)) * (this.p.length - 1),
+      i = Math.floor(x);
     return ziel.copy(this.p[i]!).lerp(this.p[i + 1]!, x - i);
   }
   override getPointAt(t: number, z?: THREE.Vector3): THREE.Vector3 {
@@ -244,9 +343,14 @@ class Polylinie extends THREE.Curve<THREE.Vector3> {
 }
 
 /** Flächige Form mit Tiefe, mittig in z. Rundungen werden geglättet, Kanten gefast. */
-export function extr(form: P2[] | THREE.Shape, tiefe: number, opt: { fase?: number; loecher?: P2[][]; rund?: number; achse?: 'x' | 'y' | 'z' } = {}): Geo {
+export function extr(
+  form: P2[] | THREE.Shape,
+  tiefe: number,
+  opt: { fase?: number; loecher?: P2[][]; rund?: number; achse?: 'x' | 'y' | 'z' } = {},
+): Geo {
   const { fase = 0, loecher = [], rund = 24 } = opt;
-  const s = form instanceof THREE.Shape ? form : new THREE.Shape(form.map(([x, y]) => new THREE.Vector2(x, y)));
+  const s =
+    form instanceof THREE.Shape ? form : new THREE.Shape(form.map(([x, y]) => new THREE.Vector2(x, y)));
   for (const l of loecher) s.holes.push(new THREE.Path(l.map(([x, y]) => new THREE.Vector2(x, y))));
   const g = new THREE.ExtrudeGeometry(s, {
     depth: Math.max(1e-4, tiefe - 2 * fase),
@@ -264,14 +368,27 @@ export function extr(form: P2[] | THREE.Shape, tiefe: number, opt: { fase?: numb
 }
 
 export function kreis(r: number, n = 48, x = 0, y = 0): P2[] {
-  return Array.from({ length: n }, (_, i): P2 => [x + r * Math.cos((i / n) * Math.PI * 2), y + r * Math.sin((i / n) * Math.PI * 2)]);
+  return Array.from({ length: n }, (_, i): P2 => [
+    x + r * Math.cos((i / n) * Math.PI * 2),
+    y + r * Math.sin((i / n) * Math.PI * 2),
+  ]);
 }
-export const rechteck = (b: number, h: number, x = 0, y = 0): P2[] => [[x - b / 2, y - h / 2], [x + b / 2, y - h / 2], [x + b / 2, y + h / 2], [x - b / 2, y + h / 2]];
+export const rechteck = (b: number, h: number, x = 0, y = 0): P2[] => [
+  [x - b / 2, y - h / 2],
+  [x + b / 2, y - h / 2],
+  [x + b / 2, y + h / 2],
+  [x - b / 2, y + h / 2],
+];
 
 /** Rechteck mit runden Ecken */
 export function rundeck(b: number, h: number, r: number, x = 0, y = 0, n = 7): P2[] {
   const p: P2[] = [];
-  for (const [sx, sy, w] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]] as V3[])
+  for (const [sx, sy, w] of [
+    [1, 1, 0],
+    [-1, 1, 90],
+    [-1, -1, 180],
+    [1, -1, 270],
+  ] as V3[])
     for (let i = 0; i <= n; i++) {
       const a = (w + (i / n) * 90) * GRAD;
       p.push([x + sx * (b / 2 - r) + r * Math.cos(a), y + sy * (h / 2 - r) + r * Math.sin(a)]);
@@ -285,18 +402,31 @@ export function zahnrad(z: number, r: number, tiefe: number, spitz = 0.2): P2[] 
   const u = (Math.PI * 2) / z;
   const f = 0.25 * (1 - spitz);
   for (let i = 0; i < z; i++)
-    for (const [a, rr] of [[-0.5 + f * 0.6, r - tiefe], [-f * 0.8, r], [f * 0.8, r], [0.5 - f * 0.6, r - tiefe]] as P2[])
+    for (const [a, rr] of [
+      [-0.5 + f * 0.6, r - tiefe],
+      [-f * 0.8, r],
+      [f * 0.8, r],
+      [0.5 - f * 0.6, r - tiefe],
+    ] as P2[])
       p.push([rr * Math.cos((i + a) * u), rr * Math.sin((i + a) * u)]);
   return p;
 }
 
 /** Fläche aus einer Funktion (u, v ∈ 0…1) → Ort; für Segel, Tuch, Papier, Gelände */
-export function tuch(b: number, h: number, f: (u: number, v: number) => V3, nu = 24, nv = 24, w?: (u: number, v: number) => number): Geo {
+export function tuch(
+  b: number,
+  h: number,
+  f: (u: number, v: number) => V3,
+  nu = 24,
+  nv = 24,
+  w?: (u: number, v: number) => number,
+): Geo {
   const g = new THREE.PlaneGeometry(1, 1, nu, nv);
   const p = g.getAttribute('position');
   const td = new Float32Array(p.count * 4);
   for (let i = 0; i < p.count; i++) {
-    const u = p.getX(i) + 0.5, v = p.getY(i) + 0.5;
+    const u = p.getX(i) + 0.5,
+      v = p.getY(i) + 0.5;
     p.setXYZ(i, ...f(u, v));
     td.set([u * b, v * h, 0, w?.(u, v) ?? 0], i * 4);
   }
@@ -308,10 +438,14 @@ export function tuch(b: number, h: number, f: (u: number, v: number) => V3, nu =
 
 /** Natürliche Unregelmäßigkeit entlang der Normalen */
 export function unruhe(g: Geo, staerke: number, dichte = 3, seed = 1): Geo {
-  const p = g.getAttribute('position'), n = g.getAttribute('normal');
+  const p = g.getAttribute('position'),
+    n = g.getAttribute('normal');
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    const d = (rausch(x * dichte + seed * 7.3, y * dichte + seed, z * dichte - seed * 3.1) - 0.5) * 2 * staerke;
+    const x = p.getX(i),
+      y = p.getY(i),
+      z = p.getZ(i);
+    const d =
+      (rausch(x * dichte + seed * 7.3, y * dichte + seed, z * dichte - seed * 3.1) - 0.5) * 2 * staerke;
     p.setXYZ(i, x + n.getX(i) * d, y + n.getY(i) * d, z + n.getZ(i) * d);
   }
   return normalenNeu(g);
@@ -331,7 +465,8 @@ export function verforme(g: Geo, f: (v: THREE.Vector3) => void): Geo {
 
 /** Fester Zusatzwert w (Ruß, Bewuchs, Glut) */
 export function zusatz(g: Geo, w: number | ((x: number, y: number, z: number) => number)): Geo {
-  const a = g.getAttribute('aTex'), p = g.getAttribute('position');
+  const a = g.getAttribute('aTex'),
+    p = g.getAttribute('position');
   for (let i = 0; i < a.count; i++) a.setW(i, typeof w === 'number' ? w : w(p.getX(i), p.getY(i), p.getZ(i)));
   return g;
 }
@@ -357,17 +492,23 @@ const matrix = (pos: V3, rot: V3, mass: number | V3): THREE.Matrix4 =>
   );
 
 export function verbinde(teile: Geo[]): Geo {
-  let nv = 0, ni = 0;
+  let nv = 0,
+    ni = 0;
   for (const g of teile) {
     nv += g.getAttribute('position').count;
     ni += g.index ? g.index.count : g.getAttribute('position').count;
   }
-  const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), td = new Float32Array(nv * 4);
+  const pos = new Float32Array(nv * 3),
+    nor = new Float32Array(nv * 3),
+    td = new Float32Array(nv * 4);
   const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
-  let v = 0, k = 0;
+  let v = 0,
+    k = 0;
   for (const g of teile) {
     if (!g.getAttribute('aTex')) tex(g);
-    const p = g.getAttribute('position'), n = g.getAttribute('normal'), t = g.getAttribute('aTex');
+    const p = g.getAttribute('position'),
+      n = g.getAttribute('normal'),
+      t = g.getAttribute('aTex');
     pos.set(p.array as Float32Array, v * 3);
     nor.set(n.array as Float32Array, v * 3);
     td.set(t.array as Float32Array, v * 4);
@@ -400,7 +541,9 @@ export class Bau {
     // Jedes Teil sitzt an einer anderen Stelle des Werkstoffs
     const a = g.getAttribute('aTex');
     const z = ++this.zaehler;
-    const dx = Math.sin(z * 12.9) * 3, dy = Math.sin(z * 78.2) * 5, dz = Math.sin(z * 37.7) * 3;
+    const dx = Math.sin(z * 12.9) * 3,
+      dy = Math.sin(z * 78.2) * 5,
+      dz = Math.sin(z * 37.7) * 3;
     for (let i = 0; i < a.count; i++) a.setXYZ(i, a.getX(i) + dx, a.getY(i) + dy, a.getZ(i) + dz);
     (this.teile.get(m) ?? this.teile.set(m, []).get(m)!).push(lege(g, pos, rot, mass));
     return this;
@@ -450,10 +593,20 @@ export class Bau {
 export function rundum(n: number, f: (winkel: number, i: number) => void, start = 0): void {
   for (let i = 0; i < n; i++) f(start + (i * 360) / n, i);
 }
-export const polar = (r: number, winkel: number, y = 0): V3 => [r * Math.cos(winkel * GRAD), y, r * Math.sin(winkel * GRAD)];
+export const polar = (r: number, winkel: number, y = 0): V3 => [
+  r * Math.cos(winkel * GRAD),
+  y,
+  r * Math.sin(winkel * GRAD),
+];
 
 /** Beschriftete oder gezeichnete Fläche: `f` zeichnet auf ein Canvas mit b×h Pixeln. */
-export function blatt(b: number, h: number, px: number, f: (c: CanvasRenderingContext2D, w: number, h: number) => void, opt: { rau?: number; farbe?: string; metall?: number; leuchtend?: number } = {}): THREE.Mesh {
+export function blatt(
+  b: number,
+  h: number,
+  px: number,
+  f: (c: CanvasRenderingContext2D, w: number, h: number) => void,
+  opt: { rau?: number; farbe?: string; metall?: number; leuchtend?: number } = {},
+): THREE.Mesh {
   const cv = document.createElement('canvas');
   cv.width = px;
   cv.height = Math.round((px * h) / b);
@@ -464,7 +617,12 @@ export function blatt(b: number, h: number, px: number, f: (c: CanvasRenderingCo
   const t = new THREE.CanvasTexture(cv);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
-  const m = new THREE.MeshStandardMaterial({ map: t, roughness: opt.rau ?? 0.92, metalness: opt.metall ?? 0, side: THREE.DoubleSide });
+  const m = new THREE.MeshStandardMaterial({
+    map: t,
+    roughness: opt.rau ?? 0.92,
+    metalness: opt.metall ?? 0,
+    side: THREE.DoubleSide,
+  });
   if (opt.leuchtend) {
     m.emissiveMap = t;
     m.emissive = new THREE.Color('#ffffff');

@@ -106,7 +106,8 @@ function matchField(term: string, f: { words: string[]; joined: string }): numbe
     else if (best < 0.4 && maxEdits) {
       const d = editDistance(term, w, maxEdits);
       if (d <= maxEdits) best = Math.max(best, 0.4 - 0.1 * (d - 1));
-      else if (w.length > term.length && editDistance(term, w.slice(0, term.length), 1) <= 1) best = Math.max(best, 0.25);
+      else if (w.length > term.length && editDistance(term, w.slice(0, term.length), 1) <= 1)
+        best = Math.max(best, 0.25);
     }
   }
   return best;

@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { TEILE, offen, versuche, type TeilId } from '../../src/labor/modelle/smartphone.ts';
-import { GOLD_JE_GERAET, LAENDER, ROHSTOFFE, anteil, erzFuer, knapp, rang, rest, richtig, type Land } from '../../src/labor/modelle/rohstoffe.ts';
+import {
+  GOLD_JE_GERAET,
+  LAENDER,
+  ROHSTOFFE,
+  anteil,
+  erzFuer,
+  knapp,
+  rang,
+  rest,
+  richtig,
+  type Land,
+} from '../../src/labor/modelle/rohstoffe.ts';
 
 describe('Rohstoffe', () => {
   it('zählt je Rohstoff höchstens die Weltmenge zusammen', () => {
@@ -11,11 +22,18 @@ describe('Rohstoffe', () => {
     }
   });
   it('findet China als größten Engpass und den Kongo beim Kobalt', () => {
-    const jeLand = (Object.keys(LAENDER) as Land[]).map((l) => [l, knapp(new Set([l])).length] as const).sort((a, b) => b[1] - a[1]);
+    const jeLand = (Object.keys(LAENDER) as Land[])
+      .map((l) => [l, knapp(new Set([l])).length] as const)
+      .sort((a, b) => b[1] - a[1]);
     expect(jeLand[0]).toEqual(['CN', 7]);
     expect(jeLand[1]![1]).toBeLessThan(3);
     expect(knapp(new Set<Land>(['CD'])).map((r) => r.id)).toEqual(['kobalt']);
-    expect(anteil(ROHSTOFFE.find((r) => r.id === 'lithium')!, 'AU')).toBeCloseTo(0.367, 2);
+    expect(
+      anteil(
+        ROHSTOFFE.find((r) => r.id === 'lithium')!,
+        'AU',
+      ),
+    ).toBeCloseTo(0.367, 2);
     expect(rest(ROHSTOFFE[0]!, new Set(['CN']))).toBeCloseTo(0.152, 2);
   });
   it('rechnet Gold in Gestein um', () => {
@@ -40,7 +58,11 @@ describe('Smartphone zerlegen', () => {
   it('warnt vor Metall am Akku, kaltem Kleber und Strom', () => {
     const offenes = new Set<TeilId>(['strom', 'schrauben', 'display']);
     expect(versuche('kamera', 'pinzette', offenes)).toMatchObject({ ok: false, schaden: 'kurzschluss' });
-    expect(versuche('akku', 'dreher', new Set([...offenes, 'akkustecker'] as TeilId[]))).toMatchObject({ schaden: 'brand' });
-    expect(versuche('display', 'spatel', new Set<TeilId>(['strom', 'schrauben']))).toMatchObject({ schaden: 'glas' });
+    expect(versuche('akku', 'dreher', new Set([...offenes, 'akkustecker'] as TeilId[]))).toMatchObject({
+      schaden: 'brand',
+    });
+    expect(versuche('display', 'spatel', new Set<TeilId>(['strom', 'schrauben']))).toMatchObject({
+      schaden: 'glas',
+    });
   });
 });

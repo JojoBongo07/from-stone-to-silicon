@@ -12,7 +12,19 @@ import { Einstellungen } from '../../app/EinstellungenDialog.tsx';
 import { LABORE } from '../../labor/verzeichnis.ts';
 import { liesDatei, sichere, taeler } from '../../tal/speicher.ts';
 import { talTexte } from '../../tal/texte/index.ts';
-import { Dialog, Icon, KategorieIcon, Knopf, KnopfVerweis, SymbolKnopf, Zeitmarke, cx, melde, uiStil, zeitStil } from '../../ui/index.tsx';
+import {
+  Dialog,
+  Icon,
+  KategorieIcon,
+  Knopf,
+  KnopfVerweis,
+  SymbolKnopf,
+  Zeitmarke,
+  cx,
+  melde,
+  uiStil,
+  zeitStil,
+} from '../../ui/index.tsx';
 import { Mosaik } from './Mosaik.tsx';
 import { txt } from './texte.ts';
 import s from './feldbuch.module.css';
@@ -21,14 +33,17 @@ export default function Feldbuch() {
   const t = txt.use();
   const { gelesen, gemerkt, notizen, labore, stationen } = useFeldbuch();
   const schmal = useMedien(SCHMAL);
-  const g = alleTech().filter((x) => gelesen[x.id]).length, aufgaben = LABORE.reduce((n, l) => n + l.aufgaben.filter((a) => labore[l.id]?.includes(a)).length, 0);
+  const g = alleTech().filter((x) => gelesen[x.id]).length,
+    aufgaben = LABORE.reduce((n, l) => n + l.aufgaben.filter((a) => labore[l.id]?.includes(a)).length, 0);
   const nichts = g + stationen.length + aufgaben + gemerkt.length === 0;
   return (
     <div className={s.feldbuch}>
       <section className={cx('flint', s.oben)}>
         <header>
           <h1>{t.titel}</h1>
-          <p className="lese">{nichts ? t.leer : t.stand(g, alleTech().length, stationen.length, epochen().length, aufgaben)}</p>
+          <p className="lese">
+            {nichts ? t.leer : t.stand(g, alleTech().length, stationen.length, epochen().length, aufgaben)}
+          </p>
         </header>
         <Mosaik hochkant={schmal} />
       </section>
@@ -55,8 +70,12 @@ export default function Feldbuch() {
 }
 
 function Weiter() {
-  const t = txt.use(), gelesen = useFeldbuch((z) => z.gelesen);
-  const l = useMemo(() => vorschlaege(alleTech(), graph().edges, new Set(Object.keys(gelesen)), 4), [gelesen]);
+  const t = txt.use(),
+    gelesen = useFeldbuch((z) => z.gelesen);
+  const l = useMemo(
+    () => vorschlaege(alleTech(), graph().edges, new Set(Object.keys(gelesen)), 4),
+    [gelesen],
+  );
   return (
     <section>
       <h2>{t.weiter}</h2>
@@ -81,7 +100,8 @@ function Weiter() {
 }
 
 function Gemerkt({ ids }: { ids: string[] }) {
-  const t = txt.use(), merke = useFeldbuch((z) => z.merke);
+  const t = txt.use(),
+    merke = useFeldbuch((z) => z.merke);
   if (!ids.length) return null;
   return (
     <section>
@@ -106,7 +126,8 @@ function Gemerkt({ ids }: { ids: string[] }) {
 }
 
 function Notizen({ ids }: { ids: string[] }) {
-  const t = txt.use(), notiere = useFeldbuch((z) => z.notiere);
+  const t = txt.use(),
+    notiere = useFeldbuch((z) => z.notiere);
   // Beim Leeren eines Feldes soll es nicht unter den Fingern verschwinden
   const [offen] = useState(() => new Map<string, string>());
   for (const id of ids) if (!offen.has(id)) offen.set(id, useFeldbuch.getState().notizen[id]!);
@@ -120,7 +141,12 @@ function Notizen({ ids }: { ids: string[] }) {
             <h3>
               <a href={href('archiv', id)}>{tech(id)!.name}</a>
             </h3>
-            <textarea className={cx(uiStil.feld, 'lese')} aria-label={t.notizZu(tech(id)!.name)} defaultValue={text} onChange={(e) => notiere(id, e.target.value)} />
+            <textarea
+              className={cx(uiStil.feld, 'lese')}
+              aria-label={t.notizZu(tech(id)!.name)}
+              defaultValue={text}
+              onChange={(e) => notiere(id, e.target.value)}
+            />
           </li>
         ))}
       </ul>
@@ -129,7 +155,8 @@ function Notizen({ ids }: { ids: string[] }) {
 }
 
 function Pfade() {
-  const t = txt.use(), fertig = useFeldbuch((z) => z.pfade);
+  const t = txt.use(),
+    fertig = useFeldbuch((z) => z.pfade);
   const { daten } = useLaden('extra', ladeExtra);
   if (!daten) return null;
   return (
@@ -151,7 +178,8 @@ function Pfade() {
 }
 
 function Werkstatt() {
-  const t = txt.use(), labore = useFeldbuch((z) => z.labore);
+  const t = txt.use(),
+    labore = useFeldbuch((z) => z.labore);
   return (
     <section>
       <h2>{t.werkstatt}</h2>
@@ -177,7 +205,8 @@ function Werkstatt() {
 }
 
 function Reise() {
-  const t = txt.use(), stationen = useFeldbuch((z) => z.stationen);
+  const t = txt.use(),
+    stationen = useFeldbuch((z) => z.stationen);
   return (
     <section>
       <h2>{t.reise}</h2>
@@ -186,7 +215,12 @@ function Reise() {
           const an = stationen.includes(e.id);
           return (
             <li key={e.id} className="zeit" style={zeitStil(e.id)}>
-              <a href={href('reise', e.id)} data-an={an || undefined} title={e.titel} aria-label={`${e.titel}, ${an ? t.besucht : t.offen}`} />
+              <a
+                href={href('reise', e.id)}
+                data-an={an || undefined}
+                title={e.titel}
+                aria-label={`${e.titel}, ${an ? t.besucht : t.offen}`}
+              />
             </li>
           );
         })}
@@ -196,7 +230,9 @@ function Reise() {
 }
 
 function Tal() {
-  const t = txt.use(), tt = talTexte.use(), l = taeler();
+  const t = txt.use(),
+    tt = talTexte.use(),
+    l = taeler();
   return (
     <section>
       <h2>{t.tal}</h2>
@@ -227,7 +263,8 @@ function Sichern() {
   const [, zaehle] = useState(0);
   const lies = async (f: File | undefined): Promise<void> => {
     if (!f) return;
-    const text = await f.text().catch(() => ''), si = liesSicherung(text);
+    const text = await f.text().catch(() => ''),
+      si = liesSicherung(text);
     if (si) setNeu(si);
     else {
       const tal = liesDatei(text);
@@ -240,7 +277,11 @@ function Sichern() {
   const uebernimm = (art: 'vereinen' | 'ersetzen'): void => {
     const { ohnePlatz } = spieleEin(neu!, art);
     setNeu(null);
-    melde(ohnePlatz ? t.ohnePlatz(ohnePlatz) : t.eingelesen, ohnePlatz ? 'warnung' : 'haken', ohnePlatz ? 9000 : 4200);
+    melde(
+      ohnePlatz ? t.ohnePlatz(ohnePlatz) : t.eingelesen,
+      ohnePlatz ? 'warnung' : 'haken',
+      ohnePlatz ? 9000 : 4200,
+    );
   };
   return (
     <section>
@@ -259,7 +300,13 @@ function Sichern() {
         <Knopf icon="laden" art="still" onClick={() => datei.current?.click()}>
           {t.einlesen}
         </Knopf>
-        <input ref={datei} type="file" accept=".json,application/json" hidden onChange={(e) => (void lies(e.target.files?.[0]), (e.target.value = ''))} />
+        <input
+          ref={datei}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onChange={(e) => (void lies(e.target.files?.[0]), (e.target.value = ''))}
+        />
         <Knopf art="still" onClick={() => setLeeren(true)}>
           {t.leeren}
         </Knopf>
@@ -267,10 +314,19 @@ function Sichern() {
       <Dialog offen={!!neu} onZu={() => setNeu(null)} titel={t.einspielen}>
         {neu && (
           <>
-            <p className="lese">{t.inhalt(Object.keys(neu.feldbuch.gelesen).length, Object.keys(neu.feldbuch.notizen).length, neu.taeler.length, neu.zeit ? new Date(neu.zeit).toLocaleDateString('de-DE') : '')}</p>
+            <p className="lese">
+              {t.inhalt(
+                Object.keys(neu.feldbuch.gelesen).length,
+                Object.keys(neu.feldbuch.notizen).length,
+                neu.taeler.length,
+                neu.zeit ? new Date(neu.zeit).toLocaleDateString('de-DE') : '',
+              )}
+            </p>
             <p className={s.abstand}>{t.vereinenText}</p>
             <div className={s.knoepfe}>
-              <Knopf art="haupt" onClick={() => uebernimm('vereinen')}>{t.vereinen}</Knopf>
+              <Knopf art="haupt" onClick={() => uebernimm('vereinen')}>
+                {t.vereinen}
+              </Knopf>
               <Knopf onClick={() => uebernimm('ersetzen')}>{t.ersetzen}</Knopf>
             </div>
           </>

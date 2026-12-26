@@ -1,7 +1,27 @@
 import { describe, expect, it } from 'vitest';
-import { SCHEIBE, anteil, arbeit, dauer, flug, hoeheBei, hoeheVon, spannarbeit, tempo, trifft, zugkraft, type Schuss } from '../../src/labor/modelle/wurf.ts';
+import {
+  SCHEIBE,
+  anteil,
+  arbeit,
+  dauer,
+  flug,
+  hoeheBei,
+  hoeheVon,
+  spannarbeit,
+  tempo,
+  trifft,
+  zugkraft,
+  type Schuss,
+} from '../../src/labor/modelle/wurf.ts';
 
-const s = (x: Partial<Schuss>): Schuss => ({ geraet: 'hand', werfer: 'geuebt', m: 0.8, zug: 200, u: 1, ...x });
+const s = (x: Partial<Schuss>): Schuss => ({
+  geraet: 'hand',
+  werfer: 'geuebt',
+  m: 0.8,
+  zug: 200,
+  u: 1,
+  ...x,
+});
 
 describe('Speer, Schleuder, Bogen', () => {
   it('trifft die gemessenen Geschwindigkeiten', () => {
@@ -25,7 +45,9 @@ describe('Speer, Schleuder, Bogen', () => {
     expect(f).toBeLessThan(2.7);
   });
   it('gibt dem Speer mehr Energie und dem Pfeil mehr Tempo', () => {
-    const e = (x: Schuss): number => 0.5 * x.m * tempo(x) ** 2, speer = s({}), pfeil = s({ geraet: 'bogen', m: 0.025 });
+    const e = (x: Schuss): number => 0.5 * x.m * tempo(x) ** 2,
+      speer = s({}),
+      pfeil = s({ geraet: 'bogen', m: 0.025 });
     expect(e(speer)).toBeGreaterThan(90);
     expect(e(speer)).toBeLessThan(130);
     expect(e(pfeil)).toBeLessThan(e(speer) / 3);
@@ -50,7 +72,10 @@ describe('Speer, Schleuder, Bogen', () => {
     expect(beste(s({}))).toBeLessThan(40);
     expect(beste(s({ geraet: 'schleuder', m: 0.2 }))).toBeGreaterThan(65);
     expect(beste(s({ geraet: 'bogen', m: 0.025 }))).toBeGreaterThan(120);
-    const treffer = (x: Schuss, d: number, bis = 50): boolean => Array.from({ length: bis * 2 + 1 }, (_, i) => i / 2).some((w) => trifft(flug(tempo(x), w, x.m, hoeheVon(x.geraet)), d));
+    const treffer = (x: Schuss, d: number, bis = 50): boolean =>
+      Array.from({ length: bis * 2 + 1 }, (_, i) => i / 2).some((w) =>
+        trifft(flug(tempo(x), w, x.m, hoeheVon(x.geraet)), d),
+      );
     expect(treffer(s({}), 15)).toBe(true);
     // 80 Meter: nicht aus der Hand, mit dem Bogen schon
     expect(treffer(s({ m: 0.1 }), 80)).toBe(false);

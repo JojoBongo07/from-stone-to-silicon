@@ -3,7 +3,8 @@ import { expect, gehe, test } from './hilfe.ts';
 test('globale Suche: Tastenkürzel, Pfeiltasten, Eingabe, Escape', async ({ page }) => {
   await gehe(page, '');
   await page.keyboard.press('Control+k');
-  const dialog = page.getByRole('dialog', { name: 'Suche' }), feld = dialog.getByRole('combobox');
+  const dialog = page.getByRole('dialog', { name: 'Suche' }),
+    feld = dialog.getByRole('combobox');
   await expect(feld).toBeFocused();
   await feld.fill('dampf');
   await expect(dialog.getByRole('option').first()).toHaveAttribute('aria-selected', 'true');
@@ -21,7 +22,12 @@ test('globale Suche: Tastenkürzel, Pfeiltasten, Eingabe, Escape', async ({ page
 
 test('findet Personen, Orte und Umschreibungen ohne Umlaute', async ({ page }) => {
   await gehe(page, '');
-  for (const [frage, treffer] of [['Gutenberg', /Buchdruck/], ['Lovelace', /Analytische Maschine/], ['muehle', /mühle/i], ['handy', /Smartphone|Mobil/]] as const) {
+  for (const [frage, treffer] of [
+    ['Gutenberg', /Buchdruck/],
+    ['Lovelace', /Analytische Maschine/],
+    ['muehle', /mühle/i],
+    ['handy', /Smartphone|Mobil/],
+  ] as const) {
     await page.keyboard.press('Control+k');
     await page.getByRole('dialog', { name: 'Suche' }).getByRole('combobox').fill(frage);
     await expect(page.getByRole('option', { name: treffer }).first(), frage).toBeVisible();

@@ -3,7 +3,8 @@ import { mehrsprachig } from '../../i18n/index.ts';
 export const txt = mehrsprachig({
   de: {
     titel: 'Archiv',
-    einleitung: 'Alle Einträge, vom ersten Abschlag bis zum Sprachmodell. Suche nach Dingen, Orten, Menschen oder Stoffen.',
+    einleitung:
+      'Alle Einträge, vom ersten Abschlag bis zum Sprachmodell. Suche nach Dingen, Orten, Menschen oder Stoffen.',
     suche: 'Im Archiv suchen',
     epoche: 'Epoche',
     kategorie: 'Bereich',

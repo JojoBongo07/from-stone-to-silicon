@@ -19,7 +19,8 @@ export const txt = mehrsprachig({
     versuch: 'In der Werkstatt',
     weiter: 'Weiter',
     zurueck: 'Zurück',
-    uhr: (z: string) => `Wäre die Zeit seit den ersten Steinwerkzeugen ein einziger Tag, wäre es jetzt ${z} Uhr.`,
+    uhr: (z: string) =>
+      `Wäre die Zeit seit den ersten Steinwerkzeugen ein einziger Tag, wäre es jetzt ${z} Uhr.`,
     uhrTitel: 'Der Tag der Menschheit',
     eintrag: 'Eintrag lesen',
     imBaum: 'Im Baum zeigen',
@@ -29,7 +30,8 @@ export const txt = mehrsprachig({
     schliessen: 'Schließen',
     tasten: 'Links und rechts wechseln die Station.',
     modell: 'Freie Rekonstruktion',
-    modellText: 'Haltung, Größe und Geräte folgen den Funden. Anordnung, Kleidung und Hautfarbe sind Annahmen.',
+    modellText:
+      'Haltung, Größe und Geräte folgen den Funden. Anordnung, Kleidung und Hautfarbe sind Annahmen.',
     ende: 'Hier liegt die oberste Schicht. Die nächste entsteht gerade.',
     zurueckverfolgen: 'Wovon ein Smartphone abhängt',
     vonVorn: 'Von vorn beginnen',

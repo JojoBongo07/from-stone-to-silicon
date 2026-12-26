@@ -51,11 +51,19 @@ export class TechGraph {
 
   /** Alle Vorfahren mit ihrer kleinsten Entfernung (Generationen) */
   ancestors(id: string, types?: ReadonlySet<LinkType>): Map<string, number> {
-    return this.walk(id, (n) => this.incoming(n).filter((e) => !types || types.has(e.typ)).map((e) => e.a));
+    return this.walk(id, (n) =>
+      this.incoming(n)
+        .filter((e) => !types || types.has(e.typ))
+        .map((e) => e.a),
+    );
   }
   /** Alle Nachfahren mit ihrer kleinsten Entfernung */
   descendants(id: string, types?: ReadonlySet<LinkType>): Map<string, number> {
-    return this.walk(id, (n) => this.outgoing(n).filter((e) => !types || types.has(e.typ)).map((e) => e.b));
+    return this.walk(id, (n) =>
+      this.outgoing(n)
+        .filter((e) => !types || types.has(e.typ))
+        .map((e) => e.b),
+    );
   }
 
   private walk(id: string, next: (n: string) => string[]): Map<string, number> {
@@ -113,11 +121,21 @@ export class TechGraph {
       }
       if (u === to) break;
       open.delete(u);
-      const steps: PathStep[] = this.outgoing(u).map((e) => ({ von: u, nach: e.b, kante: e, vorwaerts: true }));
+      const steps: PathStep[] = this.outgoing(u).map((e) => ({
+        von: u,
+        nach: e.b,
+        kante: e,
+        vorwaerts: true,
+      }));
       if (undirected) {
         steps.push(...this.incoming(u).map((e) => ({ von: u, nach: e.a, kante: e, vorwaerts: false })));
         steps.push(
-          ...this.parallels(u).map((e) => ({ von: u, nach: e.a === u ? e.b : e.a, kante: e, vorwaerts: true })),
+          ...this.parallels(u).map((e) => ({
+            von: u,
+            nach: e.a === u ? e.b : e.a,
+            kante: e,
+            vorwaerts: true,
+          })),
         );
       }
       for (const s of steps) {
@@ -131,7 +149,7 @@ export class TechGraph {
     }
     if (!prev.has(to)) return null;
     const path: PathStep[] = [];
-    for (let n = to; n !== from; ) {
+    for (let n = to; n !== from;) {
       const s = prev.get(n)!;
       path.unshift(s);
       n = s.von;

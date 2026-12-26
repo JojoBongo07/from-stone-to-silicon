@@ -6,12 +6,17 @@
 export type Art = 'newcomen' | 'watt';
 export const LUFT = 101_300;
 const KESSEL = 115_000;
-const A = 0.2, HUB = 1.5, TOT = 0.06;
+const A = 0.2,
+  HUB = 1.5,
+  TOT = 0.06;
 /** Dampf nahe 100 °C: p = m · RT / V */
 const RT = 461.5 * 373;
 /** Wärmeinhalt der Wandschicht, die mitschwingt (J/K), und Verdampfungswärme (J/kg) */
-const WAND = 20_000, L = 2.257e6;
-const GESTAENGE = 4_000, MASSE = 4_000, DAEMPFUNG = 3_600;
+const WAND = 20_000,
+  L = 2.257e6;
+const GESTAENGE = 4_000,
+  MASSE = 4_000,
+  DAEMPFUNG = 3_600;
 const WASSER: Record<Art, number> = { newcomen: 8_000, watt: 9_500 };
 /** kg Kohle je kg Dampf bei halbem Kesselwirkungsgrad */
 const KOHLE = 2.6e6 / (0.5 * 29e6);
@@ -37,7 +42,21 @@ export interface Lage {
   spur: [number, number][];
   oben: boolean;
 }
-export const neu = (art: Art): Lage => ({ art, x: 0, v: 0, m: (LUFT * A * TOT) / RT, wand: 60, dampf: false, kalt: false, auto: false, huebe: 0, dampfmenge: 0, arbeit: 0, spur: [], oben: false });
+export const neu = (art: Art): Lage => ({
+  art,
+  x: 0,
+  v: 0,
+  m: (LUFT * A * TOT) / RT,
+  wand: 60,
+  dampf: false,
+  kalt: false,
+  auto: false,
+  huebe: 0,
+  dampfmenge: 0,
+  arbeit: 0,
+  spur: [],
+  oben: false,
+});
 
 const raum = (z: Lage): number => A * (TOT + z.x * HUB);
 export const druck = (z: Lage): number => (z.m * RT) / raum(z);
@@ -102,8 +121,10 @@ export function laufe(z: Lage, dt: number): void {
   if (z.spur.length > 700) z.spur.splice(0, z.spur.length - 700);
 }
 /** Kohle in Gramm, um 100 kg Wasser 10 m hoch zu heben */
-export const kohle = (z: Lage): number | null => (z.arbeit > 3000 ? ((z.dampfmenge * KOHLE * 1000) / z.arbeit) * 100 * 9.81 * 10 : null);
-export const wirkungsgrad = (z: Lage): number | null => (z.arbeit > 3000 ? z.arbeit / (z.dampfmenge * KOHLE * HEIZWERT) : null);
+export const kohle = (z: Lage): number | null =>
+  z.arbeit > 3000 ? ((z.dampfmenge * KOHLE * 1000) / z.arbeit) * 100 * 9.81 * 10 : null;
+export const wirkungsgrad = (z: Lage): number | null =>
+  z.arbeit > 3000 ? z.arbeit / (z.dampfmenge * KOHLE * HEIZWERT) : null;
 /** Der letzte vollständige Umlauf im Druck-Weg-Bild */
 export function umlauf(z: Lage): [number, number][] {
   const marken = z.spur.flatMap(([x], i) => (x < 0 ? [i] : []));

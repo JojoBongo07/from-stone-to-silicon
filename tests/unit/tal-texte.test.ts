@@ -2,7 +2,14 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EREIGNISSE, MARKEN } from '../../src/tal/ereignisse.ts';
 import { BAUTEN, KOENNEN } from '../../src/tal/koennen.ts';
-import { VERMAECHTNISSE, entscheide, freieHaende, moeglichkeiten, neu, runde } from '../../src/tal/maschine.ts';
+import {
+  VERMAECHTNISSE,
+  entscheide,
+  freieHaende,
+  moeglichkeiten,
+  neu,
+  runde,
+} from '../../src/tal/maschine.ts';
 import { rateBau, rateFokus, ratePlan, rateWahl } from '../../src/tal/rat.ts';
 import { holeTal, liesDatei, neuesTal, pruefe, sichere, taeler, vergiss } from '../../src/tal/speicher.ts';
 import { ARBEITEN, STOFFE, type WeltId, type Zustand } from '../../src/tal/typen.ts';
@@ -12,7 +19,8 @@ import { talTexte } from '../../src/tal/texte/index.ts';
 const t = talTexte.get();
 const kern = JSON.parse(readFileSync('src/generated/de/core.json', 'utf8')) as { tech: { id: string }[] };
 const archiv = new Set(kern.tech.map((x) => x.id));
-const quellen = JSON.parse(readFileSync('src/generated/de/quellen.json', 'utf8')) as { id: string }[] | Record<string, unknown>;
+const quellen = JSON.parse(readFileSync('src/generated/de/quellen.json', 'utf8')) as
+  { id: string }[] | Record<string, unknown>;
 const quelle = new Set(Array.isArray(quellen) ? quellen.map((x) => x.id) : Object.keys(quellen));
 
 /** Spielt mit dem Rat der Alten */
@@ -30,7 +38,10 @@ function spiele(welt: WeltId, saat: number, runden: number, je?: (z: Zustand) =>
 
 describe('Texte des Tals', () => {
   it('kennt zu jeder Kennung einen Text', () => {
-    for (const x of KOENNEN) for (const w of WELT_REIHE) for (const f of ['n', 'spur', 'da'] as const) expect(t.koennen(w, x.id)[f], `${x.id}.${f}`).toBeTruthy();
+    for (const x of KOENNEN)
+      for (const w of WELT_REIHE)
+        for (const f of ['n', 'spur', 'da'] as const)
+          expect(t.koennen(w, x.id)[f], `${x.id}.${f}`).toBeTruthy();
     for (const b of BAUTEN) expect(t.bau[b.id]?.t, b.id).toBeTruthy();
     for (const a of ARBEITEN) expect(t.arbeit[a]?.t, a).toBeTruthy();
     for (const s of STOFFE) expect(t.stoff[s], s).toBeTruthy();
@@ -74,24 +85,40 @@ describe('Texte des Tals', () => {
           }
           gesehen = z.chronik.length;
           if (!z.ereignis) return;
-          const f = t.fuellung(z, z.ereignis.ziel), x = t.ereignis[z.ereignis.id]!;
+          const f = t.fuellung(z, z.ereignis.ziel),
+            x = t.ereignis[z.ereignis.id]!;
           const kopf = x.text(f);
           expect(kopf, z.ereignis.id).not.toMatch(/undefined|NaN|„“|\s\s/);
           for (const o of moeglichkeiten(z)) {
             const n = x.wahl[o.id]!.n;
-            if (o.frei) expect(typeof n === 'string' ? n : n(f), `${z.ereignis.id}.${o.id}`).not.toMatch(/undefined|„“/);
+            if (o.frei)
+              expect(typeof n === 'string' ? n : n(f), `${z.ereignis.id}.${o.id}`).not.toMatch(
+                /undefined|„“/,
+              );
             for (const g of t.folgen(z, o.w)) expect(g.text).not.toMatch(/undefined|NaN/);
           }
         });
       }
-    for (const a of ['ort', 'nachbar', 'handel', 'gelernt', 'gehoert', 'beobachtet', 'bau', 'ereignis', 'menschen']) expect(arten.has(a), a).toBe(true);
+    for (const a of [
+      'ort',
+      'nachbar',
+      'handel',
+      'gelernt',
+      'gehoert',
+      'beobachtet',
+      'bau',
+      'ereignis',
+      'menschen',
+    ])
+      expect(arten.has(a), a).toBe(true);
   });
 });
 
 describe('Spielstände des Tals', () => {
   it('legt an, listet, liest und löscht', () => {
     for (const x of taeler()) vergiss(x.id);
-    const a = neuesTal('aue', 1000), b = neuesTal('savanne', 2000);
+    const a = neuesTal('aue', 1000),
+      b = neuesTal('savanne', 2000);
     expect(taeler().map((x) => x.id)).toEqual([b.id, a.id]);
     sichere({ ...a, zeit: 3000, z: runde(a.z) });
     expect(taeler()[0]).toMatchObject({ id: a.id, runde: 2, welt: 'aue' });
@@ -103,7 +130,8 @@ describe('Spielstände des Tals', () => {
   });
   it('übersteht Sichern und Einlesen ohne Verlust und spielt gleich weiter', () => {
     for (const w of WELT_REIHE) {
-      const z = spiele(w, 5, 70), s = { art: 'tal' as const, version: 1 as const, id: 'x', zeit: 1, z, hinweise: ['haende'] };
+      const z = spiele(w, 5, 70),
+        s = { art: 'tal' as const, version: 1 as const, id: 'x', zeit: 1, z, hinweise: ['haende'] };
       const da = pruefe(JSON.parse(JSON.stringify(s)))!;
       expect(da.z).toEqual(z);
       expect(da.hinweise).toEqual(['haende']);
@@ -112,9 +140,30 @@ describe('Spielstände des Tals', () => {
     }
   });
   it('weist Fremdes ab und repariert Beschädigtes', () => {
-    for (const x of ['', '{}', '[]', 'null', '{"art":"tal"}', '{"art":"tal","version":1,"z":{"version":1,"welt":"mond","runde":1,"menschen":3}}']) expect(liesDatei(x)).toBeNull();
+    for (const x of [
+      '',
+      '{}',
+      '[]',
+      'null',
+      '{"art":"tal"}',
+      '{"art":"tal","version":1,"z":{"version":1,"welt":"mond","runde":1,"menschen":3}}',
+    ])
+      expect(liesDatei(x)).toBeNull();
     const z = spiele('aue', 9, 30) as unknown as Record<string, unknown>;
-    const kaputt = { ...z, wald: 7, halt: 'viel', wissen: { ...(z.wissen as object), zauberei: { kraft: 1, seit: 1 }, speer: { kraft: -4 } }, plan: { jagen: 99 }, bauten: ['dorf', 'schloss'], chronik: [{ r: 1, art: 'quatsch' }, { r: 1, art: 'anfang' }], ereignis: { id: 'gibtsnicht' }, orte: 'überall' };
+    const kaputt = {
+      ...z,
+      wald: 7,
+      halt: 'viel',
+      wissen: { ...(z.wissen as object), zauberei: { kraft: 1, seit: 1 }, speer: { kraft: -4 } },
+      plan: { jagen: 99 },
+      bauten: ['dorf', 'schloss'],
+      chronik: [
+        { r: 1, art: 'quatsch' },
+        { r: 1, art: 'anfang' },
+      ],
+      ereignis: { id: 'gibtsnicht' },
+      orte: 'überall',
+    };
     const da = pruefe({ art: 'tal', version: 1, id: 'k', zeit: 1, z: kaputt })!;
     expect(da.z.wald).toBe(1);
     expect(da.z.halt).toBe(0.7);

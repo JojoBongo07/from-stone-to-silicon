@@ -15,7 +15,10 @@ export class Fehlergrenze extends Component<Props, { fehler: Error | null; schlu
   static getDerivedStateFromError(fehler: Error): { fehler: Error } {
     return { fehler };
   }
-  static getDerivedStateFromProps(p: Props, z: { schluessel: string }): { fehler: null; schluessel: string } | null {
+  static getDerivedStateFromProps(
+    p: Props,
+    z: { schluessel: string },
+  ): { fehler: null; schluessel: string } | null {
     return p.schluessel !== z.schluessel ? { fehler: null, schluessel: p.schluessel } : null;
   }
   override componentDidCatch(fehler: Error, info: ErrorInfo): void {

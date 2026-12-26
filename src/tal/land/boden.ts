@@ -12,8 +12,18 @@ const KERN = 15;
 
 /** Farbe, mit der ein Fundort im Gelände auffällt */
 export const STOFFFARBE: Record<StoffId, string> = {
-  feuerstein: '#33383d', ton: '#9d8b76', kalk: '#ece7da', kupfer: '#4f9179', zinn: '#4d4642', gold: '#d9b24c', eisenerz: '#96432a',
-  kohle: '#1d1b1a', sand: '#ead9aa', salz: '#f4f1ea', magnetit: '#2a2a2d', erdoel: '#100e0c',
+  feuerstein: '#33383d',
+  ton: '#9d8b76',
+  kalk: '#ece7da',
+  kupfer: '#4f9179',
+  zinn: '#4d4642',
+  gold: '#d9b24c',
+  eisenerz: '#96432a',
+  kohle: '#1d1b1a',
+  sand: '#ead9aa',
+  salz: '#f4f1ea',
+  magnetit: '#2a2a2d',
+  erdoel: '#100e0c',
 };
 
 export interface Bodenbild {
@@ -35,16 +45,24 @@ const rauschen = `
 function bodenStoff(): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96 });
   m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO = position;');
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vO;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvO = position;');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>\nvarying vec3 vO; float tn; ${rauschen}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
         tn = tg(vO.xz*3.1)*.4 + tg(vO.xz*9.7+vO.y*3.)*.32 + tg(vO.xz*27.)*.28;
         diffuseColor.rgb *= .66 + .68*tn;
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.07,1.,.86), tg(vO.xz*1.3+7.)-.4);`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.07,1.,.86), tg(vO.xz*1.3+7.)-.4);`,
+      )
+      .replace(
+        '#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>
         { vec3 a=dFdx(-vViewPosition), b=dFdy(-vViewPosition); float ha=dFdx(tn)*.09, hb=dFdy(tn)*.09;
-          vec3 r1=cross(b,normal), r2=cross(normal,a); float de=dot(a,r1); normal=normalize(abs(de)*normal - sign(de)*(ha*r1+hb*r2)); }`);
+          vec3 r1=cross(b,normal), r2=cross(normal,a); float de=dot(a,r1); normal=normalize(abs(de)*normal - sign(de)*(ha*r1+hb*r2)); }`,
+      );
   };
   return m;
 }
@@ -70,13 +88,16 @@ export class Boden {
     const f = k.farben;
     this.land = new Gelaende(R, k.hoehe, 0);
     this.flaeche = this.land.flaeche(bodenStoff(), () => 0, n);
-    const p = this.flaeche.geometry.getAttribute('position'), no = this.flaeche.geometry.getAttribute('normal'), m = p.count;
+    const p = this.flaeche.geometry.getAttribute('position'),
+      no = this.flaeche.geometry.getAttribute('normal'),
+      m = p.count;
     this.nWald = new Float32Array(m);
     this.nNass = new Float32Array(m);
     this.steil = new Float32Array(m);
     this.korn = new Float32Array(m);
     for (let i = 0; i < m; i++) {
-      const x = p.getX(i), z = p.getZ(i);
+      const x = p.getX(i),
+        z = p.getZ(i);
       this.nWald[i] = k.wald(x, z);
       this.nNass[i] = k.nass(x, z);
       this.steil[i] = 1 - Math.abs(no.getY(i));
@@ -95,8 +116,16 @@ export class Boden {
     this.kern.anisotropy = 4;
     const g = new THREE.CylinderGeometry(R, R, KERN, 144, 1, true);
     g.translate(0, -SOCKEL - KERN / 2, 0);
-    const saeule = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: this.kern, roughness: 0.55, color: '#8c8c8c' }));
-    this.gruppe.add(this.flaeche, this.land.rand(randStoff(f.platz, f.tief, f.wasser), SOCKEL), this.spiegel, saeule);
+    const saeule = new THREE.Mesh(
+      g,
+      new THREE.MeshStandardMaterial({ map: this.kern, roughness: 0.55, color: '#8c8c8c' }),
+    );
+    this.gruppe.add(
+      this.flaeche,
+      this.land.rand(randStoff(f.platz, f.tief, f.wasser), SOCKEL),
+      this.spiegel,
+      saeule,
+    );
   }
 
   y(x: number, z: number): number {
@@ -108,13 +137,49 @@ export class Boden {
   }
 
   faerbe(b: Bodenbild): void {
-    const f = this.k.farben, g = this.flaeche.geometry, p = g.getAttribute('position'), c = g.getAttribute('color') as THREE.BufferAttribute;
-    const gras = farbe(f.gras), trocken = farbe(f.trocken), wald = farbe(f.wald), fels = farbe(f.fels), hoch = farbe(f.hoch), ufer = farbe(f.ufer), grund = farbe(f.grund), platz = farbe(f.platz), weiss = farbe('#f1f4f3'), kahl = farbe('#a4875a'), salz = farbe('#efebe2');
-    const orte = b.orte.map((o) => ({ p: this.k.orte[o.id]!, f: farbe(STOFFFARBE[o.stoffe[0] ?? 'ton']), stoff: o.stoffe.length > 0, s: o.stoffe[0] })).filter((o) => o.stoff);
-    const v = new THREE.Color(), [dx, dz] = this.k.dorf;
+    const f = this.k.farben,
+      g = this.flaeche.geometry,
+      p = g.getAttribute('position'),
+      c = g.getAttribute('color') as THREE.BufferAttribute;
+    const gras = farbe(f.gras),
+      trocken = farbe(f.trocken),
+      wald = farbe(f.wald),
+      fels = farbe(f.fels),
+      hoch = farbe(f.hoch),
+      ufer = farbe(f.ufer),
+      grund = farbe(f.grund),
+      platz = farbe(f.platz),
+      weiss = farbe('#f1f4f3'),
+      kahl = farbe('#a4875a'),
+      salz = farbe('#efebe2');
+    const orte = b.orte
+      .map((o) => ({
+        p: this.k.orte[o.id]!,
+        f: farbe(STOFFFARBE[o.stoffe[0] ?? 'ton']),
+        stoff: o.stoffe.length > 0,
+        s: o.stoffe[0],
+      }))
+      .filter((o) => o.stoff);
+    const v = new THREE.Color(),
+      [dx, dz] = this.k.dorf;
     for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = this.korn[i]!, w = this.nWald[i]!;
-      const gruen = Math.min(1, Math.max(0, 0.18 + this.nNass[i]! * 0.75 + (n - 0.45) * 1.5 + w * 0.3 - (b.trocken ? 0.55 : 0) - (0.7 - b.boden) * 0.4));
+      const x = p.getX(i),
+        y = p.getY(i),
+        z = p.getZ(i),
+        n = this.korn[i]!,
+        w = this.nWald[i]!;
+      const gruen = Math.min(
+        1,
+        Math.max(
+          0,
+          0.18 +
+            this.nNass[i]! * 0.75 +
+            (n - 0.45) * 1.5 +
+            w * 0.3 -
+            (b.trocken ? 0.55 : 0) -
+            (0.7 - b.boden) * 0.4,
+        ),
+      );
       v.copy(trocken).lerp(gras, gruen);
       // Waldboden und gerodetes Land
       v.lerp(wald, Math.min(1, w * 1.15) * 0.75 * stufe(0, 0.5, b.wald));
@@ -147,7 +212,8 @@ export class Boden {
 
   /** Neue Schicht: Der Kern wächst nach oben, alles Ältere sinkt ein Stück */
   schichten(l: readonly Schicht[], farbeVon: (k: number) => string, bewegt: boolean): void {
-    const c = this.kern.image as HTMLCanvasElement, je = 15;
+    const c = this.kern.image as HTMLCanvasElement,
+      je = 15;
     const d = zeichneSaeule(c.getContext('2d')!, c.width, c.height, l, farbeVon, je);
     this.kern.needsUpdate = true;
     this.hub = bewegt ? d / c.height : 0;

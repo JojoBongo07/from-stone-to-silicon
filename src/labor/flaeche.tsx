@@ -2,7 +2,17 @@ import { useEffect, useRef, type KeyboardEvent, type PointerEvent as RPE, type R
 import { rahmenStil as s } from './rahmen.tsx';
 
 /** Farben der Tischfläche; die Zeitfarbe kommt je Experiment dazu */
-export const TISCH = { grund: '#1b2025', schatten: '#161a1e', feld: '#2a3138', feld2: '#333c44', linie: '#39424a', hell: '#5b6770', leise: '#a9b4b1', kreide: '#e4e8e5', weiss: '#ffffff' } as const;
+export const TISCH = {
+  grund: '#1b2025',
+  schatten: '#161a1e',
+  feld: '#2a3138',
+  feld2: '#333c44',
+  linie: '#39424a',
+  hell: '#5b6770',
+  leise: '#a9b4b1',
+  kreide: '#e4e8e5',
+  weiss: '#ffffff',
+} as const;
 const SCHRIFT = "'Geologica Variable', 'Segoe UI', system-ui, sans-serif";
 
 export interface Zeiger {
@@ -29,7 +39,17 @@ interface Props {
 }
 
 /** Zeichenfläche auf dem Tisch für Experimente ohne 3D */
-export function Flaeche({ label, male, laeuft = false, onZeiger, ziehen, cursor, tabIndex, onKeyDown, children }: Props) {
+export function Flaeche({
+  label,
+  male,
+  laeuft = false,
+  onZeiger,
+  ziehen,
+  cursor,
+  tabIndex,
+  onKeyDown,
+  children,
+}: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const zustand = useRef({ male, laeuft, raf: 0, zuletzt: 0, uhr: 0, b: 0, h: 0 });
   const schritt = useRef<(t: number) => void>(() => undefined);
@@ -38,7 +58,9 @@ export function Flaeche({ label, male, laeuft = false, onZeiger, ziehen, cursor,
     if (!z.raf && !document.hidden) z.raf = requestAnimationFrame(schritt.current);
   });
   useEffect(() => {
-    const cv = ref.current!, c = cv.getContext('2d')!, z = zustand.current;
+    const cv = ref.current!,
+      c = cv.getContext('2d')!,
+      z = zustand.current;
     schritt.current = (jetzt) => {
       z.raf = 0;
       const dt = z.zuletzt ? Math.min(0.05, (jetzt - z.zuletzt) / 1000) : 0;
@@ -83,7 +105,16 @@ export function Flaeche({ label, male, laeuft = false, onZeiger, ziehen, cursor,
     const r = e.currentTarget.getBoundingClientRect();
     if (art === 'ab') e.currentTarget.setPointerCapture(e.pointerId);
     const gedrueckt = e.buttons > 0;
-    onZeiger({ art: art === 'schwebt' && gedrueckt ? 'zug' : art, x: e.clientX - r.left, y: e.clientY - r.top, maus: e.pointerType === 'mouse' }, r.width, r.height);
+    onZeiger(
+      {
+        art: art === 'schwebt' && gedrueckt ? 'zug' : art,
+        x: e.clientX - r.left,
+        y: e.clientY - r.top,
+        maus: e.pointerType === 'mouse',
+      },
+      r.width,
+      r.height,
+    );
   };
   return (
     <>
@@ -119,7 +150,13 @@ interface TextWahl {
   /** Farbe eines schmalen Hofs um die Buchstaben, für Schrift über Zeichnungen */
   hof?: string;
 }
-export function schreib(c: CanvasRenderingContext2D, text: string, x: number, y: number, w: TextWahl = {}): number {
+export function schreib(
+  c: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  w: TextWahl = {},
+): number {
   const { g = 13, farbe = TISCH.kreide, fett = 440 } = w;
   c.font = `${fett} ${g}px ${SCHRIFT}`;
   c.textAlign = w.mitte ? 'center' : w.rechts ? 'right' : 'left';
@@ -140,7 +177,14 @@ export function schreib(c: CanvasRenderingContext2D, text: string, x: number, y:
   c.fillText(text, x, y);
   return b;
 }
-export function strich(c: CanvasRenderingContext2D, p: readonly (readonly [number, number])[], farbe: string, dick = 2, muster: number[] = [], zu = false): void {
+export function strich(
+  c: CanvasRenderingContext2D,
+  p: readonly (readonly [number, number])[],
+  farbe: string,
+  dick = 2,
+  muster: number[] = [],
+  zu = false,
+): void {
   c.strokeStyle = farbe;
   c.lineWidth = dick;
   c.setLineDash(muster);
@@ -151,14 +195,26 @@ export function strich(c: CanvasRenderingContext2D, p: readonly (readonly [numbe
   c.stroke();
   c.setLineDash([]);
 }
-export function flaeche(c: CanvasRenderingContext2D, p: readonly (readonly [number, number])[], farbe: string): void {
+export function flaeche(
+  c: CanvasRenderingContext2D,
+  p: readonly (readonly [number, number])[],
+  farbe: string,
+): void {
   c.fillStyle = farbe;
   c.beginPath();
   p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
   c.closePath();
   c.fill();
 }
-export function scheibe(c: CanvasRenderingContext2D, x: number, y: number, r: number, farbe: string | null, rand?: string, dick = 2): void {
+export function scheibe(
+  c: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  farbe: string | null,
+  rand?: string,
+  dick = 2,
+): void {
   c.beginPath();
   c.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
   if (farbe) {
@@ -171,8 +227,17 @@ export function scheibe(c: CanvasRenderingContext2D, x: number, y: number, r: nu
     c.stroke();
   }
 }
-export function pfeil(c: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, farbe: string, dick = 2.5): void {
-  const w = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0);
+export function pfeil(
+  c: CanvasRenderingContext2D,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  farbe: string,
+  dick = 2.5,
+): void {
+  const w = Math.atan2(y1 - y0, x1 - x0),
+    l = Math.hypot(x1 - x0, y1 - y0);
   if (l < 2) return;
   const k = Math.min(l * 0.6, dick * 3.6);
   c.strokeStyle = c.fillStyle = farbe;
@@ -209,14 +274,29 @@ export class Schreibspur {
     this.d.fill(0);
   }
 }
-export function Schreiber({ spur, max, label, einheit, hoehe = 120 }: { spur: Schreibspur; max: number; label: string; einheit: string; hoehe?: number }) {
+export function Schreiber({
+  spur,
+  max,
+  label,
+  einheit,
+  hoehe = 120,
+}: {
+  spur: Schreibspur;
+  max: number;
+  label: string;
+  einheit: string;
+  hoehe?: number;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const cv = ref.current!, c = cv.getContext('2d')!;
+    const cv = ref.current!,
+      c = cv.getContext('2d')!;
     let raf = 0;
     const male = (): void => {
       raf = requestAnimationFrame(male);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2), b = cv.clientWidth, h = cv.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2),
+        b = cv.clientWidth,
+        h = cv.clientHeight;
       if (!b) return;
       if (cv.width !== Math.round(b * dpr)) {
         cv.width = Math.round(b * dpr);
@@ -249,5 +329,18 @@ export function Schreiber({ spur, max, label, einheit, hoehe = 120 }: { spur: Sc
     male();
     return () => cancelAnimationFrame(raf);
   }, [spur, max, einheit]);
-  return <canvas ref={ref} role="img" aria-label={label} style={{ display: 'block', width: '100%', height: hoehe, background: 'var(--feld)', color: 'var(--fg)' }} />;
+  return (
+    <canvas
+      ref={ref}
+      role="img"
+      aria-label={label}
+      style={{
+        display: 'block',
+        width: '100%',
+        height: hoehe,
+        background: 'var(--feld)',
+        color: 'var(--fg)',
+      }}
+    />
+  );
 }

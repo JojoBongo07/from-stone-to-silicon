@@ -5,14 +5,28 @@ import { TISCH, pfeil, scheibe, schreib, strich } from '../flaeche.tsx';
 import { WIND, type Boot, type BootId, type Kraefte, type Lage } from '../modelle/segeln.ts';
 
 export type Ort = readonly [number, number];
-export const START: Ort = [-0.2, -1.93], ZIEL: Ort = [0.2, 1.97];
-const HOCH = 4.9, G = Math.PI / 180, ENDE = 2.3;
+export const START: Ort = [-0.2, -1.93],
+  ZIEL: Ort = [0.2, 1.97];
+const HOCH = 4.9,
+  G = Math.PI / 180,
+  ENDE = 2.3;
 /** Uferlinie links (−1) und rechts (+1) auf der Höhe y */
 export const ufer = (y: number, s: 1 | -1): number => {
   const a = Math.min(1, Math.abs(y) / ENDE);
-  return s * Math.max(0, 1.7 * Math.sqrt(1 - a ** 8) + (1 - a ** 3) * (0.13 * Math.sin(y * 2.1 + s * 1.3) + 0.07 * Math.sin(y * 5.3 + s * 2.2) + 0.03 * Math.sin(y * 11 + s)));
+  return (
+    s *
+    Math.max(
+      0,
+      1.7 * Math.sqrt(1 - a ** 8) +
+        (1 - a ** 3) *
+          (0.13 * Math.sin(y * 2.1 + s * 1.3) +
+            0.07 * Math.sin(y * 5.3 + s * 2.2) +
+            0.03 * Math.sin(y * 11 + s)),
+    )
+  );
 };
-export const imWasser = ([x, y]: Ort, rand = 0.05): boolean => Math.abs(y) < ENDE - rand && x > ufer(y, -1) + rand && x < ufer(y, 1) - rand;
+export const imWasser = ([x, y]: Ort, rand = 0.05): boolean =>
+  Math.abs(y) < ENDE - rand && x > ufer(y, -1) + rand && x < ufer(y, 1) - rand;
 
 export interface Karte {
   px: number;
@@ -23,9 +37,15 @@ export const karte = (b: number, h: number): Karte => {
   const px = Math.min(h / HOCH, b / 3.9);
   return { px, x: (o) => b / 2 + o[0] * px, y: (o) => h / 2 - o[1] * px };
 };
-export const ort = (k: Karte, b: number, h: number, x: number, y: number): Ort => [(x - b / 2) / k.px, (h / 2 - y) / k.px];
+export const ort = (k: Karte, b: number, h: number, x: number, y: number): Ort => [
+  (x - b / 2) / k.px,
+  (h / 2 - y) / k.px,
+];
 
-const HOLZ = '#8b6a49', DECK = '#b08d66', TUCH = '#f0eadb', FUGE = '#5f452e';
+const HOLZ = '#8b6a49',
+  DECK = '#b08d66',
+  TUCH = '#f0eadb',
+  FUGE = '#5f452e';
 /** Boot von oben, Bug nach -y, Länge 1 */
 function rumpf(c: CanvasRenderingContext2D, id: BootId): void {
   const form = (w: number, bug: number, heck: number, farbe: string, m = 1): void => {
@@ -71,7 +91,8 @@ function rumpf(c: CanvasRenderingContext2D, id: BootId): void {
     c.fillRect(-0.05, -0.12, 0.1, 0.2);
     return;
   }
-  const [w, bug, heck] = id === 'fluss' ? [0.115, 0.05, 0.05] : id === 'latein' ? [0.14, 0.002, 0.07] : [0.165, 0.004, 0.012];
+  const [w, bug, heck] =
+    id === 'fluss' ? [0.115, 0.05, 0.05] : id === 'latein' ? [0.14, 0.002, 0.07] : [0.165, 0.004, 0.012];
   form(w!, bug!, heck!, HOLZ);
   form(w!, bug!, heck!, DECK, 0.86);
   c.save();
@@ -83,13 +104,31 @@ function rumpf(c: CanvasRenderingContext2D, id: BootId): void {
   linie(-w! * 0.8, 0.27, w! * 0.8, 0.27, FUGE, 0.02);
 }
 /** Segel als Sichel von oben. Gibt den Punkt zurück, an dem die Kraft angreift */
-function segel(c: CanvasRenderingContext2D, boot: Boot, lee: number, stellung: number, anstellung: number, t: number): [number, number] {
-  const [mast, lang, vorn] = { rah: [-0.03, 0.5, 0.5], latein: [-0.1, 0.66, 0.36], krebs: [-0.1, 0.62, 0.42], hoch: [-0.1, 0.46, 0] }[boot.segel] as [number, number, number];
-  const d: [number, number] = [Math.sin(stellung * G) * lee, Math.cos(stellung * G)], n: [number, number] = [Math.cos(stellung * G) * lee, -Math.sin(stellung * G)];
+function segel(
+  c: CanvasRenderingContext2D,
+  boot: Boot,
+  lee: number,
+  stellung: number,
+  anstellung: number,
+  t: number,
+): [number, number] {
+  const [mast, lang, vorn] = {
+    rah: [-0.03, 0.5, 0.5],
+    latein: [-0.1, 0.66, 0.36],
+    krebs: [-0.1, 0.62, 0.42],
+    hoch: [-0.1, 0.46, 0],
+  }[boot.segel] as [number, number, number];
+  const d: [number, number] = [Math.sin(stellung * G) * lee, Math.cos(stellung * G)],
+    n: [number, number] = [Math.cos(stellung * G) * lee, -Math.sin(stellung * G)];
   const zeichne = (x0: number, y0: number, l: number, bauch: number): void => {
-    const voll = klemme(anstellung / 12, 0, 1), P = (s: number, tief: number): [number, number] => [x0 + d[0] * l * s + n[0] * tief, y0 + d[1] * l * s + n[1] * tief];
+    const voll = klemme(anstellung / 12, 0, 1),
+      P = (s: number, tief: number): [number, number] => [
+        x0 + d[0] * l * s + n[0] * tief,
+        y0 + d[1] * l * s + n[1] * tief,
+      ];
     const kante: [number, number][] = Array.from({ length: 15 }, (_, i) => {
-      const s = i / 14, rund = Math.sin(Math.PI * s ** 0.8);
+      const s = i / 14,
+        rund = Math.sin(Math.PI * s ** 0.8);
       return P(s, l * (bauch * voll * rund + (1 - voll) * 0.055 * Math.sin(s * 11 - t * 17) * s));
     });
     c.beginPath();
@@ -113,7 +152,8 @@ function segel(c: CanvasRenderingContext2D, boot: Boot, lee: number, stellung: n
       c.stroke();
     }
   };
-  const x0 = -d[0] * lang * vorn, y0 = mast - d[1] * lang * vorn;
+  const x0 = -d[0] * lang * vorn,
+    y0 = mast - d[1] * lang * vorn;
   if (boot.segel === 'hoch') zeichne(0, -0.47, 0.36, 0.14);
   zeichne(x0, y0, lang, boot.segel === 'krebs' ? 0.2 : 0.16);
   c.fillStyle = '#4b3524';
@@ -141,8 +181,17 @@ const fahnen = (() => {
   return Array.from({ length: 64 }, () => [z() * 2 - 1, z(), 0.6 + z() * 0.8, z()] as const);
 })();
 
-export function zeichne(c: CanvasRenderingContext2D, b: number, h: number, t: number, l: Bild, farbe: string): void {
-  const k = karte(b, h), eng = b < 560, P = (o: Ort): [number, number] => [k.x(o), k.y(o)];
+export function zeichne(
+  c: CanvasRenderingContext2D,
+  b: number,
+  h: number,
+  t: number,
+  l: Bild,
+  farbe: string,
+): void {
+  const k = karte(b, h),
+    eng = b < 560,
+    P = (o: Ort): [number, number] => [k.x(o), k.y(o)];
   c.fillStyle = '#39413f';
   c.fillRect(0, 0, b, h);
   const rand: [number, number][] = [];
@@ -169,10 +218,16 @@ export function zeichne(c: CanvasRenderingContext2D, b: number, h: number, t: nu
   c.clip(see);
   c.fillStyle = '#1a2229';
   c.fillRect(0, 0, b, h);
-  linien(eng ? [9, 5, 2] : [22, 14.5, 8.5, 4], '#1a2229', (i) => ['#232e36', '#2a3740', '#33424c', '#40525d'][i + (eng ? 1 : 0)]!);
+  linien(
+    eng ? [9, 5, 2] : [22, 14.5, 8.5, 4],
+    '#1a2229',
+    (i) => ['#232e36', '#2a3740', '#33424c', '#40525d'][i + (eng ? 1 : 0)]!,
+  );
   const LANG = eng ? 20 : 44;
   for (const [x, y, v, p] of fahnen) {
-    const yy = ((y * h + t * v * (eng ? 46 : 92)) % (h + LANG * 2)) - LANG, xx = b / 2 + x * 1.8 * k.px, g = c.createLinearGradient(0, yy, 0, yy + LANG * v);
+    const yy = ((y * h + t * v * (eng ? 46 : 92)) % (h + LANG * 2)) - LANG,
+      xx = b / 2 + x * 1.8 * k.px,
+      g = c.createLinearGradient(0, yy, 0, yy + LANG * v);
     g.addColorStop(0, 'rgba(169,180,177,0)');
     g.addColorStop(1, `rgba(169,180,177,${(0.24 + p * 0.3).toFixed(2)})`);
     c.strokeStyle = g;
@@ -191,26 +246,39 @@ export function zeichne(c: CanvasRenderingContext2D, b: number, h: number, t: nu
   c.stroke(see);
   // Zwei Häfen mit Mole
   const hafen = (o: Ort, oben: 1 | -1, name: string): void => {
-    const [x, y] = P(o), kai = k.y([0, oben * (ENDE + 0.03)]);
-    strich(c, [[x + (eng ? 7 : 15), kai], [x + (eng ? 7 : 15), y + oben * (eng ? 3 : 6)]], '#a9a08f', eng ? 4 : 8);
+    const [x, y] = P(o),
+      kai = k.y([0, oben * (ENDE + 0.03)]);
+    strich(
+      c,
+      [
+        [x + (eng ? 7 : 15), kai],
+        [x + (eng ? 7 : 15), y + oben * (eng ? 3 : 6)],
+      ],
+      '#a9a08f',
+      eng ? 4 : 8,
+    );
     scheibe(c, x, y, eng ? 3.5 : 6, name === 'Hafen' ? TISCH.weiss : null, TISCH.kreide, 1.6);
     schreib(c, name, x + (eng ? 14 : 30), y - oben * (eng ? 0 : 2), { g: eng ? 13 : 16, fett: 600 });
   };
   hafen(ZIEL, 1, 'Hafen');
   hafen(START, -1, 'Start');
   // Wind an Land links oben
-  const wx = eng ? 20 : 48, wy = eng ? 16 : 40, wl = eng ? 30 : 66;
+  const wx = eng ? 20 : 48,
+    wy = eng ? 16 : 40,
+    wl = eng ? 30 : 66;
   pfeil(c, wx, wy, wx, wy + wl, TISCH.kreide, eng ? 2 : 3);
   schreib(c, 'Wind', wx + (eng ? 10 : 18), wy + wl * 0.36, { g: eng ? 13 : 15, fett: 600 });
   if (!eng) schreib(c, `${WIND} Knoten`, wx + 18, wy + wl * 0.36 + 21, { g: 14, farbe: TISCH.leise });
 
-  const lee = l.kurs < 0 ? -1 : 1, setze = (x: number, y: number, L: number): void => {
-    c.save();
-    c.translate(x, y);
-    c.rotate(l.kurs * G);
-    c.scale(L, L);
-  };
-  const [bx, by] = P(l.ort), L = eng ? 34 : 62;
+  const lee = l.kurs < 0 ? -1 : 1,
+    setze = (x: number, y: number, L: number): void => {
+      c.save();
+      c.translate(x, y);
+      c.rotate(l.kurs * G);
+      c.scale(L, L);
+    };
+  const [bx, by] = P(l.ort),
+    L = eng ? 34 : 62;
   if (l.ziel) strich(c, [[bx, by], P(l.ziel)], 'rgba(228,232,229,.5)', 1, [3, 5]);
   setze(bx, by, L);
   rumpf(c, l.id);
@@ -218,7 +286,10 @@ export function zeichne(c: CanvasRenderingContext2D, b: number, h: number, t: nu
   c.restore();
 
   // ---- Lupe ----
-  const R = eng ? 47 : Math.min(118, h * 0.155), lx = R + (eng ? 5 : 16), ly = h - R - (eng ? 5 : 16), M = R * 1.18;
+  const R = eng ? 47 : Math.min(118, h * 0.155),
+    lx = R + (eng ? 5 : 16),
+    ly = h - R - (eng ? 5 : 16),
+    M = R * 1.18;
   c.save();
   c.beginPath();
   c.arc(lx, ly, R, 0, 7);
@@ -226,21 +297,57 @@ export function zeichne(c: CanvasRenderingContext2D, b: number, h: number, t: nu
   c.fill();
   c.clip();
   // Wasser zieht am Rumpf vorbei, entgegen der wirklichen Bewegung
-  const w = l.kurs * G, fx = Math.sin(w) * l.lage.v + Math.cos(w) * lee * l.lage.u, fy = -Math.cos(w) * l.lage.v + Math.sin(w) * lee * l.lage.u, f = Math.hypot(fx, fy) || 1;
+  const w = l.kurs * G,
+    fx = Math.sin(w) * l.lage.v + Math.cos(w) * lee * l.lage.u,
+    fy = -Math.cos(w) * l.lage.v + Math.sin(w) * lee * l.lage.u,
+    f = Math.hypot(fx, fy) || 1;
   for (const [x, y, v, p] of fahnen.slice(0, 26)) {
-    const q = ((p * 2.6 * R + t * f * (eng ? 5 : 11)) % (2.6 * R)) - 1.3 * R, seit = (x + (y - 0.5) * 0.3) * R, dx = -fx / f, dy = -fy / f, len = klemme(f / 5, 0.1, 1.4) * R * 0.13 * v;
-    strich(c, [[lx + dx * q - dy * seit, ly + dy * q + dx * seit], [lx + dx * (q + len) - dy * seit, ly + dy * (q + len) + dx * seit]], '#3a4a55', 1.4);
+    const q = ((p * 2.6 * R + t * f * (eng ? 5 : 11)) % (2.6 * R)) - 1.3 * R,
+      seit = (x + (y - 0.5) * 0.3) * R,
+      dx = -fx / f,
+      dy = -fy / f,
+      len = klemme(f / 5, 0.1, 1.4) * R * 0.13 * v;
+    strich(
+      c,
+      [
+        [lx + dx * q - dy * seit, ly + dy * q + dx * seit],
+        [lx + dx * (q + len) - dy * seit, ly + dy * (q + len) + dx * seit],
+      ],
+      '#3a4a55',
+      1.4,
+    );
   }
   setze(lx, ly, M);
   rumpf(c, l.id);
   const [sx, sy] = segel(c, l.boot, lee, l.kraft.stellung, l.kraft.anstellung, t);
   c.restore();
-  const zu = (x: number, y: number): [number, number] => [lx + M * (x * Math.cos(w) - y * Math.sin(w)), ly + M * (x * Math.sin(w) + y * Math.cos(w))];
-  const [ax, ay] = zu(sx, sy), S = (R * 1.22) / (Math.hypot(l.kraft.vor, l.kraft.seite) + 230), quer = l.kraft.seite * lee * S, vor = l.kraft.vor * S;
-  const dreh = (x: number, y: number): [number, number] => [x * Math.cos(w) - y * Math.sin(w), x * Math.sin(w) + y * Math.cos(w)];
-  const [qx, qy] = dreh(quer, 0), [vx, vy] = dreh(0, -vor), dick = eng ? 2 : 3;
+  const zu = (x: number, y: number): [number, number] => [
+    lx + M * (x * Math.cos(w) - y * Math.sin(w)),
+    ly + M * (x * Math.sin(w) + y * Math.cos(w)),
+  ];
+  const [ax, ay] = zu(sx, sy),
+    S = (R * 1.22) / (Math.hypot(l.kraft.vor, l.kraft.seite) + 230),
+    quer = l.kraft.seite * lee * S,
+    vor = l.kraft.vor * S;
+  const dreh = (x: number, y: number): [number, number] => [
+    x * Math.cos(w) - y * Math.sin(w),
+    x * Math.sin(w) + y * Math.cos(w),
+  ];
+  const [qx, qy] = dreh(quer, 0),
+    [vx, vy] = dreh(0, -vor),
+    dick = eng ? 2 : 3;
   if (Math.hypot(quer, vor) > 5) {
-    strich(c, [[ax + vx, ay + vy], [ax + qx + vx, ay + qy + vy], [ax + qx, ay + qy]], 'rgba(228,232,229,.45)', 1, [3, 3]);
+    strich(
+      c,
+      [
+        [ax + vx, ay + vy],
+        [ax + qx + vx, ay + qy + vy],
+        [ax + qx, ay + qy],
+      ],
+      'rgba(228,232,229,.45)',
+      1,
+      [3, 3],
+    );
     c.setLineDash([]);
     pfeil(c, ax, ay, ax + qx + vx, ay + qy + vy, TISCH.weiss, dick + 0.4);
   }
@@ -250,10 +357,21 @@ export function zeichne(c: CanvasRenderingContext2D, b: number, h: number, t: nu
   scheibe(c, lx, ly, R, null, '#8d9a96', 1.4);
   if (!eng) {
     const name = (text: string, x: number, y: number, dx: number, dy: number, f2: string): void => {
-      const n = Math.hypot(dx, dy) || 1, ex = x + dx + (dx / n) * 9, ey = y + dy + (dy / n) * 15, links = dx / n <= -0.5;
+      const n = Math.hypot(dx, dy) || 1,
+        ex = x + dx + (dx / n) * 9,
+        ey = y + dy + (dy / n) * 15,
+        links = dx / n <= -0.5;
       // Am linken Bildrand ist neben der Pfeilspitze kein Platz, dann steht der Name darüber
       if (links && ex < 70) schreib(c, text, 10, ey - 17, { g: 13, farbe: f2, fett: 560, hof: '#1d262d' });
-      else schreib(c, text, ex, ey, { g: 13, farbe: f2, fett: 560, mitte: Math.abs(dx / n) < 0.5, rechts: links, hof: '#1d262d' });
+      else
+        schreib(c, text, ex, ey, {
+          g: 13,
+          farbe: f2,
+          fett: 560,
+          mitte: Math.abs(dx / n) < 0.5,
+          rechts: links,
+          hof: '#1d262d',
+        });
     };
     if (Math.abs(vor) > 14) name('vorwärts', ax, ay, vx, vy, farbe);
     if (Math.abs(quer) > 14) name('zur Seite', ax, ay, qx, qy, '#c0ccd0');

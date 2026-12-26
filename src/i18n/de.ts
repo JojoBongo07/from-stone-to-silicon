@@ -75,10 +75,12 @@ export const de = {
     unbekanntText: 'Unter dieser Adresse liegt nichts. Vielleicht findest du es über die Suche.',
     keinWebgl: 'Dein Browser zeigt keine 3D-Grafik an. Alle Texte und Werte sind trotzdem verfügbar.',
     webglVerloren: 'Die 3D-Darstellung wurde vom Browser angehalten und wird neu gestartet.',
-    speicher: 'Der Browser erlaubt kein dauerhaftes Speichern. Sichere deinen Fortschritt im Feldbuch als Datei.',
+    speicher:
+      'Der Browser erlaubt kein dauerhaftes Speichern. Sichere deinen Fortschritt im Feldbuch als Datei.',
   },
   drei: {
-    ansicht: (name: string) => `3D-Modell: ${name}. Mit Ziehen oder Pfeiltasten drehen, mit Plus und Minus vergrößern.`,
+    ansicht: (name: string) =>
+      `3D-Modell: ${name}. Mit Ziehen oder Pfeiltasten drehen, mit Plus und Minus vergrößern.`,
     drehen: 'Ziehen zum Drehen',
     naeher: 'Vergrößern',
     weiter: 'Verkleinern',

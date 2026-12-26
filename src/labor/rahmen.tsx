@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { mehrsprachig } from '../i18n/index.ts';
 import { Buehne, type Umfeld } from '../three/buehne.ts';
@@ -18,7 +26,13 @@ export interface Laborplatz {
   loese: (aufgabe: string) => void;
   geloest: ReadonlySet<string>;
 }
-export const LaborKontext = createContext<Laborplatz>({ tisch: null, griffe: null, steuerung: null, loese: () => undefined, geloest: new Set() });
+export const LaborKontext = createContext<Laborplatz>({
+  tisch: null,
+  griffe: null,
+  steuerung: null,
+  loese: () => undefined,
+  geloest: new Set(),
+});
 export const useLabor = (): Laborplatz => useContext(LaborKontext);
 
 export function Tisch({ children }: { children: ReactNode }) {
@@ -44,7 +58,19 @@ export function Gruppe({ titel, children }: { titel?: string; children: ReactNod
 export const Reihe = ({ children }: { children: ReactNode }) => <div className={s.reihe}>{children}</div>;
 
 /** Ablesbare Größe; `anteil` zeichnet einen Balken von 0 bis 1 */
-export function Messwert({ name, wert, einheit, anteil, warnung }: { name: ReactNode; wert: ReactNode; einheit?: string; anteil?: number; warnung?: boolean }) {
+export function Messwert({
+  name,
+  wert,
+  einheit,
+  anteil,
+  warnung,
+}: {
+  name: ReactNode;
+  wert: ReactNode;
+  einheit?: string;
+  anteil?: number;
+  warnung?: boolean;
+}) {
   return (
     <div className={cx(s.messwert, warnung && s.warnung)}>
       <dt>{name}</dt>
@@ -60,7 +86,9 @@ export function Messwert({ name, wert, einheit, anteil, warnung }: { name: React
     </div>
   );
 }
-export const Messwerte = ({ children }: { children: ReactNode }) => <dl className={s.messwerte}>{children}</dl>;
+export const Messwerte = ({ children }: { children: ReactNode }) => (
+  <dl className={s.messwerte}>{children}</dl>
+);
 
 /** Rückmeldung auf die letzte Handlung; wird vorgelesen */
 export const Befund = ({ children, art }: { children: ReactNode; art?: 'gut' | 'schlecht' | null }) => (
@@ -69,13 +97,23 @@ export const Befund = ({ children, art }: { children: ReactNode; art?: 'gut' | '
   </p>
 );
 
-const txt = mehrsprachig({ de: { ohne: 'Dieses Experiment braucht 3D-Grafik (WebGL), die dein Browser gerade nicht bereitstellt.' } });
+const txt = mehrsprachig({
+  de: { ohne: 'Dieses Experiment braucht 3D-Grafik (WebGL), die dein Browser gerade nicht bereitstellt.' },
+});
 
 /**
  * Bindet ein 3D-Programm an ein Canvas. `bau` läuft einmal; der zurückgegebene Zeiger führt
  * zum Programm, damit Regler es verändern können.
  */
-export function useProgramm<P extends Pick<Werkbank, 'szene' | 'kamera'>>(bau: (u: Umfeld) => P): { canvas: RefObject<HTMLCanvasElement | null>; p: RefObject<P | null>; da: boolean; ohne: boolean; umfeld: RefObject<Umfeld | null> } {
+export function useProgramm<P extends Pick<Werkbank, 'szene' | 'kamera'>>(
+  bau: (u: Umfeld) => P,
+): {
+  canvas: RefObject<HTMLCanvasElement | null>;
+  p: RefObject<P | null>;
+  da: boolean;
+  ohne: boolean;
+  umfeld: RefObject<Umfeld | null>;
+} {
   const canvas = useRef<HTMLCanvasElement>(null);
   const p = useRef<P | null>(null);
   const umfeld = useRef<Umfeld | null>(null);
@@ -105,11 +143,30 @@ export function useProgramm<P extends Pick<Werkbank, 'szene' | 'kamera'>>(bau: (
 }
 
 /** Canvas des Tisches mit Beschreibung und Ersatztext */
-export function Leinwand({ r, label, children, onKeyDown, tabIndex }: { r: ReturnType<typeof useProgramm>; label: string; children?: ReactNode; onKeyDown?: (e: React.KeyboardEvent) => void; tabIndex?: number }) {
+export function Leinwand({
+  r,
+  label,
+  children,
+  onKeyDown,
+  tabIndex,
+}: {
+  r: ReturnType<typeof useProgramm>;
+  label: string;
+  children?: ReactNode;
+  onKeyDown?: (e: React.KeyboardEvent) => void;
+  tabIndex?: number;
+}) {
   const t = txt.use();
   return (
     <>
-      <canvas ref={r.canvas} className={s.leinwand} role="img" aria-label={label} tabIndex={tabIndex} onKeyDown={onKeyDown} />
+      <canvas
+        ref={r.canvas}
+        className={s.leinwand}
+        role="img"
+        aria-label={label}
+        tabIndex={tabIndex}
+        onKeyDown={onKeyDown}
+      />
       {r.ohne && <p className={s.ohne}>{t.ohne}</p>}
       {children}
     </>

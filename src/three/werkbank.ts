@@ -54,13 +54,22 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
   szene.add(gruppe);
   const weit = Math.max(...rahmen) * 1.25;
   if (boden !== null) {
-    const m = new THREE.MeshStandardMaterial({ color: w.grund ?? '#262c31', roughness: 0.92, transparent: true });
+    const m = new THREE.MeshStandardMaterial({
+      color: w.grund ?? '#262c31',
+      roughness: 0.92,
+      transparent: true,
+    });
     const R = weit * 3;
     m.onBeforeCompile = (sh) => {
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = position.xy;');
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec2 vU;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = position.xy;');
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', '#include <common>\nvarying vec2 vU;')
-        .replace('#include <opaque_fragment>', `diffuseColor.a = 1.-smoothstep(.34,1.,length(vU)/${R.toFixed(3)});\n#include <opaque_fragment>`);
+        .replace(
+          '#include <opaque_fragment>',
+          `diffuseColor.a = 1.-smoothstep(.34,1.,length(vU)/${R.toFixed(3)});\n#include <opaque_fragment>`,
+        );
     };
     const b = new THREE.Mesh(new THREE.CircleGeometry(R, 72), m);
     b.rotation.x = -Math.PI / 2;
@@ -92,9 +101,16 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
   const kamera = new THREE.PerspectiveCamera(30, 1, weit * 0.05, weit * 40);
   const Z = new THREE.Vector3(...ziel);
   const richtung = new THREE.Vector3(...blick).normalize();
-  const soll = { z: Z.clone(), r: [...rahmen] as [number, number], b: null as THREE.Vector3 | null, an: false };
+  const soll = {
+    z: Z.clone(),
+    r: [...rahmen] as [number, number],
+    b: null as THREE.Vector3 | null,
+    an: false,
+  };
   let orbit: OrbitControls | null = null;
-  let b = 1, h = 1, beruehrt = false;
+  let b = 1,
+    h = 1,
+    beruehrt = false;
   const stelle = (): void => {
     const tv = Math.tan((kamera.fov * Math.PI) / 360);
     const d = Math.max(rahmen[1] / tv, rahmen[0] / (tv * kamera.aspect)) * 1.12;
@@ -134,13 +150,25 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
     // Erst alles messen, dann setzen: So rechnet der Browser den Umbruch nur einmal je Bild
     const l = [...schilder.values()].map(({ el, p, links }) => {
       v.copy(p).project(kamera);
-      const w = el.offsetWidth, hh = el.offsetHeight, x = ((v.x + 1) / 2) * b - (links ? w : w / 2), y = ((1 - v.y) / 2) * h - hh / 2;
-      return { el, w, hh, x: Math.min(b - w - 6, Math.max(6, x)), y: Math.min(h - hh - 6, Math.max(6, y)), sichtbar: v.z <= 1 };
+      const w = el.offsetWidth,
+        hh = el.offsetHeight,
+        x = ((v.x + 1) / 2) * b - (links ? w : w / 2),
+        y = ((1 - v.y) / 2) * h - hh / 2;
+      return {
+        el,
+        w,
+        hh,
+        x: Math.min(b - w - 6, Math.max(6, x)),
+        y: Math.min(h - hh - 6, Math.max(6, y)),
+        sichtbar: v.z <= 1,
+      };
     });
     // Von unten nach oben: Ein Schild, das ein tieferes überdecken würde, rückt höher
     l.sort((q, r) => r.y - q.y);
     l.forEach((q, i) => {
-      for (const r of l.slice(0, i)) if (r.sichtbar && q.x < r.x + r.w && r.x < q.x + q.w && q.y + q.hh + 2 > r.y && r.y + r.hh > q.y) q.y = Math.max(6, r.y - q.hh - 2);
+      for (const r of l.slice(0, i))
+        if (r.sichtbar && q.x < r.x + r.w && r.x < q.x + q.w && q.y + q.hh + 2 > r.y && r.y + r.hh > q.y)
+          q.y = Math.max(6, r.y - q.hh - 2);
       q.el.style.transform = `translate(${Math.round(q.x)}px, ${Math.round(q.y)}px)`;
       q.el.style.visibility = q.sichtbar ? 'visible' : 'hidden';
     });
@@ -205,7 +233,13 @@ export function werkbank(u: Umfeld, w: BankWahl = {}): Werkbank {
         rahmen[0] += (soll.r[0] - rahmen[0]) * f;
         rahmen[1] += (soll.r[1] - rahmen[1]) * f;
         if (soll.b) richtung.lerp(soll.b, f).normalize();
-        if (Z.distanceTo(soll.z) + Math.abs(soll.r[0] - rahmen[0]) + (soll.b ? richtung.distanceTo(soll.b) : 0) < 0.004) soll.an = false;
+        if (
+          Z.distanceTo(soll.z) +
+            Math.abs(soll.r[0] - rahmen[0]) +
+            (soll.b ? richtung.distanceTo(soll.b) : 0) <
+          0.004
+        )
+          soll.an = false;
         stelle();
       }
       const r = (orbit?.update() ?? false) || soll.an;

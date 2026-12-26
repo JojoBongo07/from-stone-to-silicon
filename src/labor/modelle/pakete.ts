@@ -33,9 +33,23 @@ export const KNOTEN: Knoten[] = [
 const n = (id: string): number => KNOTEN.findIndex((k) => k.id === id);
 export const LEITUNGEN: readonly (readonly [number, number])[] = (
   [
-    ['sri', 'utah'], ['sri', 'stanford'], ['sri', 'ucla'], ['sri', 'ucsb'], ['stanford', 'ucla'], ['ucsb', 'ucla'],
-    ['ucla', 'rand'], ['rand', 'sdc'], ['sdc', 'utah'], ['utah', 'mit'], ['rand', 'bbn'], ['case', 'lincoln'],
-    ['case', 'carnegie'], ['carnegie', 'harvard'], ['lincoln', 'mit'], ['mit', 'bbn'], ['bbn', 'harvard'],
+    ['sri', 'utah'],
+    ['sri', 'stanford'],
+    ['sri', 'ucla'],
+    ['sri', 'ucsb'],
+    ['stanford', 'ucla'],
+    ['ucsb', 'ucla'],
+    ['ucla', 'rand'],
+    ['rand', 'sdc'],
+    ['sdc', 'utah'],
+    ['utah', 'mit'],
+    ['rand', 'bbn'],
+    ['case', 'lincoln'],
+    ['case', 'carnegie'],
+    ['carnegie', 'harvard'],
+    ['lincoln', 'mit'],
+    ['mit', 'bbn'],
+    ['bbn', 'harvard'],
   ] as const
 ).map(([a, b]) => [n(a), n(b)] as const);
 
@@ -93,10 +107,14 @@ export interface Gespraech {
   falsch: number;
   ende: number | null;
 }
-export const nachbar = (i: number, k: number): number => (LEITUNGEN[i]![0] === k ? LEITUNGEN[i]![1] : LEITUNGEN[i]![0]);
-export const anschluesse: readonly (readonly number[])[] = KNOTEN.map((_, k) => LEITUNGEN.flatMap(([a, b], i) => (a === k || b === k ? [i] : [])));
+export const nachbar = (i: number, k: number): number =>
+  LEITUNGEN[i]![0] === k ? LEITUNGEN[i]![1] : LEITUNGEN[i]![0];
+export const anschluesse: readonly (readonly number[])[] = KNOTEN.map((_, k) =>
+  LEITUNGEN.flatMap(([a, b], i) => (a === k || b === k ? [i] : [])),
+);
 export const laenge = (i: number): number => {
-  const a = KNOTEN[LEITUNGEN[i]![0]]!, b = KNOTEN[LEITUNGEN[i]![1]]!;
+  const a = KNOTEN[LEITUNGEN[i]![0]]!,
+    b = KNOTEN[LEITUNGEN[i]![1]]!;
   return Math.hypot(a.x - b.x, a.y - b.y);
 };
 /** Laufzeit auf der Leitung, unabhängig von der Länge des Pakets */
@@ -120,9 +138,15 @@ export class Netz {
   }
 
   /** Beste Entfernung von k nach z und die Leitung dorthin; `ohne` schließt eine Leitung aus */
-  beste(k: number, z: number, ohne: number | null = null, mitSchlange = true): { d: number; i: number | null } {
+  beste(
+    k: number,
+    z: number,
+    ohne: number | null = null,
+    mitSchlange = true,
+  ): { d: number; i: number | null } {
     if (k === z) return { d: 0, i: null };
-    let d = WEIT, i: number | null = null;
+    let d = WEIT,
+      i: number | null = null;
     for (const e of anschluesse[k]!) {
       if (e === ohne || this.kaputt.has(e)) continue;
       const w = 1 + this.gehoert[k]![e]![z]! + (mitSchlange ? SCHLANGE * this.schlange(k, e) : 0);
@@ -135,7 +159,9 @@ export class Netz {
   }
   schlange(k: number, i: number): number {
     let w = this.frei[i]![LEITUNGEN[i]![0] === k ? 0 : 1] > this.uhr ? 1 : 0;
-    if (this.nachricht?.art === 'pakete') for (const p of this.nachricht.pakete) if (p.ort.art === 'knoten' && p.ort.k === k && p.ort.i === i) w++;
+    if (this.nachricht?.art === 'pakete')
+      for (const p of this.nachricht.pakete)
+        if (p.ort.art === 'knoten' && p.ort.k === k && p.ort.i === i) w++;
     return w;
   }
   /** Ein Umlauf: Alle nennen gleichzeitig ihren Nachbarn die eigenen Entfernungen */
@@ -149,15 +175,33 @@ export class Netz {
         return KNOTEN.map((_, z) => (eigen[m]![z]!.i === i ? WEIT : eigen[m]![z]!.d));
       }),
     );
-    if (this.nachricht?.art === 'pakete') for (const p of this.nachricht.pakete) if (p.ort.art === 'knoten' && p.ort.i === null) this.leite(p, p.ort.k, null);
+    if (this.nachricht?.art === 'pakete')
+      for (const p of this.nachricht.pakete)
+        if (p.ort.art === 'knoten' && p.ort.i === null) this.leite(p, p.ort.k, null);
   }
 
   /** Zerlegt den Text in Pakete und stellt sie beim Absender an */
   sende(text: string, groesse: number, von = n('ucla'), nach = n('mit')): Nachricht {
-    const m: Nachricht = { art: 'pakete', text, von, nach, start: this.uhr, ende: null, pakete: [], verluste: 0, kappungen: new Set() };
+    const m: Nachricht = {
+      art: 'pakete',
+      text,
+      von,
+      nach,
+      start: this.uhr,
+      ende: null,
+      pakete: [],
+      verluste: 0,
+      kappungen: new Set(),
+    };
     this.nachricht = m;
     for (let ab = 0, nr = 1; ab < text.length; ab += groesse, nr++) {
-      const p: Paket = { nr, text: text.slice(ab, ab + groesse), ab, weg: [von], ort: { art: 'knoten', k: von, i: null, seit: this.uhr } };
+      const p: Paket = {
+        nr,
+        text: text.slice(ab, ab + groesse),
+        ab,
+        weg: [von],
+        ort: { art: 'knoten', k: von, i: null, seit: this.uhr },
+      };
       m.pakete.push(p);
       this.leite(p, von, null);
     }
@@ -167,28 +211,50 @@ export class Netz {
     const z = this.nachricht!.nach;
     let { d, i } = this.beste(k, z, herkunft);
     if (d >= WEIT) ({ d, i } = this.beste(k, z));
-    p.ort = { art: 'knoten', k, i: d >= WEIT ? null : i, seit: p.ort.art === 'knoten' && p.ort.k === k ? p.ort.seit : this.uhr };
+    p.ort = {
+      art: 'knoten',
+      k,
+      i: d >= WEIT ? null : i,
+      seit: p.ort.art === 'knoten' && p.ort.k === k ? p.ort.seit : this.uhr,
+    };
   }
 
   /** Baut wie beim Telefon einen festen Weg auf; er bleibt belegt, bis alles gesagt ist */
   rufe(text: string, von = n('ucla'), nach = n('mit')): Gespraech {
-    const vor = new Map<number, number>(), reihe = [von];
+    const vor = new Map<number, number>(),
+      reihe = [von];
     const da = new Set([von]);
-    for (const k of reihe) for (const i of anschluesse[k]!) {
-      const m = nachbar(i, k);
-      if (this.kaputt.has(i) || da.has(m)) continue;
-      da.add(m);
-      vor.set(m, i);
-      reihe.push(m);
-    }
-    const weg = [nach], kanten: number[] = [];
-    if (da.has(nach)) for (let k = nach; k !== von; k = weg[0]!) {
-      const i = vor.get(k)!;
-      kanten.unshift(i);
-      weg.unshift(nachbar(i, k));
-    }
+    for (const k of reihe)
+      for (const i of anschluesse[k]!) {
+        const m = nachbar(i, k);
+        if (this.kaputt.has(i) || da.has(m)) continue;
+        da.add(m);
+        vor.set(m, i);
+        reihe.push(m);
+      }
+    const weg = [nach],
+      kanten: number[] = [];
+    if (da.has(nach))
+      for (let k = nach; k !== von; k = weg[0]!) {
+        const i = vor.get(k)!;
+        kanten.unshift(i);
+        weg.unshift(nachbar(i, k));
+      }
     const lauf = kanten.reduce((s, i) => s + laufzeit(i), 0);
-    const g: Gespraech = { art: 'leitung', text, von, nach, start: this.uhr, weg: kanten.length ? weg : [], kanten, offen: this.uhr + lauf * 2 + 0.6, stand: kanten.length ? 'aufbau' : 'besetzt', da: '', falsch: 0, ende: null };
+    const g: Gespraech = {
+      art: 'leitung',
+      text,
+      von,
+      nach,
+      start: this.uhr,
+      weg: kanten.length ? weg : [],
+      kanten,
+      offen: this.uhr + lauf * 2 + 0.6,
+      stand: kanten.length ? 'aufbau' : 'besetzt',
+      da: '',
+      falsch: 0,
+      ende: null,
+    };
     this.nachricht = g;
     return g;
   }
@@ -253,17 +319,32 @@ export class Netz {
     }
     // Freie Leitungen holen sich das nächste Paket aus ihrer Schlange
     LEITUNGEN.forEach((l, i) => {
-      if (!this.kaputt.has(i)) for (const r of [0, 1] as const) {
-        if (this.frei[i]![r] > this.uhr) continue;
-        let erstes: Paket | null = null;
-        for (const p of m.pakete)
-          if (p.ort.art === 'knoten' && p.ort.k === l[r] && p.ort.i === i && (!erstes || p.ort.seit < (erstes.ort as { seit: number }).seit)) erstes = p;
-        if (!erstes) continue;
-        const zeichen = KOPF + erstes.text.length, senden = zeichen / RATE;
-        this.frei[i]![r] = this.uhr + senden;
-        const heil = (1 - this.rauschen) ** zeichen;
-        erstes.ort = { art: 'leitung', i, von: l[r], s: 0, dauer: senden + laufzeit(i), bruch: this.z() < heil ? null : 0.15 + this.z() * 0.8 };
-      }
+      if (!this.kaputt.has(i))
+        for (const r of [0, 1] as const) {
+          if (this.frei[i]![r] > this.uhr) continue;
+          let erstes: Paket | null = null;
+          for (const p of m.pakete)
+            if (
+              p.ort.art === 'knoten' &&
+              p.ort.k === l[r] &&
+              p.ort.i === i &&
+              (!erstes || p.ort.seit < (erstes.ort as { seit: number }).seit)
+            )
+              erstes = p;
+          if (!erstes) continue;
+          const zeichen = KOPF + erstes.text.length,
+            senden = zeichen / RATE;
+          this.frei[i]![r] = this.uhr + senden;
+          const heil = (1 - this.rauschen) ** zeichen;
+          erstes.ort = {
+            art: 'leitung',
+            i,
+            von: l[r],
+            s: 0,
+            dauer: senden + laufzeit(i),
+            bruch: this.z() < heil ? null : 0.15 + this.z() * 0.8,
+          };
+        }
     });
     if (m.pakete.every((p) => p.ort.art === 'ziel')) m.ende = this.uhr;
   }
@@ -272,7 +353,8 @@ export class Netz {
     if (g.stand !== 'offen') return;
     const soll = Math.min(g.text.length, Math.floor((this.uhr - g.offen - Netz.verzug(g)) * RATE));
     while (g.da.length < soll) {
-      const c = g.text[g.da.length]!, gestoert = this.z() > (1 - this.rauschen) ** g.kanten.length;
+      const c = g.text[g.da.length]!,
+        gestoert = this.z() > (1 - this.rauschen) ** g.kanten.length;
       if (gestoert) g.falsch++;
       g.da += gestoert ? String.fromCharCode(97 + Math.floor(this.z() * 26)) : c;
     }
@@ -284,10 +366,15 @@ export class Netz {
 }
 
 /** Verschiedene Wege, auf denen die Pakete einer Nachricht ans Ziel kamen */
-export const wege = (m: Nachricht): string[] => [...new Set(m.pakete.filter((p) => p.ort.art === 'ziel').map((p) => p.weg.join('-')))];
+export const wege = (m: Nachricht): string[] => [
+  ...new Set(m.pakete.filter((p) => p.ort.art === 'ziel').map((p) => p.weg.join('-'))),
+];
 /** Reihenfolge, in der die Pakete ankamen */
 export const ankunft = (m: Nachricht): number[] =>
-  m.pakete.filter((p) => p.ort.art === 'ziel').sort((a, b) => (a.ort as { zeit: number }).zeit - (b.ort as { zeit: number }).zeit).map((p) => p.nr);
+  m.pakete
+    .filter((p) => p.ort.art === 'ziel')
+    .sort((a, b) => (a.ort as { zeit: number }).zeit - (b.ort as { zeit: number }).zeit)
+    .map((p) => p.nr);
 
 /** Mittlere Dauer einer Nachricht aus vielen Sendungen im ungestörten Netz */
 export function messe(text: string, groesse: number, rauschen: number, mal = 40): number {

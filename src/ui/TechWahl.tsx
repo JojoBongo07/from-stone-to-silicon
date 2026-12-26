@@ -67,7 +67,9 @@ export function TechWahl({ label, platzhalter, wert, onWahl, leeren, className, 
         placeholder={platzhalter}
         value={q ?? name}
         onFocus={(e) => {
-          void ladeSuchraum().then(() => bereit(true)).catch(() => undefined);
+          void ladeSuchraum()
+            .then(() => bereit(true))
+            .catch(() => undefined);
           e.target.select();
         }}
         onChange={(e) => {

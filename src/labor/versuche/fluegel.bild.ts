@@ -22,7 +22,16 @@ function trage(c: C, x: number, y: number, tiefe: number, bogen: number): void {
   c.stroke();
 }
 
-export function silhouette(c: C, id: 'gleiter' | 'flyer' | 'jet', x: number, y: number, m: number, neigung: number, hell: string, leise: string): void {
+export function silhouette(
+  c: C,
+  id: 'gleiter' | 'flyer' | 'jet',
+  x: number,
+  y: number,
+  m: number,
+  neigung: number,
+  hell: string,
+  leise: string,
+): void {
   c.save();
   c.translate(x, y);
   c.scale(m, m);

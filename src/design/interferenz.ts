@@ -15,15 +15,19 @@ const lobe = (x: number, m: number, s1: number, s2: number): number => {
 };
 // Analytische Näherung der CIE-1931-Normspektralwertfunktionen (Wyman, Sloan & Shirley 2013)
 const xBar = (l: number): number =>
-  1.056 * lobe(l, 599.8, 0.0264, 0.0323) + 0.362 * lobe(l, 442.0, 0.0624, 0.0374) - 0.065 * lobe(l, 501.1, 0.049, 0.0382);
-const yBar = (l: number): number => 0.821 * lobe(l, 568.8, 0.0213, 0.0247) + 0.286 * lobe(l, 530.9, 0.0613, 0.0322);
-const zBar = (l: number): number => 1.217 * lobe(l, 437.0, 0.0845, 0.0278) + 0.681 * lobe(l, 459.0, 0.0385, 0.0725);
+  1.056 * lobe(l, 599.8, 0.0264, 0.0323) +
+  0.362 * lobe(l, 442.0, 0.0624, 0.0374) -
+  0.065 * lobe(l, 501.1, 0.049, 0.0382);
+const yBar = (l: number): number =>
+  0.821 * lobe(l, 568.8, 0.0213, 0.0247) + 0.286 * lobe(l, 530.9, 0.0613, 0.0322);
+const zBar = (l: number): number =>
+  1.217 * lobe(l, 437.0, 0.0845, 0.0278) + 0.681 * lobe(l, 459.0, 0.0385, 0.0725);
 
 /** Normlicht D65, 380–780 nm in 10-nm-Schritten */
 const D65 = [
-  49.98, 54.65, 82.75, 91.49, 93.43, 86.68, 104.86, 117.01, 117.81, 114.86, 115.92, 108.81, 109.35, 107.8, 104.79,
-  107.69, 104.41, 104.05, 100.0, 96.33, 95.79, 88.69, 90.01, 89.6, 87.7, 83.29, 83.7, 80.03, 80.21, 82.28, 78.28,
-  69.72, 71.61, 74.35, 61.6, 69.89, 75.09, 63.59, 46.42, 66.81, 63.38,
+  49.98, 54.65, 82.75, 91.49, 93.43, 86.68, 104.86, 117.01, 117.81, 114.86, 115.92, 108.81, 109.35, 107.8,
+  104.79, 107.69, 104.41, 104.05, 100.0, 96.33, 95.79, 88.69, 90.01, 89.6, 87.7, 83.29, 83.7, 80.03, 80.21,
+  82.28, 78.28, 69.72, 71.61, 74.35, 61.6, 69.89, 75.09, 63.59, 46.42, 66.81, 63.38,
 ];
 
 /** Lineares sRGB der Interferenzfarbe für den Gangunterschied `gamma` in Nanometern, in den Farbraum entsättigt. */
@@ -60,7 +64,14 @@ const encode = (c: number): number => (c <= 0.0031308 ? 12.92 * c : 1.055 * c **
 const decode = (c: number): number => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 
 export const toHex = (lin: RGB): string =>
-  '#' + lin.map((c) => Math.round(encode(Math.min(1, Math.max(0, c))) * 255).toString(16).padStart(2, '0')).join('');
+  '#' +
+  lin
+    .map((c) =>
+      Math.round(encode(Math.min(1, Math.max(0, c))) * 255)
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('');
 
 export const hexToLinear = (hex: string): RGB =>
   [1, 3, 5].map((i) => decode(parseInt(hex.slice(i, i + 2), 16) / 255)) as RGB;

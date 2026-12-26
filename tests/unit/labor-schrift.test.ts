@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { HOECHSTE, SYSTEME, kern60, raetsel, stellen, zeichen, zeichenFuer } from '../../src/labor/modelle/zahlschrift.ts';
+import {
+  HOECHSTE,
+  SYSTEME,
+  kern60,
+  raetsel,
+  stellen,
+  zeichen,
+  zeichenFuer,
+} from '../../src/labor/modelle/zahlschrift.ts';
 import { zufall } from '../../src/core/zufall.ts';
 
 describe('Eine Zahl, sieben Schriften', () => {
@@ -13,12 +21,21 @@ describe('Eine Zahl, sieben Schriften', () => {
       }
   });
   it('füllt auf Wunsch leere Stellen vorn auf', () => {
-    expect(stellen('quipu', 304, 4)).toEqual([{ wert: 1000, ziffer: 0 }, { wert: 100, ziffer: 3 }, { wert: 10, ziffer: 0 }, { wert: 1, ziffer: 4 }]);
+    expect(stellen('quipu', 304, 4)).toEqual([
+      { wert: 1000, ziffer: 0 },
+      { wert: 100, ziffer: 3 },
+      { wert: 10, ziffer: 0 },
+      { wert: 1, ziffer: 4 },
+    ]);
   });
   it('kennt bekannte Beispiele', () => {
     expect(stellen('keil', 205).map((s) => s.ziffer)).toEqual([3, 25]);
     expect(stellen('maya', 2026).map((s) => s.ziffer)).toEqual([5, 1, 6]);
-    expect(stellen('binaer', 13).map((s) => s.ziffer).join('')).toBe('1101');
+    expect(
+      stellen('binaer', 13)
+        .map((s) => s.ziffer)
+        .join(''),
+    ).toBe('1101');
   });
   it('zählt die Zeichen, die man schreiben muss', () => {
     expect(zeichen('aegypten', 1000)).toBe(1);

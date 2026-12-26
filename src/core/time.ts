@@ -52,7 +52,8 @@ type Datiert = Pick<TechCore, 'jahr' | 'bis' | 'genauigkeit'>;
 export function datierung(t: Datiert): string {
   const { jahr, bis, genauigkeit } = t;
   if (genauigkeit === 'spanne' && bis !== undefined) {
-    if (jahr <= -1_000_000 && bis <= -1_000_000) return `vor ${zahl(-jahr / 1e6, 1)}–${zahl(-bis / 1e6, 1)} Mio. Jahren`;
+    if (jahr <= -1_000_000 && bis <= -1_000_000)
+      return `vor ${zahl(-jahr / 1e6, 1)}–${zahl(-bis / 1e6, 1)} Mio. Jahren`;
     if (jahr <= VOR_GRENZE && bis <= VOR_GRENZE) return `vor ${zahl(alter(jahr))}–${zahl(alter(bis))} Jahren`;
     if (jahr < 0 && bis < 0) return `${zahl(-jahr)}–${zahl(-bis)} v. Chr.`;
     if (jahr < 0) return `${vChr(jahr)} – ${bis} n. Chr.`;

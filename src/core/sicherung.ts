@@ -45,7 +45,8 @@ export function spieleEin(s: Sicherung, art: 'vereinen' | 'ersetzen'): { ohnePla
   f.ersetze(art === 'ersetzen' ? s.feldbuch : vereine(auszug(f), s.feldbuch));
   let ohnePlatz = 0;
   for (const t of s.taeler) {
-    const da = taeler(), alt = da.find((x) => x.id === t.id);
+    const da = taeler(),
+      alt = da.find((x) => x.id === t.id);
     if (alt && alt.zeit >= t.zeit) continue;
     if (!alt && da.length >= PLAETZE) ohnePlatz++;
     else sichere(t);

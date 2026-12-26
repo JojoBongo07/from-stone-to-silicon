@@ -50,7 +50,15 @@ float fein(vec2 q){ return 1.-smoothstep(.25,.8,max(fwidth(q.x),fwidth(q.y))); }
 interface Muster {
   h: string;
   f: string;
-  grund: { farbe: string; farbe2?: string; farbe3?: string; rau: number; metall?: number; relief: number; p?: [number, number, number, number] };
+  grund: {
+    farbe: string;
+    farbe2?: string;
+    farbe3?: string;
+    rau: number;
+    metall?: number;
+    relief: number;
+    p?: [number, number, number, number];
+  };
 }
 const M = (h: string, f: string, grund: Muster['grund']): Muster => ({ h, f, grund });
 
@@ -108,11 +116,12 @@ const MUSTER = {
     `float a=f3(p*3.+3.); c=mix(c,uC2,smoothstep(.35,.65,a)); c=mix(c,uC3,smoothstep(.55,.75,f3(p*6.))*.6); c*=.75+.45*h; m*=1.-smoothstep(.3,.55,a)*.8; r=clamp(.55+.4*a,.3,1.);`,
     { farbe: '#4c4a49', farbe2: '#7d472c', farbe3: '#a7673a', rau: 0.75, metall: 0.75, relief: 0.018 },
   ),
-  guss: M(
-    `return n3(p*48.)*.35+f3(p*8.)*.4;`,
-    `c*=.82+.34*f3(p*3.); r=clamp(r+.12*(h-.4),.2,1.);`,
-    { farbe: '#3b3f42', rau: 0.55, metall: 0.85, relief: 0.006 },
-  ),
+  guss: M(`return n3(p*48.)*.35+f3(p*8.)*.4;`, `c*=.82+.34*f3(p*3.); r=clamp(r+.12*(h-.4),.2,1.);`, {
+    farbe: '#3b3f42',
+    rau: 0.55,
+    metall: 0.85,
+    relief: 0.006,
+  }),
   leder: M(
     `vec2 z=zell(p*16.); return smoothstep(.0,.5,z.y-z.x)*.5+n3(p*5.)*.6;`,
     `c=mix(c,uC2,smoothstep(.38,.7,f3(p*2.2))); c*=.78+.34*h; r=clamp(r-.12*h+.05,.2,1.);`,
@@ -138,11 +147,12 @@ const MUSTER = {
     `float s=n3(vec3(p.x*11.,p.y*.7,1.)),t=n3(vec3(p.x*.7,p.y*11.,7.)); c=mix(c,uC2,(s*.6+t*.4-.3)*1.1); c*=.86+.26*h;`,
     { farbe: '#d7bf8a', farbe2: '#a98a50', rau: 0.9, relief: 0.008 },
   ),
-  seil: M(
-    `return n3(vec3(p.x*40.,p.y*9.,p.z*40.));`,
-    `c=mix(c,uC2,n3(p*vec3(9.,2.,9.))*.7); c*=.62+.6*h;`,
-    { farbe: '#b99a63', farbe2: '#8a6c3f', rau: 0.95, relief: 0.012 },
-  ),
+  seil: M(`return n3(vec3(p.x*40.,p.y*9.,p.z*40.));`, `c=mix(c,uC2,n3(p*vec3(9.,2.,9.))*.7); c*=.62+.6*h;`, {
+    farbe: '#b99a63',
+    farbe2: '#8a6c3f',
+    rau: 0.95,
+    relief: 0.012,
+  }),
   stroh: M(
     `return n3(vec3(p.x*34.,p.y*2.2,p.z*34.))*.9+n3(vec3(p.x*90.,p.y*5.,p.z*90.))*.35;`,
     `c=mix(uC2,c,h); c*=.75+.4*n3(p*3.);`,
@@ -176,12 +186,26 @@ const MUSTER = {
   mauer: M(
     `vec2 q=ebene(p)/uP.xy; float rz=floor(q.y); q.x+=.5*mod(rz,2.); vec2 f=abs(fract(q)-.5); vec2 g=(.5-f)*uP.xy; float fuge=mix(.85,smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)),fein(q)); return fuge*.8+f3(p*6.)*.35;`,
     `vec2 q=ebene(p)/uP.xy; float rz=floor(q.y); q.x+=.5*mod(rz,2.); vec2 i=floor(q); vec2 f=abs(fract(q)-.5); vec2 g=(.5-f)*uP.xy; float k=fein(q); float fuge=mix(.85,smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)),k); float z=mix(.5,h31(vec3(i,3.)),k); c=mix(c,uC2,z*.8); c*=.78+.4*f3(p*4.); c=mix(uC3,c,fuge);`,
-    { farbe: '#b7a688', farbe2: '#93825f', farbe3: '#5b5140', rau: 0.92, relief: 0.02, p: [0.4, 0.2, 0.016, 0] },
+    {
+      farbe: '#b7a688',
+      farbe2: '#93825f',
+      farbe3: '#5b5140',
+      rau: 0.92,
+      relief: 0.02,
+      p: [0.4, 0.2, 0.016, 0],
+    },
   ),
   raster: M(
     `vec2 q=ebene(p)/uP.xy; vec2 g=(.5-abs(fract(q)-.5))*uP.xy; return mix(.85,smoothstep(uP.z*.4,uP.z*1.4,min(g.x,g.y)),fein(q))*.8;`,
     `vec2 q=ebene(p)/uP.xy; vec2 g=(.5-abs(fract(q)-.5))*uP.xy; float k=fein(q); c=mix(c,uC2,mix(.5,h31(vec3(floor(q),3.)),k)); c=mix(uC3,c,mix(.9,smoothstep(uP.z*.45,uP.z*.75,min(g.x,g.y)),k));`,
-    { farbe: '#c9cecd', farbe2: '#bfc5c4', farbe3: '#8b9392', rau: 0.6, relief: 0.004, p: [0.6, 0.6, 0.02, 0] },
+    {
+      farbe: '#c9cecd',
+      farbe2: '#bfc5c4',
+      farbe3: '#8b9392',
+      rau: 0.6,
+      relief: 0.004,
+      p: [0.6, 0.6, 0.02, 0],
+    },
   ),
   dielen: M(
     `vec2 q=ebene(p); float b=floor(q.x/uP.x); float g=min(fract(q.x/uP.x),1.-fract(q.x/uP.x))*uP.x; return mix(.9,smoothstep(0.,uP.z,g),fein(vec2(q.x/uP.x,0.)))*.8+n3(vec3(q.x*60.,q.y*3.,b*7.))*.3;`,
@@ -203,13 +227,21 @@ const MUSTER = {
     `float a=n3(p*9.+3.); c=mix(uC2,c,smoothstep(.25,.75,a)); c=mix(c,uC3,smoothstep(.62,.85,n3(p*17.))*.6); c*=.62+.6*h;`,
     { farbe: '#5f7238', farbe2: '#2f3f20', farbe3: '#9aa552', rau: 0.95, relief: 0.14 },
   ),
-  kunststoff: M(`return n3(p*90.)*.4;`, `c*=.98+.04*n3(p*2.);`, { farbe: '#2c2f33', rau: 0.42, relief: 0.0012 }),
-  gummi: M(`return n3(p*70.)*.5;`, `c*=.85+.3*n3(p*5.);`, { farbe: '#1c1c1d', rau: 0.85, relief: 0.003 }),
-  glas: M(`return n3(p*2.);`, `float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.6); diffuseColor.a=mix(opacity,.92,fr);`, {
-    farbe: '#b9cfcf',
-    rau: 0.05,
-    relief: 0.002,
+  kunststoff: M(`return n3(p*90.)*.4;`, `c*=.98+.04*n3(p*2.);`, {
+    farbe: '#2c2f33',
+    rau: 0.42,
+    relief: 0.0012,
   }),
+  gummi: M(`return n3(p*70.)*.5;`, `c*=.85+.3*n3(p*5.);`, { farbe: '#1c1c1d', rau: 0.85, relief: 0.003 }),
+  glas: M(
+    `return n3(p*2.);`,
+    `float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.6); diffuseColor.a=mix(opacity,.92,fr);`,
+    {
+      farbe: '#b9cfcf',
+      rau: 0.05,
+      relief: 0.002,
+    },
+  ),
   wafer: M(
     `return 0.;`,
     `float mu=dot(normalize(vViewPosition),normal); vec2 q=p.xz*uP.x; vec2 f=abs(fract(q)-.5); float ritz=smoothstep(.44,.48,max(f.x,f.y)); vec2 i=floor(q);
@@ -225,7 +257,15 @@ const MUSTER = {
   chip: M(
     `return 0.;`,
     `vec2 q=ebene(p)*uP.x; float gr=h31(vec3(floor(q/4.),5.)); vec2 z=gr>.5?q:q*vec2(.5,2.); vec2 i=floor(z),f=fract(z); float k=h31(vec3(i,1.+floor(gr*9.))); vec3 a=mix(uC2,uC3,h31(vec3(floor(q/4.),2.))); c=mix(c,a*(.55+.7*k),smoothstep(.04,.1,min(f.x,f.y))*fein(q*.6)); vec2 g=fract(q/4.); c*=.35+.65*smoothstep(.0,.04,min(g.x,g.y));`,
-    { farbe: '#3a3f47', farbe2: '#6f7fa8', farbe3: '#b9964f', rau: 0.3, metall: 0.7, relief: 0, p: [14, 0, 0, 0] },
+    {
+      farbe: '#3a3f47',
+      farbe2: '#6f7fa8',
+      farbe3: '#b9964f',
+      rau: 0.3,
+      metall: 0.7,
+      relief: 0,
+      p: [14, 0, 0, 0],
+    },
   ),
 } satisfies Record<string, Muster>;
 
@@ -240,7 +280,10 @@ export function stoff(art: StoffArt, wahl: StoffWahl = {}): THREE.MeshStandardMa
 }
 
 /** Eigener Stoff, dessen Werte sich zur Laufzeit ändern dürfen. */
-export function neuerStoff(art: StoffArt, wahl: StoffWahl = {}): THREE.MeshStandardMaterial & { userData: { u: StoffWerte } } {
+export function neuerStoff(
+  art: StoffArt,
+  wahl: StoffWahl = {},
+): THREE.MeshStandardMaterial & { userData: { u: StoffWerte } } {
   const mu: Muster = MUSTER[art];
   const g = mu.grund;
   const glas = art === 'glas';
@@ -335,7 +378,8 @@ export const S = {
   bambus: () => stoff('holz', { farbe: '#c6a75e', farbe2: '#9a7c3b', p: [0.3, 0, 0, 0], rau: 0.5 }),
   stein: () => stoff('stein'),
   kalkstein: () => stoff('stein', { farbe: '#cdbf9f', farbe2: '#b3a27d', farbe3: '#e3d8bf' }),
-  marmor: () => stoff('stein', { farbe: '#e4e0d8', farbe2: '#cfcac1', farbe3: '#f2efe9', rau: 0.5, relief: 0.25 }),
+  marmor: () =>
+    stoff('stein', { farbe: '#e4e0d8', farbe2: '#cfcac1', farbe3: '#f2efe9', rau: 0.5, relief: 0.25 }),
   basalt: () => stoff('stein', { farbe: '#4a4b4c', farbe2: '#343536', farbe3: '#6f706e' }),
   sandstein: () => stoff('stein', { farbe: '#b98f63', farbe2: '#9a7049', farbe3: '#d8b88a', relief: 0.7 }),
   granit: () => stoff('granit'),
@@ -354,7 +398,8 @@ export const S = {
   gold: () => stoff('metall', { farbe: '#e2b04a', farbe2: '#b57f2a', p: [0.1, 0, 0, 0], rau: 0.22 }),
   silber: () => stoff('metall', { farbe: '#d5d6d6', farbe2: '#6c6a66', p: [0.18, 0, 0, 0], rau: 0.25 }),
   eisen: () => stoff('metall', { farbe: '#6d6e70', farbe2: '#5a3a28', p: [0.3, 0, 0, 0], rau: 0.5 }),
-  schmiedeeisen: () => stoff('gehaemmert', { farbe: '#55575a', farbe2: '#6b412b', p: [0.22, 0, 0, 0], rau: 0.5, relief: 0.7 }),
+  schmiedeeisen: () =>
+    stoff('gehaemmert', { farbe: '#55575a', farbe2: '#6b412b', p: [0.22, 0, 0, 0], rau: 0.5, relief: 0.7 }),
   rost: () => stoff('rost'),
   guss: () => stoff('guss'),
   stahl: () => stoff('metall', { farbe: '#b3b8bc', farbe2: '#83888c', p: [0, 0, 0, 0], rau: 0.26 }),

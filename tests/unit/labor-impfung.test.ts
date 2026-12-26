@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { KRANKHEITEN, LEUTE, Siedlung, endgroesse, schwelle, type Krankheit } from '../../src/labor/modelle/impfung.ts';
+import {
+  KRANKHEITEN,
+  LEUTE,
+  Siedlung,
+  endgroesse,
+  schwelle,
+  type Krankheit,
+} from '../../src/labor/modelle/impfung.ts';
 
 const [grippe, pocken, masern] = KRANKHEITEN as [Krankheit, Krankheit, Krankheit];
 const laeufe = (k: Krankheit, v: number, ring: boolean, n = 15): Siedlung[] =>
@@ -12,7 +19,13 @@ const mitte = (l: number[]): number => l.sort((a, b) => a - b)[Math.floor(l.leng
 
 describe('Ansteckung', () => {
   it('endet so, wie Kermack und McKendrick es ausrechnen', () => {
-    for (const [k, v] of [[grippe, 0], [pocken, 0.4], [pocken, 0.6], [masern, 0.6], [masern, 0.8]] as const) {
+    for (const [k, v] of [
+      [grippe, 0],
+      [pocken, 0.4],
+      [pocken, 0.6],
+      [masern, 0.6],
+      [masern, 0.8],
+    ] as const) {
       const m = mitte(laeufe(k, v, false).map((w) => w.jetzt.je / LEUTE));
       expect(Math.abs(m - endgroesse(k.r0, v)), `${k.id} ${v}`).toBeLessThan(0.05);
     }
@@ -20,7 +33,11 @@ describe('Ansteckung', () => {
   it('bleibt oberhalb der Schwelle klein', () => {
     expect(schwelle(5)).toBeCloseTo(0.8, 6);
     expect(endgroesse(5, 0.82)).toBe(0);
-    for (const [k, v] of [[pocken, 0.85], [masern, 0.95]] as const) expect(mitte(laeufe(k, v, false).map((w) => w.jetzt.je / LEUTE))).toBeLessThan(0.03);
+    for (const [k, v] of [
+      [pocken, 0.85],
+      [masern, 0.95],
+    ] as const)
+      expect(mitte(laeufe(k, v, false).map((w) => w.jetzt.je / LEUTE))).toBeLessThan(0.03);
   });
   it('lässt sich bei Pocken mit Ringen um jeden Fall stoppen, meist mit weniger als einem Drittel Geimpfter', () => {
     const l = laeufe(pocken, 0, true, 40);

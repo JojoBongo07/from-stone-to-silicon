@@ -51,15 +51,9 @@ export function Start() {
             <KnopfVerweis art="haupt" icon="reise" href={href('reise', weiter?.id)}>
               {weiter ? t.fortsetzen(weiter.titel) : t.beginnen}
             </KnopfVerweis>
-            <KnopfVerweis href={href('baum')}>
-              {t.baum}
-            </KnopfVerweis>
-            <KnopfVerweis href={href('werkstatt')}>
-              {t.werkstatt}
-            </KnopfVerweis>
-            <KnopfVerweis href={href('tal')}>
-              {t.tal}
-            </KnopfVerweis>
+            <KnopfVerweis href={href('baum')}>{t.baum}</KnopfVerweis>
+            <KnopfVerweis href={href('werkstatt')}>{t.werkstatt}</KnopfVerweis>
+            <KnopfVerweis href={href('tal')}>{t.tal}</KnopfVerweis>
           </div>
           <p className={s.bildtext}>{hochkant ? t.bildtextHochkant : t.bildtext}</p>
         </Schild>
@@ -77,7 +71,14 @@ export function Start() {
             schliff.current?.drehe(0);
           }}
         >
-          <Duennschliff griff={schliff} kanten={KANTEN} hochkant={hochkant} aktiv={aktiv} auftakt className={s.bild} />
+          <Duennschliff
+            griff={schliff}
+            kanten={KANTEN}
+            hochkant={hochkant}
+            aktiv={aktiv}
+            auftakt
+            className={s.bild}
+          />
           <ol className={s.schichten}>
             {liste.map((e, i) => (
               <li key={e.id} style={lage(i)}>

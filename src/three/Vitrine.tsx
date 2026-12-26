@@ -85,7 +85,13 @@ export function Vitrine({ id, name, className, children }: Props) {
   const bild = bildVon(id);
   return (
     <figure className={cx('flint', s.vitrine, className)}>
-      <div className={s.flaeche} role="img" aria-label={t.drei.ansicht(name)} tabIndex={lage === 'da' ? 0 : -1} onKeyDown={taste}>
+      <div
+        className={s.flaeche}
+        role="img"
+        aria-label={t.drei.ansicht(name)}
+        tabIndex={lage === 'da' ? 0 : -1}
+        onKeyDown={taste}
+      >
         {bild && lage !== 'da' && <img src={bild} alt="" className={s.bild} />}
         {/* Neues Canvas je Exponat: Ein freigegebener WebGL-Kontext lässt sich nicht wiederverwenden */}
         <canvas key={id} ref={canvas} className={s.canvas} data-lage={lage} />
@@ -122,7 +128,15 @@ export function Vitrine({ id, name, className, children }: Props) {
             <span>{t.drei.drehen}</span>
           </span>
           <div className={s.knoepfe}>
-            {ex?.hinweis && <SymbolKnopf name="info" label={t.drei.modell} className={s.info} aria-expanded={offen} onClick={() => setOffen(!offen)} />}
+            {ex?.hinweis && (
+              <SymbolKnopf
+                name="info"
+                label={t.drei.modell}
+                className={s.info}
+                aria-expanded={offen}
+                onClick={() => setOffen(!offen)}
+              />
+            )}
             {ex?.takt && (
               <SymbolKnopf
                 name={laeuft ? 'pause' : 'abspielen'}

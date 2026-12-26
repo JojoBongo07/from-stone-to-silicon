@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { AUFTRAEGE, REIHE, STOFFE, biege, federarbeit, feuerFuer, grenzlast, imFeuer, lastVon, mohs, pruefe, ritzt, verlauf } from '../../src/labor/modelle/material.ts';
+import {
+  AUFTRAEGE,
+  REIHE,
+  STOFFE,
+  biege,
+  federarbeit,
+  feuerFuer,
+  grenzlast,
+  imFeuer,
+  lastVon,
+  mohs,
+  pruefe,
+  ritzt,
+  verlauf,
+} from '../../src/labor/modelle/material.ts';
 
 describe('Materialvergleich', () => {
   it('ordnet die Härten wie die Ritzprobe', () => {
