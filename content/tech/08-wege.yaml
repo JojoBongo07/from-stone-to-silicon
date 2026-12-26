@@ -312,12 +312,12 @@
   stationen:
     - { jahr: 370, art: erfindung, ort: "Alexandria, Ägypten", region: nordafrika, lat: 31.2, lon: 29.9, text: "Theon beschreibt Bau und Gebrauch." }
     - { jahr: 850, art: weiterentwicklung, ort: "Bagdad, Irak", region: westasien, lat: 33.34, lon: 44.4, text: "Instrumente für Gebetszeiten und Gebetsrichtung." }
-    - { jahr: 1030, art: weiterentwicklung, ort: "Toledo, Spanien", region: europa, lat: 39.86, lon: -4.03, text: "Az-Zarqali entwirft eine Platte, die für alle Breiten gilt." }
+    - { jahr: 1048, art: weiterentwicklung, ort: "Toledo, Spanien", region: europa, lat: 39.86, lon: -4.03, text: "Az-Zarqali entwirft eine Platte, die für alle Breiten gilt." }
   links:
     - { von: antikythera, typ: plausibel, text: "Beide bilden den Himmel mechanisch nach." }
     - { von: kalender, typ: historisch, text: "Beobachtung des Himmels ordnet Tag und Jahr." }
     - { von: algebra, typ: parallel, text: "Dieselben Gelehrten trieben Rechenkunst und Instrumentenbau." }
-  quellen: [king-2005, evans-1998, king-1999]
+  quellen: [king-2005, evans-1998, king-1999, puig-2007]
 
 - id: windmuehle
   epoche: wege
@@ -648,7 +648,7 @@
   auch: [Dschunke, Schott, Heckruder, Zheng He, Quanzhou]
   kurz: Wasserdichte Schotten, Ruder am Heck, Segel mit Latten. Chinas Handelsschiffe waren jahrhundertelang die größten und sichersten.
   personen:
-    - { name: Zheng He, leben: "1371–1433", rolle: "führte sieben Flotten bis Ostafrika" }
+    - { name: Zheng He, leben: "1371–1433", rolle: "führte sieben große Flotten in den Indischen Ozean" }
   materialien: [Tanne, Kiefer, Kampferholz, Eisennägel, Tungöl]
   problem: >-
     Der Handel mit Porzellan und Seide ging über Monate auf offener See. Ein einziges Leck kostete Schiff, Ladung und
@@ -671,7 +671,7 @@
   stationen:
     - { jahr: 1100, art: weiterentwicklung, ort: "Quanzhou, China", region: ostasien, lat: 24.87, lon: 118.68, text: "Hafen für Fahrten bis Arabien, Schiffe mit Kompass und Schotten." }
     - { jahr: 1405, art: skalierung, ort: "Nanjing, China", region: ostasien, lat: 32.06, lon: 118.77, text: "Zheng Hes erste Flotte mit über 27000 Menschen." }
-    - { jahr: 1418, art: verbreitung, ort: "Malindi, Kenia", region: ostafrika, lat: -3.22, lon: 40.12, text: "Die Flotte erreicht Ostafrika und bringt eine Giraffe heim." }
+    - { jahr: 1418, art: verbreitung, ort: "Malindi, Kenia", region: ostafrika, lat: -3.22, lon: 40.12, text: "Die fünfte Flotte erreicht Ostafrika. Auf der Rückreise sind Löwen, Zebras und Giraffen an Bord." }
   links:
     - { von: segel, typ: technisch, text: "Das Segel bekommt Latten und dreht sich um den Mast." }
     - { von: boot, typ: technisch, text: "Flussschiffe mit Querwänden waren das Vorbild." }

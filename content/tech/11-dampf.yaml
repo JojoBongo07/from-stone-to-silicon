@@ -13,8 +13,8 @@
     - { name: Henry Cort, leben: "um 1740–1800", rolle: "entwickelte das Puddelverfahren" }
   materialien: [Eisenerz, Koks, Kalkstein, Ziegel]
   problem: >-
-    Für eine Tonne Eisen verbrannte ein Hochofen die Holzkohle von mehreren Hektar Wald. Rohe Steinkohle taugte nicht: Ihr
-    Schwefel macht Eisen brüchig.
+    Für eine Tonne Eisen verbrannte ein Hochofen so viel Holz, wie auf mehreren Hektar Wald in einem Jahr nachwächst. Rohe
+    Steinkohle taugte nicht: Ihr Schwefel macht Eisen brüchig.
   funktion: >-
     Erhitzt man Steinkohle ohne Luft, entweichen Gase, Teer und viel Schwefel. Zurück bleibt Koks, fast reiner Kohlenstoff
     und so fest, dass er das Gewicht hoher Erzsäulen trägt. Darum konnten Öfen wachsen. Kalkstein bindet den Rest des Schwefels
@@ -373,7 +373,7 @@
     hatten etwas Richtiges gesehen, denn Nerven arbeiten tatsächlich elektrisch.
   debatte: >-
     Ein Tongefäß aus der Nähe von Bagdad wird oft als antike Batterie gezeigt. Es fehlt jeder Hinweis auf Drähte oder eine Nutzung.
-    Wahrscheinlich war es ein Behälter für Schriftrollen.
+    Viele Fachleute halten es für einen Behälter für Schriftrollen.
   stationen:
     - { jahr: 1800, art: erfindung, ort: "Como und Pavia, Italien", region: europa, lat: 45.19, lon: 9.16, text: "Volta beschreibt die Säule in einem Brief an die Royal Society." }
     - { jahr: 1859, art: weiterentwicklung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.35, text: "Gaston Planté baut den wiederaufladbaren Bleiakku." }
@@ -654,7 +654,7 @@
     Eisenkern verstärkt das Feld noch einmal hundert- bis tausendfach. Schaltet man den Strom ab, ist der Magnet weg.
   herstellung: >-
     Sturgeon wickelte blanken Draht um ein lackiertes Hufeisen. Henry isolierte stattdessen den Draht mit Seidenstreifen und konnte
-    ihn in vielen Lagen wickeln. Sein stärkster Magnet hob fast eine Tonne.
+    ihn in vielen Lagen wickeln. Sein Magnet für die Universität Yale hob 1831 fast eine Tonne.
   wirkung: >-
     Ein Magnet, den man schalten kann, ist die Grundlage für Klingel, Telegraf, Relais, Motor und Lautsprecher. Festplatten und
     Kernspintomografen beruhen auf derselben Entdeckung.
@@ -828,7 +828,7 @@
     darum dachte er in Linien und Feldern.
   debatte: >-
     Joseph Henry in Albany sah denselben Effekt etwa zur gleichen Zeit, veröffentlichte aber später. Das Dynamoprinzip fanden neben
-    Siemens auch Anyos Jedlik, Charles Wheatstone und Samuel Varley.
+    Siemens auch Ányos Jedlik, Charles Wheatstone und Samuel Varley.
   stationen:
     - { jahr: 1831, art: entdeckung, ort: "London, England", region: europa, lat: 51.51, lon: -0.14, text: "Faradays Versuche an der Royal Institution." }
     - { jahr: 1832, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.85, lon: 2.34, text: "Pixiis Maschine mit Handkurbel." }
@@ -952,7 +952,7 @@
     Börsen, Zeitungen, Züge und Kriege liefen nach einem neuen Takt. Preise in entfernten Städten glichen sich an. Kolonialmächte
     regierten nun per Draht.
   besonders: >-
-    Um herauszufinden, welche Buchstaben am häufigsten sind, zählte man die Lettern in den Setzkästen einer Druckerei.
+    Welche Buchstaben sind am häufigsten? Alfred Vail soll dafür in einer Druckerei die Lettern in den Setzkästen gezählt haben.
   stationen:
     - { jahr: 1794, art: erfindung, ort: "Paris bis Lille, Frankreich", region: europa, lat: 50.63, lon: 3.06, text: "Claude Chappes Türme mit schwenkbaren Armen." }
     - { jahr: 1833, art: erfindung, ort: "Göttingen, Deutschland", region: europa, lat: 51.53, lon: 9.94, text: "Gauß und Weber verbinden Sternwarte und Labor mit Draht." }
@@ -1035,7 +1035,8 @@
     Kleidung in festen Größen aus dem Laden wurde üblich. Heimarbeiterinnen nähten schneller und verdienten pro Stück weniger. Die
     Maschine auf Raten war einer der ersten großen Käufe vieler Familien.
   besonders: >-
-    1841 zerstörten Pariser Schneider Thimonniers Werkstatt mit achtzig Maschinen, aus Angst um ihre Arbeit.
+    In Paris ließ Thimonnier Uniformen auf achtzig Maschinen nähen. Im Januar 1831 stürmten Schneider die Werkstatt und
+    zerschlugen sie, aus Angst um ihre Arbeit.
   stationen:
     - { jahr: 1830, art: erfindung, ort: "Saint-Étienne, Frankreich", region: europa, lat: 45.44, lon: 4.39, text: "Thimonnier näht mit einem Faden im Kettenstich." }
     - { jahr: 1846, art: erfindung, ort: "Cambridge, USA", region: nordamerika, lat: 42.37, lon: -71.11, text: "Howes Patent." }

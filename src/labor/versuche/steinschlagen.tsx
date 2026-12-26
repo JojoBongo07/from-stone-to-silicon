@@ -27,7 +27,7 @@ export const text: VersuchsText = {
   ],
   vereinfacht:
     'Narben sind hier Kugelflächen, die Bruchregeln vereinfachte Fassungen von Laborversuchen mit Glas. Echte Steine haben Risse und Einschlüsse, und Schlagrichtung, Hammergewicht und Halt spielen mit. Ein guter Faustkeil braucht viele Stunden Übung.',
-  quellen: ['dibble-2009', 'lin-2013', 'nonaka-2010', 'toth-1985', 'stout-2015'],
+  quellen: ['cotterell-1985', 'dibble-2009', 'lin-2013', 'nonaka-2010', 'toth-1985', 'stout-2015'],
 };
 
 const DETAIL = 34;

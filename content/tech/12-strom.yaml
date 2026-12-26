@@ -104,7 +104,8 @@
     Autos, Flugzeuge, Schiffe, Kunststoffe und Dünger hängen am Öl. Ganze Staaten leben davon, Kriege wurden darum geführt.
     Seine Verbrennung ist einer der Hauptgründe für die Erwärmung des Klimas.
   besonders: >-
-    Drake ließ seine Bohrmethode nie patentieren. Er starb verarmt an einer Rente, die ihm Pennsylvania aus Dankbarkeit zahlte.
+    Drake ließ seine Bohrmethode nie patentieren. Er verarmte und lebte zuletzt von einer Rente, die ihm Pennsylvania
+    aus Dankbarkeit zahlte.
   debatte: >-
     Baku am Kaspischen Meer förderte schon Jahrhunderte vorher aus Schächten und bohrte 1846 maschinell. In Galizien, Rumänien und
     Kanada gab es ebenfalls Brunnen vor Drake.
@@ -193,7 +194,7 @@
     zu funken begann.
   stationen:
     - { jahr: 1865, art: entdeckung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "Maxwell veröffentlicht die Theorie am King’s College." }
-    - { jahr: 1886, art: entdeckung, ort: "Karlsruhe, Deutschland", region: europa, lat: 49.01, lon: 8.41, text: "Hertz weist die Wellen nach." }
+    - { jahr: 1886, art: entdeckung, ort: "Karlsruhe, Deutschland", region: europa, lat: 49.01, lon: 8.41, text: "Hertz beginnt die Versuche, mit denen er bis 1888 die Wellen nachweist." }
   links:
     - { von: generator, typ: historisch, text: "Faradays Versuche lieferten die Tatsachen." }
     - { von: elektromagnet, typ: historisch, text: "Ampères Gesetz ist eine der vier Gleichungen." }
@@ -265,7 +266,7 @@
     Mendelejew schrieb ein Lehrbuch und suchte eine Gliederung. Wo ein Element nicht passte, zweifelte er am gemessenen Gewicht
     statt an der Tabelle. Meistens behielt er recht.
   wirkung: >-
-    Chemiker suchten nun gezielt. Heute wählen Materialforscher danach aus, was sie mischen: Dass Silizium, Germanium und Kohlenstoff
+    Chemiker suchten nun gezielt. Heute wählen Materialforscher danach aus, was sie mischen: Dass Kohlenstoff, Silizium und Germanium
     untereinander stehen, war ein Wegweiser zum Halbleiter.
   besonders: >-
     Für das Element unter Aluminium sagte er Gewicht, Dichte und Schmelzverhalten voraus. 1875 fand man Gallium. Die Dichte wich ab,
@@ -463,7 +464,7 @@
   problem: >-
     Gaslicht flackerte, rußte und verbrauchte die Atemluft. Elektrische Bogenlampen waren so grell, dass sie nur für Plätze taugten.
   funktion: >-
-    Strom reibt sich im dünnen Faden und erhitzt ihn auf über 2000 Grad. An der Luft würde er sofort verbrennen, im Vakuum nicht.
+    Strom reibt sich im dünnen Faden und erhitzt ihn auf rund 1800 Grad. An der Luft würde er sofort verbrennen, im Vakuum nicht.
     Edison wählte einen Faden mit hohem Widerstand: Dann genügt wenig Strom, und die Kupferleitungen bleiben bezahlbar.
   herstellung: >-
     Tausende Pflanzenfasern wurden verkohlt und erprobt, japanischer Bambus hielt über tausend Stunden. Glasbläser formten die

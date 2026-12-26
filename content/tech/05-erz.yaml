@@ -44,13 +44,13 @@
       lat: 31.25
       lon: 34.79
       text: Kupferwerkstätten bei Beerscheba und auf der iranischen Hochebene.
-    - jahr: -1000
+    - jahr: -2000
       art: erfindung
-      ort: Andenraum, Peru
+      ort: Jiskairumoko, Peru
       region: suedamerika
-      lat: -12.2
-      lon: -76.9
-      text: Eigenständige Metallkunst der Anden, zunächst mit gehämmertem Gold und Kupfer.
+      lat: -16.1
+      lon: -69.7
+      text: Kalt gehämmerte Goldperlen am Titicacasee. In den Anden beginnt eine eigenständige Metallkunst.
   links:
     - von: kupfer
       typ: historisch
@@ -61,7 +61,7 @@
     - von: bergbau
       typ: technisch
       text: Erz muss gebrochen und ausgelesen werden.
-  quellen: [radivojevic-2010, roberts-2009]
+  quellen: [radivojevic-2010, roberts-2009, aldenderfer-2008]
   labor: ofen
 
 - id: toepferscheibe
@@ -89,7 +89,7 @@
     Keramik wurde zur Massenware und Töpfern zum Beruf. Das präzise Lager der Scheibe zeigte, wie
     man eine schwere Last leicht drehen kann, eine Voraussetzung für jedes Wagenrad.
   besonders: >-
-    Auf der frühesten Scheibe entstanden im Südlevante fast nur rituelle Schalen, keine Alltagsware.
+    Auf der frühesten Scheibe entstanden in der Südlevante fast nur rituelle Schalen, keine Alltagsware.
     Neue Technik beginnt oft als Besonderheit.
   stationen:
     - jahr: -4500
@@ -139,7 +139,7 @@
     Kunstvolle Bronzen in China, Indien und Westafrika beruhen darauf. Heute heißt es Feinguss und
     liefert Zahnkronen, Schmuck und Triebwerksteile.
   besonders: >-
-    Das älteste bekannte Stück ist ein radförmiges Amulett aus Mehrgarh, nur zwei Zentimeter groß und
+    Eines der ältesten bekannten Stücke ist ein radförmiges Amulett aus Mehrgarh, nur zwei Zentimeter groß und
     etwa 6000 Jahre alt.
   stationen:
     - jahr: -4000
@@ -960,7 +960,7 @@
     - von: goebekli
       typ: parallel
       text: Auch hier trug gemeinsamer Monumentalbau eine Gesellschaft, Jahrtausende zuvor.
-  quellen: [tallet-2014, unesco-memphis, stocks-2022]
+  quellen: [tallet-2014, unesco-memphis, stocks-2022, fall-2014]
 
 - id: kanalisation
   epoche: erz
@@ -1257,8 +1257,8 @@
     Fachleuten. Der Gedanke, Material nur dort einzusetzen, wo Kräfte fließen, ist bis heute das
     Prinzip des Leichtbaus.
   besonders: >-
-    In Gräbern von Sintaschta blieben nur Abdrücke der Räder im Boden. An ihnen lassen sich zehn bis
-    zwölf Speichen zählen.
+    In Gräbern von Sintaschta blieben nur Abdrücke der Räder im Boden. An ihnen lassen sich die
+    Speichen noch zählen, etwa acht bis zwölf je Rad.
   stationen:
     - jahr: -2000
       art: erfindung
@@ -1533,8 +1533,8 @@
     Zeit wird unabhängig vom Himmel messbar. Von Athen bis Song-China teilten Wasseruhren Redezeiten,
     Wachen und Beobachtungen ein, bis mechanische Räderuhren sie ablösten.
   besonders: >-
-    Vor Gericht in Athen maßen Wasseruhren die Redezeit. Wer unterbrochen wurde, durfte den Abfluss
-    zuhalten lassen.
+    Vor Gericht in Athen maßen Wasseruhren die Redezeit. Wurden Gesetze oder
+    Zeugenaussagen verlesen, hielt ein Helfer den Abfluss so lange zu.
   stationen:
     - jahr: -1400
       art: erfindung
@@ -1609,7 +1609,7 @@
   genauigkeit: circa
   name: Goldschmiedekunst
   auch: [Gold, Warna, Varna, Schmuck, Edelmetall]
-  kurz: Das älteste Gold der Welt lag in Gräbern am Schwarzen Meer, fast drei Kilogramm allein in den reichsten.
+  kurz: "Das älteste Goldgeschmeide der Welt lag in Gräbern am Schwarzen Meer: über 3000 Stücke, zusammen rund sechs Kilogramm."
   materialien: [Flussgold, Steinhammer, Tonform]
   problem: >-
     Wer mächtig ist, will es zeigen, auch über den Tod hinaus. Gesucht wird ein Stoff, der selten ist,
@@ -1655,7 +1655,7 @@
   genauigkeit: circa
   name: Baumwolle und Färben
   auch: [Indigo, Farbstoff, Mehrgarh, Huaca Prieta, Baumwollfaser]
-  kurz: Vier Baumwollarten, auf zwei Kontinenten je zweimal domestiziert. In Peru färbte man sie schon vor 6000 Jahren blau.
+  kurz: Vier Baumwollarten wurden zu Kulturpflanzen, je zwei in der Alten und in der Neuen Welt. In Peru färbte man sie schon vor 6000 Jahren blau.
   materialien: [Baumwollkapsel, Indigopflanze, Wasser]
   problem: >-
     Leinen knittert und nimmt Farbe schlecht an, Wolle kratzt und ist für heiße Länder ungeeignet.

@@ -58,8 +58,8 @@
     Setzt man für Strom fließt eine 1 und für Strom fließt nicht eine 0, folgen Schaltungen den Regeln von George Boole. Man kann sie als
     Formel aufschreiben, kürzen und mit weniger Teilen bauen. Aus UND, ODER und NICHT entsteht ein Addierer und daraus jede Rechnung.
   herstellung: >-
-    Shannon kannte Booles Algebra aus einem Philosophieseminar und Relais von einem Rechengerät am MIT, das er betreute. Niemand hatte
-    vor ihm im Westen beides zusammen gesehen.
+    Shannon kannte Booles Algebra aus einem Philosophieseminar und Relais von einem Rechengerät am MIT, das er betreute. Kaum jemand hatte
+    zuvor beides zusammen gesehen.
   wirkung: >-
     Schaltungen entwerfen wurde zur Rechenaufgabe. Bis heute ist jeder Chip aus Milliarden dieser Gatter zusammengesetzt, nur sind die
     Schalter Transistoren.
@@ -317,8 +317,8 @@
     Verhütung war unsicher, oft verboten und meist Sache des Mannes. Hormone waren teurer als Gold, man gewann sie aus Tierorganen.
   funktion: >-
     Der Körper verhindert in der Schwangerschaft selbst einen weiteren Eisprung, mit dem Hormon Progesteron. Ein künstliches Hormon
-    täuscht diesen Zustand vor. Natürliches Progesteron wird im Magen zerstört. Das veränderte Molekül übersteht ihn und wirkt als
-    Tablette.
+    täuscht diesen Zustand vor. Schluckt man natürliches Progesteron, bauen Darm und Leber es ab, bevor es
+    wirkt. Das veränderte Molekül hält stand und wirkt als Tablette.
   herstellung: >-
     Tausende mexikanische Kleinbauern gruben die Wurzel Barbasco aus dem Regenwald. Ihr Inhaltsstoff ähnelt den Hormonen so sehr, dass
     wenige chemische Schritte genügen.
@@ -408,7 +408,7 @@
     Man erhitzte Siliziumscheiben in einem Gas, das Fremdatome in die Oberfläche einbrachte. Die Zelle erreichte sechs Prozent
     Wirkungsgrad. Heute sind über zwanzig üblich.
   wirkung: >-
-    Zuerst waren Zellen so teuer, dass nur die Raumfahrt sie nutzte. Vanguard 1 funkte 1958 mit Sonnenstrom sechs Jahre lang. Aus der
+    Zuerst waren Zellen so teuer, dass nur die Raumfahrt sie nutzte. Vanguard 1 funkte ab 1958 sechs Jahre lang mit Sonnenstrom. Aus der
     Nische wurde die billigste Stromquelle, die es je gab.
   besonders: >-
     Bei der Vorführung drehte sich ein Spielzeugriesenrad im Lampenlicht.
@@ -430,7 +430,7 @@
   genauigkeit: genau
   name: Kernkraftwerk
   auch: [Atomkraft, Reaktor, Tschernobyl, Fukushima, Endlager]
-  kurz: Eine Dampfmaschine, geheizt mit zerfallenden Atomkernen. Ein Kilogramm Uranbrennstoff ersetzt viele Waggons Kohle.
+  kurz: Eine Dampfmaschine, geheizt mit gespaltenen Atomkernen. Ein Kilogramm Uranbrennstoff ersetzt rund hundert Tonnen Kohle.
   personen:
     - { name: Igor Kurtschatow, leben: "1903–1960", rolle: "leitete das sowjetische Atomprogramm" }
     - { name: Enrico Fermi, leben: "1901–1954", rolle: "baute 1942 den ersten Reaktor" }
@@ -522,8 +522,8 @@
     Alle Kisten haben dieselben Maße und an jeder Ecke dasselbe Loch. Kräne greifen hinein, Drehzapfen verriegeln sie auf Schiff, Zug und
     Lastwagen. Was drin ist, spielt keine Rolle.
   herstellung: >-
-    Die Kiste war einfach, die Einigung schwer. Erst 1968 und 1970 einigte sich die Welt auf Maße. Tantlinger überließ dafür sein Patent
-    der Allgemeinheit.
+    Die Kiste war einfach, die Einigung schwer. Erst 1968 und 1970 einigte sich die Welt auf Maße. Auf Tantlingers Rat
+    gab McLean dafür seine Patente frei.
   wirkung: >-
     Umschlagkosten sanken von rund sechs Dollar auf sechzehn Cent pro Tonne. Fabriken konnten in Asien stehen und für Europa fertigen.
     Hafenarbeiter verloren zu Tausenden ihre Arbeit, alte Häfen verödeten, neue entstanden.
@@ -548,7 +548,7 @@
   genauigkeit: genau
   name: Festplatte
   auch: [RAMAC, Magnetspeicher, Magnetband, Datenbank]
-  kurz: Ein Schrank mit fünfzig rotierenden Scheiben speichert fünf Megabyte. Zum ersten Mal muss man nicht mehr von vorn suchen.
+  kurz: Ein Schrank mit fünfzig rotierenden Scheiben speichert fünf Megabyte. Der Lesearm findet jeden Eintrag direkt, ohne von vorn zu suchen.
   personen:
     - { name: Reynold Johnson, leben: "1906–1998", rolle: "leitete die Entwicklung bei IBM in San José" }
   materialien: [Aluminium, Eisenoxid]
@@ -763,7 +763,7 @@
   besonders: >-
     Das Wort Roboter stammt aus einem tschechischen Theaterstück von Karel Čapek aus dem Jahr 1920. Robota heißt Fronarbeit.
   stationen:
-    - { jahr: 1206, art: erfindung, ort: "Diyarbakır, Türkei", region: westasien, lat: 37.91, lon: 40.24, text: "Al-Dschazari beschreibt Musikautomaten mit umsteckbaren Nocken." }
+    - { jahr: 1206, art: erfindung, ort: "Diyarbakır, Türkei", region: westasien, lat: 37.91, lon: 40.24, text: "Al-Dschazari beschreibt Musikautomaten, die eine Welle mit Nocken steuert." }
     - { jahr: 1961, art: erfindung, ort: "Ewing, USA", region: nordamerika, lat: 40.27, lon: -74.8, text: "Unimate arbeitet bei General Motors." }
     - { jahr: 1969, art: verbreitung, ort: "Kobe, Japan", region: ostasien, lat: 34.69, lon: 135.2, text: "Kawasaki baut Unimates in Lizenz." }
   links:
@@ -795,7 +795,7 @@
     Heute dampft man eine Schicht aus Indium und Zinn auf Glas, so dünn, dass man hindurchsehen kann. Indium ist selten und fällt fast nur
     als Nebenprodukt von Zink an.
   wirkung: >-
-    Jahrzehntelang fand man ihn nur an Automaten. 2007 verschwand mit ihm die Tastatur vom Telefon. Kleinkinder, die nicht lesen können,
+    Jahrzehntelang fand man ihn vor allem an Automaten. 2007 verschwand mit ihm die Tastatur vom Telefon. Kleinkinder, die nicht lesen können,
     bedienen seither Computer.
   besonders: >-
     Das CERN baute sich ab 1973 eigene Berührungsbildschirme, um damit einen Teilchenbeschleuniger zu steuern.
@@ -821,7 +821,7 @@
   kurz: Ein Faden aus Glas, so rein, dass man durch kilometerdicke Scheiben sehen könnte. Licht läuft darin um den Globus.
   personen:
     - { name: Charles Kao, leben: "1933–2018", rolle: "erkannte, dass nur Verunreinigungen im Weg stehen" }
-    - { name: Robert Maurer, rolle: "stellte bei Corning mit Donald Keck und Peter Schultz die erste klare Faser her" }
+    - { name: Robert Maurer, leben: "1924–2025", rolle: "stellte bei Corning mit Donald Keck und Peter Schultz die erste klare Faser her" }
     - { name: Narinder Singh Kapany, leben: "1926–2020", rolle: "leitete in den Fünfzigern Bilder durch Faserbündel" }
   materialien: [Quarzglas, Germanium, Kunststoffhülle]
   problem: >-

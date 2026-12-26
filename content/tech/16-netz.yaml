@@ -72,7 +72,7 @@
     Faggin zeichnete die 2300 Transistoren mit seinem Team von Hand, Rechteck für Rechteck. Seine Initialen stehen am Rand des Chips.
   wirkung: >-
     Rechenleistung wurde ein Bauteil für wenige Dollar. Sie steckt in Waschmaschinen, Herzschrittmachern und Zahnbürsten. Seit 1971 stieg
-    die Zahl der Transistoren pro Chip etwa auf das Zehnmillionenfache.
+    die Zahl der Transistoren pro Chip auf weit mehr als das Zehnmillionenfache.
   besonders: >-
     Busicom besaß die Rechte und gab sie gegen einen Preisnachlass zurück. Kurz darauf ging die Firma bankrott.
   debatte: >-
@@ -103,7 +103,7 @@
     - { name: Friedrich Reinitzer, leben: "1857–1927", rolle: "Botaniker, fand 1888 in Prag die Flüssigkristalle" }
     - { name: George Heilmeier, leben: "1936–2014", rolle: "zeigte 1968 die erste Anzeige" }
     - { name: Martin Schadt, leben: "geb. 1938", rolle: "erfand mit Helfrich die verdrillte Zelle" }
-    - { name: Wolfgang Helfrich, leben: "geb. 1932", rolle: "erfand mit Schadt die verdrillte Zelle" }
+    - { name: Wolfgang Helfrich, leben: "1932–2025", rolle: "erfand mit Schadt die verdrillte Zelle" }
   materialien: [Flüssigkristalle, Glas, Polarisationsfolie, Indiumzinnoxid]
   problem: >-
     Bildröhren waren tief, schwer und hungrig. Tragbare Geräte brauchten etwas Flaches, das mit einer Knopfzelle auskommt.
@@ -138,13 +138,13 @@
   genauigkeit: genau
   name: Artemisinin
   auch: [Malaria, Tu Youyou, Beifuß, Qinghao, Projekt 523]
-  kurz: In einem 1600 Jahre alten Rezept steht, man solle das Kraut kalt auspressen. Dieser Hinweis führte zum wichtigsten Mittel gegen Malaria.
+  kurz: Ein 1600 Jahre altes Rezept lässt das Kraut einweichen und auspressen. Von Kochen steht dort nichts, und das führte zum wichtigsten Mittel gegen Malaria.
   personen:
     - { name: Tu Youyou, leben: "geb. 1930", rolle: "leitete die Suche und testete den Auszug an sich selbst" }
     - { name: Ge Hong, leben: "283–343", rolle: "Arzt und Alchemist, notierte das Rezept" }
   materialien: [Einjähriger Beifuß, Äther]
   problem: >-
-    Malariaerreger waren gegen Chloroquin unempfindlich geworden. Im Vietnamkrieg erkrankten mehr Soldaten, als verwundet wurden. Nordvietnam
+    Malariaerreger waren gegen Chloroquin unempfindlich geworden. Im Vietnamkrieg fielen zeitweise mehr Soldaten durch das Fieber aus als durch Verwundung. Nordvietnam
     bat China um Hilfe.
   funktion: >-
     Das Molekül enthält eine Brücke aus zwei Sauerstoffatomen. Der Malariaerreger frisst Blut und sammelt dabei Eisen. Trifft Eisen auf die
@@ -461,7 +461,7 @@
   genauigkeit: genau
   name: 3D-Druck
   auch: [Additive Fertigung, Stereolithografie, Kodama, Hull]
-  kurz: Dinge wachsen Schicht um Schicht aus dem Nichts. Seit dem Faustkeil nahm man Material weg, nun fügt man es hinzu.
+  kurz: Dinge wachsen Schicht um Schicht aus dem Nichts. Vom Faustkeil bis zur Fräse nahm man Material weg, hier fügt man es hinzu.
   personen:
     - { name: Hideo Kodama, leben: "geb. 1944", rolle: "beschrieb 1981 das Verfahren, bekam aber kein Patent" }
     - { name: Chuck Hull, leben: "geb. 1939", rolle: "machte daraus eine Maschine und eine Firma" }
@@ -571,10 +571,10 @@
   genauigkeit: circa
   name: Mikromechanik
   auch: [MEMS, Beschleunigungssensor, Gyroskop, Airbag, Mikrofon]
-  kurz: Federn und Gewichte aus Silizium, kleiner als ein Staubkorn. Sie sagen deinem Telefon, wo oben ist.
+  kurz: Federn und Gewichte aus Silizium, kleiner als ein Sandkorn. Sie sagen deinem Telefon, wo oben ist.
   personen:
     - { name: Harvey Nathanson, leben: "1936–2019", rolle: "baute 1965 eine schwingende Zunge auf einem Transistor" }
-    - { name: Kurt Petersen, rolle: "zeigte 1982, wie gut Silizium als Werkstoff für Mechanik ist" }
+    - { name: Kurt Petersen, leben: "geb. 1948", rolle: "zeigte 1982, wie gut Silizium als Werkstoff für Mechanik ist" }
   materialien: [Silizium, Siliziumdioxid]
   problem: >-
     Ein Airbag muss in Tausendstelsekunden wissen, ob das Auto aufprallt. Bisherige Sensoren waren groß wie eine Dose und teuer.
@@ -620,7 +620,8 @@
     Für Weiß braucht man Blau. Der einzige geeignete Stoff ließ sich nicht sauber züchten, fast alle hatten aufgegeben.
   funktion: >-
     An der Grenze zweier Halbleiterschichten fallen Elektronen auf eine tiefere Stufe und geben den Unterschied als Licht ab. Je größer die
-    Stufe, desto blauer. Ein gelber Leuchtstoff wandelt einen Teil um, Blau und Gelb zusammen sehen weiß aus. Wärme entsteht kaum.
+    Stufe, desto blauer. Ein gelber Leuchtstoff wandelt einen Teil um, Blau und Gelb zusammen sehen weiß aus. Weit weniger
+    Energie als in der Glühlampe geht dabei als Wärme verloren.
   herstellung: >-
     Der Kristall wächst bei tausend Grad aus Gas auf einer Scheibe aus künstlichem Saphir. Nakamura baute seinen Ofen selbst um und
     arbeitete gegen die Anweisung seines Chefs weiter.

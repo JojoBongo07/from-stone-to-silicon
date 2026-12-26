@@ -133,9 +133,9 @@
   genauigkeit: circa
   name: Windkraftanlage
   auch: [Windenergie, Tvind, Gedser, Rotorblatt, Offshore]
-  kurz: Drei Flügel, länger als ein Fußballfeld. Die besten bauten zuerst dänische Schmiede und Lehrer, nicht die Luftfahrtkonzerne.
+  kurz: Drei Flügel, die größten länger als ein Fußballfeld. Die besten bauten zuerst dänische Schmiede und Lehrer, nicht die Luftfahrtkonzerne.
   personen:
-    - { name: James Blyth, leben: "1839–1906", rolle: "erzeugte 1887 in Schottland als Erster Strom aus Wind" }
+    - { name: James Blyth, leben: "1839–1906", rolle: "erzeugte 1887 in Schottland Strom aus Wind für sein Ferienhaus" }
     - { name: Poul la Cour, leben: "1846–1908", rolle: "fand heraus, dass wenige schnelle Flügel besser sind" }
     - { name: Johannes Juul, leben: "1887–1969", rolle: "baute 1957 in Gedser das Vorbild der heutigen Anlagen" }
   materialien: [Glasfaser, Kohlefaser, Stahl, Neodym]
@@ -178,7 +178,7 @@
   genauigkeit: circa
   name: Elektroauto
   auch: [E-Auto, Elektromobilität, Jenatzy, Tesla, BYD]
-  kurz: Um 1900 fuhr mehr als jedes dritte Auto in den USA elektrisch. Hundert Jahre später kommt es wieder, mit einer besseren Batterie.
+  kurz: Um 1900 war in den USA mehr als jedes dritte neue Auto elektrisch. Hundert Jahre später kommt es wieder, mit einer besseren Batterie.
   personen:
     - { name: Camille Jenatzy, leben: "1868–1913", rolle: "fuhr 1899 elektrisch als Erster schneller als hundert Kilometer pro Stunde" }
     - { name: Wang Chuanfu, leben: "geb. 1966", rolle: "Chemiker, machte aus einer Akkufabrik den Autohersteller BYD" }
@@ -193,10 +193,10 @@
     Tausende Zellen werden zu einem Block im Fahrzeugboden verbunden, gekühlt und einzeln überwacht. Ein Getriebe mit Gängen, Auspuff und
     Kupplung entfallen.
   wirkung: >-
-    2024 war weltweit mehr als jeder fünfte Neuwagen elektrisch, in Norwegen fast jeder. Wie sauber er fährt, hängt vom Strom ab. Straßen,
+    2024 hatte weltweit mehr als jeder fünfte Neuwagen einen Stecker, in Norwegen fast jeder. Wie sauber er fährt, hängt vom Strom ab. Straßen,
     Parkplätze und Staus bleiben dieselben.
   besonders: >-
-    Frauen galten um 1900 als wichtigste Kundschaft: Ein Elektroauto musste man nicht ankurbeln, eine Arbeit, die Handgelenke brach. Dann
+    Frauen galten um 1900 als wichtige Kundschaft: Ein Elektroauto musste man nicht ankurbeln, eine Arbeit, die Handgelenke brach. Dann
     kam der elektrische Anlasser, ausgerechnet er machte den Benziner bequem.
   stationen:
     - { jahr: 1899, art: erfindung, ort: "Achères bei Paris, Frankreich", region: europa, lat: 48.96, lon: 2.07, text: "Jenatzys Wagen erreicht 105 Kilometer pro Stunde." }
@@ -240,7 +240,8 @@
     Es war eine Staffel: Die USA erfanden die Zelle, Japan baute sie in Taschenrechner und auf Dächer, Deutschland bezahlte den Markt, China
     die Fabriken.
   debatte: >-
-    Ein großer Teil des Siliziums stammte aus der Region Xinjiang, wo Uiguren zur Arbeit gezwungen wurden. Staaten verbieten deshalb
+    2020 kam fast die Hälfte des Siliziums für Solarzellen aus der Region Xinjiang, wo nach vielen Berichten Uiguren zur Arbeit
+    gezwungen werden. Staaten verbieten deshalb
     Einfuhren, Lieferketten sind aber schwer zu prüfen.
   stationen:
     - { jahr: 1994, art: verbreitung, ort: "Japan", region: ostasien, lat: 35.68, lon: 139.69, text: "Zuschüsse für Solardächer." }
@@ -251,7 +252,7 @@
     - { von: czochralski, typ: technisch, text: "Kristalle nach dem Verfahren von 1916." }
     - { von: fliessband, typ: historisch, text: "Menge senkt den Preis, das hatte Ford gezeigt." }
     - { von: klimaforschung, typ: historisch, text: "Ohne sie hätte niemand den Markt bezahlt." }
-  quellen: [nemet-2019, owid-solar, creutzig-2017]
+  quellen: [nemet-2019, owid-solar, creutzig-2017, murphy-2021]
 
 - id: deep-learning
   epoche: silizium
@@ -285,8 +286,8 @@
   besonders: >-
     2016 machte das Programm AlphaGo gegen den Meister Lee Sedol einen Zug, den Fachleute für einen Fehler hielten. Damit gewann es die Partie.
   debatte: >-
-    Netze übernehmen die Vorurteile ihrer Beispiele. Gesichtserkennung irrte sich anfangs bei dunkelhäutigen Frauen weit öfter als bei
-    hellhäutigen Männern.
+    Netze übernehmen die Vorurteile ihrer Beispiele. Programme, die Gesichter auswerten, irrten sich 2018 bei dunkelhäutigen Frauen in bis zu
+    einem Drittel der Fälle, bei hellhäutigen Männern in weniger als einem Prozent.
   stationen:
     - { jahr: 1980, art: erfindung, ort: "Tokio, Japan", region: ostasien, lat: 35.68, lon: 139.69, text: "Fukushimas Neocognitron." }
     - { jahr: 1986, art: weiterentwicklung, ort: "San Diego, USA", region: nordamerika, lat: 32.88, lon: -117.23, text: "Rückwärtsrechnen macht tiefe Netze lernfähig." }
@@ -298,7 +299,7 @@
     - { von: infinitesimal, typ: technisch, text: "Lernen heißt hier, einer Ableitung bergab zu folgen." }
     - { von: www, typ: technisch, text: "Das Netz lieferte Milliarden Bilder und Texte." }
     - { von: ccd, typ: technisch, text: "Digitalkameras lieferten die Bilder." }
-  quellen: [rumelhart-1986, krizhevsky-2017, lecun-2015, silver-2016, jumper-2021, werbos-1990, nobel-physik-2024]
+  quellen: [rumelhart-1986, krizhevsky-2017, lecun-2015, silver-2016, jumper-2021, werbos-1990, nobel-physik-2024, buolamwini-2018]
   labor: neuron
 
 - id: crispr
@@ -369,10 +370,10 @@
     Zuerst liest es große Teile des Internets und unzählige Bücher und übt monatelang das Erraten. Danach bewerten Menschen Antworten, damit
     es hilfreich wird. Viele von ihnen sitzen in Kenia, Indien oder auf den Philippinen und sind schlecht bezahlt.
   wirkung: >-
-    Ende 2022 wurde ChatGPT binnen zwei Monaten von rund hundert Millionen Menschen benutzt. Schreiben, Programmieren, Übersetzen und Lernen
+    Zwei Monate nach dem Start Ende 2022 nutzten nach Schätzungen rund hundert Millionen Menschen ChatGPT. Schreiben, Programmieren, Übersetzen und Lernen
     verändern sich. Welche Berufe das trägt, welche es verschlingt, weiß noch niemand.
   besonders: >-
-    Auch bei dieser Anwendung hat ein Sprachmodell mitgeschrieben. Seine Angaben wurden mit Quellen belegt, damit du sie prüfen kannst.
+    Auch die Texte dieser Anwendung hat ein Sprachmodell geschrieben. Die Quellen stehen dabei, damit du es prüfen kannst.
   debatte: >-
     Modelle erfinden Dinge, die plausibel klingen. Ob sie verstehen, was sie sagen, ist umstritten. Offen ist auch, wem die Texte gehören,
     aus denen sie lernten, und wie viel Strom, Wasser und Macht sich in wenigen Firmen ballen soll.

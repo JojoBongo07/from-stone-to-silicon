@@ -26,7 +26,7 @@
     hängen an diesem Prinzip, später Kathedralen und Containerhäfen.
   besonders: >-
     Schon um 700 v. Chr. haben Tempelsteine bei Korinth Rillen für Seile. Man hob sie wohl mit einfachen Geräten an,
-    gut ein Jahrhundert vor den ersten Spuren echter Kräne.
+    fast zwei Jahrhunderte vor den ersten Spuren echter Kräne.
   stationen:
     - { jahr: -700, art: entdeckung, ort: "Korinth und Isthmia, Griechenland", region: europa, lat: 37.91, lon: 22.99, text: "Seilrillen an Steinblöcken belegen erste Hebeversuche." }
     - { jahr: -515, art: erfindung, ort: "Griechenland", region: europa, lat: 37.97, lon: 23.73, text: "Löcher für Zangen und Wolf zeigen, dass Kräne die Rampen ablösen." }
@@ -522,7 +522,8 @@
     leiteten Sole und Gas zu den Siedepfannen.
   wirkung: >-
     Salz wurde im Binnenland zu einer Industrie mit eigenem Rohrnetz, Investoren und Verträgen. Das Prinzip des
-    Seilbohrens tauchte im 19. Jahrhundert auch in Amerika auf und öffnete 1859 die erste moderne Ölquelle.
+    Seilbohrens tauchte im 19. Jahrhundert auch in Amerika auf. Mit
+    ihm wurde 1859 in Pennsylvania die Ölquelle erbohrt, die den Ölrausch auslöste.
   besonders: >-
     Aus manchen Bohrungen kam Erdgas. Man leitete es durch Bambus unter die Pfannen und kochte die Sole mit dem Feuer aus
     derselben Tiefe.
@@ -599,7 +600,7 @@
     Ein Mensch bewegte nun, wofür man vorher mehrere brauchte. In China fuhren damit Güter und Reisende, in Europa half
     sie vor allem auf Baustellen und im Bergbau.
   besonders: >-
-    Einfach, nützlich und doch spät: Zwischen dem ersten Wagen und der ersten Schubkarre liegen rund dreitausend Jahre.
+    Einfach, nützlich und doch spät: Zwischen dem ersten Wagen und der ersten Schubkarre liegen rund dreieinhalbtausend Jahre.
   debatte: >-
     Eine griechische Bauinventur des 5. Jahrhunderts v. Chr. nennt einen einrädrigen Aufbau. Ob damit eine Schubkarre
     gemeint ist, bleibt unsicher.
@@ -663,7 +664,7 @@
   genauigkeit: genau
   name: Erdbebenanzeiger
   auch: [Seismoskop, Zhang Heng, Houfeng Didong Yi]
-  kurz: Acht Drachen, acht Kröten, eine Kugel. Das Gerät meldete ein Beben, das in der Hauptstadt niemand spürte.
+  kurz: Acht Drachen, acht Kröten, acht Kugeln. Das Gerät meldete ein Beben, das in der Hauptstadt niemand spürte.
   personen:
     - { name: Zhang Heng, leben: "78–139", rolle: "Astronom und Ingenieur am Hof der Han" }
   materialien: [Bronze]

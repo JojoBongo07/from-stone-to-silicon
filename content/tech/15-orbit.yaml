@@ -133,7 +133,7 @@
     - { name: Neil Armstrong, leben: "1930–2012", rolle: "betrat als Erster den Mond" }
     - { name: Buzz Aldrin, leben: "geb. 1930", rolle: "folgte ihm nach neunzehn Minuten" }
     - { name: Michael Collins, leben: "1930–2021", rolle: "umkreiste den Mond allein" }
-    - { name: Margaret Hamilton, leben: "geb. 1936", rolle: "leitete die Entwicklung der Bordsoftware" }
+    - { name: Margaret Hamilton, leben: "1936–2026", rolle: "leitete die Entwicklung der Bordsoftware" }
     - { name: John Houbolt, leben: "1919–2014", rolle: "setzte das Rendezvous in der Mondumlaufbahn durch" }
   materialien: [Aluminium, Titan, flüssiger Wasserstoff, Integrierte Schaltkreise]
   problem: >-

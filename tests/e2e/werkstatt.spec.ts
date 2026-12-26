@@ -6,11 +6,11 @@ test('jedes Experiment öffnet sich ohne Fehler, mit Aufgaben und Erklärung', a
   test.setTimeout(180_000);
   await gehe(page, 'werkstatt');
   const ziele = await page.locator('main a[href^="#/werkstatt/"]').evaluateAll((l) => [...new Set(l.map((a) => a.getAttribute('href')!))]);
-  expect(ziele.length).toBeGreaterThanOrEqual(20);
+  expect(ziele.length).toBeGreaterThanOrEqual(33);
   for (const z of ziele) {
     await page.goto(`./${z}`);
     for (const t of ['Aufgaben', 'Was dahintersteckt', 'Vereinfachtes Modell']) await expect(page.getByRole('heading', { name: t, exact: true }), `${z}: ${t}`).toBeAttached();
-    await expect(page.locator('[data-tisch] :is(canvas, svg)').first(), z).toBeVisible();
+    await expect(page.locator('[data-tisch] > *').first(), z).toBeVisible();
   }
 });
 

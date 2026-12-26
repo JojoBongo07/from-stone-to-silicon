@@ -97,3 +97,31 @@
   titel: "Global impact of the first year of COVID-19 vaccination: a mathematical modelling study"
   in: "The Lancet Infectious Diseases 22(9), 1293-1302"
   doi: 10.1016/S1473-3099(22)00320-6
+- id: fall-2014
+  typ: artikel
+  autoren: "Fall, A.; Weber, B.; Pakpour, M. u. a."
+  jahr: 2014
+  titel: "Sliding Friction on Wet and Dry Sand"
+  in: "Physical Review Letters 112, 175502"
+  doi: 10.1103/PhysRevLett.112.175502
+- id: buolamwini-2018
+  typ: artikel
+  autoren: "Buolamwini, J.; Gebru, T."
+  jahr: 2018
+  titel: "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification"
+  in: "Proceedings of Machine Learning Research 81, 77-91"
+  url: https://proceedings.mlr.press/v81/buolamwini18a.html
+- id: murphy-2021
+  typ: institution
+  autoren: "Murphy, L. T.; Elimä, N."
+  jahr: 2021
+  titel: "In Broad Daylight: Uyghur Forced Labour and Global Solar Supply Chains"
+  in: "Helena Kennedy Centre for International Justice, Sheffield Hallam University"
+  url: https://www.shu.ac.uk/-/media/home/research/helena-kennedy-centre/projects/pdfs/in-broad-daylight/in-broad-daylight.pdf
+- id: puig-2007
+  typ: nachschlagewerk
+  autoren: "Puig, R."
+  jahr: 2007
+  titel: "Zarqālī: Abū Isḥāq Ibrāhīm ibn Yaḥyā al-Naqqāsh al-Tujībī al-Zarqālī"
+  in: "Hockey, T. u. a. (Hg.): The Biographical Encyclopedia of Astronomers, Springer, 1258-1260"
+  doi: 10.1007/978-0-387-30400-7_1522

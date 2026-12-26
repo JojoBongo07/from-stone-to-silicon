@@ -21,7 +21,7 @@
     - { tech: gps, text: "Uhren im All verraten den Standort." }
     - { tech: smartphone, text: "Alles zusammen passt nun in eine Hand, so groß wie ein Faustkeil." }
   schluss: >-
-    Von den fünfzehn Schritten war keiner auf das Smartphone gerichtet. Wer die Batterie baute, wollte einen Streit über
+    Von den vierzehn Schritten davor war keiner auf das Smartphone gerichtet. Wer die Batterie baute, wollte einen Streit über
     Froschschenkel gewinnen.
 
 - id: faden-zum-algorithmus
@@ -157,7 +157,7 @@
     - { tech: ackerbau, text: "Gräser werden sesshaft und wir mit ihnen." }
     - { tech: bewaesserung, text: "Wasser kommt zum Feld, manchmal auch das Salz." }
     - { tech: pflug, text: "Ochsen öffnen schwere Böden." }
-    - { tech: chinampa, text: "Bis zu mehreren Ernten im Jahr, mitten im See." }
+    - { tech: chinampa, text: "Mehrere Ernten im Jahr, mitten im See." }
     - { tech: kolumbus-austausch, text: "Kartoffel und Mais reisen um die Welt." }
     - { tech: konserve, text: "Nahrung überdauert den Winter und den Krieg." }
     - { tech: haber-bosch, text: "Brot aus Luft." }
