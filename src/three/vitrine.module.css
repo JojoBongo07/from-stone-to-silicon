@@ -40,6 +40,15 @@
   gap: 0 var(--a1);
   padding: var(--a1) var(--a3);
 }
+.fehlt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--a5);
+  text-align: center;
+  color: var(--fg-2);
+}
 .hinweis {
   display: inline-flex;
   align-items: center;

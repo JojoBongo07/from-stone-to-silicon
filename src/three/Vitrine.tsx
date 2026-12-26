@@ -93,6 +93,7 @@ export function Vitrine({ id, name, className, children }: Props) {
         onKeyDown={taste}
       >
         {bild && lage !== 'da' && <img src={bild} alt="" className={s.bild} />}
+        {!bild && (lage === 'fehlt' || lage === 'ohne') && <p className={s.fehlt}>{t.drei.fehlt}</p>}
         {/* Neues Canvas je Exponat: Ein freigegebener WebGL-Kontext lässt sich nicht wiederverwenden */}
         <canvas key={id} ref={canvas} className={s.canvas} data-lage={lage} />
       </div>

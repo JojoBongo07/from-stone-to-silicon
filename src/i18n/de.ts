@@ -88,6 +88,7 @@ export const de = {
     bewegen: 'Bewegung starten',
     anhalten: 'Bewegung anhalten',
     modell: 'Was das Modell zeigt und vereinfacht',
+    fehlt: 'Zu diesem Eintrag gibt es noch kein Modell.',
   },
 } as const satisfies Baum;
 
