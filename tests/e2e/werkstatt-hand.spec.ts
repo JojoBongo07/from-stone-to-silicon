@@ -174,6 +174,10 @@ test('Steinschlagen: vom ersten Abschlag bis zum Faustkeil', async ({ page }) =>
   await gehe(page, 'werkstatt/steinschlagen');
   const schlagen = page.getByRole('button', { name: 'Schlagen', exact: true });
   await expect(schlagen).toBeEnabled({ timeout: 40_000 });
+  // Halbe Kraft reicht für jede brauchbare Kante und zerbricht auch einen dünnen Stein nicht
+  await regler(page, 'Kraft', 50);
+  // Solange der Regler den Fokus hält, gehören ihm die Pfeiltasten
+  await page.getByRole('slider', { name: 'Kraft' }).blur();
   // Rundum arbeiten, nach je drei Abschlägen wenden, sehr scharfe und stumpfe Stellen auslassen
   let schlaege = 0;
   for (
@@ -182,7 +186,7 @@ test('Steinschlagen: vom ersten Abschlag bis zum Faustkeil', async ({ page }) =>
   ) {
     for (let k = 0; k < 3; k++) await page.keyboard.press('ArrowRight');
     const winkel = await messwert(page, 'Kantenwinkel');
-    if (winkel > 88 || winkel < 30) continue;
+    if (winkel > 88 || winkel < 40) continue;
     await page.keyboard.press(' ');
     await page.waitForTimeout(640);
     if (++schlaege % 3 === 0) {

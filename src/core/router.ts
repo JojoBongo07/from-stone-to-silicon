@@ -61,11 +61,11 @@ function sync(): void {
 if (typeof window !== 'undefined') window.addEventListener('hashchange', sync);
 
 export function navigate(to: string, opts: { replace?: boolean } = {}): void {
-  if (opts.replace) {
-    // replaceState löst kein hashchange aus, deshalb manuell abgleichen
-    window.history.replaceState(window.history.state, '', to);
-    sync();
-  } else window.location.hash = to;
+  if (opts.replace) window.history.replaceState(window.history.state, '', to);
+  else window.location.hash = to;
+  // Sofort abgleichen: hashchange kommt später oder gar nicht, und der nächste schnelle Tastendruck
+  // muss schon mit der neuen Adresse rechnen
+  sync();
 }
 
 const subscribe = (l: () => void): (() => void) => {
