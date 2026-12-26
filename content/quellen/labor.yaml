@@ -319,3 +319,38 @@
   titel: "The Ancient Quipu, a Peruvian Knot Record"
   in: "American Anthropologist 14(2), 325-332"
   doi: 10.1525/aa.1912.14.2.02a00070
+- id: cross-2004
+  typ: artikel
+  autoren: "Cross, R."
+  jahr: 2004
+  titel: "Physics of overarm throwing"
+  in: "American Journal of Physics 72(3), 305-312"
+  doi: 10.1119/1.1634964
+- id: bebber-2023
+  typ: artikel
+  autoren: "Bebber, M. R.; Buchanan, B.; Eren, M. I.; Walker, R. S.; Zirkle, D."
+  jahr: 2023
+  titel: "Atlatl use equalizes female and male projectile weapon velocity"
+  in: "Scientific Reports 13, 13349"
+  doi: 10.1038/s41598-023-40451-8
+- id: whittaker-2017
+  typ: artikel
+  autoren: "Whittaker, J. C.; Pettigrew, D. B.; Grohsmeyer, R. J."
+  jahr: 2017
+  titel: "Atlatl Dart Velocity: Accurate Measurements and Implications for Paleoindian and Archaic Archaeology"
+  in: "PaleoAmerica 3(2), 161-181"
+  doi: 10.1080/20555563.2017.1301133
+- id: klopsteg-1943
+  typ: artikel
+  autoren: "Klopsteg, P. E."
+  jahr: 1943
+  titel: "Physics of Bows and Arrows"
+  in: "American Journal of Physics 11(4), 175-192"
+  doi: 10.1119/1.1990474
+- id: kooi-1983
+  typ: buch
+  autoren: "Kooi, B. W."
+  jahr: 1983
+  titel: "On the Mechanics of the Bow and Arrow"
+  in: "Dissertation, Rijksuniversiteit Groningen"
+  url: https://www.bio.vu.nl/thb/users/kooi/thesis.pdf

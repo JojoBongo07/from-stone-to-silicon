@@ -302,6 +302,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['kurz', 'gleich', 'knuepfen', 'schieben', 'lesen'],
     laden: () => import('./versuche/schrift.tsx'),
   },
+  {
+    id: 'bogen',
+    titel: 'Speer, Schleuder, Bogen',
+    frage: 'Warum fliegt ein Pfeil weiter als ein Speer?',
+    gruppe: 'hand',
+    epoche: 'gefuege',
+    tech: ['speer', 'speerschleuder', 'bogen', 'armbrust'],
+    aufgaben: ['hand', 'hebel', 'weit', 'flach', 'pfeil'],
+    laden: () => import('./versuche/bogen.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);

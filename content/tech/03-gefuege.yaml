@@ -1096,8 +1096,9 @@
     Ein Stab aus Holz oder Geweih, am Ende ein geschnitzter Haken. Erhalten sind vor allem die
     verzierten Haken aus Geweih, etwa mit Pferde- oder Steinbockköpfen.
   wirkung: >-
-    Jagd aus größerer Entfernung bedeutet weniger Verletzungen und mehr Erfolg. In Australien und
-    Amerika blieb die Speerschleuder bis in die Neuzeit in Gebrauch.
+    Jagd aus größerer Entfernung bedeutet weniger Verletzungen und mehr Erfolg. In einem Versuch mit
+    108 Ungeübten flog der Speer mit ihr im Schnitt 65 Prozent schneller, und Frauen warfen damit so
+    schnell wie Männer. In Australien und Amerika blieb sie bis in die Neuzeit in Gebrauch.
   besonders: >-
     Unser Fachwort Atlatl stammt aus dem Nahuatl, der Sprache der Azteken. In Australien heißt das
     Gerät Woomera und dient nebenbei als Schale und Feuerbohrer.
@@ -1118,7 +1119,8 @@
     - von: bogen
       typ: parallel
       text: Zwei verschiedene Antworten auf dieselbe Frage nach mehr Reichweite.
-  quellen: [cattelain-1989, milks-2019]
+  quellen: [cattelain-1989, milks-2019, bebber-2023, whittaker-2017]
+  labor: bogen
 
 - id: hund
   epoche: gefuege
