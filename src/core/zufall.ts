@@ -11,15 +11,7 @@ export function zufall(seed: number): Zufall {
   };
 }
 
-/** Startwert aus einem Text */
-export function saat(text: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
-  return h >>> 0;
-}
-
 export const zwischen = (z: Zufall, a: number, b: number): number => a + (b - a) * z();
-export const waehle = <T>(z: Zufall, liste: readonly T[]): T => liste[Math.floor(z() * liste.length)]!;
 
 /** Wertrauschen in 3D, Ergebnis 0…1 */
 function hash(x: number, y: number, z: number): number {

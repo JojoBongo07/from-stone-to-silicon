@@ -12,6 +12,7 @@
 }
 .spalte {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--a6);
   max-width: 42rem;
   padding: var(--a4) clamp(var(--a4), 3.4vw, var(--a7)) var(--a8);
@@ -150,8 +151,10 @@
 .stationen strong {
   margin-right: var(--a3);
 }
+.ortsname > * {
+  margin-right: var(--a2);
+}
 .ortsname em {
-  margin-left: var(--a2);
   font-style: normal;
   font-size: var(--g-1);
   color: var(--fg-2);
@@ -209,12 +212,16 @@
   overflow-wrap: anywhere;
 }
 .nachbarn {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--a3);
   border-block: 1px solid var(--linie);
 }
+/* Nebeneinander, solange beide Titel Platz haben, sonst untereinander */
 .nachbarn a {
+  flex: 1 1 8.5rem;
   display: grid;
+  align-content: start;
   gap: var(--a1);
   padding: var(--a4) 0;
   text-decoration: none;
@@ -222,8 +229,7 @@
 .nachbarn a:hover strong {
   text-decoration: underline;
 }
-.nachbarn a:last-child {
-  grid-column: 2;
+.nachbarn a[rel='next'] {
   justify-items: end;
   text-align: right;
 }
@@ -245,7 +251,7 @@
   .vitrine {
     position: relative;
     top: 0;
-    grid-template-rows: min(52dvh, 30rem) auto;
+    grid-template-rows: min(52svh, 30rem) auto;
     height: auto;
   }
   .spalte {
@@ -254,7 +260,7 @@
 }
 @media (max-width: 47.99rem) {
   .vitrine {
-    grid-template-rows: 40dvh auto;
+    grid-template-rows: 40svh auto;
   }
   .fakten > div {
     grid-template-columns: 1fr;
@@ -262,5 +268,23 @@
   }
   .datum {
     font-size: var(--g1);
+  }
+}
+
+@media print {
+  .artikel {
+    display: block;
+  }
+  .spalte {
+    max-width: none;
+    padding: 6mm 0 0;
+  }
+  .kanten {
+    columns: 2;
+    column-gap: 8mm;
+  }
+  .pfad,
+  .werkzeuge {
+    display: none;
   }
 }

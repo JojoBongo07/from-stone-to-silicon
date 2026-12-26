@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { verschweisse, type V3 } from './kit.ts';
-import { zufall, zwischen, type Zufall } from '../core/zufall.ts';
+import { zufall, zwischen } from '../core/zufall.ts';
 
 /**
  * Geschlagener Stein als sternförmiger Körper. Um den Ursprung liegen Kugeln: gewölbte
@@ -631,24 +631,6 @@ export function geroell(seed: number, a = 1, b = 0.8, c = 0.7): Steinkoerper {
   return k;
 }
 
-/** Narbe, deren tiefster Punkt an der Oberfläche in Richtung d liegt */
-export function kerbe(
-  k: Steinkoerper,
-  d: THREE.Vector3,
-  tiefe: number,
-  R: number,
-  neigung?: THREE.Vector3,
-  punkt?: THREE.Vector3,
-): Flaeche {
-  const e = d.clone().normalize();
-  const { t, i } = k.abstand(e);
-  const p = e.clone().multiplyScalar(t);
-  const n = k.normale(p, i);
-  if (neigung) n.add(neigung).normalize();
-  const m = p.clone().addScaledVector(n, -tiefe);
-  return k.narbe(m.clone().addScaledVector(n, R), R, punkt ?? p.clone());
-}
-
 /** Kugel durch `e` und `c`, die dazwischen um `s` tiefer liegt; `aussen` zeigt vom Stein weg. */
 function hohlkugel(
   e: THREE.Vector3,
@@ -847,20 +829,6 @@ export function abbaukern(
     const y = zwischen(z, ...tief) * b;
     const u = auf(k, dx, y / Math.max(0.2, r), dz);
     abschlag(k, e, u, zwischen(z, ...s) * e.distanceTo(u), V(dx, 0.1, dz));
-  }
-  return k;
-}
-
-/** Zufällige Abschläge von einer Schlagfläche aus, für Kerne und Geröllgeräte */
-export function abgebaut(
-  k: Steinkoerper,
-  z: Zufall,
-  n: number,
-  wo: (z: Zufall, i: number) => { d: V3; tiefe: number; R: number; neigung?: V3 },
-): Steinkoerper {
-  for (let i = 0; i < n; i++) {
-    const w = wo(z, i);
-    kerbe(k, V(...w.d), w.tiefe, w.R, w.neigung ? V(...w.neigung) : undefined);
   }
   return k;
 }

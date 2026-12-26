@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type Keyboard
 import { epochen, epochenIndex, ladeExtra, ladePunkte, tech, useLaden } from '../../content/data.ts';
 import { EPOCHS, type EpochId } from '../../content/vocab.ts';
 import type { Comparison, Epoch, MapPoint } from '../../content/types.ts';
-import { FLACH, GESTAPELT, useMedien, useTaste } from '../../app/umwelt.ts';
+import { trennbar } from '../../content/trennung.ts';
+import { FLACH, GESTAPELT, useMedien, useRuhe, useTaste } from '../../app/umwelt.ts';
 import { standbildVon } from '../../bilder/index.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
 import { href, navigate, useRoute } from '../../core/router.ts';
@@ -39,6 +40,13 @@ export default function Reise() {
   const [offen, setOffen] = useState<string | null>(null);
   const besuche = useFeldbuch((z) => z.besuche);
   const tafel = useRef<HTMLDivElement>(null);
+  const gestapelt = useMedien(GESTAPELT);
+  const ruhe = useRuhe();
+  /** Hochkant steht der Schauplatz über dem Text: Wer dort ein Fundstück antippt, soll es auch sehen */
+  const zeige = (id: string | null): void => {
+    setOffen(id);
+    if (id && gestapelt) window.scrollTo({ top: 0, behavior: ruhe ? 'instant' : 'smooth' });
+  };
 
   useEffect(() => {
     setOffen(null);
@@ -72,7 +80,7 @@ export default function Reise() {
             <p className={s.epoche}>
               <Zeitmarke epoche={e.id} /> {e.zeitraum}
             </p>
-            <h1>{e.titel}</h1>
+            <h1>{trennbar(e.titel)}</h1>
             <p className={s.ort}>{e.ort}</p>
           </header>
           <Segmente
@@ -86,7 +94,7 @@ export default function Reise() {
               ...(e.vergleich ? [{ wert: 'vergleich' as const, name: t.vergleich }] : []),
             ]}
           />
-          {blatt === 'erzaehlung' && <Erzaehlung e={e} onOffen={setOffen} offen={offen} />}
+          {blatt === 'erzaehlung' && <Erzaehlung e={e} onOffen={zeige} offen={offen} />}
           {blatt === 'zeitgleich' && <Zeitgleich e={e} />}
           {blatt === 'vergleich' && e.vergleich && <Vergleich id={e.vergleich} />}
           {i === 16 && <p className="lese">{t.ende}</p>}
@@ -96,7 +104,7 @@ export default function Reise() {
                 <span>
                   <Icon name="zurueck" size={18} /> {t.zurueck}
                 </span>
-                <strong>{epochen()[i - 1]!.titel}</strong>
+                <strong>{trennbar(epochen()[i - 1]!.titel)}</strong>
               </a>
             ) : (
               <span />
@@ -106,7 +114,7 @@ export default function Reise() {
                 <span>
                   {t.weiter} <Icon name="vor" size={18} />
                 </span>
-                <strong>{epochen()[i + 1]!.titel}</strong>
+                <strong>{trennbar(epochen()[i + 1]!.titel)}</strong>
               </a>
             ) : (
               <a href={href('baum', 'smartphone', { zug: 'vor' })}>
@@ -246,7 +254,7 @@ function Buehnenbild({
   const erstes = useRef(e.id);
   if (!bereit) erstes.current = e.id;
   return (
-    <div ref={halter} className={cx('flint', s.buehne)} onKeyDown={taste} style={zeitStil(e.id)}>
+    <div ref={halter} className={cx('flint bildgrund', s.buehne)} onKeyDown={taste} style={zeitStil(e.id)}>
       <img
         className={s.standbild}
         src={standbildVon(erstes.current)}
@@ -286,7 +294,7 @@ function Buehnenbild({
         <aside className={cx('kreide', s.fund)} aria-label={tech(stueck.tech)!.name}>
           <Bild id={stueck.tech} />
           <div>
-            <h2>{tech(stueck.tech)!.name}</h2>
+            <h2>{trennbar(tech(stueck.tech)!.name)}</h2>
             <p className={s.fundzeit}>{datierung(tech(stueck.tech)!)}</p>
             <p className="lese">{stueck.text}</p>
             <p className={s.fundlinks}>
@@ -333,7 +341,7 @@ function Erzaehlung({
                 >
                   <Bild id={f.tech} />
                   <span>
-                    <strong>{tech(f.tech)!.name}</strong>
+                    <strong>{trennbar(tech(f.tech)!.name)}</strong>
                     <span className="lese">{f.text}</span>
                   </span>
                 </button>
@@ -468,7 +476,7 @@ export function Vergleichstafel({ v }: { v: Comparison }) {
             style={tech(x.tech) ? zeitStil(tech(x.tech)!.epoche) : undefined}
           >
             <Bild id={x.tech} />
-            <strong>{x.name}</strong>
+            <strong>{trennbar(x.name)}</strong>
           </a>
         ))}
       </div>

@@ -59,7 +59,7 @@ export default function Feldbuch() {
           <Reise />
           <Tal />
           <Sichern />
-          <section>
+          <section data-ohne-druck>
             <h2>{t.einstellungen}</h2>
             <Einstellungen />
           </section>
@@ -284,7 +284,7 @@ function Sichern() {
     );
   };
   return (
-    <section>
+    <section data-ohne-druck>
       <h2>{t.sicherung}</h2>
       <p>{dauerhaft() ? t.sicherungText : t.fluechtig}</p>
       <div className={s.knoepfe}>

@@ -143,6 +143,8 @@ test('eine Partie: Rat, Ideen, Bauten und Ereignisse über viele Generationen', 
     await blatt(page, b);
     await keinUeberlauf(page);
   }
+  // In der Chronik führt kein Knopf mehr zu ihr
+  await expect(page.getByRole('button', { name: 'Alles in der Chronik' })).toHaveCount(0);
 });
 
 test('Zeitraffer: mehrere Generationen am Stück, bis etwas geschieht oder du anhältst', async ({ page }) => {
@@ -227,3 +229,59 @@ test('ein Tal ohne Nahrung erlischt, und das Spiel sagt es', async ({ page }) =>
   await expect(page.getByRole('dialog')).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('dialog').getByRole('link', { name: 'Ein anderes Tal' })).toBeVisible();
 });
+
+for (const [breite, hoehe] of [
+  [390, 844],
+  [844, 390],
+  [768, 1024],
+  [1024, 768],
+  [1280, 800],
+] as const)
+  test(`Ereignis bei ${breite} × ${hoehe}: Der Fokus bleibt sichtbar, eingeklappt ist alles frei`, async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name === 'telefon', 'setzt die Größe selbst');
+    await page.setViewportSize({ width: breite, height: hoehe });
+    await einlesen(
+      page,
+      kurzVor((z) => !!z.ereignis, ratePlan),
+    );
+    await page.getByRole('button', { name: 'Eine Generation weiter' }).click();
+    const karte = ereignis(page);
+    await expect(karte.getByRole('heading')).toBeFocused();
+
+    /** Bedienelemente, deren Mitte die Karte verdeckt; mit `nur` allein das mit dem Fokus */
+    const verdeckt = (nur: boolean): Promise<string[]> =>
+      page.evaluate((nur) => {
+        const k = document.querySelector('section[aria-labelledby="ereignis"]')!;
+        /** Was aus seinem Rollkasten hinausgerollt ist, liegt unter nichts */
+        const imBild = (e: Element, x: number, y: number): boolean => {
+          for (let p = e.parentElement; p; p = p.parentElement) {
+            const r = p.getBoundingClientRect();
+            if (getComputedStyle(p).overflowY !== 'visible' && (y < r.top || y > r.bottom)) return false;
+          }
+          return !k.contains(e) && k.contains(document.elementFromPoint(x, y));
+        };
+        return [...document.querySelectorAll(nur ? ':focus' : 'main button, main a, main [role="radio"]')]
+          .filter((e) => {
+            const r = e.getBoundingClientRect();
+            return imBild(e, r.x + r.width / 2, r.y + r.height / 2);
+          })
+          .map((e) => e.getAttribute('aria-label') ?? e.textContent);
+      }, nur);
+    let draussen = 0;
+    for (let i = 0; i < 18; i++) {
+      await page.keyboard.press('Tab');
+      await expect.poll(() => verdeckt(true)).toEqual([]);
+      if (!(await karte.evaluate((k) => k.contains(document.activeElement)))) draussen++;
+    }
+    expect(draussen, 'Ziele hinter der Karte').toBeGreaterThan(5);
+
+    const zu = karte.getByRole('button', { name: 'Ereignis einklappen' });
+    if (await zu.count()) await zu.click();
+    expect(await verdeckt(false)).toEqual([]);
+    await karte.getByRole('button', { name: 'Ereignis aufklappen' }).click();
+    expect(await entscheideEreignis(page)).toBe(true);
+    await expect(karte).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Eine Generation weiter' })).toBeEnabled();
+  });

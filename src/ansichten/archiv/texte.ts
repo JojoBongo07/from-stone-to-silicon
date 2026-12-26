@@ -24,6 +24,7 @@ export const txt = mehrsprachig({
     // Artikel
     problem: 'Das Problem',
     funktion: 'So funktioniert es',
+    experiment: (n: string) => `Experiment: ${n}`,
     herstellung: 'So wird es gemacht',
     wirkung: 'Was sich dadurch änderte',
     besonders: 'Bemerkenswert',

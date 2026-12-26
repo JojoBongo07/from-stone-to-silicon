@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { epochenfarbe } from '../../content/data.ts';
 import { klang, type Klang } from '../../core/klang.ts';
-import { zahl } from '../../core/time.ts';
+import { viele, zahl } from '../../core/time.ts';
 import { sanft } from '../../three/buehne.ts';
 import { Knopf, Schalter, Segmente } from '../../ui/index.tsx';
 import { Flaeche, TISCH, scheibe, schreib, strich, type Male } from '../flaeche.tsx';
@@ -387,7 +387,7 @@ export default function Lithografie() {
     <>
       <Tisch>
         <Flaeche
-          label={`Querschnitt durch eine Siliziumscheibe nach ${verlauf.length - 1} Schritten. ${lage.text}`}
+          label={`Querschnitt durch eine Siliziumscheibe nach ${viele(verlauf.length - 1, 'einem Schritt', 'Schritten')}. ${lage.text}`}
           male={male}
           laeuft={rege || an}
         />

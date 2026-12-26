@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useTaste } from '../../app/umwelt.ts';
 import { klang } from '../../core/klang.ts';
-import { zahl } from '../../core/time.ts';
+import { viele, zahl } from '../../core/time.ts';
 import { raeumeAb, sanft } from '../../three/buehne.ts';
 import {
   MAX_FLAECHEN,
@@ -18,6 +18,7 @@ import { Knopf, Regler } from '../../ui/index.tsx';
 import {
   CM,
   GRENZWINKEL,
+  REST_DICKE,
   SCHON_SCHARF,
   ZU_WEIT,
   abschlagSchneide,
@@ -99,7 +100,6 @@ interface Bank extends Werkbank {
 export default function Steinschlagen() {
   const { loese } = useLabor();
   const [z, setZ] = useState(() => neu(4));
-  const [, neuZeichnen] = useReducer((n: number) => n + 1, 0);
   const [w, setW] = useState(-0.9);
   const [tiefe, setTiefe] = useState(0.09);
   const [kraft, setKraft] = useState(60);
@@ -110,6 +110,7 @@ export default function Steinschlagen() {
   /** Was während eines Schlags verlangt wird, folgt gleich danach */
   const danach = useRef<'schlag' | 'wende' | null>(null);
   const beschaeftigt = useRef(false);
+  const [laeuft, setLaeuft] = useState(false);
   const anfang = useRef(masse(z.k)),
     fertig = useRef(false),
     gewarnt = useRef(false);
@@ -165,9 +166,10 @@ export default function Steinschlagen() {
     } else if (v.ausgang === 'schwach')
       riss.current = { w, seite: z.seite, n: (nah ? riss.current!.n : 0) + 1 };
     beschaeftigt.current = true;
+    setLaeuft(true);
     r.p.current.hieb(z.k, v, z.seite, i, () => {
       beschaeftigt.current = false;
-      neuZeichnen();
+      setLaeuft(false);
     });
     const cm = v.laenge * CM;
     const texte: Record<Ausgang, [string, ('gut' | 'schlecht')?]> = {
@@ -195,7 +197,9 @@ export default function Steinschlagen() {
         'schlecht',
       ],
       voll: [
-        'Von dem Stein ist zu wenig übrig, er lässt sich nicht mehr halten. Nimm einen neuen und wende ihn früher.',
+        z.k.dicke(0, 0) < REST_DICKE
+          ? 'In der Mitte ist der Stein kaum noch einen Zentimeter dick, der nächste Schlag bräche ihn entzwei. Nimm einen neuen und wende ihn früher.'
+          : 'Von dem Stein ist zu wenig übrig, er lässt sich nicht mehr halten. Nimm einen neuen und wende ihn früher.',
         'schlecht',
       ],
     };
@@ -278,6 +282,7 @@ export default function Steinschlagen() {
     <>
       <Tisch>
         <div
+          aria-busy={laeuft}
           style={{ position: 'absolute', inset: 0, cursor: 'crosshair', touchAction: 'pan-y' }}
           onPointerDown={(e) => {
             gedrueckt.current = { x: e.clientX, y: e.clientY };
@@ -356,7 +361,7 @@ export default function Steinschlagen() {
             <Messwert name="Gewicht des Steins" wert={zahl(Math.round(s.g / 10) * 10)} einheit="g" />
           </Messwerte>
           <p style={{ fontSize: 'var(--g-1)', color: 'var(--fg-2)' }}>
-            {z.schlaege} Schläge, {z.abschlaege} Abschläge
+            {viele(z.schlaege, '1 Schlag', 'Schläge')}, {viele(z.abschlaege, '1 Abschlag', 'Abschläge')}
             {z.k.flaechen.length > MAX_FLAECHEN - 12 ? '. Der Stein ist fast aufgebraucht.' : ''}
           </p>
         </Gruppe>

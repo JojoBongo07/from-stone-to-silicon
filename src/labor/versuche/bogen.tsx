@@ -512,7 +512,13 @@ export default function Bogen() {
           )}
           <Reihe>
             {VORLAGEN.map(([n, x]) => (
-              <Knopf key={n} klein disabled={lauf !== 'ruhe'} onClick={() => gewicht(x)}>
+              <Knopf
+                key={n}
+                klein
+                aria-pressed={m === x}
+                disabled={lauf !== 'ruhe'}
+                onClick={() => gewicht(x)}
+              >
                 {n}, {zahl(x * 1000)} g
               </Knopf>
             ))}

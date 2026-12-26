@@ -95,9 +95,8 @@
 }
 .legende select {
   height: 2.25rem;
-  padding: 0 var(--a2);
   border: 1px solid var(--linie);
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--fg);
   font-size: var(--g-1);
 }
@@ -135,10 +134,11 @@
   width: 100%;
   height: 2.25rem;
 }
+/* Beidseits um einen halben Griff breiter, damit die Marke genau unter dem Zeiger steht */
 .kern input {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 -0.5625rem;
+  width: calc(100% + 1.125rem);
   height: 100%;
   margin: 0;
   opacity: 0;
@@ -261,13 +261,14 @@
 }
 .kopf {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--a3);
 }
-/* Die Tafel ist schmaler als die Seite: Der Titel richtet sich nach ihr */
+/* Die Tafel ist schmaler als die Seite: Der Titel richtet sich nach ihr, ein Wort mit elf Buchstaben passt */
 .kopf h1 {
   max-width: 100%;
-  font-size: min(var(--g5), 19.5cqi);
+  font-size: min(var(--g5), 14.5cqi);
   hyphens: auto;
   overflow-wrap: break-word;
 }
@@ -497,5 +498,20 @@
   }
   .legende {
     display: none;
+  }
+}
+
+@media print {
+  .ansicht {
+    display: block;
+    height: auto;
+  }
+  .zoom,
+  .buehne > :not(.welt, .jahr, .regionen) {
+    display: none;
+  }
+  .tafel {
+    overflow: visible;
+    padding: 6mm 0 0;
   }
 }

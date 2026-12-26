@@ -2,9 +2,10 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { bildVon } from '../../bilder/index.ts';
 import { alleTech, epochen, kategorieName, regionName, tech } from '../../content/data.ts';
 import type { TechCore } from '../../content/types.ts';
+import { trennbar } from '../../content/trennung.ts';
 import { OHNE, filterAus, filterParams, filtere, istLeer, type Filter } from '../../core/filter.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
-import { href, navigate, useRoute } from '../../core/router.ts';
+import { href, navigate, useRoute, useSuchwort } from '../../core/router.ts';
 import { ladeSuchraum } from '../../core/suchraum.ts';
 import { datierung } from '../../core/time.ts';
 import { Artenwahl, Epochenwahl, Kategorienwahl, Regionenwahl } from '../../ui/Filterleiste.tsx';
@@ -18,7 +19,7 @@ export function Bestand() {
   const t = txt.use();
   const { params } = useRoute();
   const filter = useMemo(() => filterAus(params), [params]);
-  const [q, setQ] = useState(filter.q);
+  const [q, setQ] = useSuchwort(filter.q);
   const [, bereit] = useState(false);
   const modus: Modus = params.m === 'schubladen' ? 'schubladen' : 'liste';
   const gemerkt = useFeldbuch((z) => z.gemerkt);
@@ -54,7 +55,7 @@ export function Bestand() {
         <h1>{t.titel}</h1>
         <p className="lese">{t.einleitung}</p>
       </header>
-      <div className={cx('kreide', s.leiste)} role="search">
+      <div className={cx('kreide', s.leiste)} role="search" data-ohne-druck>
         <label className={s.suchfeld}>
           <span className="nur-vorlesen">{t.suche}</span>
           <Icon name="suche" size={18} />
@@ -134,7 +135,7 @@ function Eintraege({ l, modus, gemerkt }: { l: TechCore[]; modus: Modus; gemerkt
           <li key={x.id}>
             <a href={href('archiv', x.id)}>
               <Bild id={x.id} />
-              <strong>{x.name}</strong>
+              <strong>{trennbar(x.name)}</strong>
               <span>{datierung(x)}</span>
             </a>
           </li>
@@ -149,7 +150,7 @@ function Eintraege({ l, modus, gemerkt }: { l: TechCore[]; modus: Modus; gemerkt
             <Bild id={x.id} />
             <span className={s.haupt}>
               <strong>
-                {x.name}
+                {trennbar(x.name)}
                 {gemerkt.includes(x.id) && <Icon name="merken" voll size={16} />}
               </strong>
               <span>{x.kurz}</span>

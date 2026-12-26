@@ -107,7 +107,7 @@
   links:
     - von: feuernutzung
       typ: technisch
-      text: Für die Farbmischung von Blombos wurde Knochen erhitzt, um das Mark als Bindemittel zu gewinnen.
+      text: Für die Farbmischung von Blombos wurde Knochen erhitzt, wohl um das Mark als Bindemittel zu gewinnen.
   quellen: [henshilwood-2011, dapschauskas-2022, brooks-2018, henshilwood-2018, watts-2016]
 
 - id: schaeftung
@@ -525,8 +525,9 @@
   kategorie: textil
   art: erfindung
   gewicht: 3
-  jahr: -65000
-  genauigkeit: circa
+  jahr: -120000
+  bis: -50000
+  genauigkeit: spanne
   umstritten: true
   name: Schnur und Seil
   auch: [Seil, Faden, Garn, Tau, Kordel, Knoten]
@@ -551,9 +552,17 @@
     Das älteste erhaltene Stück ist nur 6 Millimeter lang und klebte unter einem Steinwerkzeug von
     Neandertalern. Es besteht aus drei Strängen Nadelbaumbast.
   debatte: >-
-    Indirekte Hinweise wie durchbohrte Perlen legen nahe, dass Schnüre weit über 100 000 Jahre alt
-    sind. Direkt erhalten ist erst das Stück aus dem Abri du Maras, 41 000 bis 52 000 Jahre alt.
+    Erhalten ist erst das Stück aus dem Abri du Maras, 41 000 bis 52 000 Jahre alt. Muscheln aus der
+    Qafzeh-Höhle in Israel sind mehr als doppelt so alt und tragen am Loch Schleifspuren, wie sie in
+    Versuchen eine Schnur aus Flachs hinterließ.
   stationen:
+    - jahr: -120000
+      art: erfindung
+      ort: Qafzeh-Höhle, Israel
+      region: westasien
+      lat: 32.69
+      lon: 35.32
+      text: Muscheln mit Schleifspuren am Loch hingen einst an einer Schnur.
     - jahr: -50000
       art: erfindung
       ort: Abri du Maras, Frankreich
@@ -572,7 +581,7 @@
     - von: schmuck
       typ: parallel
       text: Perlen setzen einen Faden voraus. Sie sind der älteste indirekte Beleg für Schnur.
-  quellen: [hardy-2020, kvavadze-2009]
+  quellen: [bar-yosef-mayer-2020, hardy-2020, kvavadze-2009]
   labor: seil
 
 - id: boot
@@ -892,7 +901,7 @@
     Musik dient keinem unmittelbaren Überleben und findet sich doch in jeder bekannten Kultur. Hier
     beginnt zugleich die Beherrschung von Schwingung, die zu Orgel, Telefon und Funk führt.
   besonders: >-
-    Eine Flöte aus dem chinesischen Jiahu ist 7 000 bis 8 000 Jahre alt, aus Kranichknochen und
+    Eine Flöte aus dem chinesischen Jiahu ist 7000 bis 8000 Jahre alt, aus Kranichknochen und
     heute noch spielbar.
   stationen:
     - jahr: -40000
@@ -1105,10 +1114,19 @@
     Unser Fachwort Atlatl stammt aus dem Nahuatl, der Sprache der Azteken. In Australien heißt das
     Gerät Woomera und dient nebenbei als Schale und Feuerbohrer.
   debatte: >-
-    Schleudern aus Holz sind vermutlich viel älter als die erhaltenen Geweihhaken.
+    Schleudern aus Holz sind vermutlich viel älter als die erhaltenen Geweihhaken. Bruchspuren an
+    Steinspitzen aus Belgien sprechen für ein Alter von mindestens 31 000 Jahren.
   stationen:
-    - jahr: -19000
+    - jahr: -29000
       art: erfindung
+      ort: Maisières-Canal, Belgien
+      region: europa
+      lat: 50.48
+      lon: 3.98
+      umstritten: true
+      text: Brüche an Feuersteinspitzen gleichen denen aus Versuchen mit Speerschleudern.
+    - jahr: -19000
+      art: weiterentwicklung
       ort: Combe-Saunière, Frankreich
       region: europa
       lat: 45.25
@@ -1121,7 +1139,7 @@
     - von: bogen
       typ: parallel
       text: Zwei verschiedene Antworten auf dieselbe Frage nach mehr Reichweite.
-  quellen: [cattelain-1989, milks-2019, bebber-2023, whittaker-2017]
+  quellen: [cattelain-1989, coppe-2023, milks-2019, bebber-2023, whittaker-2017]
   labor: bogen
 
 - id: hund

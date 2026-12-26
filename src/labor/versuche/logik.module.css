@@ -52,10 +52,9 @@
 }
 .liste select {
   min-height: 2.5rem;
-  padding: 0 var(--a2);
   border: 1px solid var(--linie);
   border-radius: 0;
-  background: var(--feld);
+  background-color: var(--feld);
   color: var(--fg);
   font-size: var(--g0);
 }

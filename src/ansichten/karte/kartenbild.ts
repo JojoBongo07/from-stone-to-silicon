@@ -1,13 +1,27 @@
 import type { MapPoint } from '../../content/types.ts';
 import type { KindId } from '../../content/vocab.ts';
-import { KARTE_B, KARTE_H, bogen, ladeKarte, punkt } from '../../karte/projektion.ts';
+import {
+  KARTE_B,
+  KARTE_H,
+  MITTE,
+  bogen,
+  kartenpfade,
+  ladeLand,
+  mitteFuer,
+  projektion,
+  punkt,
+} from '../../karte/projektion.ts';
+import { entzerrt } from '../../karte/entzerren.ts';
+import type { GeoPermissibleObjects } from 'd3-geo';
 
 /**
  * Zeichnet die Weltkarte auf ein Canvas. Ein Ort leuchtet auf, wenn der Zeitzeiger sein Jahr erreicht, und
- * verblasst danach zu einer Spur. Farbe ist die Epoche, Form die Art des Ereignisses.
+ * verblasst danach zu einer Spur. Farbe ist die Epoche, Form die Art des Ereignisses. Wege über den Pazifik
+ * drehen die Karte, bis kein Rand sie mehr zerreißt.
  */
 export interface Station extends MapPoint {
   i: number;
+  /** Lage auf der gewöhnlichen Karte */
   x: number;
   y: number;
   /** Lage auf der gestauchten Zeitskala, 0…1 */
@@ -19,7 +33,9 @@ export interface Station extends MapPoint {
 }
 export interface Weg {
   orte: Station[];
-  boegen: { d: string; nach: number }[];
+  boegen: { von: [number, number]; bis: [number, number]; nach: number }[];
+  /** Mittelmeridian der Karte */
+  mitte: number;
 }
 export interface Ansicht {
   lage: number;
@@ -62,14 +78,14 @@ export const baueStationen = (
 /** Bögen nur zu Orten der Verbreitung, jeweils vom nächstgelegenen früheren Ort: eine Vereinfachung, kein Reiseweg */
 export function baueWeg(alle: readonly Station[], id: string): Weg {
   const orte = alle.filter((p) => p.tech === id);
-  const boegen = orte.flatMap((p, n) => {
+  const boegen = orte.flatMap((p, n): Weg['boegen'] => {
     if (p.art !== 'verbreitung') return [];
     const vor = orte.slice(0, n).filter((q) => q.jahr < p.jahr);
     if (!vor.length) return [];
     const nah = vor.reduce((a, b) => (grad(b, p) < grad(a, p) ? b : a));
-    return grad(nah, p) < 0.5 ? [] : [{ d: bogen([nah.lon, nah.lat], [p.lon, p.lat]), nach: p.i }];
+    return grad(nah, p) < 0.5 ? [] : [{ von: [nah.lon, nah.lat], bis: [p.lon, p.lat], nach: p.i }];
   });
-  return { orte, boegen };
+  return { orte, boegen, mitte: mitteFuer(orte) };
 }
 /** Winkelabstand auf der Kugel in Grad */
 export function grad(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
@@ -112,9 +128,13 @@ interface Beschriftung {
 
 export class Kartenbild {
   private c: CanvasRenderingContext2D;
-  private land: Path2D | null = null;
-  private rand: Path2D | null = null;
-  private netz: Path2D | null = null;
+  private erde: GeoPermissibleObjects | null = null;
+  private pfade: ReturnType<typeof kartenpfade> | null = null;
+  /** Mittelmeridian jetzt und das Ziel der Drehung */
+  private mitte = MITTE;
+  private drehung: { von: number; nach: number; t: number } | null = null;
+  /** Lage aller Orte beim jetzigen Mittelmeridian */
+  private xy: [number, number][] = [];
   private b = 1;
   private h = 1;
   private dpr = 1;
@@ -124,11 +144,14 @@ export class Kartenbild {
   ty = 0;
   private ziel: { k: number; tx: number; ty: number } | null = null;
   private raf = 0;
+  private letztes = 0;
   private an: Ansicht | null = null;
   private stationen: Station[] = [];
   private versatz: [number, number][] = [];
   private zeigt = new Map<number, 0 | 1 | 2 | 3>();
   private wellen = new Map<number, number>();
+  /** Orte eines Weges, auseinandergerückt, damit keine Nummer eine andere verdeckt */
+  private gespreizt = new Map<number, [number, number]>();
   private davor = -1;
   private unter: number | null = null;
   private wegPfade: { p: Path2D; nach: number }[] = [];
@@ -142,12 +165,27 @@ export class Kartenbild {
     this.canvasEl = canvasEl;
     this.ruhig = ruhig;
     this.c = canvasEl.getContext('2d')!;
-    void ladeKarte().then((p) => {
-      this.land = new Path2D(p.land);
-      this.rand = new Path2D(p.rand);
-      this.netz = new Path2D(p.netz);
+    void ladeLand().then((g) => {
+      this.erde = g;
+      this.projiziere(this.mitte);
       this.male();
     });
+  }
+  /** Umrisse, Orte und Bögen für einen Mittelmeridian neu berechnen */
+  private projiziere(mitte: number): void {
+    const p = projektion(mitte);
+    this.mitte = mitte;
+    if (this.erde) this.pfade = kartenpfade(this.erde, mitte);
+    this.xy = this.stationen.map((q) => p([q.lon, q.lat]) ?? [0, 0]);
+    this.wegPfade =
+      this.an?.weg?.boegen.map((q) => ({ p: new Path2D(bogen(q.von, q.bis, mitte)), nach: q.nach })) ?? [];
+  }
+  private drehe(nach: number, sofort: boolean): void {
+    if (nach === (this.drehung?.nach ?? this.mitte)) return;
+    if (sofort) {
+      this.drehung = null;
+      this.projiziere(nach);
+    } else this.drehung = { von: this.mitte, nach, t: 0 };
   }
   setze(st: Station[]): void {
     this.stationen = st;
@@ -166,11 +204,12 @@ export class Kartenbild {
             ? [Math.cos(n * 2.4) * 5.4 * Math.sqrt(n), Math.sin(n * 2.4) * 5.4 * Math.sqrt(n)]
             : [0, 0]),
       );
+    this.projiziere(this.mitte);
     this.male();
   }
   zeige(a: Ansicht): void {
-    if (a.weg !== this.an?.weg)
-      this.wegPfade = a.weg?.boegen.map((q) => ({ p: new Path2D(q.d), nach: q.nach })) ?? [];
+    const neuerWeg = a.weg !== this.an?.weg,
+      erstes = !this.an;
     if (this.davor >= 0 && a.lage > this.davor && a.lage - this.davor < 0.03 && !this.ruhig()) {
       const jetzt = performance.now();
       for (const p of this.stationen)
@@ -178,6 +217,10 @@ export class Kartenbild {
     }
     this.davor = a.lage;
     this.an = a;
+    if (neuerWeg) {
+      this.projiziere(this.mitte);
+      this.drehe(a.weg?.mitte ?? MITTE, erstes || this.ruhig());
+    }
     this.male();
   }
   masse(b: number, h: number, rahmen: { oben: number; unten: number }): void {
@@ -250,8 +293,10 @@ export class Kartenbild {
   /** Ausschnitt um mehrere Orte legen */
   umfasse(l: readonly Station[]): void {
     if (!l.length) return this.einpassen();
-    const xs = l.map((p) => p.x),
-      ys = l.map((p) => p.y),
+    const m = this.drehung?.nach ?? this.mitte,
+      o = l.map((p) => punkt(p.lon, p.lat, m)),
+      xs = o.map((p) => p[0]),
+      ys = o.map((p) => p[1]),
       x0 = Math.min(...xs),
       x1 = Math.max(...xs),
       y0 = Math.min(...ys),
@@ -268,12 +313,19 @@ export class Kartenbild {
   hole(p: Station): void {
     const [x, y] = this.ort(p);
     if (x > 40 && x < this.b - 40 && y > this.rahmen.oben + 10 && y < this.h - this.rahmen.unten - 20) return;
-    this.fahre({ k: this.k, tx: this.b / 2 - p.x * this.k, ty: this.h / 2 - p.y * this.k });
+    const [mx, my] = punkt(p.lon, p.lat, this.drehung?.nach ?? this.mitte);
+    this.fahre({ k: this.k, tx: this.b / 2 - mx * this.k, ty: this.h / 2 - my * this.k });
+  }
+  private wahrerOrt(p: Station): [number, number] {
+    const o = this.xy[p.i] ?? [p.x, p.y];
+    return [o[0] * this.k + this.tx, o[1] * this.k + this.ty];
   }
   private ort(p: Station): [number, number] {
-    const v = this.versatz[p.i] ?? [0, 0],
-      s = this.an?.weg ? 0 : 1;
-    return [p.x * this.k + this.tx + v[0] * s, p.y * this.k + this.ty + v[1] * s];
+    const z = this.gespreizt.get(p.i);
+    if (z) return z;
+    const o = this.wahrerOrt(p),
+      v = this.versatz[p.i] ?? [0, 0];
+    return [o[0] + v[0], o[1] + v[1]];
   }
   private sichtbar(p: Station, a = this.an!): boolean {
     if (p.l > a.lage + 1e-9) return false;
@@ -304,6 +356,15 @@ export class Kartenbild {
   private bild = (jetzt: number): void => {
     this.raf = 0;
     let weiter = false;
+    if (this.drehung) {
+      const d = this.drehung;
+      d.t = Math.min(1, d.t + Math.min(0.05, (jetzt - (this.letztes || jetzt)) / 1000) / 1.1);
+      const f = d.t * d.t * (3 - 2 * d.t);
+      if (d.t >= 1) this.drehung = null;
+      else weiter = true;
+      this.projiziere(d.t >= 1 ? d.nach : d.von + (d.nach - d.von) * f);
+    }
+    this.letztes = jetzt;
     if (this.ziel) {
       const z = this.ziel,
         f = 0.16;
@@ -321,25 +382,33 @@ export class Kartenbild {
     this.zeichne(jetzt);
     if (this.wellen.size) weiter = true;
     if (weiter) this.male();
+    else this.letztes = 0;
   };
   private zeichne(jetzt: number): void {
     const { c, an, k, tx, ty, dpr } = this;
     if (!an) return;
+    this.gespreizt = new Map(
+      entzerrt(
+        (an.weg?.orte ?? []).map((p) => ({ n: p.i, p: this.wahrerOrt(p) })),
+        23,
+      ).map((q) => [q.n, q.z]),
+    );
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, this.canvasEl.width, this.canvasEl.height);
-    if (this.land) {
+    if (this.pfade) {
+      const { land, rand, netz } = this.pfade;
       c.setTransform(k * dpr, 0, 0, k * dpr, tx * dpr, ty * dpr);
       c.fillStyle = '#171c21';
-      c.fill(this.rand!);
+      c.fill(rand);
       c.lineWidth = 0.6 / k;
       c.strokeStyle = 'rgba(151,162,159,0.16)';
-      c.stroke(this.netz!);
+      c.stroke(netz);
       c.fillStyle = '#39434b';
-      c.fill(this.land);
+      c.fill(land);
       c.lineWidth = 0.8 / k;
       c.lineJoin = 'round';
       c.strokeStyle = '#5b6871';
-      c.stroke(this.land);
+      c.stroke(land);
       for (const w of this.wegPfade) {
         const p = this.stationen[w.nach]!;
         if (p.l > an.lage + 1e-9) continue;
@@ -383,6 +452,17 @@ export class Kartenbild {
       c.stroke();
     }
     hell.sort((a, b) => a.a - b.a || a.p.gewicht - b.p.gewicht);
+    if (an.weg)
+      for (const q of hell) {
+        const [x, y] = this.wahrerOrt(q.p);
+        if (Math.hypot(x - q.x, y - q.y) < 5) continue;
+        c.strokeStyle = q.p.farbe;
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(x, y);
+        c.lineTo(q.x, q.y);
+        c.stroke();
+      }
     for (const q of hell) {
       const gewaehlt = q.p.i === an.wahl,
         r = an.weg ? 9 : (3.4 + q.p.gewicht * 1.1) * (0.72 + 0.28 * q.a) + (gewaehlt ? 2.5 : 0);

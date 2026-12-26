@@ -4,7 +4,7 @@ import type { Edge, Epoch, TechCore } from '../../src/content/types.ts';
 import { TechGraph } from '../../src/core/graph.ts';
 import { zufall } from '../../src/core/zufall.ts';
 import { KB, KH, kurve, kurvenpunkt, ordne } from '../../src/ansichten/baum/anordnung.ts';
-import { EPOCHENSILBEN, TRENNSTELLEN } from '../../src/ansichten/baum/trennung.ts';
+import { EPOCHENSILBEN } from '../../src/ansichten/baum/trennung.ts';
 import kern from '../../src/generated/de/core.json';
 
 /** Künstlicher Datenbestand in der Größe, die der Baum langfristig tragen soll */
@@ -139,8 +139,15 @@ describe('Graph', () => {
     expect([...g.ancestors('d').keys()]).toEqual(['a']);
     expect(g.descendants('a').get('c')).toBe(1);
   });
-  it('findet gerichtete Wege und dreht die Zeitrichtung selbst', () => {
-    expect(g.connect('c', 'a')).toMatchObject({ gerichtet: true, schritte: [{ von: 'a', nach: 'c' }] });
+  it('findet gerichtete Wege in beide Richtungen und beginnt immer beim ersten Eintrag', () => {
+    expect(g.connect('a', 'c')).toMatchObject({
+      gerichtet: true,
+      schritte: [{ von: 'a', nach: 'c', vorwaerts: true }],
+    });
+    expect(g.connect('c', 'a')).toMatchObject({
+      gerichtet: true,
+      schritte: [{ von: 'c', nach: 'a', vorwaerts: false }],
+    });
   });
   it('geht ohne durchgehende Linie über gemeinsame Vorfahren', () => {
     const w = g.connect('b', 'd')!;
@@ -162,11 +169,6 @@ describe('Graph', () => {
 });
 
 describe('Trennstellen', () => {
-  it('gehören zu echten Einträgen und verändern deren Namen nicht', () => {
-    const namen = new Map((kern.tech as unknown as TechCore[]).map((t) => [t.id, t.name]));
-    for (const [id, name] of Object.entries(TRENNSTELLEN))
-      expect(name.replaceAll('\u00AD', ''), id).toBe(namen.get(id));
-  });
   it('gibt es für jeden Epochennamen, der über einer schmalen Spalte nicht in eine Zeile passt', () => {
     for (const e of kern.epochen as unknown as Epoch[]) {
       const silben = EPOCHENSILBEN[e.id];

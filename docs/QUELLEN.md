@@ -2,11 +2,13 @@
 
 <!-- Erzeugt mit `npm run sources:list`. Änderungen gehören nach content/quellen/. -->
 
-782 Quellen belegen 284 Einträge, die Experimente, die Vergleiche und das Spiel. 782 davon hat `npm run sources:verify` mit Crossref, DataCite, Open Library oder der angegebenen Seite abgeglichen; das Protokoll steht in `quellenpruefung.json`.
+831 Quellen belegen 292 Einträge, die Experimente, die Vergleiche und das Spiel. 831 davon hat `npm run sources:verify` mit Crossref, DataCite, Open Library oder der angegebenen Seite abgeglichen; das Protokoll steht in `quellenpruefung.json`.
 
-## Fachaufsätze (486)
+## Fachaufsätze (515)
 
 - Abramson, A. (1981): *Pioneers of Television — Vladimir Kosma Zworykin*. SMPTE Journal 90(7), 579-590. [doi:10.5594/j01424](https://doi.org/10.5594/j01424) Belegt: Fernsehen
+- Acabado, S. (2009): *A Bayesian approach to dating agricultural terraces: a case from the Philippines*. Antiquity 83(321), 801-814. [doi:10.1017/S0003598X00099002](https://doi.org/10.1017/S0003598X00099002) Belegt: Terrassenfelder
+- Acabado, S. B.; Koller, J. M.; Liu, C. u. a. (2019): *The Short History of the Ifugao Rice Terraces: A Local Response to the Spanish Conquest*. Journal of Field Archaeology 44(3), 195-214. [doi:10.1080/00934690.2019.1574159](https://doi.org/10.1080/00934690.2019.1574159) Belegt: Terrassenfelder
 - Adams, M. (2011): *The Meaning of the Audion*. Lee de Forest, 85-123. [doi:10.1007/978-1-4614-0418-7_3](https://doi.org/10.1007/978-1-4614-0418-7_3) Belegt: Elektronenröhre
 - Adler, D. S.; Wilkinson, K. N.; Blockley, S. u. a. (2014): *Early Levallois technology and the Lower to Middle Paleolithic transition in the Southern Caucasus*. Science 345(6204), 1609-1613. [doi:10.1126/science.1256484](https://doi.org/10.1126/science.1256484) Belegt: Levallois-Technik
 - Adovasio, J. M.; Soffer, O.; Klíma, B. (1996): *Upper Palaeolithic fibre technology: interlaced woven finds from Pavlov I, Czech Republic, c. 26,000 years ago*. Antiquity 70(269), 526-534. [doi:10.1017/s0003598x0008368x](https://doi.org/10.1017/s0003598x0008368x) Belegt: Webstuhl
@@ -28,6 +30,8 @@
 - Arute, F.; Arya, K.; Babbush, R. u. a. (2019): *Quantum supremacy using a programmable superconducting processor*. Nature 574(7779), 505-510. [doi:10.1038/s41586-019-1666-5](https://doi.org/10.1038/s41586-019-1666-5) Belegt: Quantencomputer
 - Ashby, N. (2003): *Relativity in the Global Positioning System*. Living Reviews in Relativity 6(1), 1. [doi:10.12942/lrr-2003-1](https://doi.org/10.12942/lrr-2003-1) Belegt: Relativitätstheorie, Satellitennavigation, Experiment „Wo bin ich?“
 - Augustin, J. C. (2021): *Canning: Appert and Food Canning*. Handbook of Molecular Gastronomy, 87-89. [doi:10.1201/9780429168703-16](https://doi.org/10.1201/9780429168703-16) Belegt: Konserve
+- Babalola, A. B.; Dussubieux, L.; McIntosh, S. K. u. a. (2018): *Chemical analysis of glass beads from Igbo Olokun, Ile-Ife (SW Nigeria): New light on raw materials, production, and interregional interactions*. Journal of Archaeological Science 90, 92-105. [doi:10.1016/j.jas.2017.12.005](https://doi.org/10.1016/j.jas.2017.12.005) Belegt: Glas aus Ile-Ife
+- Babalola, A. B.; McIntosh, S. K.; Dussubieux, L. u. a. (2017): *Ile-Ife and Igbo Olokun in the history of glass in West Africa*. Antiquity 91(357), 732-750. [doi:10.15184/aqy.2017.80](https://doi.org/10.15184/aqy.2017.80) Belegt: Glas aus Ile-Ife
 - Babinsky, H. (2003): *How do wings work?*. Physics Education 38(6), 497-503. [doi:10.1088/0031-9120/38/6/001](https://doi.org/10.1088/0031-9120/38/6/001) Belegt: Experiment „Der Flügel“
 - Babrauskas, V. (2002): *Ignition of Wood: A Review of the State of the Art*. Journal of Fire Protection Engineering 12(3), 163-189. [doi:10.1177/10423910260620482](https://doi.org/10.1177/10423910260620482) Belegt: Feuer machen, Experiment „Vom Funken zum Feuer“
 - Backus, J. (1978): *The history of FORTRAN I, II, and III*. ACM SIGPLAN Notices 13(8), 165-180. [doi:10.1145/960118.808380](https://doi.org/10.1145/960118.808380) Belegt: Programmiersprache
@@ -37,16 +41,19 @@
 - Baldi, J.; Roux, V. (2016): *The innovation of the potter's wheel: a comparative perspective between Mesopotamia and the southern Levant*. Levant 48(3), 236-253. [doi:10.1080/00758914.2016.1230379](https://doi.org/10.1080/00758914.2016.1230379) Belegt: Töpferscheibe
 - Banine, V. Y.; Koshelev, K. N.; Swinkels, G. H. P. M. (2011): *Physical processes in EUV sources for microlithography*. Journal of Physics D: Applied Physics 44(25), 253001. [doi:10.1088/0022-3727/44/25/253001](https://doi.org/10.1088/0022-3727/44/25/253001) Belegt: EUV-Lithografie
 - Banza Lubaba Nkulu, C.; Casas, L.; Haufroid, V. u. a. (2018): *Sustainability of artisanal mining of cobalt in DR Congo*. Nature Sustainability 1, 495-504. [doi:10.1038/s41893-018-0139-4](https://doi.org/10.1038/s41893-018-0139-4) Belegt: Experiment „Rohstoffe eines Telefons“
+- Bar-Yosef Mayer, D. E.; Groman-Yaroslavski, I.; Bar-Yosef, O. u. a. (2020): *On holes and strings: Earliest displays of human adornment in the Middle Palaeolithic*. PLOS ONE 15(7), e0234924. [doi:10.1371/journal.pone.0234924](https://doi.org/10.1371/journal.pone.0234924) Belegt: Schnur und Seil
 - Bar-Yosef, O. (1998): *The Natufian culture in the Levant, threshold to the origins of agriculture*. Evolutionary Anthropology: Issues, News, and Reviews 6(5), 159-177. [doi:10.1002/(sici)1520-6505(1998)6:5<159::aid-evan4>3.0.co;2-7](https://doi.org/10.1002/(sici)1520-6505(1998)6:5%3C159::aid-evan4%3E3.0.co;2-7) Belegt: Ackerbau
 - Bard, K.; Fattovich, R. (2012): *Recent Articles on Mersa/Wadi Gawasis*. Journal of Ancient Egyptian Interconnections 4(4). [doi:10.2458/azu_jaei_v04i4_rodolfo_fattovich](https://doi.org/10.2458/azu_jaei_v04i4_rodolfo_fattovich) Belegt: Segel
 - Bardeen, J.; Brattain, W. H. (1948): *The Transistor, A Semi-Conductor Triode*. Physical Review 74(2), 230-231. [doi:10.1103/physrev.74.230](https://doi.org/10.1103/physrev.74.230) Belegt: Transistor
 - Barham, L.; Duller, G. A. T.; Candy, I. u. a. (2023): *Evidence for the earliest structural use of wood at least 476,000 years ago*. Nature 622(7981), 107-111. [doi:10.1038/s41586-023-06557-9](https://doi.org/10.1038/s41586-023-06557-9) Belegt: Zusammengefügtes Holz von Kalambo
 - Bauchmüller, M. (2014): *Schönen Gruß aus der Zukunft*. Aus Politik und Zeitgeschichte, Bundeszentrale für politische Bildung. <https://www.bpb.de/shop/zeitschriften/apuz/188657/schoenen-gruss-aus-der-zukunft/> Belegt: Das Tal
+- Bayarsaikhan, J.; Turbat, T.; Bayandelger, C. u. a. (2024): *The origins of saddles and riding technology in East Asia: discoveries from the Mongolian Altai*. Antiquity 98(397), 102–118. [doi:10.15184/aqy.2023.172](https://doi.org/10.15184/aqy.2023.172) Belegt: Steigbügel
 - Bebber, M. R.; Buchanan, B.; Eren, M. I.; Walker, R. S.; Zirkle, D. (2023): *Atlatl use equalizes female and male projectile weapon velocity*. Scientific Reports 13, 13349. [doi:10.1038/s41598-023-40451-8](https://doi.org/10.1038/s41598-023-40451-8) Belegt: Speerschleuder, Experiment „Speer, Schleuder, Bogen“
 - Bell, M. L.; Davis, D. L. (2001): *Reassessment of the lethal London fog of 1952: novel indicators of acute and chronic consequences of acute exposure to air pollution*. Environmental Health Perspectives 109(suppl 3), 389-394. [doi:10.1289/ehp.01109s3389](https://doi.org/10.1289/ehp.01109s3389) Belegt: Das Tal
 - Bellwood, P. (2006): *Hierarchy, Founder Ideology and Austronesian Expansion*. Origins, Ancestry and Alliance: Explorations in Austronesian Ethnography. [doi:10.22459/oaa.10.2006.02](https://doi.org/10.22459/oaa.10.2006.02) Belegt: Auslegerkanu
 - Bender, E. M.; Gebru, T.; McMillan-Major, A.; Shmitchell, S. (2021): *On the Dangers of Stochastic Parrots*. Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency, 610-623. [doi:10.1145/3442188.3445922](https://doi.org/10.1145/3442188.3445922) Belegt: Sprachmodell, Experiment „Das nächste Wort“
 - Bently, L. (2019): *Singer Sewing Machine*. A History of Intellectual Property in 50 Objects, 72-79. [doi:10.1017/9781108325806.009](https://doi.org/10.1017/9781108325806.009) Belegt: Nähmaschine
+- Bergsøe, P. (1936): *Metallurgy of Gold and Platinum among the Pre-Columbian Indians*. Nature 137, 29. [doi:10.1038/137029a0](https://doi.org/10.1038/137029a0) Belegt: Platin
 - Berna, F.; Goldberg, P.; Horwitz, L. K. u. a. (2012): *Microstratigraphic evidence of in situ fire in the Acheulean strata of Wonderwerk Cave, Northern Cape province, South Africa*. Proceedings of the National Academy of Sciences 109(20). [doi:10.1073/pnas.1117620109](https://doi.org/10.1073/pnas.1117620109) Belegt: Nutzung des Feuers
 - Berners-Lee, T.; Cailliau, R.; Luotonen, A. u. a. (1994): *The World-Wide Web*. Communications of the ACM 37(8), 76-82. [doi:10.1145/179606.179671](https://doi.org/10.1145/179606.179671) Belegt: World Wide Web
 - Betts, J. (2006): *John Harrison and the Marine Chronometer*. Time Restored, 81-103. [doi:10.1093/acprof:oso/9780198568025.003.04](https://doi.org/10.1093/acprof:oso/9780198568025.003.04) Belegt: Schiffschronometer
@@ -58,7 +65,7 @@
 - Blezard, R. G. (1984): *A discussion of the paper “examination of 136 years old portland cement concrete” by G.M. Idorn and N. Thaulow*. Cement and Concrete Research 14(1), 154-156. [doi:10.1016/0008-8846(84)90097-8](https://doi.org/10.1016/0008-8846(84)90097-8) Belegt: Zement und Stahlbeton
 - Bocquet-Appel, J. P. (2011): *When the World’s Population Took Off: The Springboard of the Neolithic Demographic Transition*. Science 333(6042), 560-561. [doi:10.1126/science.1208880](https://doi.org/10.1126/science.1208880) Belegt: Das Tal
 - Bohr, J.; Olsen, K. (2011): *The ancient art of laying rope*. Europhysics Letters 93, 60004. [doi:10.1209/0295-5075/93/60004](https://doi.org/10.1209/0295-5075/93/60004) Belegt: Experiment „Vom Faden zum Seil“
-- Bookhagen, B.; Bastian, D.; Buchholz, P. u. a. (2020): *Metallic resources in smartphones*. Resources Policy 68, 101750. [doi:10.1016/j.resourpol.2020.101750](https://doi.org/10.1016/j.resourpol.2020.101750) Belegt: Experiment „Rohstoffe eines Telefons“, Experiment „Smart­phone zerlegen“
+- Bookhagen, B.; Bastian, D.; Buchholz, P. u. a. (2020): *Metallic resources in smartphones*. Resources Policy 68, 101750. [doi:10.1016/j.resourpol.2020.101750](https://doi.org/10.1016/j.resourpol.2020.101750) Belegt: Experiment „Rohstoffe eines Telefons“, Experiment „Smartphone zerlegen“
 - Boschiero, L. (2013): *‘Inventing’ the telescope*. Metascience 23(1), 179-181. [doi:10.1007/s11016-013-9813-3](https://doi.org/10.1007/s11016-013-9813-3) Belegt: Fernrohr
 - Bowers, B. (2001): *The practical electric telegraph*. Sir Charles Wheatstone, 139-156. [doi:10.1049/pbht029e_ch11](https://doi.org/10.1049/pbht029e_ch11) Belegt: Telegraf, Experiment „Punkt, Strich, Ozean“
 - Bowles, S. (2011): *Cultivation of cereals by the first farmers was not more productive than foraging*. Proceedings of the National Academy of Sciences 108(12), 4760-4765. [doi:10.1073/pnas.1010733108](https://doi.org/10.1073/pnas.1010733108) Belegt: Das Tal
@@ -74,10 +81,12 @@
 - Brown, B. L. (2020): *The Bell Versus Gray Telephone Dispute: Resolving a 144-Year-Old Controversy [Scanning Our Past]*. Proceedings of the IEEE 108(11), 2083-2096. [doi:10.1109/jproc.2020.3017876](https://doi.org/10.1109/jproc.2020.3017876) Belegt: Telefon
 - Brown, K. S.; Marean, C. W.; Jacobs, Z. u. a. (2012): *An early and enduring advanced technology originating 71,000 years ago in South Africa*. Nature 491(7425), 590-593. [doi:10.1038/nature11660](https://doi.org/10.1038/nature11660) Belegt: Pfeil und Bogen
 - Brownrigg, G. (2022): *The Origin of the Horse Collar*. Ropa, A.; Dawson, T. (Hg.): Echoing Hooves, Brill, 249-266. [doi:10.1163/9789004466500_014](https://doi.org/10.1163/9789004466500_014) Belegt: Kummet
-- Broz, M. E.; Cook, R. F.; Whitney, D. L. (2006): *Microhardness, toughness, and modulus of Mohs scale minerals*. American Mineralogist 91(1), 135-142. [doi:10.2138/am.2006.1844](https://doi.org/10.2138/am.2006.1844) Belegt: Experiment „Material­vergleich“
+- Broz, M. E.; Cook, R. F.; Whitney, D. L. (2006): *Microhardness, toughness, and modulus of Mohs scale minerals*. American Mineralogist 91(1), 135-142. [doi:10.2138/am.2006.1844](https://doi.org/10.2138/am.2006.1844) Belegt: Experiment „Materialvergleich“
 - Buolamwini, J.; Gebru, T. (2018): *Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification*. Proceedings of Machine Learning Research 81, 77-91. <https://proceedings.mlr.press/v81/buolamwini18a.html> Belegt: Tiefes Lernen
 - Buringh, E.; Van Zanden, J. L. (2009): *Charting the “Rise of the West”: Manuscripts and Printed Books in Europe, A Long-Term Perspective from the Sixth through Eighteenth Centuries*. The Journal of Economic History 69(2), 409-445. [doi:10.1017/s0022050709000837](https://doi.org/10.1017/s0022050709000837) Belegt: Buchdruck, Vergleich „Feder und Presse“, Experiment „Druckerpresse“
+- Burley, D.; Weisler, M. I.; Zhao, J. (2012): *High Precision U/Th Dating of First Polynesian Settlement*. PLoS ONE 7(11), e48769. [doi:10.1371/journal.pone.0048769](https://doi.org/10.1371/journal.pone.0048769) Belegt: Navigation ohne Instrumente
 - Calvo, G.; Mudd, G.; Valero, A.; Valero, A. (2016): *Decreasing Ore Grades in Global Metallic Mining: A Theoretical Issue or a Global Reality?*. Resources 5(4), 36. [doi:10.3390/resources5040036](https://doi.org/10.3390/resources5040036) Belegt: Experiment „Rohstoffe eines Telefons“
+- Carrington, J. F. (1971): *The Talking Drums of Africa*. Scientific American 225(6), 90-94. [doi:10.1038/scientificamerican1271-90](https://doi.org/10.1038/scientificamerican1271-90) Belegt: Sprechende Trommeln
 - Carter, R. (2006): *Boat remains and maritime trade in the Persian Gulf during the sixth and fifth millennia BC*. Antiquity 80(307), 52-63. [doi:10.1017/s0003598x0009325x](https://doi.org/10.1017/s0003598x0009325x) Belegt: Segel
 - Cattelain, P. (1989): *Un crochet de propulseur solutréen de la grotte de Combe-Saunière 1 (Dordogne)*. Bulletin de la Société préhistorique française 86(7), 213-216. [doi:10.3406/bspf.1989.9386](https://doi.org/10.3406/bspf.1989.9386) Belegt: Fettlampe, Speerschleuder
 - Cerf, V.; Kahn, R. (1974): *A Protocol for Packet Network Intercommunication*. IEEE Transactions on Communications 22(5), 637-648. [doi:10.1109/tcom.1974.1092259](https://doi.org/10.1109/tcom.1974.1092259) Belegt: Internet, Experiment „Pakete im Netz“
@@ -96,8 +105,10 @@
 - Conard, N. J.; Serangeli, J.; Bigga, G.; Rots, V. (2020): *A 300,000-year-old throwing stick from Schöningen, northern Germany, documents the evolution of human hunting*. Nature Ecology & Evolution 4(5), 690-693. [doi:10.1038/s41559-020-1139-0](https://doi.org/10.1038/s41559-020-1139-0) Belegt: Holzspeer
 - Condit, C. W. (1988): *The Two Centuries of Technical Evolution Underlying the Skyscraper*. Second Century of the Skyscraper, 11-24. [doi:10.1007/978-1-4684-6581-5_3](https://doi.org/10.1007/978-1-4684-6581-5_3) Belegt: Hochhaus
 - Coppa, A.; Bondioli, L.; Cucina, A. u. a. (2006): *Early Neolithic tradition of dentistry*. Nature 440(7085), 755-756. [doi:10.1038/440755a](https://doi.org/10.1038/440755a) Belegt: Bogenbohrer
+- Coppe, J.; Taipale, N.; Rots, V. (2023): *Terminal ballistic analysis of impact fractures reveals the use of spearthrower 31 ky ago at Maisières-Canal, Belgium*. Scientific Reports 13, 18305. [doi:10.1038/s41598-023-45554-w](https://doi.org/10.1038/s41598-023-45554-w) Belegt: Speerschleuder
 - Cotterell, B.; Dickson, F. P.; Kamminga, J. (1986): *Ancient Egyptian water-clocks: A reappraisal*. Journal of Archaeological Science 13(1), 31-50. [doi:10.1016/0305-4403(86)90025-7](https://doi.org/10.1016/0305-4403(86)90025-7) Belegt: Wasseruhr
 - Cotterell, B.; Kamminga, J.; Dickson, F. P. (1985): *The essential mechanics of conchoidal flaking*. International Journal of Fracture 29(4), 205-221. [doi:10.1007/bf00125471](https://doi.org/10.1007/bf00125471) Belegt: Experiment „Stein schlagen“
+- Craddock, P. T. (2009): *The origins and inspirations of zinc smelting*. Journal of Materials Science 44(9), 2181-2191. [doi:10.1007/s10853-008-2942-1](https://doi.org/10.1007/s10853-008-2942-1) Belegt: Zink
 - Craig, O. E.; Saul, H.; Lucquin, A. u. a. (2013): *Earliest evidence for the use of pottery*. Nature 496(7445), 351-354. [doi:10.1038/nature12109](https://doi.org/10.1038/nature12109) Belegt: Keramik
 - Creutzig, F.; Agoston, P.; Goldschmidt, J. C. u. a. (2017): *The underestimated potential of solar energy to mitigate climate change*. Nature Energy 2(9), 17140. [doi:10.1038/nenergy.2017.140](https://doi.org/10.1038/nenergy.2017.140) Belegt: Solarstrom für alle
 - Cropper, C.; Whidden, S. (2022): *The Utilitarian Velocipede (Kapitel 1)*. Velocipedomania, 27-46. [doi:10.36019/9781684484379-002](https://doi.org/10.36019/9781684484379-002) Belegt: Fahrrad
@@ -109,6 +120,7 @@
 - Dalley, S.; Oleson, J. P. (2003): *Sennacherib, Archimedes, and the Water Screw: The Context of Invention in the Ancient World*. Technology and Culture 44(1), 1-26. [doi:10.1353/tech.2003.0011](https://doi.org/10.1353/tech.2003.0011) Belegt: Wasserschraube
 - Dapschauskas, R.; Göden, M. B.; Sommer, C.; Kandel, A. W. (2022): *The Emergence of Habitual Ochre Use in Africa and its Significance for The Development of Ritual Behavior During The Middle Stone Age*. Journal of World Prehistory 35(3-4), 233-319. [doi:10.1007/s10963-022-09170-2](https://doi.org/10.1007/s10963-022-09170-2) Belegt: Ockerfarbe
 - Davey, C. J. (2015): *Sailing to windward in Roman times: the spritsail legacy*. Buried History 51, 31–44. <https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Davey2015-SpritsailArtemon.pdf> Belegt: Karavelle, Experiment „Gegen den Wind“
+- Davies, J. N. P. (1959): *The development of ‘scientific’ medicine in the African kingdom of Bunyoro-Kitara*. Medical History 3(1), 47–57. [doi:10.1017/s0025727300024248](https://doi.org/10.1017/s0025727300024248) Belegt: Narkose
 - Davis, R.; Hatch, M.; Hoare, S. u. a. (2025): *Earliest evidence of making fire*. Nature 649(8097), 631-637. [doi:10.1038/s41586-025-09855-6](https://doi.org/10.1038/s41586-025-09855-6) Belegt: Nutzung des Feuers, Feuer machen, Experiment „Vom Funken zum Feuer“
 - Dawson, P. (2000): *Educational influences on Whittle and von Ohain on the development of the first jet engines*. 36th AIAA/ASME/SAE/ASEE Joint Propulsion Conference and Exhibit. [doi:10.2514/6.2000-3153](https://doi.org/10.2514/6.2000-3153) Belegt: Strahltriebwerk
 - de Beaune, S. A. (1987): *Palaeolithic Lamps and Their Specialization: A Hypothesis*. Current Anthropology 28(4), 569-577. [doi:10.1086/203565](https://doi.org/10.1086/203565) Belegt: Fettlampe
@@ -130,11 +142,12 @@
 - Dietrich, O.; Heun, M.; Notroff, J. u. a. (2012): *The role of cult and feasting in the emergence of Neolithic communities. New evidence from Göbekli Tepe, south-eastern Turkey*. Antiquity 86(333), 674-695. [doi:10.1017/s0003598x00047840](https://doi.org/10.1017/s0003598x00047840) Belegt: Göbekli Tepe
 - Diffie, W.; Hellman, M. (1976): *New directions in cryptography*. IEEE Transactions on Information Theory 22(6), 644-654. [doi:10.1109/tit.1976.1055638](https://doi.org/10.1109/tit.1976.1055638) Belegt: Verschlüsselung mit öffentlichem Schlüssel
 - Dillehay, T. D.; Eling, H. H.; Rossen, J. (2005): *Preceramic irrigation canals in the Peruvian Andes*. Proceedings of the National Academy of Sciences 102(47), 17241-17244. [doi:10.1073/pnas.0508583102](https://doi.org/10.1073/pnas.0508583102) Belegt: Bewässerung
-- Domanski, M.; Webb, J. A.; Boland, J. (1994): *Mechanical Properties of Stone Artefact Materials and the Effect of Heat Treatment*. Archaeometry 36(2), 177-208. [doi:10.1111/j.1475-4754.1994.tb00963.x](https://doi.org/10.1111/j.1475-4754.1994.tb00963.x) Belegt: Experiment „Material­vergleich“
+- Domanski, M.; Webb, J. A.; Boland, J. (1994): *Mechanical Properties of Stone Artefact Materials and the Effect of Heat Treatment*. Archaeometry 36(2), 177-208. [doi:10.1111/j.1475-4754.1994.tb00963.x](https://doi.org/10.1111/j.1475-4754.1994.tb00963.x) Belegt: Experiment „Materialvergleich“
 - Dote, K. (2016): *Japanese Pioneers in Anesthesiology: Seishu Hanaoka and Gendai Kamada*. Journal of Anesthesia History 2(3), 105. [doi:10.1016/j.janh.2016.03.009](https://doi.org/10.1016/j.janh.2016.03.009) Belegt: Narkose
-- Douaud, A. M.; Eyzat, P. (1978): *Four-Octane-Number Method for Predicting the Anti-Knock Behavior of Fuels and Engines*. SAE Technical Paper 780080. [doi:10.4271/780080](https://doi.org/10.4271/780080) Belegt: Experiment „Verbrennungs­motor“
+- Douaud, A. M.; Eyzat, P. (1978): *Four-Octane-Number Method for Predicting the Anti-Knock Behavior of Fuels and Engines*. SAE Technical Paper 780080. [doi:10.4271/780080](https://doi.org/10.4271/780080) Belegt: Experiment „Verbrennungsmotor“
 - Doudna, J. A.; Charpentier, E. (2014): *The new frontier of genome engineering with CRISPR-Cas9*. Science 346(6213), 1258096. [doi:10.1126/science.1258096](https://doi.org/10.1126/science.1258096) Belegt: CRISPR
 - Durumeric, Z.; Li, F.; Kasten, J. u. a. (2014): *The Matter of Heartbleed*. Proceedings of the 2014 Conference on Internet Measurement, 475-488. [doi:10.1145/2663716.2663755](https://doi.org/10.1145/2663716.2663755) Belegt: Freie Software und Linux
+- Eckstein, L.; Schwarz, A. (2018): *The Making of Tupaia's Map: A Story of the Extent and Mastery of Polynesian Navigation, Competing Systems of Wayfinding on James Cook's Endeavour, and the Invention of an Ingenious Cartographic System*. The Journal of Pacific History 54(1), 1-95. [doi:10.1080/00223344.2018.1512369](https://doi.org/10.1080/00223344.2018.1512369) Belegt: Navigation ohne Instrumente
 - Einstein, A. (1905): *Zur Elektrodynamik bewegter Körper*. Annalen der Physik 322(10), 891-921. [doi:10.1002/andp.19053221004](https://doi.org/10.1002/andp.19053221004) Belegt: Relativitätstheorie
 - Encyclopedia of Early Modern History Online: *Loom, Jacquard*. Encyclopedia of Early Modern History Online. [doi:10.1163/2352-0272_emho_dum_031653](https://doi.org/10.1163/2352-0272_emho_dum_031653) Belegt: Jacquard-Webstuhl, Experiment „Faden hoch, Faden tief“
 - Engelbart, D. C. (1962): *Augmenting Human Intellect: A Conceptual Framework*. Defense Technical Information Center. [doi:10.21236/ad0289565](https://doi.org/10.21236/ad0289565) Belegt: Grafische Benutzeroberfläche
@@ -152,7 +165,7 @@
 - Farman, J. C.; Gardiner, B. G.; Shanklin, J. D. (1985): *Large losses of total ozone in Antarctica reveal seasonal ClOx/NOx interaction*. Nature 315(6016), 207-210. [doi:10.1038/315207a0](https://doi.org/10.1038/315207a0) Belegt: Kältemaschine
 - Fine, P. E. M. (1993): *Herd Immunity: History, Theory, Practice*. Epidemiologic Reviews 15(2), 265-302. [doi:10.1093/oxfordjournals.epirev.a036121](https://doi.org/10.1093/oxfordjournals.epirev.a036121) Belegt: Experiment „Die Kette reißt“
 - Finestone, E. M.; Plummer, T. W.; Ditchfield, P. W. u. a. (2025): *Selective use of distant stone resources by the earliest Oldowan toolmakers*. Science Advances 11(33), eadu5838. [doi:10.1126/sciadv.adu5838](https://doi.org/10.1126/sciadv.adu5838) Belegt: Rohstoffe auf Vorrat
-- Finney, B. R. (1977): *Voyaging Canoes and the Settlement of Polynesia*. Science 196, 1277–1285. [doi:10.1126/science.196.4296.1277](https://doi.org/10.1126/science.196.4296.1277) Belegt: Auslegerkanu, Experiment „Gegen den Wind“
+- Finney, B. R. (1977): *Voyaging Canoes and the Settlement of Polynesia*. Science 196, 1277–1285. [doi:10.1126/science.196.4296.1277](https://doi.org/10.1126/science.196.4296.1277) Belegt: Auslegerkanu, Navigation ohne Instrumente, Experiment „Gegen den Wind“
 - Flad, R. K. (2011): *Ancient Salt Production in Sichuan*. Salt Production and Social Hierarchy in Ancient China, 35-59. [doi:10.1017/cbo9780511921094.004](https://doi.org/10.1017/cbo9780511921094.004) Belegt: Tiefbohrung
 - Flad, R.; Zhu, J.; Wang, C. u. a. (2005): *Archaeological and Chemical Evidence for Early Salt Production in China*. Proceedings of the National Academy of Sciences 102(35), 12618-12622. [doi:10.1073/pnas.0502985102](https://doi.org/10.1073/pnas.0502985102) Belegt: Salzgewinnung
 - Fleming, A. (1980): *On the Antibacterial Action of Cultures of a Penicillium, with Special Reference to Their Use in the Isolation of B. influenzae*. Clinical Infectious Diseases 2(1), 129-139. [doi:10.1093/clinids/2.1.129](https://doi.org/10.1093/clinids/2.1.129) Belegt: Penicillin
@@ -169,6 +182,7 @@
 - Gani, R.; Leach, S. (2001): *Transmission potential of smallpox in contemporary populations*. Nature 414, 748-751. [doi:10.1038/414748a](https://doi.org/10.1038/414748a) Belegt: Experiment „Die Kette reißt“
 - Gardner, J. P.; Mather, J. C.; Clampin, M. u. a. (2006): *The James Webb Space Telescope*. Space Science Reviews 123(4), 485-606. [doi:10.1007/s11214-006-8315-7](https://doi.org/10.1007/s11214-006-8315-7) Belegt: Weltraumteleskop
 - Gasparetto, A.; Scalera, L. (2018): *From the Unimate to the Delta Robot: The Early Decades of Industrial Robotics*. History of Mechanism and Machine Science, 284-295. [doi:10.1007/978-3-030-03538-9_23](https://doi.org/10.1007/978-3-030-03538-9_23) Belegt: Industrieroboter
+- Genz, J.; Aucan, J.; Merrifield, M. u. a. (2009): *Wave Navigation in the Marshall Islands: Comparing Indigenous and Western Scientific Knowledge of the Ocean*. Oceanography 22(2), 234-245. [doi:10.5670/oceanog.2009.52](https://doi.org/10.5670/oceanog.2009.52) Belegt: Navigation ohne Instrumente
 - Geyer, R.; Jambeck, J. R.; Law, K. L. (2017): *Production, use, and fate of all plastics ever made*. Science Advances 3(7), e1700782. [doi:10.1126/sciadv.1700782](https://doi.org/10.1126/sciadv.1700782) Belegt: Kunststoff
 - Giles, J. (2005): *Internet encyclopaedias go head to head*. Nature 438(7070), 900-901. [doi:10.1038/438900a](https://doi.org/10.1038/438900a) Belegt: Wikipedia
 - Gilligan, I.; d’Errico, F.; Doyon, L. u. a. (2024): *Paleolithic eyed needles and the evolution of dress*. Science Advances 10(26), eadp2887. [doi:10.1126/sciadv.adp2887](https://doi.org/10.1126/sciadv.adp2887) Belegt: Kleidung, Nähnadel mit Öhr
@@ -184,6 +198,7 @@
 - Grattan-Guinness, I. (2000): *On Boole’s Algebraic Logic after The Mathematical Analysis of Logic*. A Boole Anthology, 213-216. [doi:10.1007/978-94-015-9385-4_11](https://doi.org/10.1007/978-94-015-9385-4_11) Belegt: Boolesche Algebra
 - Greco, V.; Molesini, G.; Quercioli, F. (1993): *Telescopes of Galileo*. Applied Optics 32(31), 6219. [doi:10.1364/ao.32.006219](https://doi.org/10.1364/ao.32.006219) Belegt: Experiment „Linsen und Licht“
 - Grissom, C. A. (2000): *Neolithic Statues from 'Ain Ghazal: Construction and Form*. American Journal of Archaeology 104(1), 25-45. [doi:10.2307/506791](https://doi.org/10.2307/506791) Belegt: Kalkputz
+- Grønnow, B. (1988): *Prehistory in Permafrost*. Journal of Danish Archaeology 7(1), 24-39. [doi:10.1080/0108464x.1988.10589995](https://doi.org/10.1080/0108464x.1988.10589995) Belegt: Kajak
 - Groo, K. (2013): *The Maison and Its Minor: Lumière(s), Film History, and the Early Archive*. Cinema Journal 52(4), 25-48. [doi:10.1353/cj.2013.0035](https://doi.org/10.1353/cj.2013.0035) Belegt: Film
 - Grünbaum, B.; Shephard, G. C. (1980): *Satins and Twills: An Introduction to the Geometry of Fabrics*. Mathematics Magazine 53(3), 139-161. [doi:10.1080/0025570X.1980.11976845](https://doi.org/10.1080/0025570X.1980.11976845) Belegt: Experiment „Faden hoch, Faden tief“
 - Guerra, F. M.; Bolotin, S.; Lim, G.; Heffernan, J.; Deeks, S. L.; Li, Y.; Crowcroft, N. S. (2017): *The basic reproduction number (R0) of measles: a systematic review*. The Lancet Infectious Diseases 17(12), e420-e428. [doi:10.1016/S1473-3099(17)30307-9](https://doi.org/10.1016/S1473-3099(17)30307-9) Belegt: Experiment „Die Kette reißt“
@@ -262,6 +277,7 @@
 - Kuijt, I.; Finlayson, B. (2009): *Evidence for food storage and predomestication granaries 11,000 years ago in the Jordan Valley*. Proceedings of the National Academy of Sciences 106(27), 10966-10970. [doi:10.1073/pnas.0812764106](https://doi.org/10.1073/pnas.0812764106) Belegt: Kornspeicher
 - Kvavadze, E.; Bar-Yosef, O.; Belfer-Cohen, A. u. a. (2009): *30,000-Year-Old Wild Flax Fibers*. Science 325(5946), 1359-1359. [doi:10.1126/science.1175404](https://doi.org/10.1126/science.1175404) Belegt: Schnur und Seil
 - Lane, N. (2015): *The unseen world: reflections on Leeuwenhoek (1677) ‘Concerning little animals’*. Philosophical Transactions of the Royal Society B: Biological Sciences 370(1666), 20140344. [doi:10.1098/rstb.2014.0344](https://doi.org/10.1098/rstb.2014.0344) Belegt: Mikroskop, Experiment „Linsen und Licht“
+- Lankton, J. W.; Ige, O. A.; Rehren, T. (2006): *Early primary glass production in southern Nigeria*. Journal of African Archaeology 4(1), 111-138. [doi:10.3213/1612-1651-10065](https://doi.org/10.3213/1612-1651-10065) Belegt: Glas aus Ile-Ife
 - Larson, G.; Piperno, D. R.; Allaby, R. G. u. a. (2014): *Current perspectives and the future of domestication studies*. Proceedings of the National Academy of Sciences 111(17), 6139-6146. [doi:10.1073/pnas.1323964111](https://doi.org/10.1073/pnas.1323964111) Belegt: Ackerbau, Viehhaltung
 - Larson, K. A. (2019): *Cheap, fast, good: the Roman glassblowing revolution reconsidered*. Journal of Roman Archaeology 32, 7-22. [doi:10.1017/s1047759419000035](https://doi.org/10.1017/s1047759419000035) Belegt: Glasblasen
 - Lauterbur, P. C. (1973): *Image Formation by Induced Local Interactions: Examples Employing Nuclear Magnetic Resonance*. Nature 242(5394), 190-191. [doi:10.1038/242190a0](https://doi.org/10.1038/242190a0) Belegt: Kernspintomografie
@@ -287,6 +303,7 @@
 - Lovelace, A. (2009): *Sketch of the Analytical Engine (1843)*. Literature and Science in the Nineteenth Century. [doi:10.1093/owc/9780199554652.003.0008](https://doi.org/10.1093/owc/9780199554652.003.0008) Belegt: Analytische Maschine
 - Maas, E. V.; Hoffman, G. J. (1977): *Crop Salt Tolerance: Current Assessment*. Journal of the Irrigation and Drainage Division 103(2), 115-134. [doi:10.1061/jrcea4.0001137](https://doi.org/10.1061/jrcea4.0001137) Belegt: Experiment „Bewässerung“
 - MacDonald, B. L.; Velliky, E. C.; Forrester, B. u. a. (2024): *Ochre communities of practice in Stone Age Eswatini*. Nature Communications 15(1), 9201. [doi:10.1038/s41467-024-53050-6](https://doi.org/10.1038/s41467-024-53050-6) Belegt: Bergbau
+- Mader, C.; Godde, P.; Behl, M. u. a. (2024): *An integrative approach to ancient agricultural terraces and forms of dependency: the case of Cutamalla in the prehispanic Andes*. Frontiers in Environmental Archaeology 3, 1328315. [doi:10.3389/fearc.2024.1328315](https://doi.org/10.3389/fearc.2024.1328315) Belegt: Terrassenfelder
 - Magee, P. (2005): *The Chronology and Environmental Background of Iron Age Settlement in Southeastern Iran and the Question of The Origin of the Qanat Irrigation System*. Iranica Antiqua 40(0), 217-231. [doi:10.2143/ia.40.0.583210](https://doi.org/10.2143/ia.40.0.583210) Belegt: Qanat
 - Maiman, T. H. (1960): *Stimulated Optical Radiation in Ruby*. Nature 187(4736), 493-494. [doi:10.1038/187493a0](https://doi.org/10.1038/187493a0) Belegt: Laser
 - Maixner, F.; Sarhan, M. S.; Huang, K. D. u. a. (2021): *Hallstatt Miners Consumed Blue Cheese and Beer during the Iron Age and Retained a Non-Westernized Gut Microbiome until the Baroque Period*. Current Biology 31(23), 5149-5162. [doi:10.1016/j.cub.2021.09.031](https://doi.org/10.1016/j.cub.2021.09.031) Belegt: Salzgewinnung
@@ -305,7 +322,10 @@
 - Mazza, P. P. A.; Martini, F.; Sala, B. u. a. (2006): *A new Palaeolithic discovery: tar-hafted stone tools in a European Mid-Pleistocene bone-bearing bed*. Journal of Archaeological Science 33(9), 1310-1318. [doi:10.1016/j.jas.2006.01.006](https://doi.org/10.1016/j.jas.2006.01.006) Belegt: Schäftung, Birkenpech
 - McGovern, P. E.; Zhang, J.; Tang, J. u. a. (2004): *Fermented beverages of pre- and proto-historic China*. Proceedings of the National Academy of Sciences 101(51), 17593-17598. [doi:10.1073/pnas.0407921102](https://doi.org/10.1073/pnas.0407921102) Belegt: Gärung
 - McKillop, H. (2005): *Finds in Belize Document Late Classic Maya Salt Making and Canoe Transport*. Proceedings of the National Academy of Sciences 102(15), 5630-5634. [doi:10.1073/pnas.0408486102](https://doi.org/10.1073/pnas.0408486102) Belegt: Salzgewinnung
+- McNiven, I. J.; Crouch, J.; Richards, T. u. a. (2012): *Dating Aboriginal stone-walled fishtraps at Lake Condah, southeast Australia*. Journal of Archaeological Science 39(2), 268-286. [doi:10.1016/j.jas.2011.09.007](https://doi.org/10.1016/j.jas.2011.09.007) Belegt: Aalteiche
+- McNiven, I.; Crouch, J.; Richards, T. u. a. (2015): *Phased redevelopment of an ancient Gunditjmara fish trap over the past 800 years: Muldoons Trap Complex, Lake Condah, southwestern Victoria*. Australian Archaeology 81(1), 44-58. [doi:10.1080/03122417.2015.11682064](https://doi.org/10.1080/03122417.2015.11682064) Belegt: Aalteiche
 - McPherron, S. P.; Alemseged, Z.; Marean, C. W. u. a. (2010): *Evidence for stone-tool-assisted consumption of animal tissues before 3.39 million years ago at Dikika, Ethiopia*. Nature 466(7308), 857-860. [doi:10.1038/nature09248](https://doi.org/10.1038/nature09248) Belegt: Zerlegen mit Steinkanten
+- McPherson, L. (2019): *The Talking Balafon of the Sambla: Grammatical Principles and Documentary Implications*. Anthropological Linguistics 60(3), 255-294. [doi:10.1353/anl.2019.0006](https://doi.org/10.1353/anl.2019.0006) Belegt: Sprechende Trommeln
 - McQuillan, J.; Richer, I.; Rosen, E. (1980): *The new routing algorithm for the ARPANET*. IEEE Transactions on Communications 28(5), 711-719. [doi:10.1109/tcom.1980.1094721](https://doi.org/10.1109/tcom.1980.1094721) Belegt: Internet, Experiment „Pakete im Netz“
 - Medrano, M.; Urton, G. (2018): *Toward the Decipherment of a Set of Mid-Colonial Khipus from the Santa Valley, Coastal Peru*. Ethnohistory 65(1), 1-23. [doi:10.1215/00141801-4260638](https://doi.org/10.1215/00141801-4260638) Belegt: Khipu
 - Meitner, L.; Frisch, O. R. (1939): *Disintegration of Uranium by Neutrons: a New Type of Nuclear Reaction*. Nature 143(3615), 239-240. [doi:10.1038/143239a0](https://doi.org/10.1038/143239a0) Belegt: Kernspaltung
@@ -326,6 +346,7 @@
 - Moulherat, C.; Tengberg, M.; Haquet, J. F.; Mille, B. (2002): *First Evidence of Cotton at Neolithic Mehrgarh, Pakistan: Analysis of Mineralized Fibres from a Copper Bead*. Journal of Archaeological Science 29(12), 1393-1401. [doi:10.1006/jasc.2001.0779](https://doi.org/10.1006/jasc.2001.0779) Belegt: Baumwolle und Färben
 - Moxham, N.; Fyfe, A. (2022): *The first Philosophical Transactions, 1665–1677*. A History of Scientific Journals, 19-50. [doi:10.2307/j.ctv2gz3zp1.9](https://doi.org/10.2307/j.ctv2gz3zp1.9) Belegt: Rechenmaschine, Wissenschaftliche Zeitschrift
 - Murray, C. J. L.; Ikuta, K. S.; Sharara, F. u. a. (2022): *Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis*. The Lancet 399(10325), 629-655. [doi:10.1016/s0140-6736(21)02724-0](https://doi.org/10.1016/s0140-6736(21)02724-0) Belegt: Penicillin
+- Mussi, M.; Skinner, M. M.; Melis, R. T.; Panera, J. u. a. (2023): *Early Homo erectus lived at high altitudes and produced both Oldowan and Acheulean tools*. Science 382(6671), 713–718. [doi:10.1126/science.add9115](https://doi.org/10.1126/science.add9115) Belegt: Faustkeil
 - Nakamura, S.; Mukai, T.; Senoh, M. (1994): *Candela-class high-brightness InGaN/AlGaN double-heterostructure blue-light-emitting diodes*. Applied Physics Letters 64(13), 1687-1689. [doi:10.1063/1.111832](https://doi.org/10.1063/1.111832) Belegt: Blaue Leuchtdiode
 - Nathanson, H. C.; Newell, W. E.; Wickstrom, R. A.; Davis, J. R. (1967): *The resonant gate transistor*. IEEE Transactions on Electron Devices 14(3), 117-133. [doi:10.1109/t-ed.1967.15912](https://doi.org/10.1109/t-ed.1967.15912) Belegt: Mikromechanik
 - Nature (Redaktion) (1934): *History of the Parsons Steam Turbine*. Nature 133(3351), 97-97. [doi:10.1038/133097a0](https://doi.org/10.1038/133097a0) Belegt: Dampfturbine
@@ -354,6 +375,7 @@
 - Petrova, N. Y. (2012): *A technological study of Hassuna culture ceramics (Yarim Tepe I settlement)*. Documenta Praehistorica 39, 75-82. [doi:10.4312/dp.39.5](https://doi.org/10.4312/dp.39.5) Belegt: Zweikammerofen
 - Physics Today (Redaktion) (2017): *Jagadish Chandra Bose*. Physics Today 2017(11), 5877. [doi:10.1063/pt.6.6.20171130a](https://doi.org/10.1063/pt.6.6.20171130a) Belegt: Funk und Radio
 - Pierattini, A. (2019): *Interpreting Rope Channels: Lifting, Setting and the Birth of Greek Monumental Architecture*. The Annual of the British School at Athens 114, 167-206. [doi:10.1017/s0068245419000030](https://doi.org/10.1017/s0068245419000030) Belegt: Kran und Flaschenzug, Experiment „Flaschenzug“
+- Pietsch, D.; Mabit, L. (2012): *Terrace soils in the Yemen Highlands: Using physical, chemical and radiometric data to assess their suitability for agriculture and their vulnerability to degradation*. Geoderma 185-186, 48-60. [doi:10.1016/j.geoderma.2012.03.027](https://doi.org/10.1016/j.geoderma.2012.03.027) Belegt: Terrassenfelder
 - Pincus, G.; Rock, J.; Garcia, C. R. u. a. (1958): *Fertility control with oral medication*. American Journal of Obstetrics and Gynecology 75(6), 1333-1346. [doi:10.1016/0002-9378(58)90722-1](https://doi.org/10.1016/0002-9378(58)90722-1) Belegt: Antibabypille
 - Piperno, D. R.; Ranere, A. J.; Holst, I. u. a. (2009): *Starch grain and phytolith evidence for early ninth millennium B.P. maize from the Central Balsas River Valley, Mexico*. Proceedings of the National Academy of Sciences 106(13), 5019-5024. [doi:10.1073/pnas.0812525106](https://doi.org/10.1073/pnas.0812525106) Belegt: Mais
 - Plummer, T. W.; Oliver, J. S.; Finestone, E. M. u. a. (2023): *Expanded geographic distribution and dietary strategies of the earliest Oldowan hominins and Paranthropus*. Science 379(6632), 561-566. [doi:10.1126/science.abo7452](https://doi.org/10.1126/science.abo7452) Belegt: Steinwerkzeuge von Lomekwi, Oldowan-Abschlag, Zerlegen mit Steinkanten
@@ -406,7 +428,10 @@
 - Schmandt-Besserat, D.; Feldbusch, E. (1991): *Clay Tokens as Forerunner of Writing: The Linguistic Significance*. Neue Fragen der Linguistik. Akten des 25. Linguistischen Kolloquiums, Paderborn 1990. Band 1: Bestand und Entwicklung, 485-500. [doi:10.1515/9783111353180.485](https://doi.org/10.1515/9783111353180.485) Belegt: Siegel und Zählmarken
 - Schmidt, P.; Blessing, M.; Rageot, M. u. a. (2019): *Birch tar production does not prove Neanderthal behavioral complexity*. Proceedings of the National Academy of Sciences 116(36), 17707-17711. [doi:10.1073/pnas.1911137116](https://doi.org/10.1073/pnas.1911137116) Belegt: Birkenpech
 - Schmidt, P.; Koch, T. J.; Blessing, M. A. u. a. (2023): *Production method of the Königsaue birch tar documents cumulative culture in Neanderthals*. Archaeological and Anthropological Sciences 15(6), 84. [doi:10.1007/s12520-023-01789-2](https://doi.org/10.1007/s12520-023-01789-2) Belegt: Birkenpech
+- Scott, D. A. (2011): *The La Tolita-Tumaco Culture: Master Metalsmiths in Gold and Platinum*. Latin American Antiquity 22(1), 65-95. [doi:10.7183/1045-6635.22.1.65](https://doi.org/10.7183/1045-6635.22.1.65) Belegt: Platin
+- Scott, D. A.; Bray, W. (1980): *Ancient Platinum Technology in South America*. Platinum Metals Review 24(4), 147-157. [doi:10.1595/003214080x244147157](https://doi.org/10.1595/003214080x244147157) Belegt: Platin
 - Sehasseh, E. M.; Fernandez, P.; Kuhn, S. u. a. (2021): *Early Middle Stone Age personal ornaments from Bizmoune Cave, Essaouira, Morocco*. Science Advances 7(39), eabi8620. [doi:10.1126/sciadv.abi8620](https://doi.org/10.1126/sciadv.abi8620) Belegt: Schmuckperlen
+- Seifart, F.; Meyer, J.; Grawunder, S. u. a. (2018): *Reducing language to rhythm: Amazonian Bora drummed language exploits speech rhythm for long-distance communication*. Royal Society Open Science 5(4), 170354. [doi:10.1098/rsos.170354](https://doi.org/10.1098/rsos.170354) Belegt: Sprechende Trommeln
 - Semaw, S.; Renne, P.; Harris, J. W. K. u. a. (1997): *2.5-million-year-old stone tools from Gona, Ethiopia*. Nature 385(6614), 333-336. [doi:10.1038/385333a0](https://doi.org/10.1038/385333a0) Belegt: Oldowan-Abschlag
 - Seymour, L. M.; Maragh, J.; Sabatini, P. u. a. (2023): *Hot mixing: Mechanistic insights into the durability of ancient Roman concrete*. Science Advances 9(1), eadd1602. [doi:10.1126/sciadv.add1602](https://doi.org/10.1126/sciadv.add1602) Belegt: Römischer Beton
 - Shaeffer, D. K. (2013): *MEMS inertial sensors: A tutorial overview*. IEEE Communications Magazine 51(4), 100-109. [doi:10.1109/mcom.2013.6495768](https://doi.org/10.1109/mcom.2013.6495768) Belegt: Mikromechanik
@@ -429,6 +454,7 @@
 - Stout, D.; Hecht, E.; Khreisheh, N. u. a. (2015): *Cognitive Demands of Lower Paleolithic Toolmaking*. PLOS ONE 10(4), e0121804. [doi:10.1371/journal.pone.0121804](https://doi.org/10.1371/journal.pone.0121804) Belegt: Vergleich „Zwei Dinge, die gut in der Hand liegen“, Experiment „Stein schlagen“
 - Strubell, E.; Ganesh, A.; McCallum, A. (2019): *Energy and Policy Considerations for Deep Learning in NLP*. Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, 3645-3650. [doi:10.18653/v1/p19-1355](https://doi.org/10.18653/v1/p19-1355) Belegt: Sprachmodell
 - Stuart, D.; Hurst, H.; Beltrán, B.; Saturno, W. (2022): *An early Maya calendar record from San Bartolo, Guatemala*. Science Advances 8(15), eabl9290. [doi:10.1126/sciadv.abl9290](https://doi.org/10.1126/sciadv.abl9290) Belegt: Kalender
+- Stump, D. (2006): *The development and expansion of the field and irrigation systems at Engaruka, Tanzania*. Azania 41(1), 69-94. [doi:10.1080/00672700609480435](https://doi.org/10.1080/00672700609480435) Belegt: Terrassenfelder
 - Suri, T.; Jack, W. (2016): *The long-run poverty and gender impacts of mobile money*. Science 354(6317), 1288-1292. [doi:10.1126/science.aah5309](https://doi.org/10.1126/science.aah5309) Belegt: Mobiles Geld
 - Sürmelihindi, G.; Leveau, P.; Spötl, C. u. a. (2018): *The second century CE Roman watermills of Barbegal: Unraveling the enigma of one of the oldest industrial complexes*. Science Advances 4(9), eaar3620. [doi:10.1126/sciadv.aar3620](https://doi.org/10.1126/sciadv.aar3620) Belegt: Wassermühle
 - Sutherland, I. E. (1963): *Sketchpad*. Proceedings of the May 21-23, 1963, spring joint computer conference on - AFIPS '63 (Spring), 329. [doi:10.1145/1461551.1461591](https://doi.org/10.1145/1461551.1461591) Belegt: Grafische Benutzeroberfläche
@@ -458,7 +484,9 @@
 - von Neumann, J. (1993): *First Draft of a Report on the EDVAC (1945, Nachdruck)*. IEEE Annals of the History of Computing 15(4), 27-75. [doi:10.1109/85.238389](https://doi.org/10.1109/85.238389) Belegt: Speicherprogramm, Experiment „Prozessor“
 - Wagner, D. B. (2020): *Brass tacks on iron: Ferrous metallurgy in Science and Civilisation in China*. Cultures of Science 3(1), 34-42. [doi:10.1177/2096608320915074](https://doi.org/10.1177/2096608320915074) Belegt: Gusseisen
 - Wahl, J.; Trautmann, I. (2012): *The Neolithic massacre at Talheim*. Sticks, Stones, and Broken Bones, 77-100. [doi:10.1093/acprof:osobl/9780199573066.003.0005](https://doi.org/10.1093/acprof:osobl/9780199573066.003.0005) Belegt: Das Tal
+- Wainwright, M.; Swan, H. T. (1986): *C. G. Paine and the earliest surviving clinical records of penicillin therapy*. Medical History 30(1), 42–56. [doi:10.1017/s0025727300045026](https://doi.org/10.1017/s0025727300045026) Belegt: Penicillin
 - Walker, M. E.; Walker, R. D. (2024): *The Bessemer Process in South Wales*. Sir Henry Bessemer, 55-67. [doi:10.1201/9781003580027-5](https://doi.org/10.1201/9781003580027-5) Belegt: Massenstahl
+- Walls, M. (2013): *Wood use and kayak construction: Material selection from the perspective of carpentry*. Études/Inuit/Studies 36(1), 49-62. [doi:10.7202/1015953ar](https://doi.org/10.7202/1015953ar) Belegt: Kajak
 - Ward, C.; Couser, P.; Vann, D.; Vosmer, T.; Abd el-Maguid, M. M. (2012): *Reconstruction and Sailing Performance of an Ancient Egyptian Ship*. Between Continents. Proceedings of the Twelfth Symposium on Boat and Ship Archaeology, Istanbul 2009. <https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Min%20of%20the%20Desert/Min-Ward2012.pdf> Belegt: Segel, Experiment „Gegen den Wind“
 - Warde, P. (2006): *Fear of Wood Shortage and the Reality of the Woodland in Europe, c.1450-1850*. History Workshop Journal 62(1), 28-57. [doi:10.1093/hwj/dbl009](https://doi.org/10.1093/hwj/dbl009) Belegt: Das Tal
 - Watson, J. D.; Crick, F. H. C. (1953): *Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid*. Nature 171(4356), 737-738. [doi:10.1038/171737a0](https://doi.org/10.1038/171737a0) Belegt: Struktur der DNA
@@ -473,7 +501,7 @@
 - Whittingham, M. S. (1976): *Electrical Energy Storage and Intercalation Chemistry*. Science 192(4244), 1126-1127. [doi:10.1126/science.192.4244.1126](https://doi.org/10.1126/science.192.4244.1126) Belegt: Lithium-Ionen-Akku
 - Wilkins, J.; Schoville, B. J.; Brown, K. S.; Chazan, M. (2012): *Evidence for Early Hafted Hunting Technology*. Science 338(6109), 942-946. [doi:10.1126/science.1227608](https://doi.org/10.1126/science.1227608) Belegt: Schäftung
 - Williams, E. D.; Ayres, R. U.; Heller, M. (2002): *The 1.7 Kilogram Microchip: Energy and Material Use in the Production of Semiconductor Devices*. Environmental Science & Technology 36(24), 5504-5510. [doi:10.1021/es025643o](https://doi.org/10.1021/es025643o) Belegt: EUV-Lithografie
-- Wilmshurst, J. M.; Hunt, T. L.; Lipo, C. P.; Anderson, A. J. (2010): *High-precision radiocarbon dating shows recent and rapid initial human colonization of East Polynesia*. Proceedings of the National Academy of Sciences 108(5), 1815-1820. [doi:10.1073/pnas.1015876108](https://doi.org/10.1073/pnas.1015876108) Belegt: Auslegerkanu
+- Wilmshurst, J. M.; Hunt, T. L.; Lipo, C. P.; Anderson, A. J. (2010): *High-precision radiocarbon dating shows recent and rapid initial human colonization of East Polynesia*. Proceedings of the National Academy of Sciences 108(5), 1815-1820. [doi:10.1073/pnas.1015876108](https://doi.org/10.1073/pnas.1015876108) Belegt: Auslegerkanu, Navigation ohne Instrumente
 - Wilson, A. (2002): *Machines, Power and the Ancient Economy*. Journal of Roman Studies 92, 1-32. [doi:10.2307/3184857](https://doi.org/10.2307/3184857) Belegt: Wassermühle
 - Woodbury, R. S. (1960): *The Legend of Eli Whitney and Interchangeable Parts*. Technology and Culture 1(3), 235. [doi:10.2307/3101392](https://doi.org/10.2307/3101392) Belegt: Austauschbare Teile
 - Wu, X.; Zhang, C.; Goldberg, P. u. a. (2012): *Early Pottery at 20,000 Years Ago in Xianrendong Cave, China*. Science 336(6089), 1696-1700. [doi:10.1126/science.1218643](https://doi.org/10.1126/science.1218643) Belegt: Keramik
@@ -487,17 +515,18 @@
 - Zhao, F.; Wang, Y.; Luo, Q.; Long, B.; Zhang, B. (2017): *The earliest evidence of pattern looms: Han Dynasty tomb models from Chengdu, China*. Antiquity 91(356), 360-374. [doi:10.15184/aqy.2016.267](https://doi.org/10.15184/aqy.2016.267) Belegt: Experiment „Faden hoch, Faden tief“
 - Zhao, H.; Gao, X.; Jiang, Y. u. a. (2021): *Radiocarbon-dating an early minting site: the emergence of standardised coinage in China*. Antiquity 95(383), 1161-1178. [doi:10.15184/aqy.2021.94](https://doi.org/10.15184/aqy.2021.94) Belegt: Münze
 - Zheng, Y.; Crawford, G. W.; Jiang, L.; Chen, X. (2016): *Rice Domestication Revealed by Reduced Shattering of Archaeological rice from the Lower Yangtze valley*. Scientific Reports 6(1), 28136. [doi:10.1038/srep28136](https://doi.org/10.1038/srep28136) Belegt: Reisanbau
+- Zhou, W.; Martinón-Torres, M.; Chen, J. u. a. (2012): *Distilling zinc for the Ming Dynasty: the technology of large scale zinc production in Fengdu, southwest China*. Journal of Archaeological Science 39(4), 908-921. [doi:10.1016/j.jas.2011.10.021](https://doi.org/10.1016/j.jas.2011.10.021) Belegt: Zink
 - Zhu, Z.; Dennell, R.; Huang, W. u. a. (2018): *Hominin occupation of the Chinese Loess Plateau since about 2.1 million years ago*. Nature 559(7715), 608-612. [doi:10.1038/s41586-018-0299-4](https://doi.org/10.1038/s41586-018-0299-4) Belegt: Oldowan-Abschlag
 - Ziegler, M. S.; Trancik, J. E. (2021): *Re-examining rates of lithium-ion battery technology improvement and cost decline*. Energy & Environmental Science 14(4), 1635-1651. [doi:10.1039/d0ee02681f](https://doi.org/10.1039/d0ee02681f) Belegt: Lithium-Ionen-Akku, Elektroauto
 - Zohar, I.; Alperson-Afil, N.; Goren-Inbar, N. u. a. (2022): *Evidence for the cooking of fish 780,000 years ago at Gesher Benot Ya’aqov, Israel*. Nature Ecology & Evolution 6(12), 2016-2028. [doi:10.1038/s41559-022-01910-z](https://doi.org/10.1038/s41559-022-01910-z) Belegt: Kochen
 - Zong, R.; Lu, X.; Wang, H. u. a. (2022): *Tracing the origin of Chinese early white porcelain in the late sixth century—evidence from Xing kiln*. Archaeometry 65(3), 515-529. [doi:10.1111/arcm.12840](https://doi.org/10.1111/arcm.12840) Belegt: Porzellan
 - Zuo, X.; Lu, H.; Jiang, L. u. a. (2017): *Dating rice remains through phytolith carbon-14 study reveals domestication at the beginning of the Holocene*. Proceedings of the National Academy of Sciences 114(25), 6486-6491. [doi:10.1073/pnas.1704304114](https://doi.org/10.1073/pnas.1704304114) Belegt: Reisanbau
 
-## Bücher (202)
+## Bücher (204)
 
 - Abbate, J. (1999): *Inventing the Internet*. MIT Press. ISBN 9780262511155 Belegt: Internet, World Wide Web, Experiment „Pakete im Netz“
 - Aczel, A. D. (2001): *The Riddle of the Compass: The Invention That Changed the World*. Harcourt. ISBN 9780151005062 Belegt: Kompass
-- Agar, J. (2003): *Constant Touch: A Global History of the Mobile Phone*. Icon Books. ISBN 9781840465419 Belegt: Mobiltelefon, Smartphone, Experiment „Smart­phone zerlegen“
+- Agar, J. (2003): *Constant Touch: A Global History of the Mobile Phone*. Icon Books. ISBN 9781840465419 Belegt: Mobiltelefon, Smartphone, Experiment „Smartphone zerlegen“
 - al-Hassan, A. Y.; Hill, D. R. (1986): *Islamic Technology: An Illustrated History*. Cambridge University Press / UNESCO. ISBN 9780521263337 Belegt: Papier, Destillation, Windmühle, Spinnrad
 - Alder, K. (2002): *The Measure of All Things: The Seven-Year Odyssey and Hidden Error That Transformed the World*. Free Press / Little, Brown. ISBN 9780316859899 Belegt: Meter und metrisches System
 - Algaze, G. (2008): *Ancient Mesopotamia at the Dawn of Civilization*. University of Chicago Press. [doi:10.7208/chicago/9780226013787.001.0001](https://doi.org/10.7208/chicago/9780226013787.001.0001) Belegt: Stadt
@@ -507,7 +536,7 @@
 - Anthony, D. W. (2007): *The Horse, the Wheel, and Language*. Princeton University Press. [doi:10.1515/9780691292601](https://doi.org/10.1515/9780691292601) Belegt: Rad und Wagen, Hauspferd
 - Ascalone, E. (2022): *Bronze Age Weights from Mesopotamia, Iran & Greater Indus Valley*. Wachholtz. [doi:10.23797/9783529035425](https://doi.org/10.23797/9783529035425) Belegt: Waage und Gewichte
 - Ascher, M.; Ascher, R. (1981): *Code of the Quipu: A Study in Media, Mathematics, and Culture*. University of Michigan Press. ISBN 9780486295541 Belegt: Khipu
-- Ashby, M. F. (2011): *Engineering Materials and Their Properties*. Materials Selection in Mechanical Design, 4. Auflage, Butterworth-Heinemann. [doi:10.1016/b978-1-85617-663-7.00003-5](https://doi.org/10.1016/b978-1-85617-663-7.00003-5) Belegt: Experiment „Material­vergleich“
+- Ashby, M. F. (2011): *Engineering Materials and Their Properties*. Materials Selection in Mechanical Design, 4. Auflage, Butterworth-Heinemann. [doi:10.1016/b978-1-85617-663-7.00003-5](https://doi.org/10.1016/b978-1-85617-663-7.00003-5) Belegt: Experiment „Materialvergleich“
 - Bagnall, R. S. (2009): *Early Christian Books in Egypt*. Princeton University Press. [doi:10.1515/9781400833788](https://doi.org/10.1515/9781400833788) Belegt: Buch
 - Bakshi, V. (Hrsg.) (2018): *EUV Lithography (2. Auflage)*. SPIE Press. ISBN 9781510616783 Belegt: EUV-Lithografie, Experiment „Einen Chip drucken“
 - Barber, E. J. W. (1991): *Prehistoric Textiles*. Princeton University Press. [doi:10.1515/9780691201412](https://doi.org/10.1515/9780691201412) Belegt: Handspindel, Webstuhl, Experiment „Faden hoch, Faden tief“
@@ -543,10 +572,10 @@
 - Copeland, B. J. (Hrsg.) (2004): *The Essential Turing*. Oxford University Press. ISBN 9780198250791 Belegt: Turingmaschine
 - Cotterell, B.; Kamminga, J. (1990): *Mechanics of Pre-Industrial Technology*. Cambridge University Press. ISBN 9780521341943 Belegt: Kran und Flaschenzug, Experiment „Flaschenzug“
 - Cowan, R. S. (1983): *More Work for Mother: The Ironies of Household Technology from the Open Hearth to the Microwave*. Basic Books. ISBN 9780465047314 Belegt: Elektrische Waschmaschine
-- Craddock, P. T. (1995): *Early Metal Mining and Production*. Edinburgh University Press. ISBN 9780748604982 Belegt: Stahl, Experiment „Vom Stein zum Metall“
+- Craddock, P. T. (1995): *Early Metal Mining and Production*. Edinburgh University Press. ISBN 9780748604982 Belegt: Stahl, Zink, Experiment „Vom Stein zum Metall“
 - Crosby, A. W. (1972): *The Columbian Exchange: Biological and Cultural Consequences of 1492*. Greenwood Press. ISBN 9780275980924 Belegt: Kolumbianischer Austausch
 - Crouch, T. D. (1989): *The Bishop’s Boys: A Life of Wilbur and Orville Wright*. W. W. Norton. ISBN 9780393026603 Belegt: Flugzeug
-- Cummins, C. L. (1976): *Internal Fire: The Internal Combustion Engine, 1673–1900*. Carnot Press. ISBN 9780898837650 Belegt: Verbrennungsmotor, Automobil, Experiment „Verbrennungs­motor“
+- Cummins, C. L. (1976): *Internal Fire: The Internal Combustion Engine, 1673–1900*. Carnot Press. ISBN 9780898837650 Belegt: Verbrennungsmotor, Automobil, Experiment „Verbrennungsmotor“
 - Deng, Y. (2005): *Ancient Chinese Inventions*. China Intercontinental Press; Neuausgabe Cambridge University Press 2011. ISBN 9780521186926 Belegt: Tiefbohrung, Papier, Erdbebenanzeiger, Porzellan, Blockdruck, Bewegliche Lettern, Hochseedschunke, Kammerschleuse
 - Dohrn-van Rossum, G. (1996): *History of the Hour: Clocks and Modern Temporal Orders*. University of Chicago Press. ISBN 9780226155111 Belegt: Räderuhr, Pendeluhr, Experiment „Der Takt der Uhr“
 - Doudna, J. A.; Sternberg, S. H. (2017): *A Crack in Creation: Gene Editing and the Unthinkable Power to Control Evolution*. Houghton Mifflin Harcourt. ISBN 9781328915368 Belegt: CRISPR
@@ -560,6 +589,7 @@
 - Essinger, J. (2004): *Jacquard's Web: How a Hand-Loom Led to the Birth of the Information Age*. Oxford University Press. ISBN 9780192805775 Belegt: Jacquard-Webstuhl, Experiment „Faden hoch, Faden tief“
 - Evans, J. (1998): *The History and Practice of Ancient Astronomy*. Oxford University Press. ISBN 9780195095395 Belegt: Astrolabium
 - Febvre, L.; Martin, H.-J. (1976): *The Coming of the Book: The Impact of Printing 1450–1800*. Verso / NLB. ISBN 9780902308176 Belegt: Buchdruck, Experiment „Druckerpresse“
+- Finnegan, R. (2012): *Oral Literature in Africa*. Open Book Publishers, Kapitel 17: Drum Language and Literature. [doi:10.11647/OBP.0025](https://doi.org/10.11647/OBP.0025) Belegt: Sprechende Trommeln
 - Fletcher, S. (2011): *Bottled Lightning: Superbatteries, Electric Cars, and the New Lithium Economy*. Hill and Wang. ISBN 9780809030538 Belegt: Batterie, Elektroauto
 - Flink, J. J. (1988): *The Automobile Age*. MIT Press. ISBN 9780262061117 Belegt: Automobil, Fließband
 - Forbes, R. J. (1970): *A Short History of the Art of Distillation from the Beginnings up to the Death of Cellier Blumenthal*. BRILL. [doi:10.1163/9789004674073](https://doi.org/10.1163/9789004674073) Belegt: Destillation
@@ -627,8 +657,9 @@
 - Lucas, A. (2006): *Wind, Water, Work*. BRILL. [doi:10.1163/9789047417224](https://doi.org/10.1163/9789047417224) Belegt: Wassermühle, Windmühle
 - Maegaard, P.; Krenz, A.; Palz, W. (Hrsg.) (2013): *Wind Power for the World: The Rise of Modern Wind Energy*. Pan Stanford. ISBN 9789814364942 Belegt: Windkraftanlage
 - McCartney, S. (1999): *ENIAC: The Triumphs and Tragedies of the World's First Computer*. Walker & Company / Berkley. ISBN 9780425176443 Belegt: Computer, Vergleich „Ein Saal und eine Hosentasche“
+- McDonald, D.; Hunt, L. B. (1982): *A History of Platinum and its Allied Metals*. Johnson Matthey. ISBN 9780905118833 Belegt: Platin
 - Meikle, J. L. (1995): *American Plastic: A Cultural History*. Rutgers University Press. ISBN 9780813522340 Belegt: Kunststoff
-- Merchant, B. (2017): *The One Device: The Secret History of the iPhone*. Little, Brown. ISBN 9780316546164 Belegt: Berührungsbildschirm, Smartphone, Experiment „Smart­phone zerlegen“
+- Merchant, B. (2017): *The One Device: The Secret History of the iPhone*. Little, Brown. ISBN 9780316546164 Belegt: Berührungsbildschirm, Smartphone, Experiment „Smartphone zerlegen“
 - Middleton, W. E. K. (1964): *The History of the Barometer*. Johns Hopkins Press. ISBN 9780801871542 Belegt: Luftdruck und Vakuum, Thermometer
 - Miller, C. (2022): *Chip War: The Fight for the World’s Most Critical Technology*. Scribner. ISBN 9781982172015 Belegt: Grafikprozessor, EUV-Lithografie
 - Mindell, D. A. (2008): *Digital Apollo: Human and Machine in Spaceflight*. MIT Press. ISBN 9780262252973 Belegt: Mondlandung
@@ -670,7 +701,7 @@
 - Shapin, S.; Schaffer, S. (2011): *Leviathan and the Air-Pump*. Princeton University Press. [doi:10.1515/9781400838493](https://doi.org/10.1515/9781400838493) Belegt: Luftdruck und Vakuum, Wissenschaftliche Zeitschrift, Gravitation und Mechanik
 - Siddiqi, A. A. (2010): *The Red Rockets’ Glare: Spaceflight and the Soviet Imagination, 1857–1957*. Cambridge University Press. ISBN 9780521897600 Belegt: Flüssigkeitsrakete, Satellit, Bemannter Raumflug, Experiment „Der Weg in den Umlauf“
 - Smil, V. (2001): *Enriching the Earth: Fritz Haber, Carl Bosch, and the Transformation of World Food Production*. MIT Press. ISBN 9780262194495 Belegt: Haber-Bosch-Verfahren, Grüne Revolution
-- Smil, V. (2005): *Creating the Twentieth Century: Technical Innovations of 1867–1914 and Their Lasting Impact*. Oxford University Press. ISBN 9780198037743 Belegt: Erdöl, Verbrennungsmotor, Telefon, Kältemaschine, Dampfturbine, Aluminium, Experiment „Verbrennungs­motor“
+- Smil, V. (2005): *Creating the Twentieth Century: Technical Innovations of 1867–1914 and Their Lasting Impact*. Oxford University Press. ISBN 9780198037743 Belegt: Erdöl, Verbrennungsmotor, Telefon, Kältemaschine, Dampfturbine, Aluminium, Experiment „Verbrennungsmotor“
 - Smil, V. (2006): *Transforming the Twentieth Century: Technical Innovations and Their Consequences*. Oxford University Press. ISBN 9780195168754 Belegt: Kernkraftwerk
 - Smil, V. (2010): *Prime Movers of Globalization: The History and Impact of Diesel Engines and Gas Turbines*. MIT Press. ISBN 9780262014434 Belegt: Strahltriebwerk, Container
 - Smil, V. (2017): *Energy and Civilization: A History*. MIT Press. ISBN 9780262338301 Belegt: Konserve, Windkraftanlage
@@ -686,7 +717,7 @@
 - Swerdlow, N. M.; Neugebauer, O. (1984): *Mathematical Astronomy in Copernicus’s De Revolutionibus*. Studies in the History of Mathematics and Physical Sciences. [doi:10.1007/978-1-4613-8262-1](https://doi.org/10.1007/978-1-4613-8262-1) Belegt: Heliozentrisches Weltbild
 - Swords, S. S. (1986): *Technical History of the Beginnings of Radar*. Institution of Engineering and Technology. [doi:10.1049/pbht006e](https://doi.org/10.1049/pbht006e) Belegt: Radar
 - Temple, R. K. G. (1986): *The Genius of China: 3,000 Years of Science, Discovery, and Invention*. Simon & Schuster. ISBN 9780671620288 Belegt: Armbrust, Tiefbohrung, Schubkarre, Kummet, Porzellan, Kompass, Kammerschleuse
-- Tylecote, R. F. (1976): *A History of Metallurgy*. Metals Society. ISBN 9780904357066 Belegt: Eisen, Stahl, Massenstahl, Experiment „Material­vergleich“, Experiment „Vom Stein zum Metall“
+- Tylecote, R. F. (1976): *A History of Metallurgy*. Metals Society. ISBN 9780904357066 Belegt: Eisen, Stahl, Massenstahl, Experiment „Materialvergleich“, Experiment „Vom Stein zum Metall“
 - Urton, G. (2003): *Signs of the Inka Khipu*. University of Texas Press. ISBN 9780292785397 Belegt: Khipu
 - Usher, A. P. (1929): *A History of Mechanical Inventions*. McGraw-Hill; Nachdruck Dover. ISBN 9780486255934 Belegt: Räderuhr
 - von Bogdandy, L.; Engell, H.-J. (1971): *The Reduction of Iron Ores*. Springer. [doi:10.1007/978-3-662-10400-2](https://doi.org/10.1007/978-3-662-10400-2) Belegt: Experiment „Vom Stein zum Metall“
@@ -698,8 +729,10 @@
 - Yergin, D. (1991): *The Prize: The Epic Quest for Oil, Money, and Power*. Simon & Schuster. ISBN 9780671502485 Belegt: Erdöl
 - Zimmerman, R. (2008): *The Universe in a Mirror: The Saga of the Hubble Space Telescope*. Princeton University Press. ISBN 9780691132976 Belegt: Weltraumteleskop
 
-## Museen (14)
+## Museen (18)
 
+- Australian National Maritime Museum: *An Australian Stonehenge?*. sea.museum. <https://www.sea.museum/first-nations/an-australian-stonehenge> Belegt: Aalteiche
+- Bristol Museums, Galleries & Archives: *William Champion (1710-1789)*. museums.bristol.gov.uk. <https://museums.bristol.gov.uk/narratives.php?irn=8458> Belegt: Zink
 - Computer History Museum: *Invention of the Point-Contact Transistor (The Silicon Engine, 1947)*. <https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/> Belegt: Transistor
 - Computer History Museum: *Metal Oxide Semiconductor (MOS) Transistor Demonstrated (The Silicon Engine, 1960)*. <https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/> Belegt: MOS-Transistor
 - Computer History Museum: *All Semiconductor „Solid Circuit“ is Demonstrated (The Silicon Engine, 1958)*. <https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/> Belegt: Integrierter Schaltkreis
@@ -708,25 +741,31 @@
 - Computer History Museum: *Photolithography Techniques Are Used to Make Silicon Devices (The Silicon Engine, 1955)*. <https://www.computerhistory.org/siliconengine/photolithography-techniques-are-used-to-make-silicon-devices/> Belegt: Fotolithografie, Experiment „Einen Chip drucken“
 - Computer History Museum: *Bell Labs Licenses Transistor Technology (The Silicon Engine, 1952)*. <https://www.computerhistory.org/siliconengine/bell-labs-licenses-transistor-technology/> Belegt: Transistor
 - Computer History Museum: *Development of Zone Refining (The Silicon Engine, 1951)*. <https://www.computerhistory.org/siliconengine/development-of-zone-refining/> Belegt: Kristallziehen
+- Estévez de Romero, P. (1998): *Platino en el Ecuador precolombino*. Boletín Museo del Oro 44-45, 159-181, Banco de la República, Bogotá. <https://publicaciones.banrepcultural.org/index.php/bmo/article/view/6898> Belegt: Platin
 - Mathieu, J. R.: *A Tree Falls in Philadelphia*. Expedition Magazine, Penn Museum. <https://www.penn.museum/sites/expedition/a-tree-falls-in-philadelphia/> Belegt: Experiment „Das Steinbeil“
 - Smithsonian National Museum of Natural History, Human Origins Program: *Stone Tools*. What does it mean to be human? <https://humanorigins.si.edu/evidence/behavior/stone-tools> Belegt: Steinwerkzeuge von Lomekwi
 - Smithsonian National Museum of Natural History, Human Origins Program: *Early Stone Age Tools*. What does it mean to be human? <https://humanorigins.si.edu/evidence/behavior/stone-tools/early-stone-age-tools> Belegt: Oldowan-Abschlag
 - Smithsonian National Museum of Natural History, Human Origins Program: *Hearths & Shelters*. What does it mean to be human? <https://humanorigins.si.edu/evidence/behavior/hearths-shelters> Belegt: Nutzung des Feuers
 - Südtiroler Archäologiemuseum: *Ötzi: Equipment*. iceman.it. <https://www.iceman.it/en/equipment/> Belegt: Experiment „Das Steinbeil“
 - The National Archives: *Why did the Luddites protest?*. nationalarchives.gov.uk. <https://www.nationalarchives.gov.uk/education/teaching-resources/why-did-the-luddites-protest/> Belegt: Das Tal
+- U.S. National Library of Medicine: *Cesarean Section – A Brief History, Part 2*. Online-Ausstellung. <https://www.nlm.nih.gov/exhibition/cesarean/part2.html> Belegt: Narkose
 
-## Institutionen und Forschungseinrichtungen (62)
+## Institutionen und Forschungseinrichtungen (74)
 
+- Archaeology Magazine (Archaeological Institute of America) (2019): *Silk Fabrics Detected in Neolithic Burial in Central China*. <https://archaeology.org/news/2019/12/04/191205-china-neolithic-silk/> Belegt: Seide
 - Autoridad del Canal de Panamá: *Design of the Locks*. pancanal.com. <https://pancanal.com/en/design-of-the-locks/> Belegt: Kammerschleuse
 - Cuneiform Digital Library Initiative (Max-Planck-Institut für Wissenschaftsgeschichte u. a.): *Digitale Sammlung der Keilschrifttafeln*. <https://cdli.mpiwg-berlin.mpg.de/> Belegt: Keilschrift
 - Federation of American Scientists (2000): *R-7 / SS-6 Sapwood*. Russia Nuclear Forces Guide. <https://nuke.fas.org/guide/russia/icbm/r-7.htm> Belegt: Experiment „Der Weg in den Umlauf“
+- Finney, B.; Polynesian Voyaging Society: *1976 Hawai‘i to Tahiti and Back*. Hōkūle‘a Archive. <https://archive.hokulea.com/holokai/1976/ben_finney.html> Belegt: Navigation ohne Instrumente
 - Fowler, M.: *Newton’s Mountain. Nach der Zeichnung in „A Treatise of the System of the World“*. Galileo and Einstein, University of Virginia. <https://galileoandeinstein.phys.virginia.edu/more_stuff/Applets/NewtMtn/home.html> Belegt: Experiment „Der Weg in den Umlauf“
 - Heart, F.; McKenzie, A.; McQuillan, J.; Walden, D. (1978): *ARPANET Completion Report, Netzkarten*. Bolt, Beranek and Newman, Burlington. <http://som.csudh.edu/fac/lpress/history/arpamaps/> Belegt: Internet, Experiment „Pakete im Netz“
+- Historical Metallurgy Society: *Archaeology Datasheet 204: Other metals: smelting and production of alloys*. historicalmetallurgy.org. <https://historicalmetallurgy.org/media/uo3lexjn/hmsdatasheet204.pdf> Belegt: Zink
 - International Federation of Robotics: *Robot History*. <https://ifr.org/robot-history> Belegt: Industrieroboter
 - International Telecommunication Union (2025): *Measuring digital development: Facts and Figures 2025*. <https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/> Belegt: Internet, Mobiltelefon
 - Murphy, L. T.; Elimä, N. (2021): *In Broad Daylight: Uyghur Forced Labour and Global Solar Supply Chains*. Helena Kennedy Centre for International Justice, Sheffield Hallam University. <https://www.shu.ac.uk/-/media/home/research/helena-kennedy-centre/projects/pdfs/in-broad-daylight/in-broad-daylight.pdf> Belegt: Solarstrom für alle
 - NASA: *Voyager*. <https://science.nasa.gov/mission/voyager/> Belegt: Raumsonde
 - NASA: *Apollo 11*. <https://www.nasa.gov/mission/apollo-11/> Belegt: Mondlandung
+- NASA: *Artemis II*. <https://www.nasa.gov/mission/artemis-ii/> Belegt: Mondlandung
 - NASA: *International Space Station*. <https://www.nasa.gov/international-space-station/> Belegt: Raumstation
 - NASA: *James Webb Space Telescope*. <https://science.nasa.gov/mission/webb/> Belegt: Weltraumteleskop
 - NASA: *Hubble Space Telescope*. <https://science.nasa.gov/mission/hubble/> Belegt: Weltraumteleskop
@@ -747,12 +786,19 @@
 - Nobel Prize Outreach: *The Nobel Prize in Physiology or Medicine 2003 (Lauterbur, Mansfield)*. <https://www.nobelprize.org/prizes/medicine/2003/summary/> Belegt: Kernspintomografie
 - Our World in Data: *Solar photovoltaic panel prices*. <https://ourworldindata.org/grapher/solar-pv-prices> Belegt: Solarstrom für alle
 - Our World in Data (nach Nordhaus 1998): *Hours of work required to produce 1,000 lumen-hours*. <https://ourworldindata.org/grapher/hours-of-work-per-1000-lumen-hours> Belegt: Blaue Leuchtdiode, Vergleich „Zehn Minuten Licht“
+- Powell, E. A., Archaeology Magazine (Archaeological Institute of America) (2025): *Primordial Alphabet Soup*. <https://archaeology.org/issues/online/digs-discoveries/primordial-alphabet-soup/> Belegt: Alphabet
+- Site du Pont du Gard: *The monument*. <https://pontdugard.fr/en/discover/monument> Belegt: Aquädukt
 - TOP500: *Operating System Family / Linux*. top500.org. <https://www.top500.org/statistics/details/osfam/1/> Belegt: Freie Software und Linux
 - U.S. Geological Survey (2025): *Mineral commodity summaries 2025*. Reston, Virginia. [doi:10.3133/mcs2025](https://doi.org/10.3133/mcs2025) Belegt: Experiment „Rohstoffe eines Telefons“
 - UNESCO Memory of the World: *Baegun hwasang chorok buljo jikji simche yojeol (vol. II)*. <https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests> Belegt: Bewegliche Lettern
 - UNESCO World Heritage Centre: *Hallstatt-Dachstein / Salzkammergut Cultural Landscape*. World Heritage List, Nr. 806. <https://whc.unesco.org/en/list/806/> Belegt: Salzgewinnung
 - UNESCO World Heritage Centre: *The Grand Canal*. World Heritage List, Nr. 1443. <https://whc.unesco.org/en/list/1443/> Belegt: Kammerschleuse
 - UNESCO World Heritage Centre: *Canal du Midi*. World Heritage List, Nr. 770. <https://whc.unesco.org/en/list/770/> Belegt: Kammerschleuse
+- UNESCO World Heritage Centre: *Budj Bim Cultural Landscape*. Welterbeliste, Nr. 1577. <https://whc.unesco.org/en/list/1577/> Belegt: Aalteiche
+- UNESCO World Heritage Centre: *Agricultural Terraces in Yemen*. Vorschlagsliste, Nr. 6875. <https://whc.unesco.org/en/tentativelists/6875/> Belegt: Terrassenfelder
+- UNESCO World Heritage Centre: *Rice Terraces of the Philippine Cordilleras*. Welterbeliste, Nr. 722. <https://whc.unesco.org/en/list/722/> Belegt: Terrassenfelder
+- UNESCO World Heritage Centre: *Konso Cultural Landscape*. Welterbeliste, Nr. 1333. <https://whc.unesco.org/en/list/1333/> Belegt: Terrassenfelder
+- UNESCO World Heritage Centre: *Cultural Landscape of Honghe Hani Rice Terraces*. Welterbeliste, Nr. 1111. <https://whc.unesco.org/en/list/1111/> Belegt: Terrassenfelder
 - UNESCO World Heritage Centre: *Archaeological Ruins at Moenjodaro*. <https://whc.unesco.org/en/list/138/> Belegt: Stadt, Kanalisation
 - UNESCO World Heritage Centre: *Qhapaq Ñan, Andean Road System*. <https://whc.unesco.org/en/list/1459/> Belegt: Qhapaq Ñan
 - UNESCO World Heritage Centre: *The Persian Qanat*. <https://whc.unesco.org/en/list/1506/> Belegt: Qanat
@@ -779,6 +825,7 @@
 - Weller, J. A. (1999): *Roman Traction Systems: The Harness Systems*. humanist.de. <http://www.humanist.de/rome/rts/harness.html> Belegt: Kummet
 - Weltgesundheitsorganisation (WHO): *Antimicrobial resistance (Fact sheet)*. <https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance> Belegt: Penicillin
 - World Health Organization: *Smallpox*. <https://www.who.int/health-topics/smallpox> Belegt: Pockenimpfung, Experiment „Die Kette reißt“
+- Xinhua (2019): *World's earliest silk fabrics discovered in central China's ruins*. <https://www.xinhuanet.com/english/2019-12/05/c_138606911.htm> Belegt: Seide
 
 ## Nachschlagewerke (13)
 
@@ -796,9 +843,11 @@
 - Puig, R. (2007): *Zarqālī: Abū Isḥāq Ibrāhīm ibn Yaḥyā al-Naqqāsh al-Tujībī al-Zarqālī*. Hockey, T. u. a. (Hg.): The Biographical Encyclopedia of Astronomers, Springer, 1258-1260. [doi:10.1007/978-0-387-30400-7_1522](https://doi.org/10.1007/978-0-387-30400-7_1522) Belegt: Astrolabium
 - Raepsaet, G. (2009): *Land Transport, Part 2: Riding, Harnesses, and Vehicles*. Oleson, J. P. (Hg.): The Oxford Handbook of Engineering and Technology in the Classical World. [doi:10.1093/oxfordhb/9780199734856.013.0024](https://doi.org/10.1093/oxfordhb/9780199734856.013.0024) Belegt: Kummet
 
-## Primärquellen und Patente (5)
+## Primärquellen und Patente (7)
 
 - al-Dschazarī, Ibn ar-Razzāz (übersetzt von D. R. Hill) (1974): *The Book of Knowledge of Ingenious Mechanical Devices*. Reidel. ISBN 9789027703293 Belegt: Kurbel und Pleuel
+- Allen, W.; Thomson, T. R. H. (1848): *A Narrative of the Expedition Sent by Her Majesty's Government to the River Niger in 1841*. Richard Bentley, London, Band 2, Kapitel 9 (Abschrift). <https://www.pdavis.nl/Niger2_09.htm> Belegt: Sprechende Trommeln
+- Cranz, D. (1782): *Historie von Grönland*. Weigel und Schneider, Nürnberg und Leipzig (zuerst 1765); digitale Edition, hrsg. von R. Hünecke, Zenodo 2021. [doi:10.5281/zenodo.5715870](https://doi.org/10.5281/zenodo.5715870) Belegt: Kajak
 - Stallman, R.: *The GNU Project*. Free Software Foundation, gnu.org. <https://www.gnu.org/gnu/thegnuproject.html> Belegt: Freie Software und Linux
 - Statutes of the Realm, 18 & 19 Charles II, c. 8 (1667): *An Act for rebuilding the Citty of London*. British History Online. <https://www.british-history.ac.uk/statutes-realm/vol5/pp603-612> Belegt: Das Tal
 - Tesla, N. (1888): *Electro-magnetic motor (US 381 968)*. <https://patents.google.com/patent/US381968A/en> Belegt: Wechselstrom und Drehfeld

@@ -1,17 +1,16 @@
 # Projektstatus – From Stone to Silicon
 
-STATUS: IN ARBEIT
+STATUS: ABGESCHLOSSEN (Fassung 1.0.0, 26. Dezember 2026)
 
-Diese Datei ist die Übergabe an die nächste Sitzung. Wer hier weiterarbeitet, liest zuerst
-diese Datei, dann `docs/DESIGN.md`, dann den Abschnitt „Nächste konkrete Schritte“.
+Diese Datei ist die Übergabe an die nächste Sitzung. Wer weiterarbeitet, liest zuerst sie, dann `docs/DESIGN.md` und
+`docs/ARCHITEKTUR.md`.
 
 ## Auftrag in Kürze
 
-Browseranwendung auf Deutsch: digitales Museum, Technologiebaum, Enzyklopädie, 3D-Experimente,
-historische Reise und Simulationsspiel zur Frage, wie die Menschheit vom Steinwerkzeug zum Chip kam.
-Verbindliche Grenzen aus dem Auftrag: keine kostenpflichtigen Dienste, nichts öffentlich
-veröffentlichen, keine anderen Repositorys anfassen, keine erfundenen Fakten oder Quellen,
-nichts als getestet ausgeben, was nicht getestet wurde. Branch: `claude/cool-pascal-3sgs73`, kein
+Browseranwendung auf Deutsch: digitales Museum, Technologiebaum, Enzyklopädie, 3D-Experimente, historische Reise und
+Simulationsspiel zur Frage, wie die Menschheit vom Steinwerkzeug zum Chip kam. Verbindliche Grenzen aus dem Auftrag:
+keine kostenpflichtigen Dienste, nichts öffentlich veröffentlichen, keine anderen Repositorys anfassen, keine erfundenen
+Fakten oder Quellen, nichts als getestet ausgeben, was nicht getestet wurde. Branch: `claude/cool-pascal-3sgs73`, kein
 Pull Request ohne Auftrag.
 
 ## Erledigt
@@ -19,37 +18,60 @@ Pull Request ohne Auftrag.
 - **Fundament**: Vite, React, TypeScript, Three.js, Zustand; Inhaltspipeline YAML → geprüft → JSON
   (`npm run content`), Router, Speicher, Suche, Kopfzeile, Einstellungen, Fehlergrenze
 - **Startseite** mit Fragen als Einstieg
-- **Inhalte**: 284 Einträge, 825 Verbindungen, 765 Stationen, 782 Quellen, 17 Epochen, 7 Vergleiche, 8 Pfade.
-  Alle Angaben, die zunächst aus dem Gedächtnis kamen, sind gegen Quellen geprüft
+- **Inhalte**: 292 Einträge, 862 Verbindungen, 800 Stationen, 831 Quellen, 17 Epochen, 7 Vergleiche, 9 Pfade. Alle
+  Quellen sind maschinell mit öffentlichen Verzeichnissen abgeglichen, dazu Lebensdaten, Orte, Jahreszahlen und
+  Superlative (`docs/TESTBERICHT.md`)
 - **Technologiebaum**: Anordnung je Epoche, Zoom, Filter, Suche, Pfade, Verbindung zwischen zwei Einträgen
 - **Archiv**: Liste, Filter, Schubladen, Artikelseiten; **Karte, Feldbuch, Quellen, Über**
 - **Reise**: Bohrkern, Zeitleiste, Tafel mit Weltkarte und Vergleich; alle 17 Schauplätze
-- **Werkstatt**: 33 Experimente mit 131 Aufgaben; jede Aufgabe wird in `tests/e2e/werkstatt-*.spec.ts`
-  mit echten Eingaben gelöst
+- **Werkstatt**: 33 Experimente mit 131 Aufgaben; jede Aufgabe wird in `tests/e2e/werkstatt-*.spec.ts` mit echten
+  Eingaben gelöst
 - **Das Tal** (Simulationsspiel): 88 Fertigkeiten, 22 Bauten, 28 Ereignisse, 4 Täler, Berater, Spielstände
-- **3D-Modelle** zu allen 284 Einträgen, 148 davon mit Regler, dazu Vorschaubilder (`npm run thumbs`)
+- **3D-Modelle** zu allen 292 Einträgen, 156 davon mit Regler, dazu Vorschaubilder (`npm run thumbs`)
 - **Größen**: Telefon hochkant und quer, Tablet hochkant und quer, bis 1920 Bildpunkte; die Grenzen stehen in
   `src/app/umwelt.ts` (`SCHMAL`, `FLACH`, `KNAPP`, `GESTAPELT`) und wortgleich in den Stilen
-- **Codeformat**: Prettier, 110 Zeichen (`npx prettier --check .`)
+- **Zugang**: Tastatur, Vorlesestruktur, Kontrastmodus des Betriebssystems, vergrößerte Schrift und Abstände, Druck
+- **Dokumentation**: README, Installation, Deployment, Architektur, Inhalte, Gestaltung, Quellen, Einschränkungen,
+  Testbericht
 
 ## Offen
 
-- Abschließende Kritikrunde (Entwickler, Historiker, Spieleentwickler, Besucher)
-- Alle Tests auf dem Endstand, `npm run sources:verify`
-- Dokumentation: README, Installation, Deployment, Architektur, Inhalte, Quellen, Einschränkungen, Testbericht
-- Einzeldatei-Fassung (`npm run build:single`) neu bauen und prüfen
+Zwei Prüfungen der Endfassung sind auf Wunsch des Auftraggebers verschoben:
 
-## Nächste konkrete Schritte
+1. `npm run build && npm run e2e`: der vollständige Browserlauf, 250 Tests, rund 20 Minuten. Nach den letzten Änderungen
+   liefen nur die Tests zu Baum, Karte, Fehlerfällen und Tal
+2. Neubau aus einer sauberen Kopie: `npm ci && npm run check && npm run build`
 
-1. Kritikrunde und Behebung der Funde
-2. Tests auf dem Endstand, Zahlen in den Testbericht
-3. Dokumentation schreiben, Status auf ABGESCHLOSSEN setzen
+Sonst fehlt nichts, was die Anforderungen des Auftrags verlangen. Was nur Menschen oder andere Geräte leisten können, steht in
+`docs/TESTBERICHT.md` unter „Nicht geprüft“ und in `docs/EINSCHRAENKUNGEN.md`.
+
+## Entscheidungen, die beim Auftraggeber liegen
+
+- **Lizenz**: nicht festgelegt, `package.json` sagt `UNLICENSED`
+- **Veröffentlichung**: Die Anwendung ist nirgends öffentlich. Der Weg dorthin steht in `docs/DEPLOYMENT.md`; vorher
+  Lizenz, Impressum und Datenschutzhinweis klären
+- **Fachlektorat** durch Menschen vor einem Einsatz in Museum oder Unterricht
+
+## Nächste sinnvolle Schritte, falls es weitergeht
+
+1. Safari auf Mac und iPhone, dazu zwei, drei echte Telefone durchprobieren
+2. Mit Besuchern und Schulklassen testen, vor allem das Tal und die Werkstatt
+3. Unterrepräsentierte Regionen ausbauen: Westafrika, Zentralasien, Südostasien, Ozeanien (`docs/INHALTE.md`)
+4. Zweite Sprache: Aufbau in `docs/ARCHITEKTUR.md`, Abschnitt „Sprachen“
+
+## Wiederaufnahme
+
+```bash
+npm ci
+npm run check                    # Inhalte, ESLint, Typprüfung, Unit-Tests
+npm run build && npm run e2e     # fertige Anwendung und Browsertests
+npm run dev                      # Entwicklungsserver
+```
 
 ### Werkzeuge zum Ansehen
 
 - `tools/szene.html#<epoche>`: Schauplatz einzeln, mehrere Blicke `azimut,hoehe,abstand,x,y,z@sekunden`
 - `tools/vitrine.html`: Exponate einzeln und als Kontaktbogen
-- Entwicklungsserver: `npx vite --port 5199 --strictPort --host 127.0.0.1`
 
 ### Muster für ein Experiment
 
@@ -62,10 +84,11 @@ Pull Request ohne Auftrag.
 ## Bekannte Probleme
 
 - Ohne Grafikkarte (Software-Rendering) blockiert der Browser rund eine Sekunde beim Zurücklesen des ersten Bildes.
-  Das liegt nicht an der Anwendung; mit Grafikkarte entfällt es
+  Mit Grafikkarte ist das nicht zu erwarten, gemessen wurde es dort nicht
 
 ## Testergebnisse
 
-- `npx vitest run`: 34 Dateien, 285 Tests bestanden
-- `npx eslint .` und `npx tsc --noEmit`: ohne Meldung
-- `npm run e2e`: zuletzt vollständig vor den Layouts für quer gehaltene Telefone; der Endstand steht noch aus
+Vollständig in `docs/TESTBERICHT.md`. Kurzfassung für den Endstand:
+
+Unit-Tests: 306 in 38 Dateien, alle bestanden. Browsertests: letzter vollständiger Lauf 228 bestanden, 3 übersprungen,
+0 fehlgeschlagen; danach Teilläufe zu den geänderten Teilen, siehe „Offen“ und `docs/TESTBERICHT.md`.

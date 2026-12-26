@@ -32,7 +32,7 @@
     - { jahr: 1420, art: entdeckung, ort: "Florenz, Italien", region: europa, lat: 43.773, lon: 11.255, text: "Brunelleschis Versuch am Baptisterium." }
     - { jahr: 1435, art: weiterentwicklung, ort: "Florenz, Italien", region: europa, lat: 43.77, lon: 11.26, text: "Alberti schreibt die Regel für Maler auf." }
   links:
-    - { von: optik, typ: historisch, text: "Die Lehre vom geraden Sehstrahl geht auf Ibn al-Haitham zurück." }
+    - { von: optik, typ: historisch, text: "Ibn al-Haithams Buch über das Sehen gab es seit dem 14. Jahrhundert auch auf Italienisch." }
     - { von: bildkunst, typ: historisch, text: "Eine neue Regel für eine sehr alte Kunst." }
   quellen: [edgerton-1975, kemp-1990, lawson-1991]
 
@@ -88,7 +88,7 @@
   genauigkeit: circa
   name: Qhapaq Ñan
   auch: [Inkastraße, Hängebrücke, Chasqui, Andenstraße]
-  kurz: 30000 Kilometer Straße durch Wüste und Hochgebirge, ohne Rad und ohne Reittier. Gebaut für Füße und Lamas.
+  kurz: 30 000 Kilometer Straße durch Wüste und Hochgebirge, ohne Rad und ohne Reittier. Gebaut für Füße und Lamas.
   materialien: [Stein, Lehm, Ichu-Gras]
   problem: >-
     Das Inkareich zog sich über 4000 Kilometer entlang der Anden, mit Höhenunterschieden von mehreren tausend Metern.
@@ -158,7 +158,7 @@
     - { von: papier, typ: technisch, text: "Pergament wäre für Auflagen zu teuer gewesen." }
     - { von: bewegliche-lettern, typ: plausibel, text: "Dieselbe Idee, Jahrhunderte früher in Ostasien. Eine Verbindung ist nicht nachgewiesen." }
     - { von: blockdruck, typ: historisch, text: "Holzschnitte für Bilder und Spielkarten waren in Europa bekannt." }
-    - { von: alphabet, typ: technisch, text: "Wenige Zeichen machen den Letternguss erst lohnend." }
+    - { von: alphabet, typ: technisch, text: "Je weniger Zeichen eine Schrift hat, desto eher lohnt sich der Letternguss." }
     - { von: kodex, typ: historisch, text: "Das gedruckte Buch übernimmt die Gestalt des geschriebenen." }
     - { von: muenze, typ: plausibel, text: "Stempelschneiden kannten Goldschmiede und Münzer." }
   quellen: [eisenstein-1979, febvre-1976, buringh-2009, fuessel-2005, eisenstein-1980]
@@ -249,7 +249,7 @@
     - { von: astrolab, typ: historisch, text: "Generationen von Beobachtungen und Tabellen." }
     - { von: buchdruck, typ: historisch, text: "Ohne Druck hätte das Buch kaum Leser in ganz Europa gefunden." }
     - { von: algebra, typ: plausibel, text: "Die Mathematik der islamischen Astronomie." }
-    - { von: sexagesimal, typ: technisch, text: "Winkel und Zeiten rechnet man bis heute babylonisch." }
+    - { von: sexagesimal, typ: historisch, text: "Kopernikus rechnete Winkel und Zeiten in Sechzigsteln, wie die Babylonier." }
   quellen: [swerdlow-1984, gingerich-2004, gingerich-2016]
 
 - id: anatomie
@@ -264,7 +264,7 @@
   kurz: Vesalius schnitt selbst, statt aus alten Büchern vorzulesen. Sein gedruckter Atlas zeigte, wie ein Mensch wirklich gebaut ist.
   personen:
     - { name: Andreas Vesalius, leben: "1514–1564", rolle: "Professor in Padua, Verfasser der Fabrica" }
-    - { name: Ibn an-Nafis, leben: "1213–1288", rolle: "beschrieb den Blutweg durch die Lunge" }
+    - { name: Ibn an-Nafis, leben: "um 1213–1288", rolle: "beschrieb den Blutweg durch die Lunge" }
   materialien: [Messer, Holzschnitt, Papier]
   problem: >-
     Seit Galen galt eine Anatomie, die zu großen Teilen auf Tieren beruhte. Im Hörsaal las der Professor vor, während ein
@@ -375,6 +375,6 @@
     - { jahr: 1721, art: verbreitung, ort: "Boston, USA", region: nordamerika, lat: 42.36, lon: -71.06, text: "Zabdiel Boylston behandelt 247 Menschen und führt Buch." }
     - { jahr: 1721, art: verbreitung, ort: "London, England", region: europa, lat: 51.51, lon: -0.13, text: "Lady Montagu bringt das Verfahren aus Konstantinopel mit." }
   links:
-    - { von: krankenhaus, typ: historisch, text: "Beobachtung vieler Kranker machte Muster sichtbar." }
+    - { von: krankenhaus, typ: plausibel, text: "Ar-Razi, Arzt in Bagdad, beschrieb um 900 die Pocken und wusste, dass man sie nur einmal bekommt. Ob die Impfer davon erfuhren, ist offen." }
     - { von: kolumbus-austausch, typ: historisch, text: "Mit den Pocken und dem Sklavenhandel kam das Wissen nach Amerika." }
   quellen: [eriksen-2020, eriksen-2013, riedel-2005]

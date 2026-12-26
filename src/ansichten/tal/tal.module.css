@@ -856,6 +856,11 @@
     translate: 0 1rem;
   }
 }
+@media (forced-colors: active) {
+  .ereignis {
+    border: 2px solid CanvasText;
+  }
+}
 .ereignis > header {
   display: flex;
   align-items: center;
@@ -1322,6 +1327,17 @@
   .ereignis > footer {
     padding: var(--a2) var(--a4);
   }
+  /* Eingeklappt gibt die Karte das Blatt frei und liegt als Zeile am Fuß der Szene */
+  .ereignis[data-klein] {
+    position: absolute;
+    inset: auto var(--a2) calc(1.75rem + var(--a2));
+  }
+  .ereignis[data-klein] > header {
+    padding-block: 0;
+  }
+  .ereignis[data-klein] h2 {
+    font-size: var(--g1);
+  }
   .steigbild {
     grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr);
   }
@@ -1350,7 +1366,7 @@
   }
   .auswahl .mitte {
     position: relative;
-    height: 40dvh;
+    height: 40svh;
   }
   .auswahl .szene {
     touch-action: pan-y;
@@ -1414,5 +1430,24 @@
   }
   .wahltafel footer {
     padding: var(--a2) 0;
+  }
+}
+
+@media print {
+  .spiel,
+  .auswahl {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .links,
+  .werkzeuge,
+  .stand,
+  .mitte > :not(.szene, .kopfleiste) {
+    display: none;
+  }
+  .rollt,
+  .wahltafel {
+    overflow: visible;
   }
 }

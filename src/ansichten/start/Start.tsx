@@ -4,6 +4,7 @@ import { useFeldbuch } from '../../core/feldbuch.ts';
 import { href } from '../../core/router.ts';
 import { jahrAchse, jahrText } from '../../core/time.ts';
 import type { EpochId } from '../../content/vocab.ts';
+import { trennbar } from '../../content/trennung.ts';
 import { Duennschliff, type SchliffGriff } from '../../duennschliff/Duennschliff.tsx';
 import { gestauchteKanten } from '../../duennschliff/shader.ts';
 import { useT } from '../../i18n/index.ts';
@@ -107,7 +108,7 @@ export function Start() {
               }}
             >
               <i className="zeit" style={zeitStil(gezeigt.id)} aria-hidden="true" />
-              <strong>{gezeigt.titel}</strong>
+              <strong>{trennbar(gezeigt.titel)}</strong>
               <span>{gezeigt.zeitraum}</span>
               <p>{gezeigt.kurz}</p>
             </div>

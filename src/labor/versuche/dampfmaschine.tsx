@@ -559,7 +559,8 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
   b.gruppe.add(newcomen, watt);
 
   // Hähne
-  const hebel = (x: number, y: number, name: string): THREE.Group => {
+  // Der Hebel schwingt nach rechts und unten, das Schild hängt deshalb links vom Hahn
+  const hebel = (x: number, y: number, name: string, schild: [number, number, number]): THREE.Group => {
     const g = new THREE.Group();
     const h = new Bau();
     h.nimm(zyl(0.05, 0.05, 0.16, 20), 'messing', [0, 0, 0], [90, 0, 0]);
@@ -577,19 +578,19 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     h.nimm(zyl(0.036, 0.036, 0.16, 16), 'holz', [0.44, 0, 0.11], [0, 0, 90]);
     g.add(h.fertig());
     g.position.set(x, y, 0.1);
-    const s = blatt(0.36, 0.13, 220, (c, w, hh) => {
+    const s = blatt(0.5, 0.18, 320, (c, w, hh) => {
       c.fillStyle = '#1a1f24';
-      c.font = `600 ${hh * 0.62}px 'Geologica Variable', sans-serif`;
+      c.font = `600 ${hh * 0.68}px 'Geologica Variable', sans-serif`;
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillText(name, w / 2, hh / 2);
     });
-    s.position.set(x, y - 0.17, 0.16);
+    s.position.set(...schild);
     b.gruppe.add(g, s);
     return g;
   };
-  const hd = hebel(0.16, 1.86, 'Dampf'),
-    hk = hebel(-0.66, 2.13, 'Wasser');
+  const hd = hebel(0.16, 1.86, 'Dampf', [-0.14, 1.72, 0.46]),
+    hk = hebel(-0.66, 2.13, 'Wasser', [-0.99, 1.94, 0.16]);
   let winkelD = -70 * GRAD,
     winkelK = -70 * GRAD,
     lauft = 0;

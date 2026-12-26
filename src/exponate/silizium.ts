@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { zahl } from '../core/time.ts';
+import { viele, zahl } from '../core/time.ts';
 import { klemme } from '../core/zahlen.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
 import { figur } from '../three/figuren.ts';
@@ -1119,7 +1119,7 @@ const deepLearning: Exponatbau = () => {
         ? `Vor dem Üben: ${zahl(stand.treffer, 0)} Prozent richtig, geraten`
         : i >= 6
           ? `Runde ${zahl(stand.runde, 0)}: Es lernt auswendig, nur noch ${zahl(stand.treffer, 1)} Prozent`
-          : `Nach ${stand.runde} Runden: ${zahl(stand.treffer, 1)} Prozent richtig`,
+          : `Nach ${viele(stand.runde, 'einer Runde', 'Runden')}: ${zahl(stand.treffer, 1)} Prozent richtig`,
     );
     zuletzt = -1;
     laufe(2.9);

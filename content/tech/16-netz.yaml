@@ -43,7 +43,7 @@
     - { von: computer, typ: technisch, text: "Jeder Knoten ist ein Rechner." }
     - { von: informationstheorie, typ: technisch, text: "Prüfsummen erkennen beschädigte Pakete." }
     - { von: telegraf, typ: historisch, text: "Auch Telegramme wurden gespeichert und weitergereicht." }
-    - { von: strasse, typ: parallel, text: "Auch Rom gewann durch ein Netz, in dem viele Wege führen." }
+    - { von: strasse, typ: parallel, text: "Auch Roms Netz war stark, weil zu jedem Ziel mehrere Wege führten." }
   quellen: [abbate-1999, cerf-1974, leiner-2009, itu-2025, mcquillan-1980, heart-1978]
   labor: pakete
 
@@ -125,7 +125,7 @@
     - { jahr: 1973, art: skalierung, ort: "Nara, Japan", region: ostasien, lat: 34.6, lon: 135.83, text: "Sharp verkauft Taschenrechner mit LCD." }
   links:
     - { von: fernsehen, typ: historisch, text: "Die Bildröhre sollte flach werden." }
-    - { von: optik, typ: technisch, text: "Polarisiertes Licht kannte man seit zweihundert Jahren." }
+    - { von: optik, typ: technisch, text: "Seit 1808 weiß man, dass sich Licht polarisieren lässt. Hier wird daraus ein Lichtschalter." }
     - { von: ic, typ: technisch, text: "Dünne Transistoren steuern jeden Punkt." }
   quellen: [kawamoto-2002, schadt-1971, heilmeier-1968]
 
@@ -144,8 +144,8 @@
     - { name: Ge Hong, leben: "283–343", rolle: "Arzt und Alchemist, notierte das Rezept" }
   materialien: [Einjähriger Beifuß, Äther]
   problem: >-
-    Malariaerreger waren gegen Chloroquin unempfindlich geworden. Im Vietnamkrieg fielen zeitweise mehr Soldaten durch das Fieber aus als durch Verwundung. Nordvietnam
-    bat China um Hilfe.
+    Malariaerreger waren gegen Chloroquin unempfindlich geworden. Im Vietnamkrieg fielen zeitweise mehr Soldaten durch
+    das Fieber aus als durch Verwundung. Nordvietnam bat China um Hilfe.
   funktion: >-
     Das Molekül enthält eine Brücke aus zwei Sauerstoffatomen. Der Malariaerreger frisst Blut und sammelt dabei Eisen. Trifft Eisen auf die
     Brücke, zerfällt sie in aggressive Bruchstücke, die den Parasiten von innen zerstören.
@@ -236,7 +236,8 @@
   wirkung: >-
     Computer wurden für alle bedienbar, auch für Grafiker, Schüler und Großeltern. Dafür sieht man weniger davon, was im Inneren geschieht.
   besonders: >-
-    Engelbart führte 1968 neunzig Minuten lang Maus, Verweise, gemeinsames Schreiben und Videogespräche vor. Man nannte es später die Mutter aller Vorführungen.
+    Engelbart führte 1968 neunzig Minuten lang Maus, Verweise, gemeinsames Schreiben und Videogespräche vor. Man nannte
+    es später die Mutter aller Vorführungen.
   stationen:
     - { jahr: 1963, art: erfindung, ort: "Cambridge, USA", region: nordamerika, lat: 42.36, lon: -71.09, text: "Sutherlands Sketchpad mit Lichtgriffel." }
     - { jahr: 1968, art: erfindung, ort: "San Francisco, USA", region: nordamerika, lat: 37.78, lon: -122.42, text: "Engelbarts Vorführung." }
@@ -282,7 +283,7 @@
     - { jahr: 1973, art: erfindung, ort: "Stanford und San Francisco, USA", region: nordamerika, lat: 37.43, lon: -122.17, text: "Ein Bakterium trägt neu zusammengesetzte DNA." }
     - { jahr: 1982, art: skalierung, ort: "Indianapolis, USA", region: nordamerika, lat: 39.76, lon: -86.16, text: "Menschliches Insulin aus Bakterien wird zugelassen." }
   links:
-    - { von: dna, typ: technisch, text: "Erst die Struktur verriet, wo man schneiden kann." }
+    - { von: dna, typ: technisch, text: "Wer Gene verschneiden will, muss wissen, woraus sie bestehen." }
     - { von: fermentation, typ: technisch, text: "Mikroben im Tank, wie beim Bier, nur mit neuem Rezept." }
     - { von: viehhaltung, typ: historisch, text: "Zucht verändert Gene seit zehntausend Jahren, langsam und blind." }
   quellen: [cohen-1973, chang-1974, sanger-1977, saiki-1988]
@@ -433,7 +434,7 @@
     Kupfer- und Aluminiumfolien werden hauchdünn beschichtet, mit einer porösen Trennfolie dazwischen aufgewickelt und mit Elektrolyt
     getränkt. Feuchtigkeit verträgt der Prozess nicht, es ist trockener als in der Wüste.
   wirkung: >-
-    Ohne ihn gäbe es keine Smartphones und keine brauchbaren Elektroautos. Der Preis sank seit 1991 um rund 97 Prozent. Große Speicher
+    Ohne ihn gäbe es keine Smartphones und keine brauchbaren Elektroautos. Der Preis sank seit 1991 um mehr als 97 Prozent. Große Speicher
     fangen nun Sonnenstrom für den Abend auf.
   besonders: >-
     Goodenough war 97, als er 2019 den Nobelpreis bekam, älter als jeder andere vor ihm. An seinem Patent hatte er nichts verdient.
@@ -445,8 +446,8 @@
     - { jahr: 1991, art: skalierung, ort: "Kōriyama, Japan", region: ostasien, lat: 37.4, lon: 140.36, text: "Sony liefert die ersten Zellen für Videokameras." }
     - { jahr: 2010, art: verbreitung, ort: "Kolwezi, Kongo", region: suedafrika, lat: -10.72, lon: 25.47, text: "Kobalt für die Welt, zu hohen Kosten vor Ort." }
   links:
-    - { von: batterie, typ: historisch, text: "Zweihundert Jahre nach Volta, mehr als dreimal so viel Spannung pro Zelle." }
-    - { von: periodensystem, typ: technisch, text: "Lithium steht oben links, leichter geht es nicht." }
+    - { von: batterie, typ: historisch, text: "Fast zweihundert Jahre nach Volta, mehr als dreimal so viel Spannung pro Zelle." }
+    - { von: periodensystem, typ: technisch, text: "Lithium steht ganz oben links. Kein Metall ist leichter." }
     - { von: quantenmechanik, typ: technisch, text: "Goodenough las aus den Bändern ab, welches Oxid mehr Spannung liefert." }
   quellen: [mizushima-1980, yoshino-2012, whittingham-1976, ziegler-2021, deberdt-2021, nobel-chemie-2019]
   labor: smartphone
@@ -596,7 +597,7 @@
     - { jahr: 1991, art: skalierung, ort: "Norwood, USA", region: nordamerika, lat: 42.19, lon: -71.2, text: "Beschleunigungssensoren für Airbags auf einem Chip." }
   links:
     - { von: fotolithografie, typ: technisch, text: "Dieselben Masken, Lacke und Säuren." }
-    - { von: pendeluhr, typ: technisch, text: "Ein Gewicht an einer Feder verrät die Bewegung." }
+    - { von: pendeluhr, typ: parallel, text: "Auch in der Uhr verrät eine schwingende Masse etwas, dort die Zeit, hier die Bewegung." }
     - { von: seismoskop, typ: parallel, text: "Zhang Hengs Gefäß tat dasselbe mit einem Pendel." }
   quellen: [petersen-1982, nathanson-1967, shaeffer-2013]
   labor: smartphone
@@ -667,8 +668,8 @@
   besonders: >-
     Die Schwarzen Löcher fand man nie. Die Lizenzen brachten dem australischen Institut trotzdem Hunderte Millionen Dollar ein.
   debatte: >-
-    Lamarr gilt oft als Erfinderin des WLAN. Ihr Patent sollte Torpedos vor Störsendern schützen. Der Gedanke ist verwandt, einen direkten Weg vom
-    einen zum anderen gibt es aber kaum.
+    Lamarr gilt oft als Erfinderin des WLAN. Ihr Patent sollte Torpedos vor Störsendern schützen. Der Gedanke ist
+    verwandt, einen direkten Weg vom einen zum anderen gibt es aber kaum.
   stationen:
     - { jahr: 1991, art: erfindung, ort: "Nieuwegein, Niederlande", region: europa, lat: 52.03, lon: 5.08, text: "WaveLAN, ein Funknetz für Kassen." }
     - { jahr: 1992, art: erfindung, ort: "Sydney, Australien", region: ozeanien, lat: -33.77, lon: 151.1, text: "Das Patent gegen die Echos." }

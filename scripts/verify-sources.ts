@@ -80,6 +80,12 @@ function vergleiche(
   if (!titel.length) h.push('kein Titel im Verzeichnis');
   const jahr = typeof q.jahr === 'number' ? q.jahr : parseInt(String(q.jahr), 10),
     nachdruck = auflage && jahre.some((j) => j > jahr + 1);
+  // Heutige Ausgaben alter Schriften nennen Verfasser und Erscheinungsjahr des Originals im Titel
+  if (q.typ === 'primaer') {
+    const imTitel = titel.flatMap(norm);
+    if (imTitel.includes(String(jahr))) jahre = [...jahre, jahr];
+    namen += ` ${imTitel.join(' ')}`;
+  }
   if (jahre.length && Number.isFinite(jahr) && !nachdruck && !jahre.some((j) => Math.abs(j - jahr) <= 1))
     h.push(`Jahr ${q.jahr} statt ${[...new Set(jahre)].join('/')}`);
   const n = q.autoren ? nachname(q.autoren) : '';

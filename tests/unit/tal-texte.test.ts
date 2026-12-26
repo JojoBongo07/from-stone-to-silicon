@@ -73,6 +73,37 @@ describe('Texte des Tals', () => {
   it('verwendet Namen, die in eine Kachel passen', () => {
     for (const x of KOENNEN) expect(t.koennen('aue', x.id).n.length, x.id).toBeLessThanOrEqual(26);
   });
+  it('erzählt in der Savanne nichts von Schnee und Winter', () => {
+    const f = { die: 'die Leute', den: 'den Leuten', a: 'Eisen', b: 'Glas', n: 9, welt: 'savanne' } as const;
+    const texte = [
+      ...EREIGNISSE.flatMap((e) => {
+        const x = t.ereignis[e.id]!;
+        return [x.titel, x.text(f), ...e.wahl.map((o) => x.wahl[o.id]!.t)];
+      }),
+      ...KOENNEN.flatMap((x) => {
+        const k = t.koennen('savanne', x.id);
+        return [k.spur, k.da];
+      }),
+    ];
+    expect(texte.filter((x) => /Winter|Schnee|Frühling|Herbst|Sommer|Frost|friert|\bWolf\b/.test(x))).toEqual(
+      [],
+    );
+  });
+  it('beugt Zahlwörter richtig und nennt den Vorrat, wenn er nicht reicht', () => {
+    const { ui } = t;
+    expect(ui.bauFertig('Haus für Kranke', 1)).toBe('Haus für Kranke in einer Generation');
+    expect(ui.ideeFertig('Räderuhr', 1)).toBe('Räderuhr in etwa einer Generation');
+    expect(ui.ideeFertig('Räderuhr', 3)).toBe('Räderuhr in etwa 3 Generationen');
+    expect(ui.hunger(1, false)).toBe('Ein Mensch würde hungern.');
+    expect(ui.hunger(3, true)).toBe('Trotz Vorrat würden 3 Menschen hungern.');
+    expect(ui.bohrkernText(1)).toBe('Jede Schicht ist eine Generation. Noch liegt erst eine da.');
+    expect(ui.rueckZahlen(1, 0, 1)).toBe(
+      'Eine Fertigkeit habt ihr selbst gefunden, keine von anderen gelernt, eine zwischendurch vergessen.',
+    );
+    expect(ui.rueckZahlen(41, 12, 0)).toBe(
+      '41 Fertigkeiten habt ihr selbst gefunden, 12 von anderen gelernt und keine vergessen.',
+    );
+  });
   it('bildet für jeden Eintrag und jede Folge vollständige Sätze', () => {
     const arten = new Set<string>();
     for (const w of WELT_REIHE)
@@ -83,7 +114,7 @@ describe('Texte des Tals', () => {
             arten.add(e.art);
             const s = t.satz(w, e).text;
             expect(s.length, JSON.stringify(e)).toBeGreaterThan(6);
-            expect(s).not.toMatch(/undefined|NaN|null|\bfunction\b/);
+            expect(s).not.toMatch(/undefined|NaN|null|\bfunction\b|[?!]:/);
           }
           gesehen = z.chronik.length;
           if (!z.ereignis) return;

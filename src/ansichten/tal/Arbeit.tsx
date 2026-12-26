@@ -54,7 +54,7 @@ function useWirkung(sp: Spiel): (a: ArbeitId) => string {
           : Object.values(z.nachbarn).some((x) => x.entdeckt)
             ? n || i.naechster
               ? i.naechster
-                ? `${t.nachbar[i.naechster.id]!.n}: ${ui.braucht(i.naechster.haende).replace(/^Dorthin /, '')}`
+                ? ui.handelAb(t.nachbar[i.naechster.id]!.die, i.naechster.haende)
                 : ui.tauschZuSchwach
               : ''
             : ui.tauschNiemand;
@@ -200,7 +200,8 @@ export function Zeitlauf({ sp }: { sp: Spiel }) {
             : ui.nahrungFuer(a.nahrung, z.menschen)}
           .
         </strong>{' '}
-        {a.hungern > 0 ? ui.hunger(a.hungern) : a.ausVorrat ? ui.ausVorrat : ''} {ui.dann(a.danach)}
+        {a.hungern > 0 ? ui.hunger(a.hungern, a.ausVorrat) : a.ausVorrat ? ui.ausVorrat : ''}{' '}
+        {ui.dann(a.danach)}
       </p>
       {sp.laeuft ? (
         <Knopf art="haupt" icon="pause" onClick={sp.halt}>

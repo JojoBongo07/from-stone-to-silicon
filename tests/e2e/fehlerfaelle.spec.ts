@@ -1,5 +1,5 @@
 import { test as roh } from '@playwright/test';
-import { SCHLUESSEL, expect, gehe, test } from './hilfe.ts';
+import { SCHLUESSEL, expect, feldbuch, gehe, test } from './hilfe.ts';
 
 test('beschädigte Speicherstände halten den Start nicht auf', async ({ page }) => {
   await page.addInitScript((k) => {
@@ -36,6 +36,38 @@ test('ohne WebGL bleiben Texte, Karten und Fundstücke benutzbar', async ({ page
   await gehe(page, 'tal');
   await page.getByRole('button', { name: 'Hier beginnen' }).click();
   await expect(page.getByRole('button', { name: 'Eine Generation weiter' })).toBeVisible();
+});
+
+test('verstümmelte und erfundene Adressen führen nie zu einem Absturz', async ({ page }) => {
+  await feldbuch(page);
+  const titel = page.locator('main h1').first();
+  // Unbekanntes in den Parametern zählt nicht, die Ansicht steht trotzdem da
+  for (const [ziel, name] of [
+    ['baum?pfad=gibtsnicht', 'Technologiebaum'],
+    ['baum?pfad=heilen&s=abc', 'Technologiebaum'],
+    ['baum?pfad=heilen&s=1.5', 'Technologiebaum'],
+    ['baum?pfad=heilen&s=-99', 'Technologiebaum'],
+    ['baum?von=gibtsnicht&bis=constructor', 'Technologiebaum'],
+    ['baum/constructor', 'Technologiebaum'],
+    ['karte?j=abc', 'Weltkarte'],
+    ['karte?j=99999999', 'Weltkarte'],
+    ['karte/constructor?ansicht=unfug', 'Weltkarte'],
+    ['archiv?k=unfug&e=constructor&r=.&a=..&m=x', 'Archiv'],
+    ['quellen?art=constructor', 'Quellen'],
+    ['reise/constructor', 'Erste Schläge'],
+    // Unbekannte Kennungen im Pfad der Adresse melden sich als nicht gefunden
+    ['archiv/constructor', 'Seite nicht gefunden'],
+    ['archiv/%E0%A4%A', 'Seite nicht gefunden'],
+    ['werkstatt/constructor', 'Seite nicht gefunden'],
+    ['tal/constructor', 'Dieses Tal gibt es nicht mehr'],
+    ['constructor', 'Seite nicht gefunden'],
+  ] as const) {
+    await page.goto('./#/ueber');
+    await expect(titel).toHaveText('Über das Projekt');
+    await page.goto(`./#/${ziel}`);
+    await expect(titel, ziel).toHaveText(name);
+    await expect(page.getByText('Hier ist etwas gebrochen'), ziel).toHaveCount(0);
+  }
 });
 
 // Hier sind Netzfehler in der Konsole erwartet, darum ohne die strenge Prüfung

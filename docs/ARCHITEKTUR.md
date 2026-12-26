@@ -39,7 +39,7 @@ React 19 und TypeScript zeichnen die Oberfläche, Vite baut, Three.js rendert. E
 | `src/labor/` | Rahmen der Experimente, Verzeichnis, `modelle/` (Physik), `versuche/` (Oberfläche und 3D) |
 | `src/tal/` | Das Spiel: Regeln, Welten, Fertigkeiten, Ereignisse, Berater, Spielstände, Texte, `land/` (3D) |
 | `src/reise/szenen/` | 17 Schauplätze |
-| `src/exponate/` | 284 Modelle, nach Epoche gebündelt |
+| `src/exponate/` | 292 Modelle, nach Epoche gebündelt |
 | `src/three/` | Bühne, Vitrine, Werkbank, Stoffe, Geometrie-, Stein-, Pflanzen-, Tier- und Figurenbaukasten |
 | `src/karte/`, `src/duennschliff/` | Weltkarte und Dünnschliff, von mehreren Ansichten benutzt |
 | `src/design/` | Farb- und Maßtokens, Schriften, Berechnung der Interferenzfarben |
@@ -61,7 +61,9 @@ technisch, historisch, plausibel, parallel. Parallele zählen nie zur Abstammung
 `anordnung.ts` legt jeden Eintrag nach Jahr auf eine gedehnte Zeitachse und sortiert senkrecht so, dass Kanten kurz
 bleiben. `zeichnung.ts` zeichnet auf ein 2D-Canvas nur, was sichtbar ist, und nur bei Änderungen; je nach Zoom
 wechselt die Darstellung vom Punkt über Name bis zum Bild. Ein Test ordnet 2000 Knoten mit 6000 Kanten in weniger als
-zwei Sekunden an. Neben dem Canvas liegt eine Liste für Tastatur und Vorleseprogramme.
+zwei Sekunden an. `Baum.tsx` hält Adresse und Zustand, `Tafeln.tsx` die Tafeln daneben, `zeiger.ts` Ziehen, Zoomen und
+Antippen. Ohne Maus gehen Pfeiltasten von Eintrag zu Eintrag, jeder Schritt wird angesagt, und die Tafel nennt alle
+Verbindungen als Knöpfe.
 
 ## 3D
 
@@ -74,6 +76,9 @@ zwei Sekunden an. Neben dem Canvas liegt eine Liste für Tastatur und Vorlesepro
 - **Bausteine** (`kit.ts`, `stein.ts`, `natur.ts`, `figuren.ts`, …) liefern Geometrien, aus denen Modelle in wenigen
   Zeilen zusammengesetzt und zu wenigen Zeichenaufrufen verschmolzen werden.
 - **Vitrine** zeigt ein einzelnes Modell, **Werkbank** trägt ein Experiment, die Schauplätze nutzen `src/reise/`.
+- **Beim Drucken** legt die Bühne eine Kopie des aktuellen Bildes neben das Canvas, denn ein WebGL-Bild ist nach dem
+  Zeigen verloren. Die allgemeinen Druckregeln stehen in `src/design/druck.css`, die einer Ansicht am Ende ihrer
+  Stildatei.
 
 ## Experimente
 
@@ -110,6 +115,16 @@ Vier Medienabfragen in `src/app/umwelt.ts` bestimmen das Layout und stehen wortg
 
 Was von der Breite eines Teils abhängt und nicht vom Fenster, regeln Container-Abfragen.
 
+## Unterschiede zwischen Browsern
+
+- **Trennung.** `src/content/trennung.ts` legt fest, wo lange Titelwörter brechen dürfen. Ohne die Tabelle ragen sie
+  in Browsern ohne deutsches Trennwörterbuch aus ihrer Spalte. Ein Test verlangt für jedes neue lange Wort einen
+  Eintrag.
+- **Shader.** `src/duennschliff/shader.ts` verlangt ausdrücklich `highp` für ganze Zahlen. Die Vorgabe ist `mediump`,
+  das sind auf vielen Telefonen 16 Bit, und der Zufall der Körner braucht 32.
+- **Regler und Auswahlfelder** gestaltet `src/design/base.css`, Bildlaufleisten und Menüs folgen dem `color-scheme` der
+  Fläche.
+
 ## Sprachen
 
 Deutsch ist die einzige vorhandene Sprache, der Weg für weitere ist gebaut:
@@ -125,7 +140,8 @@ Deutsch ist die einzige vorhandene Sprache, der Weg für weitere ist gebaut:
 Jede Ansicht ist mit Tastatur bedienbar. Nach einem Seitenwechsel springt der Fokus in den Inhalt. Canvas-Flächen
 haben eine Beschreibung und daneben gleichwertige Bedienelemente. Kategorien unterscheiden sich durch Zeichen, nie
 allein durch Farbe. Alle Epochenfarben erreichen auf beiden Hintergründen mindestens 4,5 : 1. Bewegung lässt sich
-abschalten, die Schriftgröße in vier Stufen wählen.
+abschalten, die Schriftgröße in vier Stufen wählen. Im Kontrastmodus des Betriebssystems übernehmen die Flächen dessen
+Farben (`forced-colors` in `src/design/tokens.css`).
 
 ## Tests
 

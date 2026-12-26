@@ -1,7 +1,5 @@
 import { mehrsprachig } from '../../i18n/index.ts';
-import { zahl } from '../../core/time.ts';
-
-const viele = (n: number, eins: string, mehr: string): string => (n === 1 ? eins : `${zahl(n)} ${mehr}`);
+import { viele, zahl } from '../../core/time.ts';
 
 export const txt = mehrsprachig({
   de: {

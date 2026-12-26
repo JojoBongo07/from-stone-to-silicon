@@ -1,5 +1,7 @@
 import { zahl } from '../../core/time.ts';
-import { generationen, menschen } from './saetze.de.ts';
+import { generationen, generationenDativ, menschen } from './saetze.de.ts';
+
+const keineEine = (n: number): string => (n === 0 ? 'keine' : n === 1 ? 'eine' : zahl(n));
 
 /** Beschriftungen und Hinweise der Spieloberfläche */
 export const UI = {
@@ -63,22 +65,29 @@ export const UI = {
   nahrungFuer: (n: number, m: number) => `Nahrung für ${zahl(n)} von ${zahl(m)}`,
   nahrungGenug: (n: number, m: number) => `Nahrung für ${zahl(n)}, ihr seid ${zahl(m)}`,
   ausVorrat: 'Den Rest deckt der Vorrat.',
-  hunger: (n: number) => `${menschen(n).replace(/^e/, 'E')} ${n === 1 ? 'würde' : 'würden'} hungern.`,
+  hunger: (n: number, vorrat: boolean) =>
+    vorrat
+      ? `Trotz Vorrat ${n === 1 ? 'würde' : 'würden'} ${menschen(n)} hungern.`
+      : `${menschen(n).replace(/^e/, 'E')} ${n === 1 ? 'würde' : 'würden'} hungern.`,
   dann: (n: number) => `Danach etwa ${menschen(n)}.`,
   stoffeKnapp: (p: number) => `Material reicht zu ${p} %`,
   bedarf: (p: number) => `deckt ${p} % des Bedarfs`,
   keinBedarf: 'niemand braucht Material',
-  werkzeug: (p: number) => `Werkzeug für ${p} %`,
+  werkzeug: (p: number) => (p >= 100 ? 'Werkzeug für alle' : `Werkzeug für ${p} %`),
   ueberschuss: 'dazu Ware zum Tauschen',
-  bauFertig: (n: string, g: number) => `${n} in ${generationen(g)}`,
+  bauFertig: (n: string, g: number) => `${n} in ${generationenDativ(g)}`,
   bauNichts: 'nichts in Arbeit',
   bauSteht: 'es fehlt etwas',
-  ideeFertig: (n: string, g: number) => `${n} in etwa ${generationen(g)}`,
+  ideeFertig: (n: string, g: number) => `${n} in etwa ${generationenDativ(g)}`,
   ideeKeine: 'keine Idee gewählt',
   ideeStockt: 'Voraussetzungen fehlen',
   haelt: (n: number, alle: number) =>
-    n === alle ? 'hält alles Können lebendig' : `${zahl(alle - n)} Fertigkeiten verblassen`,
-  naechsterFund: (g: number) => (g <= 1 ? 'bald etwas Neues' : `etwas Neues in ${generationen(g)}`),
+    n === alle
+      ? 'hält alles Können lebendig'
+      : alle - n === 1
+        ? 'eine Fertigkeit verblasst'
+        : `${zahl(alle - n)} Fertigkeiten verblassen`,
+  naechsterFund: (g: number) => (g <= 1 ? 'bald etwas Neues' : `etwas Neues in ${generationenDativ(g)}`),
   allesBekannt: 'alles ist bekannt',
   tauschMit: (l: string) => `erreicht ${l}`,
   tauschZuSchwach: 'reicht noch nicht bis zum nächsten Nachbarn',
@@ -158,6 +167,7 @@ export const UI = {
   inNot: (g: number) => `in Not, noch ${generationen(g)}`,
   gunst: ['misstrauisch', 'zurückhaltend', 'freundlich', 'verbündet'],
   haben: (l: string) => `Haben ${l}.`,
+  handelAb: (die: string, h: number) => `erreicht ${die} ab ${h === 1 ? 'einer Hand' : `${zahl(h)} Händen`}`,
   braucht: (h: number) =>
     `Dorthin ${h === 1 ? 'braucht es eine Hand' : `braucht es ${zahl(h)} Hände`} im Handel.`,
 
@@ -167,14 +177,15 @@ export const UI = {
   bohrkern: 'Bohrkern des Tals',
   inChronik: 'Alles in der Chronik',
   bohrkernText: (g: number) =>
-    `Jede Schicht ist eine Generation. ${generationen(g).replace(/^e/, 'E')} liegen übereinander.`,
+    `Jede Schicht ist eine Generation. ${g < 2 ? `Noch liegt ${g ? 'erst eine' : 'keine'} da.` : `${generationen(g)} liegen übereinander.`}`,
   schicht: (g: number, m: number) => `Generation ${zahl(g)}: ${menschen(m)}`,
   vermaechtnisse: 'Vermächtnisse',
   vermaechtnisText: 'Kein Tal muss alles erreichen. Such dir aus, wofür eures bekannt sein soll.',
   rueckblick: 'Rückblick',
 
   // Ereignis
-  waehle: 'Was tut ihr?',
+  aufklappen: 'Ereignis aufklappen',
+  einklappen: 'Ereignis einklappen',
   gehtNicht: 'geht gerade nicht',
   echo: 'So war es wirklich',
   entschieden: 'Entschieden',
@@ -188,7 +199,7 @@ export const UI = {
   euer: 'Euer Tal',
   geschichte: 'Geschichte',
   rueckZahlen: (selbst: number, fremd: number, verloren: number) =>
-    `${zahl(selbst)} Fertigkeiten habt ihr selbst gefunden, ${zahl(fremd)} von anderen gelernt${verloren ? `, ${zahl(verloren)} zwischendurch vergessen` : ' und keine vergessen'}.`,
+    `${keineEine(selbst).replace(/^[ke]/, (a) => a.toUpperCase())} ${selbst < 2 ? 'Fertigkeit' : 'Fertigkeiten'} habt ihr selbst gefunden, ${keineEine(fremd)} von anderen gelernt${verloren ? `, ${keineEine(verloren)} zwischendurch vergessen` : ' und keine vergessen'}.`,
   umgekehrt: (a: string, b: string) => `${a} kam bei euch vor ${b}. In der Geschichte war es umgekehrt.`,
   fertigText:
     'Im Reinraum zeichnet Licht Muster auf eine Scheibe aus Silizium. Dasselbe Element steckte im Feuerstein, mit dem hier alles begann.',
@@ -217,7 +228,7 @@ export const UI = {
   ],
 
   szene: (n: string, m: number, wald: number, l: string) =>
-    `Dreidimensionale Ansicht: ${n} mit ${menschen(m)}, ${wald} % Wald. ${l}`,
+    `Dreidimensionale Ansicht: ${n} mit ${m === 1 ? 'einem Menschen' : menschen(m)}, ${wald} % Wald. ${l}`,
   aufbau: 'Das Tal wird aufgebaut',
   ohne3d: 'Dein Browser zeigt gerade keine 3D-Grafik. Das Spiel funktioniert auch ohne sie.',
   ziehen: 'Ziehen dreht die Ansicht, zwei Finger oder Mausrad holen sie heran.',

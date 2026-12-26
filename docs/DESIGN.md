@@ -42,6 +42,8 @@ Feuerstein oder Feuerstein auf Kreide), damit Farbe für Zeit reserviert bleibt.
 * **Geologica** (variabel: wght, SHRP, CRSV) für Überschriften, Bedienung, Zahlen.
 * **Literata** (variabel, optische Größen) für Lesetexte.
 * Zeilenlänge höchstens 68 Zeichen, Satzschreibung statt Versalien.
+* Lange Titel trennen an selbst festgelegten Stellen (`src/content/trennung.ts`). Nicht jeder
+  Browser bringt ein deutsches Trennwörterbuch mit.
 
 ## Wiederkehrende Bausteine
 
@@ -51,6 +53,16 @@ Feuerstein oder Feuerstein auf Kreide), damit Farbe für Zeit reserviert bleibt.
   zwischen gestauchter und maßstäblicher Zeit.
 * **Kernscheiben** (Reise): Jede Epoche ist ein Diorama auf einer Scheibe des Bohrkerns.
 * **Objektschild**: Kreidefläche mit einer abgeschlagenen Ecke.
+* **Regler**: eine Linie, der Griff ein kleiner Abschlag. Regler und Auswahlfelder sehen überall
+  gleich aus (`src/design/base.css`), kein Browser zeichnet seine eigenen.
+
+## Kontrastmodus und Papier
+
+* **Kontrastmodus des Betriebssystems**: Der Browser gibt die Farben vor. Helle und dunkle
+  Flächen folgen ihm, die gezeichneten Bühnen (`.bildgrund`) bleiben Feuerstein, weil 3D-Szenen
+  und Karten für diesen Grund gemischt sind. Auswahl zeigt sich in der Markierungsfarbe des Systems.
+* **Druck**: Bild, Text, Quellen. Leisten, Knöpfe und Eingabefelder entfallen, Kästen mit
+  Rollbalken klappen auf. Ein Experiment wird so zum Arbeitsblatt, ein Artikel zum Handzettel.
 
 ## Was bewusst vermieden wird
 

@@ -43,7 +43,7 @@ export const text: VersuchsText = {
     'Die ersten Räderuhren Europas hatten eine Waag, einen Balken, den das Steigrad hin und her stößt. Sie hat keinen eigenen Takt. Mehr Antrieb macht sie schneller, zähes Öl langsamer. Eine Viertelstunde Fehler am Tag war üblich.',
     'Ein Pendel bringt seinen Takt mit. Bei kleinem Ausschlag hängt die Dauer einer Schwingung nur von der Länge und von der Schwerkraft ab, nicht vom Gewicht. Christiaan Huygens baute 1656 ein Pendel in eine Uhr. Aus Minuten Fehler am Tag wurden Sekunden.',
     'Ein Tag hat 86 400 Sekunden. Ist jeder Schlag nur um ein Tausendstel zu lang, fehlt am nächsten Tag schon fast anderthalb Minuten. Darum lässt sich eine Uhr nur prüfen, indem man wartet. Uhrmacher verglichen sie mit dem Lauf der Sterne.',
-    'So fiel Jean Richer 1672 in Cayenne auf, dass seine Pariser Uhr täglich rund zweieinhalb Minuten nachging. Er musste das Pendel um gut zwei Millimeter kürzen. Isaac Newton las daraus, dass die Schwere am Äquator geringer und die Erde an den Polen abgeplattet ist.',
+    'So fiel Jean Richer 1672 in Cayenne auf, dass seine Pariser Uhr täglich rund zweieinhalb Minuten nachging. Er musste das Pendel um fast drei Millimeter kürzen. Isaac Newton las daraus, dass die Schwere am Äquator geringer und die Erde an den Polen abgeplattet ist.',
   ],
   vereinfacht:
     'Die Räderwerke sind größer gebaut als in Wirklichkeit, das Pendel hat seine wahre Länge. Wie stark die Waaguhr von Tag zu Tag schwankt, ist gewürfelt, in der Größe, die für frühe Räderuhren überliefert ist. Wärme und Luftwiderstand bleiben außen vor. Für Cayenne ergibt die Rechnung gut zwei Minuten, Richer maß etwas mehr.',

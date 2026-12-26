@@ -363,8 +363,10 @@ function platinenbild(c: CanvasRenderingContext2D, w: number, h: number, saat: n
   }
 }
 function schirmbild(c: CanvasRenderingContext2D, w: number, h: number): void {
-  // Farbbänder wie im Dünnschliff eines Feuersteins: eine Farbe je Epoche
+  // Farbbänder wie im Dünnschliff eines Feuersteins: eine Farbe je Epoche, darüber ein Nachthimmel
   const E = epochen();
+  c.fillStyle = '#1b2025';
+  c.fillRect(0, 0, w, h);
   for (let i = 0; i < E.length; i++) {
     c.fillStyle = epochenfarbe(E[i]!.id).flint;
     c.beginPath();

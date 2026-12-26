@@ -102,9 +102,10 @@
 .stuecke {
   display: grid;
 }
+/* Mit großer Schrift auf schmalem Schirm gibt das Bild nach, nicht das Wort */
 .stuecke button {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  grid-template-columns: min(5.5rem, 24vw) minmax(0, 1fr);
   align-items: center;
   gap: var(--a4);
   width: 100%;
@@ -321,7 +322,7 @@
   background: var(--fg);
 }
 
-/* Hochkant: Szene und Zeitachse bleiben oben stehen, der Text läuft darunter durch */
+/* Hochkant: Die Szene rollt mit dem Text davon, die Zeitachse bleibt unter dem Kopf stehen */
 @media (max-width: 34.99rem),
   (max-width: 47.99rem) and (min-height: 30.01rem),
   (max-width: 63.99rem) and (orientation: portrait) {
@@ -333,14 +334,11 @@
     overflow: visible;
   }
   .buehne {
-    position: sticky;
-    top: var(--kopf-h);
-    height: 42dvh;
-    z-index: 2;
+    height: 42svh;
   }
   .zeit {
     position: sticky;
-    top: calc(var(--kopf-h) + 42dvh);
+    top: var(--kopf-h);
     order: 1;
   }
   .tafel {
@@ -415,10 +413,13 @@
 @media (max-width: 34.99rem),
   (max-width: 47.99rem) and (min-height: 30.01rem),
   (max-height: 30rem) and (min-width: 35rem) {
+  /* Jeder Verweis bekommt so viel Platz, wie sein Titel braucht; der Rest wird geteilt */
   .blaettern {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
   }
   .blaettern a {
+    flex: 1 1 auto;
+    min-width: 6.5rem;
     display: flex;
     align-items: center;
     justify-content: start;
@@ -453,5 +454,27 @@
     white-space: nowrap;
     padding-inline: var(--a2);
     font-size: var(--g-1);
+  }
+}
+
+@media print {
+  .reise {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .buehne > button,
+  .buehne > aside,
+  .blaetter,
+  .zeit {
+    display: none;
+  }
+  .tafel {
+    position: static;
+    width: auto;
+    overflow: visible;
+  }
+  .inhalt {
+    padding: 6mm 0 0;
   }
 }

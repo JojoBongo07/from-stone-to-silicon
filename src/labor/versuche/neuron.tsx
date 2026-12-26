@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent }
 import { useRuhe } from '../../app/umwelt.ts';
 import { epochenfarbe } from '../../content/data.ts';
 import { klang } from '../../core/klang.ts';
-import { zahl } from '../../core/time.ts';
+import { viele, zahl } from '../../core/time.ts';
 import { klemme } from '../../core/zahlen.ts';
 import { Knopf, Regler, Segmente } from '../../ui/index.tsx';
 import { Flaeche, TISCH, scheibe, schreib, strich, type Male, type Zeiger } from '../flaeche.tsx';
@@ -165,8 +165,8 @@ export default function Neuron() {
         }
         return setBefund({
           text: mitte
-            ? `Nach ${zahl(r)} Runden liegt jedes Beispiel richtig. Die ${mitte === 1 ? 'eine Linie' : `${WORT[mitte]} Linien`} der Zwischenneuronen hat das letzte Neuron zu einer Grenze verrechnet.${muster === 'ring' && mitte > 3 ? ' Es geht mit weniger.' : ''}`
-            : `Nach ${zahl(r)} Beispielen und ${zahl(k.rucke)} Korrekturen liegt alles richtig. Niemand hat dem Neuron gesagt, wo die Linie hingehört.`,
+            ? `Nach ${viele(r, 'einer Runde', 'Runden')} liegt jedes Beispiel richtig. Die ${mitte === 1 ? 'eine Linie' : `${WORT[mitte]} Linien`} der Zwischenneuronen hat das letzte Neuron zu einer Grenze verrechnet.${muster === 'ring' && mitte > 3 ? ' Es geht mit weniger.' : ''}`
+            : `Nach ${viele(r, 'einem Beispiel', 'Beispielen')} und ${viele(k.rucke, 'einer Korrektur', 'Korrekturen')} liegt alles richtig. Niemand hat dem Neuron gesagt, wo die Linie hingehört.`,
           art: 'gut',
         });
       }
@@ -324,7 +324,7 @@ export default function Neuron() {
     <>
       <Tisch>
         <Flaeche
-          label={`Feld mit ${punkte.length} Beispielen und die Grenze des Netzes, ${falsch} liegen falsch. Daneben der Aufbau: zwei Eingaben, ${mitte} Zwischenneuronen, eine Antwort. Pfeiltasten bewegen das Kreuz, die Eingabetaste setzt ein Beispiel.`}
+          label={`Feld mit ${punkte.length} Beispielen und die Grenze des Netzes, ${falsch === 1 ? 'eines liegt' : `${falsch} liegen`} falsch. Daneben der Aufbau: zwei Eingaben, ${mitte} Zwischenneuronen, eine Antwort. Pfeiltasten bewegen das Kreuz, die Eingabetaste setzt ein Beispiel.`}
           male={male}
           laeuft={laeuft}
           onZeiger={tippe}

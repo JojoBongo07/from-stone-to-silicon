@@ -89,7 +89,9 @@ export function Mosaik({ hochkant }: { hochkant: boolean }) {
       {!hochkant && (
         <ol aria-hidden="true">
           {epochen().map((e) => (
-            <li key={e.id}>{e.kuerzel}</li>
+            <li key={e.id}>
+              <span>{e.kuerzel}</span>
+            </li>
           ))}
         </ol>
       )}

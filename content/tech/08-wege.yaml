@@ -154,10 +154,10 @@
   stationen:
     - { jahr: 370, art: erfindung, ort: "Caesarea, Kappadokien", region: westasien, lat: 38.72, lon: 35.49, text: "Bischof Basilius gründet ein Haus für Kranke und Arme." }
     - { jahr: 805, art: weiterentwicklung, ort: "Bagdad, Irak", region: westasien, lat: 33.34, lon: 44.4, text: "Unter Harun ar-Raschid entsteht das erste bezeugte Krankenhaus der Stadt." }
-    - { jahr: 1284, art: skalierung, ort: "Kairo, Ägypten", region: nordafrika, lat: 30.05, lon: 31.26, text: "Der Bimaristan des Qalawun nimmt Tausende auf." }
+    - { jahr: 1284, art: skalierung, ort: "Kairo, Ägypten", region: nordafrika, lat: 30.05, lon: 31.26, text: "Der Bimaristan des Qalawun steht laut Stiftungsurkunde allen offen, Frauen und Männern, Armen und Reichen." }
   links:
-    - { von: chirurgie, typ: historisch, text: "Ägyptische und indische Heilkunst wurde übersetzt und weitergeführt." }
-    - { von: papier, typ: technisch, text: "Lehrbücher und Krankenakten brauchen billiges Schreibmaterial." }
+    - { von: chirurgie, typ: historisch, text: "Griechische und indische Schriften zur Heilkunst wurden übersetzt und weitergeführt." }
+    - { von: papier, typ: plausibel, text: "Bagdad stellte seit etwa 795 Papier her. Das half wohl auch Lehrbüchern und Krankenakten." }
     - { von: stadt, typ: historisch, text: "Große Städte brachten viele Kranke zusammen." }
   quellen: [ragab-2015, pormann-2007]
 
@@ -197,7 +197,7 @@
   links:
     - { von: zahl-null, typ: historisch, text: "Al-Chwarizmi erklärte die indischen Ziffern samt Null." }
     - { von: sexagesimal, typ: plausibel, text: "Babylonische Schreiber lösten schon quadratische Aufgaben nach Rezept." }
-    - { von: papier, typ: technisch, text: "Bagdads Gelehrte arbeiteten auf Papier." }
+    - { von: papier, typ: historisch, text: "Bagdads Gelehrte schrieben auf Papier." }
   quellen: [rashed-1994, mactutor-al-khwarizmi]
 
 - id: destillation
@@ -379,7 +379,7 @@
     Schreiber verliehen geprüfte Vorlagen heftweise zum Abschreiben.
   wirkung: >-
     Aristoteles, Euklid und Ibn Sina kamen über Übersetzungen aus dem Arabischen in die Hörsäle. Aus Universitäten gingen
-    Ärzte, Juristen und später fast alle Naturforscher hervor.
+    Ärzte, Juristen und später die meisten Naturforscher hervor.
   besonders: >-
     Nalanda in Indien lehrte ab dem 5. Jahrhundert Tausende, auch Pilger aus China wie Xuanzang. Es bestand rund
     achthundert Jahre, länger als die meisten heutigen Universitäten.
@@ -671,7 +671,7 @@
     rechnen mit etwa der Hälfte.
   stationen:
     - { jahr: 1100, art: weiterentwicklung, ort: "Quanzhou, China", region: ostasien, lat: 24.87, lon: 118.68, text: "Hafen für Fahrten bis Arabien, Schiffe mit Kompass und Schotten." }
-    - { jahr: 1405, art: skalierung, ort: "Nanjing, China", region: ostasien, lat: 32.06, lon: 118.77, text: "Zheng Hes erste Flotte mit über 27000 Menschen." }
+    - { jahr: 1405, art: skalierung, ort: "Nanjing, China", region: ostasien, lat: 32.06, lon: 118.77, text: "Zheng Hes erste Flotte mit über 27 000 Menschen." }
     - { jahr: 1418, art: verbreitung, ort: "Malindi, Kenia", region: ostafrika, lat: -3.22, lon: 40.12, text: "Die fünfte Flotte erreicht Ostafrika. Auf der Rückreise sind Löwen, Zebras und Giraffen an Bord." }
   links:
     - { von: segel, typ: technisch, text: "Das Segel bekommt Latten und dreht sich um den Mast." }
@@ -741,7 +741,7 @@
     Wurzeln halten das Ufer. Setzlinge zog man auf eigenen Flößen vor.
   wirkung: >-
     Mehrere Ernten im Jahr waren möglich. Boote brachten Mais, Bohnen, Chili und Blumen nach Tenochtitlan, eine Stadt mit wohl
-    rund 200000 Menschen. Sie wuchs selbst auf solchem Boden.
+    rund 200 000 Menschen. Sie wuchs selbst auf solchem Boden.
   besonders: >-
     Schwimmende Gärten waren es nie, die Beete stehen fest auf dem Grund. In Xochimilco am Rand von Mexiko-Stadt werden
     einige bis heute bestellt.
@@ -749,11 +749,11 @@
     - { jahr: 1150, art: erfindung, ort: "Xaltocan, Mexiko", region: mesoamerika, lat: 19.71, lon: -99.05, text: "Hochbeete im nördlichen See, lange vor den Azteken." }
     - { jahr: 1430, art: skalierung, ort: "Xochimilco und Chalco, Mexiko", region: mesoamerika, lat: 19.26, lon: -99.1, text: "Planmäßige Anlage auf Tausenden Hektar." }
   links:
-    - { von: mais, typ: technisch, text: "Hauptfrucht der Beete." }
+    - { von: mais, typ: historisch, text: "Hauptfrucht der Beete." }
     - { von: kuk, typ: parallel, text: "In Neuguinea legte man Jahrtausende früher Beete im Sumpf an." }
     - { von: bewaesserung, typ: parallel, text: "Hier kommt nicht das Wasser zum Feld, das Feld kommt ins Wasser." }
     - { von: terrassenfeld, typ: parallel, text: "Zwei Wege, sich Ackerland zu bauen, wo keines ist: am Hang und im See." }
-    - { von: aalteich, typ: parallel, text: "Auch in Australien ernährte eine gebaute Wasserlandschaft ein ganzes Volk." }
+    - { von: aalteich, typ: parallel, text: "Auch in Australien lebten Menschen von einer gebauten Wasserlandschaft." }
   quellen: [frederick-2007, morehart-2014, unesco-xochimilco]
 
 - id: spinnrad
@@ -904,7 +904,7 @@
     gestampfter Erde waren so dick, dass große Kanonen dort wenig nützten.
   stationen:
     - { jahr: 1132, art: erfindung, ort: "De’an, China", region: ostasien, lat: 31.26, lon: 113.69, text: "Feuerlanzen verteidigen eine belagerte Stadt." }
-    - { jahr: 1288, art: weiterentwicklung, ort: "Heilongjiang, China", region: ostasien, lat: 45.5, lon: 126.9, text: "Handrohr aus Bronze, das älteste erhaltene." }
+    - { jahr: 1288, art: weiterentwicklung, ort: "Heilongjiang, China", region: ostasien, lat: 45.5, lon: 126.9, text: "Handrohr aus Bronze, eines der ältesten erhaltenen." }
     - { jahr: 1326, art: verbreitung, ort: "Florenz und England", region: europa, lat: 43.77, lon: 11.26, text: "Erste Urkunde und erstes Bild einer Kanone in Europa." }
     - { jahr: 1453, art: skalierung, ort: "Konstantinopel", region: westasien, lat: 41.02, lon: 28.93, text: "Osmanische Riesengeschütze brechen die Stadtmauer." }
   links:
@@ -1012,7 +1012,7 @@
   auch: [Zawar, Rajasthan, Messing, Retorte, Destillation, Fengdu, William Champion, Galmei]
   kurz: Im Ofen wird es zu Dampf, und der verbrennt an der Luft. In Zawar lernte man, ihn nach unten in eine kühle Kammer zu leiten.
   personen:
-    - { name: William Champion, leben: "1710–1789", rolle: "ließ sich 1738 in Bristol die Destillation von Zink patentieren" }
+    - { name: William Champion, leben: "um 1710–1789", rolle: "ließ sich 1738 in Bristol die Destillation von Zink patentieren" }
   materialien: [Zinkerz, Holzkohle, Ton, Schilfrohr]
   problem: >-
     Zinkerz gibt sein Metall erst bei rund 1000 Grad her. Zink siedet aber schon bei 907. Im Ofen entsteht also Dampf, und der

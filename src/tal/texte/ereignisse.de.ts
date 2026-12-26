@@ -29,7 +29,7 @@ export const EREIGNIS_TEXT: Record<string, EreignisText> = {
   zuflucht: {
     titel: 'Zu wenige am Feuer',
     text: (f) =>
-      `Nur noch ${f.n} Menschen. Für Jagd, Kinder und Alte reicht das kaum. Flussaufwärts lagert eine andere kleine Gruppe, der es genauso geht.`,
+      `Nur noch ${f.n} Menschen. Für Jagd, Kinder und Alte reicht das kaum. Einen Tagesmarsch entfernt lagert eine andere kleine Gruppe, der es genauso geht.`,
     wahl: {
       anschliessen: {
         n: 'Zusammenlegen',
@@ -45,7 +45,7 @@ export const EREIGNIS_TEXT: Record<string, EreignisText> = {
   duerre: {
     titel: 'Der Regen bleibt aus',
     text: () =>
-      'Seit zwei Sommern ist der Himmel leer. Die Früchte bleiben klein, die Halme kurz, die Tiere ziehen fort.',
+      'Seit zwei Jahren ist der Himmel leer. Die Früchte bleiben klein, die Halme kurz, die Tiere ziehen fort.',
     wahl: {
       speicher: { n: 'Vorräte öffnen', t: 'Wer in guten Jahren zurückgelegt hat, übersteht die schlechten.' },
       saatgut: {
@@ -193,7 +193,7 @@ export const EREIGNIS_TEXT: Record<string, EreignisText> = {
     titel: 'Die Letzte, die es kann',
     text: (f) => `${f.a}: Nur eine alte Frau beherrscht es noch. Sie fragt, ob es jemand lernen möchte.`,
     wahl: {
-      lehrling: { n: 'Ihr Lehrlinge schicken', t: 'Drei Junge sehen ihr einen Winter lang auf die Finger.' },
+      lehrling: { n: 'Ihr Lehrlinge schicken', t: 'Drei Junge sehen ihr ein Jahr lang auf die Finger.' },
       aufschreiben: {
         n: 'Aufschreiben lassen',
         t: 'Die Schrift bewahrt die Worte. Die Handgriffe muss sich später jemand neu erarbeiten.',
@@ -267,7 +267,7 @@ export const EREIGNIS_TEXT: Record<string, EreignisText> = {
         n: 'In Stein und Ziegel neu bauen',
         t: 'Es dauert länger. Dafür springt das Feuer nicht mehr von Dach zu Dach.',
       },
-      holz: { n: 'Rasch in Holz aufbauen', t: 'Vor dem Winter haben alle wieder ein Dach.' },
+      holz: { n: 'Rasch in Holz aufbauen', t: 'Nach wenigen Wochen haben alle wieder ein Dach.' },
     },
     echo: {
       text: 'Nach dem Großen Brand von 1666 schrieb ein Gesetz in London für Außenwände Ziegel oder Stein vor.',
@@ -298,9 +298,9 @@ export const EREIGNIS_TEXT: Record<string, EreignisText> = {
   handelsbruch: {
     titel: 'Die Träger bleiben aus',
     text: (f) =>
-      `Bei ${f.den || 'den Nachbarn'} herrschen Hunger und Unruhe. Die Waren, die sonst mit dem ersten Schnee kamen, kommen nicht.`,
+      `Bei ${f.den || 'den Nachbarn'} herrschen Hunger und Unruhe. Die Waren, die sonst zu dieser Zeit im Jahr kamen, bleiben aus.`,
     wahl: {
-      helfen: { n: 'Korn hinüberschicken', t: 'Es fehlt euch im Winter. Sie werden es nicht vergessen.' },
+      helfen: { n: 'Korn hinüberschicken', t: 'Es wird euch fehlen. Sie werden es nicht vergessen.' },
       ersatz: {
         n: 'Selbst Ersatz suchen',
         t: 'Wer nicht mehr tauschen kann, probiert aus, was der eigene Boden hergibt.',
@@ -314,9 +314,9 @@ export const EREIGNIS_TEXT: Record<string, EreignisText> = {
     },
   },
   vulkan: {
-    titel: 'Ein Jahr ohne Sommer',
-    text: () =>
-      'Die Sonne steht wie hinter Milchglas. Es friert zur Zeit der Blüte. Weit weg muss ein Berg zerborsten sein.',
+    titel: 'Fahle Sonne',
+    text: (f) =>
+      `Die Sonne steht wie hinter Milchglas. ${f.welt === 'savanne' ? 'Der Regen kommt spät und bleibt schwach.' : 'Es friert zur Zeit der Blüte.'} Weit weg muss ein Berg zerborsten sein.`,
     wahl: {
       teilen: {
         n: 'Vorräte mit Nachbarn teilen',
@@ -477,7 +477,7 @@ export const EREIGNIS_TEXT: Record<string, EreignisText> = {
   },
   rauch: {
     titel: 'Schwarzer Himmel',
-    text: () => 'Wäsche wird im Freien grau, und im Winter husten ganze Straßen.',
+    text: () => 'Wäsche wird im Freien grau, und an windstillen Tagen husten ganze Straßen.',
     wahl: {
       umbauen: {
         n: 'Anlagen umbauen',
@@ -539,7 +539,10 @@ export const EREIGNIS_TEXT: Record<string, EreignisText> = {
     text: (f) =>
       `${gross(f.die || 'die Nachbarn')} möchten Klingen und Pulver kaufen, sehr viel davon. Wofür, sagen sie nicht.`,
     wahl: {
-      liefern: { n: 'Liefern', t: 'Die Werkstätten haben zu tun. Bald darauf brennt es hinter dem Pass.' },
+      liefern: {
+        n: 'Liefern',
+        t: 'Die Werkstätten haben zu tun. Bald darauf steigt in der Ferne Rauch auf.',
+      },
       verweigern: { n: 'Ablehnen', t: 'Sie sind verstimmt und kaufen anderswo.' },
       vermitteln: {
         n: 'Zwischen den Nachbarn vermitteln',

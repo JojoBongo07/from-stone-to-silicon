@@ -4,7 +4,7 @@ Was die Anwendung nicht kann, vereinfacht oder offenlässt. Stand: Fassung 1.0.
 
 ## Inhalte
 
-- **Auswahl.** 284 Einträge sind ein kleiner Ausschnitt. Europa und Nordamerika haben nach 1700 ein deutliches
+- **Auswahl.** 292 Einträge sind ein kleiner Ausschnitt. Europa und Nordamerika haben nach 1700 ein deutliches
   Übergewicht, zum Teil aus sachlichen Gründen, zum Teil, weil die Fachliteratur dort dichter und leichter zugänglich
   ist. Westafrika, Zentralasien, Südostasien und Ozeanien sind unterrepräsentiert.
 - **Quellen.** Titel, Jahr und Namen aller Quellen sind maschinell mit öffentlichen Verzeichnissen abgeglichen. Das
@@ -39,9 +39,9 @@ Was die Anwendung nicht kann, vereinfacht oder offenlässt. Stand: Fassung 1.0.
 
 ## Technik
 
-- **Browser.** Geprüft wurde ausschließlich mit Chromium 159 (Playwright), auf Rechnergröße und mit nachgebildetem
-  Telefon. Für Firefox ab 121 und Safari ab 16.4 ist der Code auf fehlende Funktionen und bekannte Eigenheiten
-  durchgesehen; dort und auf echten Geräten steht ein Test aus.
+- **Browser.** Die automatischen Tests laufen mit Chromium 159, auf Rechnergröße und mit nachgebildetem Telefon. Dazu
+  kamen Rundgänge mit Firefox 162 und WebKitGTK 2.52 unter Linux, WebKitGTK steht dabei für die Verwandtschaft von
+  Safari. Safari selbst, echte Telefone und Tablets sowie Windows stehen aus.
 - **Grafikkarte.** Alle Messungen liefen ohne Grafikkarte über Software-Rendering. Dort friert die Seite beim ersten
   Bild einer 3D-Szene rund eine Sekunde ein. Wie flüssig sie auf bestimmten Geräten läuft, ist nicht gemessen; die
   Auflösung passt sich der Bildzeit an.
@@ -51,7 +51,9 @@ Was die Anwendung nicht kann, vereinfacht oder offenlässt. Stand: Fassung 1.0.
 - **Vorleseprogramme.** Struktur, Beschriftungen und Tastaturwege sind automatisch und von Hand im Code geprüft, ein
   Test mit einem echten Vorleseprogramm fehlt.
 - **Sprache.** Nur Deutsch. Der Aufbau für weitere Sprachen ist da, Übersetzungen nicht.
-- **Drucken** wurde nicht gestaltet.
+- **Kontrastmodus.** Geprüft in Chromiums Nachbildung, nicht auf einem echten Windows-Rechner.
+- **Drucken.** Alle Ansichten lassen sich drucken, am besten Artikel, Schauplätze und Experimente. Der Baum kommt mit
+  dem Ausschnitt aufs Papier, der gerade zu sehen ist; die volle Quellenliste füllt rund 30 Seiten.
 
 ## Rechtliches
 

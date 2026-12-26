@@ -10,7 +10,7 @@
     - { merkmal: Menschen an der Herstellung, a: einer, b: viele Tausend in Dutzenden Ländern, wertA: 1, wertB: 10000, skala: log }
     - { merkmal: Zeit der Herstellung, a: eine halbe Stunde, b: allein der Prozessor rund drei Monate, wertA: 0.5, wertB: 2200, skala: log }
     - { merkmal: Bauform in Gebrauch, a: über eine Million Jahre, b: seit 2007, wertA: 1400000, wertB: 19, skala: log }
-    - { merkmal: Wer kann es allein herstellen?, a: fast jeder Erwachsene der Gruppe, b: niemand auf der Welt }
+    - { merkmal: Wer kann es allein herstellen?, a: wohl fast jeder Erwachsene der Gruppe, b: niemand auf der Welt }
   fazit: >-
     Das Smartphone kann unvergleichlich mehr. Doch der Faustkeil hatte eine Eigenschaft, die wir verloren haben: Wer ihn
     benutzte, verstand ihn ganz.

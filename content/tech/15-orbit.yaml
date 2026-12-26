@@ -15,15 +15,16 @@
   problem: >-
     Jede Rakete war bisher zurückgefallen. Um oben zu bleiben, braucht man keine größere Höhe, man braucht mehr Tempo.
   funktion: >-
-    Wirft man einen Stein waagerecht, fällt er im Bogen. Wirft man ihn mit fast acht Kilometern pro Sekunde, krümmt sich die Erde genauso
-    schnell unter ihm weg, wie er fällt. Er umrundet sie in anderthalb Stunden. In 36000 Kilometern Höhe dauert ein Umlauf einen Tag, dann
-    steht der Satellit scheinbar still.
+    Wirft man einen Stein waagerecht, fällt er im Bogen. Wirft man ihn mit fast acht Kilometern pro Sekunde, krümmt sich
+    die Erde genauso schnell unter ihm weg, wie er fällt. Er umrundet sie in anderthalb Stunden. In 36 000 Kilometern
+    Höhe dauert ein Umlauf einen Tag, dann steht der Satellit scheinbar still.
   herstellung: >-
-    Der geplante Forschungssatellit wurde nicht fertig. Koroljow ließ rasch eine einfache Kugel bauen: 58 Zentimeter, vier Antennen, zwei
-    Sender, Batterien für drei Wochen. Er ließ sie polieren, damit man sie sieht.
+    Der geplante Forschungssatellit wurde nicht fertig. Koroljow ließ rasch eine einfache Kugel bauen: 58 Zentimeter,
+    vier Antennen, zwei Sender, Batterien für drei Wochen. Er ließ sie polieren, damit man sie sieht.
   wirkung: >-
-    Der Schock im Westen führte zur Gründung der NASA und zu viel Geld für Schulen und Forschung. Heute beobachten Satelliten Wetter,
-    Ernten und Eis, verbinden Schiffe und Dörfer und spähen Truppen aus. Über zehntausend sind in Betrieb, dazu kommen Unmengen Schrott.
+    Der Schock im Westen führte zur Gründung der NASA und zu viel Geld für Schulen und Forschung. Heute beobachten
+    Satelliten Wetter, Ernten und Eis, verbinden Schiffe und Dörfer und spähen Truppen aus. Über zehntausend sind in
+    Betrieb, dazu kommen Unmengen Schrott.
   besonders: >-
     Was die Leute mit bloßem Auge sahen, war meist die ausgebrannte Raketenstufe. Die Kugel selbst war zu klein.
   stationen:
@@ -54,18 +55,19 @@
     - { name: Syukuro Manabe, leben: "geb. 1931", rolle: "entwickelte das erste überzeugende Klimamodell" }
   materialien: [Infrarotmessgerät, Luftproben, Rechner]
   problem: >-
-    Seit der Dampfmaschine geht Kohlenstoff in die Luft, der Jahrmillionen im Boden lag. Die meisten Forscher glaubten, das Meer schlucke
-    alles. Gemessen hatte es niemand genau.
+    Seit der Dampfmaschine geht Kohlenstoff in die Luft, der Jahrmillionen im Boden lag. Die meisten Forscher glaubten,
+    das Meer schlucke alles. Gemessen hatte es niemand genau.
   funktion: >-
-    Sonnenlicht dringt durch die Luft und erwärmt den Boden. Er strahlt Wärme zurück, und die fangen Kohlendioxid, Wasserdampf und Methan
-    teilweise ab. Mehr davon heißt: weniger Wärme entkommt, bis es unten warm genug ist, um das auszugleichen. Klimamodelle berechnen das
-    für Säulen aus Luft, die einander beeinflussen.
+    Sonnenlicht dringt durch die Luft und erwärmt den Boden. Er strahlt Wärme zurück, und die fangen Kohlendioxid,
+    Wasserdampf und Methan teilweise ab. Mehr davon heißt: weniger Wärme entkommt, bis es unten warm genug ist, um das
+    auszugleichen. Klimamodelle berechnen das für Säulen aus Luft, die einander beeinflussen.
   herstellung: >-
-    Keeling verglich die Luft im Stundentakt mit einem Gas bekannter Zusammensetzung. Der Mauna Loa liegt weit weg von Städten und Wäldern.
-    Für ältere Zeiten bohrt man Luftbläschen aus dem Eis der Antarktis.
+    Keeling verglich die Luft im Stundentakt mit einem Gas bekannter Zusammensetzung. Der Mauna Loa liegt weit weg von
+    Städten und Wäldern. Für ältere Zeiten bohrt man Luftbläschen aus dem Eis der Antarktis.
   wirkung: >-
-    1958 waren es 315 Teilchen Kohlendioxid auf eine Million, heute sind es über 425. Die Erde ist rund 1,3 Grad wärmer als vor der
-    Industrialisierung. Seit dem Vertrag von Paris 2015 wollen fast alle Staaten gegensteuern. Bisher reicht es nicht.
+    1958 waren es 315 Teilchen Kohlendioxid auf eine Million, heute sind es über 425. Die Erde ist rund 1,3 Grad wärmer
+    als vor der Industrialisierung. Seit dem Vertrag von Paris 2015 wollen fast alle Staaten gegensteuern. Bisher reicht
+    es nicht.
   besonders: >-
     In der Kurve sieht man die Nordhalbkugel atmen: Jeden Sommer binden Blätter Kohlenstoff, jeden Winter geben sie ihn frei.
   stationen:
@@ -96,20 +98,20 @@
     - { name: Katherine Johnson, leben: "1918–2020", rolle: "berechnete Flugbahnen für die NASA" }
   materialien: [Aluminium, Kunstharz mit Asbest, Fallschirmseide]
   problem: >-
-    Oben fehlen Luft und Druck, es ist zugleich glühend heiß und eiskalt. Und niemand wusste, ob ein Mensch in der Schwerelosigkeit bei
-    Verstand bleibt.
+    Oben fehlen Luft und Druck, es ist zugleich glühend heiß und eiskalt. Und niemand wusste, ob ein Mensch in der
+    Schwerelosigkeit bei Verstand bleibt.
   funktion: >-
-    Die Kapsel ist ein Stück Erde zum Mitnehmen: Luft, Druck, Wärme. Beim Rückflug wird sie nicht durch Reibung heiß, sie presst die Luft
-    vor sich zusammen, bis diese glüht. Der Hitzeschild verkohlt und trägt die Hitze mit sich fort.
+    Die Kapsel ist ein Stück Erde zum Mitnehmen: Luft, Druck, Wärme. Beim Rückflug wird sie nicht durch Reibung heiß,
+    sie presst die Luft vor sich zusammen, bis diese glüht. Der Hitzeschild verkohlt und trägt die Hitze mit sich fort.
   herstellung: >-
-    Die Wostok war eine Kugel, weil eine Kugel nicht gesteuert werden muss. Der schwere Boden dreht sie von allein richtig. Vor Gagarin
-    flogen Hunde, Laika überlebte ihren Flug nicht.
+    Die Wostok war eine Kugel, weil eine Kugel nicht gesteuert werden muss. Der schwere Boden dreht sie von allein
+    richtig. Vor Gagarin flogen Hunde, Laika überlebte ihren Flug nicht.
   wirkung: >-
-    Mehr als sechshundert Menschen waren bisher im All. Bilder der Erde von außen veränderten, wie viele sie sehen. Der Wettlauf der
-    Supermächte wurde teilweise am Himmel ausgetragen statt auf dem Schlachtfeld.
+    Mehr als sechshundert Menschen waren bisher im All. Bilder der Erde von außen veränderten, wie viele sie sehen. Der
+    Wettlauf der Supermächte wurde teilweise am Himmel ausgetragen statt auf dem Schlachtfeld.
   besonders: >-
-    Die Steuerung war gesperrt, der Zahlencode lag in einem versiegelten Umschlag. Mehrere Leute hatten ihn Gagarin vorher heimlich
-    verraten. Er landete am eigenen Fallschirm neben einer Bäuerin und ihrer Enkelin.
+    Die Steuerung war gesperrt, der Zahlencode lag in einem versiegelten Umschlag. Mehrere Leute hatten ihn Gagarin
+    vorher heimlich verraten. Er landete am eigenen Fallschirm neben einer Bäuerin und ihrer Enkelin.
   stationen:
     - { jahr: 1961, art: erfindung, ort: "Baikonur, Kasachstan", region: zentralasien, lat: 45.92, lon: 63.34, text: "Gagarin startet am 12. April." }
     - { jahr: 2003, art: verbreitung, ort: "Jiuquan, China", region: ostasien, lat: 40.96, lon: 100.3, text: "Yang Liwei, der erste Chinese im All." }
@@ -139,30 +141,31 @@
   problem: >-
     Eine Rakete, die auf dem Mond landet und von dort zurückfliegt, wäre unvorstellbar groß geworden.
   funktion: >-
-    Man lässt fast alles unterwegs zurück. Von knapp 3000 Tonnen beim Start kehrten nicht einmal sechs zurück. Ein leichtes Landegerät
-    trennt sich vom Mutterschiff, sein Unterteil bleibt auf dem Mond, und beide treffen sich im Umlauf wieder. Jede Tonne, die man nicht
-    abbremst, spart viele Tonnen Treibstoff.
+    Man lässt fast alles unterwegs zurück. Von knapp 3000 Tonnen beim Start kehrten nicht einmal sechs zurück. Ein
+    leichtes Landegerät trennt sich vom Mutterschiff, sein Unterteil bleibt auf dem Mond, und beide treffen sich im
+    Umlauf wieder. Jede Tonne, die man nicht abbremst, spart viele Tonnen Treibstoff.
   herstellung: >-
-    Das Programm für den Rechner wurde buchstäblich gewebt: Arbeiterinnen fädelten Drähte durch oder neben winzige Ringe, für jede 1 und
-    jede 0.
+    Das Programm für den Rechner wurde buchstäblich gewebt: Arbeiterinnen fädelten Drähte durch oder neben winzige
+    Ringe, für jede 1 und jede 0.
   wirkung: >-
-    Zwölf Menschen standen bis 1972 auf dem Mond und brachten 382 Kilogramm Gestein mit. Daraus erfuhr man, dass er vermutlich aus
-    Trümmern der jungen Erde entstand. Das Programm verschlang zeitweise vier Prozent des US-Haushalts und machte den Mikrochip zur
-    Serienware.
+    Zwölf Menschen standen bis 1972 auf dem Mond und brachten 382 Kilogramm Gestein mit. Daraus erfuhr man, dass er
+    vermutlich aus Trümmern der jungen Erde entstand. Das Programm verschlang zeitweise vier Prozent des US-Haushalts
+    und machte den Mikrochip zur Serienware.
   besonders: >-
-    Kurz vor der Landung meldete der Rechner Überlastung. Die Bordsoftware warf Unwichtiges ab und rechnete das Wesentliche weiter.
-    Armstrong landete mit Treibstoff für wenige Dutzend Sekunden.
+    Kurz vor der Landung meldete der Rechner Überlastung. Die Bordsoftware warf Unwichtiges ab und rechnete das
+    Wesentliche weiter. Armstrong landete mit Treibstoff für wenige Dutzend Sekunden.
   stationen:
     - { jahr: 1969, art: skalierung, ort: "Cape Canaveral, USA", region: nordamerika, lat: 28.61, lon: -80.6, text: "Start am 16. Juli, vier Tage später die Landung." }
     - { jahr: 2019, art: verbreitung, ort: "Rückseite des Mondes", region: weltraum, text: "Die chinesische Sonde Chang’e 4 landet dort, wo noch niemand war." }
     - { jahr: 2023, art: verbreitung, ort: "Nahe dem Südpol des Mondes", region: weltraum, text: "Indiens Chandrayaan-3 setzt sanft auf." }
+    - { jahr: 2026, art: verbreitung, ort: "Umflug des Mondes", region: weltraum, text: "Artemis II trägt im April vier Menschen um den Mond, die ersten seit 1972. Sie landen nicht, waren aber weiter von der Erde entfernt als alle vor ihnen." }
   links:
     - { von: raumflug, typ: historisch, text: "Acht Jahre nach Gagarin." }
     - { von: fluessigrakete, typ: technisch, text: "Saturn V, 110 Meter hoch, mit flüssigem Wasserstoff in den oberen Stufen." }
     - { von: ic, typ: technisch, text: "Der Bordrechner war einer der ersten aus Mikrochips." }
     - { von: gravitation, typ: technisch, text: "Die Bahn hätte Newton nachrechnen können." }
     - { von: webstuhl, typ: plausibel, text: "Der Festspeicher wurde von geübten Weberinnen gefädelt." }
-  quellen: [chaikin-1994, mindell-2008, nasa-apollo11]
+  quellen: [chaikin-1994, mindell-2008, nasa-apollo11, nasa-artemis2]
   labor: rakete
 
 - id: ccd
@@ -184,23 +187,24 @@
   problem: >-
     Film musste entwickelt werden. Aus dem All konnte man ihn nur mit Kapseln zurückholen.
   funktion: >-
-    Licht schlägt in Silizium Elektronen frei, je heller, desto mehr. Jeder Bildpunkt sammelt sie. Beim CCD wandern die Ladungen Reihe für
-    Reihe zum Rand und werden dort gemessen. Beim neueren CMOS-Sensor hat jeder Punkt seinen eigenen Verstärker. Farbe sieht er nicht,
-    dafür sitzen rote, grüne und blaue Filter davor.
+    Licht schlägt in Silizium Elektronen frei, je heller, desto mehr. Jeder Bildpunkt sammelt sie. Beim CCD wandern die
+    Ladungen Reihe für Reihe zum Rand und werden dort gemessen. Beim neueren CMOS-Sensor hat jeder Punkt seinen eigenen
+    Verstärker. Farbe sieht er nicht, dafür sitzen rote, grüne und blaue Filter davor.
   herstellung: >-
-    Der Sensor entsteht wie ein Chip durch Belichten und Ätzen. Eine Linse über jedem Bildpunkt lenkt das Licht an den Leitungen vorbei.
+    Der Sensor entsteht wie ein Chip durch Belichten und Ätzen. Eine Linse über jedem Bildpunkt lenkt das Licht an den
+    Leitungen vorbei.
   wirkung: >-
-    Heute werden jährlich weit über eine Billion Fotos gemacht. Teleskope, Endoskope und Autos sehen damit. Kodak, wo die Digitalkamera
-    entstand, meldete 2012 Insolvenz an.
+    Heute werden jährlich weit über eine Billion Fotos gemacht. Teleskope, Endoskope und Autos sehen damit. Kodak, wo
+    die Digitalkamera entstand, meldete 2012 Insolvenz an.
   besonders: >-
-    Sassons erste Kamera wog knapp vier Kilogramm und brauchte 23 Sekunden für ein Bild mit 10000 Punkten.
+    Sassons erste Kamera wog knapp vier Kilogramm und brauchte 23 Sekunden für ein Bild mit 10 000 Punkten.
   stationen:
     - { jahr: 1969, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Boyle und Smith erfinden das CCD." }
     - { jahr: 1993, art: weiterentwicklung, ort: "Pasadena, USA", region: nordamerika, lat: 34.2, lon: -118.17, text: "Fossum entwickelt bei der NASA Sensoren mit wenig Strombedarf." }
   links:
     - { von: fotografie, typ: historisch, text: "Silizium löst das Silber ab." }
     - { von: mosfet, typ: technisch, text: "Jeder Bildpunkt ist mit einem solchen Bauteil gebaut." }
-    - { von: solarzelle, typ: technisch, text: "Derselbe Effekt, zum Messen statt zum Heizen genutzt." }
+    - { von: solarzelle, typ: technisch, text: "Derselbe Effekt, nur misst man den Strom, statt ihn zu nutzen." }
   quellen: [boyle-1970, fossum-1997, nobel-physik-2009]
   labor: smartphone
 
@@ -217,16 +221,18 @@
   personen: []
   materialien: [Aluminium, Kevlar, Solarzellen]
   problem: >-
-    Kapseln reichten für Tage. Was Monate ohne Schwerkraft mit Körper, Pflanzen und Stoffen machen, ließ sich darin nicht erforschen.
+    Kapseln reichten für Tage. Was Monate ohne Schwerkraft mit Körper, Pflanzen und Stoffen machen, ließ sich darin
+    nicht erforschen.
   funktion: >-
-    Oben herrscht fast so viel Schwerkraft wie unten. Schwerelos ist man, weil Station und Mensch gemeinsam fallen. Solarflügel liefern
-    Strom, Luft und Wasser werden zurückgewonnen, auch aus Schweiß und Urin. Weil noch Spuren von Luft bremsen, muss die Station regelmäßig
-    angehoben werden.
+    Oben herrscht fast so viel Schwerkraft wie unten. Schwerelos ist man, weil Station und Mensch gemeinsam fallen.
+    Solarflügel liefern Strom, Luft und Wasser werden zurückgewonnen, auch aus Schweiß und Urin. Weil noch Spuren von
+    Luft bremsen, muss die Station regelmäßig angehoben werden.
   herstellung: >-
-    Über vierzig Flüge trugen die Teile hinauf. Rund 420 Tonnen wurden bei 28000 Kilometern pro Stunde verschraubt, viele von Hand.
+    Über vierzig Flüge trugen die Teile hinauf. Rund 420 Tonnen wurden bei 28 000 Kilometern pro Stunde verschraubt,
+    viele von Hand.
   wirkung: >-
-    Fünfzehn Länder arbeiten auf der ISS zusammen, auch wenn sie sich am Boden streiten. Man lernte, wie Knochen und Muskeln schwinden und
-    was dagegen hilft. Seit 2021 betreibt China eine eigene Station.
+    Fünfzehn Länder arbeiten auf der ISS zusammen, auch wenn sie sich am Boden streiten. Man lernte, wie Knochen und
+    Muskeln schwinden und was dagegen hilft. Seit 2021 betreibt China eine eigene Station.
   besonders: >-
     Auf der ISS geht die Sonne sechzehnmal am Tag auf.
   stationen:
@@ -235,7 +241,7 @@
     - { jahr: 2021, art: verbreitung, ort: "Erdumlaufbahn", region: weltraum, text: "Chinas Station Tiangong." }
   links:
     - { von: raumflug, typ: historisch, text: "Aus dem Ausflug wird ein Aufenthalt." }
-    - { von: solarzelle, typ: technisch, text: "Strom gibt es dort oben nur von der Sonne." }
+    - { von: solarzelle, typ: technisch, text: "Alle Stationen bezogen ihren Strom bisher aus Solarzellen." }
   quellen: [harland-2005, nasa-iss]
 
 - id: raumsonde
@@ -250,25 +256,26 @@
   kurz: Voyager 1 ist weiter von uns entfernt als jedes andere Ding, das Menschen gebaut haben. Sie sendet noch.
   personen:
     - { name: Gary Flandro, leben: "geb. 1934", rolle: "entdeckte die seltene Stellung der Planeten" }
-    - { name: Michael Minovitch, leben: "1936–2022", rolle: "berechnete das Schwungholen an Planeten" }
+    - { name: Michael Minovitch, leben: "um 1936–2022", rolle: "berechnete das Schwungholen an Planeten" }
     - { name: Ed Stone, leben: "1936–2024", rolle: "leitete die Forschung fünfzig Jahre lang" }
     - { name: Carl Sagan, leben: "1934–1996", rolle: "stellte die goldene Schallplatte zusammen" }
   materialien: [Aluminium, Plutonium 238, Gold, Kupfer]
   problem: >-
     Bis Neptun bräuchte ein gewöhnlicher Flug dreißig Jahre. Keine Rakete war stark genug für einen kürzeren.
   funktion: >-
-    Eine Sonde fliegt dicht hinter einem Planeten vorbei. Seine Schwerkraft zieht sie mit, und sie verlässt ihn schneller, als sie kam. Der
-    Planet wird dabei unmessbar langsamer. Alle 176 Jahre stehen die vier äußeren Planeten so, dass man von einem zum nächsten geschleudert
-    werden kann. 1977 war so ein Jahr.
+    Eine Sonde fliegt dicht hinter einem Planeten vorbei. Seine Schwerkraft zieht sie mit, und sie verlässt ihn
+    schneller, als sie kam. Der Planet wird dabei unmessbar langsamer. Alle 176 Jahre stehen die vier äußeren Planeten
+    so, dass man von einem zum nächsten geschleudert werden kann. 1977 war so ein Jahr.
   herstellung: >-
-    Weit draußen reicht Sonnenlicht nicht. Der Zerfall von Plutonium liefert Wärme, Thermoelemente machen daraus Strom, jedes Jahr etwas
-    weniger. Der Rechner hat 70 Kilobyte Speicher.
+    Weit draußen reicht Sonnenlicht nicht. Der Zerfall von Plutonium liefert Wärme, Thermoelemente machen daraus Strom,
+    jedes Jahr etwas weniger. Der Rechner hat 70 Kilobyte Speicher.
   wirkung: >-
-    Voyager fand aktive Vulkane auf dem Mond Io, einen Ozean unter dem Eis von Europa und den Sturm auf Neptun. Seit 2012 fliegt die erste
-    Sonde zwischen den Sternen.
+    Voyager fand aktive Vulkane auf dem Mond Io und einen Sturm auf Neptun, so groß wie die Erde. Die glatte, rissige
+    Eiskruste des Monds Europa gab den ersten Hinweis auf einen Ozean darunter. Seit 2012 fliegt die erste Sonde
+    zwischen den Sternen. Seit November 2026 braucht ihr Funksignal rund einen Tag bis zur Erde.
   besonders: >-
-    An Bord ist eine vergoldete Schallplatte mit Grüßen in 55 Sprachen, Bach, Chuck Berry und einem Lied der Navajo. Auch Akkadisch ist dabei, das seit
-    zweitausend Jahren niemand mehr spricht.
+    An Bord ist eine vergoldete Schallplatte mit Grüßen in 55 Sprachen, Bach, Chuck Berry und einem Lied der Navajo.
+    Auch Akkadisch ist dabei, das seit zweitausend Jahren niemand mehr spricht.
   stationen:
     - { jahr: 1970, art: erfindung, ort: "Venus", region: weltraum, text: "Venera 7 funkt als erste Sonde von einem anderen Planeten." }
     - { jahr: 1977, art: weiterentwicklung, ort: "Cape Canaveral, USA", region: nordamerika, lat: 28.58, lon: -80.58, text: "Beide Voyager-Sonden starten." }
@@ -299,22 +306,23 @@
     - { name: Gladys West, leben: "1930–2026", rolle: "Mathematikerin, berechnete die genaue Form der Erde mit" }
   materialien: [Atomuhren, Solarzellen, Mikrochips]
   problem: >-
-    U-Boote, Flugzeuge und Soldaten mussten überall und bei jedem Wetter wissen, wo sie sind. Sterne sieht man nur in klaren Nächten.
+    U-Boote, Flugzeuge und Soldaten mussten überall und bei jedem Wetter wissen, wo sie sind. Sterne sieht man nur in
+    klaren Nächten.
   funktion: >-
-    Jeder Satellit funkt ständig Uhrzeit und Standort. Das Signal braucht etwa siebzig tausendstel Sekunden zu dir. Aus der Verspätung
-    folgt der Abstand, also eine Kugel um den Satelliten. Drei Kugeln schneiden sich in deinem Ort. Der vierte Satellit wird gebraucht,
-    weil deine eigene Uhr ungenau ist.
+    Jeder Satellit funkt ständig Uhrzeit und Standort. Das Signal braucht etwa siebzig tausendstel Sekunden zu dir. Aus
+    der Verspätung folgt der Abstand, also eine Kugel um den Satelliten. Drei Kugeln schneiden sich in deinem Ort. Der
+    vierte Satellit wird gebraucht, weil deine eigene Uhr ungenau ist.
   herstellung: >-
-    Eine milliardstel Sekunde Fehler sind dreißig Zentimeter. Deshalb fliegen Atomuhren mit. Man stellt sie absichtlich etwas langsamer
-    ein, weil sie oben durch die Relativität schneller gehen.
+    Eine milliardstel Sekunde Fehler sind dreißig Zentimeter. Deshalb fliegen Atomuhren mit. Man stellt sie absichtlich
+    etwas langsamer ein, weil sie oben durch die Relativität schneller gehen.
   wirkung: >-
-    Karten zeigen nun immer den eigenen Standpunkt. Traktoren fahren zentimetergenau, Banken und Mobilfunknetze stellen danach ihre Uhren.
-    Wie abhängig wir sind, merkt man, wenn das Signal gestört wird.
+    Karten zeigen nun immer den eigenen Standpunkt. Traktoren fahren zentimetergenau, Banken und Mobilfunknetze stellen
+    danach ihre Uhren. Wie abhängig wir sind, merkt man, wenn das Signal gestört wird.
   besonders: >-
     Dein Gerät sendet dabei nichts. Es hört nur zu, deshalb können beliebig viele mithören.
   debatte: >-
-    Das System gehört dem US-Militär, das die Genauigkeit bis 2000 absichtlich verschlechterte. Russland, Europa und China bauten auch
-    deshalb eigene.
+    Das System gehört dem US-Militär, das die Genauigkeit bis 2000 absichtlich verschlechterte. Russland, Europa und
+    China bauten auch deshalb eigene.
   stationen:
     - { jahr: 1978, art: erfindung, ort: "Erdumlaufbahn", region: weltraum, text: "Der erste GPS-Satellit." }
     - { jahr: 1995, art: skalierung, ort: "Colorado, USA", region: nordamerika, lat: 38.8, lon: -104.52, text: "24 Satelliten, das System ist voll einsatzbereit." }
@@ -344,19 +352,21 @@
     - { name: Nancy Grace Roman, leben: "1925–2018", rolle: "setzte Hubble bei der NASA durch" }
   materialien: [Glas, Beryllium, Gold, Kunststofffolie]
   problem: >-
-    Die Luft flimmert und verschluckt große Teile des Lichts. Selbst das größte Fernrohr auf einem Berg sieht nur verwaschene Punkte.
+    Die Luft flimmert und verschluckt große Teile des Lichts. Selbst das größte Fernrohr auf einem Berg sieht nur
+    verwaschene Punkte.
   funktion: >-
-    Ein gewölbter Spiegel sammelt Licht und wirft es auf Sensoren. Je größer er ist, desto schwächere Objekte sieht man. Weil sich das All
-    ausdehnt, wird altes Licht gedehnt, bis es Wärmestrahlung ist. Webb misst genau diese und muss deshalb selbst sehr kalt sein.
+    Ein gewölbter Spiegel sammelt Licht und wirft es auf Sensoren. Je größer er ist, desto schwächere Objekte sieht man.
+    Weil sich das All ausdehnt, wird altes Licht gedehnt, bis es Wärmestrahlung ist. Webb misst genau diese und muss
+    deshalb selbst sehr kalt sein.
   herstellung: >-
-    Hubbles Spiegel war um ein Fünfzigstel einer Haarbreite falsch geschliffen. 1993 setzten Astronauten im All eine Korrekturoptik ein.
-    Webbs Spiegel besteht aus 18 vergoldeten Sechsecken und musste sich nach dem Start entfalten.
+    Hubbles Spiegel war um ein Fünfzigstel einer Haarbreite falsch geschliffen. 1993 setzten Astronauten im All eine
+    Korrekturoptik ein. Webbs Spiegel besteht aus 18 vergoldeten Sechsecken und musste sich nach dem Start entfalten.
   wirkung: >-
-    Die Aufnahmen halfen, das Alter des Universums auf rund 13,8 Milliarden Jahre einzugrenzen, und zeigten, dass es sich immer schneller ausdehnt. Bilder ferner
-    Galaxien hängen in Kinderzimmern.
+    Die Aufnahmen halfen, das Alter des Universums auf rund 13,8 Milliarden Jahre einzugrenzen und zu erkennen, dass es
+    sich immer schneller ausdehnt. Bilder ferner Galaxien hängen in Kinderzimmern.
   besonders: >-
-    Für die berühmteste Aufnahme richtete man Hubble zehn Tage lang auf ein scheinbar leeres Stück Himmel, so klein wie ein Sandkorn am
-    ausgestreckten Arm. Darauf waren rund dreitausend Galaxien.
+    Für die berühmteste Aufnahme richtete man Hubble zehn Tage lang auf ein scheinbar leeres Stück Himmel, so klein wie
+    ein Sandkorn am ausgestreckten Arm. Darauf waren rund dreitausend Galaxien.
   stationen:
     - { jahr: 1990, art: weiterentwicklung, ort: "Erdumlaufbahn", region: weltraum, text: "Hubble wird ausgesetzt." }
     - { jahr: 2021, art: weiterentwicklung, ort: "Anderthalb Millionen Kilometer von der Erde", region: weltraum, text: "Webb startet zu seinem Platz im Schatten seines Schirms." }
@@ -380,19 +390,21 @@
   personen: []
   materialien: [Aluminium-Lithium, Titan, Kerosin, flüssiger Sauerstoff]
   problem: >-
-    Eine Rakete kostet so viel wie ein Verkehrsflugzeug und flog bisher einmal. Treibstoff macht weniger als ein Prozent der Kosten aus.
+    Eine Rakete kostet so viel wie ein Verkehrsflugzeug und flog bisher einmal. Treibstoff macht weniger als ein Prozent
+    der Kosten aus.
   funktion: >-
-    Die erste Stufe trennt sich in etwa siebzig Kilometern Höhe, dreht mit Gasdüsen um und zündet erneut. Gitterflossen steuern sie durch
-    die Luft. Kurz vor dem Boden brennt ein einzelnes Triebwerk genau so lange, dass Tempo und Höhe zugleich null werden. Schweben kann sie
-    nicht, dafür ist es zu stark.
+    Die erste Stufe trennt sich in etwa siebzig Kilometern Höhe, dreht mit Gasdüsen um und zündet erneut. Gitterflossen
+    steuern sie durch die Luft. Kurz vor dem Boden brennt ein einzelnes Triebwerk genau so lange, dass Tempo und Höhe
+    zugleich null werden. Schweben kann sie nicht, dafür ist es zu stark.
   herstellung: >-
-    Der Preis der Rückkehr ist Treibstoff, der für die Nutzlast fehlt. Viele Landungen misslangen, die Firma veröffentlichte einen Film mit
-    den schönsten Explosionen.
+    Der Preis der Rückkehr ist Treibstoff, der für die Nutzlast fehlt. Viele Landungen misslangen, die Firma
+    veröffentlichte einen Film mit den schönsten Explosionen.
   wirkung: >-
-    Einzelne Stufen flogen über dreißigmal. Starts wurden billiger, und die Zahl der Satelliten hat sich in wenigen Jahren vervielfacht.
-    Astronomen klagen über Lichtspuren auf ihren Aufnahmen.
+    Einzelne Stufen flogen über dreißigmal. Starts wurden billiger, und die Zahl der Satelliten hat sich in wenigen
+    Jahren vervielfacht. Astronomen klagen über Lichtspuren auf ihren Aufnahmen.
   besonders: >-
-    Das Space Shuttle kam schon 1981 zurück. Die Wartung zwischen zwei Flügen dauerte aber Monate und kostete mehr als manche neue Rakete.
+    Das Space Shuttle kam schon 1981 zurück. Die Wartung zwischen zwei Flügen dauerte aber Monate und kostete mehr als
+    manche neue Rakete.
   stationen:
     - { jahr: 1981, art: erfindung, ort: "Edwards, USA", region: nordamerika, lat: 34.9, lon: -117.88, text: "Das Shuttle Columbia landet wie ein Flugzeug." }
     - { jahr: 2015, art: weiterentwicklung, ort: "Cape Canaveral, USA", region: nordamerika, lat: 28.49, lon: -80.54, text: "Eine Falcon 9 landet nach einem Start in die Umlaufbahn." }

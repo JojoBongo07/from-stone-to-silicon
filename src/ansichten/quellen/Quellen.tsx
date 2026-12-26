@@ -1,7 +1,7 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useMemo } from 'react';
 import { ladeExtra, ladeQuellen, tech, useLaden } from '../../content/data.ts';
 import type { Beleg } from '../../content/types.ts';
-import { href, navigate, useRoute } from '../../core/router.ts';
+import { href, navigate, useRoute, useSuchwort } from '../../core/router.ts';
 import { labor } from '../../labor/verzeichnis.ts';
 import { Icon, Knopf, Laedt, Segmente, cx, uiStil } from '../../ui/index.tsx';
 import { txt } from './texte.ts';
@@ -35,7 +35,7 @@ export default function Quellen() {
     route = useRoute();
   const { daten, fehler, nochmal } = useLaden('quellen', ladeQuellen),
     extra = useLaden('extra', ladeExtra).daten;
-  const [q, setQ] = useState(route.params.q ?? '');
+  const [q, setQ] = useSuchwort(route.params.q ?? '');
   const art = ARTEN.find((a) => a === route.params.art) ?? null,
     jahr = route.params.folge === 'jahr';
   const frage = useDeferredValue(q);
@@ -56,9 +56,7 @@ export default function Quellen() {
       (f: string): { name: string; href: string } | null => {
         const [k, id] = f.split(':') as [string, string?];
         if (k === 'labor' && id)
-          return labor(id)
-            ? { name: t.versuch(labor(id)!.titel.replaceAll('\u00ad', '')), href: href('werkstatt', id) }
-            : null;
+          return labor(id) ? { name: t.versuch(labor(id)!.titel), href: href('werkstatt', id) } : null;
         if (k === 'vergleich' && id) {
           const v = extra?.vergleiche.find((x) => x.id === id);
           return v ? { name: t.vergleich(v.titel), href: href('archiv', v.a.tech) } : null;
@@ -118,7 +116,7 @@ export default function Quellen() {
         <h1>{t.titel}</h1>
         <p className="lese">{t.einleitung(daten.length, daten.filter((x) => x.geprueft).length)}</p>
       </header>
-      <div className={s.leiste}>
+      <div className={s.leiste} data-ohne-druck>
         <label className={s.suchfeld}>
           <span className="sr">{t.suche}</span>
           <Icon name="suche" size={18} />

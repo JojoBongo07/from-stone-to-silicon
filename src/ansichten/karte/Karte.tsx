@@ -19,7 +19,8 @@ import {
   vokabular,
 } from '../../content/data.ts';
 import type { CategoryId, KindId } from '../../content/vocab.ts';
-import { href, navigate, useRoute } from '../../core/router.ts';
+import { trennbar } from '../../content/trennung.ts';
+import { href, navigate, useRoute, zahlAus } from '../../core/router.ts';
 import { HEUTE, jahrText } from '../../core/time.ts';
 import { rundeJahr, zeitskala } from '../../core/zeitskala.ts';
 import { ruhe } from '../../app/umwelt.ts';
@@ -69,9 +70,10 @@ export default function Karte() {
   );
   const id = route.id && tech(route.id) ? route.id : null;
   const weg = useMemo(() => (id && stationen.length ? baueWeg(stationen, id) : null), [id, stationen]);
-  const [lage, setLage] = useState(() =>
-    route.params.j ? skala.lage(+route.params.j) : id ? 1 : skala.lage(1300),
-  );
+  const [lage, setLage] = useState(() => {
+    const jahr = zahlAus(route.params.j);
+    return jahr !== null ? skala.lage(jahr) : id ? 1 : skala.lage(1300);
+  });
   const [laeuft, setLaeuft] = useState(false);
   const [arten, setArten] = useState<ReadonlySet<string>>(() => new Set(ARTEN));
   const [kategorie, setKategorie] = useState<CategoryId | null>(null);
@@ -162,7 +164,7 @@ export default function Karte() {
 
   return (
     <div className={s.ansicht} data-weg={id || undefined}>
-      <div className={cx('flint', s.buehne)}>
+      <div className={cx('flint bildgrund', s.buehne)}>
         {regionen ? (
           <Regionen
             stationen={stationen}
@@ -580,7 +582,7 @@ function Wegtafel({
         <a href={href('karte')} className={s.zurueck}>
           <Icon name="zurueck" size={18} /> {t.alleOrte}
         </a>
-        <h1>{e.name}</h1>
+        <h1>{trennbar(e.name)}</h1>
         <p className="lese">{e.kurz}</p>
         <div className={s.knoepfe}>
           <KnopfVerweis href={href('archiv', id)} icon="archiv" klein>

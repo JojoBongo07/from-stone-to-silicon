@@ -102,6 +102,7 @@
 }
 .regler input {
   flex: 1;
+  min-width: 5rem;
 }
 .meldung {
   padding: var(--a4);
@@ -120,6 +121,14 @@
   }
   /* Bei fünf Knöpfen reicht der Platz nur für das Zeichen */
   .hinweis:has(+ .knoepfe > :nth-child(5)) > span {
+    display: none;
+  }
+}
+@media print {
+  .flaeche {
+    height: 100%;
+  }
+  .leiste {
     display: none;
   }
 }

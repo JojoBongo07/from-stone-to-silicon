@@ -766,10 +766,7 @@ function baue(u: Parameters<typeof werkbank>[0]): Bank {
     const scherben = new THREE.Group(),
       q = zufall(8);
     for (let i = 0; i < 9; i++) {
-      const s2 = new THREE.Mesh(
-        tex(new THREE.TetrahedronGeometry(0.11 + q() * 0.13).toNonIndexed(), 'y'),
-        block.material,
-      );
+      const s2 = new THREE.Mesh(tex(new THREE.TetrahedronGeometry(0.11 + q() * 0.13), 'y'), block.material);
       s2.position.set((q() - 0.5) * 0.7, 0.13, (q() - 0.5) * 0.55);
       s2.rotation.set(q() * 6, q() * 6, q() * 6);
       s2.castShadow = true;

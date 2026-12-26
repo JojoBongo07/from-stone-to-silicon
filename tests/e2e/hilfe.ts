@@ -19,10 +19,13 @@ export { expect };
 /** Der Bestand, wie ihn `npm run content` gebaut hat; die Tests zählen nicht von Hand mit */
 const bestand = (
   JSON.parse(readFileSync(new URL('../../src/generated/de/core.json', import.meta.url), 'utf8')) as {
-    tech: { id: string; epoche: string }[];
+    tech: { id: string; name: string; epoche: string }[];
   }
 ).tech;
 export const ANZAHL = bestand.length;
+/** Einträge, deren Name ein Wort mit mindestens so vielen Buchstaben enthält */
+export const langeNamen = (ab: number): string[] =>
+  bestand.filter((t) => t.name.split(/[^\p{L}]+/u).some((w) => w.length >= ab)).map((t) => t.id);
 export const anzahlIn = (epoche: string): number => bestand.filter((t) => t.epoche === epoche).length;
 
 export const ANSICHTEN = [
@@ -64,10 +67,16 @@ export const EPOCHEN = [
   'silizium',
 ] as const;
 
-/** Öffnet eine Ansicht und wartet, bis ihre Überschrift steht */
+/** Öffnet eine Ansicht und wartet, bis ihre Überschrift steht, nicht mehr die der vorigen */
 export async function gehe(page: Page, ziel: string): Promise<void> {
+  const ansicht = ziel.split(/[/?]/)[0] || 'start';
   await page.goto(`./#/${ziel}`);
-  await expect(page.locator('main h1').first()).toBeAttached();
+  await expect(page.locator('main')).toHaveAttribute(
+    'data-ansicht',
+    ansicht === 'gibtsnicht' ? 'unbekannt' : ansicht,
+  );
+  // Solange die neue Ansicht lädt, steht die alte noch versteckt im Dokument
+  await expect(page.locator('main h1').first()).toBeVisible();
   await expect(page.locator('#start')).toHaveCount(0);
 }
 export const SCHLUESSEL = 'stein-silizium:feldbuch';

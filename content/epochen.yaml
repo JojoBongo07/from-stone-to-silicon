@@ -27,7 +27,7 @@
       jemand zuschaut.
   fundstuecke:
     - tech: lomekwi
-      text: Grobe Kerne mit Schlagspuren, die schwersten wiegen fünfzehn Kilogramm.
+      text: Grobe Kerne und Ambosse mit Schlagspuren, die schwersten wiegen fünfzehn Kilogramm.
     - tech: oldowan
       text: Ein Hammerstein, ein Kern, ein Dutzend scharfe Splitter.
     - tech: zerlegen
@@ -163,9 +163,9 @@
     - tech: viehhaltung
       text: Ziege, Schaf, Schwein, Rind. Fleisch, das neben dem Haus steht.
   zeitgleich: >-
-    Am Jangtse wächst Reis, am Gelben Fluss Hirse. In Neuguinea entwässern Gräben die Beete für Taro und Bananen.
-    In Mexiko wird ein unscheinbares Wildgras zum Mais, in den Anden werden Kartoffeln entgiftet. Keine dieser
-    Gegenden wusste von der anderen.
+    Am Jangtse wächst Reis, am Gelben Fluss Hirse. In Neuguinea entwässern Gräben die Beete für Taro und Bananen. In
+    Mexiko wird ein unscheinbares Wildgras zum Mais, in den Anden werden Kartoffeln entgiftet. Die meisten dieser
+    Gegenden wussten nichts voneinander.
   labor: bewaesserung
   einwand: >-
     Das Wort Revolution verspricht schnellen Fortschritt. Der Wandel dauerte Jahrtausende, manche Gruppen gaben das
@@ -191,8 +191,9 @@
       Ein Schreiber drückt Keile in feuchten Ton. Er dichtet nicht, er bucht: Gerste, Bier, Schafe, Namen. Erst
       Jahrhunderte später wird jemand ein Gedicht aufschreiben.
     - >-
-      In den Werkstätten verschmelzen Kupfer und Zinn zu einem Metall, das härter ist als beide. Das Zinn kommt
-      zum Teil aus Zentralasien. Wer Bronze will, braucht Partner, die er nie zu Gesicht bekommt.
+      Bald verschmelzen Werkstätten Kupfer und Zinn zu einem Metall, das härter ist als beide. Das Zinn kommt
+      von weit her, später zum Teil aus Zentralasien. Wer Bronze will, braucht Partner, die er nie zu Gesicht
+      bekommt.
   fundstuecke:
     - tech: keilschrift
       text: Eine Quittung über Gerste, fünftausend Jahre alt.
@@ -244,9 +245,9 @@
     - tech: stahl
       text: Etwas Kohle im Eisen, dann ab ins Wasser.
   zeitgleich: >-
-    In Persien leiten Stollen das Wasser unter der Wüste hindurch. In Lydien prägt man die ersten Münzen, in China
-    gießt man Bronzeglocken, in Mexiko meißeln Olmeken Köpfe aus Basalt. In Amazonien wird aus Asche und Abfall
-    fruchtbare schwarze Erde.
+    In Persien leiten Stollen das Wasser unter der Wüste hindurch. In Lydien prägt man Münzen, in China gießt man
+    sie aus Bronze, in Mexiko meißeln Olmeken Köpfe aus Basalt. In Amazonien wird aus Asche und Abfall fruchtbare
+    schwarze Erde.
   labor: ofen
   einwand: >-
     Wo Eisen zuerst verhüttet wurde, ist offen. Anatolien hat gute Belege für das zweite Jahrtausend v. Chr. Sehr
@@ -314,8 +315,8 @@
       das Rad an und gibt es wieder frei, Schritt für Schritt. Die Stadt kann den Himmel ticken hören.
     - >-
       In Sichuan zahlt man mit Papiergeld, in der Hauptstadt druckt man Bücher von Holzplatten. In Bagdad hat
-      al-Chwarizmi mehr als zwei Jahrhunderte zuvor beschrieben, wie man mit indischen Ziffern rechnet. In Kairo lässt Ibn al-Haitham
-      Licht durch ein Loch fallen und prüft, was die Alten über das Sehen behauptet haben.
+      al-Chwarizmi mehr als zwei Jahrhunderte zuvor beschrieben, wie man mit indischen Ziffern rechnet. In Kairo lässt
+      Ibn al-Haitham Licht durch ein Loch fallen und prüft, was die Alten über das Sehen behauptet haben.
     - >-
       Karawanen und Dschunken befördern Verfahren ebenso wie Seide. Papier braucht von China bis Spanien rund tausend
       Jahre. Unterwegs wird es verändert, aus Lumpen statt Bast gemacht, von Wassermühlen gestampft.
@@ -360,7 +361,7 @@
     - >-
       Dieselben Schiffe bringen Mais, Kartoffeln und Tomaten nach Europa. Sie tragen Pocken nach Amerika, wo Millionen
       sterben. Und sie verschleppen Menschen. Schon 1444 wurden in Lagos an der Südküste mehr als zweihundert
-      Afrikaner an einem Tag verkauft.
+      verschleppte Afrikaner an einem Tag wie Beute aufgeteilt.
   fundstuecke:
     - tech: buchdruck
       text: Setzkasten, Farbballen, Presse. Neu ist, dass alle Teile zusammenpassen.
@@ -585,7 +586,7 @@
       einen Fingernagel.
   fundstuecke:
     - tech: computer
-      text: Dreißig Tonnen, die addieren können. Fünftausendmal pro Sekunde.
+      text: Fast dreißig Tonnen, die addieren können. Fünftausendmal pro Sekunde.
     - tech: transistor
       text: Ein Kristall, zwei Goldkontakte, eine aufgebogene Büroklammer.
     - tech: ic
@@ -707,9 +708,9 @@
       Silizium. Es zeichnet Linien, von denen Tausende auf die Breite eines Haares passen. Drei Monate und viele hundert
       Schritte später ist daraus ein Prozessor geworden.
     - >-
-      In einem Smartphone treffen sich fast alle Wege dieser Reise. Glas aus Mesopotamien, Metall aus dem Ofen, Zahlen aus
-      Indien, Wellen von Hertz, Uhren im All. Je nach Zählung stecken 30 bis 70 chemische Elemente darin, geschürft auf mehreren
-      Kontinenten.
+      In einem Smartphone treffen sich fast alle Wege dieser Reise. Glas aus Mesopotamien, Metall aus dem Ofen, Zahlen
+      aus Indien, Wellen von Hertz, Uhren im All. Je nach Zählung stecken 30 bis 70 chemische Elemente darin, geschürft
+      auf mehreren Kontinenten.
     - >-
       Und der Sand beginnt zu antworten. Netze aus Zahlen, trainiert an Milliarden Sätzen, schreiben Texte, falten Eiweiße
       und irren sich mit großer Sicherheit. Was daraus wird, steht in keinem Archiv. Diese Schicht wächst noch.
@@ -723,7 +724,7 @@
     - tech: crispr
       text: Eine Schere aus Bakterien, die liest, bevor sie schneidet.
     - tech: pv-skalierung
-      text: Dieselbe Zelle wie 1954, vielhundertfach billiger.
+      text: Dieselbe Zelle wie 1954, mehrere tausend Mal billiger.
   zeitgleich: >-
     In Kenia überweisen Millionen Menschen Geld per SMS, ohne je ein Bankkonto besessen zu haben. Im Kongo graben Menschen
     Kobalt für Akkus, manche mit den Händen. In Ghana zerlegen andere unsere alten Geräte.

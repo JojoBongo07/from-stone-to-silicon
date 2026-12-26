@@ -13,20 +13,23 @@
     - { name: Alonzo Church, leben: "1903–1995", rolle: "kam im selben Jahr auf anderem Weg zum gleichen Ergebnis" }
   materialien: [Papier, Bleistift]
   problem: >-
-    Gibt es ein Verfahren, das für jede mathematische Aussage entscheidet, ob sie beweisbar ist? Um Nein zu beweisen, musste man zuerst
-    sagen, was ein Verfahren überhaupt ist.
+    Gibt es ein Verfahren, das für jede mathematische Aussage entscheidet, ob sie beweisbar ist? Um Nein zu beweisen,
+    musste man zuerst sagen, was ein Verfahren überhaupt ist.
   funktion: >-
-    Ein Kopf steht über einem Feld eines endlosen Bandes. Er liest das Zeichen, schaut in seiner Tabelle nach, schreibt etwas, rückt
-    ein Feld weiter und wechselt den Zustand. Mehr kann er nicht. Turing legte die Tabelle einer Maschine selbst als Zeichen aufs Band.
-    Dann genügt eine universelle Maschine, die jede andere nachahmt. Das ist die Idee des Programms.
+    Ein Kopf steht über einem Feld eines endlosen Bandes. Er liest das Zeichen, schaut in seiner Tabelle nach, schreibt
+    etwas, rückt ein Feld weiter und wechselt den Zustand. Mehr kann er nicht. Turing legte die Tabelle einer Maschine
+    selbst als Zeichen aufs Band. Dann genügt eine universelle Maschine, die jede andere nachahmt. Das ist die Idee des
+    Programms.
   herstellung: >-
-    Turing fragte sich, was ein Mensch beim Rechnen mit Bleistift und Karopapier wirklich tut, und strich alles Überflüssige weg.
+    Turing fragte sich, was ein Mensch beim Rechnen mit Bleistift und Karopapier wirklich tut, und strich alles
+    Überflüssige weg.
   wirkung: >-
-    Sein Aufsatz begründete die Informatik, bevor es Computer gab. Er zeigte auch, was sie nie können werden: Für beliebige Programme
-    lässt sich nicht vorhersagen, ob sie je fertig werden.
+    Sein Aufsatz begründete die Informatik, bevor es Computer gab. Er zeigte auch, was sie nie können werden: Für
+    beliebige Programme lässt sich nicht vorhersagen, ob sie je fertig werden.
   besonders: >-
-    Turing war 23. Im Krieg half er, die Verschlüsselung der Enigma zu brechen. 1952 wurde er wegen seiner Homosexualität verurteilt
-    und zu einer Hormonbehandlung gezwungen. Zwei Jahre später war er tot. Erst 2013 begnadigte ihn die Königin.
+    Turing war 23. Im Krieg half er, die Verschlüsselung der Enigma zu brechen. 1952 wurde er wegen seiner
+    Homosexualität verurteilt und zu einer Hormonbehandlung gezwungen. Zwei Jahre später war er tot. Erst 2013
+    begnadigte ihn die Königin.
   stationen:
     - { jahr: 1936, art: entdeckung, ort: "Cambridge, England", region: europa, lat: 52.2, lon: 0.12, text: "Der Aufsatz über berechenbare Zahlen." }
     - { jahr: 1936, art: entdeckung, ort: "Princeton, USA", region: nordamerika, lat: 40.35, lon: -74.66, text: "Church veröffentlicht seinen Beweis einige Monate früher." }
@@ -55,17 +58,18 @@
   problem: >-
     Telefonämter waren riesige Schaltungen aus Relais. Man entwarf sie nach Erfahrung und Gefühl, Fehler suchte man tagelang.
   funktion: >-
-    Setzt man für Strom fließt eine 1 und für Strom fließt nicht eine 0, folgen Schaltungen den Regeln von George Boole. Man kann sie als
-    Formel aufschreiben, kürzen und mit weniger Teilen bauen. Aus UND, ODER und NICHT entsteht ein Addierer und daraus jede Rechnung.
+    Setzt man für Strom fließt eine 1 und für Strom fließt nicht eine 0, folgen Schaltungen den Regeln von George Boole.
+    Man kann sie als Formel aufschreiben, kürzen und mit weniger Teilen bauen. Aus UND, ODER und NICHT entsteht ein
+    Addierer und daraus jede Rechnung.
   herstellung: >-
-    Shannon kannte Booles Algebra aus einem Philosophieseminar und Relais von einem Rechengerät am MIT, das er betreute. Kaum jemand hatte
-    zuvor beides zusammen gesehen.
+    Shannon kannte Booles Algebra aus einem Philosophieseminar und Relais von einem Rechengerät am MIT, das er betreute.
+    Kaum jemand hatte zuvor beides zusammen gesehen.
   wirkung: >-
-    Schaltungen entwerfen wurde zur Rechenaufgabe. Bis heute ist jeder Chip aus Milliarden dieser Gatter zusammengesetzt, nur sind die
-    Schalter Transistoren.
+    Schaltungen entwerfen wurde zur Rechenaufgabe. Bis heute ist jeder Chip aus Milliarden dieser Gatter
+    zusammengesetzt, nur sind die Schalter Transistoren.
   besonders: >-
-    Man hat sie die wichtigste Masterarbeit des Jahrhunderts genannt. Shannon jonglierte später auf dem Einrad durch die Flure der Bell
-    Labs.
+    Man hat sie die wichtigste Masterarbeit des Jahrhunderts genannt. Shannon jonglierte später auf dem Einrad durch die
+    Flure der Bell Labs.
   stationen:
     - { jahr: 1935, art: entdeckung, ort: "Tokio, Japan", region: ostasien, lat: 35.69, lon: 139.69, text: "Nakashima beschreibt Relaisschaltungen bei NEC algebraisch." }
     - { jahr: 1937, art: entdeckung, ort: "Cambridge, USA", region: nordamerika, lat: 42.36, lon: -71.09, text: "Shannons Masterarbeit am MIT." }
@@ -92,28 +96,30 @@
     - { name: Konrad Zuse, leben: "1910–1995", rolle: "baute die programmgesteuerte Z3" }
     - { name: Tommy Flowers, leben: "1905–1998", rolle: "baute den Colossus aus Telefontechnik" }
     - { name: John Mauchly, leben: "1907–1980", rolle: "entwarf den ENIAC" }
-    - { name: J. Presper Eckert, leben: "1919–1995", rolle: "machte 18000 Röhren zuverlässig" }
+    - { name: J. Presper Eckert, leben: "1919–1995", rolle: "machte 18 000 Röhren zuverlässig" }
     - { name: "Kay McNulty, Betty Jennings, Betty Snyder, Marlyn Wescoff, Fran Bilas, Ruth Lichterman", rolle: "programmierten den ENIAC" }
     - { name: John Atanasoff, leben: "1903–1995", rolle: "baute ab 1939 einen elektronischen Rechner für Gleichungen" }
   materialien: [Relais, Elektronenröhren, Lochstreifen]
   problem: >-
-    Jede Kanone brauchte eine Tabelle mit Tausenden Flugbahnen. Eine Rechnerin mit Tischmaschine saß an einer einzigen etwa dreißig
-    Stunden. Computer war damals eine Berufsbezeichnung.
+    Jede Kanone brauchte eine Tabelle mit Tausenden Flugbahnen. Eine Rechnerin mit Tischmaschine saß an einer einzigen
+    etwa dreißig Stunden. Computer war damals eine Berufsbezeichnung.
   funktion: >-
-    Zahlen werden als Schalterstellungen gespeichert, Schaltungen addieren sie, ein Programm bestimmt die Reihenfolge. Zuse las Befehle
-    von gelochtem Filmstreifen. Colossus verglich 5000 Zeichen in der Sekunde. Der ENIAC addierte 5000-mal in der Sekunde, man
-    programmierte ihn mit Kabeln und Schaltern.
+    Zahlen werden als Schalterstellungen gespeichert, Schaltungen addieren sie, ein Programm bestimmt die Reihenfolge.
+    Zuse las Befehle von gelochtem Filmstreifen. Colossus verglich 5000 Zeichen in der Sekunde. Der ENIAC addierte
+    5000-mal in der Sekunde, man programmierte ihn mit Kabeln und Schaltern.
   herstellung: >-
-    Zuse baute die Vorläuferin in der Wohnung seiner Eltern. Beim ENIAC fürchteten alle, dass ständig Röhren durchbrennen. Eckert
-    betrieb sie mit verminderter Spannung und schaltete nie ab. So fiel nur alle ein bis zwei Tage eine aus.
+    Zuse baute die Vorläuferin in der Wohnung seiner Eltern. Beim ENIAC fürchteten alle, dass ständig Röhren
+    durchbrennen. Eckert betrieb sie mit verminderter Spannung und schaltete nie ab. So fiel nur alle ein bis zwei Tage
+    eine aus.
   wirkung: >-
-    Was Monate dauerte, war in Minuten erledigt. Zu den ersten Aufgaben des ENIAC gehörte die Wasserstoffbombe. In wenigen Jahren
-    entstanden überall Rechner, in Manchester, Sydney, Moskau, Tokio und Kalkutta.
+    Was Monate dauerte, war in Minuten erledigt. Zu den ersten Aufgaben des ENIAC gehörte die Wasserstoffbombe. Binnen
+    fünfzehn Jahren liefen selbst gebaute Rechner auch in Manchester, Sydney, Kyjiw, Tokio und Bombay.
   besonders: >-
-    Bei der Vorstellung des ENIAC wurden die sechs Programmiererinnen nicht erwähnt. Auf den Fotos hielt man sie für Vorführdamen.
+    Bei der Vorstellung des ENIAC wurden die sechs Programmiererinnen nicht erwähnt. Auf den Fotos hielt man sie für
+    Vorführdamen.
   debatte: >-
-    Welche Maschine der erste Computer war, hängt von der Definition ab: programmgesteuert die Z3, elektronisch der Rechner von
-    Atanasoff, elektronisch und für viele Zwecke der ENIAC. Colossus blieb bis in die Siebziger geheim.
+    Welche Maschine der erste Computer war, hängt von der Definition ab: programmgesteuert die Z3, elektronisch der
+    Rechner von Atanasoff, elektronisch und für viele Zwecke der ENIAC. Colossus blieb bis in die Siebziger geheim.
   stationen:
     - { jahr: 1941, art: erfindung, ort: "Berlin, Deutschland", region: europa, lat: 52.5, lon: 13.39, text: "Zuses Z3 mit 2600 Relais. Sie wird im Krieg zerstört." }
     - { jahr: 1944, art: erfindung, ort: "Bletchley Park, England", region: europa, lat: 52.0, lon: -0.74, text: "Colossus hilft, Fernschreiben des deutschen Oberkommandos zu entziffern." }
@@ -146,20 +152,20 @@
   problem: >-
     Den ENIAC auf eine neue Aufgabe umzustecken, dauerte Tage. Die Rechnung selbst war dann in Minuten vorbei.
   funktion: >-
-    Ein Zähler zeigt auf die nächste Speicherzelle. Der Prozessor holt die Zahl, die dort steht, deutet sie als Befehl, führt ihn aus und
-    zählt weiter. Ein Sprungbefehl verstellt den Zähler, so entstehen Schleifen und Entscheidungen. Holen, deuten, ausführen: Das macht
-    jeder Prozessor noch heute, nur milliardenfach in der Sekunde.
+    Ein Zähler zeigt auf die nächste Speicherzelle. Der Prozessor holt die Zahl, die dort steht, deutet sie als Befehl,
+    führt ihn aus und zählt weiter. Ein Sprungbefehl verstellt den Zähler, so entstehen Schleifen und Entscheidungen.
+    Holen, deuten, ausführen: Das macht jeder Prozessor noch heute, nur milliardenfach in der Sekunde.
   herstellung: >-
-    Es fehlte ein schneller Speicher. In Manchester nahm man Bildröhren, auf deren Schirm Ladungspunkte für einen Moment stehen bleiben,
-    und frischte sie ständig auf.
+    Es fehlte ein schneller Speicher. In Manchester nahm man Bildröhren, auf deren Schirm Ladungspunkte für einen Moment
+    stehen bleiben, und frischte sie ständig auf.
   wirkung: >-
-    Software wurde ein eigenes Ding, das man kopieren, verkaufen und verbessern kann. Weil Programme Daten sind, können Programme andere
-    Programme übersetzen, prüfen und leider auch befallen.
+    Software wurde ein eigenes Ding, das man kopieren, verkaufen und verbessern kann. Weil Programme Daten sind, können
+    Programme andere Programme übersetzen, prüfen und leider auch befallen.
   besonders: >-
     Das erste Programm hatte 17 Befehle und suchte den größten Teiler einer Zahl. Es lief 52 Minuten.
   debatte: >-
-    Der Entwurf trug nur von Neumanns Namen. Eckert und Mauchly hatten die Idee zuvor mit entwickelt und fühlten sich betrogen. Wer was
-    beitrug, ist nicht mehr zu klären.
+    Der Entwurf trug nur von Neumanns Namen. Eckert und Mauchly hatten die Idee zuvor mit entwickelt und fühlten sich
+    betrogen. Wer was beitrug, ist nicht mehr zu klären.
   stationen:
     - { jahr: 1945, art: entdeckung, ort: "Philadelphia, USA", region: nordamerika, lat: 39.95, lon: -75.19, text: "Der Entwurf des EDVAC wird verteilt." }
     - { jahr: 1948, art: erfindung, ort: "Manchester, England", region: europa, lat: 53.47, lon: -2.23, text: "Das Manchester Baby führt ein gespeichertes Programm aus." }
@@ -186,22 +192,24 @@
     - { name: William Shockley, leben: "1910–1989", rolle: "leitete die Gruppe und erfand den Flächentransistor" }
   materialien: [Germanium, Goldfolie, Kunststoff]
   problem: >-
-    Röhren glühten, brauchten viel Strom, waren groß und gingen kaputt. Das Telefonnetz wuchs und brauchte Millionen Schalter.
+    Röhren glühten, brauchten viel Strom, waren groß und gingen kaputt. Das Telefonnetz wuchs und brauchte Millionen
+    Schalter.
   funktion: >-
-    Reines Germanium leitet schlecht. Fügt man ein fremdes Atom unter vielen Millionen hinzu, gibt es entweder ein Elektron zu viel oder
-    eines zu wenig. An der Grenze zwischen beiden Sorten entsteht eine Sperre. Ein kleiner Strom an der mittleren Schicht öffnet sie für
-    einen großen. Das leistet auch die Röhre, nur ohne Glut und ohne Vakuum.
+    Reines Germanium leitet schlecht. Fügt man ein fremdes Atom unter vielen Millionen hinzu, gibt es entweder ein
+    Elektron zu viel oder eines zu wenig. An der Grenze zwischen beiden Sorten entsteht eine Sperre. Ein kleiner Strom
+    an der mittleren Schicht öffnet sie für einen großen. Das leistet auch die Röhre, nur ohne Glut und ohne Vakuum.
   herstellung: >-
-    Brattain klebte Goldfolie um ein Kunststoffdreieck, schnitt sie an der Spitze mit einer Rasierklinge durch und drückte das Ganze mit
-    einer Feder auf den Kristall. Die Kontakte lagen etwa fünf Hundertstel Millimeter auseinander.
+    Brattain klebte Goldfolie um ein Kunststoffdreieck, schnitt sie an der Spitze mit einer Rasierklinge durch und
+    drückte das Ganze mit einer Feder auf den Kristall. Die Kontakte lagen etwa fünf Hundertstel Millimeter auseinander.
   wirkung: >-
     Zuerst kamen Hörgeräte, dann Taschenradios, dann Computer in Schrankgröße. Heute entstehen in einem Jahr mehr
     Transistoren, als es Sandkörner an allen Stränden geben dürfte.
   besonders: >-
-    Die Telefongesellschaft AT&T gab Lizenzen für 25000 Dollar ab, auch an eine kleine Firma aus Tokio, die sich bald Sony nannte.
+    Die Telefongesellschaft AT&T gab Lizenzen für 25 000 Dollar ab, auch an eine kleine Firma aus Tokio, die sich bald
+    Sony nannte.
   debatte: >-
-    Julius Lilienfeld ließ sich schon 1925 einen Feldeffekttransistor patentieren, fand aber kein Material dafür. In Paris bauten Herbert
-    Mataré und Heinrich Welker 1948 unabhängig einen Spitzentransistor.
+    Julius Lilienfeld meldete schon 1925 einen Feldeffekttransistor zum Patent an, fand aber kein Material dafür. In
+    Paris bauten Herbert Mataré und Heinrich Welker 1948 unabhängig einen Spitzentransistor.
   stationen:
     - { jahr: 1947, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Vorführung in den Bell Labs kurz vor Weihnachten." }
     - { jahr: 1948, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.95, lon: 2.52, text: "Mataré und Welker finden den Effekt ebenfalls." }
@@ -233,16 +241,19 @@
   problem: >-
     Jede Leitung rauscht. Ingenieure glaubten, dass man für weniger Fehler immer langsamer senden müsse.
   funktion: >-
-    Eine Nachricht enthält so viel Information, wie sie überrascht. Ein e im Deutschen überrascht kaum, ein y schon. Deshalb kann man
-    Häufiges kurz schreiben und spart Platz. Umgekehrt fügt man gezielt Überflüssiges hinzu, an dem der Empfänger Fehler erkennt und
-    behebt. Für jeden Kanal gibt es ein genaues Höchsttempo. Darunter lassen sich Fehler beliebig selten machen.
+    Eine Nachricht enthält so viel Information, wie sie überrascht. Ein e im Deutschen überrascht kaum, ein y schon.
+    Deshalb kann man Häufiges kurz schreiben und spart Platz. Umgekehrt fügt man gezielt Überflüssiges hinzu, an dem der
+    Empfänger Fehler erkennt und behebt. Für jeden Kanal gibt es ein genaues Höchsttempo. Darunter lassen sich Fehler
+    beliebig selten machen.
   herstellung: >-
-    Shannon entwickelte die Theorie über Jahre neben seiner Arbeit an Verschlüsselung. Auf das Wort Bit brachte ihn sein Kollege John
-    Tukey.
+    Shannon entwickelte die Theorie über Jahre neben seiner Arbeit an Verschlüsselung. Auf das Wort Bit brachte ihn sein
+    Kollege John Tukey.
   wirkung: >-
-    Musikdateien, Videoanrufe, QR-Codes und Funk zu fernen Raumsonden beruhen darauf. Sprache, Bild und Ton sind seither dasselbe: Bits.
+    Musikdateien, Videoanrufe, QR-Codes und Funk zu fernen Raumsonden beruhen darauf. Sprache, Bild und Ton sind seither
+    dasselbe: Bits.
   besonders: >-
-    Voyager 1 sendet aus über 25 Milliarden Kilometern mit der Leistung einer Kühlschranklampe. Fehlerkorrektur macht es lesbar.
+    Voyager 1 sendet aus über 25 Milliarden Kilometern mit der Leistung einer Kühlschranklampe. Fehlerkorrektur macht es
+    lesbar.
   stationen:
     - { jahr: 1948, art: entdeckung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Shannons Aufsatz erscheint in zwei Teilen." }
   links:
@@ -271,21 +282,21 @@
     - { name: Konrad Zuse, leben: "1910–1995", rolle: "entwarf in den Vierzigern den Plankalkül, der ungenutzt blieb" }
   materialien: [Lochkarten, Magnetband]
   problem: >-
-    Programme bestanden aus Zahlenkolonnen, für jeden Rechner andere. Ein einziger Schreibfehler kostete Tage. Programmieren war teurer
-    als die Maschine.
+    Programme bestanden aus Zahlenkolonnen, für jeden Rechner andere. Ein einziger Schreibfehler kostete Tage.
+    Programmieren war teurer als die Maschine.
   funktion: >-
-    Ein Compiler liest den Text, zerlegt ihn nach den Regeln einer Grammatik und erzeugt für jede Anweisung passende Maschinenbefehle.
-    Aus A plus B wird: hole A, hole B, addiere, speichere. Derselbe Text läuft auf verschiedenen Rechnern, jeder hat seinen eigenen
-    Übersetzer.
+    Ein Compiler liest den Text, zerlegt ihn nach den Regeln einer Grammatik und erzeugt für jede Anweisung passende
+    Maschinenbefehle. Aus A plus B wird: hole A, hole B, addiere, speichere. Derselbe Text läuft auf verschiedenen
+    Rechnern, jeder hat seinen eigenen Übersetzer.
   herstellung: >-
-    Hopper sammelte bewährte Programmstücke auf Magnetband und ließ die Maschine sie zusammensetzen. Backus’ Gruppe brauchte drei Jahre,
-    bis der erzeugte Code so schnell war wie handgeschriebener. Vorher hätte ihn niemand benutzt.
+    Hopper sammelte bewährte Programmstücke auf Magnetband und ließ die Maschine sie zusammensetzen. Backus’ Gruppe
+    brauchte drei Jahre, bis der erzeugte Code so schnell war wie handgeschriebener. Vorher hätte ihn niemand benutzt.
   wirkung: >-
-    Wissenschaftler programmierten nun selbst. Tausende Sprachen folgten. Vieles in Banken und Behörden läuft noch auf COBOL. Heute
-    schreiben Sprachmodelle Programme auf Zuruf.
+    Wissenschaftler programmierten nun selbst. Tausende Sprachen folgten. Vieles in Banken und Behörden läuft noch auf
+    COBOL. Heute schreiben Sprachmodelle Programme auf Zuruf.
   besonders: >-
-    Hoppers Vorgesetzte glaubten ihr nicht. Sie habe einen laufenden Compiler gehabt, und niemand habe ihn anrühren wollen, sagte sie
-    später. Man habe ihr erklärt, Computer könnten nur rechnen.
+    Hoppers Vorgesetzte glaubten ihr nicht. Sie habe einen laufenden Compiler gehabt, und niemand habe ihn anrühren
+    wollen, sagte sie später. Man habe ihr erklärt, Computer könnten nur rechnen.
   stationen:
     - { jahr: 1952, art: erfindung, ort: "Philadelphia, USA", region: nordamerika, lat: 39.99, lon: -75.16, text: "Hoppers System A-0." }
     - { jahr: 1957, art: skalierung, ort: "New York, USA", region: nordamerika, lat: 40.76, lon: -73.97, text: "IBM liefert FORTRAN aus." }
@@ -315,22 +326,24 @@
     - { name: Katharine McCormick, leben: "1875–1967", rolle: "Biologin und Erbin, bezahlte fast alles" }
   materialien: [Diosgenin aus Yamswurzeln]
   problem: >-
-    Verhütung war unsicher, oft verboten und meist Sache des Mannes. Hormone waren teurer als Gold, man gewann sie aus Tierorganen.
+    Verhütung war unsicher, oft verboten und meist Sache des Mannes. Hormone waren teurer als Gold, man gewann sie aus
+    Tierorganen.
   funktion: >-
-    Der Körper verhindert in der Schwangerschaft selbst einen weiteren Eisprung, mit dem Hormon Progesteron. Ein künstliches Hormon
-    täuscht diesen Zustand vor. Schluckt man natürliches Progesteron, bauen Darm und Leber es ab, bevor es
-    wirkt. Das veränderte Molekül hält stand und wirkt als Tablette.
+    Der Körper verhindert in der Schwangerschaft selbst einen weiteren Eisprung, mit dem Hormon Progesteron. Ein
+    künstliches Hormon täuscht diesen Zustand vor. Schluckt man natürliches Progesteron, bauen Darm und Leber es ab,
+    bevor es wirkt. Das veränderte Molekül hält stand und wirkt als Tablette.
   herstellung: >-
-    Tausende mexikanische Kleinbauern gruben die Wurzel Barbasco aus dem Regenwald. Ihr Inhaltsstoff ähnelt den Hormonen so sehr, dass
-    wenige chemische Schritte genügen.
+    Tausende mexikanische Kleinbauern gruben die Wurzel Barbasco aus dem Regenwald. Ihr Inhaltsstoff ähnelt den Hormonen
+    so sehr, dass wenige chemische Schritte genügen.
   wirkung: >-
-    Frauen konnten Ausbildung und Beruf planen. Familien wurden kleiner. Weltweit nehmen heute rund 150 Millionen Frauen die Pille.
+    Frauen konnten Ausbildung und Beruf planen. Familien wurden kleiner. Weltweit nehmen heute rund 150 Millionen Frauen
+    die Pille.
   besonders: >-
-    Verkauft wurde sie zuerst gegen Regelbeschwerden. Auf der Packung stand die Warnung, dass sie den Eisprung verhindert. Auffallend
-    viele Frauen klagten plötzlich über Regelbeschwerden.
+    Verkauft wurde sie zuerst gegen Regelbeschwerden. Auf der Packung stand die Warnung, dass sie den Eisprung
+    verhindert. Auffallend viele Frauen klagten plötzlich über Regelbeschwerden.
   debatte: >-
-    Die großen Versuche fanden ab 1956 in Puerto Rico statt. Den Frauen wurde nicht gesagt, dass es ein Versuch ist, und Nebenwirkungen
-    wurden abgetan. Die erste Pille enthielt ein Vielfaches der heutigen Dosis.
+    Die großen Versuche fanden ab 1956 in Puerto Rico statt. Den Frauen wurde nicht gesagt, dass es ein Versuch ist, und
+    Nebenwirkungen wurden abgetan. Die erste Pille enthielt ein Vielfaches der heutigen Dosis.
   stationen:
     - { jahr: 1951, art: erfindung, ort: "Mexiko-Stadt", region: mesoamerika, lat: 19.43, lon: -99.13, text: "Miramontes stellt am 15. Oktober Norethisteron her." }
     - { jahr: 1956, art: weiterentwicklung, ort: "San Juan, Puerto Rico", region: mesoamerika, lat: 18.4, lon: -66.06, text: "Feldversuche an Frauen in einer Neubausiedlung." }
@@ -359,20 +372,20 @@
   problem: >-
     Kinder ähneln ihren Eltern. Irgendwo in der Zelle muss die Anleitung liegen, und sie muss sich kopieren lassen.
   funktion: >-
-    Zwei Stränge winden sich umeinander. Zwischen ihnen passen nur bestimmte Paare zusammen, A mit T und G mit C. Trennt man die
-    Stränge, ist jeder eine Vorlage für den anderen. Je drei Buchstaben stehen für eine Aminosäure, und aus Aminosäuren baut die Zelle
-    Eiweiße.
+    Zwei Stränge winden sich umeinander. Zwischen ihnen passen nur bestimmte Paare zusammen, A mit T und G mit C. Trennt
+    man die Stränge, ist jeder eine Vorlage für den anderen. Je drei Buchstaben stehen für eine Aminosäure, und aus
+    Aminosäuren baut die Zelle Eiweiße.
   herstellung: >-
-    Franklin zog feuchte DNA zu Fasern und bestrahlte sie über sechzig Stunden. Das Muster zeigte ein Kreuz, das Zeichen einer Spirale.
-    Watson und Crick bogen aus Blech und Draht ein Modell, bis alles passte.
+    Franklin zog feuchte DNA zu Fasern und bestrahlte sie über sechzig Stunden. Das Muster zeigte ein Kreuz, das Zeichen
+    einer Spirale. Watson und Crick bogen aus Blech und Draht ein Modell, bis alles passte.
   wirkung: >-
-    Die Biologie wurde zur Informationswissenschaft. Man lernte, Gene zu lesen, zu kopieren und zu verändern. Die Reihenfolge der drei
-    Milliarden Buchstaben des Menschen lag 2003 weitgehend vor, ganz vollständig erst 2022.
+    Die Biologie wurde zur Informationswissenschaft. Man lernte, Gene zu lesen, zu kopieren und zu verändern. Die
+    Reihenfolge der drei Milliarden Buchstaben des Menschen lag 2003 weitgehend vor, ganz vollständig erst 2022.
   besonders: >-
     Die DNA einer einzigen Zelle ist ausgestreckt etwa zwei Meter lang.
   debatte: >-
-    Watson und Crick nutzten Franklins Daten ohne ihr Wissen. Sie starb mit 37 Jahren an Krebs, vier Jahre bevor die drei Männer den
-    Nobelpreis bekamen. Dass sie die Struktur selbst fast gelöst hatte, zeigen ihre Notizen.
+    Watson und Crick nutzten Franklins Daten ohne ihr Wissen. Sie starb mit 37 Jahren an Krebs, vier Jahre bevor die
+    drei Männer den Nobelpreis bekamen. Dass sie die Struktur selbst fast gelöst hatte, zeigen ihre Notizen.
   stationen:
     - { jahr: 1869, art: entdeckung, ort: "Tübingen, Deutschland", region: europa, lat: 48.52, lon: 9.05, text: "Friedrich Miescher findet in Eiter einen Stoff aus dem Zellkern." }
     - { jahr: 1952, art: entdeckung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "Foto 51 am King’s College." }
@@ -402,15 +415,15 @@
   problem: >-
     Verstärker in abgelegenen Telefonleitungen liefen mit Trockenbatterien, die in feuchter Hitze rasch verdarben.
   funktion: >-
-    Zwei Schichten Silizium, eine mit zu vielen, eine mit zu wenigen Elektronen. An ihrer Grenze entsteht ein elektrisches Feld. Ein
-    Lichtteilchen schlägt ein Elektron frei, das Feld schiebt es auf eine Seite. Verbindet man beide Seiten mit einem Draht, fließt es
-    zurück und leistet Arbeit.
+    Zwei Schichten Silizium, eine mit zu vielen, eine mit zu wenigen Elektronen. An ihrer Grenze entsteht ein
+    elektrisches Feld. Ein Lichtteilchen schlägt ein Elektron frei, das Feld schiebt es auf eine Seite. Verbindet man
+    beide Seiten mit einem Draht, fließt es zurück und leistet Arbeit.
   herstellung: >-
-    Man erhitzte Siliziumscheiben in einem Gas, das Fremdatome in die Oberfläche einbrachte. Die Zelle erreichte sechs Prozent
-    Wirkungsgrad. Heute sind über zwanzig üblich.
+    Man erhitzte Siliziumscheiben in einem Gas, das Fremdatome in die Oberfläche einbrachte. Die Zelle erreichte sechs
+    Prozent Wirkungsgrad. Heute sind über zwanzig üblich.
   wirkung: >-
-    Zuerst waren Zellen so teuer, dass nur die Raumfahrt sie nutzte. Vanguard 1 funkte ab 1958 sechs Jahre lang mit Sonnenstrom. Aus der
-    Nische wurde die billigste Stromquelle, die es je gab.
+    Zuerst waren Zellen so teuer, dass nur die Raumfahrt sie nutzte. Vanguard 1 funkte ab 1958 sechs Jahre lang mit
+    Sonnenstrom. Aus der Nische wurde die billigste Stromquelle, die es je gab.
   besonders: >-
     Bei der Vorführung drehte sich ein Spielzeugriesenrad im Lampenlicht.
   stationen:
@@ -437,22 +450,24 @@
     - { name: Enrico Fermi, leben: "1901–1954", rolle: "baute 1942 den ersten Reaktor" }
   materialien: [Uran, Stahl, Beton, Wasser]
   problem: >-
-    Nach dem Krieg suchten Staaten eine friedliche Rechtfertigung für die teure Technik. Zugleich stieg der Strombedarf steil an.
+    Nach dem Krieg suchten Staaten eine friedliche Rechtfertigung für die teure Technik. Zugleich stieg der Strombedarf
+    steil an.
   funktion: >-
-    In Brennstäben spalten Neutronen Urankerne und setzen neue Neutronen frei. Wasser bremst sie, damit sie weitere Kerne treffen, und
-    trägt die Wärme fort. Steuerstäbe schlucken Neutronen und regeln so die Leistung. Der Rest ist ein gewöhnliches Dampfkraftwerk.
+    In Brennstäben spalten Neutronen Urankerne und setzen neue Neutronen frei. Wasser bremst sie, damit sie weitere
+    Kerne treffen, und trägt die Wärme fort. Steuerstäbe schlucken Neutronen und regeln so die Leistung. Der Rest ist
+    ein gewöhnliches Dampfkraftwerk.
   herstellung: >-
-    Uran 235 muss von 0,7 auf drei bis fünf Prozent angereichert werden. Druckbehälter und Hülle sollen selbst eine Kernschmelze
-    einschließen.
+    Uran 235 muss von 0,7 auf drei bis fünf Prozent angereichert werden. Druckbehälter und Hülle sollen selbst eine
+    Kernschmelze einschließen.
   wirkung: >-
-    Rund 400 Reaktoren liefern etwa ein Zehntel des Stroms, fast ohne Kohlendioxid. In Tschernobyl 1986 und Fukushima 2011 wurden ganze
-    Landstriche unbewohnbar.
+    Rund 400 Reaktoren liefern etwa ein Zehntel des Stroms, fast ohne Kohlendioxid. In Tschernobyl 1986 und Fukushima
+    2011 wurden ganze Landstriche unbewohnbar.
   besonders: >-
-    Auch nach dem Abschalten strahlen die Spaltprodukte weiter und müssen gekühlt werden. Genau daran scheiterte Fukushima, als der
-    Tsunami die Notstromdiesel überflutete.
+    Auch nach dem Abschalten strahlen die Spaltprodukte weiter und müssen gekühlt werden. Genau daran scheiterte
+    Fukushima, als der Tsunami die Notstromdiesel überflutete.
   debatte: >-
-    Pro erzeugter Kilowattstunde sterben daran weit weniger Menschen als an Kohle. Ungelöst ist, wer den Abfall über Jahrzehntausende
-    bewacht. Finnland hat als erstes Land ein Endlager gebaut.
+    Pro erzeugter Kilowattstunde sterben daran weit weniger Menschen als an Kohle. Ungelöst ist, wer den Abfall über
+    Jahrzehntausende bewacht. Finnland hat als erstes Land ein Endlager gebaut.
   stationen:
     - { jahr: 1954, art: erfindung, ort: "Obninsk, Russland", region: europa, lat: 55.08, lon: 36.57, text: "Ein Reaktor speist fünf Megawatt ins Netz." }
     - { jahr: 1956, art: skalierung, ort: "Calder Hall, England", region: europa, lat: 54.42, lon: -3.49, text: "Vier größere Reaktoren, die auch Plutonium für Waffen liefern." }
@@ -478,22 +493,24 @@
     - { name: Jean Hoerni, leben: "1924–1997", rolle: "ließ die schützende Oxidschicht auf dem Transistor" }
   materialien: [Fotolack, Siliziumdioxid, Quarzmasken, Flusssäure]
   problem: >-
-    Transistoren baute man einzeln unter dem Mikroskop. Frauen mit ruhiger Hand lackierten winzige Flecken und schlossen Drähte an.
+    Transistoren baute man einzeln unter dem Mikroskop. Frauen mit ruhiger Hand lackierten winzige Flecken und schlossen
+    Drähte an.
   funktion: >-
-    Silizium wird mit einem Lack bestrichen, der auf Licht reagiert. Man belichtet ihn durch eine Maske und wäscht die weichen Stellen
-    weg. Eine Säure ätzt nun nur dort, wo kein Lack ist. In die offenen Fenster bringt man Fremdatome ein. Dann folgt die nächste
-    Schicht, bei modernen Chips über hundertmal.
+    Silizium wird mit einem Lack bestrichen, der auf Licht reagiert. Man belichtet ihn durch eine Maske und wäscht die
+    weichen Stellen weg. Eine Säure ätzt nun nur dort, wo kein Lack ist. In die offenen Fenster bringt man Fremdatome
+    ein. Dann folgt die nächste Schicht, bei modernen Chips bis zu hundertmal.
   herstellung: >-
-    Entscheidend war ein Zufall aus dem Jahr 1955: Silizium überzieht sich in feuchter Hitze mit Glas, das Fremdatome abhält. Germanium
-    kann das nicht. So setzte sich Silizium durch.
+    Entscheidend war ein Zufall aus dem Jahr 1955: Silizium überzieht sich in feuchter Hitze mit Glas, das Fremdatome
+    abhält. Germanium kann das nicht. So setzte sich Silizium durch.
   wirkung: >-
-    Ob man einen Transistor belichtet oder eine Million, dauert gleich lang. Deshalb wurden Chips Jahr für Jahr billiger, während sie
-    mehr konnten.
+    Ob man einen Transistor belichtet oder eine Million, dauert gleich lang. Deshalb wurden Chips Jahr für Jahr
+    billiger, während sie mehr konnten.
   besonders: >-
-    Das Verfahren stammt vom Steindruck ab, den Alois Senefelder 1796 für Theaterstücke und Noten erfand. Lithografie heißt Schreiben auf
-    Stein, und auf Stein schreibt man noch immer.
+    Das Verfahren stammt vom Steindruck ab, den Alois Senefelder 1796 für Theaterstücke und Noten erfand. Lithografie
+    heißt Schreiben auf Stein, und auf Stein schreibt man noch immer.
   stationen:
     - { jahr: 1955, art: erfindung, ort: "Murray Hill, USA", region: nordamerika, lat: 40.68, lon: -74.4, text: "Oxidmaske und Fotolack in den Bell Labs." }
+    - { jahr: 1957, art: weiterentwicklung, ort: "Bei Washington, USA", region: nordamerika, lat: 38.94, lon: -77.06, text: "Lathrop und Nall drucken in einem Labor des Heeres Leiterbahnen mit Licht und melden ein Patent an." }
     - { jahr: 1959, art: weiterentwicklung, ort: "Palo Alto, USA", region: nordamerika, lat: 37.44, lon: -122.14, text: "Hoernis Planarprozess bei Fairchild." }
   links:
     - { von: fotografie, typ: technisch, text: "Lichtempfindliche Schichten kannte man seit Niépce." }
@@ -518,16 +535,17 @@
     - { name: Keith Tantlinger, leben: "1919–2011", rolle: "entwarf Ecken und Drehverschlüsse" }
   materialien: [Stahlblech, genormte Eckbeschläge]
   problem: >-
-    Ein Schiff mit gemischter Ladung lag eine Woche im Hafen. Säcke, Fässer und Kisten wurden einzeln getragen, und manches kam nie an.
+    Ein Schiff mit gemischter Ladung lag eine Woche im Hafen. Säcke, Fässer und Kisten wurden einzeln getragen, und
+    manches kam nie an.
   funktion: >-
-    Alle Kisten haben dieselben Maße und an jeder Ecke dasselbe Loch. Kräne greifen hinein, Drehzapfen verriegeln sie auf Schiff, Zug und
-    Lastwagen. Was drin ist, spielt keine Rolle.
+    Alle Kisten haben dieselben Maße und an jeder Ecke dasselbe Loch. Kräne greifen hinein, Drehzapfen verriegeln sie
+    auf Schiff, Zug und Lastwagen. Was drin ist, spielt keine Rolle.
   herstellung: >-
     Die Kiste war einfach, die Einigung schwer. Erst 1968 und 1970 einigte sich die Welt auf Maße. Auf Tantlingers Rat
     gab McLean dafür seine Patente frei.
   wirkung: >-
-    Umschlagkosten sanken von rund sechs Dollar auf sechzehn Cent pro Tonne. Fabriken konnten in Asien stehen und für Europa fertigen.
-    Hafenarbeiter verloren zu Tausenden ihre Arbeit, alte Häfen verödeten, neue entstanden.
+    Umschlagkosten sanken von rund sechs Dollar auf sechzehn Cent pro Tonne. Fabriken konnten in Asien stehen und für
+    Europa fertigen. Hafenarbeiter verloren zu Tausenden ihre Arbeit, alte Häfen verödeten, neue entstanden.
   besonders: >-
     Eine Flasche Wein von Australien nach Hamburg zu bringen, kostet auf See nur wenige Cent.
   stationen:
@@ -536,7 +554,7 @@
     - { jahr: 2010, art: verbreitung, ort: "Shanghai, China", region: ostasien, lat: 30.63, lon: 122.07, text: "Seitdem der größte Containerhafen der Welt." }
   links:
     - { von: austauschteile, typ: technisch, text: "Norm statt Einzelstück, nun für die Fracht." }
-    - { von: dampfschiff, typ: historisch, text: "Frachtlinien nach Fahrplan gab es seit seinem Jahrhundert." }
+    - { von: dampfschiff, typ: historisch, text: "Der Dampfer machte Fahrpläne verlässlich, der Container macht das Laden schnell." }
     - { von: siegel, typ: parallel, text: "Auch Waren in Uruk reisten verschlossen und versiegelt." }
     - { von: meter, typ: parallel, text: "Auch die Kiste ist eine Norm für die ganze Welt. Gemessen wird sie allerdings in Fuß." }
   quellen: [levinson-2006, smil-2010]
@@ -555,20 +573,21 @@
     - { name: Reynold Johnson, leben: "1906–1998", rolle: "leitete die Entwicklung bei IBM in San José" }
   materialien: [Aluminium, Eisenoxid]
   problem: >-
-    Auf Magnetband und Lochkarten liegt alles hintereinander. Um einen Kunden zu finden, musste man den ganzen Stapel durchlaufen.
+    Auf Magnetband und Lochkarten liegt alles hintereinander. Um einen Kunden zu finden, musste man den ganzen Stapel
+    durchlaufen.
   funktion: >-
-    Ein winziger Elektromagnet schwebt über einer Scheibe und richtet kleinste Bereiche nach oben oder unten aus. Das ist eine 1 oder 0.
-    Beim Lesen spürt er die Richtung. Weil der Arm jede Spur direkt anfahren kann, dauert der Zugriff auf jeden Eintrag nur einen Bruchteil einer
-    Sekunde.
+    Ein winziger Elektromagnet schwebt über einer Scheibe und richtet kleinste Bereiche nach oben oder unten aus. Das
+    ist eine 1 oder 0. Beim Lesen spürt er die Richtung. Weil der Arm jede Spur direkt anfahren kann, dauert der Zugriff
+    auf jeden Eintrag nur einen Bruchteil einer Sekunde.
   herstellung: >-
-    Die Beschichtung war verwandt mit dem Rostschutzanstrich der Golden Gate Bridge. Man goss sie auf die drehende Scheibe, durch einen
-    Seidenstrumpf gefiltert.
+    Die Beschichtung war verwandt mit dem Rostschutzanstrich der Golden Gate Bridge. Man goss sie auf die drehende
+    Scheibe, durch einen Seidenstrumpf gefiltert.
   wirkung: >-
-    Buchungen, Lagerbestände und Kontostände ließen sich sofort abfragen. Rechenzentren speichern noch immer den größten Teil aller Daten
-    auf Festplatten.
+    Buchungen, Lagerbestände und Kontostände ließen sich sofort abfragen. Rechenzentren speichern noch immer den größten
+    Teil aller Daten auf Festplatten.
   besonders: >-
-    Das Gerät wog etwa eine Tonne und wurde vermietet. Eine Speicherkarte mit dem Zweihunderttausendfachen ist kleiner als ein
-    Fingernagel.
+    Das Gerät wog etwa eine Tonne und wurde vermietet. Eine Speicherkarte mit dem Zweihunderttausendfachen ist kleiner
+    als ein Fingernagel.
   stationen:
     - { jahr: 1928, art: erfindung, ort: "Dresden, Deutschland", region: europa, lat: 51.05, lon: 13.74, text: "Fritz Pfleumer klebt Eisenpulver auf Papier, das erste Tonband." }
     - { jahr: 1956, art: erfindung, ort: "San José, USA", region: nordamerika, lat: 37.33, lon: -121.89, text: "IBM stellt den RAMAC vor." }
@@ -594,19 +613,21 @@
     - { name: John McCarthy, leben: "1927–2011", rolle: "prägte 1955 den Begriff künstliche Intelligenz" }
   materialien: [Fotozellen, Potentiometer, Elektromotoren]
   problem: >-
-    Rechner folgten Anweisungen. Für vieles, was ein Kind kann, kennt niemand die Anweisung, etwa ein A von einem B zu unterscheiden.
+    Rechner folgten Anweisungen. Für vieles, was ein Kind kann, kennt niemand die Anweisung, etwa ein A von einem B zu
+    unterscheiden.
   funktion: >-
-    Jeder Eingang bekommt ein Gewicht. Das Neuron zählt alles gewichtet zusammen und meldet sich, wenn eine Schwelle überschritten ist.
-    Liegt es falsch, verschiebt man jedes Gewicht ein kleines Stück in die richtige Richtung. Nach vielen Beispielen trennt es die beiden
-    Gruppen, sofern eine gerade Linie dazwischen passt.
+    Jeder Eingang bekommt ein Gewicht. Das Neuron zählt alles gewichtet zusammen und meldet sich, wenn eine Schwelle
+    überschritten ist. Liegt es falsch, verschiebt man jedes Gewicht ein kleines Stück in die richtige Richtung. Nach
+    vielen Beispielen trennt es die beiden Gruppen, sofern eine gerade Linie dazwischen passt.
   herstellung: >-
     Das Gerät Mark I sah mit 400 Fotozellen. Die Gewichte waren Drehwiderstände, die kleine Motoren verstellten.
   wirkung: >-
-    Die Presse versprach denkende Maschinen. 1969 zeigten Marvin Minsky und Seymour Papert, was ein einzelnes Neuron nicht kann, und das
-    Geld versiegte. In vielen Schichten gestapelt, wurde es fünfzig Jahre später zur Grundlage der heutigen KI.
+    Die Presse versprach denkende Maschinen. 1969 zeigten Marvin Minsky und Seymour Papert, was ein einzelnes Neuron
+    nicht kann, und das Geld versiegte. In vielen Schichten gestapelt, wurde es fünfzig Jahre später zur Grundlage der
+    heutigen KI.
   besonders: >-
-    Die New York Times schrieb 1958, die Marine erwarte einen Rechner, der gehen, sprechen, sehen und sich seiner selbst bewusst sein
-    werde.
+    Die New York Times schrieb 1958, die Marine erwarte einen Rechner, der gehen, sprechen, sehen und sich seiner selbst
+    bewusst sein werde.
   stationen:
     - { jahr: 1956, art: erfindung, ort: "Hanover, USA", region: nordamerika, lat: 43.7, lon: -72.29, text: "Eine Sommertagung in Dartmouth gibt der künstlichen Intelligenz ihren Namen." }
     - { jahr: 1958, art: erfindung, ort: "Buffalo, USA", region: nordamerika, lat: 42.89, lon: -78.88, text: "Rosenblatts Perzeptron." }
@@ -633,21 +654,21 @@
     - { name: Robert Noyce, leben: "1927–1990", rolle: "fand den Weg, der sich fertigen lässt" }
   materialien: [Silizium, Siliziumdioxid, Aluminium]
   problem: >-
-    Schaltungen mit Zehntausenden Teilen hatten Hunderttausende Lötstellen, von Hand gesetzt. Eine schlechte genügte. Ingenieure nannten
-    das die Tyrannei der Zahlen.
+    Schaltungen mit Zehntausenden Teilen hatten Hunderttausende Lötstellen, von Hand gesetzt. Eine schlechte genügte.
+    Ingenieure nannten das die Tyrannei der Zahlen.
   funktion: >-
-    Transistoren, Widerstände und Kondensatoren lassen sich alle aus Silizium machen. Noyce legte sie nebeneinander unter eine isolierende
-    Glasschicht, ätzte Löcher hinein und dampfte Leiterbahnen aus Aluminium darüber. Herstellung und Verdrahtung wurden ein einziger
-    Druckvorgang.
+    Transistoren, Widerstände und Kondensatoren lassen sich alle aus Silizium machen. Noyce legte sie nebeneinander
+    unter eine isolierende Glasschicht, ätzte Löcher hinein und dampfte Leiterbahnen aus Aluminium darüber. Herstellung
+    und Verdrahtung wurden ein einziger Druckvorgang.
   herstellung: >-
-    Kilby war neu bei Texas Instruments und hatte noch keinen Anspruch auf Sommerurlaub. Allein im Labor kam ihm die Idee. Sein Muster aus
-    Germanium verband er mit fliegenden Golddrähten.
+    Kilby war neu bei Texas Instruments und hatte noch keinen Anspruch auf Sommerurlaub. Allein im Labor kam ihm die
+    Idee. Sein Muster aus Germanium verband er mit fliegenden Golddrähten.
   wirkung: >-
-    Die ersten Käufer waren Raketenbauer und das Apollo-Programm. 1965 sagte Gordon Moore voraus, dass sich die Zahl der Bauteile
-    regelmäßig verdoppelt. Das hielt über fünfzig Jahre.
+    Die ersten Käufer waren Raketenbauer und das Apollo-Programm. 1965 sagte Gordon Moore voraus, dass sich die Zahl der
+    Bauteile regelmäßig verdoppelt. Das hielt über fünfzig Jahre.
   besonders: >-
-    Noyce und Moore gehörten zu acht Männern, die 1957 ihren schwierigen Chef Shockley verließen und Fairchild gründeten. Aus dieser Firma
-    ging ein großer Teil des Silicon Valley hervor.
+    Noyce und Moore gehörten zu acht Männern, die 1957 ihren schwierigen Chef Shockley verließen und Fairchild
+    gründeten. Aus dieser Firma ging ein großer Teil des Silicon Valley hervor.
   stationen:
     - { jahr: 1958, art: erfindung, ort: "Dallas, USA", region: nordamerika, lat: 32.93, lon: -96.75, text: "Kilbys Muster schwingt am 12. September." }
     - { jahr: 1959, art: erfindung, ort: "Palo Alto, USA", region: nordamerika, lat: 37.42, lon: -122.1, text: "Noyces Entwurf mit aufgedruckten Leitungen." }
@@ -678,14 +699,16 @@
   problem: >-
     Bisherige Transistoren brauchten einen ständigen Steuerstrom. Viele davon auf engem Raum wurden heiß.
   funktion: >-
-    Über dem Silizium liegt eine hauchdünne Glasschicht, darauf eine Elektrode. Legt man Spannung an, zieht ihr Feld Elektronen unter das
-    Glas, und es bildet sich ein leitender Kanal. Nimmt man sie weg, verschwindet er. Durch die Elektrode selbst fließt kein Strom.
+    Über dem Silizium liegt eine hauchdünne Glasschicht, darauf eine Elektrode. Legt man Spannung an, zieht ihr Feld
+    Elektronen unter das Glas, und es bildet sich ein leitender Kanal. Nimmt man sie weg, verschwindet er. Durch die
+    Elektrode selbst fließt kein Strom.
   herstellung: >-
-    Freie Bindungen an der Siliziumoberfläche hatten das Feld bisher abgeschirmt. Atalla ließ sorgfältig Oxid aufwachsen und sättigte sie
-    ab.
+    Freie Bindungen an der Siliziumoberfläche hatten das Feld bisher abgeschirmt. Atalla ließ sorgfältig Oxid aufwachsen
+    und sättigte sie ab.
   wirkung: >-
-    Man kann ihn immer weiter verkleinern, dabei wird er schneller und sparsamer. Das trug fünfzig Jahre Fortschritt. Heute umschließt die
-    Elektrode den Kanal von allen Seiten, weil sonst selbst im ausgeschalteten Zustand Strom fließt.
+    Man kann ihn immer weiter verkleinern, dabei wird er schneller und sparsamer. Das trug fünfzig Jahre Fortschritt.
+    Heute umschließt die Elektrode den Kanal von allen Seiten, weil sonst selbst im ausgeschalteten Zustand Strom
+    fließt.
   besonders: >-
     Die Bell Labs hielten ihn für langsam und wenig nützlich. Kahng schlug schon 1961 vor, ganze Schaltungen daraus zu bauen.
   stationen:
@@ -713,18 +736,18 @@
     - { name: Gordon Gould, leben: "1920–2005", rolle: "prägte den Namen und stritt dreißig Jahre um Patente" }
   materialien: [Rubin, Spiegel, Blitzlampe]
   problem: >-
-    Lampenlicht läuft in alle Richtungen und mischt alle Farben. Forscher wünschten sich einen Strahl, der so geordnet ist wie eine
-    Radiowelle.
+    Lampenlicht läuft in alle Richtungen und mischt alle Farben. Forscher wünschten sich einen Strahl, der so geordnet
+    ist wie eine Radiowelle.
   funktion: >-
-    Man hebt viele Atome mit einem Blitz auf eine höhere Stufe. Fliegt ein Lichtteilchen vorbei, gibt ein Atom ein zweites ab, das ihm
-    völlig gleicht. Zwei Spiegel werfen das Licht hin und her, aus zwei werden vier, aus vier acht. Einer ist etwas durchlässig, dort tritt
-    der Strahl aus.
+    Man hebt viele Atome mit einem Blitz auf eine höhere Stufe. Fliegt ein Lichtteilchen vorbei, gibt ein Atom ein
+    zweites ab, das ihm völlig gleicht. Zwei Spiegel werfen das Licht hin und her, aus zwei werden vier, aus vier acht.
+    Einer ist etwas durchlässig, dort tritt der Strahl aus.
   herstellung: >-
-    Fachleute hielten Rubin für ungeeignet. Maiman rechnete nach, steckte einen fingerlangen Stab in eine gewendelte Blitzlampe und
-    drückte ab.
+    Fachleute hielten Rubin für ungeeignet. Maiman rechnete nach, steckte einen fingerlangen Stab in eine gewendelte
+    Blitzlampe und drückte ab.
   wirkung: >-
-    Laser schneiden Stahl und Hornhaut, lesen Preisschilder, tragen das Internet durch Glasfasern und erzeugen das Licht, mit dem Chips
-    belichtet werden.
+    Laser schneiden Stahl und Hornhaut, lesen Preisschilder, tragen das Internet durch Glasfasern und erzeugen das
+    Licht, mit dem Chips belichtet werden.
   besonders: >-
     Eine führende Fachzeitschrift lehnte Maimans Aufsatz ab. Er erschien auf einer knappen Seite in Nature.
   stationen:
@@ -733,7 +756,7 @@
   links:
     - { von: quantenmechanik, typ: technisch, text: "Feste Energiestufen machen gleiche Lichtteilchen möglich." }
     - { von: radar, typ: historisch, text: "Townes kam von der Mikrowellentechnik." }
-    - { von: optik, typ: historisch, text: "Tausend Jahre nach Ibn al-Haitham lässt sich Licht ordnen." }
+    - { von: optik, typ: historisch, text: "Fast tausend Jahre nach Ibn al-Haitham lässt sich Licht ordnen." }
   quellen: [maiman-1960, hecht-2005]
 
 - id: roboter
@@ -751,17 +774,17 @@
     - { name: Joseph Engelberger, leben: "1925–2015", rolle: "machte daraus ein Unternehmen" }
   materialien: [Stahl, Hydraulik, Magnettrommel]
   problem: >-
-    Automaten konnten eine einzige Bewegung. Änderte sich das Produkt, baute man sie um. Manche Arbeiten waren für Menschen zu heiß, zu
-    giftig oder zu eintönig.
+    Automaten konnten eine einzige Bewegung. Änderte sich das Produkt, baute man sie um. Manche Arbeiten waren für
+    Menschen zu heiß, zu giftig oder zu eintönig.
   funktion: >-
-    Man führt den Arm einmal durch die Bewegung, er merkt sich die Stellung jedes Gelenks. Beim Abspielen vergleicht er ständig, wo er ist
-    und wo er sein soll, und steuert nach. Eine neue Aufgabe ist nur eine neue Aufzeichnung.
+    Man führt den Arm einmal durch die Bewegung, er merkt sich die Stellung jedes Gelenks. Beim Abspielen vergleicht er
+    ständig, wo er ist und wo er sein soll, und steuert nach. Eine neue Aufgabe ist nur eine neue Aufzeichnung.
   herstellung: >-
-    Sechs Gelenke genügen, um jeden Punkt aus jeder Richtung zu erreichen. Früher bewegte sie Öldruck, heute sind es Elektromotoren mit
-    fein untersetzten Getrieben.
+    Sechs Gelenke genügen, um jeden Punkt aus jeder Richtung zu erreichen. Früher bewegte sie Öldruck, heute sind es
+    Elektromotoren mit fein untersetzten Getrieben.
   wirkung: >-
-    Schweißen, Lackieren und Stapeln übernahmen Maschinen. Weltweit arbeiten über vier Millionen, mehr als die Hälfte der neuen in China.
-    Vielerorts verschwanden Fabrikjobs, anderswo entstanden neue.
+    Schweißen, Lackieren und Stapeln übernahmen Maschinen. Weltweit arbeiten über vier Millionen, mehr als die Hälfte
+    der neuen in China. Vielerorts verschwanden Fabrikjobs, anderswo entstanden neue.
   besonders: >-
     Das Wort Roboter stammt aus einem tschechischen Theaterstück von Karel Čapek aus dem Jahr 1920. Robota heißt Fronarbeit.
   stationen:
@@ -790,15 +813,15 @@
   problem: >-
     Fluglotsen tippten Kennungen ab, die sie vor sich auf dem Schirm sahen. Das kostete Zeit und erzeugte Fehler.
   funktion: >-
-    Unter dem Glas liegt ein Gitter durchsichtiger Leiterbahnen mit einem schwachen Feld. Der Körper besteht größtenteils aus salzigem
-    Wasser und leitet. Nähert sich ein Finger, zieht er Ladung ab. Der Chip misst an allen Kreuzungen und errechnet die Mitte, auch für
-    mehrere Finger zugleich.
+    Unter dem Glas liegt ein Gitter durchsichtiger Leiterbahnen mit einem schwachen Feld. Der Körper besteht
+    größtenteils aus salzigem Wasser und leitet. Nähert sich ein Finger, zieht er Ladung ab. Der Chip misst an allen
+    Kreuzungen und errechnet die Mitte, auch für mehrere Finger zugleich.
   herstellung: >-
-    Heute dampft man eine Schicht aus Indium und Zinn auf Glas, so dünn, dass man hindurchsehen kann. Indium ist selten und fällt fast nur
-    als Nebenprodukt von Zink an.
+    Heute dampft man eine Schicht aus Indium und Zinn auf Glas, so dünn, dass man hindurchsehen kann. Indium ist selten
+    und fällt fast nur als Nebenprodukt von Zink an.
   wirkung: >-
-    Jahrzehntelang fand man ihn vor allem an Automaten. 2007 verschwand mit ihm die Tastatur vom Telefon. Kleinkinder, die nicht lesen können,
-    bedienen seither Computer.
+    Jahrzehntelang fand man ihn vor allem an Automaten. 2007 verschwand mit ihm die Tastatur vom Telefon. Kleinkinder,
+    die nicht lesen können, bedienen seither Computer.
   besonders: >-
     Das CERN baute sich ab 1973 eigene Berührungsbildschirme, um damit einen Teilchenbeschleuniger zu steuern.
   stationen:
@@ -827,15 +850,15 @@
     - { name: Narinder Singh Kapany, leben: "1926–2020", rolle: "leitete in den Fünfzigern Bilder durch Faserbündel" }
   materialien: [Quarzglas, Germanium, Kunststoffhülle]
   problem: >-
-    Kupferkabel wurden mit jeder höheren Frequenz verlustreicher. Licht könnte weit mehr Daten tragen, doch Glas verschluckte es nach
-    wenigen Metern.
+    Kupferkabel wurden mit jeder höheren Frequenz verlustreicher. Licht könnte weit mehr Daten tragen, doch Glas
+    verschluckte es nach wenigen Metern.
   funktion: >-
-    Der Kern besteht aus etwas dichterem Glas als der Mantel. Licht, das flach auf die Grenze trifft, wird vollständig zurückgeworfen und
-    läuft so um Kurven. Ein Laser blinkt Milliarden Mal in der Sekunde, viele Farben zugleich. Alle achtzig bis hundert Kilometer frischt
-    ein Verstärker das Licht auf.
+    Der Kern besteht aus etwas dichterem Glas als der Mantel. Licht, das flach auf die Grenze trifft, wird vollständig
+    zurückgeworfen und läuft so um Kurven. Ein Laser blinkt Milliarden Mal in der Sekunde, viele Farben zugleich. Alle
+    achtzig bis hundert Kilometer frischt ein Verstärker das Licht auf.
   herstellung: >-
-    Reinstes Glas wächst aus Gas Schicht um Schicht in einem Rohr. Man schmilzt es zu einem Stab und zieht daraus in einem Turm einen
-    Faden, dünner als ein Haar und viele Kilometer lang.
+    Reinstes Glas wächst aus Gas Schicht um Schicht in einem Rohr. Man schmilzt es zu einem Stab und zieht daraus in
+    einem Turm einen Faden, dünner als ein Haar und viele Kilometer lang.
   wirkung: >-
     Über 95 Prozent des Datenverkehrs zwischen Kontinenten laufen durch Fasern am Meeresgrund. Eine einzelne trägt Millionen
     Videogespräche zugleich.
@@ -870,22 +893,24 @@
     - { name: Gonjiro Inazuka, leben: "1897–1988", rolle: "züchtete den Weizen Norin 10, von dem der kurze Halm stammt" }
   materialien: [Saatgut, Stickstoffdünger, Pumpen, Pflanzenschutzmittel]
   problem: >-
-    Die Bevölkerung wuchs schneller als die Ernte. Düngte man alte Sorten, wurden die Ähren so schwer, dass der Halm umknickte.
+    Die Bevölkerung wuchs schneller als die Ernte. Düngte man alte Sorten, wurden die Ähren so schwer, dass der Halm
+    umknickte.
   funktion: >-
-    Zwergwuchsgene halten den Halm kurz. Was die Pflanze an Stroh spart, steckt sie ins Korn, und sie bleibt auch bei viel Dünger stehen.
-    Borlaug züchtete abwechselnd im Hochland und am Meer. So gewann er zwei Ernten im Jahr und Sorten, denen die Tageslänge gleichgültig
-    ist.
+    Zwergwuchsgene halten den Halm kurz. Was die Pflanze an Stroh spart, steckt sie ins Korn, und sie bleibt auch bei
+    viel Dünger stehen. Borlaug züchtete abwechselnd im Hochland und am Meer. So gewann er zwei Ernten im Jahr und
+    Sorten, denen die Tageslänge gleichgültig ist.
   herstellung: >-
-    Jede Kreuzung entsteht von Hand: Man entfernt die Staubbeutel einer Blüte und bestäubt sie mit einer anderen. Tausende Linien wachsen
-    nebeneinander, die meisten verwirft man.
+    Jede Kreuzung entsteht von Hand: Man entfernt die Staubbeutel einer Blüte und bestäubt sie mit einer anderen.
+    Tausende Linien wachsen nebeneinander, die meisten verwirft man.
   wirkung: >-
-    Indien verdreifachte seine Weizenernte binnen gut zwanzig Jahren. Hungersnöte wurden seltener. Zugleich sanken Grundwasserspiegel,
-    Böden versalzten, alte Sorten verschwanden, und Kleinbauern ohne Geld für Dünger blieben zurück.
+    Indien verdreifachte seine Weizenernte binnen gut zwanzig Jahren. Hungersnöte wurden seltener. Zugleich sanken
+    Grundwasserspiegel, Böden versalzten, alte Sorten verschwanden, und Kleinbauern ohne Geld für Dünger blieben zurück.
   besonders: >-
-    Der entscheidende Weizen kam aus Japan. Ein amerikanischer Berater hatte dort 1946 Körner eingesammelt und nach Hause geschickt.
+    Der entscheidende Weizen kam aus Japan. Ein amerikanischer Berater hatte dort 1946 Körner eingesammelt und nach
+    Hause geschickt.
   debatte: >-
-    Große Teile Afrikas profitierten kaum: Dort wachsen andere Pflanzen, es fehlten Wasser, Straßen und Kredite. Ob mehr Ertrag oder
-    gerechtere Verteilung den Hunger besiegt, bleibt umstritten.
+    Große Teile Afrikas profitierten kaum: Dort wachsen andere Pflanzen, es fehlten Wasser, Straßen und Kredite. Ob mehr
+    Ertrag oder gerechtere Verteilung den Hunger besiegt, bleibt umstritten.
   stationen:
     - { jahr: 1954, art: weiterentwicklung, ort: "Ciudad Obregón, Mexiko", region: mesoamerika, lat: 27.49, lon: -109.94, text: "Borlaug kreuzt die japanischen Zwerggene ein." }
     - { jahr: 1966, art: erfindung, ort: "Los Baños, Philippinen", region: suedostasien, lat: 14.17, lon: 121.25, text: "Der Reis IR8 wird freigegeben." }

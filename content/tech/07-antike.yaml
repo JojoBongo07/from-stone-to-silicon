@@ -25,8 +25,8 @@
     Kleine Trupps konnten nun bauen, wofür man vorher Heere brauchte. Tempel, Häfen, Theater und Schiffsladungen
     hängen an diesem Prinzip, später Kathedralen und Containerhäfen.
   besonders: >-
-    Schon um 700 v. Chr. haben Tempelsteine bei Korinth Rillen für Seile. Man hob sie wohl mit einfachen Geräten an,
-    fast zwei Jahrhunderte vor den ersten Spuren echter Kräne.
+    Schon zwischen 700 und 650 v. Chr. haben Tempelsteine bei Korinth Rillen für Seile. Man hob sie wohl mit einfachen
+    Geräten an, rund 150 Jahre vor den ersten Spuren echter Kräne.
   stationen:
     - { jahr: -700, art: entdeckung, ort: "Korinth und Isthmia, Griechenland", region: europa, lat: 37.91, lon: 22.99, text: "Seilrillen an Steinblöcken belegen erste Hebeversuche." }
     - { jahr: -515, art: erfindung, ort: "Griechenland", region: europa, lat: 37.97, lon: 23.73, text: "Löcher für Zangen und Wolf zeigen, dass Kräne die Rampen ablösen." }
@@ -97,8 +97,8 @@
     Die Sehne rastet hinter einem Haken ein. Ein kleiner Hebel mit günstigen Längen hält weit über hundert Kilogramm Zugkraft und löst sich mit
     einem Finger. Gespannt wird vorher, mit Armen, Füßen oder Winde. Danach kann der Schütze in Ruhe zielen.
   herstellung: >-
-    Der chinesische Abzug besteht aus wenigen gegossenen Bronzeteilen, die mit Bolzen gehalten werden. Tausende fand man
-    bei der Terrakotta-Armee, so ähnlich, dass ihre Maße nur um Bruchteile eines Millimeters schwanken.
+    Der chinesische Abzug besteht aus wenigen gegossenen Bronzeteilen, die mit Bolzen gehalten werden. Über zweihundert
+    fand man bei der Terrakotta-Armee, so ähnlich, dass ihre Maße nur um Bruchteile eines Millimeters schwanken.
   wirkung: >-
     Mit kurzer Ausbildung konnten viele Soldaten mit großer Wucht schießen. Verlässliche Bauteile wurden zur
     Staatsaufgabe, samt Prüfstempel und Verantwortlichen.
@@ -140,7 +140,7 @@
     Nachrichten, Waren, Religionen und Krankheiten reisten nun schneller. Viele Linien sind noch heute Hauptstraßen.
     Straßen dienten zugleich der Kontrolle: Auf ihnen kam auch die Armee.
   besonders: >-
-    Eine Kartierung von 2025 zählt für das Römische Reich um 150 n. Chr. fast 300000 Kilometer Straßen. Nur bei knapp
+    Eine Kartierung von 2025 zählt für das Römische Reich um 150 n. Chr. fast 300 000 Kilometer Straßen. Nur bei knapp
     drei Prozent ist der genaue Verlauf gesichert.
   stationen:
     - { jahr: -500, art: weiterentwicklung, ort: "Susa bis Sardes, Persisches Reich", region: westasien, lat: 32.19, lon: 48.25, text: "Königsstraße mit Reiterstationen, rund 2500 Kilometer lang." }
@@ -176,8 +176,8 @@
     Rom hatte in der Kaiserzeit elf große Leitungen. Sie speisten Brunnen, Bäder, Latrinen und die Häuser der Reichen.
     Wasser wurde zur öffentlichen Leistung und zum Zeichen von Macht.
   besonders: >-
-    Die Leitung nach Nîmes, zu der der Pont du Gard gehört, ist rund 50 Kilometer lang und fällt dabei nur etwa
-    17 Meter. Das sind im Schnitt gut 30 Zentimeter pro Kilometer.
+    Die Leitung nach Nîmes, zu der der Pont du Gard gehört, ist rund 50 Kilometer lang und fällt dabei nur
+    13 bis 17 Meter, die Angaben schwanken. Das sind im Schnitt 25 bis 34 Zentimeter pro Kilometer.
   debatte: >-
     Große Wasserleitungen sind keine römische Erfindung. Der assyrische König Sanherib ließ um 690 v. Chr. bei Jerwan
     einen steinernen Aquädukt für Ninive bauen, auf Samos grub man um 530 v. Chr. einen Tunnel von beiden Seiten.
@@ -189,7 +189,7 @@
     - { von: kanalisation, typ: historisch, text: "Sauberes Wasser hinein, schmutziges hinaus: Beides gehört zusammen." }
     - { von: qanat, typ: parallel, text: "Auch dort trägt ein genaues Gefälle das Wasser." }
     - { von: kalkputz, typ: technisch, text: "Die Auskleidung ist ein weiterentwickelter Kalkputz." }
-  quellen: [hodge-1992, unesco-pont-du-gard, oleson-2009, hodge-2013]
+  quellen: [hodge-1992, unesco-pont-du-gard, pont-du-gard-monument, oleson-2009, hodge-2013]
   labor: bewaesserung
 
 - id: wootz
@@ -323,7 +323,7 @@
   genauigkeit: circa
   name: Wassermühle
   auch: [Wasserrad, Barbegal, Zahnradgetriebe, Vitruv]
-  kurz: Zum ersten Mal arbeitet kein Körper. Der Fluss dreht das Rad, ein Zahnrad lenkt die Bewegung zum Mahlstein.
+  kurz: Kein Mensch und kein Tier muss mehr drehen. Der Fluss treibt das Rad, ein Zahnrad lenkt die Bewegung zum Mahlstein.
   materialien: [Holz, Stein, Eisen]
   problem: >-
     Mehl für eine Familie zu mahlen kostete Stunden am Tag, fast immer die Arbeit von Frauen und Versklavten. In
@@ -459,7 +459,7 @@
     - { jahr: -50, art: erfindung, ort: "Jerusalem", region: westasien, lat: 31.776, lon: 35.232, text: "Werkstattabfall mit den ersten Versuchen, Glas zu blasen." }
     - { jahr: 20, art: verbreitung, ort: "Italien", region: europa, lat: 45.77, lon: 13.37, text: "Glasmacher aus dem Osten gründen Werkstätten, geblasenes Glas wird Alltagsware." }
   links:
-    - { von: glas, typ: technisch, text: "Der Werkstoff war seit über tausend Jahren bekannt." }
+    - { von: glas, typ: technisch, text: "Der Werkstoff war seit über zweitausend Jahren bekannt." }
     - { von: eisen, typ: technisch, text: "Die Glasmacherpfeife ist ein Eisenrohr." }
   quellen: [stern-1999, larson-2019]
 
@@ -698,7 +698,7 @@
   kategorie: verkehr
   art: erfindung
   gewicht: 1
-  jahr: 320
+  jahr: 322
   genauigkeit: circa
   name: Steigbügel
   auch: [Sattel, Reiterei, Panzerreiter]
@@ -717,19 +717,21 @@
     Reiten wurde sicherer und schneller zu lernen, für Krieger, Boten und Reisende. Über die Steppe gelangte der Bügel mit
     den Awaren nach Europa.
   besonders: >-
-    Eine Tonfigur aus Changsha von 302 trägt nur einen einzigen, kurzen Bügel. Er half wohl beim Aufsteigen und noch
-    nicht beim Reiten.
+    Die ältesten Grabfiguren zeigen nur links einen einzigen, kurzen Bügel. Er half wohl beim Aufsteigen und noch nicht
+    beim Reiten. Bis zum Paar vergingen einige Jahrzehnte.
   debatte: >-
     Der Historiker Lynn White erklärte 1962 das Rittertum aus dem Steigbügel. Heute gilt das als überzogen: Lehen, Pferde
     und Waffen hatten viele Ursachen.
   stationen:
-    - { jahr: 302, art: erfindung, ort: "Changsha, China", region: ostasien, lat: 28.2, lon: 112.97, text: "Tonreiter mit einem einzelnen Bügel." }
-    - { jahr: 350, art: weiterentwicklung, ort: "Nordostchina", region: ostasien, lat: 41.6, lon: 120.5, text: "Paarweise Bügel in Gräbern von Reitern." }
+    - { jahr: 271, art: erfindung, ort: "Nanjing, China", region: ostasien, lat: 32.06, lon: 118.8, umstritten: true, text: "Reiterfigur mit einem einzelnen Bügel, wohl aus dem Todesjahr des Generals, in dessen Grab sie stand." }
+    - { jahr: 302, art: erfindung, ort: "Changsha, China", region: ostasien, lat: 28.2, lon: 112.97, text: "Tonreiter mit einem einzelnen Bügel, nach Regierungsjahren datiert." }
+    - { jahr: 322, art: weiterentwicklung, ort: "Nanjing, China", region: ostasien, lat: 32.1, lon: 118.82, text: "Tonpferd mit Bügeln auf beiden Seiten." }
+    - { jahr: 350, art: verbreitung, ort: "Nordostchina", region: ostasien, lat: 41.6, lon: 120.5, text: "Paarweise Bügel in Gräbern von Reitern." }
     - { jahr: 580, art: verbreitung, ort: "Karpatenbecken", region: europa, lat: 47.0, lon: 19.5, text: "Awaren bringen eiserne Steigbügel nach Europa." }
   links:
     - { von: pferd, typ: historisch, text: "Geritten wurde lange vorher." }
     - { von: eisen, typ: technisch, text: "Geschmiedete Bügel halten auch einen gepanzerten Reiter." }
-  quellen: [dien-2017, white-1962]
+  quellen: [bayarsaikhan-2024, dien-2017, white-1962]
 
 - id: zucker
   epoche: antike

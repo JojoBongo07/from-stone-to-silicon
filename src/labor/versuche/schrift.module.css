@@ -12,6 +12,7 @@
   position: relative;
   display: grid;
   flex: 0 1 7.5rem;
+  container-type: inline-size;
   gap: var(--a1);
   min-width: 0;
   padding: var(--a2) var(--a2) var(--a1);
@@ -46,6 +47,7 @@
 }
 .leiste span {
   overflow: hidden;
+  font-size: clamp(0.6875rem, 18cqi, var(--g-1));
   text-align: center;
   text-overflow: ellipsis;
 }

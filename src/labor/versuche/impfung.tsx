@@ -111,7 +111,7 @@ export default function Impfung() {
     const kern = `Nach ${zahl(s.tag)} Tagen ist es vorbei. ${je / LEUTE > 0.995 ? 'Fast alle' : `${zahl(je)} von ${zahl(LEUTE)} Menschen`} waren krank.`;
     if (s.ring)
       return setBefund({
-        text: `${kern} Dafür waren ${zahl(s.impfungen)} Impfungen nötig, also ${zahl(anteil * 100, 0)} Prozent.${je / LEUTE < 0.05 ? (anteil < 1 / 3 ? ' Die Ketten sind an den Rändern der Ringe gerissen.' : ' Einige Fälle sprangen über die Ringe hinaus. Ein neuer Ausbruch kann glimpflicher laufen.') : ''}`,
+        text: `${kern} Dafür ${s.impfungen === 1 ? 'war eine Impfung' : `waren ${zahl(s.impfungen)} Impfungen`} nötig, also ${zahl(anteil * 100, 0)} Prozent.${je / LEUTE < 0.05 ? (anteil < 1 / 3 ? ' Die Ketten sind an den Rändern der Ringe gerissen.' : ' Einige Fälle sprangen über die Ringe hinaus. Ein neuer Ausbruch kann glimpflicher laufen.') : ''}`,
         art: je / LEUTE < 0.05 ? 'gut' : 'schlecht',
       });
     if (geimpft === 0)

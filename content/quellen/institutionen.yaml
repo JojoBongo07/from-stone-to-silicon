@@ -253,6 +253,11 @@
   autoren: "NASA"
   titel: "Apollo 11"
   url: https://www.nasa.gov/mission/apollo-11/
+- id: nasa-artemis2
+  typ: institution
+  autoren: "NASA"
+  titel: "Artemis II"
+  url: https://www.nasa.gov/mission/artemis-ii/
 - id: nasa-iss
   typ: institution
   autoren: "NASA"

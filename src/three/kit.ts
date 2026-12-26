@@ -111,7 +111,46 @@ export function dreh(
       if (reihen[i]!.r > 1e-6) idx.push(a, b, a + 1);
       if (reihen[i + 1]!.r > 1e-6) idx.push(a + 1, b, b + 1);
     }
+  if (bis - von < Math.PI * 2 - 1e-3) {
+    const wand = wandprofil(profil);
+    if (wand) {
+      const drei = THREE.ShapeUtils.triangulateShape(
+        wand.map(([r, y]) => new THREE.Vector2(r, y)),
+        [],
+      );
+      for (const s of [-1, 1]) {
+        const a = s < 0 ? von : bis,
+          c = Math.cos(a),
+          q = Math.sin(a),
+          o = pos.length / 3;
+        for (const [r, y] of wand) {
+          pos.push(r * c, y, r * q);
+          nor.push(-q * s, 0, c * s);
+          td.push(r * c, y, r * q, 0);
+        }
+        for (const [i, j, k] of drei as [number, number, number][]) {
+          const [u, v, w] = [wand[i]!, wand[j]!, wand[k]!],
+            links = (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0]) > 0;
+          if (links === s > 0) idx.push(o + i, o + j, o + k);
+          else idx.push(o + i, o + k, o + j);
+        }
+      }
+    }
+  }
   return bau(pos, nor, td, idx);
+}
+
+/**
+ * Umschließt das Profil eine Wand, bekommt ein angeschnittener Drehkörper dort eine Schnittfläche.
+ * Eine einfache Haut, etwa der Glaskolben einer Lampe, bleibt offen.
+ */
+function wandprofil(p: P2[]): P2[] | null {
+  const a = p[0]!,
+    z = p.at(-1)!;
+  if (p.length < 4) return null;
+  if (Math.hypot(a[0] - z[0], a[1] - z[1]) < 1e-6) return p.slice(0, -1);
+  const hoch = Math.max(...p.map((q) => q[1])) - Math.min(...p.map((q) => q[1]));
+  return a[0] < 1e-6 && z[0] < 1e-6 && Math.abs(a[1] - z[1]) < hoch * 0.3 ? p : null;
 }
 
 /** Zylinder oder Kegelstumpf mit Deckeln und kleiner Fase, Mitte im Ursprung */

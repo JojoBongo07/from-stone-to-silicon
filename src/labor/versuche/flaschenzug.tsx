@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { klang } from '../../core/klang.ts';
-import { zahl } from '../../core/time.ts';
+import { viele, zahl } from '../../core/time.ts';
 import { daempfe } from '../../three/buehne.ts';
 import { figur } from '../../three/figuren.ts';
 import { Bau, GRAD, huelse, kasten, ring, rohr, rundum, strang, zyl, type V3 } from '../../three/kit.ts';
@@ -113,7 +113,7 @@ export default function Flaschenzug() {
       <Tisch>
         <Leinwand
           r={r}
-          label={`Hebegerüst mit Flaschenzug. ${LASTEN[last].name}, ${kg} Kilogramm, an ${n} Seilsträngen, ${zahl(hub, 2)} Meter über dem Boden.`}
+          label={`Hebegerüst mit Flaschenzug. ${LASTEN[last].name}, ${kg} Kilogramm, an ${viele(n, 'einem Seilstrang', 'Seilsträngen')}, ${zahl(hub, 2)} Meter über dem Boden.`}
         />
       </Tisch>
       <Griffe>

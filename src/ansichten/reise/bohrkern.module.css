@@ -1,10 +1,9 @@
 .leiste {
-  padding: 0 clamp(var(--a4), 2.2vw, var(--a6));
+  padding: var(--a3) clamp(var(--a4), 2.2vw, var(--a6)) 0;
 }
 .kern {
   position: relative;
   height: 2.5rem;
-  margin-top: var(--a3);
 }
 .bild {
   position: absolute;
@@ -85,6 +84,12 @@
   .fuss p {
     grid-template-columns: minmax(0, 1fr);
   }
+  .fuss {
+    gap: var(--a3);
+  }
+  .fuss strong {
+    font-size: 0.9375rem;
+  }
 }
 @media (max-width: 34.99rem),
   (max-width: 47.99rem) and (min-height: 30.01rem),
@@ -94,7 +99,6 @@
   }
   .kern {
     height: 1.75rem;
-    margin-top: 0;
   }
   .zeiger {
     top: auto;

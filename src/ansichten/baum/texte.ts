@@ -37,7 +37,8 @@ export const txt = mehrsprachig({
     vor: 'Nächster Schritt',
     zurueck: 'Voriger Schritt',
     wegTitel: 'Wie hängt das zusammen?',
-    wegHinweis: 'Wähle zwei Einträge. Gesucht wird der kürzeste Weg über belegte Verbindungen.',
+    wegHinweis:
+      'Wähle zwei Einträge, hier oder im Baum. Gesucht wird der kürzeste Weg über belegte Verbindungen.',
     von: 'Von',
     bis: 'Nach',
     wegGerichtet: (n: number) =>
@@ -45,6 +46,7 @@ export const txt = mehrsprachig({
     wegGemischt: (n: number) =>
       `Keine direkte Linie. Über gemeinsame Wurzeln und Folgen sind es ${n} Schritte.`,
     keinWeg: 'Zwischen diesen Einträgen gibt es im Archiv keinen Weg.',
+    wegGleich: 'Das ist zweimal derselbe Eintrag. Wähle für eines der Felder einen anderen.',
     tauschen: 'Richtung tauschen',
     wegBeispiele: 'Zum Beispiel',
     mitBildern: 'Vergrößere, um Bilder und Daten zu sehen.',

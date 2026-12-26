@@ -38,7 +38,7 @@
   links:
     - { von: gusseisen, typ: technisch, text: "Der Hochofen selbst war altbekannt." }
     - { von: bergbau, typ: technisch, text: "Steinkohle kommt aus der Tiefe." }
-    - { von: birkenpech, typ: technisch, text: "Verschwelen ohne Luft, ein uraltes Prinzip." }
+    - { von: birkenpech, typ: parallel, text: "Auch Birkenpech entstand, indem man etwas ohne Luft verschwelte." }
   quellen: [hyde-1973, allen-2009, unesco-ironbridge]
   labor: ofen
 
@@ -120,10 +120,10 @@
     Die Behörde bevorzugte lange die Methode der Monddistanzen, die Tobias Mayer und Nevil Maskelyne ausarbeiteten. Beide
     Verfahren wurden jahrzehntelang nebeneinander benutzt.
   stationen:
-    - { jahr: 1735, art: erfindung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "H1, 34 Kilogramm schwer, besteht die erste Probefahrt." }
+    - { jahr: 1735, art: erfindung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "H1, 34 Kilogramm schwer, besteht im Jahr darauf die Probefahrt nach Lissabon." }
     - { jahr: 1761, art: weiterentwicklung, ort: "Port Royal, Jamaika", region: mesoamerika, lat: 17.94, lon: -76.84, text: "H4 trifft die Länge auf wenige Kilometer." }
   links:
-    - { von: pendeluhr, typ: technisch, text: "Der Weg zur genauen Uhr begann mit dem Pendel, das auf See versagt." }
+    - { von: pendeluhr, typ: historisch, text: "Der Weg zur genauen Uhr begann mit dem Pendel, das auf See versagt." }
     - { von: weltkarte, typ: historisch, text: "Endlich ließen sich Orte richtig eintragen." }
     - { von: stahl, typ: technisch, text: "Federn aus gleichmäßigem Stahl." }
   quellen: [betts-2006, sobel-1995, landes-1983]
@@ -209,7 +209,7 @@
     Um Brauern die Leistung zu erklären, verglich Watt sie mit Pferden. Die Pferdestärke war geboren. Die Einheit, die heute
     seinen Namen trägt, hat sie abgelöst.
   debatte: >-
-    Watts Patent galt bis 1800. Manche meinen, es habe die Entwicklung der Hochdruckmaschine gebremst, andere halten den Schutz
+    Watts Patent von 1769 galt bis 1800. Manche meinen, es habe die Entwicklung der Hochdruckmaschine gebremst, andere halten den Schutz
     für die Voraussetzung der jahrelangen Finanzierung.
   stationen:
     - { jahr: 1765, art: erfindung, ort: "Glasgow, Schottland", region: europa, lat: 55.86, lon: -4.25, text: "Auf einem Sonntagsspaziergang kommt Watt der Gedanke." }
@@ -257,8 +257,8 @@
     - { jahr: 1783, art: erfindung, ort: "Annonay, Frankreich", region: europa, lat: 45.24, lon: 4.67, text: "Erster öffentlicher Aufstieg am 4. Juni." }
     - { jahr: 1783, art: erfindung, ort: "Paris, Frankreich", region: europa, lat: 48.86, lon: 2.27, text: "Am 21. November fliegen Pilâtre de Rozier und d’Arlandes 25 Minuten." }
   links:
-    - { von: papier, typ: technisch, text: "Die Hülle kam aus der Papiermühle der Familie." }
-    - { von: vakuum, typ: historisch, text: "Wer weiß, dass Luft etwas wiegt, kann auf ihr schwimmen." }
+    - { von: papier, typ: technisch, text: "Papier aus der eigenen Mühle machte den Stoff der Hülle dicht." }
+    - { von: vakuum, typ: historisch, text: "Schon 1670 entwarf Francesco Lana ein Luftschiff, das an luftleeren Kugeln schweben sollte." }
   quellen: [gillispie-1983, holmes-2013]
 
 - id: pockenimpfung
@@ -339,7 +339,7 @@
     - { von: bohrer, typ: technisch, text: "Drehen und Schneiden, seit der Steinzeit verwandt." }
     - { von: stahl, typ: technisch, text: "Nur harter Stahl schneidet Eisen." }
     - { von: watt, typ: historisch, text: "Dampfmaschinen verlangten genaue Teile und lieferten den Antrieb." }
-    - { von: flaschenzug, typ: historisch, text: "Die Marine brauchte 100000 Blöcke im Jahr, das war der Großauftrag." }
+    - { von: flaschenzug, typ: historisch, text: "Die Marine brauchte 100 000 Blöcke im Jahr, das war der Großauftrag." }
   quellen: [rolt-1965, hounshell-1984]
 
 - id: batterie
@@ -452,7 +452,7 @@
     Ein Weber schaffte nun allein und schneller, was zuvor zwei oder mehr taten. Die Trennung von Maschine und Programm war
     vollzogen. Charles Babbage wollte seinen Rechner so steuern, Herman Hollerith zählte mit Karten die Bevölkerung.
   besonders: >-
-    Babbage besaß ein gewebtes Porträt Jacquards. Es entstand aus 24000 Karten und ist so fein, dass Gäste es für einen
+    Babbage besaß ein gewebtes Porträt Jacquards. Es entstand aus 24 000 Karten und ist so fein, dass Gäste es für einen
     Kupferstich hielten.
   debatte: >-
     Seidenweber in Lyon sollen Jacquards Maschine verbrannt haben. Die Geschichte ist oft erzählt, sicher ist sie nicht. Verbreitet
@@ -584,7 +584,7 @@
   besonders: >-
     Der Dosenöffner kam erst rund fünfzig Jahre später. Auf frühen Dosen stand der Rat, Hammer und Meißel zu benutzen.
   stationen:
-    - { jahr: 1810, art: erfindung, ort: "Massy bei Paris, Frankreich", region: europa, lat: 48.73, lon: 2.27, text: "Appert veröffentlicht sein Verfahren und erhält 12000 Francs vom Staat." }
+    - { jahr: 1810, art: erfindung, ort: "Massy bei Paris, Frankreich", region: europa, lat: 48.73, lon: 2.27, text: "Appert veröffentlicht sein Verfahren und erhält 12 000 Francs vom Staat." }
     - { jahr: 1813, art: skalierung, ort: "London, England", region: europa, lat: 51.49, lon: -0.07, text: "Donkin und Hall liefern Dosen an die Marine." }
   links:
     - { von: kochen, typ: technisch, text: "Erhitzen macht Essen sicherer." }
@@ -606,7 +606,7 @@
   kurz: Zwei Räder hintereinander, und es fällt nicht um. Nichts verwandelt Muskelkraft sparsamer in Weg.
   personen:
     - { name: Karl Drais, leben: "1785–1851", rolle: "baute die Laufmaschine" }
-    - { name: John Kemp Starley, leben: "1855–1901", rolle: "brachte das Niederrad mit Kettenantrieb auf den Markt" }
+    - { name: John Kemp Starley, leben: "um 1855–1901", rolle: "brachte das Niederrad mit Kettenantrieb auf den Markt" }
   materialien: [Holz, Stahlrohr, Kautschuk]
   problem: >-
     Ein Pferd kostet Futter, auch wenn es steht. Wer zu Fuß geht, trägt bei jedem Schritt sein ganzes Gewicht.
@@ -809,7 +809,7 @@
   genauigkeit: genau
   name: Generator
   auch: [Dynamo, Induktion, Faraday, Siemens, Wechselstrom]
-  kurz: Bewegt man einen Magneten an einer Spule vorbei, fließt Strom. Fast aller Strom der Welt entsteht so.
+  kurz: Bewegt man einen Magneten an einer Spule vorbei, fließt Strom. Rund neun Zehntel des Stroms der Welt entstehen so.
   personen:
     - { name: Michael Faraday, leben: "1791–1867", rolle: "entdeckte die Induktion" }
     - { name: Hippolyte Pixii, leben: "1808–1835", rolle: "baute den ersten Handgenerator" }
@@ -907,7 +907,7 @@
     sie universell.
   herstellung: >-
     Tausende genau gleiche Teile wären nötig gewesen, größer als eine Lokomotive das Ganze. Babbage zerstritt sich mit seinem
-    Mechaniker, änderte ständig die Pläne, und die Regierung hatte schon für die einfachere Differenzmaschine 17000 Pfund bezahlt.
+    Mechaniker, änderte ständig die Pläne, und die Regierung hatte schon für die einfachere Differenzmaschine 17 000 Pfund bezahlt.
   wirkung: >-
     Unmittelbar fast keine. Die Pioniere der 1940er Jahre erfanden vieles neu. Ada Lovelace aber sah weiter: Eine solche Maschine
     könne alles verarbeiten, was sich in Zeichen und Regeln fassen lässt, sogar Musik.
@@ -924,7 +924,7 @@
   links:
     - { von: jacquard, typ: historisch, text: "Die Lochkarten übernahm Babbage ausdrücklich vom Webstuhl." }
     - { von: rechenmaschine, typ: technisch, text: "Zahnrad und Übertrag, nun von selbst aneinandergereiht." }
-    - { von: drehbank, typ: technisch, text: "Sein Mechaniker Joseph Clement hatte bei Maudslay gearbeitet." }
+    - { von: drehbank, typ: technisch, text: "Babbages Mechaniker Joseph Clement hatte bei Maudslay gearbeitet." }
     - { von: algebra, typ: historisch, text: "Verfahren in Schritten, die eine Maschine ausführen kann." }
   quellen: [bromley-1998, lovelace-2009, swade-2000, fuegi-2003, bromley-1982]
   labor: prozessor
@@ -938,15 +938,15 @@
   genauigkeit: genau
   name: Telegraf
   auch: [Morse, Morsecode, Cooke, Wheatstone, optischer Telegraf]
-  kurz: Eine Nachricht reist schneller als jeder Bote. Punkte und Striche auf einem Draht trennen zum ersten Mal Botschaft und Transport.
+  kurz: Eine Nachricht reist schneller als jeder Bote. Punkte und Striche auf einem Draht trennen endgültig Botschaft und Transport.
   personen:
     - { name: Samuel Morse, leben: "1791–1872", rolle: "entwickelte Schreibtelegraf und Code" }
     - { name: Alfred Vail, leben: "1807–1859", rolle: "Partner, arbeitete Gerät und Code mit aus" }
     - { name: Charles Wheatstone, leben: "1802–1875", rolle: "baute mit William Cooke den ersten kommerziellen Telegrafen" }
   materialien: [Kupferdraht, Batterie, Elektromagnet, Holzmasten]
   problem: >-
-    Eine Nachricht war so schnell wie das schnellste Pferd. Frankreichs Signaltürme waren schneller, versagten aber bei Nacht und
-    Nebel.
+    Meist war eine Nachricht nur so schnell wie das schnellste Pferd. Frankreichs Signaltürme waren schneller, versagten aber bei
+    Nacht und Nebel.
   funktion: >-
     Ein Taster schließt den Stromkreis, am anderen Ende zieht ein Elektromagnet einen Hebel an. Der Code übersetzt Buchstaben in
     kurze und lange Zeichen. Häufige bekommen die kürzesten: E ist ein Punkt. Ein Relais frischt das müde Signal unterwegs auf.
@@ -1008,11 +1008,12 @@
     - { jahr: 1804, art: erfindung, ort: "Hirayama, Kii, Japan", region: ostasien, lat: 34.27, lon: 135.4, text: "Hanaoka entfernt unter Vollnarkose einen Brusttumor." }
     - { jahr: 1846, art: verbreitung, ort: "Boston, USA", region: nordamerika, lat: 42.36, lon: -71.07, text: "Öffentliche Operation unter Äther am 16. Oktober." }
     - { jahr: 1847, art: verbreitung, ort: "Edinburgh, Schottland", region: europa, lat: 55.95, lon: -3.19, text: "James Young Simpson führt Chloroform bei Geburten ein." }
+    - { jahr: 1879, art: weiterentwicklung, ort: "Kahura, Bunyoro, heute Uganda", region: ostafrika, lat: 1.4, lon: 31.4, text: "Ein Reisender sieht einen Kaiserschnitt. Bananenwein betäubt die Mutter halb und reinigt Hände und Haut. Sie überlebt." }
   links:
     - { von: anatomie, typ: historisch, text: "Man wusste, wo zu schneiden wäre, aber nicht, wie es auszuhalten sei." }
     - { von: destillation, typ: technisch, text: "Äther entsteht aus Alkohol und Schwefelsäure." }
     - { von: chirurgie, typ: historisch, text: "Betäubende Tränke kannten viele Kulturen, verlässlich waren sie nicht." }
-  quellen: [bigelow-1846, motsuki-1970, dote-2016]
+  quellen: [bigelow-1846, motsuki-1970, dote-2016, davies-1959, nlm-kaiserschnitt]
 
 - id: naehmaschine
   epoche: dampf
@@ -1023,7 +1024,7 @@
   genauigkeit: genau
   name: Nähmaschine
   auch: [Singer, Howe, Steppstich, Konfektion]
-  kurz: Zwei Fäden, eine Nadel mit dem Öhr an der Spitze. Die erste Maschine, die in fast jeden Haushalt kam.
+  kurz: Zwei Fäden, eine Nadel mit dem Öhr an der Spitze. Eine der ersten Maschinen, die in Millionen Haushalte kamen.
   personen:
     - { name: Barthélemy Thimonnier, leben: "1793–1857", rolle: "Schneider, nähte ab 1830 mit Maschinen Uniformen" }
     - { name: Elias Howe, leben: "1819–1867", rolle: "patentierte den Steppstich mit zwei Fäden" }
@@ -1047,7 +1048,7 @@
     - { jahr: 1846, art: erfindung, ort: "Cambridge, USA", region: nordamerika, lat: 42.37, lon: -71.11, text: "Howes Patent." }
     - { jahr: 1851, art: skalierung, ort: "Boston und New York, USA", region: nordamerika, lat: 40.72, lon: -74.0, text: "Singers Maschine mit Fußantrieb und Ratenkauf." }
   links:
-    - { von: nadel, typ: technisch, text: "Die Nadel wandert ihr Öhr an die Spitze." }
+    - { von: nadel, typ: technisch, text: "Das Öhr der Nadel wandert an die Spitze." }
     - { von: webstuhl, typ: technisch, text: "Das Schiffchen kommt vom Webstuhl." }
     - { von: austauschteile, typ: historisch, text: "Mit ihnen wurde aus Handwerk Massenware." }
   quellen: [hounshell-1984, bently-2019]
@@ -1116,7 +1117,7 @@
   auch: [Trommelsprache, Schlitztrommel, Buschtelegraf, Kele, Lokele, Kongo, Kamerun, Manguaré, Bora, Tonsprache, Redundanz]
   kurz: Zwei Töne genügen, um ganze Sätze über viele Kilometer zu schicken. Wie alt die Kunst ist, weiß niemand. Ein genauer Bericht stammt von 1842.
   personen:
-    - { name: John F. Carrington, leben: "1914–1992", rolle: "Lehrer am Kongo, lernte selbst trommeln und entschlüsselte das Prinzip" }
+    - { name: John F. Carrington, leben: "1914–1985", rolle: "Missionar und Lehrer am Kongo, lernte selbst trommeln und beschrieb das Prinzip" }
   materialien: [Hartholz, Naturkautschuk]
   problem: >-
     Zwischen zwei Dörfern liegen Stunden Fußweg durch dichten Wald. Rufe tragen ein paar Hundert Meter, Rauch verschwindet

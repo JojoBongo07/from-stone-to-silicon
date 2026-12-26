@@ -34,6 +34,41 @@ test('ein Fundstück öffnet seine Karte und führt zum Artikel', async ({ page 
   await expect(page).toHaveURL(/#\/archiv\/stahl/);
 });
 
+for (const [breite, hoehe] of [
+  [390, 844],
+  [768, 1024],
+] as const)
+  test(`Hochkant ${breite} × ${hoehe}: Beim Lesen steht nur die Zeitachse fest, ein Fundstück holt die Szene zurück`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: breite, height: hoehe });
+    await gehe(page, 'reise/saat');
+    const achse = page.getByRole('navigation', { name: 'Zeitleiste' });
+    const rand = async (l: typeof achse): Promise<{ oben: number; unten: number }> => {
+      const k = (await l.boundingBox())!;
+      return { oben: Math.round(k.y), unten: Math.round(k.y + k.height) };
+    };
+    const kopf = await rand(page.getByRole('banner'));
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await expect.poll(async () => (await rand(achse)).oben).toBe(kopf.unten);
+
+    // Zwischen Zeitachse und Fußzeile liegt nichts über dem Text
+    const { unten } = await rand(achse);
+    const fremd = await page.evaluate((ab) => {
+      const text = document.querySelector('main h1')!.closest('.kreide')!,
+        bis = text.querySelector('nav')!.getBoundingClientRect().top;
+      const aus: string[] = [];
+      for (let y = ab + 4; y < bis; y += 12)
+        if (!text.contains(document.elementFromPoint(innerWidth / 2, y))) aus.push(`${y}`);
+      return aus;
+    }, unten);
+    expect(fremd, 'der Text ist überall frei').toEqual([]);
+
+    await page.getByRole('button', { name: /^Kornspeicher Vorrat/ }).click();
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+    await expect(page.getByRole('complementary', { name: 'Kornspeicher' })).toBeInViewport({ ratio: 1 });
+  });
+
 test('Zeitleiste: gestaucht und maßstäblich', async ({ page }) => {
   await gehe(page, 'reise/dampf');
   await page.getByRole('radio', { name: 'Maßstäblich' }).click();

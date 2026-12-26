@@ -3342,7 +3342,7 @@ const exponate: Record<string, Exponatbau> = {
         return t * t * (3 - 2 * t);
       };
     // Tiegel, aufgeschnitten: dicke helle Wand, innen ein Rest Glas
-    const CX = -1.15,
+    const CX = -1.5,
       wand: P2[] = [
         [0, 0],
         [0.2, 0.02],
@@ -3781,8 +3781,8 @@ const exponate: Record<string, Exponatbau> = {
       feuer = new THREE.Group();
     g.add(glut_);
     [-0.66, 0, 0.66].forEach((x, i) => {
-      for (const y of [-0.05, -0.55]) {
-        const f = flamme(0.72, 0.17, 5, i + 3);
+      for (const y of [-0.12, -0.55]) {
+        const f = flamme(0.52, 0.13, 4, i + 3);
         f.position.set(x, YP + 0.1, y);
         feuer.add(f);
       }
@@ -3790,17 +3790,16 @@ const exponate: Record<string, Exponatbau> = {
     g.add(feuer, b.fertig());
     // Zinkdampf, Tropfen und die wachsenden Pfützen in den Schalen
     const zinkstoff = stoff('glatt', { farbe: '#c9d2d8', rau: 0.16, metall: 0.75 }),
-      DAMPF = 26,
+      DAMPF = 34,
       TROPF = 5,
       dampf = new Schwarm(
         g,
         XS.length * DAMPF,
-        0.03,
-        new THREE.MeshStandardMaterial({
-          color: '#a9cbe0',
+        0.02,
+        new THREE.MeshBasicMaterial({
+          color: '#8ccfff',
           transparent: true,
-          opacity: 0.5,
-          roughness: 1,
+          opacity: 0.85,
           depthWrite: false,
         }),
       ),
@@ -3823,11 +3822,11 @@ const exponate: Record<string, Exponatbau> = {
             w = i * 2.4 + t * 0.6,
             // Im Bauch schwebt der Dampf, dann strömt er durch den Hals nach unten
             y = u < 0.55 ? 0.72 - (u / 0.55) * 0.7 : 0.02 - ((u - 0.55) / 0.45) * 0.46,
-            r = u < 0.55 ? 0.15 * Math.sin(Math.PI * (0.25 + u)) : 0.022;
+            r = u < 0.55 ? 0.17 * Math.sin(Math.PI * (0.25 + u)) : 0.024;
           dampf.setze(
             j * DAMPF + i,
             i / DAMPF < stark
-              ? [x + Math.cos(w) * r, YP + 0.06 + y, 0.3 + Math.abs(Math.sin(w)) * r * 0.8 + 0.04]
+              ? [x + Math.cos(w) * r, YP + 0.06 + y, 0.3 + Math.abs(Math.sin(w)) * r * 0.7 + 0.07]
               : null,
             (u < 0.55 ? 1.15 : 0.75) * klemme(u * 8) * klemme((1 - u) * 6),
           );

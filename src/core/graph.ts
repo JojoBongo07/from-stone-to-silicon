@@ -91,15 +91,22 @@ export class TechGraph {
 
   /**
    * Kürzeste Verbindung zwischen zwei Einträgen.
-   * Zuerst wird ein rein gerichteter Weg gesucht (A führte zu B). Gibt es keinen, folgt der
+   * Zuerst wird ein rein gerichteter Weg gesucht (A führte zu B, oder umgekehrt). Gibt es keinen, folgt der
    * kürzeste Weg über gemeinsame Vorfahren oder Folgen; gesicherte Kanten werden bevorzugt.
+   * Die Schritte beginnen immer bei `from`, auch wenn es rückwärts durch die Zeit geht.
    */
   connect(from: string, to: string): { gerichtet: boolean; schritte: PathStep[] } | null {
     if (!this.nodes.has(from) || !this.nodes.has(to) || from === to) return null;
     const older = this.nodes.get(from)!.jahr <= this.nodes.get(to)!.jahr;
     const [a, b] = older ? [from, to] : [to, from];
     const directed = this.dijkstra(a, b, false);
-    if (directed) return { gerichtet: true, schritte: older ? directed : directed };
+    if (directed)
+      return {
+        gerichtet: true,
+        schritte: older
+          ? directed
+          : directed.reverse().map((x) => ({ von: x.nach, nach: x.von, kante: x.kante, vorwaerts: false })),
+      };
     const mixed = this.dijkstra(from, to, true);
     return mixed ? { gerichtet: false, schritte: mixed } : null;
   }

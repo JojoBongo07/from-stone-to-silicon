@@ -1,6 +1,7 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { epochenfarbe } from '../../content/data.ts';
 import { klang } from '../../core/klang.ts';
+import { viele } from '../../core/time.ts';
 import { Knopf, Segmente } from '../../ui/index.tsx';
 import { Flaeche, TISCH, scheibe, schreib, strich, type Male, type Zeiger } from '../flaeche.tsx';
 import {
@@ -481,7 +482,7 @@ export default function Logik() {
         <Flaeche
           label={
             a
-              ? `Schaltbrett mit ${sch!.gatter.length} Gattern. Ausgang ${lauf!.aus.join(' ')}. Die Verdrahtung steht auch als Liste in der Tafel.`
+              ? `Schaltbrett mit ${viele(sch!.gatter.length, 'einem Gatter', 'Gattern')}. Ausgang ${lauf!.aus.join(' ')}. Die Verdrahtung steht auch als Liste in der Tafel.`
               : `Vier Transistoren. A ist ${ein.A}, B ist ${ein.B}, der Ausgang ${ein.A && ein.B ? 0 : 1}.`
           }
           male={a ? maleGatter : maleTransistoren}

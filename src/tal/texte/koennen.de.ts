@@ -43,7 +43,7 @@ export const KOENNEN_TEXT: Record<string, KoennenText> = {
   nadel: {
     n: 'Nähnadel',
     spur: 'Ein Knochensplitter mit Loch zieht die Sehne gleich hinter sich her.',
-    da: 'Genähte Kleidung sitzt eng und hält warm. Mehr Kinder überstehen den Winter.',
+    da: 'Genähte Kleidung sitzt eng und hält warm. Mehr Kinder überstehen die kalten Nächte.',
   },
   bildkunst: {
     n: 'Bilder',
@@ -77,7 +77,7 @@ export const KOENNEN_TEXT: Record<string, KoennenText> = {
   },
   speicher: {
     n: 'Speicher',
-    spur: 'In einer trockenen, abgedeckten Grube ist das Korn auch im Frühling noch gut.',
+    spur: 'In einer trockenen, abgedeckten Grube ist das Korn noch nach Monaten gut.',
     da: 'Vorrat überbrückt schlechte Jahre. Zurücklassen kann man ihn allerdings nicht.',
   },
   keramik: {
@@ -463,6 +463,7 @@ export const KOENNEN_JE_WELT: Record<WeltId, Record<string, Partial<KoennenText>
   aue: {},
   savanne: {
     ackerbau: { n: 'Hirseanbau', spur: 'Wo im letzten Jahr Hirse verschüttet wurde, stehen jetzt Halme.' },
+    hund: { spur: 'Ein herrenloser Hund folgt den Jägern und legt sich abends ans Feuer.' },
     schrift: { spur: 'Neben den Zahlzeichen im Lagerhaus taucht ein Zeichen für einen Laut auf.' },
   },
   kueste: {
@@ -485,6 +486,7 @@ export const KOENNEN_JE_WELT: Record<WeltId, Record<string, Partial<KoennenText>
       da: 'Ein Knoten je Korb. Zum ersten Mal steht eine Zahl außerhalb des Kopfes.',
     },
     schrift: { spur: 'Neben den Zahlzeichen auf dem Stein steht ein Kopf: der Name eines Herrschers.' },
+    hund: { spur: 'Ein herrenloser Hund folgt den Jägern und legt sich abends ans Feuer.' },
     steinwerkzeug: { da: 'Obsidian, schwarzes Glas aus dem Vulkan. Seine Kanten sind schärfer als Stahl.' },
     viehhaltung: {
       spur: 'Gefangene Jungtiere werden zahm. Es sind Lamas, sie tragen, aber sie ziehen nicht.',

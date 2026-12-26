@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { klang } from '../../core/klang.ts';
-import { zahl } from '../../core/time.ts';
+import { viele, zahl } from '../../core/time.ts';
 import { zufall } from '../../core/zufall.ts';
 import { daempfe, klemme, sanft } from '../../three/buehne.ts';
 import { Bau, kasten, rohr, strang, tex, zyl, type Geo, type V3 } from '../../three/kit.ts';
@@ -142,7 +142,7 @@ export default function Steinaxt() {
       r.p.current?.beil(b, true);
       setBefund({
         text: K.stein
-          ? `Nach ${zahl(v.heil)} Schlägen ist die Schneide ausgebrochen. Mit ${b.winkel}° war der Keil an der Spitze zu dünn für ${K.name}.${b.geschliffen ? '' : ' Dazu kommen die feinen Risse, die vom Zuschlagen geblieben sind.'}`
+          ? `${v.heil ? `Nach ${viele(v.heil, 'einem Schlag', 'Schlägen')}` : 'Gleich beim ersten Schlag'} ist die Schneide ausgebrochen. Mit ${b.winkel}° war der Keil an der Spitze zu dünn für ${K.name}.${b.geschliffen ? '' : ' Dazu kommen die feinen Risse, die vom Zuschlagen geblieben sind.'}`
           : `Die Schneide hat sich verbogen. ${K.name} bricht nicht, gibt aber nach. Hämmern und Schleifen richtet sie in Minuten wieder her.`,
         art: 'schlecht',
       });

@@ -18,6 +18,8 @@ const oder = (l: string[]): string =>
 export const und = (l: string[]): string =>
   l.length < 2 ? (l[0] ?? '') : `${l.slice(0, -1).join(', ')} und ${l.at(-1)}`;
 export const generationen = (n: number): string => (n === 1 ? 'eine Generation' : `${zahl(n)} Generationen`);
+/** Nach „in“ und „in etwa“ */
+export const generationenDativ = (n: number): string => (n === 1 ? 'einer Generation' : generationen(n));
 export const menschen = (n: number): string => (n === 1 ? 'ein Mensch' : `${zahl(n)} Menschen`);
 
 export function koennenText(welt: WeltId, id: string): KoennenText {
@@ -106,7 +108,10 @@ export function chronikSatz(welt: WeltId, e: Eintrag): Folge {
     case 'verblasst':
       return s(`${name(welt, e.id!)}: Nur noch wenige können es.`, 'schlecht');
     case 'spaltung':
-      return s(`Der Streit ist zu groß geworden. ${gross(menschen(e.n!))} verlassen das Tal.`, 'schlecht');
+      return s(
+        `Der Streit ist zu groß geworden. ${gross(menschen(e.n!))} ${e.n === 1 ? 'verlässt' : 'verlassen'} das Tal.`,
+        'schlecht',
+      );
     case 'menschen':
       return s(`Im Tal leben jetzt mehr als ${zahl(e.n!)} Menschen.`, 'gut');
     case 'erloschen':
@@ -135,7 +140,7 @@ export function chronikSatz(welt: WeltId, e: Eintrag): Folge {
         o = t.wahl[wahl]!;
       const k = e.von && KOENNEN_TEXT[e.von] ? name(welt, e.von) : '';
       return s(
-        `${t.titel}: ${typeof o.n === 'string' ? o.n : o.n({ die: '', den: '', a: k, b: k, n: 0, welt })}.`,
+        `${t.titel}${t.titel.endsWith('?') ? '' : ':'} ${typeof o.n === 'string' ? o.n : o.n({ die: '', den: '', a: k, b: k, n: 0, welt })}.`,
       );
     }
     default:

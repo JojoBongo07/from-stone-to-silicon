@@ -20,9 +20,6 @@ let g: TechGraph | undefined;
 let epochMap = new Map<EpochId, Epoch>();
 let farben = new Map<EpochId, Zeitfarbe>();
 
-/** Sprachen, für die `npm run content` Inhalte gebaut hat */
-export const INHALTSSPRACHEN = Object.keys(kerne).map((p) => p.split('/').at(-2)!);
-
 export async function ladeKern(lang = 'de'): Promise<void> {
   const loader = kerne[`../generated/${lang}/core.json`] ?? kerne['../generated/de/core.json'];
   if (!loader) throw new Error('Inhalte fehlen. Bitte zuerst „npm run content“ ausführen.');

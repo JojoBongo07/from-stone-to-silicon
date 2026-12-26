@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { zahl } from '../core/time.ts';
+import { viele, zahl } from '../core/time.ts';
 import { klemme } from '../core/zahlen.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
 import { spanne } from '../reise/szenen/teile.ts';
@@ -521,7 +521,7 @@ const exponate: Record<string, Exponatbau> = {
       text(
         kipp > 0
           ? 'Fertig: Die Birne kippt den Stahl in die Pfanne'
-          : `${Math.round(min)} Minuten Wind: ${zahl(c, 1)} % Kohlenstoff, ${zahl(Math.round(t / 10) * 10, 0)} °C`,
+          : `${viele(Math.round(min), 'Eine Minute', 'Minuten')} Wind: ${zahl(c, 1)} % Kohlenstoff, ${zahl(Math.round(t / 10) * 10, 0)} °C`,
       );
     };
     const setze = (t: number): void => {

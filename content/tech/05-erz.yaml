@@ -831,10 +831,10 @@
   kategorie: textil
   art: erfindung
   gewicht: 2
-  jahr: -2700
+  jahr: -3400
   genauigkeit: circa
   name: Seide
-  auch: [Seidenraupe, Maulbeerbaum, Seidenstraße, Kokon, Qianshanyang]
+  auch: [Seidenraupe, Maulbeerbaum, Seidenstraße, Kokon, Qianshanyang, Wanggou]
   kurz: Ein einziger Faden, bis zu einem Kilometer lang, gesponnen von einer Raupe. China hütete das Geheimnis.
   materialien: [Kokon des Maulbeerspinners, heißes Wasser, Maulbeerblätter]
   problem: >-
@@ -851,11 +851,12 @@
     Seide war Kleidung, Währung und Diplomatie. Über die Wege, auf denen sie gehandelt wurde, wanderten
     Papier, Religionen, Heilkunst und Krankheiten in beide Richtungen.
   besonders: >-
-    Auch in Harappa wurde Seide verarbeitet, etwa zeitgleich und aus den Kokons anderer, wilder
+    Auch in Harappa am Indus wurde um 2450 v. Chr. Seide verarbeitet, aus den Kokons anderer, wilder
     Nachtfalter.
   debatte: >-
     Eiweißspuren in Gräbern von Jiahu deuten auf Seide schon vor 8500 Jahren. Ob es Gewebe war, ist
-    nicht gesichert.
+    nicht gesichert. Das älteste Gewebe ist verkohlt. Erst ein Antikörpertest zeigte 2019, dass es Seide
+    ist.
   stationen:
     - jahr: -6500
       art: entdeckung
@@ -865,13 +866,13 @@
       lon: 113.67
       umstritten: true
       text: Spuren von Seideneiweiß im Boden dreier Gräber.
-    - jahr: -2700
+    - jahr: -3400
       art: erfindung
-      ort: Qianshanyang, China
+      ort: Wanggou bei Zhengzhou, China
       region: ostasien
-      lat: 30.8
-      lon: 120.1
-      text: Älteste erhaltene Seidengewebe.
+      lat: 34.75
+      lon: 113.4
+      text: Verkohltes Gewebe aus einem Kindergrab, das älteste bekannte aus Seide.
     - jahr: -2450
       art: erfindung
       ort: Harappa, Pakistan
@@ -879,6 +880,13 @@
       lat: 30.63
       lon: 72.86
       text: Seidenfäden einheimischer Wildfalter in Schmuckstücken.
+    - jahr: -2300
+      art: verbreitung
+      ort: Qianshanyang, China
+      region: ostasien
+      lat: 30.8
+      lon: 120.1
+      text: Gewebe und Bänder aus Seide, die lange als die ältesten galten.
   links:
     - von: webstuhl
       typ: technisch
@@ -886,7 +894,7 @@
     - von: spindel
       typ: parallel
       text: Seide wird gehaspelt statt gesponnen, eine andere Lösung derselben Aufgabe.
-  quellen: [gong-2016, good-2009, unesco-seidenstrasse]
+  quellen: [archaeology-wanggou, xinhua-wanggou, gong-2016, good-2009, unesco-seidenstrasse]
 
 - id: pyramide
   epoche: erz
@@ -1075,7 +1083,7 @@
       text: Säen und Ernten verlangen, das Jahr vorauszusehen.
     - von: hieroglyphen
       typ: technisch
-      text: Nur schriftliche Aufzeichnungen reichen über Generationen.
+      text: Aufgeschriebene Beobachtungen lassen sich über Generationen vergleichen.
   quellen: [stern-2012, stuart-2022]
 
 - id: glas
@@ -1196,7 +1204,7 @@
     Die Steppe ist riesig, Herden sind verstreut, und zu Fuß lassen sich nur wenige Tiere hüten.
     Nachrichten wandern so langsam wie Menschen gehen.
   funktion: >-
-    Ein Pferd trägt einen Reiter dreimal so weit am Tag, wie dieser laufen könnte. Seine Zähne lassen
+    Ein Pferd trägt einen Reiter an einem Tag viel weiter, als dieser laufen könnte. Seine Zähne lassen
     eine Lücke, in der das Gebiss liegt. Zug am Zügel lenkt so ein Tier von einer halben Tonne.
   herstellung: >-
     Ausgewählt wurde offenbar auf Ruhe und einen belastbaren Rücken. Im Erbgut der neuen Linie fallen
@@ -1369,8 +1377,17 @@
     „alef“.
   debatte: >-
     Ob die Erfinder Hieroglyphen lesen konnten, ist umstritten. Die Datierung der Sinai-Inschriften
-    schwankt zwischen dem 19. und 15. Jahrhundert v. Chr.
+    schwankt zwischen dem 19. und 15. Jahrhundert v. Chr. Sind die Zeichen aus Umm el-Marra in Syrien
+    wirklich Buchstaben, wäre die Idee noch 500 Jahre älter.
   stationen:
+    - jahr: -2350
+      art: erfindung
+      ort: Umm el-Marra, Syrien
+      region: westasien
+      lat: 36.13
+      lon: 37.69
+      umstritten: true
+      text: Vier Tonröllchen aus einem Grab tragen Zeichen, die Buchstaben sein könnten.
     - jahr: -1850
       art: erfindung
       ort: Serabit el-Chadim, Sinai
@@ -1403,7 +1420,7 @@
     - von: hieroglyphen
       typ: historisch
       text: Die Formen mehrerer Buchstaben lassen sich auf ägyptische Zeichen zurückführen.
-  quellen: [hoeflmayer-2021, goldwasser-2012]
+  quellen: [hoeflmayer-2021, goldwasser-2012, archaeology-umm-el-marra]
 
 - id: chirurgie
   epoche: erz
@@ -1428,7 +1445,7 @@
     um Lähmungen zu erkennen.
   wirkung: >-
     Erfahrung wird aufgeschrieben und damit prüfbar. Das unterscheidet Medizin von bloßer Überlieferung.
-    Griechische und arabische Ärzte bauten auf ägyptischem Wissen auf.
+    Griechische Ärzte übernahmen ägyptisches Wissen, arabische führten das griechische weiter.
   besonders: >-
     Schon vor 31 000 Jahren überlebte ein Kind auf Borneo die Amputation des Unterschenkels um sechs bis
     neun Jahre. Jemand kannte Blutgefäße und verhinderte die Infektion.
@@ -1609,7 +1626,7 @@
   genauigkeit: circa
   name: Goldschmiedekunst
   auch: [Gold, Warna, Varna, Schmuck, Edelmetall]
-  kurz: "Das älteste Goldgeschmeide der Welt lag in Gräbern am Schwarzen Meer: über 3000 Stücke, zusammen rund sechs Kilogramm."
+  kurz: "Der älteste bekannte Goldschatz lag in Gräbern am Schwarzen Meer: über 3000 Stücke, zusammen rund sechs Kilogramm."
   materialien: [Flussgold, Steinhammer, Tonform]
   problem: >-
     Wer mächtig ist, will es zeigen, auch über den Tod hinaus. Gesucht wird ein Stoff, der selten ist,

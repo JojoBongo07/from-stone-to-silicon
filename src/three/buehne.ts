@@ -146,6 +146,7 @@ export class Buehne {
   }
 
   private readonly canvas: HTMLCanvasElement;
+  private druckbild: HTMLCanvasElement | null = null;
   private constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     this.renderer = new THREE.WebGLRenderer({
@@ -175,6 +176,8 @@ export class Buehne {
     document.addEventListener('visibilitychange', this.anstoss);
     canvas.addEventListener('webglcontextlost', this.beiVerlust);
     canvas.addEventListener('webglcontextrestored', this.beiRueckkehr);
+    window.addEventListener('beforeprint', this.vorDruck);
+    window.addEventListener('afterprint', this.nachDruck);
   }
 
   private beiVerlust = (e: Event): void => {
@@ -186,6 +189,27 @@ export class Buehne {
   private beiRueckkehr = (): void => {
     this.verloren = false;
     this.anstoss();
+  };
+
+  /** Ein WebGL-Bild ist nach dem Zeigen verloren. Vor dem Drucken wandert es in ein gewöhnliches Canvas daneben. */
+  private vorDruck = (): void => {
+    if (!this.programm || !this.warm || this.verloren) return;
+    this.nachDruck();
+    this.zeichne();
+    const k = document.createElement('canvas');
+    k.className = 'druckbild';
+    k.width = this.canvas.width;
+    k.height = this.canvas.height;
+    k.getContext('2d')!.drawImage(this.canvas, 0, 0);
+    this.canvas.after(k);
+    this.druckbild = k;
+    this.canvas
+      .closest<HTMLElement>('.bildgrund')
+      ?.style.setProperty('--druckbreite', `${k.width / Math.max(1, k.height)}`);
+  };
+  private nachDruck = (): void => {
+    this.druckbild?.remove();
+    this.druckbild = null;
   };
 
   get umfeld(): Umfeld {
@@ -297,6 +321,9 @@ export class Buehne {
     this.ro.disconnect();
     this.io.disconnect();
     document.removeEventListener('visibilitychange', this.anstoss);
+    window.removeEventListener('beforeprint', this.vorDruck);
+    window.removeEventListener('afterprint', this.nachDruck);
+    this.nachDruck();
     this.canvas.removeEventListener('webglcontextlost', this.beiVerlust);
     this.canvas.removeEventListener('webglcontextrestored', this.beiRueckkehr);
     this.programm?.entsorge?.();

@@ -248,3 +248,74 @@
   titel: "Historie von Grönland"
   in: "Weigel und Schneider, Nürnberg und Leipzig (zuerst 1765); digitale Edition, hrsg. von R. Hünecke, Zenodo 2021"
   doi: 10.5281/zenodo.5715870
+- id: davies-1959
+  typ: artikel
+  autoren: "Davies, J. N. P."
+  jahr: 1959
+  titel: "The development of ‘scientific’ medicine in the African kingdom of Bunyoro-Kitara"
+  in: "Medical History 3(1), 47–57"
+  doi: 10.1017/s0025727300024248
+- id: nlm-kaiserschnitt
+  typ: museum
+  autoren: "U.S. National Library of Medicine"
+  titel: "Cesarean Section – A Brief History, Part 2"
+  in: "Online-Ausstellung"
+  url: https://www.nlm.nih.gov/exhibition/cesarean/part2.html
+- id: bar-yosef-mayer-2020
+  typ: artikel
+  autoren: "Bar-Yosef Mayer, D. E.; Groman-Yaroslavski, I.; Bar-Yosef, O. u. a."
+  jahr: 2020
+  titel: "On holes and strings: Earliest displays of human adornment in the Middle Palaeolithic"
+  in: "PLOS ONE 15(7), e0234924"
+  doi: 10.1371/journal.pone.0234924
+- id: bayarsaikhan-2024
+  typ: artikel
+  autoren: "Bayarsaikhan, J.; Turbat, T.; Bayandelger, C. u. a."
+  jahr: 2024
+  titel: "The origins of saddles and riding technology in East Asia: discoveries from the Mongolian Altai"
+  in: "Antiquity 98(397), 102–118"
+  doi: 10.15184/aqy.2023.172
+- id: archaeology-wanggou
+  typ: institution
+  autoren: "Archaeology Magazine (Archaeological Institute of America)"
+  jahr: 2019
+  titel: "Silk Fabrics Detected in Neolithic Burial in Central China"
+  url: https://archaeology.org/news/2019/12/04/191205-china-neolithic-silk/
+- id: xinhua-wanggou
+  typ: institution
+  autoren: "Xinhua"
+  jahr: 2019
+  titel: "World's earliest silk fabrics discovered in central China's ruins"
+  url: https://www.xinhuanet.com/english/2019-12/05/c_138606911.htm
+- id: mussi-2023
+  typ: artikel
+  autoren: "Mussi, M.; Skinner, M. M.; Melis, R. T.; Panera, J. u. a."
+  jahr: 2023
+  titel: "Early Homo erectus lived at high altitudes and produced both Oldowan and Acheulean tools"
+  in: "Science 382(6671), 713–718"
+  doi: 10.1126/science.add9115
+- id: coppe-2023
+  typ: artikel
+  autoren: "Coppe, J.; Taipale, N.; Rots, V."
+  jahr: 2023
+  titel: "Terminal ballistic analysis of impact fractures reveals the use of spearthrower 31 ky ago at Maisières-Canal, Belgium"
+  in: "Scientific Reports 13, 18305"
+  doi: 10.1038/s41598-023-45554-w
+- id: archaeology-umm-el-marra
+  typ: institution
+  autoren: "Powell, E. A., Archaeology Magazine (Archaeological Institute of America)"
+  jahr: 2025
+  titel: "Primordial Alphabet Soup"
+  url: https://archaeology.org/issues/online/digs-discoveries/primordial-alphabet-soup/
+- id: wainwright-1986
+  typ: artikel
+  autoren: "Wainwright, M.; Swan, H. T."
+  jahr: 1986
+  titel: "C. G. Paine and the earliest surviving clinical records of penicillin therapy"
+  in: "Medical History 30(1), 42–56"
+  doi: 10.1017/s0025727300045026
+- id: pont-du-gard-monument
+  typ: institution
+  autoren: "Site du Pont du Gard"
+  titel: "The monument"
+  url: https://pontdugard.fr/en/discover/monument

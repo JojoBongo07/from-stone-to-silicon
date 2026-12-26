@@ -159,3 +159,31 @@
     padding: var(--a4) 0 var(--a2);
   }
 }
+
+/* 830 Titel: Zweispaltig und eng gesetzt spart das zwei Drittel des Papiers */
+@media print {
+  .kopf {
+    padding-inline: 0;
+  }
+  .register {
+    display: none;
+  }
+  .gruppe {
+    display: block;
+    columns: 2;
+    column-gap: 8mm;
+    content-visibility: visible;
+    font-size: 8pt;
+  }
+  .gruppe li {
+    padding: 1.2mm 0;
+  }
+  .gruppe li > p,
+  .gruppe li > .werk {
+    font-size: 8pt;
+    line-height: 1.3;
+  }
+  .belegt {
+    display: none;
+  }
+}

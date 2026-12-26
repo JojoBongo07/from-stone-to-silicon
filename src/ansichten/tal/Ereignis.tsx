@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { ladeQuellen, tech, useLaden } from '../../content/data.ts';
 import { href } from '../../core/router.ts';
 import { moeglichkeiten } from '../../tal/maschine.ts';
@@ -46,20 +46,29 @@ export function Quellenzeile({ ids }: { ids: string[] }) {
 }
 
 /** Die Karte im Tal: erst die Entscheidung, danach ihre Folgen und das Echo aus der wirklichen Geschichte */
-export function Ereignis({ sp }: { sp: Spiel }) {
+export function Ereignis({
+  sp,
+  karte,
+  klein,
+  onKlein,
+}: {
+  sp: Spiel;
+  karte: RefObject<HTMLElement | null>;
+  klein: boolean;
+  onKlein: (klein: boolean) => void;
+}) {
   const t = talTexte.use(),
     { ui } = t,
     { z, nachklang: n } = sp;
-  const [klein, setKlein] = useState(false);
   const kopf = useRef<HTMLHeadingElement>(null),
     inhalt = useRef<HTMLDivElement>(null);
   const schluessel = n ? `n-${n.id}` : z.ereignis ? `e-${z.ereignis.id}` : '';
   useEffect(() => {
-    setKlein(false);
+    onKlein(false);
     if (schluessel) kopf.current?.focus({ preventScroll: true });
     // Wer für seine Antwort nach unten gerollt ist, liest die Folgen trotzdem von vorn
     inhalt.current?.scrollTo({ top: 0 });
-  }, [schluessel]);
+  }, [schluessel, onKlein]);
   if (!z.ereignis && !n) return null;
   const id = n?.id ?? z.ereignis!.id,
     vor = n?.vorher ?? z,
@@ -72,16 +81,20 @@ export function Ereignis({ sp }: { sp: Spiel }) {
   const echo = typeof x.echo === 'function' ? x.echo(z.welt) : x.echo;
   const ein = echo.archiv ? tech(echo.archiv) : undefined;
   return (
-    <section className={`kreide ${s.ereignis}`} data-klein={klein || undefined} aria-labelledby="ereignis">
+    <section
+      ref={karte}
+      className={`kreide ${s.ereignis}`}
+      data-klein={klein || undefined}
+      aria-labelledby="ereignis"
+    >
       <header>
         <h2 id="ereignis" ref={kopf} tabIndex={-1}>
           {x.titel}
         </h2>
         <SymbolKnopf
           name={klein ? 'auf' : 'ab'}
-          label={klein ? ui.waehle : ui.ansicht}
-          aria-expanded={!klein}
-          onClick={() => setKlein(!klein)}
+          label={klein ? ui.aufklappen : ui.einklappen}
+          onClick={() => onKlein(!klein)}
         />
       </header>
       {!klein && (

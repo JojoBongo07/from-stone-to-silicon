@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { epoche, epochenIndex, ladeQuellen, tech, useLaden } from '../../content/data.ts';
+import { trennbar } from '../../content/trennung.ts';
 import { klang } from '../../core/klang.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
 import { href, useRoute } from '../../core/router.ts';
@@ -44,7 +45,7 @@ function Uebersicht() {
                     <a href={href('werkstatt', x.id)} className="zeit" style={zeitStil(x.epoche)}>
                       <Bild id={x.tech.find((q) => tech(q)) ?? ''} />
                       <span className={s.frage}>
-                        <strong>{x.titel}</strong>
+                        <strong>{trennbar(x.titel)}</strong>
                         <span className="lese">{x.frage}</span>
                       </span>
                       <span className={s.stand} role="img" aria-label={t.geloest(n, x.aufgaben.length)}>
@@ -100,7 +101,7 @@ function Versuch({ l }: { l: LaborEintrag }) {
   return (
     <div className={s.versuch}>
       <div className={cx('flint', s.arbeitsplatz)}>
-        <div ref={setTisch} className={s.tisch} data-tisch />
+        <div ref={setTisch} className={cx('bildgrund', s.tisch)} data-tisch />
         <div ref={setGriffe} />
       </div>
       <div className={cx('kreide', s.tafel)} tabIndex={-1}>
@@ -117,7 +118,7 @@ function Versuch({ l }: { l: LaborEintrag }) {
             <a href={href('werkstatt')} className={s.zurueck}>
               <Icon name="zurueck" size={18} /> {t.alle}
             </a>
-            <h1>{l.titel}</h1>
+            <h1>{trennbar(l.titel)}</h1>
             <p className="lese">{l.frage}</p>
           </header>
           <div ref={setSteuerung} className={s.steuerung}>
@@ -194,7 +195,7 @@ function Versuch({ l }: { l: LaborEintrag }) {
               <span>
                 {t.naechstes} <Icon name="vor" size={18} />
               </span>
-              <strong>{next.titel}</strong>
+              <strong>{trennbar(next.titel)}</strong>
             </a>
           )}
         </div>

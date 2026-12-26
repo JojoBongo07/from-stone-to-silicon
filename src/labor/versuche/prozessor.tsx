@@ -256,7 +256,7 @@ export default function Prozessor() {
           wert={takt}
           min={1}
           max={40}
-          text={`${takt} Schritte je Sekunde`}
+          text={`${takt === 1 ? 'ein Schritt' : `${takt} Schritte`} je Sekunde`}
           onWert={setTakt}
         />
       </Griffe>

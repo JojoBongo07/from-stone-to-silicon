@@ -30,7 +30,7 @@ export const txt = mehrsprachig({
       'Die Schichten sind gestaucht. In wahrer Länge lägen alle ab dem ersten Acker im letzten halben Prozent des Bildes.',
     fragenTitel: 'Womit möchtest du anfangen?',
     bestand: (e: number, v: number, q: number) =>
-      `Im Archiv liegen ${e} Einträge aus fünfzehn Regionen, verknüpft durch ${v} begründete Verbindungen und belegt mit ${q} Quellen.`,
+      `Im Archiv liegen ${e} Einträge aus vierzehn Weltregionen und dem Weltraum, verknüpft durch ${v} begründete Verbindungen und belegt mit ${q} Quellen.`,
     fragen: [
       {
         text: 'Warum baute im alten Mexiko niemand Wagen, obwohl es dort Räder gab?',

@@ -16,6 +16,19 @@ test('Karte: durch die Zeit ziehen, abspielen, Arten und Bereiche wählen', asyn
   await zeit.focus();
   for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
   expect(Number(await zeit.inputValue())).toBeGreaterThan(alt);
+  // Die Marke steht dort, wohin der Zeiger zeigt, auch nahe den Enden
+  const kern = page.locator('div:has(> input[type="range"])'),
+    k = (await kern.boundingBox())!;
+  for (const f of [0.04, 0.5, 0.96]) {
+    const x = k.x + k.width * f;
+    await page.mouse.click(x, k.y + k.height / 2);
+    await expect
+      .poll(async () => {
+        const m = (await kern.locator('> i').boundingBox())!;
+        return Math.abs(m.x + m.width / 2 - x);
+      })
+      .toBeLessThan(1.5);
+  }
   // Abspielen und anhalten; danach steht das Jahr in der Adresse
   await page.getByRole('button', { name: 'Zeit abspielen' }).click();
   await page.waitForTimeout(1500);

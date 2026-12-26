@@ -40,7 +40,7 @@
   links:
     - { von: verbrennungsmotor, typ: technisch, text: "Neun Kilowatt bei achtzig Kilogramm Gewicht." }
     - { von: fahrrad, typ: historisch, text: "Wer Rad fährt, weiß, dass man das Gleichgewicht ständig selbst herstellen muss." }
-    - { von: ballon, typ: historisch, text: "Er hatte bewiesen, dass Menschen fliegen dürfen." }
+    - { von: ballon, typ: historisch, text: "Er hatte bewiesen, dass Menschen fliegen können." }
     - { von: aluminium, typ: technisch, text: "Der Motorblock war aus Aluminium gegossen." }
     - { von: segel, typ: parallel, text: "Auch ein Segel am Wind ist ein Flügel." }
   quellen: [crouch-1989, jex-1985, anderson-1997]
@@ -73,7 +73,7 @@
     zuverlässig, um 1913.
   wirkung: >-
     1915 telefonierte New York mit San Francisco. Rundfunk, Tonfilm, Fernsehen und Radar beruhten auf Röhren. Der Rechner ENIAC
-    enthielt 18000 davon und verbrauchte 150 Kilowatt.
+    enthielt 18 000 davon und verbrauchte 150 Kilowatt.
   besonders: >-
     De Forest wusste nicht, warum seine Röhre funktionierte. Er hielt Gasreste darin für nötig. In Wahrheit störten sie.
   stationen:
@@ -164,8 +164,8 @@
   besonders: >-
     Etwa die Hälfte des Stickstoffs in deinem Körper ist einmal durch eine solche Anlage gegangen.
   debatte: >-
-    Haber bekam 1918 den Nobelpreis, obwohl er den Einsatz von Giftgas an der Front organisiert hatte. Als Jude musste er 1933
-    Deutschland verlassen.
+    Haber bekam 1918 den Nobelpreis, obwohl er den Einsatz von Giftgas an der Front organisiert hatte. Wegen seiner
+    jüdischen Herkunft musste er 1933 Deutschland verlassen.
   stationen:
     - { jahr: 1909, art: erfindung, ort: "Karlsruhe, Deutschland", region: europa, lat: 49.01, lon: 8.41, text: "Aus Habers Apparat tropft flüssiges Ammoniak." }
     - { jahr: 1913, art: skalierung, ort: "Oppau bei Ludwigshafen, Deutschland", region: europa, lat: 49.52, lon: 8.41, text: "Die erste Fabrik liefert dreißig Tonnen am Tag." }
@@ -173,7 +173,7 @@
     - { von: thermodynamik, typ: technisch, text: "Sie sagte voraus, wie viel Ammoniak bei welchem Druck entsteht." }
     - { von: kuehlung, typ: technisch, text: "Reinen Stickstoff gewann man aus verflüssigter Luft nach Linde." }
     - { von: bessemer, typ: technisch, text: "Druckbehälter aus großen Stahlblöcken." }
-    - { von: ackerbau, typ: historisch, text: "Zehntausend Jahre lang begrenzte Stickstoff jede Ernte." }
+    - { von: ackerbau, typ: historisch, text: "Seit dem ersten Feld war Stickstoff einer der häufigsten Engpässe." }
     - { von: schiesspulver, typ: historisch, text: "Auch für Munition brauchte man Salpeter." }
   quellen: [smil-2001, erisman-2008]
 
@@ -238,8 +238,8 @@
     Zuerst baute man Schwungradmagnete am Band, dann Motoren, dann ganze Wagen. Anfangs zog ein Seil mit Winde, ab 1914 eine Kette mit
     etwa zwei Metern in der Minute.
   wirkung: >-
-    Das Modell T fiel von 850 auf 360 Dollar. Arbeiter hielten die Eintönigkeit nicht aus, im Jahr 1913 stellte Ford über 50000
-    Menschen ein, um 14000 Stellen zu besetzen. Darauf verdoppelte er den Lohn. Massenware, Konsum und Streiks prägten das
+    Das Modell T fiel von 850 auf 360 Dollar. Arbeiter hielten die Eintönigkeit nicht aus, im Jahr 1913 stellte Ford über 50 000
+    Menschen ein, um 14 000 Stellen zu besetzen. Darauf verdoppelte er den Lohn. Massenware, Konsum und Streiks prägten das
     Jahrhundert.
   besonders: >-
     Eine Anregung kam aus den Schlachthöfen Chicagos. Dort hingen Tiere an einer Laufschiene und wurden Schritt für Schritt
@@ -284,7 +284,7 @@
     Gut dreißig Jahre lang interessierte das nur Metallforscher. 1950 griffen die Bell Labs darauf zurück. Fast jeder Computerchip beginnt
     heute als Scheibe eines solchen Kristalls.
   besonders: >-
-    Czochralski ging 1928 nach Warschau zurück. Nach dem Krieg wurde er der Zusammenarbeit mit den Deutschen beschuldigt und
+    Czochralski kehrte 1928 nach Polen zurück. Nach dem Krieg wurde er der Zusammenarbeit mit den Deutschen beschuldigt und
     freigesprochen, seine Hochschule strich ihn trotzdem. Erst 2011 rehabilitierte sie ihn.
   stationen:
     - { jahr: 1916, art: entdeckung, ort: "Berlin, Deutschland", region: europa, lat: 52.46, lon: 13.52, text: "Aus Zinn, Zink und Blei zieht Czochralski dünne Einkristalle." }
@@ -322,7 +322,8 @@
     Planck passte 1900 eine Formel an Messungen an, die in Berlin den Wirkungsgrad von Glühlampen klären sollten. Fünfundzwanzig Jahre
     später rechnete Heisenberg auf Helgoland, wohin er vor seinem Heuschnupfen geflohen war.
   wirkung: >-
-    Transistor, Laser, Leuchtdiode, Solarzelle und Kernspintomograf lassen sich ohne sie nicht verstehen. Jedes elektronische Gerät ist angewandte Quantenmechanik.
+    Transistor, Laser, Leuchtdiode, Solarzelle und Kernspintomograf lassen sich ohne sie nicht verstehen. Jedes
+    elektronische Gerät ist angewandte Quantenmechanik.
   besonders: >-
     Bose schickte seinen Aufsatz an Einstein, nachdem eine Zeitschrift ihn nicht gedruckt hatte. Einstein übersetzte ihn selbst ins
     Deutsche und ließ ihn veröffentlichen.
@@ -371,7 +372,7 @@
     Die New York Times spottete 1920, Goddard wisse nicht, dass eine Rakete im leeren Raum nichts zum Abstoßen habe. Am Tag nach dem
     Start von Apollo 11 druckte sie eine Berichtigung.
   debatte: >-
-    Die V2 wurde ab 1943 im Lager Mittelbau-Dora von Häftlingen gebaut. Etwa 20000 Menschen starben dort und in den Außenlagern. Das
+    Die V2 wurde ab 1943 im Lager Mittelbau-Dora von Häftlingen gebaut. Etwa 20 000 Menschen starben dort und in den Außenlagern. Das
     sind mehr, als durch die Rakete selbst ums Leben kamen.
   stationen:
     - { jahr: 1903, art: entdeckung, ort: "Kaluga, Russland", region: europa, lat: 54.51, lon: 36.26, text: "Ziolkowski veröffentlicht die Raketengleichung." }
@@ -424,7 +425,7 @@
     - { von: film, typ: historisch, text: "Einzelbilder in schneller Folge, das kannte man." }
     - { von: elektronenroehre, typ: technisch, text: "Erst Verstärker machten das schwache Bildsignal brauchbar." }
     - { von: elektron, typ: technisch, text: "Thomsons Versuchsröhre, mit Leuchtschirm am Ende." }
-    - { von: funk, typ: technisch, text: "Dieselben Wellen, tausendmal mehr Information." }
+    - { von: funk, typ: technisch, text: "Dieselben Wellen, rund tausendmal mehr Information." }
   quellen: [abramson-1981, nebeker-2009]
 
 - id: penicillin
@@ -455,20 +456,21 @@
     Lungenentzündung, Wundbrand und Syphilis verloren ihren Schrecken. Operationen, Transplantationen und Chemotherapie wurden erst mit
     Antibiotika vertretbar. Doch Bakterien passen sich an: Über eine Million Menschen sterben jährlich an resistenten Keimen.
   besonders: >-
-    Der erste Patient war 1941 ein Polizist. Es ging ihm rasch besser. Der Wirkstoff war so knapp, dass man ihn aus dem Urin des Mannes
-    zurückgewann. Er reichte trotzdem nicht, der Mann starb.
+    Der erste Kranke, den man mit gereinigtem Penicillin zu heilen versuchte, war 1941 ein Polizist. Es ging ihm rasch besser. Der
+    Wirkstoff war so knapp, dass man ihn aus dem Urin des Mannes zurückgewann. Er reichte trotzdem nicht, der Mann starb.
   debatte: >-
     Schimmel auf Wunden legten Menschen schon in der Antike, und mehrere Forscher beschrieben vor Fleming, dass Pilze Bakterien
-    hemmen. Fleming warnte 1945 selbst vor Resistenzen durch zu geringe Dosen.
+    hemmen. In Sheffield heilte Cecil Paine schon 1930 Augenentzündungen mit rohem Schimmelsaft, veröffentlichte es aber nicht.
+    Fleming warnte 1945 selbst vor Resistenzen durch zu geringe Dosen.
   stationen:
     - { jahr: 1928, art: entdeckung, ort: "London, England", region: europa, lat: 51.52, lon: -0.17, text: "Fleming kommt aus dem Urlaub und findet eine verschimmelte Schale." }
-    - { jahr: 1941, art: erfindung, ort: "Oxford, England", region: europa, lat: 51.76, lon: -1.25, text: "Erste Behandlung eines Menschen." }
+    - { jahr: 1941, art: erfindung, ort: "Oxford, England", region: europa, lat: 51.76, lon: -1.25, text: "Erste Behandlung eines Kranken mit gereinigtem Wirkstoff." }
     - { jahr: 1943, art: skalierung, ort: "Peoria und New York, USA", region: nordamerika, lat: 40.69, lon: -89.59, text: "Gärtanks liefern Dosen für alle Fronten." }
   links:
     - { von: keimtheorie, typ: historisch, text: "Man wusste, wen man bekämpfen muss." }
     - { von: fermentation, typ: technisch, text: "Ein Medikament aus dem Gärbottich." }
     - { von: mikroskop, typ: technisch, text: "So unterschied man Freund und Feind auf der Platte." }
-  quellen: [fleming-1929, bud-2007, murray-2022, who-resistenz]
+  quellen: [fleming-1929, bud-2007, wainwright-1986, murray-2022, who-resistenz]
 
 - id: nylon
   epoche: band
@@ -501,7 +503,7 @@
     - { jahr: 1938, art: erfindung, ort: "Berlin, Deutschland", region: europa, lat: 52.5, lon: 13.5, text: "Paul Schlack entwickelt Perlon aus einem einzigen Baustein." }
   links:
     - { von: seide, typ: historisch, text: "Das Vorbild, das man ersetzen wollte." }
-    - { von: bakelit, typ: technisch, text: "Baekeland hatte gezeigt, dass man Riesenmoleküle bauen kann." }
+    - { von: bakelit, typ: technisch, text: "Baekeland hatte gezeigt, dass man einen Werkstoff ganz im Labor aufbauen kann." }
     - { von: haber-bosch, typ: technisch, text: "Hochdruckchemie und Ammoniak lieferten die Bausteine." }
   quellen: [hermes-1996, hounshell-1988]
   labor: materialvergleich
@@ -542,7 +544,7 @@
     - { jahr: 1935, art: erfindung, ort: "Daventry, England", region: europa, lat: 52.26, lon: -1.16, text: "Ein Bomber wird mit Rundfunkwellen entdeckt." }
     - { jahr: 1940, art: weiterentwicklung, ort: "Birmingham, England", region: europa, lat: 52.45, lon: -1.93, text: "Das Hohlraummagnetron." }
   links:
-    - { von: funk, typ: technisch, text: "Marconi hatte Echos schon vorgeschlagen." }
+    - { von: funk, typ: technisch, text: "Marconi schlug schon 1922 vor, Schiffe an ihrem Funkecho zu erkennen." }
     - { von: elektronenroehre, typ: technisch, text: "Sie erzeugt und verstärkt die Impulse." }
     - { von: fernsehen, typ: technisch, text: "Die Bildröhre wurde zum Radarschirm." }
   quellen: [buderi-1996, swords-1986, nebeker-2009]
@@ -615,11 +617,11 @@
     Der Versuch passte auf einen Tisch und steht heute im Deutschen Museum. Die Bombe verlangte Fabriken von der Größe einer Stadt, um
     das seltene Uran 235 abzutrennen.
   wirkung: >-
-    Bis Ende 1945 starben in Hiroshima und Nagasaki nach Schätzungen über 200000 Menschen. Seither leben alle mit der Möglichkeit, sich
+    Bis Ende 1945 starben in Hiroshima und Nagasaki nach Schätzungen über 200 000 Menschen. Seither leben alle mit der Möglichkeit, sich
     selbst auszulöschen. Kernkraftwerke liefern heute rund ein Zehntel des Stroms.
   besonders: >-
-    Meitner hatte die Versuche jahrelang mitgeleitet und musste als Jüdin im Sommer 1938 fliehen. Hahn schrieb ihr das rätselhafte
-    Ergebnis per Brief. Die Lösung fand sie bei einem Spaziergang im Schnee.
+    Meitner hatte die Versuche jahrelang mitgeleitet und musste wegen ihrer jüdischen Herkunft im Sommer 1938 fliehen.
+    Hahn schrieb ihr das rätselhafte Ergebnis per Brief. Die Lösung fand sie bei einem Spaziergang im Schnee.
   debatte: >-
     Den Nobelpreis bekam Hahn allein. Dass Meitner übergangen wurde, gilt heute vielen als eines der klarsten Fehlurteile des Komitees.
   stationen:
@@ -631,5 +633,5 @@
     - { von: roentgen, typ: historisch, text: "Auf der Suche nach ähnlichen Strahlen fand Becquerel 1896 die Radioaktivität." }
     - { von: relativitaet, typ: technisch, text: "Fehlende Masse mal Lichtgeschwindigkeit im Quadrat." }
     - { von: periodensystem, typ: technisch, text: "Nur gute Chemie konnte Barium von Radium unterscheiden." }
-    - { von: quantenmechanik, typ: technisch, text: "Sie beschreibt, was Kerne zusammenhält." }
+    - { von: quantenmechanik, typ: technisch, text: "Sie beschreibt, wie Kerne zusammenhalten." }
   quellen: [hahn-1939, meitner-1939, rhodes-1986]

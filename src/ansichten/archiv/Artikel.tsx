@@ -14,12 +14,14 @@ import {
   vokabular,
 } from '../../content/data.ts';
 import type { Article, Edge, Source, TechCore } from '../../content/types.ts';
+import { trennbar } from '../../content/trennung.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
 import { href } from '../../core/router.ts';
 import { datierung } from '../../core/time.ts';
 import { NichtGefunden } from '../../app/NichtGefunden.tsx';
 import { Weltkarte, kartenStil } from '../../karte/Weltkarte.tsx';
-import { punkt } from '../../karte/projektion.ts';
+import { entzerrt } from '../../karte/entzerren.ts';
+import { mitteFuer, punkt } from '../../karte/projektion.ts';
 import { labor } from '../../labor/verzeichnis.ts';
 import { Vitrine } from '../../three/Vitrine.tsx';
 import {
@@ -77,7 +79,7 @@ function Inhalt({ t }: { t: TechCore }) {
             </a>
           </p>
           <header>
-            <h1 lang="de">{t.name}</h1>
+            <h1 lang="de">{trennbar(t.name)}</h1>
             <p className={s.datum}>
               <Zeitmarke epoche={t.epoche} />
               {datierung(t)}
@@ -99,7 +101,7 @@ function Inhalt({ t }: { t: TechCore }) {
                   href={href('werkstatt', t.labor)}
                   className={s.versuch}
                 >
-                  {labor(t.labor)!.titel}
+                  {tx.experiment(labor(t.labor)!.titel)}
                 </KnopfVerweis>
               )}
               <Abschnitt titel={tx.herstellung}>{a.herstellung}</Abschnitt>
@@ -150,7 +152,7 @@ function Inhalt({ t }: { t: TechCore }) {
                     <span>
                       <Icon name="zurueck" size={18} /> {tx.aelter}
                     </span>
-                    <strong>{aelter.name}</strong>
+                    <strong>{trennbar(aelter.name)}</strong>
                   </a>
                 )}
                 {juenger && (
@@ -158,7 +160,7 @@ function Inhalt({ t }: { t: TechCore }) {
                     <span>
                       {tx.juenger} <Icon name="vor" size={18} />
                     </span>
-                    <strong>{juenger.name}</strong>
+                    <strong>{trennbar(juenger.name)}</strong>
                   </a>
                 )}
               </nav>
@@ -238,13 +240,16 @@ function Werkzeuge({ t }: { t: TechCore }) {
 function Stationen({ t, a }: { t: TechCore; a: Article }) {
   const tx = txt.use();
   const orte = a.stationen.map((x, i) => ({ ...x, n: i + 1 }));
-  const mitOrt = orte.filter((o) => o.lat !== undefined && o.lon !== undefined);
+  const mitOrt = orte.flatMap((o) =>
+    o.lat === undefined || o.lon === undefined ? [] : [{ n: o.n, lat: o.lat, lon: o.lon }],
+  );
+  const mitte = mitteFuer(mitOrt);
   return (
     <section className={s.abschnitt}>
       <h2>{tx.stationen}</h2>
       {mitOrt.length > 0 && (
-        <Weltkarte label={tx.karte(t.name)} className={s.karte}>
-          {entzerrt(mitOrt.map((o) => ({ n: o.n, p: punkt(o.lon!, o.lat!) }))).map(({ n, p, z }) => (
+        <Weltkarte label={tx.karte(t.name)} className={s.karte} mitte={mitte}>
+          {entzerrt(mitOrt.map((o) => ({ n: o.n, p: punkt(o.lon, o.lat, mitte) }))).map(({ n, p, z }) => (
             <g key={n} className={kartenStil.ort}>
               {(p[0] !== z[0] || p[1] !== z[1]) && <path d={`M${p.join()}L${z.join()}`} stroke="var(--fg)" />}
               <circle cx={z[0]} cy={z[1]} r={11} style={{ fill: 'var(--umkehr-bg)' }} />
@@ -266,8 +271,8 @@ function Stationen({ t, a }: { t: TechCore; a: Article }) {
               })}
             </strong>
             <span className={s.ortsname}>
-              {o.ort} <em>{artName(o.art)}</em>
-              {o.umstritten && <em>{tx.stationUmstritten}</em>}
+              <span>{o.ort}</span> <em>{artName(o.art)}</em>
+              {o.umstritten && <em> {tx.stationUmstritten}</em>}
             </span>
             <p className="lese">{o.text}</p>
           </li>
@@ -275,35 +280,6 @@ function Stationen({ t, a }: { t: TechCore; a: Article }) {
       </ol>
     </section>
   );
-}
-
-/** Schiebt überlappende Ortsmarken auseinander; die Linie führt zum wahren Ort zurück. */
-export function entzerrt(
-  l: { n: number; p: [number, number] }[],
-  abstand = 24,
-): { n: number; p: [number, number]; z: [number, number] }[] {
-  const r = l.map((o) => ({ ...o, z: [...o.p] as [number, number] }));
-  for (let k = 0; k < 60; k++) {
-    let ruhe = true;
-    for (let i = 0; i < r.length; i++)
-      for (let j = i + 1; j < r.length; j++) {
-        const a = r[i]!.z,
-          b = r[j]!.z;
-        let dx = b[0] - a[0];
-        const dy = b[1] - a[1];
-        const d = Math.hypot(dx, dy);
-        if (d >= abstand) continue;
-        ruhe = false;
-        if (d < 0.01) dx = 1;
-        const m = (abstand - d) / 2 / (d || 1);
-        a[0] -= dx * m;
-        a[1] -= dy * m;
-        b[0] += dx * m;
-        b[1] += dy * m;
-      }
-    if (ruhe) break;
-  }
-  return r;
 }
 
 function Verbindungen({ t }: { t: TechCore }) {
@@ -337,7 +313,8 @@ function Kanten({ l, t }: { l: Edge[]; t: TechCore }) {
         const o = tech(k.a === t.id ? k.b : k.a)!;
         return (
           <li key={o.id} data-typ={k.typ} className="zeit" style={zeitStil(o.epoche)}>
-            <a href={href('archiv', o.id)}>{o.name}</a> <span className={s.kantenzeit}>{datierung(o)}</span>
+            <a href={href('archiv', o.id)}>{trennbar(o.name)}</a>{' '}
+            <span className={s.kantenzeit}>{datierung(o)}</span>
             <p className="lese">{k.text}</p>
             <small title={vokabular().beziehungen[k.typ].text}>{vokabular().beziehungen[k.typ].name}</small>
           </li>

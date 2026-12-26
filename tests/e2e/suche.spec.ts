@@ -34,3 +34,16 @@ test('findet Personen, Orte und Umschreibungen ohne Umlaute', async ({ page }) =
     await page.keyboard.press('Escape');
   }
 });
+
+test('die Zurück-Taste nimmt offene Fenster mit', async ({ page }) => {
+  await gehe(page, 'archiv/rad');
+  await gehe(page, 'archiv/papier');
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('dialog', { name: 'Suche' })).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('main h1')).toHaveText('Rad und Wagen');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  // Danach lässt sich die Seite wieder bedienen und die Suche erneut öffnen
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('dialog', { name: 'Suche' }).getByRole('combobox')).toBeFocused();
+});

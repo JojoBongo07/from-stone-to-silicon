@@ -7,18 +7,25 @@ Die Leitfrage: Wie hat es die Menschheit geschafft, von einfachen Steinwerkzeuge
 künstlicher Intelligenz zu gelangen? Feuerstein und Mikrochip bestehen aus demselben Element. Was sich in
 3,3 Millionen Jahren geändert hat, ist das Wissen, wie man seine Atome ordnet.
 
+<p>
+  <img src="docs/bilder/reise.webp" width="49%" alt="Reise: der Schauplatz Uruk als drehbares 3D-Modell mit Zeitleiste">
+  <img src="docs/bilder/baum.webp" width="49%" alt="Baum: die Vorläufer des Smartphones, nach Zeit und Bereich geordnet">
+  <img src="docs/bilder/werkstatt.webp" width="49%" alt="Werkstatt: Newcomens Dampfmaschine mit Messwerten und Druckkurve">
+  <img src="docs/bilder/tal.webp" width="49%" alt="Das Tal: Siedlung am Fluss in der 96. Generation">
+</p>
+
 ## Was drin ist
 
 | Bereich | Inhalt |
 | --- | --- |
 | **Reise** | 17 Epochen als drehbare 3D-Schauplätze mit Fundstücken, Weltkarte der gleichen Zeit und Vergleichen. Die Zeitleiste zeigt gestauchte und maßstäbliche Zeit |
-| **Baum** | 284 Technologien und 825 begründete Verbindungen, frei zoombar, mit Suche, Filtern, acht geführten Pfaden und dem Weg zwischen zwei beliebigen Einträgen |
+| **Baum** | 292 Technologien und 862 begründete Verbindungen, frei zoombar, mit Suche, Filtern, neun geführten Pfaden und dem Weg zwischen zwei beliebigen Einträgen |
 | **Archiv** | Zu jeder Technologie ein Artikel mit Problem, Funktionsweise, Herstellung, Wirkung, Debatten, Stationen, Quellen und 3D-Modell |
 | **Werkstatt** | 33 Experimente mit 131 Aufgaben, vom Steinschlagen über Dampfmaschine, Generator und Prozessor bis zum Smartphone |
 | **Das Tal** | Simulationsspiel: Zwölf Hände, vier Täler, Wissen, das nur in Menschen lebt und wieder verloren gehen kann |
-| **Karte** | 765 Stationen auf einer flächentreuen Weltkarte, durch die Zeit abspielbar |
+| **Karte** | 788 Stationen auf einer flächentreuen Weltkarte, durch die Zeit abspielbar |
 | **Feldbuch** | Fortschritt, Notizen und Merkliste, als Datei sicherbar |
-| **Quellen** | 782 Quellen, jede mit einem öffentlichen Verzeichnis oder ihrer Seite abgeglichen |
+| **Quellen** | 831 Quellen, jede mit einem öffentlichen Verzeichnis oder ihrer Seite abgeglichen |
 
 Alles läuft im Browser: kein Server, kein Konto, keine kostenpflichtigen Dienste, keine Aufzeichnung von Besuchen.
 

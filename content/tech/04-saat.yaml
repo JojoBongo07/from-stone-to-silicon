@@ -148,7 +148,7 @@
   genauigkeit: circa
   name: Ackerbau
   auch: [Landwirtschaft, Weizen, Gerste, Einkorn, Emmer, Neolithische Revolution, Domestikation]
-  kurz: Säen statt nur sammeln. In mindestens zehn Weltregionen erfanden Menschen das unabhängig voneinander.
+  kurz: Säen statt nur sammeln. In mindestens elf Weltregionen erfanden Menschen das unabhängig voneinander.
   materialien: [Einkorn, Emmer, Gerste, Linsen, Erbsen, Sichelklingen]
   problem: >-
     Wildes Getreide reift in wenigen Tagen und fällt dann vom Halm. In trockenen Jahren fehlt es
@@ -610,7 +610,7 @@
       typ: parallel
       text: Unabhängig entstanden, ohne jeden Kontakt zu Asien.
     - von: reibstein
-      typ: technisch
+      typ: historisch
       text: Der älteste Mais wurde auf Reibsteinen nachgewiesen.
   quellen: [piperno-2009, matsuoka-2002]
 

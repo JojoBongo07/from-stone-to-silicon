@@ -7,7 +7,8 @@
 - Für die Browsertests zusätzlich ein Chromium, das Playwright selbst lädt (siehe unten).
 - Keine Zugangsdaten, keine Umgebungsvariablen, kein Dienst im Hintergrund.
 - Zum Benutzen ein Browser mit WebGL 2: Chrome oder Edge ab 111, Firefox ab 121, Safari ab 16.4. Die Untergrenze folgt
-  aus den verwendeten Funktionen; tatsächlich getestet ist nur Chromium ([Einschränkungen](EINSCHRAENKUNGEN.md)).
+  aus den verwendeten Funktionen. Ausprobiert sind Chromium 159, Firefox 162 und WebKitGTK 2.52 unter Linux
+  ([Testbericht](TESTBERICHT.md)).
 
 ## Einrichten
 
@@ -52,7 +53,7 @@ npm run e2e -- --project=rechner tal
 
 Die Tests bauen die Anwendung und starten einen Server auf Port 4173. Läuft dort schon einer, benutzen sie ihn; nach
 Änderungen am Code also vorher `npm run build` ausführen. Eine Grafikkarte ist nicht nötig, 3D läuft dann in Software.
-Ein vollständiger Lauf dauert auf vier Kernen rund eine Viertelstunde.
+Ein vollständiger Lauf dauert auf vier Kernen rund zwanzig Minuten.
 
 ## Wenn etwas nicht geht
 

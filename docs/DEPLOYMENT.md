@@ -10,7 +10,7 @@ Zugangsdaten.
 
 ```bash
 npm ci
-npm run build     # prüft Inhalte und Typen, schreibt dist/ (rund 8 MB, davon etwa 0,35 MB für die Startseite)
+npm run build     # prüft Inhalte und Typen, schreibt dist/ (rund 9 MB, davon etwa 0,35 MB für die Startseite)
 ```
 
 ## Ausliefern
@@ -68,7 +68,7 @@ Versionsnummer (`src/core/feldbuch.ts`, `src/tal/speicher.ts`); wer es ändert, 
 ## Einzeldatei
 
 ```bash
-npm run build:single   # dist-single/index.html, rund 8 MB
+npm run build:single   # dist-single/index.html, rund 9 MB
 ```
 
 Die Datei enthält alles, auch Schriften und Bilder. Sie läuft per Doppelklick ohne Internet und eignet sich zum

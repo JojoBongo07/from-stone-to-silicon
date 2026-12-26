@@ -232,7 +232,7 @@
 @media (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 30.01rem) {
   /* Tisch und Fußleiste stehen fest; angesprungene Elemente sollen dazwischen landen */
   :global(html):has(.arbeitsplatz) {
-    scroll-padding: calc(var(--kopf-h) + 36dvh + 8.5rem) 0 5rem;
+    scroll-padding: calc(var(--kopf-h) + 36svh + 8.5rem) 0 5rem;
   }
   .versuch {
     display: block;
@@ -245,7 +245,7 @@
     top: var(--kopf-h);
   }
   .tisch {
-    height: 36dvh;
+    height: 36svh;
   }
   .tafel {
     overflow: visible;
@@ -260,5 +260,35 @@
 @media (max-height: 30rem) and (min-width: 35rem) {
   .inhalt {
     padding-inline: var(--a4);
+  }
+}
+
+@media print {
+  .versuch {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .arbeitsplatz {
+    display: block;
+  }
+  .tisch + div,
+  .zurueck,
+  .naechstes {
+    display: none;
+  }
+  .tafel {
+    overflow: visible;
+  }
+  .inhalt {
+    display: flex;
+    padding: 6mm 0 0;
+  }
+  .steuerung {
+    min-height: 0;
+  }
+  .steuerung svg,
+  .steuerung canvas {
+    max-width: 105mm;
   }
 }

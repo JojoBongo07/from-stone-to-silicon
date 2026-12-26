@@ -33,15 +33,24 @@
   debatte: >-
     In Ostasien sind Faustkeile lange selten. Das wurde früher als Rückstand gedeutet. Heute
     werden andere Rohstoffe, Werkzeuge aus vergänglichem Bambus oder Holz und Wanderungsgeschichte
-    als Erklärungen diskutiert.
+    als Erklärungen diskutiert. In Ostafrika könnten die ersten Faustkeile älter sein als bisher
+    gedacht: Eine Neudatierung aus Melka Kunture kommt auf 1,95 Millionen Jahre.
   stationen:
-    - jahr: -1760000
+    - jahr: -1950000
       art: erfindung
+      ort: Melka Kunture, Äthiopien
+      region: ostafrika
+      lat: 8.71
+      lon: 38.6
+      umstritten: true
+      text: Eine Fundschicht mit frühen Faustkeilen, 2023 nach dem Erdmagnetfeld neu datiert.
+    - jahr: -1760000
+      art: weiterentwicklung
       ort: Kokiselei 4, Kenia
       region: ostafrika
       lat: 4.1
       lon: 35.86
-      text: Die ältesten bekannten Faustkeile und Picken, nur wenige Kilometer von Lomekwi entfernt.
+      text: Faustkeile und Picken, sicher datiert, nur wenige Kilometer von Lomekwi entfernt.
     - jahr: -1750000
       art: weiterentwicklung
       ort: Konso, Äthiopien
@@ -67,7 +76,7 @@
     - von: oldowan
       typ: technisch
       text: Wer einen Faustkeil formt, muss Schlagwinkel und Bruchverhalten beherrschen, das Können des Oldowan.
-  quellen: [lepre-2011, beyene-2013, torre-2025]
+  quellen: [lepre-2011, beyene-2013, mussi-2023, torre-2025]
   labor: steinschlagen
 
 - id: knochenwerkzeug

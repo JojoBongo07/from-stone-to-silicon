@@ -679,7 +679,13 @@ export default function Telegraf() {
                     ['Halbes Kabel', KABEL.lang / 2],
                   ] as const
                 ).map(([n, x]) => (
-                  <Knopf key={n} klein disabled={laeuft} onClick={() => (anders(), setKabel(x))}>
+                  <Knopf
+                    key={n}
+                    klein
+                    aria-pressed={kabel === x}
+                    disabled={laeuft}
+                    onClick={() => (anders(), setKabel(x))}
+                  >
                     {n}
                   </Knopf>
                 ))}

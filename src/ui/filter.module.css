@@ -60,7 +60,7 @@
 .auswahl select {
   height: 2.75rem;
   max-width: 10.5rem;
-  padding-inline: var(--a3) var(--a1);
+  padding-left: var(--a3);
   border: 1px solid var(--linie);
   border-radius: 0;
   background-color: var(--feld);

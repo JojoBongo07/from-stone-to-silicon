@@ -84,7 +84,7 @@ export function Vitrine({ id, name, className, children }: Props) {
 
   const bild = bildVon(id);
   return (
-    <figure className={cx('flint', s.vitrine, className)}>
+    <figure className={cx('flint bildgrund', s.vitrine, className)}>
       <div
         className={s.flaeche}
         role="img"

@@ -50,8 +50,17 @@ export function Kopf() {
         setSuche(true);
       }
     };
+    // Wer mit der Zurück-Taste die Seite wechselt, soll nicht vor dem Fenster der alten stehen
+    const zu = (): void => {
+      setSuche(false);
+      setEinst(false);
+    };
     window.addEventListener('keydown', h);
-    return () => window.removeEventListener('keydown', h);
+    window.addEventListener('hashchange', zu);
+    return () => {
+      window.removeEventListener('keydown', h);
+      window.removeEventListener('hashchange', zu);
+    };
   }, []);
 
   const links = HAUPT.map(({ view, icon }) => (

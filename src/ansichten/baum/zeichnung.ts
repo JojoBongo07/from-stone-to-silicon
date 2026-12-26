@@ -3,7 +3,8 @@ import { epoche, epochenfarbe, kategorieName } from '../../content/data.ts';
 import type { Edge, Epoch, TechCore } from '../../content/types.ts';
 import { datumKurz } from '../../core/time.ts';
 import { KATEGORIE_PFADE } from '../../ui/Icon.tsx';
-import { EPOCHENSILBEN, TRENNSTELLEN } from './trennung.ts';
+import { trennbar } from '../../content/trennung.ts';
+import { EPOCHENSILBEN } from './trennung.ts';
 import { KB, KH, kurve, kurvenpunkt, type Anordnung, type Knoten } from './anordnung.ts';
 
 /**
@@ -24,6 +25,8 @@ export interface Hervorhebung {
   kanten: ReadonlySet<Edge> | null;
   /** Reihenfolge eines Pfades (verbindet auch ohne direkte Kante) */
   pfad: readonly string[] | null;
+  /** Eine Linie ist eingerahmt: ein Pfad, eine Verbindung, alle Vorläufer oder Folgen */
+  linie: boolean;
   gelesen: Readonly<Record<string, number>>;
 }
 
@@ -46,6 +49,8 @@ export class Baumbild {
   h = 1;
   /** Unterkante der Werkzeugleiste, die links oben über der Leinwand liegt */
   leisteUnten = RAND_OBEN;
+  /** Von einer Tafel verdeckter Rand; begrenzt wird der freie Teil */
+  verdeckt = { rechts: 0, unten: 0 };
   private dpr = 1;
   private raf = 0;
   private c: CanvasRenderingContext2D;
@@ -55,7 +60,14 @@ export class Baumbild {
   private a!: Anordnung;
   private techs = new Map<string, TechCore>();
   private kanten: { e: Edge; c: ReturnType<typeof kurve> }[] = [];
-  private hell: Hervorhebung = { aktiv: null, menge: null, kanten: null, pfad: null, gelesen: {} };
+  private hell: Hervorhebung = {
+    aktiv: null,
+    menge: null,
+    kanten: null,
+    pfad: null,
+    linie: false,
+    gelesen: {},
+  };
   private schwebt: string | null = null;
   private schwebtKante: Edge | null = null;
   private flug: { von: Sicht; nach: Sicht; t: number; dauer: number } | null = null;
@@ -100,8 +112,8 @@ export class Baumbild {
   begrenze(s: Sicht): Sicht {
     const k = Math.min(K_MAX, Math.max(K_MIN, s.k));
     const { breite, hoehe } = this.a;
-    const lx = this.b / k,
-      ly = (this.h - RAND_OBEN) / k;
+    const lx = (this.b - this.verdeckt.rechts) / k,
+      ly = (this.h - RAND_OBEN - this.verdeckt.unten) / k;
     const luft = 0.42;
     return {
       k,
@@ -142,7 +154,7 @@ export class Baumbild {
     // `oben`: Platz unter der Werkzeugleiste
     const w = Math.max(80, this.b - rechts - links),
       h = Math.max(80, this.h - RAND_OBEN - unten - oben);
-    const k = Math.min(kMax, Math.max(K_MIN, Math.min(w / (x1 - x0 + 90), h / (y1 - y0 + 70))));
+    const k = Math.min(kMax, Math.max(K_MIN, Math.min((w - 28) / (x1 - x0 + 50), (h - 24) / (y1 - y0 + 40))));
     return { k, x: (x0 + x1) / 2 - (links + w / 2) / k, y: (y0 + y1) / 2 - (oben + h / 2) / k };
   }
   /** Der ganze Baum; links bleibt Platz für die Namen der Bahnen */
@@ -416,7 +428,7 @@ export class Baumbild {
     c.textBaseline = 'middle';
     // Die Namen der Bahnen am linken Rand sind schon vergeben
     c.font = BAHNSCHRIFT;
-    const belegt = this.a.bahnen.map((b): [number, number, number, number] => {
+    const belegt = this.bahnen.map((b): [number, number, number, number] => {
       const y = this.bahnnameY(b.y, b.h, sy, k) ?? -99;
       return [0, y - 9, c.measureText(kategorieName(b.kategorie)).width + 18, y + 9];
     });
@@ -426,6 +438,8 @@ export class Baumbild {
       (this.hell.menge && this.stark(n.id) ? 10 : 0) +
       n.gewicht;
     const kandidaten = l.filter((n) => this.stark(n.id)).sort((a, b) => wichtig(b) - wichtig(a));
+    const rechts = this.b - this.verdeckt.rechts,
+      unten = this.h - this.verdeckt.unten;
     const max = Math.round((this.b * this.h) / 9000);
     let zahl = 0;
     for (const n of kandidaten) {
@@ -435,8 +449,8 @@ export class Baumbild {
       // Am rechten Rand rückt der Name nach links, statt abgeschnitten zu werden
       const nx = (n.x - sx) * k,
         y = (n.y + KH / 2 - sy) * k + RAND_OBEN + Math.max(11, KH * k * 0.5 + 8);
-      const x = Math.max(4, Math.min(nx, this.b - w - 2));
-      if (y > this.h - 8 || nx > this.b - 4 || nx + KB * k < 4) continue;
+      const x = Math.max(4, Math.min(nx, rechts - w - 2));
+      if (y > unten - 8 || nx > rechts - 4 || nx + KB * k < 4) continue;
       const r: [number, number, number, number] = [x - 3, y - 8, x + w, y + 8];
       if (belegt.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) continue;
       belegt.push(r);
@@ -482,7 +496,7 @@ export class Baumbild {
     c.fillStyle = vorn;
     c.textBaseline = 'alphabetic';
     c.font = `600 13px ${SCHRIFT}`;
-    const zeilen = this.zeilen(TRENNSTELLEN[t.id] ?? t.name, KB - (bild ? 76 : 56));
+    const zeilen = this.zeilen(trennbar(t.name), KB - (bild ? 76 : 56));
     const zweite = zeilen.length > 1;
     zeilen.forEach((z, i) => c.fillText(z, tx, y + (zweite ? 17 : 23) + i * 14.5));
     c.font = `400 11px ${SCHRIFT}`;
@@ -523,23 +537,21 @@ export class Baumbild {
     const alt = this.umbruch.get(key);
     if (alt) return alt;
     const c = this.c;
+    const FUGE = '\u00AD';
+    // Eine weiche Trennstelle zeigt nur dann einen Strich, wenn dort umbrochen wird
+    const sichtbar = (z: string): string => (z.endsWith(FUGE) ? z.slice(0, -1) + '-' : z.trimEnd());
     const l: string[] = [];
     let z = '';
-    // Weiche Trennstellen (U+00AD) zeigen nur dann einen Strich, wenn dort umbrochen wird
     for (const w of text.match(/[^ \-\u00AD]*[ \-\u00AD]|[^ \-\u00AD]+/g) ?? []) {
-      if (
-        z &&
-        c.measureText((z + w).trimEnd().replaceAll('\u00AD', '') + (w.endsWith('\u00AD') ? '-' : '')).width >
-          breite
-      ) {
-        l.push(z.endsWith('\u00AD') ? z.slice(0, -1) + '-' : z.trimEnd());
+      const weiter = z.replace(FUGE, '') + w;
+      if (z && c.measureText(sichtbar(weiter)).width > breite) {
+        l.push(z);
         z = w;
-      } else z = z.endsWith('\u00AD') ? z.slice(0, -1) + w : z + w;
+      } else z = weiter;
     }
-    l.push(z.trimEnd().replaceAll('\u00AD', ''));
-    let r = l.slice(0, 2);
-    if (l.length > 2) r = [l[0]!, l.slice(1).join(' ')];
-    r = r.map((q) => {
+    l.push(z);
+    const zwei = l.length > 2 ? [l[0]!, l.slice(1).join('').replaceAll(FUGE, '')] : l;
+    const r = zwei.map(sichtbar).map((q) => {
       if (c.measureText(q).width <= breite) return q;
       while (q.length > 3 && c.measureText(q + '…').width > breite) q = q.slice(0, -1);
       return q.trimEnd() + '…';
@@ -610,11 +622,15 @@ export class Baumbild {
       frei = this.leisteUnten + 13;
     return y >= frei ? y : y1 > frei + 9 ? frei : null;
   }
+  /** Auf schmalen Flächen lägen die Namen über der Linie */
+  private get bahnen(): Anordnung['bahnen'] {
+    return this.hell.linie && this.b - this.verdeckt.rechts < 700 ? [] : this.a.bahnen;
+  }
   private maleBahnnamen(sy: number, k: number): void {
     const c = this.c;
     c.font = BAHNSCHRIFT;
     c.textBaseline = 'middle';
-    for (const b of this.a.bahnen) {
+    for (const b of this.bahnen) {
       const y = this.bahnnameY(b.y, b.h, sy, k);
       if (y === null) continue;
       const name = kategorieName(b.kategorie);

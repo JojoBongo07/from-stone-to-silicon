@@ -39,7 +39,7 @@ export function Auswahl() {
   return (
     <div className={s.auswahl}>
       <HandVorlagen />
-      <div className={cx('flint', s.mitte)}>
+      <div className={cx('flint bildgrund', s.mitte)}>
         <Schauplatz z={z} probe />
       </div>
       <div className={cx('kreide', s.wahltafel)}>

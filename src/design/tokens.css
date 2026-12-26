@@ -62,8 +62,10 @@
   }
 }
 
-/* Flächen. Jede Fläche setzt den vollständigen Satz an Rollen. */
-.flint {
+/* Flächen. Jede Fläche setzt den vollständigen Satz an Rollen. „bildgrund“ ist der Feuerstein hinter
+   gezeichneten Bühnen: Er bleibt auch im Kontrastmodus dunkel, weil das Bild darauf gerechnet ist. */
+.flint,
+.bildgrund {
   --bg: var(--feuerstein);
   --fg: var(--kreide-farbe);
   --fg-2: #a9b4b1;
@@ -73,6 +75,7 @@
   --umkehr-bg: var(--kreide-farbe);
   --umkehr-fg: var(--feuerstein);
   --fokus: #ffffff;
+  color-scheme: dark;
   background-color: var(--bg);
   color: var(--fg);
 }
@@ -86,6 +89,8 @@
   --umkehr-bg: var(--feuerstein);
   --umkehr-fg: var(--kreide-farbe);
   --fokus: #0d1114;
+  /* Aufgeklappte Auswahllisten zeichnet der Browser; ohne diese Angabe wären sie dunkel auf dunkel */
+  color-scheme: light;
   background-color: var(--bg);
   color: var(--fg);
 }
@@ -101,4 +106,47 @@
 .kreide .flint .zeit,
 .kreide .flint.zeit {
   --zeit: var(--zeit-f);
+}
+
+/* Kontrastmodus des Betriebssystems: Alle Rollen zeigen auf Systemfarben, damit Auswahl und Fokus
+   sichtbar bleiben. Zeitfarben tragen Bedeutung und bleiben stehen. */
+@media (forced-colors: active) {
+  .flint:not(.bildgrund),
+  .kreide {
+    --bg: Canvas;
+    --fg: CanvasText;
+    --fg-2: CanvasText;
+    --linie: CanvasText;
+    --feld: Canvas;
+    --feld-2: Canvas;
+    --umkehr-bg: Highlight;
+    --umkehr-fg: HighlightText;
+    --fokus: Highlight;
+  }
+  /* Ohne diese Zeile legt der Browser schwarze Balken hinter die Schrift ausgewählter Knöpfe
+     und nimmt Reglern die Spur */
+  .bildgrund,
+  .zeit,
+  a,
+  button,
+  [role='option'],
+  input[type='range'] {
+    forced-color-adjust: none;
+  }
+}
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .kreide .zeit,
+  .kreide.zeit {
+    --zeit: var(--zeit-f);
+  }
+}
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .zeit,
+  .kreide .flint:not(.bildgrund) .zeit {
+    --zeit: var(--zeit-k);
+  }
+  .bildgrund .zeit,
+  .bildgrund.zeit {
+    --zeit: var(--zeit-f);
+  }
 }

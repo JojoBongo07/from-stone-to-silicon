@@ -159,13 +159,15 @@
 
 .schubladen {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(11.5rem, 44%), 1fr));
+  /* Auf Telefonen zwei Spalten, mit großer Schrift eine: Ein Name braucht mindestens 8,5rem */
+  grid-template-columns: repeat(auto-fill, minmax(max(8.5rem, min(11.5rem, 44%)), 1fr));
   gap: 1px;
   margin-top: 0;
   padding: 0;
 }
 .schubladen a {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
   align-content: start;
   padding-bottom: var(--a4);

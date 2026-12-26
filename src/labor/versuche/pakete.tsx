@@ -149,7 +149,7 @@ export default function Pakete() {
         return setBefund(
           m.falsch
             ? {
-                text: `Alles ist gesagt, aber ${zahl(m.falsch)} Zeichen sind falsch angekommen. Niemand hat es bemerkt, denn hier prüft keiner nach.`,
+                text: `Alles ist gesagt, aber ${m.falsch === 1 ? 'ein Zeichen ist' : `${zahl(m.falsch)} Zeichen sind`} falsch angekommen. Niemand hat es bemerkt, denn hier prüft keiner nach.`,
                 art: 'schlecht',
               }
             : { text: 'Alles ist gesagt. Der ganze Weg war dafür die gesamte Zeit belegt.', art: 'gut' },

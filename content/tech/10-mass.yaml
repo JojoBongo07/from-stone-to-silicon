@@ -73,7 +73,7 @@
     - { jahr: 1622, art: weiterentwicklung, ort: "London, England", region: europa, lat: 51.51, lon: -0.12, text: "Oughtred baut den Rechenschieber." }
   links:
     - { von: zahl-null, typ: technisch, text: "Dezimalzahlen und Stellenwert sind Voraussetzung." }
-    - { von: algebra, typ: historisch, text: "Rechnen mit Hochzahlen war gerade erst üblich geworden." }
+    - { von: algebra, typ: historisch, text: "Michael Stifel hatte 1544 zwei Zahlenreihen verglichen: Addieren in der einen ist Malnehmen in der anderen." }
     - { von: buchdruck, typ: technisch, text: "Tafeln nützen nur, wenn alle dieselben haben." }
   quellen: [havil-2014, campbell-kelly-2003]
 
@@ -97,7 +97,7 @@
     ihre Zeit wie Sklaven mit Rechnen verbringen.
   funktion: >-
     Jede Ziffer ist die Stellung eines Rads. Springt es von 9 auf 0, muss es das nächste um einen Schritt mitnehmen. Bei
-    999999 plus 1 geschieht das sechsmal hintereinander, und jedes Rad kostet Kraft. Pascal löste das mit Gewichten, die sich
+    999 999 plus 1 geschieht das sechsmal hintereinander, und jedes Rad kostet Kraft. Pascal löste das mit Gewichten, die sich
     vorher anheben und dann fallen.
   herstellung: >-
     Feinmechaniker mussten Zähne feilen, die genauer waren als in jeder Uhr. Pascal ließ rund fünfzig Versuche bauen. Leibniz
@@ -346,7 +346,7 @@
     Newton und Leibniz stritten jahrelang, wer es zuerst hatte. Die Kommission der Royal Society gab Newton recht. Verfasser des
     Berichts war Newton.
   debatte: >-
-    Mathematiker in Kerala kannten schon um 1400 unendliche Reihen, die Europa erst drei Jahrhunderte später fand. Für eine
+    Mathematiker in Kerala kannten schon um 1400 unendliche Reihen, die Europa erst mehr als 250 Jahre später fand. Für eine
     Übermittlung gibt es bisher keinen Beleg.
   stationen:
     - { jahr: 1400, art: entdeckung, ort: "Kerala, Indien", region: suedasien, lat: 10.35, lon: 76.2, text: "Madhava berechnet Pi auf elf Stellen." }

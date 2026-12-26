@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import { KNAPP, useMedien } from '../../app/umwelt.ts';
 import { tech } from '../../content/data.ts';
 import { speichereDatei } from '../../core/datei.ts';
@@ -48,6 +48,8 @@ function Tafel({ sp }: { sp: Partie }) {
   const [ziel, setZiel] = useState<number | null>(null);
   const [rueck, setRueck] = useState(false);
   const [modell, setModell] = useState(false);
+  const [klein, setKlein] = useState(false);
+  const karte = useRef<HTMLElement>(null);
   const wahl: Blatt = !schmal && blatt === 'arbeit' ? 'ideen' : blatt;
   const inhalt = useRef<HTMLDivElement>(null);
   const farbe = zeitStil(tech(archivId(z.welt, juengste(z).id))!.epoche);
@@ -69,6 +71,16 @@ function Tafel({ sp }: { sp: Partie }) {
     setBlatt(b);
     setZiel(null);
     inhalt.current?.scrollTo({ top: 0 });
+  };
+  /** Auf kleinen Schirmen liegt die Karte über den Blättern. Wandert der Tastaturfokus darunter, klappt sie ein */
+  const folge = (e: FocusEvent): void => {
+    const x = e.target;
+    requestAnimationFrame(() => {
+      if (x !== document.activeElement || !x.matches(':focus-visible')) return;
+      const r = x.getBoundingClientRect(),
+        oben = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      if (karte.current?.contains(oben) && !karte.current.contains(x)) setKlein(true);
+    });
   };
   const sichern = (): void => {
     speichereDatei(`tal-${z.welt}-generation-${z.runde}.json`, JSON.stringify(sp.stand));
@@ -94,7 +106,7 @@ function Tafel({ sp }: { sp: Partie }) {
   const neues = liste.length > 0 && (
     <>
       <Saetze liste={liste.slice(0, 4)} z={z} />
-      {liste.length > 2 && (
+      {liste.length > 2 && wahl !== 'chronik' && (
         <Knopf art="still" klein onClick={() => oeffne('chronik')}>
           {ui.inChronik}
         </Knopf>
@@ -103,7 +115,7 @@ function Tafel({ sp }: { sp: Partie }) {
   );
 
   return (
-    <div className={cx('zeit', s.spiel)} style={farbe}>
+    <div className={cx('zeit', s.spiel)} style={farbe} onFocus={folge}>
       <HandVorlagen />
       {!schmal && (
         <div className={cx('kreide', s.links)}>
@@ -114,7 +126,7 @@ function Tafel({ sp }: { sp: Partie }) {
           <Zeitlauf sp={sp} />
         </div>
       )}
-      <div className={cx('flint', s.mitte)}>
+      <div className={cx('flint bildgrund', s.mitte)}>
         <Schauplatz z={z} />
         <header className={s.kopfleiste} data-kopf>
           <div>
@@ -132,7 +144,7 @@ function Tafel({ sp }: { sp: Partie }) {
             <SymbolKnopf name="sichern" label={ui.sichern} onClick={sichern} />
           </nav>
         </header>
-        <Ereignis sp={sp} />
+        <Ereignis sp={sp} karte={karte} klein={klein} onKlein={setKlein} />
         {!schmal && (
           <div className={s.neues} aria-live="polite" data-weg={!!z.ereignis || !!sp.nachklang || undefined}>
             {neues}
@@ -164,7 +176,7 @@ function Tafel({ sp }: { sp: Partie }) {
       <Rueckblick z={z} offen={rueck} fertig={fertig} onZu={() => setRueck(false)} />
       <Modell offen={modell} onZu={() => setModell(false)} />
       <p className="sr" role="status">
-        {a.hungern > 0 ? ui.hunger(a.hungern) : ''}
+        {a.hungern > 0 ? ui.hunger(a.hungern, a.ausVorrat) : ''}
       </p>
     </div>
   );

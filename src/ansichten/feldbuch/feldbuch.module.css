@@ -48,16 +48,23 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* Zu schmal für siebzehn Namen nebeneinander: Jeder zweite rückt eine Zeile tiefer */
+/* Zu schmal für siebzehn Namen nebeneinander: Jeder zweite rückt eine Zeile tiefer. Der Strich eines oberen Namens
+   endet unter ihm, und ein langer Name deckt den Strich seines Nachbarn ab. */
 @container (max-width: 84rem) {
   .mosaik li {
     overflow: visible;
     padding-left: 0.3125rem;
-    border-left: 1px solid var(--linie);
+    background: linear-gradient(var(--linie), var(--linie)) 0 0 / 1px 1.3em no-repeat;
     line-height: 1.3;
   }
   .mosaik li:nth-child(even) {
-    padding-top: 1.35em;
+    padding-top: 1.3em;
+    background-size: 1px 100%;
+  }
+  .mosaik li span {
+    position: relative;
+    padding-right: 0.125rem;
+    background: var(--bg);
   }
 }
 @container (max-width: 45rem) {
@@ -161,14 +168,12 @@
 }
 .versuche i {
   width: 0.75rem;
-  height: 0.875rem;
-  box-shadow: inset 0 0 0 1.5px var(--linie);
-  clip-path: polygon(0 0, 60% 0, 100% 30%, 100% 100%, 0 100%);
-  background: var(--feld-2);
+  height: 0.75rem;
+  border: 1.5px solid var(--fg-2);
 }
 .versuche i[data-an] {
+  border-color: var(--zeit);
   background: var(--zeit);
-  box-shadow: none;
 }
 .reise {
   display: grid;

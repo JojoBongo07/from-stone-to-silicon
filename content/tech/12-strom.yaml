@@ -94,9 +94,9 @@
   problem: >-
     Lampenöl aus Walen wurde knapp und teuer. Kerzen waren trüb. Städte verlangten nach billigem Licht.
   funktion: >-
-    Erdöl ist ein Gemisch aus Tausenden Verbindungen, entstanden aus Plankton, das Jahrmillionen unter Druck und Wärme lag.
-    Erhitzt man es, verdampfen kurze Moleküle zuerst. So trennt man Benzin, Petroleum, Diesel und Bitumen. Ein Liter enthält rund zehn Kilowattstunden, so viel wie ein Mensch in hundert
-    Stunden harter Arbeit leistet.
+    Erdöl ist ein Gemisch aus Tausenden Verbindungen, entstanden aus Plankton, das Jahrmillionen unter Druck und Wärme
+    lag. Erhitzt man es, verdampfen kurze Moleküle zuerst. So trennt man Benzin, Petroleum, Diesel und Bitumen. Ein
+    Liter enthält rund zehn Kilowattstunden, so viel wie ein Mensch in hundert Stunden harter Arbeit leistet.
   herstellung: >-
     Drake trieb ein Eisenrohr durch den Schwemmsand, damit das Loch nicht einstürzt, und bohrte darin weiter. In 21 Metern Tiefe
     stieg Öl auf. Die Bohrtechnik stammte aus der Salzgewinnung.
@@ -181,7 +181,7 @@
     Faraday sprach von Feldern im leeren Raum, konnte sie aber nur zeichnen. Physiker verlangten eine Rechnung.
   funktion: >-
     Ein veränderliches Magnetfeld erzeugt ein elektrisches Feld, ein veränderliches elektrisches ein magnetisches. Jedes ruft das
-    nächste hervor, und so löst sich eine Welle vom Draht. Die errechnete Geschwindigkeit betrug rund 300000 Kilometer in der
+    nächste hervor, und so löst sich eine Welle vom Draht. Die errechnete Geschwindigkeit betrug rund 300 000 Kilometer in der
     Sekunde. Das war die bekannte Geschwindigkeit des Lichts.
   herstellung: >-
     Hertz ließ in Karlsruhe zwischen zwei Kugeln Funken springen. Meter entfernt, in einem offenen Drahtring, sprang im selben
@@ -351,7 +351,7 @@
     Ende bewegt dieser Strom über eine Spule wieder eine Membran. Kohlemikrofone verstärkten das Signal bald deutlich.
   herstellung: >-
     Zuerst verband jeder Draht genau zwei Häuser. Ab 1878 steckten Vermittlerinnen in Zentralen die Verbindungen von Hand. Den
-    ersten Selbstwähler erfand ein Bestatter, Almon Strowger, der sein Amt der Bestechlichkeit verdächtigte.
+    ersten brauchbaren Selbstwähler erfand ein Bestatter, Almon Strowger, der sein Amt der Bestechlichkeit verdächtigte.
   wirkung: >-
     Geschäfte, Freundschaften und Notrufe liefen nun über Draht. Hochhäuser wurden erst mit Telefon praktisch. Die Netze legten
     später den Boden für das Internet, das zuerst über Telefonleitungen lief.
@@ -399,7 +399,7 @@
     Neuseeland und Argentinien belieferten Europa mit Fleisch. Lebensmittelvergiftungen gingen zurück, Impfstoffe blieben
     brauchbar. Klimaanlagen machten heiße Regionen zu Großstädten und verbrauchen heute rund ein Zehntel des Stroms.
   besonders: >-
-    Lindes erster Kunde war die Spaten-Brauerei in München. Untergäriges Bier ließ sich vorher nur in den kalten Monaten brauen.
+    Linde erprobte seine erste Maschine in der Spaten-Brauerei in München. Untergäriges Bier ließ sich vorher nur in den kalten Monaten brauen.
   stationen:
     - { jahr: 1851, art: erfindung, ort: "Geelong, Australien", region: ozeanien, lat: -38.15, lon: 144.36, text: "Harrisons Eismaschine am Barwon-Fluss." }
     - { jahr: 1876, art: weiterentwicklung, ort: "München, Deutschland", region: europa, lat: 48.14, lon: 11.55, text: "Lindes Maschine mit Ammoniak." }
@@ -510,7 +510,7 @@
     immer gleich sein.
   herstellung: >-
     Edison ließ kilometerlange Kupferleitungen unter die Straßen legen, dazu Sicherungen, Schalter, Fassungen und Zähler, die es
-    alle noch nicht gab. Sechs Dampfgeneratoren, Jumbos genannt, versorgten einen halben Quadratkilometer.
+    alle noch nicht gab. Sechs Dampfgeneratoren, Jumbos genannt, versorgten gut einen halben Quadratkilometer.
   wirkung: >-
     Maschinen ließen sich aufstellen, wo man sie braucht. Kühlschrank, Radio und Computer setzen die Steckdose voraus. Noch immer
     leben Hunderte Millionen Menschen ohne Anschluss, die meisten in Afrika südlich der Sahara.
@@ -680,8 +680,9 @@
     Aus Bauxit gewinnt man zuerst reines Oxid. Dann folgt eine Reihe von Wannen, in denen Tag und Nacht Strom fließt. Eine Tonne
     braucht rund 13 bis 15 Megawattstunden, so viel wie vier Haushalte im Jahr.
   wirkung: >-
-    Der Preis fiel binnen weniger Jahre auf einen Bruchteil. Flugzeuge, Fenster, Dosen und Freileitungen wurden leicht. Hütten entstanden dort, wo Strom
-    billig ist, von den Niagarafällen bis Island. Recyceln spart rund 95 Prozent der Energie.
+    Der Preis fiel binnen weniger Jahre auf einen Bruchteil. Flugzeuge, Fenster, Dosen und Freileitungen wurden leicht.
+    Hütten entstanden dort, wo Strom billig ist, von den Niagarafällen bis Island. Recyceln spart rund 95 Prozent der
+    Energie.
   besonders: >-
     Beide Entdecker wurden im selben Jahr geboren, fanden dasselbe Verfahren im selben Jahr und starben im selben Jahr.
   stationen:
@@ -690,7 +691,7 @@
   links:
     - { von: batterie, typ: technisch, text: "Elektrolyse kannte man seit Volta." }
     - { von: generator, typ: technisch, text: "Ohne billigen Strom wäre es beim Labor geblieben." }
-    - { von: periodensystem, typ: historisch, text: "Chemiker wussten nun, wonach sie suchen." }
+    - { von: periodensystem, typ: plausibel, text: "In der Tafel steht es neben Magnesium, das man schon mit Strom gewinnen konnte." }
   quellen: [ratvik-2022, smil-2005]
   labor: rohstoffe
 
@@ -833,8 +834,8 @@
     derselben Schwingung. Ein Kreis aus Spule und Kondensator lässt nur eine Frequenz durch, so findet man den Sender. Für Sprache
     lässt man die Stärke der Welle im Rhythmus des Schalls schwanken.
   herstellung: >-
-    Marconi verlängerte die Antenne und erdete sie, dadurch stieg die Reichweite von Metern auf Kilometer. Boses Empfänger mit Bleiglanzkristall gehört zu den ersten Halbleitern in einem
-    Gerät.
+    Marconi verlängerte die Antenne und erdete sie, dadurch stieg die Reichweite von Metern auf Kilometer. Boses
+    Empfänger mit Bleiglanzkristall gehört zu den ersten Halbleitern in einem Gerät.
   wirkung: >-
     Notrufe retteten Leben, auch die der rund 700 Überlebenden der Titanic. Ab 1920 brachte der Rundfunk Musik, Nachrichten und Propaganda in
     die Häuser. Alles Drahtlose von heute stammt davon ab.
@@ -889,7 +890,7 @@
     - { jahr: 1913, art: verbreitung, ort: "Mumbai, Indien", region: suedasien, lat: 18.96, lon: 72.82, text: "Raja Harishchandra, Indiens erster langer Spielfilm." }
   links:
     - { von: fotografie, typ: technisch, text: "Kurze Belichtung und biegsamer Film." }
-    - { von: naehmaschine, typ: technisch, text: "Der Greifer ahmt den Stofftransport nach." }
+    - { von: naehmaschine, typ: historisch, text: "Den Greifer für den Film bauten die Brüder Lumière nach dem Stofftransport der Nähmaschine." }
     - { von: bildkunst, typ: historisch, text: "Schon Höhlenmaler deuteten Bewegung mit mehreren Beinpaaren an." }
   quellen: [groo-2013, musser-1990]
 
@@ -938,12 +939,13 @@
   genauigkeit: genau
   name: Kunststoff
   auch: [Bakelit, Plastik, Baekeland, Polymer, Phenolharz]
-  kurz: Der erste Werkstoff, dessen Bausteine in keiner Pflanze und in keinem Tier vorkommen. Man presst ihn heiß in Form, und er bleibt so.
+  kurz: Der erste vollsynthetische Kunststoff. Seine Riesenmoleküle bildet kein Lebewesen. Man presst ihn heiß in Form, und er bleibt so.
   personen:
     - { name: Leo Hendrik Baekeland, leben: "1863–1944", rolle: "beherrschte als Erster die Reaktion" }
   materialien: [Phenol, Formaldehyd, Holzmehl]
   problem: >-
-    Die junge Elektroindustrie brauchte Isolierstoff. Schellack, ein Harz von Läusen aus Indien, reichte nicht: Für ein Kilogramm arbeiten Zehntausende Tiere ein halbes Jahr.
+    Die junge Elektroindustrie brauchte Isolierstoff. Schellack, ein Harz von Läusen aus Indien, reichte nicht: Für ein
+    Kilogramm arbeiten Zehntausende Tiere ein halbes Jahr.
   funktion: >-
     Kleine Moleküle verbinden sich zu einem Netz ohne Ende. Beim Erhitzen vernetzt es sich endgültig und schmilzt nie wieder. Andere
     Kunststoffe bestehen aus langen Einzelketten, die sich beim Erwärmen lösen. Sie lassen sich immer wieder umformen.

@@ -33,7 +33,7 @@
 }
 .leiste > button {
   height: 2.75rem;
-  background: var(--feuerstein);
+  background: var(--bg);
 }
 .leiste > button:hover {
   background: var(--feld);
@@ -77,7 +77,7 @@
 }
 .knoepfe {
   display: flex;
-  background: var(--feuerstein);
+  background: var(--bg);
   border: 1px solid var(--linie);
 }
 .legende {
@@ -171,7 +171,7 @@
 }
 .kopf {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: var(--a4);
 }
 .kopf h2 {
@@ -201,6 +201,7 @@
 }
 .kanten {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--a4);
 }
 .kanten button {
@@ -212,6 +213,10 @@
 }
 .kanten button svg {
   margin-left: auto;
+}
+.kanten strong,
+.zettelKopf button:not(:last-child) {
+  min-width: 0;
 }
 .kanten button:hover strong {
   text-decoration: underline;
@@ -240,6 +245,7 @@
 }
 .pfade a {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--a1);
   padding: var(--a4) 0;
   text-decoration: none;
@@ -307,7 +313,7 @@
 
 .wegwahl {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--a2);
 }
 .wegwahl > :last-child {
@@ -347,7 +353,7 @@
 }
 .weg p {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--a2);
   padding: var(--a2) 0 var(--a2) var(--a3);
   font-size: var(--g0);
@@ -426,5 +432,34 @@
   .steuerung {
     left: var(--a2);
     bottom: var(--a2);
+  }
+}
+
+@media print {
+  .baum {
+    height: auto;
+    overflow: visible;
+  }
+  .flaeche {
+    position: relative;
+    height: 96mm;
+  }
+  .flaeche canvas {
+    object-fit: contain;
+    object-position: left top;
+  }
+  .leiste,
+  .steuerung,
+  .zettel {
+    display: none;
+  }
+  .tafel {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .inhalt {
+    overflow: visible;
+    padding-inline: 0;
   }
 }

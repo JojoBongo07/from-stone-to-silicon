@@ -30,16 +30,18 @@
 .zellen input {
   width: 100%;
   min-height: 2.5rem;
-  padding: 0 var(--a2);
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background-color: transparent;
   color: var(--fg);
   font-weight: 560;
 }
+.zellen input {
+  padding: 0 var(--a2);
+}
 .zellen select:hover,
 .zellen input:hover {
-  background: var(--feld-2);
+  background-color: var(--feld-2);
 }
 .befehle {
   display: grid;

@@ -153,7 +153,8 @@
     Wind liefert rund acht Prozent des Stroms der Welt, in Dänemark mehr als die Hälfte. An Land gehört er zu den billigsten Quellen. Netze
     müssen lernen, mit Flauten umzugehen, Anwohner mit dem Anblick.
   besonders: >-
-    1978 stellten Lehrer und Schüler der Schule Tvind mit vielen Freiwilligen die damals größte Windkraftanlage der Welt auf. Sie drehte sich noch über vierzig Jahre später.
+    1978 stellten Lehrer und Schüler der Schule Tvind mit vielen Freiwilligen die damals größte Windkraftanlage der Welt
+    auf. Sie drehte sich noch über vierzig Jahre später.
   debatte: >-
     In Deutschland und den USA setzten Staat und Industrie auf Riesen mit zwei Flügeln, die bald zerbrachen. Dänemark begann klein und
     lernte aus jedem Schaden.
@@ -166,7 +167,7 @@
     - { von: windmuehle, typ: historisch, text: "Tausend Jahre altes Prinzip, neues Profil." }
     - { von: flugzeug, typ: technisch, text: "Das Wissen über Tragflügel kam aus der Luftfahrt." }
     - { von: drehstrom, typ: technisch, text: "Generator und Netz sind hundert Jahre alt." }
-    - { von: klimaforschung, typ: historisch, text: "Sie lieferte den Grund für den Ausbau." }
+    - { von: klimaforschung, typ: historisch, text: "Sie lieferte einen der wichtigsten Gründe für den Ausbau." }
   quellen: [maegaard-2013, heymann-1998, nielsen-2012, smil-2017]
   labor: fluegel
 
@@ -252,7 +253,7 @@
     - { von: solarzelle, typ: historisch, text: "Dieselbe Zelle wie 1954, nur milliardenfach." }
     - { von: czochralski, typ: technisch, text: "Kristalle nach dem Verfahren von 1916." }
     - { von: fliessband, typ: historisch, text: "Menge senkt den Preis, das hatte Ford gezeigt." }
-    - { von: klimaforschung, typ: historisch, text: "Ohne sie hätte niemand den Markt bezahlt." }
+    - { von: klimaforschung, typ: historisch, text: "Ohne sie hätte es die Förderung kaum gegeben." }
   quellen: [nemet-2019, owid-solar, creutzig-2017, murphy-2021]
 
 - id: deep-learning
@@ -283,7 +284,9 @@
     Zehntausende Menschen in 167 Ländern sortierten für wenige Cent pro Stück Bilder. Ohne diese Arbeit hätte das Netz nichts zu lernen
     gehabt.
   wirkung: >-
-    Übersetzung, Spracherkennung und Diagnosen machten Sprünge. AlphaFold sagte die Form von 200 Millionen Eiweißen voraus. Vorher brauchte man für eine einzige oft eine ganze Doktorarbeit. Gesichter lassen sich nun überall erkennen, auch von Diktaturen.
+    Übersetzung, Spracherkennung und Diagnosen machten Sprünge. AlphaFold sagte die Form von 200 Millionen Eiweißen
+    voraus. Vorher brauchte man für eine einzige oft eine ganze Doktorarbeit. Gesichter lassen sich nun überall
+    erkennen, auch von Diktaturen.
   besonders: >-
     2016 machte das Programm AlphaGo gegen den Meister Lee Sedol einen Zug, den Fachleute für einen Fehler hielten. Damit gewann es die Partie.
   debatte: >-
@@ -372,8 +375,9 @@
     Zuerst liest es große Teile des Internets und unzählige Bücher und übt monatelang das Erraten. Danach bewerten Menschen Antworten, damit
     es hilfreich wird. Viele von ihnen sitzen in Kenia, Indien oder auf den Philippinen und sind schlecht bezahlt.
   wirkung: >-
-    Zwei Monate nach dem Start Ende 2022 nutzten nach Schätzungen rund hundert Millionen Menschen ChatGPT. Schreiben, Programmieren, Übersetzen und Lernen
-    verändern sich. Welche Berufe das trägt, welche es verschlingt, weiß noch niemand.
+    Zwei Monate nach dem Start Ende 2022 nutzten nach Schätzungen rund hundert Millionen Menschen ChatGPT. Schreiben,
+    Programmieren, Übersetzen und Lernen verändern sich. Welche Berufe das trägt, welche es verschlingt, weiß noch
+    niemand.
   besonders: >-
     Auch die Texte dieser Anwendung hat ein Sprachmodell geschrieben. Die Quellen stehen dabei, damit du es prüfen kannst.
   debatte: >-
@@ -468,7 +472,7 @@
   links:
     - { von: quantenmechanik, typ: technisch, text: "Was sonst stört, wird zum Rechenwerk." }
     - { von: kuehlung, typ: technisch, text: "Kälter als das Weltall." }
-    - { von: public-key, typ: historisch, text: "Die Drohung, Verschlüsselung zu brechen, brachte das Geld." }
+    - { von: public-key, typ: historisch, text: "Die Drohung, Verschlüsselung zu brechen, brachte viel Geld in die Forschung." }
   quellen: [arute-2019, preskill-2018]
 
 - id: mrna
@@ -508,7 +512,7 @@
     - { jahr: 2021, art: verbreitung, ort: "Kapstadt, Südafrika", region: suedafrika, lat: -33.89, lon: 18.5, text: "Ein Zentrum baut mRNA-Technik für ärmere Länder auf." }
   links:
     - { von: pockenimpfung, typ: historisch, text: "Dasselbe Ziel: üben, bevor es ernst wird." }
-    - { von: variolation, typ: historisch, text: "Tausend Jahre Erfahrung mit vorsorglicher Ansteckung." }
+    - { von: variolation, typ: historisch, text: "Fast fünfhundert Jahre belegte Erfahrung mit vorsorglicher Ansteckung." }
     - { von: dna, typ: technisch, text: "Ohne den genetischen Code kein Bauplan." }
     - { von: gentechnik, typ: technisch, text: "Enzyme aus Bakterien schreiben die RNA ab." }
   quellen: [kariko-2005, polack-2020, watson-2022, nobel-medizin-2023]

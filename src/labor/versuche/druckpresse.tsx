@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { klang } from '../../core/klang.ts';
-import { zahl } from '../../core/time.ts';
+import { viele, zahl } from '../../core/time.ts';
 import { zufall } from '../../core/zufall.ts';
 import { sanft } from '../../three/buehne.ts';
 import { Bau, dreh, kasten, kugel, ring, rohr, zyl } from '../../three/kit.ts';
@@ -476,7 +476,7 @@ export default function Druckpresse() {
               ? `Bei ${auflage === 1 ? 'einem Stück' : `${auflage} Stück`} ist der Schreiber schneller.`
               : auflage === ab
                 ? `Ab ${ab} Stück gewinnt die Presse. So wenige genügen.`
-                : `Gedruckt kostet jedes Blatt nur ${jeExemplar(auflage, aufwand) < 1 ? `${zahl(Math.max(1, Math.round(jeExemplar(auflage, aufwand) * 60)))} Minuten` : `${zahl(jeExemplar(auflage, aufwand), 1)} Stunden`} Arbeit.`}
+                : `Gedruckt kostet jedes Blatt nur ${jeExemplar(auflage, aufwand) < 1 ? viele(Math.max(1, Math.round(jeExemplar(auflage, aufwand) * 60)), 'eine Minute', 'Minuten') : `${zahl(jeExemplar(auflage, aufwand), 1)} Stunden`} Arbeit.`}
           </p>
         </Gruppe>
       </Steuerung>

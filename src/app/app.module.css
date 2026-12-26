@@ -220,3 +220,17 @@
   color: var(--fg-2);
   max-width: 55ch;
 }
+
+@media print {
+  .kopf {
+    position: static;
+    padding-inline: 0;
+    margin-bottom: 5mm;
+  }
+  .marke span {
+    display: inline;
+  }
+  .werkzeuge {
+    display: none;
+  }
+}

@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
 /**
  * Hash-Router: läuft auf jedem statischen Server, in Unterverzeichnissen und als lokale Datei.
@@ -48,6 +48,12 @@ export function href(view: View, id?: string, params?: Record<string, string | u
   return qs ? `${base}?${qs}` : base;
 }
 
+/** Zahl aus der Adresse. Was keine ist, zählt nicht: Adressen werden gekürzt, abgetippt und vertippt */
+export function zahlAus(roh: string | undefined): number | null {
+  const n = roh?.trim() ? Number(roh) : NaN;
+  return Number.isFinite(n) ? n : null;
+}
+
 let current = typeof window === 'undefined' ? parseRoute('') : parseRoute(window.location.hash);
 let currentHash = typeof window === 'undefined' ? '' : window.location.hash;
 const listeners = new Set<() => void>();
@@ -74,3 +80,16 @@ const subscribe = (l: () => void): (() => void) => {
 };
 export const getRoute = (): Route => current;
 export const useRoute = (): Route => useSyncExternalStore(subscribe, getRoute);
+/**
+ * Text eines Suchfelds, den die Ansicht verzögert in die Adresse schreibt. Ändert sich die Adresse von außen, etwa
+ * durch „Zurück“ oder den Verweis in der Kopfzeile, folgt ihr das Feld.
+ */
+export function useSuchwort(ausAdresse: string): [string, (q: string) => void] {
+  const [q, setQ] = useState(ausAdresse),
+    [stand, setStand] = useState(ausAdresse);
+  if (stand !== ausAdresse) {
+    setStand(ausAdresse);
+    setQ(ausAdresse);
+  }
+  return [q, setQ];
+}

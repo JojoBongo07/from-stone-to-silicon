@@ -21,15 +21,15 @@
     - { tech: gps, text: "Uhren im All verraten den Standort." }
     - { tech: smartphone, text: "Alles zusammen passt nun in eine Hand, so groß wie ein Faustkeil." }
   schluss: >-
-    Von den vierzehn Schritten davor war keiner auf das Smartphone gerichtet. Wer die Batterie baute, wollte einen Streit über
-    Froschschenkel gewinnen.
+    Von den vierzehn Schritten davor war keiner auf das Smartphone gerichtet. Wer die Batterie baute, wollte einen
+    Streit über Froschschenkel gewinnen.
 
 - id: faden-zum-algorithmus
   titel: Vom Faden zum Algorithmus
   frage: Was hat ein Webstuhl mit Software zu tun?
   einleitung: >-
-    Weben heißt: Faden heben oder nicht heben, tausendfach und in der richtigen Reihenfolge. Das ist näher am Programmieren, als
-    es aussieht.
+    Weben heißt: Faden heben oder nicht heben, tausendfach und in der richtigen Reihenfolge. Das ist näher am
+    Programmieren, als es aussieht.
   schritte:
     - { tech: schnur, text: "Verdrehte Fasern halten einander fest." }
     - { tech: webstuhl, text: "Oben oder unten, das ist die ganze Entscheidung. Aus ihr entstehen alle Muster." }
@@ -82,7 +82,7 @@
     - { tech: strahltriebwerk, text: "Eine Turbine, die fliegen lernt." }
     - { tech: windrad, text: "Und die alte Windmühle kehrt zurück, mit Flügeln wie ein Flugzeug." }
   schluss: >-
-    Fast der gesamte Strom der Welt kommt aus Dingen, die sich drehen. Die große Ausnahme liegt auf dem Dach: Eine
+    Rund neun Zehntel des Stroms der Welt kommen aus Dingen, die sich drehen. Die große Ausnahme liegt auf dem Dach: Eine
     Solarzelle hat kein einziges bewegliches Teil.
 
 - id: knoten-zum-netz
@@ -143,15 +143,15 @@
     - { tech: dna, text: "Der Bauplan wird lesbar." }
     - { tech: mrna, text: "Und lässt sich als Botschaft verschicken." }
   schluss: >-
-    1980 erklärte die Weltgesundheitsorganisation die Pocken für ausgerottet. Es ist die einzige menschliche Krankheit, der das
-    je geschah.
+    1980 erklärte die Weltgesundheitsorganisation die Pocken für ausgerottet. Es ist die einzige menschliche Krankheit,
+    der das je geschah.
 
 - id: satt-werden
   titel: Satt werden
   frage: Wie ernährt man erst Millionen, dann Milliarden?
   einleitung: >-
-    Um 10 000 v. Chr. lebten wenige Millionen Menschen, heute sind es über acht Milliarden. Dazwischen liegt eine lange Reihe von
-    Erfindungen, von denen jede neue Probleme mitbrachte.
+    Um 10 000 v. Chr. lebten wenige Millionen Menschen, heute sind es über acht Milliarden. Dazwischen liegt eine lange
+    Reihe von Erfindungen, von denen jede neue Probleme mitbrachte.
   schritte:
     - { tech: kochen, text: "Gegarte Nahrung gibt mehr Energie." }
     - { tech: ackerbau, text: "Gräser werden sesshaft und wir mit ihnen." }
@@ -170,8 +170,8 @@
   titel: Den Weg finden
   frage: Woher weiß man, wo man ist, wenn ringsum nur Wasser liegt?
   einleitung: >-
-    Auf dem Telefon blinkt der eigene Standort. Dahinter stehen dreitausend Jahre, in denen Menschen lernten, Richtung, Breite,
-    Länge und Zeit zu bestimmen.
+    Auf dem Telefon blinkt der eigene Standort. Dahinter stehen dreitausend Jahre, in denen Menschen lernten, Richtung,
+    Breite, Länge und Zeit zu bestimmen.
   schritte:
     - { tech: auslegerkanu, text: "Ein Boot, das wochenlang auf See bleiben kann." }
     - { tech: navigation, text: "Sterne und Dünung im Kopf, kein Gerät an Bord." }

@@ -178,21 +178,21 @@ test('Steinschlagen: vom ersten Abschlag bis zum Faustkeil', async ({ page }) =>
   await regler(page, 'Kraft', 50);
   // Solange der Regler den Fokus hält, gehören ihm die Pfeiltasten
   await page.getByRole('slider', { name: 'Kraft' }).blur();
-  // Rundum arbeiten, nach je drei Abschlägen wenden, sehr scharfe und stumpfe Stellen auslassen
+  // Rundum arbeiten, nach je drei Abschlägen wenden, sehr scharfe und stumpfe Stellen auslassen.
+  // Erst wenn der Stein wieder ruht, gelten die Tasten dem nächsten Treffpunkt
+  const stein = page.locator('[aria-busy]');
   let schlaege = 0;
   for (
-    const ende = Date.now() + 150_000;
+    const ende = Date.now() + 180_000;
     Date.now() < ende && (await geloest(page, 'steinschlagen')).length < 4;
   ) {
     for (let k = 0; k < 3; k++) await page.keyboard.press('ArrowRight');
     const winkel = await messwert(page, 'Kantenwinkel');
     if (winkel > 88 || winkel < 40) continue;
     await page.keyboard.press(' ');
-    await page.waitForTimeout(640);
-    if (++schlaege % 3 === 0) {
-      await page.keyboard.press('w');
-      await page.waitForTimeout(300);
-    }
+    await expect(page.getByText(new RegExp(`^${++schlaege} Schl`))).toBeVisible();
+    await expect(stein).toHaveAttribute('aria-busy', 'false');
+    if (schlaege % 3 === 0) await page.keyboard.press('w');
   }
   for (const a of ['abschlag', 'wenden', 'schneide', 'faustkeil'])
     await erwarte(page, 'steinschlagen', a, 2000);

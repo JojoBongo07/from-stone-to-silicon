@@ -7,8 +7,11 @@
 export const VERTEX = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`;
 
+// Ganzzahlen und Nachschlagetabelle ausdrücklich in voller Genauigkeit: Im Fragmentshader gilt sonst „mediump“ und
+// „lowp“. Treiber, die das wörtlich nehmen (viele Telefone), rechnen die Zufallszahlen dann mit 16 Bit, alle Körner
+// werden gleich und das Bild fast schwarz.
 export const FRAGMENT = `#version 300 es
-precision highp float;
+precision highp float;precision highp int;precision highp sampler2D;
 uniform vec2 R;uniform float phi,portrait,skala,wellen;uniform sampler2D lut;uniform float edge[18];uniform float gmax[17];uniform float hell[17];
 out vec4 o;
 vec4 h4(ivec3 p){uvec3 v=uvec3(p+4000);v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return vec4(v.x&0xffffu,v.y&0xffffu,v.z&0xffffu,(v.x>>16u))/65535.;}

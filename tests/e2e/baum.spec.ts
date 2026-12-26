@@ -47,6 +47,90 @@ test('Verbindung zwischen zwei Einträgen', async ({ page }) => {
   await expect(page).toHaveURL(/von=gps&bis=feuernutzung/);
 });
 
+for (const start of ['baum', 'baum/rad', 'baum?pfad=heilen', 'baum?von=rad&bis=windrad', 'baum?k=medizin'])
+  test(`Filter, Pfade und Verbindung öffnen ihre Tafel auch von „${start}“ aus`, async ({ page }) => {
+    for (const [knopf, titel, wieder] of [
+      ['Filter', 'Filter', false],
+      ['Pfade', 'Pfade durch den Baum', start.includes('pfad')],
+      ['Verbindung suchen', 'Wie hängt das zusammen?', start.includes('von')],
+    ] as const) {
+      await gehe(page, 'ueber');
+      await gehe(page, start);
+      const k = page.getByRole('button', { name: knopf, exact: true }),
+        tafel = page.locator('[data-tafel]');
+      // Steht die Tafel schon da, schließt der erste Druck sie
+      await expect(k).toHaveAttribute('aria-expanded', `${wieder}`);
+      if (wieder) {
+        await k.click();
+        await expect(tafel).toHaveCount(0);
+      }
+      await k.click();
+      await expect(page.getByRole('region', { name: titel, exact: true })).toBeVisible();
+      await expect(tafel).toHaveCount(1);
+      await expect(k).toHaveAttribute('aria-expanded', 'true');
+      await k.click();
+      await expect(tafel).toHaveCount(0);
+      await expect(k).toHaveAttribute('aria-expanded', 'false');
+    }
+  });
+
+test('Verbindung suchen: zwei Einträge im Baum antippen', async ({ page }) => {
+  await gehe(page, 'baum');
+  await page.getByRole('button', { name: 'Ganzen Baum zeigen' }).click();
+  await page.getByRole('button', { name: 'Verbindung suchen' }).click();
+  const von = page.getByRole('combobox', { name: 'Von' }),
+    bis = page.getByRole('combobox', { name: 'Nach' });
+  // Den Baum abtasten, bis beide Felder voll sind; Klicks auf Linien öffnen nur einen Zettel
+  const flaeche = (await page.locator('main canvas').first().boundingBox())!,
+    tafel = (await page.locator('[data-tafel]').boundingBox())!,
+    rechts = tafel.x > flaeche.x + 50 ? tafel.x : flaeche.x + flaeche.width,
+    unten = tafel.y > flaeche.y + 50 ? tafel.y : flaeche.y + flaeche.height;
+  suche: for (let y = flaeche.y + 130; y < unten - 6; y += 6)
+    for (let x = flaeche.x + 40; x < rechts - 6; x += 22) {
+      await page.mouse.click(x, y);
+      if (await bis.inputValue()) break suche;
+    }
+  await expect(von).not.toHaveValue('');
+  await expect(bis).not.toHaveValue('');
+  await expect(page).toHaveURL(/von=[\w-]+&bis=[\w-]+/);
+  await expect(
+    page.getByText(/Eine direkte Verbindung|Linie über \d+ Schritte|Keine direkte Linie/),
+  ).toBeVisible();
+
+  // Beide Felder leeren: Die Tafel bleibt und bietet wieder Beispiele an
+  await von.fill('');
+  await bis.fill('');
+  await expect(page).toHaveURL(/#\/baum$/);
+  await expect(page.getByText('Zum Beispiel')).toBeVisible();
+  await page.getByRole('link', { name: 'Webstuhl – Computer' }).click();
+  await expect(von).toHaveValue('Webstuhl');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-tafel]')).toHaveCount(0);
+});
+
+test('Richtung tauschen erzählt denselben Weg rückwärts', async ({ page }) => {
+  await gehe(page, 'baum?von=feuernutzung&bis=smartphone');
+  const namen = (): Promise<string[]> =>
+    page.locator('[data-tafel] ol li strong').evaluateAll((l) => l.map((x) => x.textContent));
+  await expect.poll(async () => (await namen()).length).toBeGreaterThan(2);
+  const hin = await namen();
+  expect(hin[0]).toBe('Nutzung des Feuers');
+  await page.getByRole('button', { name: 'Richtung tauschen' }).click();
+  await expect.poll(namen).toEqual([...hin].reverse());
+});
+
+test('„Alle Pfade“ zeigt die Pfade auch dann, wenn man über einen Verweis kam', async ({ page }) => {
+  await gehe(page, 'baum?pfad=heilen');
+  await page.getByRole('button', { name: 'Alle Pfade' }).click();
+  await expect(page.getByRole('region', { name: 'Pfade durch den Baum' })).toBeVisible();
+  await expect(page).toHaveURL(/#\/baum$/);
+  // Der Knopf ist mit seiner Tafel verschwunden, der Fokus steht in der neuen
+  await expect(page.locator('[data-tafel]')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-tafel]')).toHaveCount(0);
+  await expect(page.locator('main canvas').first()).toBeFocused();
+});
+
 test('Filter dämpft und meldet die Zahl der Treffer', async ({ page }) => {
   await gehe(page, 'baum?k=medizin');
   await expect(page.getByRole('status').filter({ hasText: /\d+ Einträge hervorgehoben/ })).toBeVisible();

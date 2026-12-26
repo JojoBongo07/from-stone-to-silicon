@@ -2,7 +2,7 @@
 .traeger {
   display: grid;
   grid-template-columns: minmax(23rem, 31%) 1fr;
-  height: calc(100dvh - var(--kopf-h));
+  height: calc(100svh - var(--kopf-h));
   min-height: 34rem;
   max-height: 72rem;
 }
@@ -18,7 +18,6 @@
 }
 .etikett h1 span {
   display: block;
-  white-space: nowrap;
 }
 .etikett h1 {
   font-size: min(15.6cqi, 5.75rem);
@@ -41,6 +40,10 @@
 }
 .wege > :first-child {
   flex-basis: 100%;
+  justify-content: flex-start;
+  gap: var(--a3);
+  padding-inline: var(--a4) var(--a5);
+  text-align: left;
   min-height: 3.25rem;
   font-size: var(--g1);
 }
@@ -159,7 +162,7 @@
   margin-top: 0;
 }
 .hochkant .schliff {
-  height: max(56rem, 120dvh);
+  height: max(56rem, 120svh);
 }
 .hochkant .schichten li {
   inset: auto 0;

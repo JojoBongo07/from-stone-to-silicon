@@ -1,0 +1,81 @@
+/*
+ * Druckfassung: Auf Papier zählen Text und Bild. Leisten, Knöpfe und Rollkästen fallen weg.
+ * Was eine einzelne Ansicht dafür umstellen muss, steht am Ende ihrer eigenen Stildatei.
+ */
+.druckbild {
+  display: none;
+}
+@page {
+  margin: 16mm 17mm;
+}
+@media print {
+  html {
+    font-size: 10pt;
+    background: none;
+  }
+  body {
+    min-height: 0;
+  }
+  nav,
+  input,
+  select,
+  textarea,
+  .sprungmarke,
+  .tischmarke,
+  [data-schild],
+  [data-ohne-druck] {
+    display: none !important;
+  }
+  .flint:not(.bildgrund),
+  .kreide {
+    --bg: #fff;
+    --fg: #000;
+    --fg-2: #444;
+    --linie: #999;
+    --feld: #fff;
+    --feld-2: #ddd;
+    --umkehr-bg: #fff;
+    --umkehr-fg: #000;
+  }
+  .zeit {
+    --zeit: var(--zeit-k);
+  }
+  /* Gezeichnetes steht auf seinem dunklen Grund, auch wenn der Drucker Hintergründe weglässt */
+  .bildgrund,
+  .zeit i {
+    print-color-adjust: exact;
+  }
+  /* Die Bühne bekommt die Form ihres Bildes; das Seitenverhältnis setzt Buehne.vorDruck */
+  :root .bildgrund {
+    position: relative;
+    top: auto;
+    display: block;
+    width: min(100%, 86mm * var(--druckbreite, 9));
+    height: 86mm;
+    break-inside: avoid;
+  }
+  .bildgrund canvas {
+    object-fit: contain;
+  }
+  :root .druckbild {
+    display: block;
+    opacity: 1;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  canvas:has(+ .druckbild) {
+    display: none;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li,
+  dl > div,
+  svg {
+    break-inside: avoid;
+  }
+}

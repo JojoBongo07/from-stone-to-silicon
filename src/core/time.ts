@@ -10,6 +10,10 @@ export function zahl(n: number, stellen = 0): string {
   return (n < 0 ? '−' : '') + grouped + (dez ? ',' + dez : '');
 }
 
+/** „eine Stunde“, sonst „3 Stunden“ */
+export const viele = (n: number, eins: string, mehr: string): string =>
+  n === 1 ? eins : `${zahl(n)} ${mehr}`;
+
 /**
  * Jahreszahlen sind durchgehend astronomisch-bürgerlich: negativ = v. Chr. Ab hier abwärts ist
  * „vor … Jahren“ die übliche und ehrlichere Angabe.
