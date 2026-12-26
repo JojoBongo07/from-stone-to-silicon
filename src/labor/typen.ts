@@ -15,7 +15,7 @@ export interface Versuchsmodul {
   default: ComponentType;
   text: VersuchsText;
 }
-export type Versuchsgruppe = 'hand' | 'erde' | 'kraft' | 'strom' | 'zeichen';
+export type Versuchsgruppe = 'hand' | 'erde' | 'kraft' | 'strom' | 'leben' | 'zeichen';
 
 /**
  * Eintrag im Verzeichnis der Werkstatt. Modell, Ansicht und Texte werden erst beim Öffnen

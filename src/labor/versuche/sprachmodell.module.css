@@ -1,0 +1,138 @@
+.tisch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--a4);
+  padding: clamp(var(--a3), 3vw, var(--a7)) clamp(var(--a4), 5vw, 5rem) var(--a4);
+}
+.lesend {
+  align-self: center;
+  font-size: var(--g2);
+}
+.blatt {
+  align-self: end;
+  max-height: 100%;
+  max-width: 44rem;
+  overflow-y: auto;
+  font-size: clamp(1.125rem, 1rem + 0.9vw, 1.625rem);
+  line-height: 1.55;
+  scrollbar-width: thin;
+}
+.kontext {
+  background: var(--punkt);
+  color: var(--kernschatten);
+  box-decoration-break: clone;
+}
+.kopie {
+  text-decoration: underline;
+  text-decoration-color: var(--rinde);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+}
+.zeiger {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  background: var(--fg);
+}
+.frage {
+  margin-bottom: var(--a2);
+  font-weight: 640;
+}
+.wahl {
+  display: grid;
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wahl button {
+  display: grid;
+  grid-template-columns: minmax(6rem, 11rem) 1fr 4.75rem;
+  align-items: center;
+  gap: var(--a3);
+  width: 100%;
+  min-height: 1.875rem;
+  padding: 0 var(--a2);
+  text-align: left;
+}
+.wahl button:hover:not(:disabled) {
+  background: var(--feld);
+}
+.wahl span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wahl .zeichen {
+  color: var(--fg-2);
+}
+.wahl i {
+  display: block;
+  height: 0.75rem;
+  background: linear-gradient(var(--punkt), var(--punkt)) left / calc(var(--anteil) * 100%) 100% no-repeat;
+  transition: background-size 0.14s linear;
+}
+.wahl em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fg-2);
+}
+.weitere {
+  min-height: 1.4em;
+  padding: var(--a1) var(--a2) 0;
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.eigen {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--a1) var(--a2);
+  align-items: end;
+}
+.eigen label {
+  grid-column: 1 / -1;
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+.eigen input {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 var(--a3);
+  border: 1px solid var(--fg-2);
+  background: var(--feld);
+  color: var(--fg);
+  font: inherit;
+}
+.herkunft {
+  font-size: var(--g-1);
+  color: var(--fg-2);
+}
+@media (max-width: 47.99rem) {
+  .tisch {
+    gap: var(--a2);
+    padding: var(--a3) var(--a4) var(--a1);
+  }
+  .blatt {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+  .frage {
+    margin-bottom: 0;
+    font-size: var(--g-1);
+  }
+  .wahl li:nth-child(n + 5) {
+    display: none;
+  }
+  .wahl button {
+    grid-template-columns: 7rem 1fr 4.25rem;
+    font-size: var(--g-1);
+  }
+  .weitere {
+    display: none;
+  }
+}

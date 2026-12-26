@@ -151,3 +151,52 @@
   titel: "Der Vogelflug als Grundlage der Fliegekunst"
   in: "R. Gaertners Verlagsbuchhandlung, Berlin"
   doi: 10.5962/bhl.title.104437
+- id: shannon-1951
+  typ: artikel
+  autoren: "Shannon, C. E."
+  jahr: 1951
+  titel: "Prediction and Entropy of Printed English"
+  in: "Bell System Technical Journal 30(1), 50-64"
+  doi: 10.1002/j.1538-7305.1951.tb01366.x
+- id: minsky-1969
+  typ: buch
+  autoren: "Minsky, M.; Papert, S. A."
+  jahr: 1969
+  titel: "Perceptrons: An Introduction to Computational Geometry"
+  in: "MIT Press; Neuausgabe 2017"
+  doi: 10.7551/mitpress/11301.001.0001
+- id: gani-2001
+  typ: artikel
+  autoren: "Gani, R.; Leach, S."
+  jahr: 2001
+  titel: "Transmission potential of smallpox in contemporary populations"
+  in: "Nature 414, 748-751"
+  doi: 10.1038/414748a
+- id: guerra-2017
+  typ: artikel
+  autoren: "Guerra, F. M.; Bolotin, S.; Lim, G.; Heffernan, J.; Deeks, S. L.; Li, Y.; Crowcroft, N. S."
+  jahr: 2017
+  titel: "The basic reproduction number (R0) of measles: a systematic review"
+  in: "The Lancet Infectious Diseases 17(12), e420-e428"
+  doi: 10.1016/S1473-3099(17)30307-9
+- id: biggerstaff-2014
+  typ: artikel
+  autoren: "Biggerstaff, M.; Cauchemez, S.; Reed, C.; Gambhir, M.; Finelli, L."
+  jahr: 2014
+  titel: "Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review of the literature"
+  in: "BMC Infectious Diseases 14, 480"
+  doi: 10.1186/1471-2334-14-480
+- id: fine-1993
+  typ: artikel
+  autoren: "Fine, P. E. M."
+  jahr: 1993
+  titel: "Herd Immunity: History, Theory, Practice"
+  in: "Epidemiologic Reviews 15(2), 265-302"
+  doi: 10.1093/oxfordjournals.epirev.a036121
+- id: foege-1971
+  typ: artikel
+  autoren: "Foege, W. H.; Millar, J. D.; Lane, J. M."
+  jahr: 1971
+  titel: "Selective epidemiologic control in smallpox eradication"
+  in: "American Journal of Epidemiology 94(4), 311-315"
+  doi: 10.1093/oxfordjournals.aje.a121325

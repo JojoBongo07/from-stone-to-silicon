@@ -7,6 +7,7 @@ export const GRUPPEN: Record<Versuchsgruppe, string> = {
   erde: 'Feuer, Erz, Wasser',
   kraft: 'Kraft und Getriebe',
   strom: 'Strom und Licht',
+  leben: 'Körper und Krankheit',
   zeichen: 'Zeichen und Rechnen',
 };
 
@@ -220,6 +221,36 @@ export const LABORE: LaborEintrag[] = [
     tech: ['flugzeug', 'windrad'],
     aufgaben: ['tragen', 'abriss', 'wettlauf', 'brett', 'langsam'],
     laden: () => import('./versuche/fluegel.tsx'),
+  },
+  {
+    id: 'sprachmodell',
+    titel: 'Das nächste Wort',
+    frage: 'Wie schreibt eine Maschine Sätze, die sie nicht versteht?',
+    gruppe: 'zeichen',
+    epoche: 'silizium',
+    tech: ['sprachmodell', 'deep-learning', 'informationstheorie'],
+    aufgaben: ['salat', 'schleife', 'abschrift', 'satz'],
+    laden: () => import('./versuche/sprachmodell.tsx'),
+  },
+  {
+    id: 'neuron',
+    titel: 'Ein Neuron lernt',
+    frage: 'Wie findet eine Maschine eine Grenze, die ihr niemand gezeigt hat?',
+    gruppe: 'zeichen',
+    epoche: 'rechnen',
+    tech: ['perceptron', 'deep-learning', 'gpu'],
+    aufgaben: ['hand', 'regel', 'kreuz', 'schicht', 'sparsam'],
+    laden: () => import('./versuche/neuron.tsx'),
+  },
+  {
+    id: 'impfung',
+    titel: 'Die Kette reißt',
+    frage: 'Warum schützt eine Impfung auch die, die sie nicht bekommen?',
+    gruppe: 'leben',
+    epoche: 'dampf',
+    tech: ['pockenimpfung', 'mrna'],
+    aufgaben: ['welle', 'schwelle', 'masern', 'ring'],
+    laden: () => import('./versuche/impfung.tsx'),
   },
 ];
 

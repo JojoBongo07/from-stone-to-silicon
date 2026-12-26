@@ -18,11 +18,13 @@ interface Props {
   xMarken?: readonly (readonly [number, string])[];
   yMarken?: readonly (readonly [number, string])[];
   punkt?: readonly [number, number] | null;
+  /** eigene Messungen als kleine Kreuze */
+  punkte?: readonly (readonly [number, number])[];
   hoehe?: number;
   children?: ReactNode;
 }
 /** Kleines Kurvenbild für die Tafel: ruhige Achsen, direkte Beschriftung, aktueller Punkt */
-export function Kurve({ label, reihen, x, y, xName, yName, xMarken = [], yMarken = [], punkt, hoehe = 190, children }: Props) {
+export function Kurve({ label, reihen, x, y, xName, yName, xMarken = [], yMarken = [], punkt, punkte = [], hoehe = 190, children }: Props) {
   const id = useId();
   const B = 400, L = 46, R = 12, O = 14, U = 34;
   const X = (v: number): number => L + ((v - x[0]) / (x[1] - x[0])) * (B - L - R);
@@ -55,6 +57,9 @@ export function Kurve({ label, reihen, x, y, xName, yName, xMarken = [], yMarken
       <g clipPath={`url(#${id})`}>
         {reihen.map((r, i) => (
           <polyline key={i} points={r.p.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' ')} fill="none" stroke={r.gestrichelt ? 'var(--fg-2)' : 'var(--fg)'} strokeWidth={r.dick ?? 2.2} strokeDasharray={r.gestrichelt ? '4 5' : undefined} strokeLinejoin="round" />
+        ))}
+        {punkte.map(([a, b], i) => (
+          <path key={i} d={`M${X(a) - 4} ${Y(b) - 4}l8 8m0 -8l-8 8`} stroke="var(--fg)" strokeWidth={2} />
         ))}
         {children}
       </g>
