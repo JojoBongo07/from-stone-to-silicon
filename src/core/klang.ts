@@ -91,6 +91,17 @@ export const KLAENGE = {
   zisch: (c) => rausch(c, 3800, 0.6, 0.5, 0.18),
   tropfen: (c) => ton(c, 620, 0.09, 0.09, 'sine', 0, 1150),
   tick: (c) => rausch(c, 4200, 8, 0.014, 0.35),
+  /** Schlitztrommel: die beiden Lippen */
+  trommelHoch: (c) => {
+    rausch(c, 1100, 1.4, 0.03, 0.22);
+    ton(c, 322, 0.3, 0.2, 'sine', 0, 300);
+    ton(c, 806, 0.09, 0.05);
+  },
+  trommelTief: (c) => {
+    rausch(c, 700, 1.4, 0.035, 0.24);
+    ton(c, 204, 0.42, 0.26, 'sine', 0, 188);
+    ton(c, 520, 0.1, 0.05);
+  },
   presse: (c) => {
     rausch(c, 420, 1.2, 0.18, 0.4);
     ton(c, 92, 0.2, 0.2, 'sine', 0.04, 60);

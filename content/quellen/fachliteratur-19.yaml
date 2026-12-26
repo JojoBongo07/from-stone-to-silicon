@@ -1,0 +1,250 @@
+- id: mcniven-2012
+  typ: artikel
+  autoren: "McNiven, I. J.; Crouch, J.; Richards, T. u. a."
+  jahr: 2012
+  titel: "Dating Aboriginal stone-walled fishtraps at Lake Condah, southeast Australia"
+  in: "Journal of Archaeological Science 39(2), 268-286"
+  doi: 10.1016/j.jas.2011.09.007
+- id: mcniven-2015
+  typ: artikel
+  autoren: "McNiven, I.; Crouch, J.; Richards, T. u. a."
+  jahr: 2015
+  titel: "Phased redevelopment of an ancient Gunditjmara fish trap over the past 800 years: Muldoons Trap Complex, Lake Condah, southwestern Victoria"
+  in: "Australian Archaeology 81(1), 44-58"
+  doi: 10.1080/03122417.2015.11682064
+- id: unesco-budj-bim
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Budj Bim Cultural Landscape"
+  in: "Welterbeliste, Nr. 1577"
+  url: https://whc.unesco.org/en/list/1577/
+- id: anmm-budj-bim
+  typ: museum
+  autoren: "Australian National Maritime Museum"
+  titel: "An Australian Stonehenge?"
+  in: "sea.museum"
+  url: https://www.sea.museum/first-nations/an-australian-stonehenge
+- id: burley-2012
+  typ: artikel
+  autoren: "Burley, D.; Weisler, M. I.; Zhao, J."
+  jahr: 2012
+  titel: "High Precision U/Th Dating of First Polynesian Settlement"
+  in: "PLoS ONE 7(11), e48769"
+  doi: 10.1371/journal.pone.0048769
+- id: genz-2009
+  typ: artikel
+  autoren: "Genz, J.; Aucan, J.; Merrifield, M. u. a."
+  jahr: 2009
+  titel: "Wave Navigation in the Marshall Islands: Comparing Indigenous and Western Scientific Knowledge of the Ocean"
+  in: "Oceanography 22(2), 234-245"
+  doi: 10.5670/oceanog.2009.52
+- id: eckstein-2018
+  typ: artikel
+  autoren: "Eckstein, L.; Schwarz, A."
+  jahr: 2018
+  titel: "The Making of Tupaia's Map: A Story of the Extent and Mastery of Polynesian Navigation, Competing Systems of Wayfinding on James Cook's Endeavour, and the Invention of an Ingenious Cartographic System"
+  in: "The Journal of Pacific History 54(1), 1-95"
+  doi: 10.1080/00223344.2018.1512369
+- id: hokulea-1976
+  typ: institution
+  autoren: "Finney, B.; Polynesian Voyaging Society"
+  titel: "1976 Hawai‘i to Tahiti and Back"
+  in: "Hōkūle‘a Archive"
+  url: https://archive.hokulea.com/holokai/1976/ben_finney.html
+- id: scott-2011
+  typ: artikel
+  autoren: "Scott, D. A."
+  jahr: 2011
+  titel: "The La Tolita-Tumaco Culture: Master Metalsmiths in Gold and Platinum"
+  in: "Latin American Antiquity 22(1), 65-95"
+  doi: 10.7183/1045-6635.22.1.65
+- id: scott-1980
+  typ: artikel
+  autoren: "Scott, D. A.; Bray, W."
+  jahr: 1980
+  titel: "Ancient Platinum Technology in South America"
+  in: "Platinum Metals Review 24(4), 147-157"
+  doi: 10.1595/003214080x244147157
+- id: bergsoe-1936
+  typ: artikel
+  autoren: "Bergsøe, P."
+  jahr: 1936
+  titel: "Metallurgy of Gold and Platinum among the Pre-Columbian Indians"
+  in: "Nature 137, 29"
+  doi: 10.1038/137029a0
+- id: estevez-1998
+  typ: museum
+  autoren: "Estévez de Romero, P."
+  jahr: 1998
+  titel: "Platino en el Ecuador precolombino"
+  in: "Boletín Museo del Oro 44-45, 159-181, Banco de la República, Bogotá"
+  url: https://publicaciones.banrepcultural.org/index.php/bmo/article/view/6898
+- id: mcdonald-1982
+  typ: buch
+  autoren: "McDonald, D.; Hunt, L. B."
+  jahr: 1982
+  titel: "A History of Platinum and its Allied Metals"
+  in: "Johnson Matthey"
+  isbn: "9780905118833"
+- id: babalola-2017
+  typ: artikel
+  autoren: "Babalola, A. B.; McIntosh, S. K.; Dussubieux, L. u. a."
+  jahr: 2017
+  titel: "Ile-Ife and Igbo Olokun in the history of glass in West Africa"
+  in: "Antiquity 91(357), 732-750"
+  doi: 10.15184/aqy.2017.80
+- id: babalola-2018
+  typ: artikel
+  autoren: "Babalola, A. B.; Dussubieux, L.; McIntosh, S. K. u. a."
+  jahr: 2018
+  titel: "Chemical analysis of glass beads from Igbo Olokun, Ile-Ife (SW Nigeria): New light on raw materials, production, and interregional interactions"
+  in: "Journal of Archaeological Science 90, 92-105"
+  doi: 10.1016/j.jas.2017.12.005
+- id: lankton-2006
+  typ: artikel
+  autoren: "Lankton, J. W.; Ige, O. A.; Rehren, T."
+  jahr: 2006
+  titel: "Early primary glass production in southern Nigeria"
+  in: "Journal of African Archaeology 4(1), 111-138"
+  doi: 10.3213/1612-1651-10065
+- id: craddock-2009
+  typ: artikel
+  autoren: "Craddock, P. T."
+  jahr: 2009
+  titel: "The origins and inspirations of zinc smelting"
+  in: "Journal of Materials Science 44(9), 2181-2191"
+  doi: 10.1007/s10853-008-2942-1
+- id: zhou-2012
+  typ: artikel
+  autoren: "Zhou, W.; Martinón-Torres, M.; Chen, J. u. a."
+  jahr: 2012
+  titel: "Distilling zinc for the Ming Dynasty: the technology of large scale zinc production in Fengdu, southwest China"
+  in: "Journal of Archaeological Science 39(4), 908-921"
+  doi: 10.1016/j.jas.2011.10.021
+- id: hms-zink
+  typ: institution
+  autoren: "Historical Metallurgy Society"
+  titel: "Archaeology Datasheet 204: Other metals: smelting and production of alloys"
+  in: "historicalmetallurgy.org"
+  url: https://historicalmetallurgy.org/media/uo3lexjn/hmsdatasheet204.pdf
+- id: bristol-champion
+  typ: museum
+  autoren: "Bristol Museums, Galleries & Archives"
+  titel: "William Champion (1710-1789)"
+  in: "museums.bristol.gov.uk"
+  url: https://museums.bristol.gov.uk/narratives.php?irn=8458
+- id: allen-1848
+  typ: primaer
+  autoren: "Allen, W.; Thomson, T. R. H."
+  jahr: 1848
+  titel: "A Narrative of the Expedition Sent by Her Majesty's Government to the River Niger in 1841"
+  in: "Richard Bentley, London, Band 2, Kapitel 9 (Abschrift)"
+  url: https://www.pdavis.nl/Niger2_09.htm
+- id: carrington-1971
+  typ: artikel
+  autoren: "Carrington, J. F."
+  jahr: 1971
+  titel: "The Talking Drums of Africa"
+  in: "Scientific American 225(6), 90-94"
+  doi: 10.1038/scientificamerican1271-90
+- id: finnegan-2012
+  typ: buch
+  autoren: "Finnegan, R."
+  jahr: 2012
+  titel: "Oral Literature in Africa"
+  in: "Open Book Publishers, Kapitel 17: Drum Language and Literature"
+  doi: 10.11647/OBP.0025
+- id: seifart-2018
+  typ: artikel
+  autoren: "Seifart, F.; Meyer, J.; Grawunder, S. u. a."
+  jahr: 2018
+  titel: "Reducing language to rhythm: Amazonian Bora drummed language exploits speech rhythm for long-distance communication"
+  in: "Royal Society Open Science 5(4), 170354"
+  doi: 10.1098/rsos.170354
+- id: mcpherson-2019
+  typ: artikel
+  autoren: "McPherson, L."
+  jahr: 2019
+  titel: "The Talking Balafon of the Sambla: Grammatical Principles and Documentary Implications"
+  in: "Anthropological Linguistics 60(3), 255-294"
+  doi: 10.1353/anl.2019.0006
+- id: pietsch-2012
+  typ: artikel
+  autoren: "Pietsch, D.; Mabit, L."
+  jahr: 2012
+  titel: "Terrace soils in the Yemen Highlands: Using physical, chemical and radiometric data to assess their suitability for agriculture and their vulnerability to degradation"
+  in: "Geoderma 185-186, 48-60"
+  doi: 10.1016/j.geoderma.2012.03.027
+- id: unesco-jemen-terrassen
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Agricultural Terraces in Yemen"
+  in: "Vorschlagsliste, Nr. 6875"
+  url: https://whc.unesco.org/en/tentativelists/6875/
+- id: mader-2024
+  typ: artikel
+  autoren: "Mader, C.; Godde, P.; Behl, M. u. a."
+  jahr: 2024
+  titel: "An integrative approach to ancient agricultural terraces and forms of dependency: the case of Cutamalla in the prehispanic Andes"
+  in: "Frontiers in Environmental Archaeology 3, 1328315"
+  doi: 10.3389/fearc.2024.1328315
+- id: acabado-2009
+  typ: artikel
+  autoren: "Acabado, S."
+  jahr: 2009
+  titel: "A Bayesian approach to dating agricultural terraces: a case from the Philippines"
+  in: "Antiquity 83(321), 801-814"
+  doi: 10.1017/S0003598X00099002
+- id: acabado-2019
+  typ: artikel
+  autoren: "Acabado, S. B.; Koller, J. M.; Liu, C. u. a."
+  jahr: 2019
+  titel: "The Short History of the Ifugao Rice Terraces: A Local Response to the Spanish Conquest"
+  in: "Journal of Field Archaeology 44(3), 195-214"
+  doi: 10.1080/00934690.2019.1574159
+- id: unesco-ifugao
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Rice Terraces of the Philippine Cordilleras"
+  in: "Welterbeliste, Nr. 722"
+  url: https://whc.unesco.org/en/list/722/
+- id: unesco-konso
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Konso Cultural Landscape"
+  in: "Welterbeliste, Nr. 1333"
+  url: https://whc.unesco.org/en/list/1333/
+- id: unesco-hani
+  typ: institution
+  autoren: "UNESCO World Heritage Centre"
+  titel: "Cultural Landscape of Honghe Hani Rice Terraces"
+  in: "Welterbeliste, Nr. 1111"
+  url: https://whc.unesco.org/en/list/1111/
+- id: stump-2006
+  typ: artikel
+  autoren: "Stump, D."
+  jahr: 2006
+  titel: "The development and expansion of the field and irrigation systems at Engaruka, Tanzania"
+  in: "Azania 41(1), 69-94"
+  doi: 10.1080/00672700609480435
+- id: gronnow-1988
+  typ: artikel
+  autoren: "Grønnow, B."
+  jahr: 1988
+  titel: "Prehistory in Permafrost"
+  in: "Journal of Danish Archaeology 7(1), 24-39"
+  doi: 10.1080/0108464x.1988.10589995
+- id: walls-2013
+  typ: artikel
+  autoren: "Walls, M."
+  jahr: 2013
+  titel: "Wood use and kayak construction: Material selection from the perspective of carpentry"
+  in: "Études/Inuit/Studies 36(1), 49-62"
+  doi: 10.7202/1015953ar
+- id: cranz-1782
+  typ: primaer
+  autoren: "Cranz, D."
+  jahr: 1782
+  titel: "Historie von Grönland"
+  in: "Weigel und Schneider, Nürnberg und Leipzig (zuerst 1765); digitale Edition, hrsg. von R. Hünecke, Zenodo 2021"
+  doi: 10.5281/zenodo.5715870

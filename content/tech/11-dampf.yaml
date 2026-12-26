@@ -382,6 +382,7 @@
     - { von: kupfer, typ: technisch, text: "Ein Metall, das Elektronen gern aufnimmt." }
     - { von: papier, typ: technisch, text: "Getränkte Pappe hält die Lake." }
     - { von: zeitschrift, typ: historisch, text: "Ein Brief nach London, und ganz Europa baut nach." }
+    - { von: zink, typ: technisch, text: "Ein Metall, das Elektronen leicht abgibt." }
   quellen: [volta-1800, dibner-1961, fletcher-2011]
   labor: stromkreis
 
@@ -1100,4 +1101,50 @@
     - { von: zahl-null, typ: technisch, text: "Das Komma zu verschieben, setzt das Stellenwertsystem voraus." }
     - { von: pendeluhr, typ: parallel, text: "Die Länge des Sekundenpendels war der andere Vorschlag. Sie ändert sich aber mit dem Breitengrad." }
     - { von: gravitation, typ: historisch, text: "Newton hatte vorhergesagt, dass die Erde an den Polen abgeplattet ist." }
+    - { von: platin, typ: technisch, text: "Das Urmeter war ein Stab aus Platin. Es läuft nicht an und nutzt sich kaum ab." }
   quellen: [alder-2002, nist-meter, nyblom-2023, kula-1986]
+
+- id: trommelsprache
+  epoche: dampf
+  kategorie: kommunikation
+  art: erfindung
+  gewicht: 2
+  jahr: 1842
+  genauigkeit: genau
+  umstritten: true
+  name: Sprechende Trommeln
+  auch: [Trommelsprache, Schlitztrommel, Buschtelegraf, Kele, Lokele, Kongo, Kamerun, Manguaré, Bora, Tonsprache, Redundanz]
+  kurz: Zwei Töne genügen, um ganze Sätze über viele Kilometer zu schicken. Wie alt die Kunst ist, weiß niemand. Ein genauer Bericht stammt von 1842.
+  personen:
+    - { name: John F. Carrington, leben: "1914–1992", rolle: "Lehrer am Kongo, lernte selbst trommeln und entschlüsselte das Prinzip" }
+  materialien: [Hartholz, Naturkautschuk]
+  problem: >-
+    Zwischen zwei Dörfern liegen Stunden Fußweg durch dichten Wald. Rufe tragen ein paar Hundert Meter, Rauch verschwindet
+    zwischen den Bäumen.
+  funktion: >-
+    In vielen Sprachen Afrikas unterscheidet die Tonhöhe Wörter. Eine Schlitztrommel hat zwei verschieden dicke Lippen und
+    damit zwei Töne, einen hohen und einen tiefen. Geschlagen wird nur die Melodie des Satzes. Weil zu einer Melodie viele
+    Wörter passen, trommelt man statt eines Wortes eine feste Wendung aus etwa acht. Aus „Mond“ wird „der Mond blickt auf
+    die Erde herab“. Erst das Überflüssige macht die Nachricht eindeutig.
+  herstellung: >-
+    Ein Stück Stamm wird durch einen schmalen Schlitz ausgehöhlt. Eine Wand bleibt dicker als die andere, damit beide
+    verschieden klingen. Die Köpfe der Schlägel sind mit Kautschuk umwickelt.
+  wirkung: >-
+    Geburten, Todesfälle, Einladungen und Warnungen liefen von Dorf zu Dorf, schneller als jeder Bote. Fremde hörten lange nur
+    Lärm. Heute trommeln kaum noch junge Leute, mit der Kunst verschwindet auch ein Schatz an Wendungen.
+  besonders: >-
+    1842 saß ein Lotse namens Glasgow vor Kamerun in der Kajüte eines britischen Schiffs und hörte mitten im Gespräch auf zu
+    antworten. Sein Sohn habe getrommelt, er solle an Deck kommen, sagte er. Der Kapitän ließ darauf heimlich Botschaften
+    trommeln. Glasgow verstand jede.
+  debatte: >-
+    Holz vergeht, und Klang hinterlässt keine Spur. Darum steht hier das Jahr eines Berichts und nicht das der Erfindung, die
+    viel älter sein kann. Auch die Reichweite ist umstritten. Meist sind es wenige Kilometer, nachts und über Wasser mehr.
+  stationen:
+    - { jahr: 1842, art: erfindung, ort: "Bucht von Ambas, Kamerun", region: westafrika, lat: 4.0, lon: 9.2, umstritten: true, text: "Der Lotse Glasgow übersetzt an Bord, was seine Leute trommeln." }
+    - { jahr: 1949, art: entdeckung, ort: "Yakusu am Kongo", region: westafrika, lat: 0.57, lon: 25.02, text: "John Carrington erklärt, warum Trommelsätze so viel länger sind als gesprochene." }
+    - { jahr: 2018, art: entdeckung, ort: "Bora am Igaraparaná, Kolumbien", region: suedamerika, lat: -1.9, lon: -72.0, text: "Unabhängig von Afrika entstanden. Messungen zeigen, dass hier auch die Pausen Wörter unterscheiden." }
+  links:
+    - { von: boot, typ: plausibel, text: "Ein Stamm wird ausgehöhlt wie ein Einbaum." }
+    - { von: kautschuk, typ: technisch, text: "Weiche Schlägel lassen das Holz singen statt klappern." }
+    - { von: telegraf, typ: parallel, text: "Auch der Telegraf macht aus Sprache zwei Zeichen. Er braucht dafür einen Draht." }
+  quellen: [allen-1848, carrington-1971, finnegan-2012, seifart-2018, mcpherson-2019]

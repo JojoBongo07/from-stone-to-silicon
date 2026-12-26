@@ -737,9 +737,9 @@
     Von Taiwan aus erreichten Seefahrer binnen vier Jahrtausenden die Philippinen, Samoa, Hawaii, die
     Osterinsel und Madagaskar. Kein anderes Volk hatte zuvor eine vergleichbare Fläche besiedelt.
   besonders: >-
-    Navigiert wurde ohne Instrumente: nach Sternen, Wellenmustern, Wolken und Vögeln. 1976 segelte die
-    Hōkūleʻa auf diese Weise von Hawaii nach Tahiti. Nachgebaute Doppelkanus kommen bis auf etwa 75 Grad an
-    den Wind heran. Wer zuerst dem Passat entgegen suchte, fand mit ihm im Rücken leicht wieder heim.
+    Nachgebaute Doppelkanus kommen bis auf etwa 75 Grad an den Wind heran. Wer zuerst dem Passat
+    entgegen suchte, fand mit ihm im Rücken leicht wieder heim. So ließ sich ins Unbekannte segeln,
+    ohne alles auf eine Karte zu setzen.
   debatte: >-
     Boote selbst sind kaum erhalten. Alter und Herkunft des Auslegers werden aus Sprachvergleichen,
     Besiedlungsdaten und überlieferten Bauformen erschlossen.
@@ -1695,3 +1695,91 @@
       typ: technisch
       text: Baumwolle ist eine Kulturpflanze, die gesät und gepflegt werden muss.
   quellen: [moulherat-2002, splitstoser-2016]
+
+- id: terrassenfeld
+  epoche: erz
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: -2500
+  genauigkeit: circa
+  umstritten: true
+  name: Terrassenfelder
+  auch: [Terrassen, Reisterrassen, Andenes, Ifugao, Konso, Honghe, Hani, Jemen, Engaruka, Trockenmauer]
+  kurz: Ein steiler Hang wird zur Treppe aus Feldern. Regen reißt die Erde nicht mehr fort, sondern sinkt von Stufe zu Stufe ein.
+  materialien: [Feldsteine, Schutt, Erde, Wasser]
+  problem: >-
+    Am Hang nimmt jeder Regen Erde mit. Nach wenigen Ernten liegt der Fels frei. In vielen Gebirgen gibt es aber kein anderes
+    Land als Hang.
+  funktion: >-
+    Eine Mauer hält die Erde fest, und die Fläche dahinter liegt fast eben. Wasser verliert seinen Schwung, sickert ein und
+    tritt eine Stufe tiefer wieder aus. Aus einem schnellen Bach wird ein langsamer, der viele Felder nacheinander tränkt.
+  herstellung: >-
+    Man beginnt meist unten: Mauer aus Feldsteinen setzen, groben Schutt dahinter füllen, obenauf gute Erde, die oft in Körben
+    herbeigetragen wird. Dann folgt die nächste Stufe. Durchlässe in der Mauer lassen das Wasser hinaus, das sie sonst
+    umdrücken würde.
+  wirkung: >-
+    Im Jemen, in den Anden, in Äthiopien und in Südostasien ernähren Terrassen seit Jahrhunderten ganze Gebirge. Sie brauchen
+    Pflege ohne Ende. Bricht eine Mauer, gerät die nächste in Gefahr. Wo Menschen fortziehen, verfällt der Hang.
+  besonders: >-
+    In Konso im Süden Äthiopiens prägen Trockenmauern und Terrassen ein Gebiet von über 230 Quadratkilometern. Die
+    Überlieferung reicht 21 Generationen zurück, und die Felder werden bis heute bestellt.
+  debatte: >-
+    Terrassen lassen sich schwer datieren, weil jede Reparatur die Erde neu mischt. Die Reisterrassen der Ifugao auf den
+    Philippinen galten lange als 2000 Jahre alt. Neuere Grabungen sprechen dafür, dass die meisten erst nach 1600 entstanden,
+    als Menschen vor den Spaniern ins Gebirge auswichen.
+  stationen:
+    - { jahr: -2500, art: erfindung, ort: "Hochland des Jemen", region: westasien, lat: 14.6, lon: 44.4, umstritten: true, text: "Getreide wächst auf Stufen, die jeden Regenguss auffangen." }
+    - { jahr: -200, art: erfindung, ort: "Cutamalla, Peru", region: suedamerika, lat: -14.32, lon: -74.85, text: "Um eine Siedlung auf 3300 Metern Höhe entstehen gut 220 Hektar Terrassen, vor allem für Mais." }
+    - { jahr: 700, art: weiterentwicklung, ort: "Honghe, China", region: ostasien, lat: 23.1, lon: 102.78, text: "Die Hani leiten Quellwasser aus dem Bergwald durch bis zu 3000 Stufen Reisfeld." }
+    - { jahr: 1500, art: erfindung, ort: "Engaruka, Tansania", region: ostafrika, lat: -2.99, lon: 35.96, text: "Bauern fangen Bäche am Grabenbruch ab und bewässern ein Netz ummauerter Felder." }
+    - { jahr: 1600, art: weiterentwicklung, ort: "Konso, Äthiopien", region: ostafrika, lat: 5.3, lon: 37.4, text: "Trockenmauern machen steile, trockene Hänge zu Ackerland." }
+    - { jahr: 1650, art: weiterentwicklung, ort: "Ifugao, Philippinen", region: suedostasien, lat: 16.92, lon: 121.06, umstritten: true, text: "Reis verdrängt Taro, und die Terrassen wachsen die Täler hinauf." }
+  links:
+    - { von: ackerbau, typ: technisch, text: "Terrassen lohnen sich erst, wenn man jedes Jahr am selben Ort sät." }
+    - { von: bewaesserung, typ: technisch, text: "Wasser entlang der Höhenlinie zu führen, ist dieselbe Kunst." }
+    - { von: reis, typ: historisch, text: "Nassreis braucht Flächen, auf denen das Wasser stehen bleibt." }
+    - { von: mais, typ: historisch, text: "Auf den Terrassen von Cutamalla wuchs vor allem Mais." }
+  quellen: [pietsch-2012, unesco-jemen-terrassen, mader-2024, acabado-2009, acabado-2019, unesco-ifugao, unesco-konso, unesco-hani, stump-2006]
+- id: kajak
+  epoche: erz
+  kategorie: verkehr
+  art: erfindung
+  gewicht: 1
+  jahr: -1900
+  genauigkeit: circa
+  name: Kajak
+  auch: [Inuit, Grönland, Saqqaq, Kenterrolle, Fellboot, Umiak, Paddel, Arktis]
+  kurz: "Ein Boot wie ein Kleidungsstück: Treibholz, Sehnen und Robbenhaut, so dicht um den Jäger geschlossen, dass er nach dem Kentern wieder auftaucht."
+  materialien: [Treibholz, Robbenhaut, Walbarten, Sehnen, Knochen]
+  problem: >-
+    In Grönland wächst kein Baum, der für ein Boot reicht. Die Nahrung schwimmt im Meer, und wer in dieses Wasser fällt, hat
+    nur Minuten.
+  funktion: >-
+    Dünne Latten und Querreifen tragen, die gespannte Haut dichtet. Weil alles gebunden und nichts genagelt ist, gibt der
+    Rumpf in der Welle nach. Der Saum der Jacke wird um den Rand der Luke gezurrt, so verschließt der Mensch sein Boot mit
+    dem eigenen Körper. Mit einem Schwung des Paddels dreht er sich wieder nach oben.
+  herstellung: >-
+    Treibholz spalten und biegen, mit Streifen aus Walbarten oder Sehnen zu einem Gerüst binden, nasse Robbenhaut darüber
+    nähen und trocknen lassen, bis sie straff sitzt. Knochenleisten schützen die Enden vor Steinen. Gebaut wird nach dem Maß
+    des Jägers.
+  wirkung: >-
+    Lautlos und schnell kam man nah genug an Robben heran, um sie mit der Harpune zu treffen. Von Sibirien bis Grönland
+    entstanden viele Bauformen, jede für ihr Wasser. Das größere Umiak trug ganze Familien.
+  besonders: >-
+    Der Missionar David Cranz beschrieb im 18. Jahrhundert zehn Arten, sich nach dem Kentern wieder aufzurichten: mit dem
+    Paddel im Nacken, hinter dem Rücken oder unter dem Boot, zuletzt nur mit einem Messer oder der bloßen Hand. Das, schrieb
+    er, gelinge sehr wenigen.
+  debatte: >-
+    Von den ältesten Kajaks gibt es nur Bruchstücke. In Qeqertasussuk ergaben sechs Stücke Treibholz zusammen eine Rippe, 35
+    Zentimeter breit. Sie gehörte zu einem sehr schmalen Boot. Ob es schon ringsum geschlossen war, lässt sich daran nicht
+    ablesen.
+  stationen:
+    - { jahr: -1900, art: erfindung, ort: "Qeqertasussuk, Diskobucht, Grönland", region: nordamerika, lat: 68.6, lon: -51.1, text: "Eine gebogene Rippe und ein Paddelblatt, im Dauerfrost erhalten." }
+    - { jahr: 1765, art: verbreitung, ort: "Nuuk, Grönland", region: nordamerika, lat: 64.17, lon: -51.74, text: "David Cranz beschreibt Bau, Ausrüstung und Rolle des Kajaks für Leser in Europa." }
+  links:
+    - { von: boot, typ: technisch, text: "Auch ein Fellboot trägt durch seine Hohlform." }
+    - { von: nadel, typ: technisch, text: "Wasserdichte Nähte brauchen feine, gleichmäßige Stiche." }
+    - { von: kleidung, typ: historisch, text: "Das Boot ist gebaut wie eine Jacke: Haut, Naht und genaues Maß." }
+    - { von: speerschleuder, typ: historisch, text: "Mit dem Wurfbrett schleudert der Jäger die Harpune einhändig, die andere Hand hält das Paddel." }
+  quellen: [gronnow-1988, walls-2013, cranz-1782]

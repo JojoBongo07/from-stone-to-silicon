@@ -485,6 +485,7 @@
     - { von: keramik, typ: parallel, text: "Töpfe aus Wülsten entstehen seit Jahrtausenden Schicht um Schicht." }
     - { von: bakelit, typ: technisch, text: "Harze, die beim Aushärten vernetzen." }
     - { von: mikroprozessor, typ: technisch, text: "Er steuert Tausende Schichten ohne Pause." }
+    - { von: platin, typ: parallel, text: "Auch der Laser verbindet Metallpulver, ohne das Werkstück ganz zu schmelzen." }
   quellen: [kodama-1981, lipson-2013]
 
 - id: flash

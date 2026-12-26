@@ -10,7 +10,9 @@ import {
   kasten,
   kugel,
   quader,
+  ring,
   rohr,
+  tuch,
   unruhe,
   zyl,
   type P2,
@@ -19,7 +21,16 @@ import {
 import { gras, palme } from '../three/landschaft.ts';
 import { glut } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
-import { altern, bildflaeche, haufen, linie, scheibenrelief, type Maler } from './teile.ts';
+import {
+  altern,
+  bildflaeche,
+  bildtext,
+  formbar,
+  haufen,
+  linie,
+  scheibenrelief,
+  type Maler,
+} from './teile.ts';
 import type { Exponatbau } from './index.ts';
 
 const lehm = (f = '#a8784f', f2 = '#7a5235') => stoff('lehm', { farbe: f, farbe2: f2, relief: 0.8 });
@@ -933,6 +944,203 @@ const exponate: Record<string, Exponatbau> = {
       );
     g.add(s.fertig());
     return { gruppe: g, blick: [0.35, 0.3, 1] };
+  },
+  navigation: () => {
+    const g = new THREE.Group(),
+      F = 3.4,
+      WELLE = 0.36,
+      K = (Math.PI * 2) / WELLE,
+      /** Halbmesser des Riffs, an dem die Dünung langsamer wird */
+      R = 0.6,
+      // Winkel, unter dem die beiden Hälften hinter der Insel zusammenlaufen
+      COS = Math.cos(0.5),
+      SIN = Math.sin(0.5);
+    /**
+     * Dünung von Osten (+x). Über dem flachen Riff bleibt jeder Kamm zurück, seine Enden eilen voraus: Er
+     * biegt sich um die Insel. Dahinter laufen beide Hälften schräg aufeinander zu.
+     */
+    const verzug = (x: number, y: number): number =>
+      0.78 * WELLE * Math.exp(-((x * x + y * y) / (R * R)) * 1.1);
+    const lee = (x: number, y: number): number =>
+      klemme((-x - 0.12) / 0.5) * Math.exp(-((y / (0.3 + 0.34 * Math.max(0, -x))) ** 2));
+    const druck = (x: number, y: number, t: number): number => {
+      const l = lee(x, y),
+        r = Math.hypot(x, y),
+        an = klemme((r - 0.3) / 0.16),
+        gerade = Math.cos(K * (x - verzug(x, y)) + t),
+        // Hinter der Insel: zwei Wellenzüge, je von einer Seite herumgebogen
+        links = Math.cos(K * (x * COS + (y + 0.1) * SIN) + t),
+        rechts = Math.cos(K * (x * COS - (y - 0.1) * SIN) + t);
+      return an * ((1 - l) * gerade + l * 0.62 * (links + rechts));
+    };
+    const N = 118,
+      see = formbar(F, F, (u, v) => [(u - 0.5) * F, 0, (0.5 - v) * F], N, N),
+      meer = new THREE.Mesh(see.geo, stoff('glatt', { farbe: '#34626e', rau: 0.24 }));
+    meer.receiveShadow = true;
+    g.add(meer);
+    const b = new Bau();
+    b.nimm(quader(F, 0.16, F, 'y'), stoff('glatt', { farbe: '#1c3f4a', rau: 0.4 }), [0, -0.115, 0]);
+    // Atoll: Riff, Sand, Palmen
+    b.nimm(
+      unruhe(kugel(0.33, [1, 0.17, 1.2], 40), 0.03, 6, 5),
+      stoff('erde', { farbe: '#d9c79a', farbe2: '#b39a68' }),
+      [0, 0.0, 0],
+    );
+    const z = zufall(4),
+      laub = stoff('stroh', { farbe: '#5f7c3c', farbe2: '#3d5426', doppelseitig: true });
+    for (let i = 0; i < 9; i++) {
+      const w = i * 2.4,
+        r = 0.06 + (i / 9) * 0.17,
+        x = Math.cos(w) * r,
+        q = Math.sin(w) * r * 1.15,
+        h = zwischen(z, 0.2, 0.31),
+        n = zwischen(z, -0.05, 0.05);
+      b.nimm(
+        rohr(
+          [
+            [x, 0.03, q],
+            [x + n * 0.4, 0.03 + h * 0.5, q],
+            [x + n, 0.03 + h, q],
+          ],
+          (t) => 0.0085 - 0.003 * t,
+          { seg: 6 },
+        ),
+        stoff('holz', { farbe: '#8a7354', farbe2: '#5a4730' }),
+      );
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2 + i,
+          l = 0.095;
+        b.nimm(
+          tuch(
+            l,
+            0.03,
+            (u, v) => [
+              x +
+                n +
+                Math.cos(a) * u * l -
+                Math.sin(a) * (v - 0.5) * 0.028 * Math.sin(Math.PI * Math.min(1, u * 0.85 + 0.12)),
+              0.03 + h + 0.03 * Math.sin(u * 2.2) - 0.05 * u * u,
+              q +
+                Math.sin(a) * u * l +
+                Math.cos(a) * (v - 0.5) * 0.028 * Math.sin(Math.PI * Math.min(1, u * 0.85 + 0.12)),
+            ],
+            6,
+            2,
+          ),
+          laub,
+        );
+      }
+    }
+    g.add(b.fertig());
+    // Stabkarte: gerade Rippen als Rahmen, gebogene folgen den Kämmen
+    const karte = new THREE.Group(),
+      k = new Bau(),
+      rippe = stoff('holz', { farbe: '#c3a56d', farbe2: '#8d6f3e', relief: 0.5 }),
+      band = stoff('seil', { farbe: '#8a6b41', farbe2: '#5c4527' });
+    const H = 1.42,
+      stab = (p: V3[], r = 0.017): void => {
+        k.nimm(rohr(p, r, { seg: 8, stuecke: 40 }), rippe);
+      },
+      knoten = (x: number, y: number): void => {
+        k.nimm(ring(0.026, 0.011, 14, 6), band, [x, 0, y], [0, 45, 0]);
+        k.nimm(ring(0.026, 0.011, 14, 6), band, [x, 0, y], [0, -45, 0]);
+      };
+    for (const s of [-1, 1]) {
+      stab([
+        [-H, 0, s * H],
+        [0, 0, s * H],
+        [H, 0, s * H],
+      ]);
+      stab([
+        [s * H, 0.024, -H],
+        [s * H, 0.024, 0],
+        [s * H, 0.024, H],
+      ]);
+      for (const q of [-1, 1]) knoten(s * H, q * H);
+    }
+    // Gerade Kämme weit vor der Insel, gebogene dicht an ihr: Orte gleicher Phase
+    const kamm = (x0: number, bis: number): V3[] => {
+      const p: V3[] = [];
+      for (let i = 0; i <= 24; i++) {
+        const y = -bis + (2 * bis * i) / 24;
+        let x = x0;
+        for (let j = 0; j < 12; j++) x = x0 + verzug(x, y);
+        p.push([x, 0.012, y]);
+      }
+      return p;
+    };
+    const lagen = [3, 2, 1].map((n) => n * WELLE);
+    for (const x0 of lagen) stab(kamm(x0, H));
+    // Hinter der Insel kreuzen sich die Kämme beider Seiten
+    for (const s of [-1, 1])
+      for (const n of [1, 2, 3]) {
+        const p: V3[] = [];
+        for (let i = 0; i <= 12; i++) {
+          const y = -0.34 + (i / 12) * 1.15;
+          p.push([(-n * WELLE - (y + 0.1) * SIN) / COS, 0.018 + 0.01 * s, s * y]);
+        }
+        stab(
+          p.filter((q) => q[0] > -H - 0.03),
+          0.014,
+        );
+      }
+    // Die Linie der Kreuzungen führt zur Insel
+    stab([
+      [-H, -0.012, 0],
+      [-0.7, -0.012, 0],
+      [H, -0.012, 0],
+    ]);
+    for (const x0 of lagen) knoten(x0, 0);
+    const kauri = unruhe(kugel(0.062, [1.25, 0.62, 0.86], 22), 0.004, 9, 2),
+      schale = stoff('glatt', { farbe: '#efe6d2', rau: 0.22 });
+    k.nimm(kauri, schale, [0, 0.03, 0], [0, 24, 0]);
+    for (const [x, y] of [
+      [-H, 0.86],
+      [H, -0.86],
+      [-0.98, -H],
+    ] as const)
+      k.nimm(kauri.clone(), schale, [x, 0.03, y], [0, 70 * x, 0]);
+    karte.add(k.fertig());
+    g.add(karte);
+    const text = bildtext(g);
+    let phase = 0;
+    const bewege = (): void =>
+      see.form((u, v) => {
+        const x = (u - 0.5) * F,
+          y = (0.5 - v) * F;
+        return [x, 0.034 * druck(x, y, phase), y];
+      });
+    const stelle = (s: number): void => {
+      const f = weich(0, 1, s);
+      karte.position.y = 0.09 + f * 0.85;
+      karte.rotation.x = f * 0.16;
+      karte.visible = s > 0.02;
+      text(
+        s < 0.02
+          ? 'Die Dünung biegt sich um die Insel und kreuzt sich dahinter'
+          : s < 0.35
+            ? 'Die gebogenen Rippen liegen auf den Wellenkämmen'
+            : 'Die Stabkarte: Rippen für die Dünung, Schnecken für Inseln',
+      );
+    };
+    bewege();
+    stelle(0.5);
+    return {
+      gruppe: g,
+      blick: [0.35, 0.95, 1],
+      naehe: 0.86,
+      regler: { name: 'Vom Meer zur Karte', wert: 0.5, stelle },
+      takt: (dt, _t, s) => {
+        // Unter der aufliegenden Karte steht die Welle still, damit man vergleichen kann
+        if (s > 0.02 && s < 0.35) phase = 0;
+        else phase += dt * 1.5;
+        bewege();
+        return true;
+      },
+      laeuft: true,
+      hinweis:
+        'Vereinfacht auf eine einzige Dünung und eine Insel. Eine Lehrkarte zeigt Muster, keine Entfernungen, und blieb an Land.',
+    };
   },
 };
 export default exponate;

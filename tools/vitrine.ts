@@ -22,7 +22,15 @@ const buehne = Buehne.erstelle(canvas)!;
 /** Beschriftung des zuletzt gezeichneten Exponats */
 let unterschrift = '';
 
-async function bild(id: string, w: number, h: number, typ = 'image/png', s?: number): Promise<string | null> {
+async function bild(
+  id: string,
+  w: number,
+  h: number,
+  typ = 'image/png',
+  s?: number,
+  /** Bilder zu je 0,05 s, die das Modell vorher läuft */
+  schritte = 40,
+): Promise<string | null> {
   const bau = await ladeExponat(id);
   if (!bau) return null;
   canvas.style.width = `${w}px`;
@@ -31,7 +39,7 @@ async function bild(id: string, w: number, h: number, typ = 'image/png', s?: num
   const v = vitrine(buehne.umfeld, ex, { steuerung: false });
   if (s !== undefined) v.regler(s);
   buehne.setze(v);
-  for (let i = 0; i < 40; i++) v.takt?.(0.05, 1 + i * 0.05);
+  for (let i = 0; i < schritte; i++) v.takt?.(0.05, 1 + i * 0.05);
   buehne.renderer.render(v.szene, v.kamera);
   unterschrift = (ex.gruppe.userData.bildtext as string | undefined) ?? '';
   return canvas.toDataURL(typ, 0.86);
@@ -54,11 +62,16 @@ const f: Fenster = {
     const ziel = document.getElementById('b')!;
     ziel.replaceChildren();
     for (const id of ids) {
-      // „name@0.3“ stellt den Regler auf 0,3
-      const [name, stelle] = id.split('@') as [string, string?];
-      const u = await bild(name, w, h, 'image/png', stelle ? Number(stelle) : undefined).catch(
-        (e: unknown) => (console.error(id, e), null),
-      );
+      // „name@0.3“ stellt den Regler auf 0,3, „name@0.3@12“ lässt das Modell dazu 12 Schritte laufen
+      const [name, stelle, schritte] = id.split('@') as [string, string?, string?];
+      const u = await bild(
+        name,
+        w,
+        h,
+        'image/png',
+        stelle ? Number(stelle) : undefined,
+        schritte ? Number(schritte) : undefined,
+      ).catch((e: unknown) => (console.error(id, e), null));
       if (!u) {
         fehlt.push(id);
         continue;

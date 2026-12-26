@@ -24,11 +24,11 @@ import {
   type P2,
   type V3,
 } from '../three/kit.ts';
-import { gras, rauch } from '../three/landschaft.ts';
+import { gras, rauch, streu } from '../three/landschaft.ts';
 import { flamme } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { deck, rumpf, segel, wasserrad } from '../reise/szenen/teile.ts';
-import { holz } from './stoffe.ts';
+import { holz, offen } from './stoffe.ts';
 import {
   Faeden,
   HAN,
@@ -39,6 +39,7 @@ import {
   bildtext,
   bogen,
   buch,
+  formbar,
   han,
   haufen,
   linie,
@@ -3327,6 +3328,553 @@ const exponate: Record<string, Exponatbau> = {
       regler: { name: 'Durchfahrt', wert: 0.5, stelle },
       hinweis:
         'Die vordere Kammerwand fehlt, damit du hineinsehen kannst. Gezeigt sind Stemmtore, wie sie sich in Europa durchsetzten. Qiao Weiyues Tore hingen in Führungen.',
+    };
+  },
+  'glas-ife': () => {
+    const g = new THREE.Group(),
+      b = new Bau(),
+      z = zufall(21),
+      ton = stoff('lehm', { farbe: '#cbb99b', farbe2: '#a8926f', farbe3: '#bca88a', relief: 0.6 }),
+      blau = stoff('glatt', { farbe: '#1f4f86', rau: 0.06 }),
+      tuerkis = stoff('glatt', { farbe: '#2d8291', rau: 0.08 }),
+      stufe = (a: number, c: number, x: number): number => {
+        const t = klemme((x - a) / (c - a));
+        return t * t * (3 - 2 * t);
+      };
+    // Tiegel, aufgeschnitten: dicke helle Wand, innen ein Rest Glas
+    const CX = -1.15,
+      wand: P2[] = [
+        [0, 0],
+        [0.2, 0.02],
+        [0.4, 0.14],
+        [0.52, 0.42],
+        [0.54, 0.86],
+        [0.46, 1.22],
+        [0.38, 1.36],
+        [0.26, 1.36],
+        [0.3, 1.2],
+        [0.38, 0.86],
+        [0.37, 0.46],
+        [0.28, 0.24],
+        [0.14, 0.16],
+        [0, 0.15],
+      ];
+    b.nimm(unruhe(dreh(wand, 72, { ...offen(150), knick: 0.7 }), 0.012, 6, 4), ton, [CX, 0.12, 0]);
+    // Glas: Schmelze am Boden, Haut an der Wand, Tropfen außen
+    b.nimm(
+      dreh(
+        [
+          [0, 0.155],
+          [0.14, 0.165],
+          [0.28, 0.245],
+          [0.355, 0.42],
+          [0.36, 0.5],
+          [0.3, 0.47],
+          [0, 0.455],
+        ],
+        72,
+        { ...offen(150), knick: 0.7 },
+      ),
+      blau,
+      [CX, 0.12, 0],
+    );
+    b.nimm(
+      dreh(
+        [
+          [0.362, 0.46],
+          [0.376, 0.86],
+          [0.33, 1.1],
+          [0.322, 1.1],
+          [0.366, 0.86],
+          [0.352, 0.46],
+        ],
+        72,
+        { ...offen(150), knick: 0.7 },
+      ),
+      tuerkis,
+      [CX, 0.12, 0],
+    );
+    for (const [w, l] of [
+      [3.3, 0.5],
+      [3.75, 0.34],
+      [-0.2, 0.42],
+    ] as const)
+      b.nimm(
+        rohr(
+          [0, 0.4, 0.75, 1].map((t): V3 => {
+            const y = 1.3 - t * l,
+              r = 0.385 + 0.135 * Math.sin(Math.PI * klemme((1.46 - y) / 1.15));
+            return [CX + Math.cos(w) * r, 0.12 + y, Math.sin(w) * r];
+          }),
+          (t) => 0.02 + 0.014 * t,
+          { seg: 10 },
+        ),
+        tuerkis,
+      );
+    // Bett aus Asche und Holzkohle
+    b.nimm(
+      unruhe(kugel(0.86, [1, 0.17, 0.9], 44), 0.045, 5, 6),
+      stoff('erde', { farbe: '#5d554c', farbe2: '#393430' }),
+      [CX, 0.04, 0],
+    );
+    for (let i = 0; i < 16; i++) {
+      const w = i * 2.4,
+        r = 0.52 + (i % 4) * 0.08;
+      b.nimm(
+        unruhe(kasten(0.13, 0.08, 0.1, 0.015), 0.014, 10, i),
+        stoff('stein', { farbe: '#2a2624', farbe2: '#191615', farbe3: '#383330' }),
+        [CX + Math.cos(w) * r, 0.17, Math.sin(w) * r],
+        [i * 31, i * 47, i * 13],
+      );
+    }
+    // Zwei Gabeln tragen die Eisen, an denen das Glas hängt
+    const MX = 0.95,
+      Y = 0.98,
+      ZR = -0.1,
+      GABEL = 1.42;
+    for (const s of [-1, 1]) {
+      const x = MX + s * GABEL,
+        st = holz();
+      b.nimm(kasten(0.34, 0.08, 0.34, 0.02), st, [x, 0.04, ZR]);
+      b.nimm(
+        rohr(
+          [
+            [x, 0.06, ZR],
+            [x, Y - 0.17, ZR],
+          ],
+          0.034,
+        ),
+        st,
+      );
+      for (const q of [-1, 1])
+        b.nimm(
+          rohr(
+            [
+              [x, Y - 0.19, ZR],
+              [x, Y - 0.1, ZR + q * 0.055],
+              [x, Y + 0.09, ZR + q * 0.075],
+            ],
+            0.021,
+          ),
+          st,
+        );
+    }
+    // Fertige Perlen auf der Schnur
+    const kette = linie(
+        [
+          [-0.05, 0.05, 0.98],
+          [0.55, 0.05, 1.28],
+          [1.3, 0.05, 1.05],
+          [2.0, 0.05, 1.25],
+          [2.45, 0.05, 0.85],
+          [1.75, 0.05, 0.68],
+          [0.95, 0.05, 0.78],
+          [0.3, 0.05, 0.66],
+        ],
+        90,
+        true,
+      ),
+      perle = dreh(
+        [
+          [0.018, -0.032],
+          [0.042, -0.034],
+          [0.056, -0.02],
+          [0.058, 0.012],
+          [0.046, 0.033],
+          [0.018, 0.032],
+          [0.018, -0.032],
+        ],
+        20,
+      ),
+      farben = ['#173f78', '#1f5c92', '#2b7f8f', '#132c57'].map((f) =>
+        stoff('glatt', { farbe: f, rau: 0.09 }),
+      ),
+      o = new THREE.Object3D();
+    b.nimm(rohr([...kette, kette[0]!], 0.009, { seg: 6, stuecke: 260 }), 'seil');
+    g.add(b.fertig());
+    farben.forEach((m, f) => {
+      const teil_ = kette.filter((_, i) => i % 4 === f),
+        n = new THREE.InstancedMesh(perle, m, teil_.length);
+      teil_.forEach((p, i) => {
+        const k = kette.indexOf(p),
+          q = kette[(k + 1) % kette.length]!;
+        o.position.set(...p);
+        o.quaternion.setFromUnitVectors(
+          new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize(),
+        );
+        o.scale.setScalar(zwischen(z, 0.82, 1.12));
+        o.updateMatrix();
+        n.setMatrixAt(i, o.matrix);
+      });
+      n.castShadow = n.receiveShadow = true;
+      g.add(n);
+    });
+    // Der gezogene Faden: Das Volumen bleibt gleich, also wird er dünner; die Blase wird zum Loch.
+    // Vorn ist ein Keil herausgeschnitten, damit man hineinsieht.
+    const L0 = 0.46,
+      L1 = 2.3,
+      R0 = 0.29,
+      N = 15,
+      AUF = 115 * G,
+      MITTE = 28 * G,
+      glas = new THREE.MeshStandardMaterial({ roughness: 0.1, metalness: 0, side: THREE.DoubleSide }),
+      winkel = (v: number): number => MITTE + AUF / 2 + v * (Math.PI * 2 - AUF);
+    let l = L0,
+      r = R0,
+      zug = 0;
+    const halbmesser = (u: number): number => {
+        const q = 2 * u - 1,
+          rund = Math.sqrt(Math.max(0, 1 - q * q * 0.985)),
+          lang = 1 - 0.16 * Math.cos(q * Math.PI * 0.5) + 0.25 * Math.abs(q) ** 14;
+        return r * (rund * (1 - zug) + lang * zug);
+      },
+      hohl = (u: number): number => {
+        const q = Math.abs(2 * u - 1) / (0.62 + 0.4 * zug);
+        return 0.4 * r * Math.sqrt(Math.max(0, 1 - Math.min(1, q) ** (2 + 20 * zug)));
+      },
+      punkt = (u: number, w: number, d: number): V3 => [
+        MX + (u - 0.5) * l,
+        Y + Math.sin(w) * d,
+        ZR + Math.cos(w) * d,
+      ],
+      waende = [
+        formbar(2, 1, () => [0, 0, 0], 60, 40),
+        formbar(2, 0.4, () => [0, 0, 0], 60, 30),
+        formbar(2, 0.2, () => [0, 0, 0], 60, 1),
+        formbar(2, 0.2, () => [0, 0, 0], 60, 1),
+      ],
+      roehre = new THREE.Group();
+    for (const w of waende) {
+      const m = new THREE.Mesh(w.geo, glas);
+      m.castShadow = m.receiveShadow = true;
+      m.frustumCulled = false;
+      roehre.add(m);
+    }
+    g.add(roehre);
+    // Nach dem Erkalten: gleich lange Stücke auf einer Schnur
+    const faden = new THREE.InstancedMesh(
+        dreh(
+          [
+            [0.4, -0.5],
+            [0.9, -0.5],
+            [1, -0.42],
+            [1, 0.42],
+            [0.9, 0.5],
+            [0.4, 0.5],
+            [0.4, -0.5],
+          ],
+          40,
+          { knick: 0.5 },
+        ),
+        glas,
+        N,
+      ),
+      schnur = new THREE.Mesh(
+        rohr(
+          [
+            [MX - GABEL, Y + 0.01, ZR],
+            [MX, Y, ZR],
+            [MX + GABEL, Y + 0.01, ZR],
+          ],
+          0.012,
+        ),
+        stoff('seil'),
+      ),
+      eisenstab = [-1, 1].map(() => {
+        const m = new THREE.Mesh(zyl(0.026, 0.026, 1, 14), eisen());
+        m.rotation.z = Math.PI / 2;
+        m.castShadow = true;
+        g.add(m);
+        return m;
+      }),
+      // Glühend, dunkelrot, dann in der eigenen Farbe
+      farbe = ['#a83600', '#47140c', '#1c4c84'].map((f) => new THREE.Color(f)) as [
+        THREE.Color,
+        THREE.Color,
+        THREE.Color,
+      ],
+      text = bildtext(g);
+    faden.castShadow = faden.receiveShadow = true;
+    faden.frustumCulled = false;
+    g.add(faden, schnur);
+    const stelle = (s: number): void => {
+      const kuehl = stufe(0.42, 0.7, s),
+        geteilt = s > 0.73,
+        luecke = 0.03 * stufe(0.72, 0.92, s);
+      zug = stufe(0.04, 0.62, s);
+      l = L0 * (L1 / L0) ** zug;
+      r = R0 * Math.sqrt(L0 / l);
+      roehre.visible = !geteilt;
+      faden.visible = schnur.visible = geteilt;
+      if (!geteilt) {
+        waende[0]!.form((u, v) => punkt(u, winkel(v), halbmesser(u)));
+        waende[1]!.form((u, v) => punkt(u, winkel(1 - v), hohl(u)));
+        waende[2]!.form((u, v) => punkt(u, winkel(0), hohl(u) + (halbmesser(u) - hohl(u)) * v));
+        waende[3]!.form((u, v) => punkt(u, winkel(1), halbmesser(u) + (hohl(u) - halbmesser(u)) * v));
+      } else {
+        for (let i = 0; i < N; i++) {
+          o.position.set(MX + ((i + 0.5) / N - 0.5) * (l + luecke * N), Y, ZR);
+          o.rotation.set(0, 0, -Math.PI / 2);
+          o.scale.set(r * 0.92, l / N, r * 0.92);
+          o.updateMatrix();
+          faden.setMatrixAt(i, o.matrix);
+        }
+        faden.instanceMatrix.needsUpdate = true;
+      }
+      if (kuehl < 0.55) glas.color.copy(farbe[0]).lerp(farbe[1], kuehl / 0.55);
+      else glas.color.copy(farbe[1]).lerp(farbe[2], (kuehl - 0.55) / 0.45);
+      glas.emissive.set('#ff6a12').multiplyScalar(0.5 * Math.max(0, 1 - kuehl * 1.5) ** 1.6);
+      eisenstab.forEach((m, i) => {
+        const q = i ? 1 : -1,
+          a = l / 2 - 0.04,
+          e = GABEL + 0.42;
+        m.visible = !geteilt;
+        m.scale.y = e - a;
+        m.position.set(MX + (q * (a + e)) / 2, Y, ZR);
+      });
+      text(
+        s < 0.06
+          ? 'Ein Klumpen heißes Glas mit einer Luftblase darin'
+          : s <= 0.73
+            ? 'Beim Ziehen wird er lang und dünn, das Loch bleibt'
+            : 'Erkaltet und zerteilt: Jedes Stück ist eine Perle mit Loch',
+      );
+    };
+    stelle(0.5);
+    return {
+      gruppe: g,
+      blick: [0.12, 0.55, 1],
+      regler: { name: 'Röhre ziehen', wert: 0.5, stelle },
+      hinweis:
+        'Perlen und Röhre sind stark vergrößert, der Tiegel ist verkleinert. Die Eisen sind nach heutiger Praxis ergänzt.',
+    };
+  },
+  zink: () => {
+    const g = new THREE.Group(),
+      b = new Bau(),
+      z = zufall(31),
+      ziegel = stoff('mauer', { farbe: '#9c6248', farbe2: '#6f3d2d' }),
+      ton = stoff('lehm', { farbe: '#a08670', farbe2: '#786152', farbe3: '#8d7562', relief: 0.45 }),
+      B = 2.7,
+      T = 1.5,
+      YP = 0.95;
+    // Kühle Kammer unten: Rückwand, Seiten, vorn offen
+    b.nimm(kasten(B + 0.3, 0.1, T + 0.2, 0.02), ziegel, [0, 0.05, 0]);
+    b.nimm(quader(B + 0.3, YP - 0.16, 0.16), ziegel, [0, 0.1 + (YP - 0.16) / 2, -T / 2]);
+    for (const s of [-1, 1])
+      b.nimm(quader(0.16, YP - 0.16, T), ziegel, [(s * (B + 0.14)) / 2, 0.1 + (YP - 0.16) / 2, 0]);
+    // Gelochte Platte
+    const loch: P2[][] = [],
+      XS = [-0.99, -0.33, 0.33, 0.99];
+    for (const x of XS)
+      for (const y of [-0.36, 0.3]) {
+        loch.push(kreis(0.085, 24, x, y));
+        loch.push(kreis(0.05, 16, x + 0.32, y + 0.3));
+      }
+    b.nimm(
+      extr(rechteck(B + 0.3, T + 0.1), 0.13, { loecher: loch }),
+      stoff('lehm', { farbe: '#b07a5a', farbe2: '#8a5b43', farbe3: '#9e6b4e' }),
+      [0, YP, 0],
+      [90, 0, 0],
+    );
+    // Feuerraum darüber: nach oben enger, vorn aufgeschnitten
+    const HO = 1.5,
+      schraeg = (q: THREE.Vector3): void => {
+        const h = (q.y - YP) / HO;
+        q.x *= 1 - 0.17 * h;
+        q.z = -T / 2 + (q.z + T / 2) * (1 - 0.3 * h) + 0.16 * h;
+      },
+      wand = (b_: number, t_: number, x: number, y: number): void => {
+        b.nimm(
+          verforme(new THREE.BoxGeometry(b_, HO, t_, 8, 10, 8).translate(x, YP + 0.06 + HO / 2, y), schraeg),
+          ziegel,
+        );
+      };
+    wand(B + 0.3, 0.16, 0, -T / 2);
+    for (const s of [-1, 1]) wand(0.16, T * 0.86, (s * (B + 0.14)) / 2, -T * 0.07);
+    // Gefäße wie Auberginen, Hals nach unten. Vorn aufgeschnitten, hinten ganz
+    const koerper: P2[] = [
+        [0.045, -0.42],
+        [0.075, -0.42],
+        [0.08, -0.1],
+        [0.13, 0.02],
+        [0.215, 0.22],
+        [0.245, 0.48],
+        [0.215, 0.74],
+        [0.12, 0.9],
+        [0, 0.945],
+      ],
+      innen: P2[] = [
+        [0, 0.88],
+        [0.09, 0.85],
+        [0.175, 0.71],
+        [0.2, 0.48],
+        [0.172, 0.24],
+        [0.09, 0.06],
+        [0.045, -0.06],
+        [0.045, -0.42],
+      ];
+    const fuellung = stoff('erde', { farbe: '#8d8272', farbe2: '#514a41' });
+    for (const x of XS) {
+      b.nimm(dreh(koerper, 40), ton, [x, YP + 0.06, -0.36]);
+      b.nimm(dreh([...koerper, ...innen], 48, { ...offen(155), knick: 0.7 }), ton, [x, YP + 0.06, 0.3]);
+      // Kugeln aus Erz und Brennstoff
+      for (let i = 0; i < 30; i++) {
+        const h = 0.16 + (i / 30) * 0.6,
+          rm = 0.17 * Math.sin(Math.PI * klemme((h - 0.02) / 0.86)) ** 0.6,
+          w = i * 2.4,
+          r = rm * Math.sqrt(((i * 7) % 10) / 10);
+        b.nimm(unruhe(kugel(0.042, [1, 0.9, 1], 9), 0.008, 20, i), fuellung, [
+          x + Math.cos(w) * r,
+          YP + 0.06 + h,
+          0.3 + Math.sin(w) * r * 0.9 - 0.02,
+        ]);
+      }
+    }
+    // Auffangschalen
+    const schale = (x: number, y: number): void => {
+      b.nimm(
+        gefaess(
+          kurve(
+            [
+              [0, 0],
+              [0.13, 0.01],
+              [0.2, 0.09],
+              [0.215, 0.17],
+            ],
+            24,
+          ),
+          0.022,
+          36,
+        ),
+        ton,
+        [x, 0.1, y],
+      );
+    };
+    for (const x of XS) {
+      schale(x, 0.3);
+      schale(x, -0.36);
+    }
+    // Glut zwischen den Gefäßen
+    const kohlen: V3[] = [];
+    for (let i = 0; i < 150; i++) {
+      const x = zwischen(z, -1.3, 1.3),
+        y = zwischen(z, -0.62, 0.66);
+      if (XS.some((q) => Math.hypot(x - q, y - 0.3) < 0.2 || Math.hypot(x - q, y + 0.36) < 0.2)) continue;
+      kohlen.push([x, YP + 0.1 + zwischen(z, 0, 0.1), y]);
+    }
+    const brocken = unruhe(kasten(0.13, 0.085, 0.1, 0.015), 0.014, 10, 3);
+    g.add(
+      streu(brocken, stoff('stein', { farbe: '#2b2725', farbe2: '#191615', farbe3: '#3a3431' }), kohlen, {
+        seed: 4,
+        neigung: 1.4,
+        schatten: true,
+      }),
+    );
+    const glut_ = streu(
+        brocken.clone(),
+        stoff('glut', { p: [0.95, 2.6, 0, 0], skala: 3 }),
+        kohlen.filter((_, i) => i % 2 === 0),
+        { seed: 9, neigung: 1.4, mass: [0.9, 1.35] },
+      ),
+      feuer = new THREE.Group();
+    g.add(glut_);
+    [-0.66, 0, 0.66].forEach((x, i) => {
+      for (const y of [-0.05, -0.55]) {
+        const f = flamme(0.72, 0.17, 5, i + 3);
+        f.position.set(x, YP + 0.1, y);
+        feuer.add(f);
+      }
+    });
+    g.add(feuer, b.fertig());
+    // Zinkdampf, Tropfen und die wachsenden Pfützen in den Schalen
+    const zinkstoff = stoff('glatt', { farbe: '#c9d2d8', rau: 0.16, metall: 0.75 }),
+      DAMPF = 26,
+      TROPF = 5,
+      dampf = new Schwarm(
+        g,
+        XS.length * DAMPF,
+        0.03,
+        new THREE.MeshStandardMaterial({
+          color: '#a9cbe0',
+          transparent: true,
+          opacity: 0.5,
+          roughness: 1,
+          depthWrite: false,
+        }),
+      ),
+      tropfen = new Schwarm(g, XS.length * TROPF, 0.028, zinkstoff),
+      pfuetze = XS.map((x) => {
+        const m = new THREE.Mesh(zyl(1, 1, 0.008, 36), zinkstoff);
+        m.position.set(x, 0.12, 0.3);
+        g.add(m);
+        return m;
+      }),
+      text = bildtext(g);
+    let menge = 0;
+    const grad = (s: number): number => 20 + s * 1180;
+    const zeige = (t: number, s: number): void => {
+      const T_ = grad(s),
+        stark = klemme((T_ - 960) / 140);
+      XS.forEach((x, j) => {
+        for (let i = 0; i < DAMPF; i++) {
+          const u = (t * 0.22 + i / DAMPF + j * 0.13) % 1,
+            w = i * 2.4 + t * 0.6,
+            // Im Bauch schwebt der Dampf, dann strömt er durch den Hals nach unten
+            y = u < 0.55 ? 0.72 - (u / 0.55) * 0.7 : 0.02 - ((u - 0.55) / 0.45) * 0.46,
+            r = u < 0.55 ? 0.15 * Math.sin(Math.PI * (0.25 + u)) : 0.022;
+          dampf.setze(
+            j * DAMPF + i,
+            i / DAMPF < stark
+              ? [x + Math.cos(w) * r, YP + 0.06 + y, 0.3 + Math.abs(Math.sin(w)) * r * 0.8 + 0.04]
+              : null,
+            (u < 0.55 ? 1.15 : 0.75) * klemme(u * 8) * klemme((1 - u) * 6),
+          );
+        }
+        for (let i = 0; i < TROPF; i++) {
+          const u = (t * 0.55 + i / TROPF + j * 0.21) % 1,
+            fall = klemme((u - 0.35) / 0.65);
+          tropfen.setze(
+            j * TROPF + i,
+            i / TROPF < stark ? [x, YP - 0.38 - 0.4 * fall * fall, 0.3] : null,
+            u < 0.35 ? u / 0.35 : 1,
+          );
+        }
+      });
+    };
+    const stelle = (s: number): void => {
+      const T_ = grad(s),
+        an = klemme((T_ - 380) / 500);
+      glut_.visible = an > 0.02;
+      feuer.visible = an > 0.02;
+      feuer.scale.y = 0.35 + 0.75 * an;
+      feuer.position.y = (1 - feuer.scale.y) * (YP + 0.1);
+      menge = klemme((T_ - 960) / 240);
+      pfuetze.forEach((m) => {
+        m.visible = menge > 0.01;
+        m.scale.set(0.1 + 0.082 * menge ** 0.6, 1, 0.1 + 0.082 * menge ** 0.6);
+        m.position.y = 0.128 + 0.095 * menge;
+      });
+      const zahl_ = Math.round(T_ / 10) * 10;
+      text(
+        T_ < 900
+          ? `${zahl_} Grad: Das Erz gibt noch nichts her`
+          : T_ < 990
+            ? `${zahl_} Grad: Zink würde schon sieden, aber noch ist es an Sauerstoff gebunden`
+            : `${zahl_.toLocaleString('de-DE', { useGrouping: false })} Grad: Dampf strömt nach unten und wird in der Kühle zu Metall`,
+      );
+      zeige(0, s);
+    };
+    stelle(0.93);
+    return {
+      gruppe: g,
+      blick: [0.16, 0.3, 1],
+      naehe: 0.92,
+      regler: { name: 'Hitze im Ofen', wert: 0.93, stelle },
+      takt: (_dt, t, s) => (zeige(t, s), true),
+      laeuft: true,
+      hinweis: 'Vorn aufgeschnitten und auf acht Gefäße verkleinert. In Zawar standen 36 in jedem Ofen.',
     };
   },
 };

@@ -250,6 +250,7 @@
     - { von: schaltalgebra, typ: historisch, text: "Derselbe Kopf, zehn Jahre später." }
     - { von: thermodynamik, typ: technisch, text: "Die Formel gleicht der für Entropie." }
     - { von: binaer, typ: technisch, text: "Das Bit ist eine Binärziffer." }
+    - { von: trommelsprache, typ: parallel, text: "Trommler nutzten längst, was Shannon berechnete: Überflüssiges macht Nachrichten sicher." }
   quellen: [shannon-1948, haigh-2021]
   labor: sprachmodell
 

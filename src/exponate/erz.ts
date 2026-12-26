@@ -3,6 +3,7 @@ import { klemme } from '../core/zahlen.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
 import {
   Bau,
+  GRAD,
   dreh,
   extr,
   gefaess,
@@ -14,6 +15,7 @@ import {
   quader,
   ring,
   rohr,
+  strang,
   tuch,
   unruhe,
   verforme,
@@ -24,13 +26,17 @@ import {
 } from '../three/kit.ts';
 import { flamme, glut } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
+import { gras } from '../three/landschaft.ts';
 import { deck, rumpf, segel, segelpunkt, speichenrad } from '../reise/szenen/teile.ts';
 import { holz } from './stoffe.ts';
 import {
   Faeden,
+  Schwarm,
   altern,
   bildflaeche,
+  bildtext,
   bogen,
+  formbar,
   haufen,
   keil,
   keilzahl,
@@ -39,6 +45,7 @@ import {
   relief,
   scheibenrelief,
   tafel,
+  weich,
   wickel,
   zeilen,
   type Maler,
@@ -3738,6 +3745,516 @@ const exponate: Record<string, Exponatbau> = {
       ]);
     g.add(k.fertig());
     return { gruppe: g, blick: [0.1, 0.75, 1] };
+  },
+  terrassenfeld: () => {
+    const g = new THREE.Group(),
+      z = zufall(17),
+      N = 6,
+      W = 0.72,
+      X0 = -2.05,
+      T = 2.5,
+      L = 4.7;
+    const hang = (x: number): number => 0.34 + 1.95 * klemme((x + 2.35) / L) ** 1.12;
+    const hoehe = Array.from({ length: N }, (_, i) => hang(X0 + (i + 0.62) * W));
+    /** Baufortschritt je Stufe, gebaut wird von unten */
+    const bau = new Array<number>(N).fill(0);
+    const stufe = (x: number): number => Math.floor((x - X0) / W);
+    /** Rinnen, die der Regen in den ungeschützten Hang gräbt */
+    const rinne = (x: number, zz: number): number =>
+      0.07 *
+      Math.max(0, Math.sin(zz * 5.3 + Math.sin(x * 2.1) * 0.8) - 0.35) *
+      klemme((x + 2.3) / 0.8) *
+      klemme((2.3 - x) / 0.5);
+    const boden = (x: number, zz: number): number => {
+      const i = stufe(x),
+        roh = hang(x) - rinne(x, zz);
+      return i < 0 || i >= N ? roh : roh * (1 - bau[i]!) + hoehe[i]! * bau[i]!;
+    };
+    // Stützstellen dicht beiderseits jeder Mauer, damit die Stufe scharf bleibt
+    const xs: number[] = [-L / 2];
+    for (let i = 0; i <= N; i++) {
+      const w = X0 + i * W;
+      xs.push(w - 0.004, w + 0.004);
+      if (i < N) for (let k = 1; k < 6; k++) xs.push(w + (k / 6) * W);
+    }
+    xs.push(L / 2);
+    const nu = xs.length - 1,
+      X = (u: number): number => xs[Math.round(u * nu)]!;
+    const GUT = 0.075;
+    const unterkante = (x: number, zz: number): number => {
+      const i = stufe(x),
+        t = boden(x, zz);
+      return i < 0 || i >= N ? t - GUT : Math.min(t - GUT, hang(x) - GUT - 0.05 * bau[i]!);
+    };
+    const oben = (u: number, v: number): V3 => {
+      const x = X(u),
+        zz = (0.5 - v) * T;
+      return [x, boden(x, zz), zz];
+    };
+    const streifen =
+      (s: number, von: (x: number, zz: number) => number, bis: (x: number, zz: number) => number) =>
+      (u: number, v: number): V3 => {
+        const x = X(s > 0 ? u : 1 - u),
+          zz = (s * T) / 2,
+          a = von(x, zz);
+        return [x, a + (bis(x, zz) - a) * v, zz];
+      };
+    const krume = stoff('erde', { farbe: '#5a4631', farbe2: '#3b2c1e' }),
+      schutt = stoff('stein', { farbe: '#8d8674', farbe2: '#5f594b', relief: 1.8, skala: 2.4 }),
+      fels = stoff('erde', { farbe: '#8c7758', farbe2: '#604f39' }),
+      feld = stoff('stein', { farbe: '#9b9484', farbe2: '#6d6657', farbe3: '#b9b29f' });
+    const formen: (() => void)[] = [];
+    const flaeche = (
+      f: (u: number, v: number) => V3,
+      b: number,
+      h: number,
+      nv: number,
+      m: THREE.Material,
+    ) => {
+      const q = formbar(b, h, f, nu, nv, nv < 40),
+        netz = new THREE.Mesh(q.geo, m);
+      netz.castShadow = netz.receiveShadow = true;
+      netz.frustumCulled = false;
+      g.add(netz);
+      formen.push(() => q.form(f));
+    };
+    flaeche(oben, L, T, 40, krume);
+    for (const s of [-1, 1]) {
+      flaeche(
+        streifen(s, () => 0, unterkante),
+        L,
+        1.4,
+        4,
+        fels,
+      );
+      flaeche(
+        streifen(s, unterkante, (x, zz) => boden(x, zz) - GUT),
+        L,
+        0.4,
+        2,
+        schutt,
+      );
+      flaeche(
+        streifen(s, (x, zz) => boden(x, zz) - GUT, boden),
+        L,
+        GUT,
+        1,
+        krume,
+      );
+    }
+    const b = new Bau();
+    b.nimm(quader(0.02, hang(L / 2) - 0.02, T, 'y'), fels, [L / 2 - 0.012, hang(L / 2) / 2 - 0.01, 0]);
+    b.nimm(quader(0.02, hang(-L / 2) - 0.02, T, 'y'), fels, [-L / 2 + 0.012, hang(-L / 2) / 2 - 0.01, 0]);
+    g.add(b.fertig());
+    // Trockenmauern: Lage um Lage, leicht zum Hang geneigt
+    const LAGEN = 6,
+      block = unruhe(kasten(0.1, 0.085, 0.16, 0.02), 0.012, 11, 3),
+      steine: { i: number; k: number; p: V3; w: number; m: number }[] = [];
+    for (let i = 0; i < N; i++) {
+      const fuss = i ? hoehe[i - 1]! : hang(X0),
+        h = hoehe[i]! + 0.03 - fuss;
+      for (let k = 0; k < LAGEN; k++)
+        for (let j = 0; j < 17; j++)
+          steine.push({
+            i,
+            k,
+            p: [
+              X0 + i * W - 0.045 + (k / LAGEN) * 0.05 + zwischen(z, -0.008, 0.008),
+              fuss + ((k + 0.5) / LAGEN) * h,
+              (j + 0.5 + (k % 2) * 0.5 - 8.5) * 0.146,
+            ],
+            w: zwischen(z, -0.25, 0.25),
+            m: zwischen(z, 0.88, 1.1) * (h / LAGEN / 0.075),
+          });
+    }
+    // Grober Schutt hinter der Mauer, im Schnitt zu sehen
+    for (let i = 0; i < N; i++)
+      for (const s of [-1, 1])
+        for (let k = 0; k < 14; k++) {
+          const x = X0 + i * W + zwischen(z, 0.03, 0.42),
+            lo = hang(x) - 0.05,
+            hi = hoehe[i]! - GUT - 0.04;
+          if (hi - lo > 0.05)
+            steine.push({
+              i,
+              k: 2 + (k % 3),
+              p: [x, zwischen(z, lo, hi), (s * T) / 2],
+              w: zwischen(z, -3, 3),
+              m: zwischen(z, 0.35, 0.62),
+            });
+        }
+    const netz = new THREE.InstancedMesh(block, feld, steine.length),
+      o = new THREE.Object3D();
+    netz.castShadow = netz.receiveShadow = true;
+    netz.frustumCulled = false;
+    g.add(netz);
+    // Mais auf den fertigen Stufen, dürres Gras auf dem Hang
+    const pflanzen = Array.from({ length: N }, (_, i) => {
+      const m: V3[] = [],
+        w: V3[] = [];
+      for (let k = 0; k < 6; k++)
+        for (let j = 0; j < 15; j++)
+          m.push([
+            X0 + (i + 0.17 + k * 0.145) * W + zwischen(z, -0.01, 0.01),
+            0,
+            (j - 7) * 0.158 + zwischen(z, -0.02, 0.02),
+          ]);
+      for (let k = 0; k < 26; k++) {
+        const x = X0 + (i + z()) * W,
+          zz = zwischen(z, -1.15, 1.15);
+        w.push([x, boden(x, zz), zz]);
+      }
+      const mais = gras(m, 0.34, '#5d7c34', '#c3b25a', {
+          halme: 5,
+          breite: 0.022,
+          seed: i + 3,
+          neigung: 0.42,
+        }),
+        wild = gras(w, 0.13, '#7d7446', '#b8a566', { halme: 5, breite: 0.01, seed: i + 9 });
+      mais.position.y = hoehe[i]!;
+      g.add(mais, wild);
+      return { mais, wild };
+    });
+    // Regen: Auf dem Hang läuft er davon, auf der Stufe bleibt er stehen und versickert
+    const REGEN = 170,
+      wasser = new Schwarm(g, REGEN, 0.025, stoff('glatt', { farbe: '#7fb4c9', rau: 0.12 })),
+      truebe = new Schwarm(g, REGEN, 0.025, stoff('glatt', { farbe: '#8a6a45', rau: 0.4 })),
+      tropfen = Array.from({ length: REGEN }, () => ({
+        x: zwischen(z, -2.2, 2.25),
+        z: zwischen(z, -1.2, 1.2),
+        t: z() * 3,
+        schlamm: z() < 0.45,
+      }));
+    const rinnt = (dt: number): void =>
+      tropfen.forEach((d, i) => {
+        const k = stufe(d.x),
+          fest = k >= 0 && k < N ? bau[k]! : 0;
+        d.x -= dt * (1.25 * (1 - fest) + 0.03);
+        // Rinnen sammeln das Wasser
+        if (fest < 0.5) d.z += dt * 0.9 * Math.cos(d.z * 5.3 + Math.sin(d.x * 2.1) * 0.8);
+        d.t += dt * (0.35 + fest * 0.35);
+        const weg_ = klemme(d.t / 2.2);
+        if (d.x < -2.3 || weg_ >= 1) {
+          d.x = zwischen(z, -1.9, 2.28);
+          d.z = zwischen(z, -1.2, 1.2);
+          d.t = 0;
+        }
+        const r = Math.sin(Math.PI * klemme(d.t / 2.2)) ** 0.5,
+          p: V3 = [d.x, boden(d.x, d.z) + 0.012, klemme(d.z, -1.22, 1.22)],
+          erde = d.schlamm && fest < 0.5;
+        wasser.setze(i, erde ? null : p, r);
+        truebe.setze(i, erde ? p : null, r * 0.85);
+      });
+    const text = bildtext(g);
+    const stelle = (s: number): void => {
+      const f = s * (N + 1);
+      for (let i = 0; i < N; i++) bau[i] = weich(klemme(f - i));
+      for (const q of formen) q();
+      steine.forEach((q, j) => {
+        const da = klemme((bau[q.i]! * LAGEN - q.k) * 1.6);
+        o.position.set(...q.p);
+        o.rotation.set(q.w * 0.3, q.w, q.w * 0.2);
+        o.scale.setScalar(da * q.m);
+        o.updateMatrix();
+        netz.setMatrixAt(j, o.matrix);
+      });
+      netz.instanceMatrix.needsUpdate = true;
+      pflanzen.forEach((p, i) => {
+        const reif = klemme(f - i - 1);
+        p.mais.visible = reif > 0.02;
+        p.mais.scale.y = Math.max(0.02, reif);
+        p.wild.visible = bau[i]! < 0.15;
+      });
+      const fertig = bau.filter((q) => q > 0.98).length;
+      text(
+        s < 0.03
+          ? 'Der Regen läuft davon und nimmt Erde mit'
+          : fertig < N
+            ? `Stufe ${Math.min(N, fertig + 1)} von ${N}: Mauer, Schutt, gute Erde`
+            : 'Der Regen bleibt stehen und sickert ein',
+      );
+      rinnt(0);
+    };
+    stelle(0.62);
+    return {
+      gruppe: g,
+      blick: [-0.78, 0.6, 1.1],
+      naehe: 0.93,
+      regler: { name: 'Vom Hang zur Terrasse', wert: 0.62, stelle },
+      takt: (dt) => (rinnt(Math.min(dt, 0.05)), true),
+      laeuft: true,
+      hinweis: 'Die vordere Seite ist ein Schnitt: hinter der Mauer grober Schutt, obenauf die gute Erde.',
+    };
+  },
+  kajak: () => {
+    const g = new THREE.Group(),
+      L = 5.2,
+      latte = stoff('holz', { farbe: '#a98a5f', farbe2: '#6f5535', relief: 0.7 }),
+      sehne = stoff('seil', { farbe: '#d8c9a4', farbe2: '#9c8a62' }),
+      bein = stoff('knochen', { farbe: '#e4dabf', farbe2: '#b7a881' }),
+      haut = stoff('leder', { farbe: '#b39a6c', farbe2: '#7d6440', doppelseitig: true, relief: 0.35 });
+    // Linien des Rumpfs über der Länge: Dollbord, Kimm, Kiel, Decksmitte
+    const e = (u: number): number => Math.abs(2 * u - 1),
+      halb = (u: number): number => 0.27 * Math.max(0, 1 - e(u) ** 2.3) ** 0.85,
+      bord = (u: number): number => 0.235 + 0.16 * e(u) ** 2.6,
+      kiel = (u: number): number => 0.02 + 0.2 * e(u) ** 3.4,
+      kimmY = (u: number): number => kiel(u) + 0.05 * (1 - e(u) ** 3),
+      deckY = (u: number): number => bord(u) + 0.012 + 0.075 * Math.exp(-(((u - 0.585) / 0.075) ** 2)),
+      X = (u: number): number => (u - 0.5) * L;
+    const spant = (u: number, aussen = 0): V3[] => {
+      const w = halb(u) + aussen;
+      return [
+        [X(u), bord(u), w],
+        [X(u), kimmY(u) - aussen, w * 0.68],
+        [X(u), kiel(u) - aussen, 0],
+        [X(u), kimmY(u) - aussen, -w * 0.68],
+        [X(u), bord(u), -w],
+      ];
+    };
+    const b = new Bau(),
+      stellen = linie(
+        [0, 0.25, 0.5, 0.75, 1].map((u): V3 => [u, 0, 0]),
+        60,
+      ).map((p) => p[0]);
+    const laengs = (f: (u: number) => V3, r: number, von = 0.012, bis = 0.988): Geo =>
+      rohr(
+        stellen.map((u) => f(von + u * (bis - von))),
+        r,
+        { seg: 7, stuecke: 70 },
+      );
+    for (const s of [-1, 1]) {
+      // Dollborde sind Bretter, hochkant
+      for (const dy of [0, 0.022, 0.044])
+        b.nimm(
+          laengs((u) => [X(u), bord(u) - dy, s * halb(u) * (1 - dy * 2)], 0.015),
+          latte,
+        );
+      b.nimm(
+        laengs((u) => [X(u), kimmY(u), s * halb(u) * 0.68], 0.012, 0.03, 0.97),
+        latte,
+      );
+    }
+    b.nimm(
+      laengs((u) => [X(u), kiel(u), 0], 0.016),
+      latte,
+    );
+    const N = 21;
+    for (let i = 0; i < N; i++) {
+      const u = 0.07 + (0.86 * i) / (N - 1);
+      b.nimm(rohr(linie(spant(u), 22), 0.0095, { seg: 7 }), latte);
+      for (const p of [spant(u)[1]!, spant(u)[2]!, spant(u)[3]!])
+        b.nimm(kugel(0.016, [0.9, 1, 1.15], 8), sehne, p);
+      // Decksbalken; über den Knien liegt der hohe, gebogene, in der Luke keiner
+      if (i % 2 === 0 && !(u > 0.44 && u < 0.56))
+        b.nimm(
+          rohr(
+            [
+              [X(u), bord(u) - 0.01, -halb(u)],
+              [X(u), deckY(u) - 0.012, 0],
+              [X(u), bord(u) - 0.01, halb(u)],
+            ],
+            0.0115,
+            { seg: 7 },
+          ),
+          latte,
+        );
+    }
+    b.nimm(
+      laengs((u) => [X(u), deckY(u) - 0.008, 0], 0.01, 0.56, 0.95),
+      latte,
+    );
+    b.nimm(
+      laengs((u) => [X(u), deckY(u) - 0.008, 0], 0.01, 0.05, 0.43),
+      latte,
+    );
+    // Steven verbinden Kiel und Dollborde, außen schützt sie eine Knochenleiste
+    for (const s of [-1, 1]) {
+      const d = 0.5 + s * 0.488;
+      b.nimm(
+        rohr(
+          [
+            [X(d), kiel(d) - 0.01, 0],
+            [X(d + s * 0.004), (kiel(d) + bord(d)) / 2, 0],
+            [X(d + s * 0.006), bord(d) + 0.01, 0],
+          ],
+          0.02,
+          { seg: 8 },
+        ),
+        latte,
+      );
+      b.nimm(
+        rohr(
+          [
+            [X(0.5 + s * 0.44), kiel(0.5 + s * 0.44) - 0.034, 0],
+            [X(0.5 + s * 0.475), kiel(0.5 + s * 0.475) - 0.036, 0],
+            [X(d + s * 0.01), kiel(d) + 0.0, 0],
+            [X(d + s * 0.014), bord(d) - 0.02, 0],
+          ],
+          0.012,
+          { seg: 7 },
+        ),
+        bein,
+      );
+    }
+    // Lukenring, Paddel, Harpune
+    const lu = X(0.5),
+      ringY = deckY(0.53) + 0.03;
+    b.nimm(ring(0.235, 0.016, 44, 9), latte, [lu, ringY, 0], [90, 0, 4], [1.05, 0.86, 1]);
+    b.nimm(huelse(0.25, 0.225, 0.055, 44), latte, [lu, ringY - 0.03, 0], [0, 0, 4], [1.05, 1, 0.86]);
+    g.add(b.fertig());
+    const zeug = new Bau(),
+      blattform = (t: number): number =>
+        0.017 + 0.028 * Math.max(0, (Math.abs(t - 0.5) - 0.13) / 0.37) ** 0.6;
+    zeug.nimm(
+      lege(
+        rohr(
+          [
+            [-1.05, 0, 0],
+            [-0.5, 0, 0],
+            [0, 0, 0],
+            [0.5, 0, 0],
+            [1.05, 0, 0],
+          ],
+          blattform,
+          { seg: 12, stuecke: 60 },
+        ),
+        [0, 0, 0],
+        [0, 0, 0],
+        [1, 0.42, 1.25],
+      ),
+      stoff('holz', { farbe: '#9b7a50', farbe2: '#624727', relief: 0.6 }),
+      [lu + 0.06, ringY + 0.045, 0],
+      [0, 74, 0],
+    );
+    for (const s of [-1, 1])
+      zeug.nimm(
+        kugel(0.024, [1.4, 0.5, 1.6], 10),
+        bein,
+        [lu + 0.06 + s * 1.03 * Math.cos(74 * GRAD), ringY + 0.045, -s * 1.03 * Math.sin(74 * GRAD)],
+        [0, 74, 0],
+      );
+    zeug.nimm(
+      rohr(
+        [
+          [X(0.575), deckY(0.575) + 0.02, -0.13],
+          [X(0.88), deckY(0.88) + 0.035, -0.045],
+        ],
+        0.013,
+      ),
+      latte,
+    );
+    zeug.nimm(
+      rohr(
+        [
+          [X(0.88), deckY(0.88) + 0.035, -0.045],
+          [X(0.93), deckY(0.93) + 0.03, -0.028],
+        ],
+        (t) => 0.014 * (1 - t) + 0.002,
+      ),
+      bein,
+    );
+    // Aufgewickelte Fangleine auf ihrem Gestell, dahinter der luftgefüllte Balg
+    zeug.nimm(wickel([X(0.64), 0.4, 0.06], [X(0.64), 0.435, 0.06], 0.095, 6, 0.0075), sehne);
+    for (const [dx, dz] of [
+      [0.08, 0.08],
+      [-0.08, 0.08],
+      [0.0, -0.1],
+    ] as const)
+      zeug.nimm(
+        rohr(
+          [
+            [X(0.64) + dx, deckY(0.64) - 0.0, 0.06 + dz],
+            [X(0.64) + dx * 0.4, 0.4, 0.06 + dz * 0.4],
+          ],
+          0.008,
+        ),
+        latte,
+      );
+    zeug.nimm(
+      unruhe(kugel(0.135, [1.75, 0.86, 1], 26), 0.012, 5, 4),
+      stoff('leder', { farbe: '#8c7650', farbe2: '#5b4a30' }),
+      [X(0.35), deckY(0.35) + 0.12, 0],
+    );
+    const zeugs = zeug.fertig();
+    g.add(zeugs);
+    // Haut: Reihen quer zum Boot, damit sie sich vom Bug her aufspannen lässt
+    const NV = 96,
+      NU = 24;
+    const haelfte = (u: number): V3[] => {
+      const p = spant(u, 0.024);
+      p[0]![1] = p[4]![1] = bord(u) + 0.02;
+      return [[X(u), deckY(u) + 0.018, 0], ...p, [X(u), deckY(u) + 0.018, 0]];
+    };
+    const huelle = tuch(
+      1.1,
+      L,
+      (a, v) => {
+        const u = 0.004 + 0.992 * (1 - v),
+          p = haelfte(u),
+          i = Math.min(5, Math.floor(a * 6)),
+          f = a * 6 - i;
+        return [0, 1, 2].map((k) => p[i]![k]! * (1 - f) + p[i + 1]![k]! * f) as V3;
+      },
+      NU,
+      NV,
+    );
+    const fell = new THREE.Mesh(huelle, haut);
+    fell.castShadow = fell.receiveShadow = true;
+    // Loch für die Luke: Dreiecke darüber fallen weg
+    const idx = huelle.getIndex()!,
+      pos = huelle.getAttribute('position'),
+      reihe: number[][] = Array.from({ length: NV }, () => []);
+    for (let i = 0; i < idx.count; i += 3) {
+      const t = [idx.getX(i), idx.getX(i + 1), idx.getX(i + 2)] as const,
+        mx = (pos.getX(t[0]) + pos.getX(t[1]) + pos.getX(t[2])) / 3 - lu,
+        my = (pos.getY(t[0]) + pos.getY(t[1]) + pos.getY(t[2])) / 3,
+        mz = (pos.getZ(t[0]) + pos.getZ(t[1]) + pos.getZ(t[2])) / 3;
+      if (my > 0.2 && (mx / 0.235) ** 2 + (mz / 0.19) ** 2 < 1) continue;
+      reihe[Math.floor(i / (NU * 6))]!.push(...t);
+    }
+    huelle.setIndex(reihe.flat());
+    const bis: number[] = [0];
+    for (const r of reihe) bis.push(bis.at(-1)! + r.length);
+    g.add(fell);
+    const naht = new THREE.Group();
+    g.add(naht);
+    // Quernähte zwischen den Häuten und die lange Naht auf dem Deck
+    const naehte = [0.2, 0.37, 0.72, 0.87].map((u) => {
+      const m = new THREE.Mesh(
+        strang(
+          haelfte(u).map(([x, y, q]): V3 => [x, y + (y > 0.2 ? 0.006 : -0.006), q * 1.02]),
+          0.008,
+          { spannung: 0.05 },
+        ),
+        sehne,
+      );
+      naht.add(m);
+      return { u, m };
+    });
+    const text = bildtext(g);
+    const stelle = (s: number): void => {
+      const n = Math.round(klemme(s) * NV);
+      huelle.setDrawRange(0, bis[n]!);
+      fell.visible = n > 0;
+      for (const q of naehte) q.m.visible = q.u < s - 0.01;
+      zeugs.visible = s > 0.97;
+      text(
+        s < 0.03
+          ? 'Gerüst aus Treibholz, mit Sehnen gebunden'
+          : s > 0.97
+            ? 'Bereit zur Jagd: Harpune, Leine und Balg an Deck'
+            : 'Nasse Robbenhaut wird über das Gerüst genäht',
+      );
+    };
+    stelle(0.52);
+    return {
+      gruppe: g,
+      blick: [0.86, 0.6, 1],
+      naehe: 0.93,
+      regler: { name: 'Bespannen', wert: 0.52, stelle },
+      hinweis:
+        'Nach grönländischen Jagdkajaks der letzten Jahrhunderte. Von den frühesten sind nur Bruchstücke erhalten.',
+    };
   },
 };
 export default exponate;

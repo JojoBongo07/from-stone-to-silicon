@@ -112,6 +112,7 @@
     - { von: quipu, typ: historisch, text: "Läufer trugen Khipus als Nachricht." }
     - { von: schnur, typ: technisch, text: "Brücken aus geflochtenem Gras." }
     - { von: rad, typ: parallel, text: "Ein Straßennetz, das ohne Räder auskommt." }
+    - { von: terrassenfeld, typ: plausibel, text: "Am Steilhang ruhen Straßen auf denselben Stützmauern wie die Felder." }
   quellen: [hyslop-1984, unesco-qhapaq-nan]
 
 - id: buchdruck
@@ -334,6 +335,7 @@
     - { von: karavelle, typ: historisch, text: "Neue Küsten wollten eingetragen werden." }
     - { von: buchdruck, typ: technisch, text: "Kupferstich und Druck brachten Karten in Umlauf." }
     - { von: astrolab, typ: historisch, text: "Kugelprojektionen kannten Instrumentenbauer seit der Antike." }
+    - { von: navigation, typ: parallel, text: "Auch Stabkarten bilden ein Meer ab, nicht nach Entfernung, sondern nach Wellen." }
   quellen: [monmonier-2004, brotton-2012, proskurowski-2020]
 
 - id: variolation

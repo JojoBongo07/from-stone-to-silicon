@@ -157,6 +157,7 @@
     - { tech: ackerbau, text: "Gräser werden sesshaft und wir mit ihnen." }
     - { tech: bewaesserung, text: "Wasser kommt zum Feld, manchmal auch das Salz." }
     - { tech: pflug, text: "Ochsen öffnen schwere Böden." }
+    - { tech: terrassenfeld, text: "Steile Hänge werden zu Treppen aus Feldern." }
     - { tech: chinampa, text: "Mehrere Ernten im Jahr, mitten im See." }
     - { tech: kolumbus-austausch, text: "Kartoffel und Mais reisen um die Welt." }
     - { tech: konserve, text: "Nahrung überdauert den Winter und den Krieg." }
@@ -164,3 +165,24 @@
     - { tech: gruene-revolution, text: "Kurze Halme, volle Ähren." }
   schluss: >-
     Rund die Hälfte der Menschheit lebt heute von Stickstoff aus Fabriken. Derselbe Stickstoff überdüngt Flüsse und Meere.
+
+- id: weg-finden
+  titel: Den Weg finden
+  frage: Woher weiß man, wo man ist, wenn ringsum nur Wasser liegt?
+  einleitung: >-
+    Auf dem Telefon blinkt der eigene Standort. Dahinter stehen dreitausend Jahre, in denen Menschen lernten, Richtung, Breite,
+    Länge und Zeit zu bestimmen.
+  schritte:
+    - { tech: auslegerkanu, text: "Ein Boot, das wochenlang auf See bleiben kann." }
+    - { tech: navigation, text: "Sterne und Dünung im Kopf, kein Gerät an Bord." }
+    - { tech: astrolab, text: "Die Höhe eines Sterns wird zur Zahl." }
+    - { tech: kompass, text: "Eine Richtung gibt es nun auch bei Wolken." }
+    - { tech: weltkarte, text: "Ein gerader Strich auf dem Papier ist ein fester Kurs auf See." }
+    - { tech: pendeluhr, text: "Zeit lässt sich genau messen, solange nichts schaukelt." }
+    - { tech: chronometer, text: "Diese Uhr behält auch auf dem Schiff die Zeit des Hafens und verrät so die Länge." }
+    - { tech: funk, text: "Zeitzeichen erreichen jedes Schiff." }
+    - { tech: relativitaet, text: "Uhren, die sich bewegen oder hoch über der Erde ticken, gehen anders." }
+    - { tech: satellit, text: "Aus Sputniks Piepsen ließ sich seine Bahn berechnen. Umgekehrt geht es auch." }
+    - { tech: gps, text: "Vier Uhren am Himmel, ein Punkt auf der Erde." }
+  schluss: >-
+    Fällt der Empfang aus, bleiben Sonne, Sterne und Wellen. Auf den Fahrten der Hōkūleʻa wird das bis heute geübt.

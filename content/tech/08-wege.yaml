@@ -593,6 +593,7 @@
     - { von: eisen, typ: technisch, text: "Nur Eisen und wenige andere Stoffe lassen sich dauerhaft magnetisieren." }
     - { von: nadel, typ: technisch, text: "Die Magnetnadel war zuerst eine Nähnadel." }
     - { von: segel, typ: historisch, text: "Fernfahrt verlangte nach einer Richtung bei jedem Wetter." }
+    - { von: navigation, typ: parallel, text: "Dieselbe Frage, im Pazifik mit gelerntem Wissen gelöst statt mit einem Gerät." }
   quellen: [li-shuhua-1954, aczel-2001, temple-1986]
 
 - id: raederuhr
@@ -716,6 +717,7 @@
     - { von: goebekli, typ: parallel, text: "Auch dort fügte man Steinmauern ohne Mörtel." }
     - { von: gold, typ: historisch, text: "Goldhandel finanzierte die Stadt." }
     - { von: eisen-afrika, typ: technisch, text: "Eisenwerkzeug half beim Zurichten des Granits." }
+    - { von: terrassenfeld, typ: parallel, text: "Auch Terrassenmauern halten nur durch Gewicht und Reibung." }
   quellen: [chirikure-2020, chirikure-2008, unesco-simbabwe]
 
 - id: chinampa
@@ -750,6 +752,8 @@
     - { von: mais, typ: technisch, text: "Hauptfrucht der Beete." }
     - { von: kuk, typ: parallel, text: "In Neuguinea legte man Jahrtausende früher Beete im Sumpf an." }
     - { von: bewaesserung, typ: parallel, text: "Hier kommt nicht das Wasser zum Feld, das Feld kommt ins Wasser." }
+    - { von: terrassenfeld, typ: parallel, text: "Zwei Wege, sich Ackerland zu bauen, wo keines ist: am Hang und im See." }
+    - { von: aalteich, typ: parallel, text: "Auch in Australien ernährte eine gebaute Wasserlandschaft ein ganzes Volk." }
   quellen: [frederick-2007, morehart-2014, unesco-xochimilco]
 
 - id: spinnrad
@@ -957,3 +961,86 @@
     - { von: staudamm, typ: technisch, text: "Eine Wand hält höheres Wasser zurück." }
     - { von: aquaedukt, typ: parallel, text: "Auch dort entscheidet das Gefälle auf den Zentimeter." }
   quellen: [temple-1986, deng-2011, unesco-kaiserkanal, unesco-canal-du-midi, pancanal-schleusen]
+
+- id: glas-ife
+  epoche: wege
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: 1100
+  genauigkeit: circa
+  name: Glas aus Ile-Ife
+  auch: [Igbo Olokun, Yoruba, Nigeria, Glasperlen, Tiegel, Kobalt, Olokun, Ife]
+  kurz: Eine Stadt im Regenwald erfand ihr eigenes Glas, aus Granitsand und Kalk, ohne Natron und ohne Pflanzenasche. Ihre blauen Perlen reisten bis an den Rand der Sahara.
+  materialien: [Granitsand, Schneckenschalen, Kobalt, Ton]
+  problem: >-
+    Glasperlen kamen mit Karawanen durch die Wüste und waren kostbar. Nach den bekannten Rezepten ließ sich hier kein Glas
+    machen: Es gab weder Natron noch die Salzpflanzen, deren Asche anderswo den Sand schmelzen lässt.
+  funktion: >-
+    Verwitterter Granit bringt sein Flussmittel gleich mit, denn Feldspat enthält Kalium und Natrium. Dazu kam viel Kalk,
+    vermutlich aus Schneckenschalen. So entstand ein Glas mit viel Kalk und viel Tonerde, wie man es aus keiner anderen
+    Gegend kennt.
+  herstellung: >-
+    Tiegel aus hellem, hitzefestem Ton, 17 bis 33 Zentimeter hoch, standen stundenlang in der Glut. Aus der zähen Schmelze zog
+    man dünne Röhren und zerteilte sie in Perlen, meist kleiner als fünf Millimeter. Kobalt färbte sie blau.
+  wirkung: >-
+    Perlen dieser Mischung liegen in Gao, Essouk und Kumbi Saleh, Handelsstädten am Südrand der Sahara. In Ile-Ife selbst
+    gehörten sie zur Tracht der Könige. Kronen aus Perlen tragen Herrscher der Yoruba bis heute.
+  besonders: >-
+    Der Hain mit den Tiegeln heißt nach Olokun. Die Überlieferung nennt sie die Frau eines frühen Königs und die Erste, die
+    Perlen machte. Eine einzige Grabung brachte dort fast 13 000 Perlen ans Licht.
+  debatte: >-
+    Lange hieß es, in Ile-Ife sei nur eingeführtes Glas umgeschmolzen worden. Die chemischen Analysen sprechen dagegen. Wann
+    das Schmelzen begann, bleibt unsicher, weil man den Hain über Generationen nach Perlen durchwühlt hat.
+  stationen:
+    - { jahr: 1100, art: erfindung, ort: "Igbo Olokun in Ile-Ife, Nigeria", region: westafrika, lat: 7.5, lon: 4.55, text: "Werkstätten erschmelzen Glas aus Rohstoffen der Umgebung." }
+    - { jahr: 1250, art: verbreitung, ort: "Gao, Mali", region: westafrika, lat: 16.27, lon: -0.04, text: "Perlen derselben Mischung in einer Handelsstadt am Niger." }
+  links:
+    - { von: glas, typ: plausibel, text: "Eingeführte Perlen zeigten, was möglich ist. Das Rezept entstand vor Ort." }
+    - { von: toepferofen, typ: technisch, text: "Ohne hitzefeste Tiegel kein Glas." }
+    - { von: wachsguss, typ: plausibel, text: "Dieselbe Stadt goss Köpfe aus Messing und Kupfer. Mit Schmelzen und Tiegeln kannte man sich aus." }
+    - { von: schmuck, typ: historisch, text: "Perlen zeigen seit weit über 100 000 Jahren, wer jemand ist." }
+  quellen: [babalola-2017, babalola-2018, lankton-2006]
+- id: zink
+  epoche: wege
+  kategorie: material
+  art: erfindung
+  gewicht: 2
+  jahr: 1150
+  genauigkeit: circa
+  name: Zink
+  auch: [Zawar, Rajasthan, Messing, Retorte, Destillation, Fengdu, William Champion, Galmei]
+  kurz: Im Ofen wird es zu Dampf, und der verbrennt an der Luft. In Zawar lernte man, ihn nach unten in eine kühle Kammer zu leiten.
+  personen:
+    - { name: William Champion, leben: "1710–1789", rolle: "ließ sich 1738 in Bristol die Destillation von Zink patentieren" }
+  materialien: [Zinkerz, Holzkohle, Ton, Schilfrohr]
+  problem: >-
+    Zinkerz gibt sein Metall erst bei rund 1000 Grad her. Zink siedet aber schon bei 907. Im Ofen entsteht also Dampf, und der
+    verbrennt an der Luft sofort zu weißem Pulver.
+  funktion: >-
+    In einem geschlossenen Gefäß treibt die Hitze den Dampf aus dem Erz. Der einzige Ausweg ist ein Hals, der nach unten in
+    eine kühle Kammer ragt. Dort tropft flüssiges Metall, ohne der Luft begegnet zu sein.
+  herstellung: >-
+    Tongefäße in Form einer Aubergine wurden mit Erz und Brennstoff gefüllt und mit dem Hals nach unten auf gelochte Platten
+    gesetzt, 36 in jedem Ofen. Ein Schilfrohr hielt den Weg für den Dampf offen und verbrannte dabei. Bis zu sieben Öfen
+    liefen nebeneinander.
+  wirkung: >-
+    Mit reinem Zink ließ sich Messing genau mischen. Vorher glühte man Kupfer mit Zinkerz und musste nehmen, was entstand.
+    Zawar lieferte bis ins frühe 19. Jahrhundert. Heute schützt Zink Stahl vor Rost und steckt in vielen Batterien.
+  besonders: >-
+    Ausgediente Gefäße warf man nicht weg. In Zawar bestehen ganze Hausmauern aus ihnen.
+  debatte: >-
+    Champions Verfahren leitete den Dampf ebenfalls nach unten. Ob er von Zawar wusste, ist nicht belegt, Fachleute halten es
+    für wahrscheinlich. In China stieg der Dampf nach oben, und man heizte mit Steinkohle. Ob es das Verfahren selbst fand
+    oder von Indien lernte, ist offen.
+  stationen:
+    - { jahr: 1150, art: erfindung, ort: "Zawar, Indien", region: suedasien, lat: 24.35, lon: 73.72, text: "Älteste bekannte Halde mit Destilliergefäßen für Zink." }
+    - { jahr: 1400, art: skalierung, ort: "Zawar, Indien", region: suedasien, lat: 24.35, lon: 73.72, text: "Ofenreihen mit bis zu 252 Gefäßen arbeiten gleichzeitig." }
+    - { jahr: 1550, art: weiterentwicklung, ort: "Fengdu, China", region: ostasien, lat: 29.86, lon: 107.73, text: "Am Jangtse entsteht an etwa zwanzig Plätzen Zink, wohl vor allem für Messingmünzen." }
+    - { jahr: 1738, art: verbreitung, ort: "Bristol, England", region: europa, lat: 51.45, lon: -2.59, text: "William Champion erhält ein Patent auf die Destillation von Zink." }
+  links:
+    - { von: destillation, typ: plausibel, text: "Dampf auffangen und abkühlen kannte man von Duftwässern." }
+    - { von: toepferofen, typ: technisch, text: "Die Gefäße müssen über Stunden mehr als 1000 Grad aushalten." }
+    - { von: bronze, typ: historisch, text: "Legieren war vertraut. Messing kannte man schon, Zink selbst noch nicht." }
+    - { von: muenze, typ: historisch, text: "In China floss wohl das meiste Zink in Münzen aus Messing." }
+  quellen: [craddock-2009, craddock-1995, zhou-2012, hms-zink, bristol-champion]

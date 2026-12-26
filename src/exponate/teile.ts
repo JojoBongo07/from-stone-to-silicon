@@ -76,6 +76,36 @@ export class Faeden {
   }
 }
 
+/**
+ * Wie `tuch`, aber später neu formbar: Gelände, Bleche, Wasserflächen. Mit `schnitt` liegt die Maserung
+ * fest in der x-y-Ebene, damit sie sich auf Schnittflächen nicht mit der Form dehnt.
+ */
+export function formbar(
+  b: number,
+  h: number,
+  f: (u: number, v: number) => V3,
+  nu: number,
+  nv: number,
+  schnitt = false,
+): { geo: Geo; form: (f: (u: number, v: number) => V3) => void } {
+  const geo = tuch(b, h, f, nu, nv);
+  const form = (f: (u: number, v: number) => V3): void => {
+    const p = geo.getAttribute('position'),
+      t = geo.getAttribute('aTex');
+    for (let j = 0, i = 0; j <= nv; j++)
+      for (let k = 0; k <= nu; k++, i++) {
+        const q = f(k / nu, 1 - j / nv);
+        p.setXYZ(i, ...q);
+        if (schnitt) t.setXY(i, q[0], q[1]);
+      }
+    p.needsUpdate = true;
+    if (schnitt) t.needsUpdate = true;
+    geo.computeVertexNormals();
+  };
+  if (schnitt) form(f);
+  return { geo, form };
+}
+
 /** Aufgeschütteter Haufen aus einzelnen Körnern */
 export function haufen(
   korn: Geo,

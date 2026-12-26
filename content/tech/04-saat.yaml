@@ -1123,3 +1123,44 @@
     - { von: ackerbau, typ: plausibel, text: "Wer von Getreide lebt, muss zusalzen." }
     - { von: bergbau, typ: historisch, text: "In Hallstatt führte der Weg zum Salz in den Berg." }
   quellen: [weller-2005, sordoillet-2018, harding-2013, flad-2005, mckillop-2005, maixner-2021, unesco-hallstatt]
+
+- id: aalteich
+  epoche: saat
+  kategorie: nahrung
+  art: erfindung
+  gewicht: 2
+  jahr: -4600
+  genauigkeit: circa
+  name: Aalteiche
+  auch: [Budj Bim, Gunditjmara, Kooyang, Fischfalle, Fischzucht, Aquakultur, Reuse, Wehr, Lake Condah, Australien]
+  kurz: Kanäle und Wehre aus Lavabrocken leiten Aale in Becken, wo sie leben, bis man sie braucht. Gebaut im Süden Australiens, lange vor Stonehenge.
+  materialien: [Basalt, Binsen, Wasser]
+  problem: >-
+    Im Herbst ziehen Aale flussabwärts zum Meer. Ein paar Wochen lang gibt es mehr, als man essen kann, danach sehr wenig.
+    Wer an einem Ort bleiben will, muss den Überfluss aufheben, am besten lebend.
+  funktion: >-
+    Steigt das Wasser, strömt es durch Kanäle in flache Becken, und die Aale schwimmen mit. Fällt es, halten Wehre aus losen
+    Blöcken sie zurück. Am Durchlass steckt ein geflochtener Trichter. Große Aale bleiben darin, kleine schlüpfen hindurch
+    und wachsen weiter.
+  herstellung: >-
+    Ein Vulkan hatte das Land mit Basaltbrocken übersät. Die Gunditjmara räumten Rinnen frei, schichteten aus den Brocken
+    Mauern und nutzten jedes natürliche Gefälle. Die Reusen flochten sie aus Gräsern und Binsen.
+  wirkung: >-
+    Rund um den See zogen sich Kanäle und Becken über 35 Kilometer hin. Dazu gehören Grundmauern von Steinhäusern und hohle
+    Bäume, in denen man Aale räucherte. Geräucherter Aal war Tauschware. Das alte Bild, in Australien habe niemand Nahrung
+    bewirtschaftet, passt dazu nicht.
+  besonders: >-
+    Siedler legten den See im späten 19. Jahrhundert trocken. 1987 bekamen die Gunditjmara Land zurück, später stauten sie
+    den See wieder auf. Heute laufen die Fallen wieder voll.
+  debatte: >-
+    Das Alter stammt von Holzkohle aus einem verfüllten Kanal. Die Mauern, die man heute sieht, sind viel jünger, sie
+    entstanden in den letzten 800 Jahren. Ob die Anlage in der Zeit dazwischen ständig in Betrieb war, ist offen.
+  stationen:
+    - { jahr: -4600, art: erfindung, ort: "Muldoons am Lake Condah, Australien", region: ozeanien, lat: -38.06, lon: 141.84, text: "Ein Kanal im Basalt führt Wasser. Holzkohle aus seiner Füllung ist 6600 Jahre alt." }
+    - { jahr: 1250, art: weiterentwicklung, ort: "Muldoons am Lake Condah, Australien", region: ozeanien, lat: -38.06, lon: 141.84, text: "Mauern aus Basaltblöcken und später ein Damm bauen die Falle mehrmals um." }
+  links:
+    - { von: schnur, typ: technisch, text: "Eine Reuse ist Flechtwerk aus Fasern, die sich gegenseitig halten." }
+    - { von: angelhaken, typ: parallel, text: "Zwei Antworten auf dieselbe Frage: den Fisch einzeln holen oder das Wasser arbeiten lassen." }
+    - { von: viehhaltung, typ: parallel, text: "Auch hier hält man Tiere vor, statt sie zu suchen, allerdings ohne sie zu zähmen." }
+    - { von: bewaesserung, typ: parallel, text: "Gräben und Wehre lenken Wasser, am Ende wächst kein Korn, sondern Fisch." }
+  quellen: [mcniven-2012, mcniven-2015, unesco-budj-bim, anmm-budj-bim]

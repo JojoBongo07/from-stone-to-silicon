@@ -831,3 +831,41 @@
     - { von: rad, typ: historisch, text: "Schwere Wagen verlangen nach mehr Zugkraft." }
     - { von: steigbuegel, typ: parallel, text: "Etwa zur selben Zeit bekam auch der Reiter besseren Halt." }
   quellen: [brownrigg-2022, raepsaet-2009, weller-1999, langdon-1986, temple-1986, white-1962]
+
+- id: platin
+  epoche: antike
+  kategorie: material
+  art: erfindung
+  gewicht: 1
+  jahr: -300
+  bis: 400
+  genauigkeit: spanne
+  name: Platin
+  auch: [La Tolita, Tumaco, Sintern, Pulvermetallurgie, Ecuador, Esmeraldas, Goldschmiede, Wollaston]
+  kurz: Kein Ofen der Zeit konnte es schmelzen. Goldschmiede an der Küste Ecuadors banden seine Körner mit Gold und hämmerten daraus Schmuck.
+  materialien: [Platinkörner, Goldstaub, Holzkohle]
+  problem: >-
+    Im Flusssand von Esmeraldas liegen zwischen den Goldflittern graue Körner, hell wie Silber, aber ohne je anzulaufen.
+    Platin schmilzt erst bei 1768 Grad. So heiß wurde kein Holzkohlenfeuer.
+  funktion: >-
+    Goldstaub wird mit den Körnern gemischt und erhitzt. Das Gold legt sich um das Platin und hält es zusammen wie ein Kleber.
+    Beim Hämmern und Glühen im Wechsel wandern Atome über die Grenzen, bis ein einheitliches, helles Metall entsteht. Heute
+    heißt es Sintern, wenn Pulver zusammenwächst, ohne ganz zu schmelzen.
+  herstellung: >-
+    Körner auslesen, mit Gold auf Holzkohle glühen, hämmern, wieder glühen, viele Male. Für zweifarbige Stücke legte man eine
+    dünne Platinhaut auf Goldblech und hämmerte beides heiß zusammen.
+  wirkung: >-
+    Masken, Nasenringe und winzige Figuren schimmern in Gelb und Grau. Farbe hatte dabei Bedeutung, welche, wissen wir nicht.
+    Mit der Kultur ging das Verfahren verloren. In Europa wurde Platin erst um 1800 schmiedbar, ebenfalls aus Pulver.
+  besonders: >-
+    Platina heißt auf Spanisch kleines Silber. So nannten Goldwäscher die Körner, die ihnen nur im Weg waren.
+  debatte: >-
+    Ob das Gold beim Glühen flüssig wurde, ist umstritten. Untersuchte Stücke waren nie heißer als 1100 Grad. Auch die Dauer
+    der Kultur schwankt je nach Autor, von 590 v. Chr. bis 500 n. Chr.
+  stationen:
+    - { jahr: -300, art: erfindung, ort: "La Tolita, Ecuador", region: suedamerika, lat: 1.23, lon: -79.02, text: "Werkstätten auf einer Flussinsel verarbeiten Platin und Gold zu Schmuck." }
+    - { jahr: 1805, art: erfindung, ort: "London, England", region: europa, lat: 51.52, lon: -0.14, text: "William Hyde Wollaston verkauft schmiedbares Platin aus gepresstem Pulver. Das Erz kommt aus dem heutigen Kolumbien." }
+  links:
+    - { von: gold, typ: technisch, text: "Goldstaub bindet die Körner, Goldblech trägt die Platinhaut." }
+    - { von: eisen, typ: parallel, text: "Auch Eisen aus dem Rennofen wurde nie flüssig. Der Hammer schweißte es zusammen." }
+  quellen: [scott-2011, scott-1980, bergsoe-1936, estevez-1998, mcdonald-1982]

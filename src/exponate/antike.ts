@@ -26,6 +26,7 @@ import {
   type P2,
   type V3,
 } from '../three/kit.ts';
+import { streu } from '../three/landschaft.ts';
 import { flamme } from '../three/natur.ts';
 import { Pfeil } from '../three/pfeil.ts';
 import { neuerStoff, stoff } from '../three/stoff.ts';
@@ -3087,6 +3088,222 @@ const exponate: Record<string, Exponatbau> = {
       regler: { name: 'Geschirr', wert: 1, stelle },
       hinweis:
         'Die Pfeile zeigen, wo das Geschirr drückt. Ein Joch lag über zwei Pferden, das zweite ist hier weggelassen.',
+    };
+  },
+  platin: () => {
+    const g = new THREE.Group(),
+      b = new Bau(),
+      z = zufall(12),
+      weich = (a: number, c: number, x: number): number => {
+        const t = klemme((x - a) / (c - a));
+        return t * t * (3 - 2 * t);
+      },
+      kohle = stoff('stein', { farbe: '#262321', farbe2: '#141211', farbe3: '#393532', relief: 1.2 }),
+      MX = -0.62;
+    // Herdstein mit Holzkohle ringsum
+    b.nimm(
+      unruhe(
+        dreh(
+          [
+            [0, 0],
+            [1.18, 0],
+            [1.26, 0.1],
+            [1.2, 0.26],
+            [1.04, 0.3],
+            [0, 0.3],
+          ],
+          64,
+        ),
+        0.035,
+        2.6,
+        3,
+      ),
+      stoff('stein', { farbe: '#77716a', farbe2: '#5c5751', farbe3: '#857f77', relief: 0.8 }),
+      [MX, 0, 0],
+    );
+    const brocken: V3[] = [];
+    for (let i = 0; i < 64; i++) {
+      const w = (i / 64) * Math.PI * 2 + zwischen(z, -0.05, 0.05),
+        r = zwischen(z, 0.92, 1.12);
+      brocken.push([MX + Math.cos(w) * r, 0.33 + zwischen(z, 0, 0.1), Math.sin(w) * r]);
+    }
+    const stueck = unruhe(kasten(0.17, 0.1, 0.12, 0.02), 0.02, 9, 2);
+    g.add(streu(stueck, kohle, brocken, { seed: 5, neigung: 1.2, mass: [0.7, 1.25], schatten: true }));
+    const glueht = streu(
+      stueck.clone(),
+      stoff('glut', { p: [0.85, 2.4, 0, 0], skala: 3 }),
+      brocken.filter((_, i) => i % 3 === 0),
+      { seed: 5, neigung: 1.2, mass: [0.85, 1.3] },
+    );
+    g.add(glueht);
+    const feuer = new THREE.Group();
+    for (let i = 0; i < 5; i++) {
+      const w = i * 1.257 + 0.4,
+        f = flamme(0.34, 0.12, 4, i + 2);
+      f.position.set(MX + Math.cos(w) * 0.98, 0.36, Math.sin(w) * 0.98);
+      feuer.add(f);
+    }
+    g.add(feuer);
+    // Fertiger Nasenschmuck, halb Gold, halb Platin
+    const gold = stoff('metall', {
+        farbe: '#d9a441',
+        farbe2: '#b07d2a',
+        p: [0.1, 0, 0, 0],
+        rau: 0.26,
+        metall: 0.95,
+      }),
+      hell = stoff('metall', {
+        farbe: '#b9b7b0',
+        farbe2: '#8f8d86',
+        p: [0.1, 0, 0, 0],
+        rau: 0.3,
+        metall: 0.95,
+      });
+    const RX = 1.45,
+      RY = 0.86;
+    for (const s of [-1, 1]) {
+      const p: V3[] = [];
+      for (let i = 0; i <= 20; i++) {
+        // Von der Mitte unten bis kurz vor die Öffnung oben
+        const w = -Math.PI / 2 + s * (i / 20) * 2.86;
+        p.push([RX + Math.cos(w) * 0.4, RY + Math.sin(w) * 0.4, 0]);
+      }
+      b.nimm(
+        rohr(p, (t) => 0.105 * (1 - t) ** 0.75 + 0.022, { seg: 26, stuecke: 70 }),
+        s < 0 ? gold : hell,
+      );
+    }
+    b.nimm(
+      kasten(0.62, 0.3, 0.46, 0.03),
+      stoff('stein', { farbe: '#3a4045', farbe2: '#2f3438', farbe3: '#454c51' }),
+      [RX, 0.15, 0],
+    );
+    b.nimm(
+      quader(0.3, 0.06, 0.07),
+      stoff('stein', { farbe: '#3a4045', farbe2: '#2f3438', farbe3: '#454c51' }),
+      [RX, 0.325, 0.1],
+    );
+    b.nimm(
+      quader(0.3, 0.06, 0.07),
+      stoff('stein', { farbe: '#3a4045', farbe2: '#2f3438', farbe3: '#454c51' }),
+      [RX, 0.325, -0.1],
+    );
+    g.add(b.fertig());
+    // Werkstück: Körner in einem Klumpen, der zum Blech wird
+    const GOLD = new THREE.Color('#e0a93e'),
+      PLATIN = new THREE.Color('#a9a8a3'),
+      ENDE = new THREE.Color('#d6d0c0'),
+      matG = new THREE.MeshStandardMaterial({ color: GOLD, metalness: 0.78, roughness: 0.34 }),
+      matP = new THREE.MeshStandardMaterial({ color: PLATIN, metalness: 0.78, roughness: 0.4 }),
+      klumpen = new THREE.Mesh(unruhe(kugel(1, [1, 1, 1], 44), 0.05, 3.2, 7), matG);
+    klumpen.castShadow = klumpen.receiveShadow = true;
+    const KORN = 150,
+      STAUB = 130,
+      koerner = new THREE.InstancedMesh(
+        unruhe(kugel(0.062, [1.15, 0.8, 0.95], 10), 0.012, 20, 3),
+        matP,
+        KORN,
+      ),
+      staub = new THREE.InstancedMesh(kugel(0.024, [1.3, 0.5, 1], 7), matG, STAUB);
+    for (const m of [koerner, staub]) {
+      m.castShadow = true;
+      m.frustumCulled = false;
+    }
+    g.add(klumpen, koerner, staub);
+    // Orte in einer flachen Halbkugel, gleichmäßig verteilt
+    const ort = Array.from({ length: KORN + STAUB }, (_, i) => {
+      const n = i < KORN ? i / KORN : (i - KORN) / STAUB,
+        r = Math.sqrt(n) * 0.97,
+        w = i * 2.39996;
+      return {
+        x: Math.cos(w) * r,
+        y: Math.sqrt(Math.max(0, 1 - r * r)) * (i < KORN ? zwischen(z, 0.55, 1) : zwischen(z, 0.7, 1.08)),
+        z: Math.sin(w) * r,
+        d: [z() * 6, z() * 6, z() * 6] as V3,
+        m: zwischen(z, 0.7, 1.25),
+      };
+    });
+    const hammer = new THREE.Mesh(
+      unruhe(kugel(0.3, [1.25, 0.85, 1], 30), 0.03, 3, 9),
+      stoff('stein', { farbe: '#63686a', farbe2: '#4b5052', farbe3: '#74797b' }),
+    );
+    hammer.castShadow = true;
+    g.add(hammer);
+    const o = new THREE.Object3D(),
+      text = bildtext(g);
+    const stelle = (s: number): void => {
+      const schmilzt = weich(0.16, 0.4, s),
+        flach = weich(0.5, 0.95, s),
+        eins = weich(0.6, 0.96, s),
+        heiss =
+          weich(0.12, 0.26, s) * (1 - weich(0.5, 0.6, s)) +
+          0.45 * Math.max(0, Math.sin((s - 0.55) * 42)) * weich(0.6, 0.66, s) * (1 - weich(0.88, 0.93, s)),
+        roh = 1 - weich(0.42, 0.58, s),
+        R = 0.56 + 0.2 * flach,
+        H = 0.31 * (1 - flach) + 0.024;
+      klumpen.visible = schmilzt > 0.01;
+      klumpen.scale.set(
+        R * (0.72 + 0.27 * schmilzt),
+        H * (0.35 + 0.6 * schmilzt),
+        R * (0.72 + 0.27 * schmilzt),
+      );
+      klumpen.position.set(MX, 0.305, 0);
+      matG.color.copy(GOLD).lerp(ENDE, eins);
+      matP.color.copy(PLATIN).lerp(ENDE, eins);
+      matG.emissive.set('#ff5a14').multiplyScalar(heiss * 0.55);
+      matP.emissive.set('#e03c08').multiplyScalar(heiss * 0.2);
+      ort.forEach((p, i) => {
+        const korn = i < KORN,
+          m = korn ? koerner : staub;
+        o.position.set(
+          MX + p.x * R * (1 - 0.06 * flach),
+          0.31 + p.y * H * (korn ? 1 : 1.06),
+          p.z * R * (1 - 0.06 * flach),
+        );
+        o.rotation.set(p.d[0] * roh, p.d[1], p.d[2] * roh);
+        // Körner sinken ins Gold und werden mit dem Blech breit geschlagen
+        const q = korn ? p.m * (1.2 - 0.3 * schmilzt) : p.m * 1.2 * (1 - schmilzt);
+        o.scale.set(
+          q * (1 + 0.5 * flach),
+          q * (1 - 0.9 * flach) * (1 - 0.35 * schmilzt),
+          q * (1 + 0.5 * flach),
+        );
+        o.updateMatrix();
+        m.setMatrixAt(korn ? i : i - KORN, o.matrix);
+      });
+      koerner.instanceMatrix.needsUpdate = staub.instanceMatrix.needsUpdate = true;
+      koerner.visible = eins < 0.99;
+      staub.visible = schmilzt < 0.99;
+      feuer.visible = glueht.visible = heiss > 0.08;
+      hammer.visible = s > 0.52 && s < 0.97;
+      hammer.position.set(MX + 0.12, 0.305 + H + 0.62, 0.05);
+      text(
+        s < 0.14
+          ? 'Platinkörner aus dem Fluss, gemischt mit Goldstaub'
+          : s < 0.5
+            ? 'Das Gold schmilzt und umschließt die Körner'
+            : s < 0.95
+              ? 'Hämmern und Glühen im Wechsel, viele Male'
+              : 'Ein helles Blech, in dem kein Korn mehr zu sehen ist',
+      );
+    };
+    stelle(0.44);
+    return {
+      gruppe: g,
+      blick: [0.25, 0.85, 1],
+      regler: { name: 'Vom Korn zum Blech', wert: 0.44, stelle },
+      takt: (_dt, t, s) => {
+        if (s > 0.52 && s < 0.97) {
+          const h = 0.31 * (1 - weich(0.5, 0.95, s)) + 0.024,
+            w = (t * 1.5) % 1;
+          hammer.position.y = 0.305 + h + 0.24 + 0.5 * Math.abs(Math.sin(Math.PI * w)) ** 0.8;
+          hammer.position.x = MX + 0.3 * Math.cos(Math.floor(t * 1.5) * 2.4) * weich(0.5, 0.95, s);
+          hammer.position.z = 0.3 * Math.sin(Math.floor(t * 1.5) * 2.4) * weich(0.5, 0.95, s);
+        }
+        return true;
+      },
+      laeuft: true,
+      hinweis: 'Stark vergrößert und auf wenige Schritte verkürzt. Rechts ein Nasenring aus Gold und Platin.',
     };
   },
 };

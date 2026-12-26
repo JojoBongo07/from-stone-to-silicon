@@ -241,3 +241,50 @@
     - { von: keramik, typ: historisch, text: "Unzählige Scherben stecken im Boden und helfen beim Datieren." }
     - { von: kuk, typ: parallel, text: "Auch in Neuguinea veränderten Menschen tropische Böden, um sie dauerhaft zu nutzen." }
   quellen: [glaser-2012, glaser-2004]
+
+- id: navigation
+  epoche: eisen
+  kategorie: wissen
+  art: erfindung
+  gewicht: 2
+  jahr: -890
+  genauigkeit: circa
+  name: Navigation ohne Instrumente
+  auch: [Polynesien, Mikronesien, Sternenkompass, Dünung, Stabkarte, Marshallinseln, Mau Piailug, Tupaia, Hōkūleʻa, Seefahrt]
+  kurz: Sterne, Dünung und Vögel als Karte im Kopf. So fanden Seeleute Inseln, die hinter Tausenden Kilometern Wasser liegen.
+  personen:
+    - { name: Tupaia, leben: "um 1725–1770", rolle: "Navigator aus Raiatea, zeichnete 1769 eine Karte mit 74 Inseln" }
+    - { name: Mau Piailug, leben: "1932–2010", rolle: "Navigator aus Satawal, gab sein Wissen nach Hawaii weiter" }
+  materialien: [Palmrippen, Pandanuswurzeln, Muscheln]
+  problem: >-
+    Die Palmen eines Atolls sieht man vom Kanu aus erst auf etwa zwanzig Kilometer. Wer eine Insel verfehlt, fährt ins Leere.
+    Zwischen Hawaii und Tahiti liegen über 4000 Kilometer Wasser.
+  funktion: >-
+    Jeder Stern geht das ganze Jahr an derselben Stelle des Horizonts auf. Eine gelernte Folge solcher Sterne hält den Kurs
+    durch die Nacht. Am Tag zeigt die Dünung die Richtung, man spürt sie am Schaukeln des Rumpfs. Land verrät sich früh:
+    Inseln werfen Wellen zurück, und Seevögel fliegen abends heim.
+  herstellung: >-
+    Gelernt wird von Kind an, mit Gesängen, mit Steinen am Strand und in vielen Nächten auf See. Auf den Marshallinseln binden
+    Lehrer Gitter aus Palmrippen und Wurzeln, Muscheln stehen für Inseln. Sie zeigen, wie Land die Dünung beugt. An Bord
+    kommen diese Stabkarten nicht mit, dort muss das Muster im Kopf sitzen.
+  wirkung: >-
+    Um 890 v. Chr. erreichten Siedler Tonga. Rund zwei Jahrtausende später waren auch Hawaii, Rapa Nui und Neuseeland bewohnt.
+    Weil man zurückfand, blieben viele Inseln in Verbindung. Kolonialzeit und Mission drängten die Kunst fast überall zurück,
+    auf einigen Inseln Mikronesiens überdauerte sie.
+  besonders: >-
+    1976 führte Mau Piailug das Doppelkanu Hōkūleʻa ohne Instrumente von Hawaii nach Tahiti. Als es nach 34 Tagen einlief,
+    standen über 17 000 Menschen am Ufer. In Hawaii selbst hatte die Kunst niemand mehr beherrscht.
+  debatte: >-
+    Wann die Kunst entstand, weiß niemand. Sie ist mindestens so alt wie die Fahrt nach Tonga. Thor Heyerdahl ließ sich 1947
+    auf einem Floß von Peru nach Polynesien treiben und schloss, die Inseln seien von Südamerika aus besiedelt worden.
+    Sprachen, Funde und Gene weisen nach Westen. Offen bleibt anderes: Navigatoren der Marshallinseln folgen zwischen zwei
+    Inseln einer Linie in den Wellen, die sich bisher nicht messen ließ.
+  stationen:
+    - { jahr: -890, art: erfindung, ort: "Nukuleka, Tonga", region: ozeanien, lat: -21.15, lon: -175.11, text: "Die ersten Menschen Polynesiens landen. Werkzeuge aus Koralle datieren ihre Ankunft auf wenige Jahre genau." }
+    - { jahr: 1250, art: verbreitung, ort: "Aotearoa, Neuseeland", region: ozeanien, lat: -37.5, lon: 176.0, text: "Das letzte große Land außerhalb der Polargebiete wird besiedelt." }
+    - { jahr: 1769, art: weiterentwicklung, ort: "Tahiti und Raiatea", region: ozeanien, lat: -16.83, lon: -151.44, text: "Tupaia zeichnet an Bord der Endeavour, was Navigatoren sonst im Kopf tragen." }
+    - { jahr: 1976, art: verbreitung, ort: "Papeete, Tahiti", region: ozeanien, lat: -17.53, lon: -149.57, text: "Die Hōkūleʻa kommt aus Hawaii an. Seither wird die Kunst auf vielen Inseln wieder gelehrt." }
+  links:
+    - { von: auslegerkanu, typ: technisch, text: "Erst ein Boot, das wochenlang auf See bleibt, macht ferne Ziele möglich." }
+    - { von: kalender, typ: parallel, text: "Auch der Kalender liest den Himmel, dort als Uhr, hier als Wegweiser." }
+  quellen: [burley-2012, genz-2009, wilmshurst-2010, finney-1977, eckstein-2018, hokulea-1976]

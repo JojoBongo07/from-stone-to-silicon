@@ -23,7 +23,7 @@ import {
   type P2,
   type V3,
 } from '../three/kit.ts';
-import { gras, rauch } from '../three/landschaft.ts';
+import { gras, rauch, streu } from '../three/landschaft.ts';
 import { feldstein, flamme } from '../three/natur.ts';
 import { stoff } from '../three/stoff.ts';
 import { tier } from '../three/tiere.ts';
@@ -2040,6 +2040,256 @@ const exponate: Record<string, Exponatbau> = {
       regler: { name: 'Eindampfen', wert: 0.95, stelle },
       hinweis:
         'Gerechnet mit reinem Kochsalz. Echtes Meerwasser enthält auch Gips, der früher ausfällt, und bittere Magnesiumsalze, die bis zuletzt gelöst bleiben.',
+    };
+  },
+  aalteich: () => {
+    const g = new THREE.Group(),
+      z = zufall(11),
+      erde = stoff('erde', { farbe: '#6f6a4c', farbe2: '#4a4a34' }),
+      basalt = stoff('stein', { farbe: '#55565a', farbe2: '#3b3c40', farbe3: '#7d7f7c', relief: 1.2 }),
+      st = (a: number, c: number, x: number): number => {
+        const t = klemme((x - a) / (c - a));
+        return t * t * (3 - 2 * t);
+      };
+    const B = 5,
+      T = 3.1,
+      GRUND = 0.74;
+    /** Abstand zu einer Rinne zwischen zwei Punkten */
+    const rinne = (x: number, y: number, [ax, ay]: P2, [bx, by]: P2, w: number): number => {
+      const t = klemme(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2));
+      return 1 - st(w * 0.55, w, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)));
+    };
+    const becken = (x: number, y: number, mx: number, my: number, rx: number, ry: number): number =>
+      1 - st(0.72, 1, Math.hypot((x - mx) / rx, (y - my) / ry));
+    // Links der See, dann zwei Becken, verbunden durch schmale Kanäle
+    const h = (x: number, y: number): number =>
+      GRUND -
+      Math.max(
+        0.56 * (1 - st(-1.95, -1.45, x + 0.12 * Math.sin(y * 3))),
+        0.33 * rinne(x, y, [-1.7, 0.42], [-0.7, 0.3], 0.19),
+        0.5 * becken(x, y, -0.15, 0.12, 0.78, 0.86),
+        0.31 * rinne(x, y, [0.35, -0.12], [1.2, -0.3], 0.25),
+        0.5 * becken(x, y, 1.66, -0.28, 0.62, 0.8),
+      );
+    const b = new Bau();
+    b.nimm(
+      unruhe(
+        tuch(
+          B,
+          T,
+          (u, v) => {
+            const x = (u - 0.5) * B,
+              y = (v - 0.5) * T;
+            return [x, h(x, y), -y];
+          },
+          170,
+          110,
+        ),
+        0.018,
+        6,
+      ),
+      erde,
+    );
+    for (const s of [-1, 1]) {
+      b.nimm(
+        tuch(
+          B,
+          0.7,
+          (u, v) => {
+            const x = (u - 0.5) * B * s;
+            return [x, h(x, (-T / 2) * s) * v, (T / 2) * s];
+          },
+          110,
+          2,
+        ),
+        erde,
+      );
+      b.nimm(
+        tuch(
+          T,
+          0.7,
+          (u, v) => {
+            const y = (u - 0.5) * T * s;
+            return [(B / 2) * s, h((B / 2) * s, y) * v, -y];
+          },
+          80,
+          2,
+        ),
+        erde,
+      );
+    }
+    // Mauern aus losen Blöcken: beide Seiten der Kanäle, dazu Bögen um die Becken
+    const orte: V3[] = [];
+    const reihe = (a: P2, c: P2, lagen: number): void => {
+      const l = Math.hypot(c[0] - a[0], c[1] - a[1]),
+        n = Math.max(2, Math.round(l / 0.12));
+      for (let k = 0; k < lagen; k++)
+        for (let i = 0; i < n - k; i++) {
+          const t = (i + 0.5 + k * 0.5) / n,
+            x = a[0] + (c[0] - a[0]) * t + zwischen(z, -0.02, 0.02),
+            y = a[1] + (c[1] - a[1]) * t + zwischen(z, -0.02, 0.02);
+          orte.push([x, Math.max(h(x, y), GRUND - 0.14) + 0.045 + k * 0.085, -y]);
+        }
+    };
+    // Vorn niedriger, damit man in den Kanal sieht
+    for (const s of [-1, 1]) {
+      reihe([-1.5, 0.4 + s * 0.24], [-0.86, 0.32 + s * 0.24], s > 0 ? 2 : 1);
+      reihe([0.5, -0.155 + s * 0.27], [1.05, -0.28 + s * 0.27], s > 0 ? 3 : 1);
+    }
+    const kranz = (mx: number, my: number, rx: number, ry: number, von: number, bis: number, n: number) => {
+      for (let i = 0; i < n; i++) {
+        const w = von + ((bis - von) * i) / (n - 1),
+          w2 = von + ((bis - von) * (i + 1)) / (n - 1);
+        if (i < n - 1)
+          reihe(
+            [mx + Math.cos(w) * rx, my + Math.sin(w) * ry],
+            [mx + Math.cos(w2) * rx, my + Math.sin(w2) * ry],
+            1 + (i % 2),
+          );
+      }
+    };
+    kranz(-0.15, 0.12, 0.84, 0.92, -2.5, -0.5, 7);
+    kranz(1.66, -0.28, 0.68, 0.87, -2.4, 0.5, 8);
+    const block = unruhe(kasten(0.15, 0.1, 0.13, 0.02), 0.014, 9, 2);
+    g.add(streu(block, basalt, orte, { seed: 3, neigung: 0.16, mass: [0.75, 1.2], schatten: true }));
+    // Verstreute Lavabrocken
+    const lose: V3[] = [];
+    while (lose.length < 60) {
+      const x = zwischen(z, -1.4, 2.4),
+        y = zwischen(z, -1.45, 1.45),
+        q = h(x, y);
+      if (q > GRUND - 0.04) lose.push([x, q + 0.02, -y]);
+    }
+    g.add(streu(block, basalt, lose, { seed: 8, neigung: 0.5, mass: [0.35, 1.5], schatten: true }));
+    // Geflochtene Reuse im Durchlass: weite Öffnung zum oberen Becken, enger Hals zum unteren
+    const korb = stoff('stroh', { farbe: '#8d7746', farbe2: '#5f4c28' }),
+      qa = new THREE.Vector3(0.5, 0.64, 0.155),
+      qb = new THREE.Vector3(1.24, 0.58, 0.32),
+      richt = new THREE.Group(),
+      k = new Bau();
+    const l = qa.distanceTo(qb),
+      rk = (t: number): number => 0.17 * (1 - t) ** 0.7 + 0.055;
+    for (let i = 0; i < 16; i++) {
+      const w = (i / 16) * Math.PI * 2;
+      k.nimm(
+        rohr(
+          [0, 0.25, 0.5, 0.75, 1].map((t): V3 => [t * l, Math.cos(w) * rk(t), Math.sin(w) * rk(t)]),
+          0.0055,
+          { seg: 5 },
+        ),
+        korb,
+      );
+    }
+    for (let i = 0; i <= 8; i++)
+      k.nimm(ring(rk(i / 8), i ? 0.006 : 0.016, 30, 7), korb, [(i / 8) * l, 0, 0], [0, 90, 0]);
+    richt.add(k.fertig());
+    richt.position.copy(qa);
+    richt.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), qb.clone().sub(qa).normalize());
+    g.add(b.fertig(), richt);
+    // Riedgras am Ufer
+    const ried: V3[] = [];
+    while (ried.length < 260) {
+      const x = zwischen(z, -1.7, 2.4),
+        y = zwischen(z, -1.45, 1.45),
+        q = h(x, y);
+      if (q < GRUND - 0.03 && q > GRUND - 0.2 && rinne(x, y, [0.35, -0.12], [1.15, -0.3], 0.3) < 0.1)
+        ried.push([x, q, -y]);
+    }
+    g.add(gras(ried, 0.34, '#4f6032', '#a9a35a', { halme: 6, breite: 0.012, seed: 6, neigung: 0.35 }));
+    // Drei Wasserflächen: Fällt der See, hält jedes Becken, was über der Sohle seines Kanals steht
+    const nass = stoff('wasser', { farbe: '#4d7f7c', farbe2: '#2a565a', deckkraft: 0.52 }),
+      wasser = [
+        { von: -B / 2 + 0.006, bis: -1.12, sohle: 0 },
+        { von: -1.12, bis: 0.86, sohle: GRUND - 0.33 },
+        { von: 0.86, bis: B / 2 - 0.3, sohle: GRUND - 0.31 },
+      ].map((w) => {
+        const m = new THREE.Mesh(quader(w.bis - w.von, 1, T - 0.012, 'y'), nass);
+        m.position.x = (w.von + w.bis) / 2;
+        m.renderOrder = 2;
+        m.castShadow = false;
+        g.add(m);
+        return { ...w, m, stand: 0 };
+      });
+    // Aale: vom See ins obere Becken, die größten bis in die Reuse
+    const haut = stoff('glatt', { farbe: '#3d3a26', rau: 0.35 }),
+      aale = Array.from({ length: 7 }, (_, i) => {
+        const lang = 0.46 + (i % 3) * 0.1,
+          m = new THREE.Mesh(
+            rohr(
+              [-0.5, -0.25, 0, 0.25, 0.5].map((t, j): V3 => [
+                t * lang,
+                0,
+                Math.sin(j * 1.9 + i) * lang * 0.09 * (1 - t),
+              ]),
+              (t) => 0.034 * Math.sin(Math.PI * Math.min(0.97, 0.12 + t * 0.8)) ** 0.6,
+              { seg: 9 },
+            ),
+            haut,
+          );
+        g.add(m);
+        return m;
+      });
+    const wege = aale.map((_, i) => {
+      const s = (i % 4) - 1.5,
+        ziel: V3[] =
+          i < 2
+            ? [
+                [0.1, 0, 0.0 + i * 0.05],
+                [0.5, 0, 0.16],
+                [1.0 - i * 0.24, 0, 0.27 - i * 0.05],
+              ]
+            : [[-0.2 + s * 0.16, 0, -0.12 - s * 0.24]];
+      return new THREE.CatmullRomCurve3(
+        ([[-2.2, 0, -0.5 - s * 0.3], [-1.6, 0, -0.42], [-0.8, 0, -0.31], ...ziel] as V3[]).map(
+          (p) => new THREE.Vector3(...p),
+        ),
+      );
+    });
+    const text = bildtext(g),
+      p = new THREE.Vector3(),
+      r = new THREE.Vector3(),
+      x = new THREE.Vector3(1, 0, 0);
+    const lege_ = (t: number, s: number): void =>
+      aale.forEach((a, i) => {
+        const u = klemme((s - 0.2 - i * 0.035) / 0.34);
+        wege[i]!.getPointAt(Math.min(0.999, u), p);
+        wege[i]!.getTangentAt(Math.min(0.999, u), r);
+        // Im Ziel stehen sie fast still und halten sich gegen die Strömung
+        const stand = wasser.find((w) => p.x < w.bis)!.stand - 0.02,
+          // Wer in der Reuse steckt, bleibt auf ihrer Höhe
+          y = Math.max(stand, 0.63 * klemme((p.x - 0.3) / 0.2));
+        a.position.set(p.x, Math.max(y, h(p.x, -p.z) + 0.035), p.z + Math.sin(t * 1.4 + i) * 0.012);
+        a.quaternion.setFromUnitVectors(x, r.setY(0).normalize());
+        a.rotateY(Math.sin(t * 2.2 + i * 1.7) * 0.1);
+      });
+    const stelle = (s: number): void => {
+      const flut = Math.sin(Math.PI * klemme((s - 0.08) / 0.84)) ** 0.8;
+      for (const w of wasser) {
+        w.stand = Math.max(0.27 + 0.38 * flut, w.sohle);
+        w.m.scale.y = w.stand;
+        w.m.position.y = w.stand / 2;
+      }
+      text(
+        s < 0.16
+          ? 'Trockenzeit: See und Becken sind getrennt'
+          : s < 0.62
+            ? 'Das Wasser steigt, die Aale schwimmen mit'
+            : s < 0.86
+              ? 'Große Aale bleiben in der Reuse'
+              : 'Das Wasser fällt, die Aale bleiben im Becken',
+      );
+      lege_(0, s);
+    };
+    stelle(0.55);
+    return {
+      gruppe: g,
+      blick: [0.2, 1.05, 1],
+      naehe: 0.92,
+      regler: { name: 'Im Lauf des Jahres', wert: 0.55, stelle },
+      takt: (_dt, t, s) => (lege_(t, s), true),
+      laeuft: true,
+      hinweis:
+        'Verkleinert und verdichtet: Am Muldoons-Fallenkomplex sind die Kanäle zusammen über 350 Meter lang.',
     };
   },
 };

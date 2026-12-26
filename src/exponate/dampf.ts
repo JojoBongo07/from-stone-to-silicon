@@ -1,5 +1,6 @@
 import { geoEquirectangular, geoGraticule, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import * as THREE from 'three';
+import { klang } from '../core/klang.ts';
 import { klemme } from '../core/zahlen.ts';
 import { zahl } from '../core/time.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
@@ -5665,6 +5666,183 @@ const exponate: Record<string, Exponatbau> = {
       regler: { name: 'Woher der Meter kommt', wert: 0, stelle },
       hinweis:
         'Gezeichnet sind 26 Wellen. In Wirklichkeit passen über anderthalb Millionen auf den Stab. Der Lichtblitz ist rund eine Milliarde Mal verlangsamt.',
+    };
+  },
+  trommelsprache: () => {
+    const g = new THREE.Group(),
+      b = new Bau(),
+      stamm = stoff('holz', { farbe: '#74452c', farbe2: '#5a3320', relief: 0.45 }),
+      Y = 0.86,
+      RA = 0.56,
+      SP = 0.07,
+      // Der Hohlraum sitzt nicht in der Mitte: Die hintere Lippe bleibt dicker, ist steifer und klingt höher
+      IX = -0.075,
+      IY = -0.03,
+      RI = 0.4;
+    const ringform: P2[] = [];
+    const aussen = Math.asin(SP / RA);
+    for (let i = 0; i <= 64; i++) {
+      const w = Math.PI / 2 - aussen - ((Math.PI * 2 - 2 * aussen) * i) / 64;
+      ringform.push([Math.cos(w) * RA, Math.sin(w) * RA]);
+    }
+    const w0 = Math.PI / 2 + Math.asin((SP + IX) / RI),
+      w1 = Math.PI / 2 - Math.asin((SP - IX) / RI);
+    for (let i = 0; i <= 56; i++) {
+      const w = w0 + ((Math.PI * 2 - (w0 - w1)) * i) / 56;
+      ringform.push([IX + Math.cos(w) * RI, IY + Math.sin(w) * RI]);
+    }
+    const bauch = (v: THREE.Vector3): void => {
+      const k = 1 - 0.1 * (v.x / 1.45) ** 2;
+      v.y *= k;
+      v.z *= k;
+    };
+    // Rechts abgesägt, damit man die Wandstärken sieht; links bleibt der Stamm massiv
+    const trommel = new THREE.Group(),
+      d = new Bau();
+    d.nimm(verforme(extr(ringform, 2.8, { achse: 'z' }).rotateY(Math.PI / 2), bauch), stamm);
+    d.nimm(
+      verforme(
+        zyl(RI + 0.06, RI + 0.06, 0.42, 48)
+          .rotateZ(Math.PI / 2)
+          .translate(-1.186, 0, 0),
+        bauch,
+      ),
+      stamm,
+    );
+    d.nimm(
+      verforme(new THREE.BoxGeometry(0.42, 0.24, SP * 2.1, 4, 1, 1).translate(-1.186, RA - 0.126, 0), bauch),
+      stamm,
+    );
+    trommel.add(d.fertig());
+    trommel.position.y = Y;
+    // Zum Betrachter geneigt, damit man auf den Schlitz sieht
+    trommel.rotation.x = 0.42;
+    g.add(trommel);
+    for (const x of [-0.95, 0.95]) {
+      b.nimm(
+        rohr(
+          [
+            [x, 0.13, -0.72],
+            [x, 0.13, 0.72],
+          ],
+          0.13,
+          { seg: 18 },
+        ),
+        holz('#8c6a45', '#553c25'),
+      );
+      for (const s of [-1, 1])
+        b.nimm(
+          kasten(0.2, 0.26, 0.17, 0.03),
+          holz('#8c6a45', '#553c25'),
+          [x, 0.36, s * 0.44],
+          [s * 28, 0, 0],
+        );
+    }
+    // Notentafel: hintere Reihe hoch, vordere Reihe tief
+    const TON = 'HHLHLLLL',
+      TX = (i: number): number => -0.98 + i * 0.28;
+    b.nimm(
+      kasten(2.3, 0.07, 0.62, 0.02),
+      stoff('holz', { farbe: '#3f3227', farbe2: '#271e17' }),
+      [0, 0.035, 1.3],
+    );
+    for (const zz of [1.16, 1.44]) b.nimm(quader(2.1, 0.006, 0.012), matt('#8d7a5f'), [0, 0.073, zz]);
+    g.add(b.fertig());
+    const ruhig = matt('#cdbd9a', 0.6),
+      wach = new THREE.MeshStandardMaterial({
+        color: '#e07a1c',
+        emissive: '#c85a08',
+        emissiveIntensity: 0.7,
+      }),
+      noten = [...TON].map((n, i) => {
+        const m = new THREE.Mesh(zyl(0.082, 0.082, 0.05, 30), ruhig);
+        m.position.set(TX(i), 0.098, n === 'H' ? 1.16 : 1.44);
+        m.castShadow = m.receiveShadow = true;
+        g.add(m);
+        return m;
+      });
+    // Schlägel mit Köpfen aus Kautschuk; gedreht wird um die Hand
+    const schlaegel = [1, -1].map((s) => {
+      const q = new THREE.Group(),
+        k = new Bau(),
+        // Kopf liegt über der Lippe, die Hand weiter vorn und höher
+        dx = s > 0 ? 0.16 : -0.12,
+        dz = s > 0 ? 0.15 : -0.16,
+        hand = new THREE.Vector3(dx + 0.16 * s, RA + 0.6, dz + 0.86),
+        kopf = new THREE.Vector3(dx, RA * 0.955 + 0.09, dz).sub(hand);
+      k.nimm(
+        rohr(
+          [
+            [-kopf.x * 0.16, -kopf.y * 0.16, -kopf.z * 0.16],
+            [kopf.x * 0.5, kopf.y * 0.5, kopf.z * 0.5],
+            [kopf.x, kopf.y, kopf.z],
+          ],
+          0.02,
+        ),
+        holz('#b08a58', '#79592f'),
+      );
+      k.nimm(unruhe(kugel(0.095, [1, 0.92, 1], 24), 0.006, 14, 2), stoff('gummi', { farbe: '#4a3a2c' }), [
+        kopf.x,
+        kopf.y,
+        kopf.z,
+      ]);
+      q.add(k.fertig());
+      q.position.copy(hand);
+      trommel.add(q);
+      return q;
+    });
+    const text = bildtext(g),
+      TAKT = 0.3;
+    let zahl_ = 8,
+      zuletzt = -1;
+    const zeige = (t: number, laut: boolean): void => {
+      const runde = zahl_ * TAKT + 1.3,
+        u = ((t % runde) + runde) % runde,
+        jetzt = u < zahl_ * TAKT ? Math.floor(u / TAKT) : -1;
+      if (jetzt !== zuletzt) {
+        zuletzt = jetzt;
+        noten.forEach((m, i) => {
+          m.material = i === jetzt ? wach : ruhig;
+          m.position.y = i === jetzt ? 0.125 : 0.098;
+        });
+        if (jetzt >= 0 && laut) klang(TON[jetzt] === 'H' ? 'trommelHoch' : 'trommelTief');
+      }
+      schlaegel.forEach((q, i) => {
+        const art = i ? 'H' : 'L';
+        // Abstand zum letzten und zum nächsten eigenen Schlag
+        let hub = 1;
+        for (let k = 0; k < zahl_; k++)
+          if (TON[k] === art)
+            for (const v of [0, runde]) {
+              const d = u - k * TAKT - v;
+              hub = Math.min(hub, d >= 0 ? d / 0.13 : -d / 0.1);
+            }
+        q.rotation.x = 0.5 * Math.sin((Math.PI / 2) * klemme(hub));
+      });
+    };
+    const stelle = (s: number): void => {
+      zahl_ = s < 0.3 ? 2 : s < 0.7 ? 5 : 8;
+      noten.forEach((m, i) => (m.visible = i < zahl_));
+      zuletzt = -2;
+      zeige(0.62, false);
+      text(
+        zahl_ === 2
+          ? '„songe“, Mond: zweimal hoch. Genauso klingt „koko“, Huhn'
+          : zahl_ === 5
+            ? '„songe li tange“: Der Mond blickt'
+            : '„songe li tange la manga“: Der Mond blickt auf die Erde herab',
+      );
+    };
+    stelle(1);
+    return {
+      gruppe: g,
+      blick: [0.6, 0.85, 1],
+      naehe: 0.94,
+      regler: { name: 'Länge der Nachricht', wert: 1, stelle },
+      takt: (_dt, t) => (zeige(t, true), true),
+      laeuft: true,
+      hinweis:
+        'Eine Wendung aus der Kele-Sprache am Kongo. Auf der Tafel liegen hohe Töne hinten und tiefe vorn. Mit eingeschaltetem Ton hörst du sie.',
     };
   },
 };
