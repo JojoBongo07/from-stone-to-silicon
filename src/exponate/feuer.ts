@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { zufall, zwischen } from '../core/zufall.ts';
-import { Bau, dreh, kugel, rohr, unruhe, type P2 } from '../three/kit.ts';
+import { Bau, blatt, dreh, kugel, rohr, unruhe, type P2 } from '../three/kit.ts';
 import { stoff } from '../three/stoff.ts';
 import { STEINE, steinNetz, zweiseitig } from '../three/stein.ts';
 import { feldstein, feuerstelle } from '../three/natur.ts';
@@ -99,20 +99,26 @@ const exponate: Record<string, Exponatbau> = {
     const f = zweiseitig(31, { laenge: 0.95, breite: 0.5, dicke: 0.24, basis: 0.5, schlaege: 7, retusche: 14, rinde: true });
     g.add(auflegen(steinNetz(f, STEINE.honig, 50), -0.75, 0.25, [-80, 0, 40], 0.95));
     const b = new Bau();
-    const pyrit = stoff('metall', { farbe: '#c5a760', farbe2: '#5b4524', p: [0.26, 0, 0, 0], rau: 0.36, skala: 1.5 });
-    const z = zufall(12);
-    b.nimm(unruhe(kugel(0.4, [1, 0.85, 0.95]), 0.05, 6), stoff('rost', { farbe: '#6a5233', farbe2: '#7d472c' }), [0.62, 0.33, 0.1]);
-    for (let i = 0; i < 26; i++) {
-      const y = zwischen(z, -0.1, 1), w = i * 2.4, r = Math.sqrt(1 - y * y), s = zwischen(z, 0.1, 0.19);
-      b.nimm(new THREE.BoxGeometry(s, s, s), pyrit, [0.62 + Math.cos(w) * r * 0.37, 0.33 + y * 0.32, 0.1 + Math.sin(w) * r * 0.35], [i * 40, i * 70, i * 20]);
+    const z = zufall(12), rinde = stoff('stein', { farbe: '#6a4a30', farbe2: '#4c3524', relief: 0.6 }), RN = 0.5;
+    // Pyritknolle, aufgebrochen: innen golden und strahlig, mit der Rille vom Schlagen
+    const knolle = new THREE.Group(), schale = new THREE.Mesh(unruhe(dreh([[0, -0.4], [0.22, -0.37], [0.38, -0.26], [0.47, -0.1], [RN - 0.01, 0]], 60), 0.022, 7, 3), rinde), bruch = blatt(2 * RN, 2 * RN, 512, (c, w) => {
+      const m = w / 2, q = zufall(5);
+      c.fillStyle = '#a98642'; c.fillRect(0, 0, w, w);
+      for (let i = 0; i < 900; i++) { const a = q() * 6.283, r0 = m * (0.04 + 0.5 * q()), l = m * (0.12 + 0.5 * q()); c.strokeStyle = ['#e2c987', '#7d5f2a', '#c9a75c', '#5f4620', '#f0dfa8'][i % 5]!; c.globalAlpha = 0.55; c.lineWidth = 1 + 2.4 * q(); c.beginPath(); c.moveTo(m + r0 * Math.cos(a), m + r0 * Math.sin(a)); c.lineTo(m + Math.min(m, r0 + l) * Math.cos(a + 0.03), m + Math.min(m, r0 + l) * Math.sin(a + 0.03)); c.stroke(); }
+      c.globalAlpha = 1; c.strokeStyle = '#4c3524'; c.lineWidth = w * 0.035; c.beginPath(); c.arc(m, m, m * 0.985, 0, 7); c.stroke();
+      const v = c.createLinearGradient(m - w * 0.07, 0, m + w * 0.07, 0); v.addColorStop(0, 'rgba(60,42,18,0)'); v.addColorStop(0.45, 'rgba(48,33,14,.85)'); v.addColorStop(0.62, 'rgba(240,222,170,.5)'); v.addColorStop(1, 'rgba(60,42,18,0)');
+      c.fillStyle = v; c.beginPath(); c.ellipse(m, m, w * 0.075, w * 0.36, 0, 0, 7); c.fill();
+    }, { rau: 0.34, metall: 0.35 });
+    bruch.geometry.dispose(); bruch.geometry = new THREE.CircleGeometry(RN - 0.012, 60); bruch.rotation.x = -Math.PI / 2; bruch.position.y = 0.004;
+    for (const m of [schale, bruch]) { m.castShadow = m.receiveShadow = true; knolle.add(m); }
+    g.add(auflegen(knolle, 0.78, 0.0, [38, -14, -12]));
+    // Zundernest aus trockenen Fasern, in der Mitte glimmt es
+    const faser = stoff('stroh', { farbe: '#b08f58', farbe2: '#6a5230', skala: 2 });
+    for (let i = 0; i < 260; i++) {
+      const w = z() * 6.28, r = zwischen(z, 0.1, 0.5), h = 0.03 + 0.42 * r * r + z() * 0.1, d = zwischen(z, 0.4, 1.7), k = zwischen(z, -0.16, 0.16), aus = i % 7 ? 1 : 1.35;
+      b.nimm(rohr([[Math.cos(w) * r, h, Math.sin(w) * r], [Math.cos(w + d * 0.5) * (r + k) * 1.05, h + zwischen(z, -0.05, 0.08), Math.sin(w + d * 0.5) * (r + k) * 1.05], [Math.cos(w + d) * r * aus, Math.max(0.01, h + zwischen(z, -0.08, 0.05)), Math.sin(w + d) * r * aus]], zwischen(z, 0.004, 0.009), { seg: 4, stuecke: 8 }), faser, [0.02, 0, 1.05]);
     }
-    // Zundernest aus trockenen Fasern
-    const faser = stoff('stroh', { farbe: '#a88650', farbe2: '#5d4524', skala: 2 });
-    for (let i = 0; i < 70; i++) {
-      const w = z() * 6.28, r = zwischen(z, 0.12, 0.5), h = 0.05 + 0.16 * r + z() * 0.08, d = zwischen(z, 0.5, 1.5);
-      b.nimm(rohr([[Math.cos(w) * r, h, Math.sin(w) * r], [Math.cos(w + d * 0.5) * r * 1.06, h + zwischen(z, -0.04, 0.07), Math.sin(w + d * 0.5) * r * 1.06], [Math.cos(w + d) * r, h, Math.sin(w + d) * r]], 0.011, { seg: 5, stuecke: 10 }), faser, [0.05, 0, 1.05]);
-    }
-    b.nimm(unruhe(kugel(0.16, [1, 0.4, 1]), 0.03, 12), stoff('glut', { p: [0.5, 2.6, 0, 0], skala: 3 }), [0.05, 0.1, 1.05]);
+    b.nimm(unruhe(kugel(0.17, [1, 0.5, 1]), 0.03, 12), stoff('glut', { p: [0.5, 2.6, 0, 0], skala: 3 }), [0.02, 0.09, 1.05]);
     const o = b.fertig();
     g.add(o);
     return { gruppe: g, blick: [0.15, 0.8, 1], laeuft: true, takt: () => true };

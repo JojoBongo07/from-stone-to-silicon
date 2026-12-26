@@ -431,8 +431,8 @@ const mrna: Exponatbau = () => {
     anti.visible = ab > 0.02; anti.position.set(HX - 0.62 - 0.5 * (1 - ab), Y + 0.47 + 0.35 * (1 - ab), 0.05); anti.rotation.z = -0.5 * (1 - ab);
     text(s < 0.1 ? 'Ein Fetttröpfchen trägt die Bauanleitung' : s < 0.32 ? 'In der Zelle geht es auf, die RNA kommt frei' : s < 0.74 ? 'Das Ribosom liest und knüpft das Eiweiß' : s < 0.88 ? 'Auf der Zellhaut steht der Stachel des Virus' : 'Die Abwehr lernt ihn kennen, die RNA zerfällt');
   };
-  stelle(0.58);
-  return { gruppe: g, blick: [0.02, 0.24, 1], regler: { name: 'Vom Tröpfchen zur Abwehr', wert: 0.58, stelle }, hinweis: 'Stark vereinfacht und nicht maßstäblich. Rot ist die RNA, blau das Eiweiß, golden der Antikörper. Das Erbgut im Zellkern bleibt unberührt.' };
+  stelle(0.21);
+  return { gruppe: g, blick: [0.02, 0.24, 1], regler: { name: 'Vom Tröpfchen zur Abwehr', wert: 0.21, stelle }, hinweis: 'Stark vereinfacht und nicht maßstäblich. Rot ist die RNA, blau das Eiweiß, golden der Antikörper. Das Erbgut im Zellkern bleibt unberührt.' };
 };
 
 const exponate: Record<string, Exponatbau> = { smartphone, 'mobile-money': mobileMoney, gpu, windrad, elektroauto, 'pv-skalierung': pvSkalierung, 'deep-learning': deepLearning, crispr, sprachmodell, euv, quantencomputer, mrna };

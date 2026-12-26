@@ -1,6 +1,6 @@
 import { Bau, dreh, kugel, rohr, unruhe, type V3 } from '../three/kit.ts';
 import { stoff } from '../three/stoff.ts';
-import { abbaukern, abschlagNetz, geroell, geroellgeraet, STEINE, steinNetz, type Flachkoerper, type Steinfarbe, type Steinkoerper } from '../three/stein.ts';
+import { abbaukern, abschlagNetz, geroell, STEINE, steinNetz, type Flachkoerper, type Steinfarbe, type Steinkoerper } from '../three/stein.ts';
 import { zufall, zwischen } from '../core/zufall.ts';
 import { feldstein } from '../three/natur.ts';
 import * as THREE from 'three';
@@ -18,9 +18,9 @@ export function auflegen(o: THREE.Object3D, x: number, z: number, rot: V3 = [0, 
 }
 
 /** Der n-te Abschlag eines Kerns als eigenes, zentriertes Stück; die frische Bruchfläche zeigt nach oben */
-export function stueck(k: Steinkoerper | Flachkoerper, i: number, f: Steinfarbe, wende = false): THREE.Object3D {
+export function stueck(k: Steinkoerper | Flachkoerper, i: number, f: Steinfarbe, wende = false, detail = 34): THREE.Object3D {
   const g = new THREE.Group();
-  const m = abschlagNetz(k, i, f, 34);
+  const m = abschlagNetz(k, i, f, detail);
   if (m) {
     m.geometry.computeBoundingBox();
     const c = m.geometry.boundingBox!.getCenter(new THREE.Vector3());
@@ -37,8 +37,9 @@ const exponate: Record<string, Exponatbau> = {
   lomekwi: () => {
     const g = new THREE.Group();
     const f = STEINE.phonolith;
-    const amboss = geroell(41, 1.5, 0.62, 1.15);
-    g.add(auflegen(steinNetz(amboss, { ...f, rinde: '#6f6a60', rinde2: '#57524a' }, 34), -0.5, -0.2));
+    const amboss = new THREE.Mesh(unruhe(kugel(1.35, [1.12, 0.5, 0.86], 60), 0.16, 1.1, 41), stoff('stein', { farbe: '#77705f', farbe2: '#5e5849', relief: 0.5 }));
+    amboss.castShadow = amboss.receiveShadow = true;
+    g.add(auflegen(amboss, -0.5, -0.2));
     const k = abbaukern(12, { a: 0.95, b: 0.85, c: 0.8, n: 5, von: 10, bis: 200 });
     const o = steinNetz(k, f, 44);
     auflegen(o, -0.55, -0.1, [16, -20, 14]);
@@ -51,15 +52,15 @@ const exponate: Record<string, Exponatbau> = {
   },
 
   oldowan: () => {
-    const g = new THREE.Group();
-    const f = STEINE.basalt;
-    const k = geroellgeraet(3, 8);
-    g.add(auflegen(steinNetz(k, f, 52), 0, 0, [-18, -28, 8]));
-    const h = geroell(77, 0.55, 0.5, 0.46);
-    g.add(auflegen(steinNetz(h, { ...f, rinde: '#8b8376', rinde2: '#6d665b' }, 30), 1.35, 0.15, [0, 40, 10]));
+    const g = new THREE.Group(), f = STEINE.basalt, grau = stoff('stein', { farbe: '#8f877b', farbe2: '#746c61', relief: 0.5 });
+    // Geröll mit einer Reihe schmaler Abschläge an einer Seite, sonst Flussrinde
+    const k = abbaukern(23, { a: 1.0, b: 0.82, c: 0.86, n: 7, von: 15, bis: 178, platte: 0.5, tief: [-0.75, -0.35], s: [0.05, 0.09] });
+    g.add(auflegen(steinNetz(k, f, 64), -0.1, -0.15, [24, -8, -10]));
+    g.add(auflegen(new THREE.Mesh(feldstein(0.52, 7, 0.88), grau), 1.45, 0.25, [0, 40, 10]));
     const n = k.flaechen.length;
-    [[-1.05, 0.75, 1], [-0.5, 1.15, 3], [0.55, 1.2, 5]].forEach(([x, z, i]) => g.add(auflegen(stueck(k, n - i!, f, i === 3), x!, z!, [0, i! * 70, 0], 0.8)));
-    return { gruppe: g, blick: [0.35, 0.72, 1] };
+    [[-1.25, 0.8, 1, 20], [-0.45, 1.3, 3, 150], [0.55, 1.28, 5, 80], [-1.75, 0.05, 6, 250]].forEach(([x, z, i, w], j) => g.add(auflegen(stueck(k, n - i!, f, j === 1 || j === 3, 60), x!, z!, [0, w!, 0], 0.95)));
+    g.traverse((o) => { if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true; });
+    return { gruppe: g, blick: [0.2, 0.6, 1] };
   },
 
   steintransport: () => {
