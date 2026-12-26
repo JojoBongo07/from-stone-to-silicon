@@ -32,6 +32,17 @@ export interface Umfeld {
   anstoss(): void;
 }
 
+/** Vorab prüfen, statt three.js scheitern zu lassen: So bleibt es ohne Grafik bei einem ruhigen Hinweis */
+let webgl: boolean | undefined;
+function kannWebgl(): boolean {
+  if (webgl === undefined) {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    webgl = !!gl;
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  return webgl;
+}
+
 let softwareRenderer: boolean | undefined;
 function istSoftware(gl: WebGL2RenderingContext | WebGLRenderingContext): boolean {
   if (softwareRenderer !== undefined) return softwareRenderer;
@@ -50,6 +61,39 @@ function waehleStufe(r: THREE.WebGLRenderer): Stufe {
   return klein || kerne <= 4 ? 'mittel' : 'hoch';
 }
 
+/**
+ * Übersetzt alle Grafikprogramme einer Szene, ohne die Seite anzuhalten. Treiber brauchen dafür beim ersten
+ * Mal mitunter Sekunden; erst danach gelingt das erste Bild ohne Stocken.
+ */
+export async function waerme(r: THREE.WebGLRenderer, szene: THREE.Object3D, kamera: THREE.Camera): Promise<void> {
+  r.compile(szene, kamera);
+  const gl = r.getContext(), programme = (): Grafikprogramm[] => (r.info.programs ?? []) as unknown as Grafikprogramm[];
+  const parallel = !!gl.getExtension('KHR_parallel_shader_compile'), bis = performance.now() + 20_000;
+  // Eine Marke im Befehlsstrom: Ist sie erreicht, sind auch die Umgebungskarten davor fertig gerechnet
+  const marke = 'fenceSync' in gl ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+  gl.flush();
+  const beschaeftigt = (): boolean =>
+    (parallel && programme().some((p) => !p.isReady())) || (!!marke && (gl as WebGL2RenderingContext).getSyncParameter(marke, (gl as WebGL2RenderingContext).SYNC_STATUS) !== (gl as WebGL2RenderingContext).SIGNALED);
+  while (!gl.isContextLost() && beschaeftigt() && performance.now() < bis) await new Promise((f) => setTimeout(f, 16));
+  if (marke) (gl as WebGL2RenderingContext).deleteSync(marke);
+  // Die erste Frage nach den Eingängen eines Programms wartet auf den Treiber. Einzeln gestellt, mit Pausen
+  // für die Seite, friert nichts ein; im ersten Bild kämen alle auf einmal.
+  let seit = performance.now();
+  for (const p of [...programme()]) {
+    if (gl.isContextLost()) return;
+    p.getUniforms();
+    p.getAttributes();
+    if (performance.now() - seit < 12) continue;
+    await new Promise((f) => setTimeout(f, 0));
+    seit = performance.now();
+  }
+}
+interface Grafikprogramm {
+  isReady(): boolean;
+  getUniforms(): unknown;
+  getAttributes(): unknown;
+}
+
 const DPR: Record<Stufe, number> = { hoch: 2, mittel: 1.6, niedrig: 1 };
 
 export class Buehne {
@@ -66,6 +110,8 @@ export class Buehne {
   private io: IntersectionObserver;
   private verloren = false;
   private angehalten = false;
+  /** Erst wenn alle Grafikprogramme übersetzt sind, wird gezeichnet */
+  private warm = false;
 
   /**
    * Erstellt die Bühne einen Takt später und gibt eine Aufräumfunktion zurück. So bleibt ein
@@ -80,6 +126,7 @@ export class Buehne {
     };
   }
   static erstelle(canvas: HTMLCanvasElement): Buehne | null {
+    if (!kannWebgl()) return null;
     try {
       return new Buehne(canvas);
     } catch (e) {
@@ -92,6 +139,8 @@ export class Buehne {
   private constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // Fehlerprotokolle abzufragen hält die Seite an, bis der Treiber fertig ist
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
     this.stufe = waehleStufe(this.renderer);
     setzeFein(this.stufe !== 'niedrig');
     this.renderer.shadowMap.enabled = true;
@@ -128,13 +177,21 @@ export class Buehne {
     return { renderer: this.renderer, canvas: this.canvas, stufe: this.stufe, ruhig: ruhe(), anstoss: this.anstoss };
   }
 
-  setze(p: Programm | null): void {
+  /** Wechselt das Programm; `dann` meldet, dass das erste Bild bereitsteht */
+  setze(p: Programm | null, dann?: () => void): void {
     this.programm?.entsorge?.();
     this.programm = p;
     this.uhr = 0;
     this.zeiten.length = 0;
+    this.warm = false;
     this.messe();
-    this.anstoss();
+    if (p)
+      void waerme(this.renderer, p.szene, p.kamera).then(() => {
+        if (this.programm !== p) return;
+        this.warm = true;
+        this.anstoss();
+        dann?.();
+      });
   }
 
   halte(an: boolean): void {
@@ -156,11 +213,11 @@ export class Buehne {
     }
     this.programm?.groesse?.(w, h);
     // Sofort zeichnen: Eine Größenänderung leert das Canvas und würde sonst flackern
-    if (this.programm && !this.verloren) this.zeichne();
+    if (this.programm && this.warm && !this.verloren) this.zeichne();
   }
 
   anstoss = (): void => {
-    if (this.raf || !this.programm || this.verloren || this.angehalten || !this.sichtbar || document.hidden) return;
+    if (this.raf || !this.programm || !this.warm || this.verloren || this.angehalten || !this.sichtbar || document.hidden) return;
     this.raf = requestAnimationFrame(this.schritt);
   };
 

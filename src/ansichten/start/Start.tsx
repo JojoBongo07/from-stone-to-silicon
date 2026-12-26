@@ -86,7 +86,7 @@ export function Start() {
                   onPointerEnter={(ev) => ev.pointerType !== 'touch' && setAktiv(i)}
                   onFocus={() => setAktiv(i)}
                   onBlur={() => setAktiv(null)}
-                  aria-label={`${e.titel}, ${e.zeitraum}`}
+                  aria-label={hochkant ? undefined : `${e.titel}, ${e.zeitraum}`}
                 >
                   {hochkant && (
                     <span className={cx('kreide', s.schichtname)}>

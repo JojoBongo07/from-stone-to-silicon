@@ -45,11 +45,11 @@ function Inhalt({ t }: { t: TechCore }) {
       <Vitrine id={t.id} name={t.name} className={s.vitrine} />
       <div className={cx('kreide', s.text)}>
         <div className={cx(s.spalte, 'zeit')}>
-          <nav className={s.pfad}>
+          <p className={s.pfad}>
             <a href="#/archiv">
               <Icon name="zurueck" size={18} /> {tx.zurueck}
             </a>
-          </nav>
+          </p>
           <header>
             <h1 lang="de">{t.name}</h1>
             <p className={s.datum}>
@@ -113,7 +113,7 @@ function Inhalt({ t }: { t: TechCore }) {
               <Stationen t={t} a={a} />
               <Verbindungen t={t} />
               <Quellen a={a} />
-              <nav className={s.nachbarn}>
+              <nav className={s.nachbarn} aria-label={tx.nachbarn}>
                 {aelter && (
                   <a href={href('archiv', aelter.id)} rel="prev">
                     <span>

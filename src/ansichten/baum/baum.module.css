@@ -45,6 +45,16 @@
 .suche {
   width: 15rem;
 }
+.filterstand {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  height: 2.75rem;
+  padding-left: var(--a3);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--g0);
+}
 
 .steuerung {
   position: absolute;
@@ -347,9 +357,9 @@
 @media (max-width: 47.99rem) {
   .leiste {
     left: var(--a2);
+    right: var(--a2);
     top: calc(44px + var(--a2));
-    max-width: calc(100% - var(--a4));
-    flex-wrap: nowrap;
+    max-width: none;
   }
   .leiste > button span {
     display: none;

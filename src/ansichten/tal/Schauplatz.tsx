@@ -28,6 +28,7 @@ export function Schauplatz({ z, probe }: { z: Zustand; probe?: boolean }) {
           if (!b) return setOhne(true);
           programm.current = new Tal(b.umfeld, halter.current!);
           b.setze(programm.current);
+          // Schon jetzt melden: Die Tafel braucht den Zustand, bevor das erste Bild fertig ist
           setDa(true);
         });
       },

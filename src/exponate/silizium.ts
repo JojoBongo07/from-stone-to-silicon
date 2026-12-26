@@ -264,7 +264,7 @@ const deepLearning: Exponatbau = () => {
     zuletzt = -1; laufe(2.9);
   };
   stelle(3 / 7);
-  return { gruppe: g, blick: [-0.04, 0.22, 1], laeuft: true, takt: (_d, t) => (laufe(t), true), regler: { name: 'Üben', wert: 3 / 7, stelle }, hinweis: 'Ein echtes, winziges Netz: 141 Gewichte, geübt an 260 Punkten. Braun heißt „gehört zum Faustkeil“. Dicke Verbindungen zählen viel, blaue ziehen ab. Heutige Netze haben Milliarden Gewichte.' };
+  return { gruppe: g, blick: [-0.04, 0.22, 1], laeuft: true, takt: (_d, t) => (laufe(t), true), regler: { name: 'Üben', wert: 3 / 7, stelle }, hinweis: 'Ein echtes, winziges Netz: 130 Gewichte und 21 Schwellen, geübt an 260 Punkten. Braun heißt „gehört zum Faustkeil“. Dicke Verbindungen zählen viel, blaue ziehen ab. Heutige Netze haben Milliarden Gewichte.' };
 };
 
 const crispr: Exponatbau = () => {

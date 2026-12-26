@@ -24,7 +24,7 @@ export const txt = mehrsprachig({
     nachher: 'Führte zu',
     parallel: 'Unabhängig oder gleichzeitig',
     zeigeAhnen: (n: number) => `${n} Vorläufer`,
-    zeigeFolgen: (n: number) => `${n} Folgen`,
+    zeigeFolgen: (n: number) => (n === 1 ? '1 Folge' : `${n} Folgen`),
     ahnenHinweis: 'Alle direkten und indirekten Vorläufer hervorheben',
     folgenHinweis: 'Alle direkten und indirekten Folgen hervorheben',
     keineAhnen: 'Ein Anfang: Kein Eintrag geht voraus.',
@@ -45,7 +45,7 @@ export const txt = mehrsprachig({
     tauschen: 'Richtung tauschen',
     wegBeispiele: 'Zum Beispiel',
     mitBildern: 'Vergrößere, um Bilder und Daten zu sehen.',
-    aktivAnsage: (n: string, z: string, v: number, f: number) => `${n}, ${z}. ${v} Voraussetzungen, ${f} Folgen.`,
+    aktivAnsage: (n: string, z: string, v: number, f: number) => `${n}, ${z}: ${v === 0 ? 'keine Voraussetzung' : v === 1 ? 'eine Voraussetzung' : `${v} Voraussetzungen`}, ${f === 0 ? 'keine Folge' : f === 1 ? 'eine Folge' : `${f} Folgen`}`,
     uebersicht: 'Übersicht',
   },
 });

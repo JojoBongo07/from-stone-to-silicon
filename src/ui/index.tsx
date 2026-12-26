@@ -218,7 +218,8 @@ export function Dialog({ offen, onZu, titel, children, flaeche = 'kreide', class
       ref={ref}
       className={cx(flaeche, s.dialog, className)}
       aria-labelledby={id}
-      onClose={onZu}
+      // Das Ereignis kommt verspätet: Ist das Fenster schon wieder offen, gilt es nicht mehr
+      onClose={() => !ref.current?.open && onZu()}
       onClick={(e) => e.target === e.currentTarget && onZu()}
     >
       {offen && (

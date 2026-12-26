@@ -327,11 +327,12 @@
     padding-inline: var(--a4);
   }
   .blaettern {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     bottom: var(--fuss-h);
     margin-inline: calc(var(--a4) * -1);
   }
   .blaettern a {
-    grid-auto-flow: column;
+    display: flex;
     align-items: center;
     justify-content: start;
     gap: var(--a1);
@@ -341,7 +342,11 @@
   .blaettern a span {
     font-size: 0;
   }
+  .blaettern a span {
+    flex: none;
+  }
   .blaettern a strong {
+    min-width: 0;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;

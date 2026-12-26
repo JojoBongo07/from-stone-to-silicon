@@ -88,8 +88,7 @@ export function useProgramm<P extends Pick<Werkbank, 'szene' | 'kamera'>>(bau: (
       if (!b) return setLage('ohne');
       umfeld.current = b.umfeld;
       p.current = f.current(b.umfeld);
-      b.setze(p.current);
-      setLage('da');
+      b.setze(p.current, () => setLage('da'));
     });
     return () => {
       p.current = null;

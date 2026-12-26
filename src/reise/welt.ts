@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { epochen, epochenfarbe } from '../content/data.ts';
 import type { EpochId } from '../content/vocab.ts';
-import { klemme, raeumeAb, sanft, type Programm, type Umfeld } from '../three/buehne.ts';
+import { klemme, raeumeAb, sanft, waerme, type Programm, type Umfeld } from '../three/buehne.ts';
 import type { V3 } from '../three/kit.ts';
 import { himmelLicht, himmelStoff, type Himmel } from '../three/umgebung.ts';
 import { uZeit } from '../three/stoff.ts';
@@ -166,9 +166,12 @@ export class Welt implements Programm {
   private lade(i: number): void {
     const id = epochen()[i]!.id as EpochId;
     ladeSzene(id).then(
-      (bau) => {
+      async (bau) => {
         if (this.ziel !== i || !this.lauf) return;
-        this.lauf.neu = bau(this.u);
+        const neu = bau(this.u);
+        await this.waermeVor(neu, id);
+        if (this.ziel !== i || !this.lauf) return raeumeAb(neu.gruppe);
+        this.lauf.neu = neu;
         this.lauf.geladen = true;
         this.u.anstoss();
       },
@@ -176,6 +179,22 @@ export class Welt implements Programm {
         if (this.lauf) this.lauf.geladen = true;
       },
     );
+  }
+
+  /** Übersetzt die Grafikprogramme des nächsten Schauplatzes, während der jetzige noch zu sehen ist */
+  private waermeVor(neu: Szene, id: EpochId): Promise<void> {
+    const alt = this.jetzt?.gruppe, licht = this.szene.environment;
+    // Kurz an seinen späteren Platz stellen: Zahl der Lichter und Umgebung bestimmen das Programm mit
+    if (alt) this.halter.remove(alt);
+    this.halter.add(neu.gruppe);
+    if (neu.sterne) this.szene.add(neu.sterne);
+    this.szene.environment = himmelLicht(this.u.renderer, id, neu.himmel);
+    const fertig = waerme(this.u.renderer, this.szene, this.kamera);
+    this.halter.remove(neu.gruppe);
+    if (neu.sterne) this.szene.remove(neu.sterne);
+    if (alt) this.halter.add(alt);
+    this.szene.environment = licht;
+    return fertig;
   }
 
   verdeckt(rechts: number, unten: number): void {

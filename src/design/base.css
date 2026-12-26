@@ -198,3 +198,16 @@ html[data-bewegung='reduziert'] *::after {
   color: #1a1f24;
   font-weight: 600;
 }
+
+/* Lange Wörter brechen auf schmalen Bildschirmen lieber um, als aus der Seite zu laufen */
+@media (max-width: 47.99rem) {
+  h1,
+  h2,
+  h3,
+  strong,
+  dt {
+    hyphens: auto;
+    hyphenate-limit-chars: 11 4 4;
+    overflow-wrap: break-word;
+  }
+}

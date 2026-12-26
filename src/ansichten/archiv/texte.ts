@@ -53,6 +53,7 @@ export const txt = mehrsprachig({
     versuch: 'In der Werkstatt ausprobieren',
     imBaumZeigen: 'Im Baum zeigen',
     aufKarteZeigen: 'Auf der Karte zeigen',
+    nachbarn: 'Die Einträge davor und danach',
     aelter: 'Älter',
     juenger: 'Jünger',
     zurueck: 'Zum Archiv',

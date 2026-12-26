@@ -45,11 +45,10 @@ export function Vitrine({ id, name, className, children }: Props) {
         setText(typeof e.gruppe.userData.bildtext === 'string' ? e.gruppe.userData.bildtext : '');
         const v = vitrine(buehne.umfeld, e, { auftritt: true });
         griff.current = v;
-        buehne.setze(v);
+        buehne.setze(v, () => lebt && setLage('da'));
         setEx(e);
         setRegler(e.regler?.wert ?? 0);
         setLaeuft(!!e.laeuft && !buehne.umfeld.ruhig);
-        setLage('da');
       },
       (e: unknown) => {
         console.error(e);

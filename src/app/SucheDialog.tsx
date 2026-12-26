@@ -30,7 +30,8 @@ export function SucheDialog({ offen, onZu }: { offen: boolean; onZu: () => void 
       ref={ref}
       className={cx('kreide', s.dialog)}
       aria-label={t.nav.suche}
-      onClose={onZu}
+      // Das Ereignis kommt verspätet: Ist das Fenster schon wieder offen, gilt es nicht mehr
+      onClose={() => !ref.current?.open && onZu()}
       onClick={(e) => e.target === e.currentTarget && onZu()}
     >
       {offen && <SucheInhalt onZu={onZu} />}
@@ -42,8 +43,11 @@ function SucheInhalt({ onZu }: { onZu: () => void }) {
   const t = useT();
   const [q, setQ] = useState('');
   const [bereit, setBereit] = useState(false);
-  const [wahl, setWahl] = useState(0);
   const frage = useDeferredValue(q.trim());
+  // Die Auswahl gehört zu ihrer Frage: Neue Treffer beginnen wieder oben
+  const [stand, setStand] = useState({ frage: '', i: 0 });
+  const wahl = stand.frage === frage ? stand.i : 0;
+  const setWahl = (i: number): void => setStand({ frage, i });
   const liste = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -114,7 +118,6 @@ function SucheInhalt({ onZu }: { onZu: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [frage, bereit, t]);
 
-  useEffect(() => setWahl(0), [frage]);
   useEffect(() => {
     liste.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   }, [wahl]);
@@ -127,13 +130,22 @@ function SucheInhalt({ onZu }: { onZu: () => void }) {
   const taste = (e: KeyboardEvent): void => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setWahl((w) => Math.min(w + 1, treffer.length - 1));
+      setWahl(Math.min(wahl + 1, treffer.length - 1));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setWahl((w) => Math.max(w - 1, 0));
+      setWahl(Math.max(wahl - 1, 0));
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      oeffne(treffer[wahl]);
+      if (q.trim() === frage) return oeffne(treffer[wahl]);
+      // Wer schnell tippt, drückt die Eingabetaste, bevor die Treffer stehen
+      const id = sucheTech(q.trim(), 1)[0];
+      if (!id) return;
+      onZu();
+      navigate(href('archiv', id));
+    } else if (e.key === 'Escape') {
+      // Suchfelder leeren bei Escape zuerst den Text; hier soll sich das Fenster sofort schließen
+      e.preventDefault();
+      onZu();
     }
   };
 

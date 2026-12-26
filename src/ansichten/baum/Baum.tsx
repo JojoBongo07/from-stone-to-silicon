@@ -102,19 +102,21 @@ export default function Baum() {
     const b = new Baumbild(c);
     bild.current = b;
     b.setze(lage, alleTech(), g.edges);
+    // Das Element festhalten: Beim Verlassen der Ansicht kann der Beobachter noch einmal melden
+    const h = halter.current!;
     const mass = (): void => {
-      const r = halter.current!.getBoundingClientRect();
+      const r = h.getBoundingClientRect();
       if (r.width && r.height) b.groesse(r.width, r.height);
     };
     mass();
-    // Anfang: hochkant füllt der Baum die Höhe, quer die ganze Breite
+    // Anfang: hochkant füllt der Baum die Höhe unter der Werkzeugleiste, quer die ganze Breite
     if (b.b < 700) {
-      const k = (b.h - RAND_OBEN) / lage.hoehe;
-      b.setzeSicht({ k, x: -(BAHNNAME - 24) / k, y: 0 });
+      const oben = 58, k = (b.h - RAND_OBEN - oben) / lage.hoehe;
+      b.setzeSicht({ k, x: -(BAHNNAME - 24) / k, y: -oben / k });
     }
     else b.zeigeAlles(0, 0, true);
     const ro = new ResizeObserver(mass);
-    ro.observe(halter.current!);
+    ro.observe(h);
     return () => {
       ro.disconnect();
       b.gibFrei();
@@ -139,6 +141,14 @@ export default function Baum() {
       }
     } else if (auswahl.menge && (zug || pfad || weg)) b.fliege(b.rahmen(auswahl.menge, seite, unten), sofort);
     else if (b.ganz) b.zeigeAlles(seite, unten, sofort);
+    else if (auswahl.menge?.size) {
+      // Gefilterte Einträge außerhalb des Bildes: zum ersten schwenken, ohne den Maßstab zu ändern
+      const orte = [...auswahl.menge].map((id) => b.bildschirm(id)!), k = b.sicht.k;
+      if (!orte.some((p) => p.x > BAHNNAME && p.x + p.b < b.b - seite && p.y > RAND_OBEN && p.y + p.h < b.h - unten)) {
+        const p = orte.reduce((a, q) => (q.x < a.x ? q : a)), frei = b.h - RAND_OBEN - unten;
+        b.fliege({ k, x: b.sicht.x + (p.x - Math.max(BAHNNAME + 12, (b.b - seite) * 0.42)) / k, y: lage.hoehe * k <= frei + 1 ? b.sicht.y : b.sicht.y + (p.y - RAND_OBEN - frei / 2) / k }, sofort);
+      }
+    }
     erst.current = false;
     // `gelesen` ändert nur die Zeichnung
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -286,6 +296,12 @@ export default function Baum() {
         <Knopf klein icon="verbindung" aria-expanded={wegAn} aria-label={t.weg} onClick={() => oeffne('weg')}>
           <span>{t.weg}</span>
         </Knopf>
+        {!istLeer(filter) && !tafel && !aktiv && !pfadId && !wegAn && (
+          <p className={cx('kreide', s.filterstand)}>
+            <span role="status">{zahlAuswahl ? t.treffer(zahlAuswahl) : t.keinTreffer}</span>
+            <SymbolKnopf klein name="schliessen" label={t.aufheben} onClick={() => setzeFilter(OHNE)} />
+          </p>
+        )}
       </div>
 
       <div className={s.steuerung} data-verdeckt={unten > 0 || undefined}>

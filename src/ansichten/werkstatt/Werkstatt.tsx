@@ -100,7 +100,7 @@ function Versuch({ l }: { l: LaborEintrag }) {
   return (
     <div className={s.versuch}>
       <div className={cx('flint', s.arbeitsplatz)}>
-        <div ref={setTisch} className={s.tisch} />
+        <div ref={setTisch} className={s.tisch} data-tisch />
         <div ref={setGriffe} />
       </div>
       <div className={cx('kreide', s.tafel)} tabIndex={-1}>
