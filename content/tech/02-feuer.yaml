@@ -337,8 +337,8 @@
   funktion: >-
     Schlägt Feuerstein auf Pyrit, reißt er winzige Splitter ab, die an der Luft verglühen und
     heiß genug sind, um feinen Zunder zum Glimmen zu bringen. Beim Feuerbohren leistet Reibung
-    dasselbe: Heißer Holzstaub entzündet sich bei etwa 400 Grad. Vorsichtiges Blasen liefert
-    Sauerstoff.
+    dasselbe: Der Abrieb verkohlt und beginnt ab etwa 250 Grad zu glimmen. Vorsichtiges Blasen
+    liefert Sauerstoff.
   herstellung: >-
     Nötig sind trockener Zunder, etwa Zunderschwamm oder Pflanzenfasern, eine Pyritknolle und
     eine Feuersteinkante. Der schwierigste Teil ist nicht der Funke, sondern der Übergang vom
@@ -375,5 +375,5 @@
     - von: faustkeil
       typ: plausibel
       text: Beim Behauen von Feuerstein sprühen Funken. Der Schritt zum Feuerschlagen lag nahe.
-  quellen: [davis-2025, sorensen-2018, stapert-1999]
+  quellen: [davis-2025, sorensen-2018, stapert-1999, babrauskas-2002]
   labor: feuer

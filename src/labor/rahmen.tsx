@@ -87,7 +87,13 @@ export function useProgramm<P extends Pick<Werkbank, 'szene' | 'kamera'>>(bau: (
     const weg = Buehne.bald(canvas.current, (b) => {
       if (!b) return setLage('ohne');
       umfeld.current = b.umfeld;
-      p.current = f.current(b.umfeld);
+      try {
+        p.current = f.current(b.umfeld);
+      } catch (e) {
+        // Lieber der Hinweis auf dem Tisch als eine leere Fläche
+        console.error(e);
+        return setLage('ohne');
+      }
       b.setze(p.current, () => setLage('da'));
     });
     return () => {

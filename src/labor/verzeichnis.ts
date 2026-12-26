@@ -282,6 +282,16 @@ export const LABORE: LaborEintrag[] = [
     aufgaben: ['zwei', 'finden', 'guete', 'schlucht'],
     laden: () => import('./versuche/gps.tsx'),
   },
+  {
+    id: 'feuer',
+    titel: 'Vom Funken zum Feuer',
+    frage: 'Wie macht man Feuer, wenn man nur Holz und Steine hat?',
+    gruppe: 'erde',
+    epoche: 'feuer',
+    tech: ['feuer-machen', 'feuernutzung'],
+    aufgaben: ['funke', 'bohren', 'nass', 'flamme', 'scheit'],
+    laden: () => import('./versuche/feuer.tsx'),
+  },
 ];
 
 export const labor = (id: string): LaborEintrag | undefined => LABORE.find((l) => l.id === id);
