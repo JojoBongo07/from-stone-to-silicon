@@ -1,9 +1,9 @@
 import { bildVon } from '../../bilder/index.ts';
 import { epoche, epochenfarbe, kategorieName } from '../../content/data.ts';
-import type { Edge, TechCore } from '../../content/types.ts';
+import type { Edge, Epoch, TechCore } from '../../content/types.ts';
 import { datumKurz } from '../../core/time.ts';
 import { KATEGORIE_PFADE } from '../../ui/Icon.tsx';
-import { TRENNSTELLEN } from './trennung.ts';
+import { EPOCHENSILBEN, TRENNSTELLEN } from './trennung.ts';
 import { KB, KH, kurve, kurvenpunkt, type Anordnung, type Knoten } from './anordnung.ts';
 
 /**
@@ -569,12 +569,31 @@ export class Baumbild {
       c.clip();
       c.fillStyle = KREIDE;
       c.font = `600 12.5px ${SCHRIFT}`;
-      c.fillText(c.measureText(ep.name).width <= platz ? ep.name : this.kuerze(ep.kuerzel, platz), l, 16);
-      c.fillStyle = LEISE;
-      c.font = `400 11.5px ${SCHRIFT}`;
-      if (c.measureText(ep.zeitraum).width <= platz) c.fillText(ep.zeitraum, l, 31);
+      const zeilen =
+        [ep.name, ep.kuerzel].find((n) => c.measureText(n).width <= platz) ?? this.teile(ep, platz);
+      if (typeof zeilen === 'string') {
+        c.fillText(zeilen, l, 16);
+        c.fillStyle = LEISE;
+        c.font = `400 11.5px ${SCHRIFT}`;
+        if (c.measureText(ep.zeitraum).width <= platz) c.fillText(ep.zeitraum, l, 31);
+      } else zeilen.forEach((z, i) => c.fillText(z, l, 16 + i * 14));
       c.restore();
     }
+  }
+  /** Epochenname in zwei Zeilen, notfalls etwas kleiner. Passt auch das nicht, wird er gekürzt. */
+  private teile(ep: Epoch, platz: number): string | string[] {
+    const c = this.c,
+      silben = EPOCHENSILBEN[ep.id];
+    if (silben?.join('') === ep.kuerzel)
+      for (const g of [12.5, 11]) {
+        c.font = `600 ${g}px ${SCHRIFT}`;
+        for (let i = silben.length - 1; i > 0; i--) {
+          const l = [silben.slice(0, i).join('') + '-', silben.slice(i).join('')];
+          if (l.every((z) => c.measureText(z).width <= platz)) return l;
+        }
+      }
+    c.font = `600 12.5px ${SCHRIFT}`;
+    return this.kuerze(ep.kuerzel, platz);
   }
   private kuerze(s: string, b: number): string {
     if (this.c.measureText(s).width <= b) return s;

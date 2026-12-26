@@ -22,6 +22,7 @@
     "sources:verify": "node scripts/verify-sources.ts",
     "sources:list": "npm run content && node scripts/quellenverzeichnis.ts",
     "thumbs": "node scripts/render-thumbs.ts",
+    "stills": "node scripts/render-stills.ts",
     "check": "npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {

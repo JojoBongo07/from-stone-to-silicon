@@ -7,7 +7,7 @@ export const txt = mehrsprachig({
     titel: 'Quellen',
     einleitung: (n: number, g: number) =>
       `${zahl(n)} Arbeiten, Bücher und Sammlungen stehen hinter den Einträgen, Experimenten und Ereignissen. ${g === n ? 'Alle' : zahl(g)} sind gegen die Verzeichnisse Crossref und Open Library oder die Webseite selbst abgeglichen.`,
-    suche: 'Autor, Titel oder Eintrag suchen',
+    suche: 'Autor, Titel, Eintrag suchen',
     art: 'Art der Quelle',
     alle: 'Alle',
     arten: {

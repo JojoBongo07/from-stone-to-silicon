@@ -229,6 +229,9 @@
   color: var(--fg-2);
   opacity: 1;
 }
+.feld:placeholder-shown {
+  text-overflow: ellipsis;
+}
 
 /* Objektschild --------------------------------------------------------- */
 .schild {
@@ -338,5 +341,23 @@
 @keyframes gleiten {
   to {
     transform: translateX(150%);
+  }
+}
+
+/* Bühne im Aufbau ------------------------------------------------------ */
+.aufbau {
+  position: absolute;
+  left: var(--a4);
+  bottom: var(--a4);
+  padding: var(--a2) var(--a3);
+  background: var(--bg);
+  font-size: var(--g-1);
+  pointer-events: none;
+  visibility: hidden;
+  animation: aufbau 0s 500ms forwards;
+}
+@keyframes aufbau {
+  to {
+    visibility: visible;
   }
 }

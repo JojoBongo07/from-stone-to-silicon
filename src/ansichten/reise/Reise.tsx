@@ -3,6 +3,7 @@ import { epochen, epochenIndex, ladeExtra, ladePunkte, tech, useLaden } from '..
 import { EPOCHS, type EpochId } from '../../content/vocab.ts';
 import type { Comparison, Epoch, MapPoint } from '../../content/types.ts';
 import { FLACH, GESTAPELT, useMedien, useTaste } from '../../app/umwelt.ts';
+import { standbildVon } from '../../bilder/index.ts';
 import { useFeldbuch } from '../../core/feldbuch.ts';
 import { href, navigate, useRoute } from '../../core/router.ts';
 import { datierung, jahrText, tageszeit, uhrzeit } from '../../core/time.ts';
@@ -12,7 +13,16 @@ import { labor } from '../../labor/verzeichnis.ts';
 import { ladeVor } from '../../reise/szenen/index.ts';
 import { Welt } from '../../reise/welt.ts';
 import { Buehne } from '../../three/buehne.ts';
-import { Icon, KnopfVerweis, Segmente, SymbolKnopf, Zeitmarke, cx, zeitStil } from '../../ui/index.tsx';
+import {
+  Aufbau,
+  Icon,
+  KnopfVerweis,
+  Segmente,
+  SymbolKnopf,
+  Zeitmarke,
+  cx,
+  zeitStil,
+} from '../../ui/index.tsx';
 import { Bild } from '../archiv/Bestand.tsx';
 import { Bohrkern } from './Bohrkern.tsx';
 import { txt } from './texte.ts';
@@ -232,10 +242,25 @@ function Buehnenbild({
     if (r) welt.current?.drehe(...r);
   };
   const stueck = e.fundstuecke.find((f) => f.tech === offen);
+  // Das Standbild gehört zum ersten Schauplatz; danach bleibt der alte stehen, bis der nächste fertig ist
+  const erstes = useRef(e.id);
+  if (!bereit) erstes.current = e.id;
   return (
     <div ref={halter} className={cx('flint', s.buehne)} onKeyDown={taste} style={zeitStil(e.id)}>
-      <canvas ref={canvas} role="img" aria-label={t.szene(e.titel)} data-bereit={bereit || undefined} />
-      {!bereit && !ohne && <p className={s.laedt}>{t.laedtSzene}</p>}
+      <img
+        className={s.standbild}
+        src={standbildVon(erstes.current)}
+        alt={ohne ? t.szene(e.titel) : ''}
+        data-weg={bereit || undefined}
+      />
+      <canvas
+        ref={canvas}
+        role="img"
+        aria-label={t.szene(e.titel)}
+        aria-hidden={ohne || undefined}
+        data-bereit={bereit || undefined}
+      />
+      {!bereit && !ohne && <Aufbau text={t.laedtSzene} />}
       {ohne && <p className={s.ohne}>{t.ohne3d}</p>}
       {!ohne &&
         e.fundstuecke

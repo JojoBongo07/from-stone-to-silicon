@@ -1,4 +1,6 @@
 .reise {
+  /* So breit deckt die Tafel den Schauplatz zu */
+  --verdeckt: min(28rem, 42vw);
   position: relative;
   display: grid;
   grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
@@ -26,14 +28,25 @@
 .buehne canvas[data-bereit] {
   opacity: 1;
 }
-.laedt,
+.standbild {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% - var(--verdeckt));
+  height: 100%;
+  object-fit: cover;
+  transition: visibility 0s 700ms;
+}
+.standbild[data-weg] {
+  visibility: hidden;
+}
 .ohne {
   position: absolute;
-  left: 50%;
-  top: 46%;
-  translate: -50%;
-  max-width: 24rem;
-  color: var(--fg-2);
+  left: var(--a4);
+  bottom: var(--a4);
+  max-width: min(26rem, 100% - var(--verdeckt) - 2 * var(--a4));
+  padding: var(--a2) var(--a3);
+  background: var(--bg);
+  font-size: var(--g-1);
 }
 .zeit {
   grid-area: 2 / 1;
@@ -46,7 +59,7 @@
   right: 0;
   top: 0;
   bottom: 6rem;
-  width: min(28rem, 42vw);
+  width: var(--verdeckt);
   overflow-y: auto;
   overscroll-behavior: contain;
   outline: none;
@@ -313,6 +326,7 @@
   (max-width: 47.99rem) and (min-height: 30.01rem),
   (max-width: 63.99rem) and (orientation: portrait) {
   .reise {
+    --verdeckt: 0px;
     display: flex;
     flex-direction: column;
     height: auto;
@@ -365,6 +379,7 @@
 /* Quer auf dem Telefon: links Szene und Zeitachse, rechts der Text über die ganze Höhe */
 @media (max-height: 30rem) and (min-width: 35rem) {
   .reise {
+    --verdeckt: 0px;
     grid-template-columns: minmax(0, 1fr) min(28rem, 50%);
   }
   .tafel {

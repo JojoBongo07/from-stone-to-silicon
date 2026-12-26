@@ -1,3 +1,5 @@
+import type { EpochId } from '../../content/vocab.ts';
+
 /**
  * Trennstellen für lange Namen auf den schmalen Knoten des Baums. Die Leinwand kennt keine
  * Silbentrennung; „~“ steht hier für eine mögliche Trennstelle und wird zu U+00AD.
@@ -29,3 +31,18 @@ const ROH: Record<string, string> = {
 export const TRENNSTELLEN: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(ROH).map(([id, name]) => [id, name.replaceAll('~', '\u00AD')]),
 );
+
+/** Kurze Epochennamen in Silben, für zwei Zeilen über schmalen Spalten */
+export const EPOCHENSILBEN: Partial<Record<EpochId, readonly string[]>> = {
+  schlag: ['Homi', 'ninen'],
+  gefuege: ['Alt', 'stein', 'zeit'],
+  saat: ['Neo', 'li', 'thikum'],
+  erz: ['Bronze', 'zeit'],
+  wege: ['Mittel', 'alter'],
+  druck: ['Renais', 'sance'],
+  mass: ['For', 'schung'],
+  band: ['Fließ', 'band'],
+  rechnen: ['Com', 'puter'],
+  orbit: ['Raum', 'fahrt'],
+  netz: ['Digi', 'tal'],
+};

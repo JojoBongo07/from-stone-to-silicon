@@ -2,8 +2,10 @@
  * Entwicklungswerkzeug: rendert einen Schauplatz der Reise aus mehreren Blickwinkeln nebeneinander.
  * /tools/szene.html?id=saat&b=900&h=620&v=<azimut,hoehe,abstand,x,y,z>;<…>  – Lagen in Metern der Szene;
  * ein leerer Blick ist die Kamera der Reise. „@12“ hinter einem Blick lässt vorher 12 Sekunden vergehen.
+ * Mit &still entsteht in bester Qualität ein halb so großes WebP in `window.still` (npm run stills).
  */
 import { epochen, ladeKern } from '../src/content/data.ts';
+import { useFeldbuch } from '../src/core/feldbuch.ts';
 import { Welt } from '../src/reise/welt.ts';
 import { Buehne } from '../src/three/buehne.ts';
 
@@ -24,6 +26,8 @@ const canvas = document.createElement('canvas');
 canvas.style.width = `${B}px`;
 canvas.style.height = `${H}px`;
 document.body.append(canvas);
+if (p.has('still'))
+  useFeldbuch.setState((s) => ({ einstellungen: { ...s.einstellungen, qualitaet: 'hoch' } }));
 const buehne = Buehne.erstelle(canvas)!;
 await ladeKern('de');
 const w = new Welt(buehne.umfeld),
@@ -63,6 +67,15 @@ for (const wahl of (p.get('v') ?? '').split(';')) {
   }
   lauf(30);
   buehne.renderer.render(w.szene, w.kamera);
+  if (p.has('still')) {
+    const k = document.createElement('canvas');
+    [k.width, k.height] = [B / 2, H / 2];
+    const c = k.getContext('2d')!;
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(canvas, 0, 0, k.width, k.height);
+    (window as unknown as { still: string }).still = k.toDataURL('image/webp', Number(p.get('still')) || 0.7);
+    break;
+  }
   const img = new Image(B, H);
   img.src = canvas.toDataURL('image/jpeg', 0.92);
   const f = document.createElement('figure');

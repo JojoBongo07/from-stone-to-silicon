@@ -218,6 +218,7 @@ export const UI = {
 
   szene: (n: string, m: number, wald: number, l: string) =>
     `Dreidimensionale Ansicht: ${n} mit ${menschen(m)}, ${wald} % Wald. ${l}`,
+  aufbau: 'Das Tal wird aufgebaut',
   ohne3d: 'Dein Browser zeigt gerade keine 3D-Grafik. Das Spiel funktioniert auch ohne sie.',
   ziehen: 'Ziehen dreht die Ansicht, zwei Finger oder Mausrad holen sie heran.',
   hinweisWeg: 'Verstanden',

@@ -336,4 +336,7 @@ export function Laedt({ text }: { text?: string }) {
   );
 }
 
+/** Hinweis am Rand einer 3D-Bühne, die noch nicht steht. Er erscheint erst, wenn es länger dauert. */
+export const Aufbau = ({ text }: { text: string }) => <p className={s.aufbau}>{text}</p>;
+
 export const uiStil = s;

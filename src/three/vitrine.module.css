@@ -29,8 +29,19 @@
 .canvas[data-lage='laedt'] {
   opacity: 0;
 }
+/* Das Vorschaubild läuft an seinen Rändern in den Grund aus, bis das Modell steht */
+.flaeche {
+  container-type: size;
+}
 .bild {
-  object-fit: contain;
+  width: min(100cqw, 123cqh);
+  height: auto;
+  aspect-ratio: 16 / 13;
+  margin: auto;
+  mask-image:
+    linear-gradient(transparent, #000 12%, #000 84%, transparent),
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
 }
 .leiste {
   display: flex;

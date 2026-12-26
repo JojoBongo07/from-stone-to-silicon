@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, EPOCHS } from '../../src/content/vocab.ts';
-import type { Edge, TechCore } from '../../src/content/types.ts';
+import type { Edge, Epoch, TechCore } from '../../src/content/types.ts';
 import { TechGraph } from '../../src/core/graph.ts';
 import { zufall } from '../../src/core/zufall.ts';
 import { KB, KH, kurve, kurvenpunkt, ordne } from '../../src/ansichten/baum/anordnung.ts';
-import { TRENNSTELLEN } from '../../src/ansichten/baum/trennung.ts';
+import { EPOCHENSILBEN, TRENNSTELLEN } from '../../src/ansichten/baum/trennung.ts';
 import kern from '../../src/generated/de/core.json';
 
 /** Künstlicher Datenbestand in der Größe, die der Baum langfristig tragen soll */
@@ -166,5 +166,12 @@ describe('Trennstellen', () => {
     const namen = new Map((kern.tech as unknown as TechCore[]).map((t) => [t.id, t.name]));
     for (const [id, name] of Object.entries(TRENNSTELLEN))
       expect(name.replaceAll('\u00AD', ''), id).toBe(namen.get(id));
+  });
+  it('gibt es für jeden Epochennamen, der über einer schmalen Spalte nicht in eine Zeile passt', () => {
+    for (const e of kern.epochen as unknown as Epoch[]) {
+      const silben = EPOCHENSILBEN[e.id];
+      if (silben) expect(silben.join('')).toBe(e.kuerzel);
+      else expect(e.kuerzel.length, e.kuerzel).toBeLessThan(7);
+    }
   });
 });

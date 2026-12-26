@@ -25,6 +25,10 @@ test('ohne WebGL bleiben Texte, Karten und Fundstücke benutzbar', async ({ page
   });
   await gehe(page, 'reise/eisen');
   await expect(page.getByText(/Dein Browser zeigt gerade keine 3D-Grafik/)).toBeVisible();
+  // Statt der Szene steht ihr Standbild da
+  const bild = page.locator('main img[src*="eisen"]');
+  await expect(bild).toBeVisible();
+  expect(await bild.evaluate((b) => (b as HTMLImageElement).naturalWidth)).toBeGreaterThan(900);
   await gehe(page, 'archiv/rad');
   await expect(page.getByRole('heading', { name: 'Das Problem' })).toBeVisible();
   await gehe(page, 'werkstatt/flaschenzug');

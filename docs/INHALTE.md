@@ -106,7 +106,8 @@ Entwicklungsserver. Fehlt ein Modell, steht an seiner Stelle ein kurzer Hinweis.
 
 - `content/epochen.yaml`: Zeitraum, Erzählung, Fundstücke, Einwand gegen die eigene Erzählung, Farbe (`gamma`, der
   Gangunterschied in Nanometern, siehe [Gestaltung](DESIGN.md)). Der Schauplatz steht in
-  `src/reise/szenen/<epoche>.ts`; die Marken der Fundstücke stehen dort unter `punkte`.
+  `src/reise/szenen/<epoche>.ts`; die Marken der Fundstücke stehen dort unter `punkte`. Nach Änderungen rendert
+  `npm run stills -- <epoche>` das Standbild neu, das beim Laden und ohne 3D-Grafik zu sehen ist.
 - `content/pfade.yaml`: geführte Wege durch den Baum mit mindestens vier Schritten.
 - `content/vergleiche.yaml`: zwei Techniken im Vergleich, mit Zahlen für Balken, wo es sie gibt.
 

@@ -37,6 +37,7 @@ lädt danach von selbst neu.
 | `npm test` | Inhalte bauen und Unit-Tests |
 | `npm run e2e` | Browsertests gegen `dist/` |
 | `npm run thumbs` | Vorschaubilder der 3D-Modelle in `src/bilder/` neu rendern, einzeln mit `-- <id> …`, alle mit `-- --alle` |
+| `npm run stills` | Standbilder der 17 Schauplätze neu rendern, einzeln mit `-- <epoche>` |
 | `npm run sources:verify` | Neue Quellen mit Crossref, Open Library oder ihrer Seite abgleichen (braucht Internet) |
 | `npm run sources:list` | `docs/QUELLEN.md` neu schreiben |
 | `npx prettier --write .` | Code einheitlich formatieren |

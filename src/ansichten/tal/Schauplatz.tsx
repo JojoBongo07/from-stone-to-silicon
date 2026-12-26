@@ -5,6 +5,7 @@ import { talTexte } from '../../tal/texte/index.ts';
 import type { Zustand } from '../../tal/typen.ts';
 import { Buehne } from '../../three/buehne.ts';
 import type { Tal } from '../../tal/land/tal.ts';
+import { Aufbau } from '../../ui/index.tsx';
 import s from './tal.module.css';
 
 /**
@@ -19,6 +20,7 @@ export function Schauplatz({ z, probe }: { z: Zustand; probe?: boolean }) {
   const programm = useRef<Tal | null>(null);
   const [ohne, setOhne] = useState(false);
   const [da, setDa] = useState(false);
+  const [steht, setSteht] = useState(false);
   const schmal = useMedien(KNAPP);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function Schauplatz({ z, probe }: { z: Zustand; probe?: boolean }) {
         weg = Buehne.bald(canvas.current, (b) => {
           if (!b) return setOhne(true);
           programm.current = new Tal(b.umfeld, halter.current!);
-          b.setze(programm.current);
+          b.setze(programm.current, () => setSteht(true));
           // Schon jetzt melden: Die Tafel braucht den Zustand, bevor das erste Bild fertig ist
           setDa(true);
         });
@@ -114,6 +116,7 @@ export function Schauplatz({ z, probe }: { z: Zustand; probe?: boolean }) {
       aria-label={`${ui.szene(t.welt[z.welt].n, z.menschen, Number(zahl(Math.round(z.wald * 100))), bauten)} ${ui.ziehen}`}
     >
       {!ohne && <canvas ref={canvas} />}
+      {!steht && !ohne && <Aufbau text={ui.aufbau} />}
       {ohne && <p className={s.ohne}>{ui.ohne3d}</p>}
     </div>
   );

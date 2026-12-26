@@ -257,8 +257,8 @@ const Y0 = 2.18,
 function baue(u: Parameters<typeof werkbank>[0]): Bank {
   const b = werkbank(u, {
     blick: [-0.12, 0.13, 1],
-    ziel: [1.38, 2.86, 0],
-    rahmen: [2.75, 3.06],
+    ziel: [1.38, 2.98, 0],
+    rahmen: [2.75, 3.24],
     neigung: [1.1, 1.52],
     licht: [-1.6, 2.4, 3.2],
   }) as Bank;

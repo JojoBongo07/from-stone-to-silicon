@@ -11,7 +11,7 @@ import { createPortal } from 'react-dom';
 import { mehrsprachig } from '../i18n/index.ts';
 import { Buehne, type Umfeld } from '../three/buehne.ts';
 import type { Werkbank } from '../three/werkbank.ts';
-import { cx } from '../ui/index.tsx';
+import { Aufbau, cx } from '../ui/index.tsx';
 import s from './rahmen.module.css';
 
 /**
@@ -98,7 +98,10 @@ export const Befund = ({ children, art }: { children: ReactNode; art?: 'gut' | '
 );
 
 const txt = mehrsprachig({
-  de: { ohne: 'Dieses Experiment braucht 3D-Grafik (WebGL), die dein Browser gerade nicht bereitstellt.' },
+  de: {
+    ohne: 'Dieses Experiment braucht 3D-Grafik (WebGL), die dein Browser gerade nicht bereitstellt.',
+    aufbau: 'Versuch wird aufgebaut',
+  },
 });
 
 /**
@@ -167,6 +170,7 @@ export function Leinwand({
         tabIndex={tabIndex}
         onKeyDown={onKeyDown}
       />
+      {!r.da && !r.ohne && <Aufbau text={t.aufbau} />}
       {r.ohne && <p className={s.ohne}>{t.ohne}</p>}
       {children}
     </>
